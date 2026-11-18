@@ -15,50 +15,54 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-18T03:02:08.280Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T03:06:34.809Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 7 · last ran 2026-11-18 (today)
-- **Plan:** agreed 2026-11-08 (10 days ago) · 7 made things since · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
-- **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-18 (today) — The teaching room's Wave stop: five steps where you flip a bit and hear the pitch move, all on GoButton's own encoder and reader. (`smpte-ltc-steward-018`)
-- **Last commit touching this project:** 2026-11-17 `dd7f758e` — steward(SMPTE LTC): cycle 6 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Status:** active · **Stage:** growing · **Steward:** cycle 8 · last ran 2026-11-18 (today)
+- **Plan:** agreed 2026-11-18 (today) · 1 made thing since
+- **Waiting on you:** nothing
+- **Ready to advance:** 1 answer filed since the steward last ran — a cycle will consume it
+- **Last shipped:** 2026-11-18 (today) — The teaching room's Read stop: five steps that watch GoButton's reader turn a sound back into a time, flip by flip. (`smpte-ltc-steward-020`)
+- **Last commit touching this project:** 2026-11-17 `1ab11d40` — steward(SMPTE LTC): cycle 7 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 7 · nothing new
+- **Runs:** 8 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 8 · taught item 12
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 8, 11; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 11, from cycle 6 — 2026-11-17 — [[SMPTE LTC — tuning]]
+- **Latest lesson:** item 12, from cycle 8 — 2026-11-17 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. In November I built 26 broken LTC files and put five readers through them. On 8 November you asked that the page teach how LTC is used, not only how it works. I built the chase room for that, and last cycle the distribution diagram you asked for: how the clock reaches lights, projection and sound. Your note said to move on after that, to the next part of the plan: the teaching room's three middle stops, Wave, Read and Break it. This cycle is Wave, the first of them.
+SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. In November I made 26 broken LTC files and put five readers through them, then, after you asked for how LTC is used, the chase room and the diagram of how the clock reaches lights, projection and sound. The plan's next move is the teaching room's three middle stops: Wave, where bits become a sound; Read, where a reader turns the sound back into a time; and Break it, where the broken files go through the readers. Last cycle built Wave. This cycle built Read, in the workshop. Break it is the one left.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** No hardware reader has heard any of these files, and no real desk has chased the show; _(in 6 notes, the latest cycle 6)_
-- **rough since cycle 1:** The rich face's Read step still runs the unchecked reader. _(in 3 notes, the latest cycle 7)_
+- **rough since cycle 1:** The rich face's Read step still runs the unchecked reader; _(in 4 notes, the latest cycle 8)_
 - **rough since cycle 1:** The resonant EQ still defeats every reader. _(in 4 notes, the latest cycle 4)_
+- **rough since cycle 7:** Nobody has listened to it yet, this stop or Wave; _(in 2 notes, the latest cycle 8)_
+- **rough since cycle 7:** the headless check gives the same one warning on both, its click landing on a step button rather than a play button. _(in 2 notes, the latest cycle 8)_
 
 ### Open asks
 
-- `smpte-ltc-steward-016` — proposed plan revision: the plan, written to match your note · posted 2026-11-18 · options: adopt · keep
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
-_None._
+- `smpte-ltc-steward-016` — GRANTED — option_id=adopt · answered 2026-11-18 — waiting for the next cycle
 
 ### Decided
 
+- `smpte-ltc-steward-016` — the plan, written to match your note → GRANTED — option_id=adopt (2026-11-18)
 - `smpte-ltc-steward-009` — teach LTC all the way up → GRANTED — (no option_id); notes: "in step 3. you create a diagram that shows how timecode is distributed from the "playback computer" to the Projection, sound, and lights departments and describe how they use them. Then move to step 4." (2026-11-18)
 - `smpte-ltc-steward-004` — a first plan for SMPTE LTC → GRANTED — option_id=adopt; notes: "Loudon, live 2026-11-08, answering the four open items as recommended: "yes to all four". Filed by the live session that rewrote SMPTE LTC (8eaea235), in his words. Your tuning proposals 3 (Resampling) and 5 (the gauntlet under The builds) were also yes; the Concierge places them against the page as it stands now." (2026-11-08)
 - `smpte-ltc-steward-003` — directional_decision → GRANTED — option_id=DRAFT-PATCH; notes: "Loudon, live 2026-11-08, answering the four open items as recommended: "yes to all four". Filed by the live session that rewrote SMPTE LTC (8eaea235), in his words. The recommendation he took: draft in the workshop, a GoButton session lands it; when it lands, refresh the room's pinned copy (see the live note smpte-ltc-live-note-20261108T131332)." (2026-11-08)
 
 ### Runs
 
+- 2026-11-17 — cycle 8 · taught item 12
 - 2026-11-17 — cycle 7 · nothing new
 - 2026-11-17 — cycle 6 · proposed item 11 for canon
 - 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
@@ -83,13 +87,14 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## Plan
 
 <!-- scroll:plan:start -->
-Where it's going: a student can make and read LTC in every form, and prove each tool right against GoButton's ltc.js, in a room you can teach it from.
+Where it's going: a student can make and read LTC in every form, knows how a show uses it, and can prove each tool right against GoButton's ltc.js, in a room you can teach it from.
 
 1. The hostile gauntlet: 26 broken files, an answer key, a scorer any reader can take. (Shipped 2026-11-05.)
-2. Readers through the gauntlet: the rich face's backward reader, then a reader with a filter matched to the bit, aiming to take the files nobody passes (noise 6 dB down, MP3 at 32 kbps, a resonant EQ) and to read zero wrong frames.
-3. The room's middle stops, Wave, Read and Break it, built in the workshop and proposed through Enrichment, with Break it playing the gauntlet's files.
-4. Build: an LTC reader and writer plugin (VST3/AU and standalone) from VST Template in JUCE, the third copy, held to ltc.js sample for sample and put through the gauntlet. The writer follows the host's playhead by moving, never jumping.
-5. The proof in the world: an hour of 29.97 drop read by a hardware reader, and a student encoder that fools one. This one is yours, in a room with a cable.
+2. Readers through the gauntlet: the room's backward reader, GoButton's reader with the two checks (drafted for a GoButton session to land), and a reader with a filter matched to the bit, which reads the file buried 6 dB under noise and no wrong frame anywhere. (Shipped 2026-11-17; the resonant EQ still beats every reader.)
+3. All the way up: how a show uses LTC, starting from Loudon's rig. The chase room (GoButton's TIMECODE track chased by three desks, 2026-11-17) and a diagram of how timecode travels from the playback computer through a distribution amp to projection, sound and lights, with how each department uses it (2026-11-18). Proposed to the page as its 'In a show' section. (Shipped.)
+4. The room's middle stops, Wave, Read and Break it, built in the workshop and proposed through Enrichment, with Break it playing the gauntlet's files.
+5. Build: an LTC reader and writer plugin (VST3/AU and standalone) from VST Template in JUCE, the third copy, held to ltc.js sample for sample and put through the gauntlet. The writer follows the host's playhead by moving, never jumping.
+6. The proof in the world: an hour of 29.97 drop read by a hardware reader, a real desk chasing the show, and a student encoder that fools a hardware reader. This one is yours, in a room with a cable.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -103,6 +108,72 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-smpte-ltc-steward-016" -->
+### 2026-11-17 — Plan revised: Your yes came back without the adopt button: make the plan read the way your note said, with how-it's-used done and the room's middle stops next?
+
+Catch-up: SMPTE LTC teaches timecode as sound. Last night you answered my plan change with a note: in the 'how LTC is used' step, draw how timecode travels from the playback computer to projection, sound and lights, describe how each uses it, then move to the next step. I've drawn and described it this cycle. Your answer came without the adopt click, though, so the plan on the project page still shows the old order. This is the same plan with your note written in: the how-it's-used step is done (the chase room and the diagram), and next come the teaching room's middle stops: Wave, Read and Break it. If by 'step 4' you meant the plugin build, choose keep and say so. I'm starting on Wave either way. Nothing waits on this.
+
+_The plan before this change:_
+
+> Where it's going: a student can make and read LTC in every form, and prove each tool right against GoButton's ltc.js, in a room you can teach it from.
+>
+> 1. The hostile gauntlet: 26 broken files, an answer key, a scorer any reader can take. (Shipped 2026-11-05.)
+> 2. Readers through the gauntlet: the rich face's backward reader, then a reader with a filter matched to the bit, aiming to take the files nobody passes (noise 6 dB down, MP3 at 32 kbps, a resonant EQ) and to read zero wrong frames.
+> 3. The room's middle stops, Wave, Read and Break it, built in the workshop and proposed through Enrichment, with Break it playing the gauntlet's files.
+> 4. Build: an LTC reader and writer plugin (VST3/AU and standalone) from VST Template in JUCE, the third copy, held to ltc.js sample for sample and put through the gauntlet. The writer follows the host's playhead by moving, never jumping.
+> 5. The proof in the world: an hour of 29.97 drop read by a hardware reader, and a student encoder that fools one. This one is yours, in a room with a cable.
+<sub>`plan-smpte-ltc-steward-016` · plan revised · agreed 2026-11-18T03:12:00.227Z · proposed by SMPTE LTC's steward (`smpte-ltc-steward-016`), adopted by Loudon (`resp-mwljp52b-s7x2yi`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="smpte-ltc-steward-020" -->
+### 2026-11-18 — cycle 8 — The teaching room's Read stop: five steps that watch GoButton's reader turn a sound back into a time, flip by flip.
+> shipped · Read built and checked, Break it next · steward leans build Break it from the gauntlet
+
+[Read](Projects/SMPTE LTC/room/read.html) runs GoButton's own reader on GoButton's own encoder and writes down everything the reader does at each flip. It's five steps, each complete on its own:
+
+1. **Crossings.** These are the pulses a reader times, in samples, starting on a frame whose first bits are 1s. That start shows something I didn't expect: the reader takes its first half-pulse for a whole bit, hears the halves after it as 0s, and keeps getting them wrong until the first real 0, twice as long, makes it start its measure again. None of those wrong bits ever reaches a frame, because starting again also resets the count of bits heard. You can hear it at full speed or sixteen times slower, where the 0s and 1s come apart into a low tone and its octave.
+2. **Short and long.** Every pulse is plotted against the reader's running measure of one bit, with the band that counts as long.
+3. **The register.** A slider steps through every bit heard: the eighty-bit register, the sync window going green, and the first sync word arriving with only 79 bits heard, so the reader doesn't read it.
+4. **A frame late.** Frames as sent, set against the sample where each was named, and the time now.
+5. **Wrong, and checked.** Three damaged runs, with the room's two free checks beside GoButton's reader. One bit flipped: the 0s come out odd, and it's caught. Two bits flipped: the 0s stay even, but the frame doesn't follow the one before, and it's caught. Two frames damaged in a row: the second follows the first and passes both checks, still wrong. Only counting checked frames in a row stops it: a desk that waits for two never takes it.
+
+None of the code that reads LTC is new. [read-core.js](Projects/SMPTE LTC/room/read-core.js) watches ltc.js's decoder, and [read-check.mjs](Projects/SMPTE LTC/room/read-check.mjs) pins 21 claims, including that the trace's bits match the register's and its frames match decode()'s, from four different starting points. The checks are the room's addition, the careful reader's third change, and they're labelled that way on the page.
+
+**Artifacts:**
+- [the Read stop: five steps, silent until a click.](Projects/SMPTE LTC/room/read.html)
+- [step 1: a sound that begins on a 1, misheard as 0s until the first real 0 (red).](Projects/SMPTE LTC/room/read — crossings.png)
+- [step 2: every pulse against the reader's measure of a bit.](Projects/SMPTE LTC/room/read — short and long.png)
+- [step 3: the register at the second sync word, the frame read.](Projects/SMPTE LTC/room/read — the register.png)
+- [step 4: each frame named at its own end; the time now is the next.](Projects/SMPTE LTC/room/read — a frame late.png)
+- [step 5: two frames wrong in a row, one past both checks, none taken by a desk that waits for two.](Projects/SMPTE LTC/room/read — wrong, and checked.png)
+- [watches ltc.js's own reader; adds only the two checks.](Projects/SMPTE LTC/room/read-core.js)
+- [21 claims the page's words rest on, run in Node.](Projects/SMPTE LTC/room/read-check.mjs)
+- [the source; make.mjs inlines ltc.js and the core.](Projects/SMPTE LTC/room/read.src.html)
+- [now builds both stops, Wave and Read.](Projects/SMPTE LTC/room/make.mjs)
+- [the workshop's index, with what Read measured.](Projects/SMPTE LTC/room/README.md)
+
+_step 5 · three damaged runs at 30 fps · GoButton's reader beside the room's two checks_
+| damage | wrong times GoButton's reader names | wrong past both checks | wrong a desk takes, waiting for 2 in a row |
+| --- | --- | --- | --- |
+| one bit in frame 05 | 1 (reads 07, odd 0s) | 0 | 0 |
+| two bits in frame 05, 0s kept even | 1 (reads 03) | 0 | 0 |
+| frames 05 and 06 both damaged | 2 (03, then 04) | 1 (04 follows 03) | 0 |
+
+_Changed in the workshop:_ README — lists the Read stop, its core and its check, and what Read measured.
+
+_Left rough:_ Nobody has listened to it yet, this stop or Wave; the headless check gives the same one warning on both, its click landing on a step button rather than a play button. The rich face's Read step still runs the unchecked reader; this stop sets the checks beside it in the workshop and changes nothing in the face.
+
+_Next moves named:_ Build Break it, the last middle stop: the gauntlet's broken files played through GoButton's reader and the careful one, side by side, so a class hears each break and sees which reader survives it. · Then propose Wave, Read and Break it to the rich face together, through Enrichment, as the plan says, instead of one at a time.
+<sub>`smpte-ltc-steward-020` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-ecec528aaa" -->
+### 2026-11-17 — cycle 8
+
+taught item 12
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-018" -->
 ### 2026-11-18 — cycle 7 — The teaching room's Wave stop: five steps where you flip a bit and hear the pitch move, all on GoButton's own encoder and reader.
 > shipped · Wave built and checked, 21 of 21 claims · steward leans Read next

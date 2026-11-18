@@ -86,3 +86,8 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
 
 - run · 2026-11-17 · cycle 6 · proposed item 11 for canon
 - run · 2026-11-17 · cycle 7 · nothing new
+
+## From cycle 8 — 2026-11-17
+
+12. A reader that begins on a 1 hears its halves as 0s until the first real 0 resets its measure, and it is the reset of the count of bits heard, not the sync word, that keeps those wrong bits from ever becoming a frame. *(offered by the steward, cycle 8)*
+- run · 2026-11-17 · cycle 8 · taught item 12

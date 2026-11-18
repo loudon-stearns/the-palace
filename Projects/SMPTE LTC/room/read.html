@@ -1,0 +1,961 @@
+<!doctype html>
+<!--
+  the teaching room · Read — one frame walked through a reader (workshop draft, not yet a face)
+  built by make.mjs from this file, read-core.js and the rich face's ltc.js (inlined whole)
+  sound: nothing plays until a play button is clicked; the AudioContext is made on that click.
+    Changing step, or Hush, stops it.
+  check: Projects/SMPTE LTC/room/read-check.mjs runs the same core in Node and pins every number the words claim.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="">
+<title>SMPTE LTC · the teaching room · Read</title>
+<style>
+  :root { color-scheme: dark; --bg0: #0a0a0f; --e1: #12121a; --e2: #1a1a28; --f1: #e8e8f0; --f2: #c8c8d8; --f3: #8a8aa0; --f4: #4a4a5a;
+    --ac: #e8b84a; --line: #4a4a5e; --one: #7fb8ff; --good: #7fd19b; --bad: #ff6b6b; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  body { margin: 0; background: var(--bg0); color: var(--f1); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .lede { color: var(--f2); margin: 0 0 12px; max-width: 780px; }
+  .eyebrow { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--f3); margin: 14px 0 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 13px var(--mono); color: var(--f1); background: var(--e2); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: rgba(232,184,74,.55); }
+  button.on { background: rgba(232,184,74,.12); border-color: var(--ac); color: var(--ac); }
+  .say { color: var(--f2); max-width: 820px; margin: 8px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  label { font: 12px var(--mono); color: var(--f3); display: inline-flex; gap: 6px; align-items: center; }
+  input[type=range] { width: 360px; }
+  canvas { width: 100%; display: block; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .reg { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin: 6px 0; }
+  .cell { font: 11px var(--mono); text-align: center; padding: 3px 0; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .cell.b1 { color: var(--one); } .cell.stale { opacity: .3; }
+  .cell.sw { border-color: rgba(232,184,74,.35); } .cell.hit { background: rgba(127,209,155,.18); border-color: var(--good); }
+  .cell.miss { background: rgba(255,107,107,.14); } .cell.newest { outline: 1px solid var(--ac); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; font: 13px var(--mono); margin: 8px 0; }
+  .stats b { display: block; font-size: 20px; font-weight: 400; color: var(--ac); }
+  .stats span { color: var(--f3); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .key { font: 11px var(--mono); color: var(--f3); }
+  .ok, .stats b.ok { color: var(--good); } .bad, .stats b.bad { color: var(--bad); } .dim, .stats b.dim { color: var(--f3); }
+  .note { color: var(--f3); font-size: 13px; margin-top: 12px; max-width: 820px; }
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  th { color: var(--f3); font-weight: 400; }
+  tr.wrong td { background: rgba(255,107,107,.08); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Read</h1>
+  <p class="lede">The fourth stop in the teaching room. Wave turned eighty bits into a sound; here a reader turns the sound back into a time. Five steps, one frame at a time. Every wave is made by GoButton's own encoder and read by GoButton's own reader, told nothing about the rate; this page only watches it work, flip by flip. Nothing plays until you click.</p>
+  <nav id="nav"></nav>
+  <section id="step"></section>
+  <div class="row"><button id="hush">Hush</button><span class="key" id="playing"></span></div>
+  <p class="note">Everything shown is what the reader did, recorded at each flip as it ran: the pulse it timed, what it took it for, its measure of a bit, the bits in its register, the time it named. The two checks in the last step are the room's, set beside GoButton's reader; GoButton's does not make them.</p>
+</main>
+<script>// ======================================================================
+// title: SMPTE LTC — rich — ltc.js
+// born: 2026-11-04
+// links: [[SMPTE LTC]] connects-to · rich-face-engine · loaded by the pieces in [[SMPTE LTC — rich.json]]
+// forward_vector: I am GoButton's tested LTC specification, copied whole so the teaching room runs
+//   the same code the show runs: counting with drop-frame, the 80 bits, the encoder and the decoder.
+//   I change only when the original does, and then I am copied again, never edited here.
+// source: GoButton Local/v2/device/ltc.js at commit b169078 (2026-10-06),
+//   sha256 40efd97cafc3a34f85196440ae9e457083a0eef9c4019ee2837bbefb2c38f7cc. Everything below the
+//   line of dashes is that file, byte for byte; "SMPTE LTC — rich — checks.mjs" holds it to that.
+// ----------------------------------------------------------------------
+// ======================================================================
+// ltc.js: LTC (SMPTE timecode as audio), in plain JavaScript
+// ======================================================================
+// THIS FILE GOES INTO MAX, in the device's folder: the timecode device's
+// scripts (timecode.js, timecodebuild.js, timecodecore.js) load it.
+//
+// It is also the SPECIFICATION and the TEST for the timecode device's two
+// gen~ codeboxes (v2/timecode/ltc-encoder.genexpr and ltc-decoder.genexpr).
+// gen~ code can't be run outside Max, so every algorithm is written here
+// first, tested in Node (tests/v2-ltc-tests.js), and the codebox then
+// follows it line for line. It is pure: no Max, Node or browser features.
+// v2/timecode/LTC-NOTES.md explains LTC in one page.
+//
+// The encoder and the decoder are written the way gen~ works: a few numbers
+// of state, and one small function called once for every sample. That is on
+// purpose, so the codebox can be compared with them a line at a time.
+//
+// CONTENTS
+//   1. RATES            the six standard frame rates
+//   2. COUNTING         a timecode ↔ a frame number, with drop-frame
+//   3. THE FRAME        one timecode as 80 bits
+//   4. THE ENCODER      frame numbers in, audio samples out, at any sample rate
+//   5. THE DECODER      audio samples in, timecodes out, with no rate setting
+//   6. CLIPS            the TIMECODE track: which timecode a place in the set has
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Ltc = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ====================================================================
+  // 1. RATES
+  // ====================================================================
+  // fps    real frames a second (the two "fractional" rates run 0.1% slow)
+  // count  how many frame numbers a second has: 0 to count - 1
+  // drop   drop-frame counting (only ever with 29.97)
+  const RATES = {
+    '23.976': { fps: 24000 / 1001, count: 24, drop: false },
+    '24': { fps: 24, count: 24, drop: false },
+    '25': { fps: 25, count: 25, drop: false },
+    '29.97': { fps: 30000 / 1001, count: 30, drop: false },
+    '29.97 drop': { fps: 30000 / 1001, count: 30, drop: true },
+    '30': { fps: 30, count: 30, drop: false },
+  };
+
+  // ====================================================================
+  // 2. COUNTING
+  // ====================================================================
+  // A timecode is { h, m, s, f }. A frame number counts frames from
+  // 00:00:00:00. Without drop-frame that is simple arithmetic.
+  //
+  // DROP-FRAME drops no pictures: it skips the frame NUMBERS 00 and 01 at
+  // the start of every minute, except every tenth minute, so a count that
+  // really runs at 29.97 stays with the clock on the wall. So a minute has
+  // 1798 frame numbers, a tenth minute has 1800, and ten minutes have 17982.
+  const DROP_MINUTE = 1798;
+  const DROP_TEN_MINUTES = 17982;
+
+  function toFrames(tc, rate) {
+    const minutes = tc.h * 60 + tc.m;
+    const plain = (minutes * 60 + tc.s) * rate.count + tc.f;
+    if (!rate.drop) return plain;
+    // Two numbers are skipped for every minute so far, but not for the tenth ones.
+    return plain - 2 * (minutes - Math.floor(minutes / 10));
+  }
+
+  function fromFrames(n, rate) {
+    const day = rate.drop ? 24 * 6 * DROP_TEN_MINUTES : 24 * 3600 * rate.count;
+    n = ((Math.floor(n) % day) + day) % day;   // timecode runs round the clock: after 23:59:59:29 comes 00:00:00:00
+    if (rate.drop) {
+      // Put back the numbers that were skipped, then it is plain arithmetic.
+      const tens = Math.floor(n / DROP_TEN_MINUTES);
+      const rest = n % DROP_TEN_MINUTES;
+      // The first minute of each ten has all 1800 numbers; the other nine have 1798.
+      const minutesIn = rest < 1800 ? 0 : 1 + Math.floor((rest - 1800) / DROP_MINUTE);
+      n += 2 * (tens * 9 + minutesIn);
+    }
+    const f = n % rate.count;
+    const seconds = Math.floor(n / rate.count);
+    return { h: Math.floor(seconds / 3600), m: Math.floor(seconds / 60) % 60, s: seconds % 60, f };
+  }
+
+  // "01:02:03:04" → { h, m, s, f }, or null when it is not a timecode. A ;
+  // or a . before the frames is accepted too (drop-frame is often written so).
+  function parse(text) {
+    const m = String(text).trim().match(/^(\d{1,2}):(\d{2}):(\d{2})[:;.](\d{2})$/);
+    if (!m) return null;
+    const tc = { h: Number(m[1]), m: Number(m[2]), s: Number(m[3]), f: Number(m[4]) };
+    if (tc.h > 23 || tc.m > 59 || tc.s > 59 || tc.f > 29) return null;
+    return tc;
+  }
+
+  function text(tc) {
+    const two = (n) => (n < 10 ? '0' : '') + n;
+    return two(tc.h) + ':' + two(tc.m) + ':' + two(tc.s) + ':' + two(tc.f);
+  }
+
+  // ====================================================================
+  // 3. THE FRAME
+  // ====================================================================
+  // One timecode as the 80 bits LTC sends, bit 0 first. Each number is sent
+  // as two decimal digits, each digit in binary, smallest bit first.
+  const SYNC = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1];   // bits 64 to 79, the same in every frame
+
+  // Where each digit goes: [first bit, how many bits].
+  const DIGITS = {
+    frameUnits: [0, 4], frameTens: [8, 2],
+    secondUnits: [16, 4], secondTens: [24, 3],
+    minuteUnits: [32, 4], minuteTens: [40, 3],
+    hourUnits: [48, 4], hourTens: [56, 2],
+  };
+  const DROP_BIT = 10;
+
+  function frameBits(tc, rate) {
+    const bits = new Array(80).fill(0);
+    const put = (place, digit) => {
+      for (let i = 0; i < place[1]; i++) bits[place[0] + i] = (digit >> i) & 1;
+    };
+    put(DIGITS.frameUnits, tc.f % 10); put(DIGITS.frameTens, Math.floor(tc.f / 10));
+    put(DIGITS.secondUnits, tc.s % 10); put(DIGITS.secondTens, Math.floor(tc.s / 10));
+    put(DIGITS.minuteUnits, tc.m % 10); put(DIGITS.minuteTens, Math.floor(tc.m / 10));
+    put(DIGITS.hourUnits, tc.h % 10); put(DIGITS.hourTens, Math.floor(tc.h / 10));
+    if (rate.drop) bits[DROP_BIT] = 1;
+    for (let i = 0; i < 16; i++) bits[64 + i] = SYNC[i];
+    // The polarity bit makes the number of 0 bits in the frame even, so the
+    // wave points the same way at every sync word. It is bit 59 at 25
+    // frames, bit 27 at every other rate.
+    let zeros = 0;
+    for (const b of bits) if (b === 0) zeros++;
+    if (zeros % 2 === 1) bits[rate.count === 25 ? 59 : 27] = 1;
+    return bits;
+  }
+
+  // The 80 bits back into a timecode (bits 27, 43, 58 and 59 are ignored).
+  function readBits(bits) {
+    const get = (place) => {
+      let digit = 0;
+      for (let i = 0; i < place[1]; i++) digit += bits[place[0] + i] << i;
+      return digit;
+    };
+    return {
+      h: get(DIGITS.hourTens) * 10 + get(DIGITS.hourUnits),
+      m: get(DIGITS.minuteTens) * 10 + get(DIGITS.minuteUnits),
+      s: get(DIGITS.secondTens) * 10 + get(DIGITS.secondUnits),
+      f: get(DIGITS.frameTens) * 10 + get(DIGITS.frameUnits),
+      drop: bits[DROP_BIT] === 1,
+    };
+  }
+
+  // ====================================================================
+  // 4. THE ENCODER
+  // ====================================================================
+  // Bi-phase mark: the level flips at the start of every bit, and a 1 flips
+  // again in its middle. The encoder keeps a PHASE that runs from 0 to 80
+  // through the frame (the whole number is the bit, the fraction is how far
+  // into it), moved on by 80 x fps / sample rate each sample. That works at
+  // any frame rate and any sample rate, whole number of samples per bit or
+  // not (29.97 at 48 kHz is 20.02).
+  //
+  // THE ENCODER COUNTS BY ITSELF, sample for sample, so timecode runs as
+  // evenly as the sound card's clock. JavaScript never says "be at this
+  // frame NOW" while the show plays: a message from JavaScript arrives some
+  // milliseconds late, a different number each time, and a frame at 30 a
+  // second is only 33 ms long. Three things from outside steer it instead:
+  //
+  //   NUDGE  move the count BY so many frames (the hack's lesson: move BY,
+  //          not TO). JavaScript reads where the playhead is and where the
+  //          encoder is in the same moment, and sends the difference. The
+  //          difference is right whenever it arrives.
+  //   FROM, TO   the encoder only SOUNDS from one place in the count up to
+  //          another: a clip's own first frame and its end. So a clip starts
+  //          and ends exactly on its frame, to the sample, with JavaScript
+  //          only having to say so in good time.
+  //   SET    be at this frame now. Only used while Live is stopped (the
+  //          three seconds of timecode up to the playhead), when there is no
+  //          music to be in time with.
+  //
+  // It is silent below 00:00:00:00, whatever it is told (Loudon, 2026-10-05:
+  // "never jump to hour 23"): a count that would be negative is not sent as
+  // 23:59:59, which a lighting desk would take for the end of the day.
+  //
+  // The state (the codebox keeps the same numbers):
+  //   frame   the frame number being sent (may be negative: then it is silent)
+  //   phase   0 to 80: where in the frame the next sample is
+  //   level   +1 or -1
+  //   bits    the 80 bits of that frame
+  //   run     true = send; false = silence (it goes on counting)
+  //   from    { frame, phase }: silent before this place in the count
+  //   to      { frame, phase }: silent from this place on
+  //   speed   1 normally; the tests run it a little fast or slow
+  const TINY = 1e-9;
+  const FOREVER = 100000000;   // a frame number no day reaches: "no end"
+  function newEncoder(rate, sampleRate, startFrame, startPhase) {
+    const e = { rate, sampleRate, frame: startFrame || 0, phase: startPhase || 0, level: 1, speed: 1, bits: null,
+      run: true, from: { frame: 0, phase: 0 }, to: { frame: FOREVER, phase: 0 } };
+    e.bits = frameBits(fromFrames(e.frame, rate), rate);
+    return e;
+  }
+
+  // set: be at this frame now. The next sample is the start of that frame's
+  // bit "phase".
+  function setEncoder(e, frame, phase) {
+    e.frame = frame;
+    e.phase = phase || 0;
+    e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+  }
+
+  // nudge: move the count by so many whole frames and so many bits (0 to 80).
+  function nudgeEncoder(e, frames, phase) {
+    e.phase += phase || 0;
+    const extra = Math.floor(e.phase / 80);   // the bits may carry into the next frame
+    e.phase -= extra * 80;
+    e.frame += Math.floor(frames) + extra;
+    e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+  }
+
+  // Would the next sample sound? Not below 00:00:00:00, not outside from/to.
+  // (Frames and bits are compared apart: put together as one number, a
+  // frame number in the millions leaves no room for the last digits of the
+  // bits. TINY as in encodeSample: a hair under counts as reached.)
+  function sounding(e) {
+    const p = e.phase + TINY;
+    const reached = e.frame > e.from.frame || (e.frame === e.from.frame && p >= e.from.phase);
+    const ended = e.frame > e.to.frame || (e.frame === e.to.frame && p >= e.to.phase);
+    return e.run && e.frame >= 0 && reached && !ended;
+  }
+
+  // One sample out.
+  function encodeSample(e) {
+    const step = (80 * e.rate.fps * e.speed) / e.sampleRate;   // how far the phase moves in one sample
+    // (TINY: adding a fraction 1600 times can come out a hair under the
+    // whole number it should reach. A hair under counts as reached.)
+    const before = e.phase + TINY;
+    const bit = Math.floor(before);
+    // The start of a bit was crossed during the last sample (or this is the
+    // very start of the frame): flip.
+    if (before - step < bit) e.level = -e.level;
+    // The middle of a 1 was crossed during the last sample: flip again.
+    const half = bit + 0.5;
+    if (e.bits[bit] === 1 && before >= half && before - step < half) e.level = -e.level;
+    const out = sounding(e) ? e.level : 0;
+    e.phase += step;
+    if (e.phase + TINY >= 80) {
+      // The frame is done: the next one.
+      e.phase = Math.max(0, e.phase - 80);
+      e.frame += 1;
+      e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+    }
+    return out;
+  }
+
+  // n samples in one go (for the tests and for writing WAV files).
+  function encode(e, n) {
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) out[i] = encodeSample(e);
+    return out;
+  }
+
+  // ====================================================================
+  // 5. THE DECODER
+  // ====================================================================
+  // It needs no frame-rate setting. It measures the time between flips, in
+  // samples, and keeps a running measure of how long one BIT is:
+  //   - a pulse shorter than 3/4 of a bit is a SHORT one (half a 1);
+  //   - a pulse up to 1 1/2 bits is a LONG one (a 0);
+  //   - two short pulses in a row are a 1.
+  // Every 0 and every 1 refreshes the measure, so it follows any frame rate
+  // and a tape that runs fast or slow. A pulse longer than 1 1/2 bits means
+  // the measure is wrong (or the signal stopped): start measuring again.
+  //
+  // Each bit is shifted into the last 80 bits heard. When the newest 16 are
+  // the sync word, the 64 before them are a frame: read its digits.
+  //
+  // The frame rate is worked out from the samples between one sync word and
+  // the next (averaged, because 23.976 and 24 differ by one part in 1000).
+  //
+  // The state (the codebox keeps the same numbers):
+  //   last      the sign of the last sample (+1 or -1)
+  //   count     samples since the last flip
+  //   bit       the running measure of one bit, in samples (0 = not known)
+  //   half      1 when a short pulse is waiting for its other half
+  //   bits      the last 80 bits heard
+  //   fresh     how many of them were heard since the measure last began
+  //             (a frame is only read when all 80 are: never half a frame)
+  //   since     samples since the last sync word
+  //   frameLen  the running measure of one frame, in samples (0 = not known)
+  const SMOOTH_BIT = 0.25;     // how fast the bit measure follows (1 = at once)
+  const SMOOTH_FRAME = 0.2;    // how fast the frame measure follows
+  const LOCK_FRAMES = 3;       // no sync word for this many frames: not locked
+
+  function newDecoder(sampleRate) {
+    return { sampleRate, last: 0, count: 0, bit: 0, half: 0, bits: new Array(80).fill(0), fresh: 0, since: 0, frameLen: 0, frames: 0, out: null };
+  }
+
+  // One sample in. Returns a frame when this sample completed one:
+  //   { h, m, s, f, drop, fps, rate, now }   (rate = the standard rate's name, or '')
+  // and null otherwise. h, m, s, f is the frame that was just READ; now is
+  // the time it is at this sample: the frame after it (THE TIME NOW, below).
+  function decodeSample(d, x) {
+    d.count += 1;
+    d.since += 1;
+    const sign = x >= 0 ? 1 : -1;
+    if (d.last === 0) { d.last = sign; return null; }
+    if (sign === d.last) return null;
+    // A flip: the pulse that just ended was "count" samples long.
+    d.last = sign;
+    const pulse = d.count;
+    d.count = 0;
+    if (d.bit === 0) { d.bit = pulse; d.half = 0; d.fresh = 0; return null; }   // the first pulse: take it for a whole bit, to start
+    if (pulse > d.bit * 1.5) {
+      // Too long for a bit: the measure was a short pulse's, or the signal
+      // paused. This pulse is the new measure.
+      d.bit = pulse;
+      d.half = 0;
+      d.fresh = 0;
+      return null;
+    }
+    if (pulse < d.bit * 0.75) {
+      // A short pulse: half of a 1. The second half completes it.
+      if (d.half === 0) { d.half = pulse; return null; }
+      d.bit += (d.half + pulse - d.bit) * SMOOTH_BIT;
+      d.half = 0;
+      return heard(d, 1);
+    }
+    // A long pulse: a 0. (A short one left waiting was noise: forget it.)
+    d.half = 0;
+    d.bit += (pulse - d.bit) * SMOOTH_BIT;
+    return heard(d, 0);
+  }
+
+  // One bit was heard: shift it in, and look for the sync word.
+  function heard(d, bit) {
+    d.bits.shift();
+    d.bits.push(bit);
+    d.fresh += 1;
+    for (let i = 0; i < 16; i++) if (d.bits[64 + i] !== SYNC[i]) return null;
+    if (d.fresh < 80) { d.since = 0; return null; }   // a sync word, but not a whole frame before it yet
+    // A frame. How long was it, in samples?
+    if (d.frames > 0 && d.since < d.bit * 80 * 1.5) {
+      d.frameLen = d.frameLen === 0 ? d.since : d.frameLen + (d.since - d.frameLen) * SMOOTH_FRAME;
+    }
+    d.since = 0;
+    d.frames += 1;
+    const tc = readBits(d.bits);
+    tc.fps = d.frameLen > 0 ? d.sampleRate / d.frameLen : d.sampleRate / (d.bit * 80);
+    tc.rate = nameRate(tc.fps, tc.drop);
+    tc.now = nextFrame(tc, countFor(tc.fps), tc.drop);
+    d.out = tc;
+    return tc;
+  }
+
+  // THE TIME NOW. A frame's number belongs to the START of the frame: the
+  // frame named 04:00:00:00 begins at the moment hour four begins. But a
+  // reader only has the number when the frame has ENDED, because the sync
+  // word that says "this was a frame" is its last 16 bits. So at the moment
+  // a frame has been read, the time it names is one frame old, and the time
+  // NOW is the next frame's. That is what a reader should show, and what the
+  // reader codebox sends out (Loudon's question, 2026-10-05).
+  //   count  how many frame numbers a second has (24, 25 or 30)
+  //   drop   drop-frame counting: frames 00 and 01 are skipped at the start
+  //          of a minute, except every tenth
+  function nextFrame(tc, count, drop) {
+    let f = tc.f + 1;
+    let s = tc.s;
+    let m = tc.m;
+    let h = tc.h;
+    if (f >= count) { f = 0; s += 1; }
+    if (s >= 60) { s = 0; m += 1; }
+    if (m >= 60) { m = 0; h += 1; }
+    if (h >= 24) h = 0;
+    if (drop && s === 0 && f < 2 && m % 10 !== 0) f = 2;
+    return { h, m, s, f };
+  }
+
+  // A TIME AS ONE NUMBER: the seconds since midnight, times 100, plus the
+  // frames (01:00:00:12 is 360012). The reader codebox sends the time now
+  // this way out of its 8th outlet, so that one [snapshot~] reads the whole
+  // time at one sample: four separate ones, each on its own clock, can
+  // catch a new second with an old frame number (seen in Live, 2026-10-05).
+  // It stays below 8,640,000, which every kind of number in Max holds exactly.
+  function packTime(tc) {
+    return ((tc.h * 60 + tc.m) * 60 + tc.s) * 100 + tc.f;
+  }
+
+  function unpackTime(n) {
+    const whole = Math.max(0, Math.round(n));
+    const seconds = Math.floor(whole / 100);
+    return { h: Math.floor(seconds / 3600), m: Math.floor(seconds / 60) % 60, s: seconds % 60, f: whole % 100 };
+  }
+
+  // How many frame numbers a second has, from the frame rate the reader
+  // measures (23.976 counts 24, 29.97 counts 30; a tape a little off speed
+  // still falls in the right one of the three).
+  function countFor(fps) {
+    if (fps < 24.5) return 24;
+    if (fps < 27.5) return 25;
+    return 30;
+  }
+
+  // Is the decoder hearing timecode right now?
+  function locked(d) {
+    return d.frames > 0 && d.bit > 0 && d.since < d.bit * 80 * LOCK_FRAMES;
+  }
+
+  // The standard rate nearest to a measured one (within 0.05%), or ''.
+  function nameRate(fps, drop) {
+    for (const name of Object.keys(RATES)) {
+      const r = RATES[name];
+      if (r.drop === !!drop && Math.abs(fps / r.fps - 1) < 0.0005) return name;
+    }
+    return '';
+  }
+
+  // Every frame in a block of samples (for the tests).
+  function decode(d, samples) {
+    const out = [];
+    for (let i = 0; i < samples.length; i++) {
+      const tc = decodeSample(d, samples[i]);
+      if (tc) out.push(Object.assign({ at: i }, tc));
+    }
+    return out;
+  }
+
+  // ====================================================================
+  // 6. CLIPS
+  // ====================================================================
+  // The TIMECODE track (the guide): a clip named hh:mm:ss:ff sends timecode
+  // that is exactly that time at the clip's start and runs on from there in
+  // real seconds, whatever the tempo does. A clip named Pre-Roll right
+  // before one counts UP INTO it, so the count arrives exactly on the clip's
+  // time at the clip's start: the run-in that lights, sound and projection
+  // need to lock on.
+  //
+  // A RUN is one unbroken stretch of timecode: a timecode clip, together
+  // with the Pre-Roll (or Pre-Rolls) right before it.
+  //
+  //   runs(clips, secondsAt, rate) → { runs, look }
+  //     clips      [{ start, end, name }] in beats, in time order (showset.js)
+  //     secondsAt  beat → seconds into the set, as Live plays (the plan's
+  //                clock: timecodecore.js, plan)
+  //     rate       one of RATES
+  //   a run: { start, end   the run in beats (start = its Pre-Roll's start)
+  //            clipStart    where the named clip starts
+  //            name, zero   the clip's name, and that time as a frame number
+  //            zeroSeconds  secondsAt(clipStart)
+  //            from, to     the count at the run's start and at its end, in
+  //                         frames (fractions too). Never below 0, never past
+  //                         the end of the day: timecode does not go round
+  //                         the clock here (Loudon, 2026-10-05).
+  //            preRoll      seconds of Pre-Roll before the clip (0 = none) }
+  //   look: what the programmer should look at: [{ beat, text }]
+
+  // How many frame numbers a day has.
+  function dayFrames(rate) {
+    return rate.drop ? 24 * 6 * DROP_TEN_MINUTES : 24 * 3600 * rate.count;
+  }
+
+  // Why a clip's name is not a timecode at this rate ('' = it is one).
+  function badTime(tc, rate) {
+    if (tc.f >= rate.count) return 'there is no frame ' + tc.f + ' at ' + rate.count + ' frames a second';
+    if (rate.drop && tc.s === 0 && tc.f < 2 && tc.m % 10 !== 0) return 'drop-frame skips that number (frames 00 and 01 at the start of a minute)';
+    return '';
+  }
+
+  function runs(clips, secondsAt, rate) {
+    const out = [];
+    const look = [];
+    const joined = (a, b) => Math.abs(a.end - b.start) < 1e-6;
+    for (let i = 0; i < clips.length; i++) {
+      const c = clips[i];
+      if (isPreRoll(c.name)) {
+        // A Pre-Roll belongs to the timecode clip right after it (other
+        // Pre-Rolls may sit between: Live splits a clip when one is dropped
+        // on it). With none, it has nothing to count up to.
+        let j = i;
+        while (clips[j + 1] && joined(clips[j], clips[j + 1]) && isPreRoll(clips[j + 1].name)) j++;
+        const next = clips[j + 1];
+        if (!next || !joined(clips[j], next) || !parse(next.name)) {
+          look.push({ beat: c.start, text: 'the Pre-Roll has no timecode clip right after it: it sends nothing' });
+        }
+        continue;
+      }
+      const tc = parse(c.name);
+      if (!tc) {
+        look.push({ beat: c.start, text: 'the clip "' + c.name + '" is not a timecode (hh:mm:ss:ff) or Pre-Roll: it sends nothing' });
+        continue;
+      }
+      const bad = badTime(tc, rate);
+      if (bad) {
+        look.push({ beat: c.start, text: 'the clip "' + c.name + '": ' + bad + ': it sends nothing' });
+        continue;
+      }
+      // The Pre-Roll (or Pre-Rolls) right before it: the run starts there.
+      let start = c.start;
+      for (let j = i - 1; j >= 0 && isPreRoll(clips[j].name) && Math.abs(clips[j].end - start) < 1e-6; j--) start = clips[j].start;
+      const before = clips[i - 1];
+      if (before && joined(before, c) && before.name.trim() === c.name.trim()) {
+        look.push({ beat: c.start, text: 'two clips in a row are named ' + c.name.trim() + ': the timecode starts again here. If Live split one clip, join the two (Cmd-J) or rename the second' });
+      }
+      const run = { start, end: c.end, clipStart: c.start, name: c.name.trim(), zero: toFrames(tc, rate), zeroSeconds: secondsAt(c.start) };
+      run.preRoll = run.zeroSeconds - secondsAt(start);
+      run.from = framesAt(run, start, secondsAt, rate);
+      run.to = framesAt(run, c.end, secondsAt, rate);
+      if (run.from < 0) {
+        look.push({ beat: start, text: 'the Pre-Roll before ' + run.name + ' would start before 00:00:00:00: it is silent until 00:00:00:00' });
+        run.from = 0;
+      }
+      if (run.to > dayFrames(rate)) {
+        look.push({ beat: c.start, text: 'the clip ' + run.name + ' runs past the end of the day: it is silent from 24:00:00:00' });
+        run.to = dayFrames(rate);
+      }
+      out.push(run);
+    }
+    return { runs: out, look };
+  }
+
+  // The count at a beat, by a run's clock: the clip's time, plus the real
+  // time since the clip's start (minus, in its Pre-Roll). In frames, with
+  // fractions; it may be below 0 or outside the run: the caller decides.
+  function framesAt(run, beat, secondsAt, rate) {
+    return run.zero + (secondsAt(beat) - run.zeroSeconds) * rate.fps;
+  }
+
+  // The run a beat is in, or null.
+  function runAt(list, beat) {
+    for (const run of list) if (beat >= run.start && beat < run.end) return run;
+    return null;
+  }
+
+  // A count in frames as the encoder takes it: { frame, phase } (whole
+  // frames, and bits 0 to 80 into the next one).
+  function split(frames) {
+    const frame = Math.floor(frames + 1e-9);
+    return { frame, phase: Math.max(0, (frames - frame) * 80) };
+  }
+
+  // Which timecode a beat has: { frame, phase }, or null where nothing is
+  // sent (outside every run, or where the count would be below 0).
+  function timecodeAt(clips, beat, secondsAt, rate) {
+    const run = runAt(runs(clips, secondsAt, rate).runs, beat);
+    if (!run) return null;
+    const frames = framesAt(run, beat, secondsAt, rate);
+    if (frames < run.from - 1e-9 || frames >= run.to) return null;
+    return split(frames);
+  }
+
+  function isPreRoll(name) {
+    return /^pre[- ]?roll$/i.test(String(name).trim());
+  }
+
+  return {
+    RATES, SYNC, FOREVER, toFrames, fromFrames, parse, text, frameBits, readBits, dayFrames,
+    newEncoder, setEncoder, nudgeEncoder, sounding, encodeSample, encode,
+    newDecoder, decodeSample, decode, locked, nameRate, nextFrame, countFor, packTime, unpackTime,
+    runs, runAt, framesAt, split, timecodeAt, isPreRoll,
+  };
+});
+</script>
+<script>// The Read stop's core: GoButton's reader, watched. Pure: give it the LTC library and some samples, and it
+// runs ltc.js's own decodeSample over them, one sample at a time, and writes down what the reader did at
+// every flip — how long the pulse was, what it took it for, the measure of a bit before and after, the
+// eighty bits in its register, and the frame when one came. The page runs it in the browser; read-check.mjs
+// runs the same text in Node.
+//
+// Nothing about reading is written here. The trace only looks at the decoder's state before and after
+// each sample, and sorts the pulse by the same rules ltc.js uses; read-check.mjs confirms that every bit
+// the trace says was heard is the bit that landed in the register.
+//
+// The one thing this file adds is the room's two checks (checkFrames), which GoButton's reader does not
+// make: every frame holds an even count of 0s, and every frame is the one after the frame before. They
+// are the careful reader's third change (hostile/careful-reader.mjs), set beside the reader, not in it.
+
+// Timecode from GoButton's encoder, from a frame number, for so many frames. tamper(frameNumber, bits)
+// may change a frame's bits just as the encoder starts it: the bits of a damaged frame. speed below 1
+// is the tape slowed down; startPhase (0 to 80) starts the sound partway into the first frame.
+function sendRun(L, o) {
+  const rate = L.RATES[o.rate || '30'];
+  const e = L.newEncoder(rate, o.sampleRate, o.startFrame || 0, o.startPhase || 0);
+  e.speed = o.speed || 1;
+  if (o.tamper) o.tamper(e.frame, e.bits);
+  const n = Math.round(((o.frames || 4) * o.sampleRate) / (rate.fps * e.speed));
+  const y = new Float32Array(n), starts = [{ i: 0, frame: e.frame }];
+  let frame = e.frame;
+  for (let i = 0; i < n; i++) {
+    y[i] = L.encodeSample(e);
+    if (e.frame !== frame) {
+      frame = e.frame;
+      if (o.tamper) o.tamper(e.frame, e.bits);
+      starts.push({ i: i + 1, frame });
+    }
+  }
+  return { y, starts, rate };
+}
+
+// ltc.js's reader over the samples, watched. Every flip becomes an event:
+//   { i, pulse, before, after, kind, bit, fresh, register, frame }
+// kind: 'first'  the first pulse, taken for a whole bit to start the measure
+//       'reset'  longer than 1 1/2 bits: the measure was wrong, this pulse is the new one
+//       'half'   short: the first half of a 1, waiting for its other half
+//       'one'    short, and the second half: a 1
+//       'zero'   long: a 0
+// register and fresh are copied only when a bit was heard; frame only when one was read.
+function trace(L, y, sampleRate) {
+  const d = L.newDecoder(sampleRate), events = [], frames = [];
+  for (let i = 0; i < y.length; i++) {
+    const before = { last: d.last, count: d.count, bit: d.bit, half: d.half, fresh: d.fresh };
+    const tc = L.decodeSample(d, y[i]);
+    const sign = y[i] >= 0 ? 1 : -1;
+    if (before.last === 0 || sign === before.last) continue;   // no flip
+    const pulse = before.count + 1;
+    let kind;
+    if (before.bit === 0) kind = 'first';
+    else if (pulse > before.bit * 1.5) kind = 'reset';
+    else if (pulse < before.bit * 0.75) kind = before.half === 0 ? 'half' : 'one';
+    else kind = 'zero';
+    const ev = { i, pulse, before: before.bit, after: d.bit, kind, bit: kind === 'one' ? 1 : kind === 'zero' ? 0 : null };
+    if (ev.bit !== null) { ev.fresh = d.fresh; ev.register = d.bits.slice(); ev.sync = isSync(L, d.bits); }
+    if (tc) {
+      ev.frame = { at: i, text: L.text(tc), now: L.text(tc.now), rate: tc.rate, drop: tc.drop, tc: { h: tc.h, m: tc.m, s: tc.s, f: tc.f, drop: tc.drop } };
+      ev.frame.zeros = d.bits.filter((b) => b === 0).length;
+      frames.push(ev.frame);
+    }
+    events.push(ev);
+  }
+  return { events, frames };
+}
+
+function isSync(L, bits) {
+  for (let i = 0; i < 16; i++) if (bits[64 + i] !== L.SYNC[i]) return false;
+  return true;
+}
+
+// The room's two checks over the frames the reader named, as the careful reader makes them: a frame is
+// passed on only when its 0s are even and it is the one after the frame before. "run" is how many
+// checked frames have come in a row, which is what a desk should count (tuning ledger, item 6).
+function checkFrames(L, frames) {
+  let prev = null, run = 0;
+  return frames.map((f) => {
+    const even = f.zeros % 2 === 0;
+    const follows = !!(even && prev && prev.drop === f.tc.drop && [24, 25, 30].some((n) => L.text(L.nextFrame(prev, n, f.tc.drop)) === f.text));
+    prev = even ? f.tc : null;
+    run = follows ? run + 1 : 0;
+    return Object.assign({}, f, { even, follows, passed: follows, run });
+  });
+}
+
+// One call for the page: send, read, check.
+function readStop(L, o) {
+  const sent = sendRun(L, o);
+  const t = trace(L, sent.y, o.sampleRate);
+  return { y: sent.y, starts: sent.starts, rate: sent.rate, events: t.events, frames: checkFrames(L, t.frames) };
+}
+
+if (typeof module === 'object' && module.exports) module.exports = { sendRun, trace, isSync, checkFrames, readStop };
+</script>
+<script>
+(function () {
+  const L = self.Ltc;
+  const R = { sendRun, trace, isSync, checkFrames, readStop };
+  const SR = 48000;
+  const F0 = L.toFrames(L.parse('01:00:00:00'), L.RATES['30']);
+  const $ = (id) => document.getElementById(id);
+  const MONO = '11px ui-monospace, Menlo, monospace';
+  const KIND = { first: '#e8b84a', reset: '#ff6b6b', half: '#7fb8ff', one: '#7fb8ff', zero: '#c8c8d8' };
+  const SAY = { first: 'the first pulse: taken for a whole bit, to start', reset: 'over 1½ bits: the measure was wrong, start again from this one',
+    half: 'short: half a 1, waiting for the other half', one: 'short again: a 1', zero: 'long: a 0' };
+  let ctx = null, src = null;
+
+  function play(o, label) {
+    hush();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const r = R.sendRun(L, Object.assign({ sampleRate: ctx.sampleRate, rate: '30', startFrame: F0 }, o));
+    const buf = ctx.createBuffer(1, r.y.length, ctx.sampleRate); buf.copyToChannel(r.y, 0);
+    src = ctx.createBufferSource(); src.buffer = buf; src.loop = !!o.loop;
+    const g = ctx.createGain(); g.gain.value = 0.08;
+    src.connect(g).connect(ctx.destination); src.start();
+    $('playing').textContent = 'playing: ' + label;
+  }
+  function hush() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } $('playing').textContent = ''; }
+  $('hush').onclick = hush;
+
+  function canvas(h) { const c = document.createElement('canvas'); c.height = h; c.style.height = h + 'px'; return c; }
+  function fit(c) { const w = c.clientWidth || 1000; const dpr = window.devicePixelRatio || 1; c.width = w * dpr; c.height = parseInt(c.style.height) * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); return { g, w, h: parseInt(c.style.height) }; }
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
+
+  // The wave from sample a to b, with every flip in that stretch marked and the pulse it ended labelled.
+  function drawPulses(c, r, a, b, o) {
+    o = o || {};
+    const { g, w, h } = fit(c);
+    const top = 44, bot = h - 18, mid = (top + bot) / 2, amp = (bot - top) / 2 * 0.8, X = (i) => ((i - a) / (b - a)) * w;
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    if (o.hi) { g.fillStyle = 'rgba(232,184,74,.10)'; g.fillRect(X(o.hi[0]), top - 6, X(o.hi[1]) - X(o.hi[0]), bot - top + 12); }
+    g.strokeStyle = '#e8b84a'; g.lineWidth = 1.5; g.beginPath();
+    for (let i = a; i < b; i++) { const v = mid - r.y[i] * amp; i === a ? g.moveTo(X(i), v) : g.lineTo(X(i), v); g.lineTo(X(i + 1), v); }
+    g.stroke();
+    g.font = MONO; g.textAlign = 'center';
+    let prev = a;
+    for (const e of r.events) {
+      if (e.i < a) { prev = e.i; continue; }
+      if (e.i > b) break;
+      g.strokeStyle = KIND[e.kind]; g.globalAlpha = .55; g.beginPath(); g.moveTo(X(e.i), top - 4); g.lineTo(X(e.i), bot + 4); g.stroke(); g.globalAlpha = 1;
+      const xm = (X(Math.max(prev, a)) + X(e.i)) / 2;
+      g.fillStyle = KIND[e.kind]; g.fillText(String(e.pulse), xm, top - 12);
+      if (e.bit !== null) { g.fillStyle = e.bit ? '#7fb8ff' : '#c8c8d8'; g.fillText(String(e.bit), X(e.i) - 6, bot + 14); }
+      prev = e.i;
+    }
+    g.textAlign = 'left'; g.fillStyle = '#8a8aa0'; g.fillText('above: each pulse in samples · below: the bit it finished', 6, 12);
+  }
+
+  const state = { start: 'edge', scenario: 'one', need: 2 };
+  const START = { edge: { startPhase: 0, say: 'on the frame\'s first edge' }, one: { startPhase: 48.5, say: 'in the middle of a 1' }, late: { startPhase: 30.3, say: 'partway into a frame' } };
+  function startPicker(host, redraw, keys) {
+    if (!keys.includes(state.start)) state.start = keys[0];
+    const row = el('div', 'row');
+    row.innerHTML = '<span class="key">the sound begins</span>' + keys.map((k) => '<button data-k="' + k + '"' + (state.start === k ? ' class="on"' : '') + '>' + START[k].say + '</button>').join('');
+    row.querySelectorAll('button').forEach((b) => (b.onclick = () => { state.start = b.dataset.k; row.querySelectorAll('button').forEach((x) => (x.className = x === b ? 'on' : '')); redraw(); }));
+    host.appendChild(row);
+  }
+  const run = (frames, extra) => R.readStop(L, Object.assign({ sampleRate: SR, rate: '30', startFrame: F0, frames, startPhase: START[state.start].startPhase }, extra));
+
+  const STEPS = [
+    { name: 'crossings', build: stepCrossings },
+    { name: 'short and long', build: stepShortLong },
+    { name: 'the register', build: stepRegister },
+    { name: 'a frame late', build: stepLate },
+    { name: 'wrong, and checked', build: stepChecked },
+  ];
+  let cur = 0;
+  function nav() { $('nav').innerHTML = ''; STEPS.forEach((s, i) => { const b = el('button', i === cur ? 'on' : '', (i + 1) + ' · ' + s.name); b.onclick = () => go(i); $('nav').appendChild(b); }); }
+  function go(i) { hush(); cur = i; nav(); const host = $('step'); host.innerHTML = ''; STEPS[i].build(host); }
+
+  function stepCrossings(host) {
+    host.innerHTML = '<div class="eyebrow">step 1 · crossings</div><h2>A reader hears only when the wave crosses zero.</h2>' +
+      '<p class="say">It is told no rate. It counts samples, and every time the wave changes side it writes down how many samples the last pulse lasted, then starts counting again. That number is all it gets. This is 01:00:00:17, whose first bits are 1, 1, 1, 0. At 30 fps and 48 kHz a 0 is one pulse of 20 samples and a 1 is two of 10. The very first pulse it can\'t judge, so it takes it for a whole bit, to have something to measure the next one by. Here that goes wrong, and you can watch it: the first pulse is half a 1, so the reader hears the halves after it as 0s, until the first real 0, twice as long, tells it the measure was wrong (red). It starts again from there, and nothing it heard before counts.</p>';
+    const c = canvas(180); host.appendChild(c);
+    const redraw = () => { const r = run(2, { startFrame: F0 + 17 }); drawPulses(c, r, 0, 520); };
+    startPicker(host, redraw, ['edge', 'one']);
+    const row = el('div', 'row');
+    row.innerHTML = '<button id="pfull">hear a second of it</button><button id="pslow">hear it sixteen times slower</button><span class="key">slowed down, the 0s and 1s come apart: a low tone and its octave, taking turns</span>';
+    host.appendChild(row);
+    $('pfull').onclick = () => play({ frames: 30, startPhase: START[state.start].startPhase }, 'one second at 30 fps');
+    $('pslow').onclick = () => play({ frames: 4, speed: 1 / 16, startPhase: START[state.start].startPhase }, 'four frames at 1/16 speed: 75 to 150 Hz');
+    requestAnimationFrame(redraw);
+  }
+
+  function stepShortLong(host) {
+    host.innerHTML = '<div class="eyebrow">step 2 · short and long</div><h2>Short is half a 1. Long is a 0. Long against what?</h2>' +
+      '<p class="say">Against its own running measure of one bit, the gold line. A pulse under three quarters of it is short; two shorts make a 1. A pulse up to one and a half is long: a 0. Anything longer means the measure was wrong, and the reader starts it again from that pulse. Every bit it hears moves the measure a quarter of the way toward what it just heard, so the same reader follows a tape running fast or slow. Begin the sound in the middle of a 1 and watch: its first pulse is a half, so the measure starts at 11, and the next whole bit, at 20, throws it out.</p>';
+    const c = canvas(240); host.appendChild(c);
+    const tbl = el('table'); host.appendChild(tbl);
+    const redraw = () => {
+      const r = run(3), ev = r.events, n = Math.min(ev.length, 120);
+      const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+      const top = 16, bot = h - 22, Y = (v) => bot - (v / 34) * (bot - top), X = (k) => 30 + (k / (n - 1)) * (w - 40);
+      g.font = MONO; g.fillStyle = '#8a8aa0'; g.textAlign = 'right';
+      for (const v of [10, 20, 30]) { g.fillText(String(v), 24, Y(v) + 4); g.strokeStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.moveTo(30, Y(v)); g.lineTo(w, Y(v)); g.stroke(); }
+      // the band where a pulse counts as long: 0.75 to 1.5 of the measure
+      g.fillStyle = 'rgba(200,200,216,.06)'; g.beginPath();
+      for (let k = 0; k < n; k++) g.lineTo(X(k), Y(ev[k].before * 1.5 || 0));
+      for (let k = n - 1; k >= 0; k--) g.lineTo(X(k), Y(ev[k].before * 0.75 || 0));
+      g.fill();
+      g.strokeStyle = '#e8b84a'; g.lineWidth = 1.5; g.beginPath();
+      for (let k = 0; k < n; k++) { k ? g.lineTo(X(k), Y(ev[k].after)) : g.moveTo(X(k), Y(ev[k].after)); }
+      g.stroke();
+      for (let k = 0; k < n; k++) { g.fillStyle = KIND[ev[k].kind]; g.beginPath(); g.arc(X(k), Y(ev[k].pulse), ev[k].kind === 'reset' || ev[k].kind === 'first' ? 4.5 : 2.6, 0, 7); g.fill(); }
+      g.textAlign = 'left'; g.fillStyle = '#8a8aa0';
+      g.fillText('each dot a pulse, in samples · gold: the measure of a bit · grey band: what counts as long · the first ' + n + ' pulses', 34, h - 6);
+      const counts = {}; ev.slice(0, n).forEach((e) => (counts[e.kind] = (counts[e.kind] || 0) + 1));
+      tbl.innerHTML = '<tr><th></th><th>what the reader took it for</th><th>pulses</th></tr>' +
+        ['first', 'reset', 'half', 'one', 'zero'].filter((k) => counts[k]).map((k) => '<tr><td style="color:' + KIND[k] + '">●</td><td>' + SAY[k] + '</td><td>' + counts[k] + '</td></tr>').join('') +
+        '<tr><td></td><td class="dim">the first six pulses, as measure before → after</td><td class="dim">' + ev.slice(0, 6).map((e) => e.pulse + ' (' + e.before.toFixed(1) + '→' + e.after.toFixed(1) + ')').join(' · ') + '</td></tr>';
+    };
+    startPicker(host, redraw, ['edge', 'one']);
+    requestAnimationFrame(redraw);
+  }
+
+  function stepRegister(host) {
+    host.innerHTML = '<div class="eyebrow">step 3 · the register</div><h2>Eighty bits in a row, and a window on the last sixteen.</h2>' +
+      '<p class="say">Each bit heard is pushed in at the right and the oldest falls off the left. After every bit the reader asks one question: are the newest sixteen the sync word, 0011 1111 1111 1101? Twelve 1s in a row happen nowhere else in a frame, so when the answer is yes, the sixty-four bits before them are a whole frame, and it reads their digits. Walk it bit by bit. Watch the first sync word arrive with only 79 bits heard since the reader began: it will not read half a frame, so it waits for the next.</p>';
+    const reg = el('div', 'reg'); host.appendChild(reg);
+    const st = el('div', 'stats'); host.appendChild(st);
+    const c = canvas(150); host.appendChild(c);
+    const row = el('div', 'row');
+    row.innerHTML = '<button id="back">◀ a bit</button><input type="range" id="pos" min="0" value="0"><button id="fwd">a bit ▶</button><button id="tosync">to the next sync word ▶▶</button>';
+    host.insertBefore(row, reg);
+    const r = R.readStop(L, { sampleRate: SR, rate: '30', startFrame: F0, frames: 3 });
+    const heard = r.events.filter((e) => e.bit !== null);
+    const pos = $('pos'); pos.max = heard.length - 1; pos.value = 0;
+    const show = (k) => {
+      k = Math.max(0, Math.min(heard.length - 1, k)); pos.value = k;
+      const e = heard[k], fresh = Math.min(80, e.fresh);
+      reg.innerHTML = '';
+      e.register.forEach((b, i) => {
+        let cls = 'cell' + (b ? ' b1' : '') + (i < 80 - fresh ? ' stale' : '') + (i === 79 ? ' newest' : '');
+        if (i >= 64) cls += e.sync ? ' hit' : (b === L.SYNC[i - 64] ? ' sw' : ' miss');
+        const d = el('div', cls, String(b)); d.title = i >= 64 ? 'sync word wants ' + L.SYNC[i - 64] : ''; reg.appendChild(d);
+      });
+      const said = e.frame ? '<b class="ok">' + e.frame.text + '</b>' : e.sync ? '<b class="bad">a sync word, but only ' + e.fresh + ' bits heard</b>' : '<b class="dim">—</b>';
+      st.innerHTML = '<div><span>bit heard</span><b>' + e.bit + ' · ' + (k + 1) + ' of ' + heard.length + '</b></div>' +
+        '<div><span>bits heard since the measure began</span><b>' + e.fresh + '</b></div>' +
+        '<div><span>the measure of a bit</span><b>' + e.after.toFixed(2) + ' samples</b></div>' +
+        '<div><span>the reader names</span>' + said + '</div>';
+      const a = Math.max(0, e.i - 360), b = Math.min(r.y.length, a + 520);
+      drawPulses(c, r, a, b, { hi: [Math.max(a, e.i - Math.round(e.after * 16)), e.i] });
+    };
+    pos.oninput = () => show(Number(pos.value));
+    $('back').onclick = () => show(Number(pos.value) - 1);
+    $('fwd').onclick = () => show(Number(pos.value) + 1);
+    $('tosync').onclick = () => { let k = Number(pos.value) + 1; while (k < heard.length - 1 && !heard[k].sync) k++; show(k); };
+    host.appendChild(el('p', 'key', 'Faded cells were in the register before the measure began, and the reader does not trust them. Gold-edged: the window, where a bit matches the sync word; red: where it does not; green: all sixteen match. Below, the wave around this bit, the window\'s sixteen bits shaded.'));
+    requestAnimationFrame(() => show(0));
+  }
+
+  function stepLate(host) {
+    host.innerHTML = '<div class="eyebrow">step 4 · a frame late</div><h2>The number belongs to the frame\'s start. The reader has it at the frame\'s end.</h2>' +
+      '<p class="say">The sync word is the frame\'s last sixteen bits, so a reader can name a frame only once it is over. By then the next frame has begun: the time it read is one frame old, and the time now is the one after. A reader that shows the present adds one. And it names nothing at all until it has heard one whole frame from its first bit, so the first frame of any sound is never read.</p>';
+    const c = canvas(150); host.appendChild(c);
+    const tbl = el('table'); host.appendChild(tbl);
+    const redraw = () => {
+      const r = run(5), frameLen = SR / 30;
+      const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+      const X = (i) => 10 + (i / r.y.length) * (w - 20);
+      g.font = MONO; g.textAlign = 'center';
+      r.starts.forEach((s, k) => {
+        const a = s.i, b = k + 1 < r.starts.length ? r.starts[k + 1].i : r.y.length;
+        g.fillStyle = 'rgba(232,184,74,.10)'; g.fillRect(X(a) + 1, 24, X(b) - X(a) - 2, 34);
+        g.fillStyle = '#e8b84a'; g.fillText(L.text(L.fromFrames(s.frame, L.RATES['30'])), (X(a) + X(b)) / 2, 46);
+      });
+      r.frames.forEach((f) => {
+        g.strokeStyle = '#7fd19b'; g.beginPath(); g.moveTo(X(f.at), 60); g.lineTo(X(f.at), 96); g.stroke();
+        g.fillStyle = '#7fd19b'; g.fillText('reads ' + f.text, X(f.at), 112); g.fillStyle = '#c8c8d8'; g.fillText('now ' + f.now, X(f.at), 128);
+      });
+      g.textAlign = 'left'; g.fillStyle = '#8a8aa0'; g.fillText('sent, one block a frame', 10, 16); g.fillText('the reader, at the sample it named each', 10, h - 6);
+      tbl.innerHTML = '<tr><th>the reader names</th><th>at</th><th>that frame began</th><th>so the time now is</th></tr>' +
+        r.frames.map((f) => { const began = r.starts.find((s) => L.text(L.fromFrames(s.frame, L.RATES['30'])) === f.text); return '<tr><td>' + f.text + '</td><td>' + (f.at / SR * 1000).toFixed(1) + ' ms</td><td>' + (began ? (began.i / SR * 1000).toFixed(1) + ' ms' : '—') + '</td><td class="ok">' + f.now + '</td></tr>'; }).join('') +
+        '<tr><td class="dim" colspan="4">sound began at 0 ms, ' + START[state.start].say + '; the first name came ' + (r.frames[0].at / SR * 1000).toFixed(1) + ' ms later. A frame is ' + (frameLen / SR * 1000).toFixed(1) + ' ms.</td></tr>';
+    };
+    startPicker(host, redraw, ['edge', 'late']);
+    requestAnimationFrame(redraw);
+  }
+
+  // The damaged runs: GoButton's encoder, with bits flipped in a frame or two as it starts them.
+  const SCEN = {
+    one: { label: 'one bit flipped', say: 'Frame 05 loses one bit in its frame digits and reads as 07. Its 0s are odd now, and the first check throws it out.',
+      tamper: (n, b) => { if (n === F0 + 5) b[1] ^= 1; } },
+    two: { label: 'two bits, 0s still even', say: 'Frame 05 loses two bits, one each way, so its 0s stay even. It reads as 03 and passes the first check; it does not follow 04, and the second check throws it out.',
+      tamper: (n, b) => { if (n === F0 + 5) { b[1] ^= 1; b[2] ^= 1; } } },
+    both: { label: 'two frames wrong in a row', say: 'Frame 05 reads as 03, as before, and is thrown out. Then frame 06 is damaged too, into 04, with its 0s kept even. 04 follows 03, so it passes both checks, wrong. Two free checks are not proof. What catches it is counting: it is the first checked frame in a row, and a desk that waits for two never takes it.',
+      tamper: (n, b) => { if (n === F0 + 5) { b[1] ^= 1; b[2] ^= 1; } if (n === F0 + 6) { b[1] ^= 1; b[4] ^= 1; } } },
+  };
+  function stepChecked(host) {
+    host.innerHTML = '<div class="eyebrow">step 5 · wrong, and checked</div><h2>LTC has no checksum. It has two checks a reader can make for free.</h2>' +
+      '<p class="say">A burst of noise can flip a bit, and the reader cannot know: it finds the sync word and reads whatever digits are in front of it. GoButton\'s reader names every frame it finds. But the polarity bit keeps every frame\'s 0s even, and every frame should be the one after the frame before. Ask both, and count how many checked frames have come in a row.</p>';
+    const row = el('div', 'row');
+    row.innerHTML = Object.keys(SCEN).map((k) => '<button data-k="' + k + '"' + (state.scenario === k ? ' class="on"' : '') + '>' + SCEN[k].label + '</button>').join('') +
+      '<label>a desk trusts after <select id="need"><option>1</option><option>2</option><option>3</option></select> checked in a row</label><button id="ph">hear it</button>';
+    host.appendChild(row);
+    const say = el('p', 'say'); host.appendChild(say);
+    const tbl = el('table'); host.appendChild(tbl);
+    const st = el('div', 'stats'); host.appendChild(st);
+    const redraw = () => {
+      const S = SCEN[state.scenario];
+      const r = R.readStop(L, { sampleRate: SR, rate: '30', startFrame: F0, frames: 10, tamper: S.tamper });
+      say.textContent = S.say;
+      let wrongNamed = 0, wrongPassed = 0, wrongTrusted = 0;
+      tbl.innerHTML = '<tr><th>frame sent</th><th>GoButton\'s reader names</th><th>0s</th><th>follows the last?</th><th>checked in a row</th><th>the desk</th></tr>' +
+        r.frames.map((f) => {
+          const sentAt = r.starts.filter((s) => s.i < f.at).pop();
+          const sent = L.text(L.fromFrames(sentAt.frame, L.RATES['30']));
+          const wrong = sent !== f.text, trusted = f.passed && f.run >= state.need;
+          if (wrong) { wrongNamed++; if (f.passed) wrongPassed++; if (trusted) wrongTrusted++; }
+          return '<tr' + (wrong ? ' class="wrong"' : '') + '><td>' + sent + '</td><td class="' + (wrong ? 'bad' : '') + '">' + f.text + '</td><td class="' + (f.even ? '' : 'bad') + '">' + f.zeros + (f.even ? ' even' : ' odd') + '</td><td class="' + (f.follows ? 'ok' : 'dim') + '">' + (!f.even ? '—' : f.follows ? 'yes' : 'no') + '</td><td>' + f.run + '</td><td class="' + (trusted ? (wrong ? 'bad' : 'ok') : 'dim') + '">' + (trusted ? 'takes it' : 'waits') + '</td></tr>';
+        }).join('');
+      st.innerHTML = '<div><span>wrong times GoButton\'s reader names</span><b class="bad">' + wrongNamed + '</b></div>' +
+        '<div><span>wrong times past both checks</span><b class="' + (wrongPassed ? 'bad' : 'ok') + '">' + wrongPassed + '</b></div>' +
+        '<div><span>wrong times the desk takes</span><b class="' + (wrongTrusted ? 'bad' : 'ok') + '">' + wrongTrusted + '</b></div>';
+    };
+    row.querySelectorAll('button[data-k]').forEach((b) => (b.onclick = () => { state.scenario = b.dataset.k; row.querySelectorAll('button[data-k]').forEach((x) => (x.className = x === b ? 'on' : '')); redraw(); }));
+    $('need').value = String(state.need);
+    $('need').onchange = (e) => { state.need = Number(e.target.value); redraw(); };
+    $('ph').onclick = () => play({ frames: 10, tamper: SCEN[state.scenario].tamper, loop: true }, SCEN[state.scenario].label + ', looped (one damaged frame sounds like nothing at all, which is the point)');
+    host.appendChild(el('p', 'key', 'The checks are the careful reader\'s (hostile/careful-reader.mjs): run through the 26 hostile files with them, it read no wrong frame. A frame thrown out costs the good frame after it too, because the next one has nothing checked to follow.'));
+    requestAnimationFrame(redraw);
+  }
+
+  go(0);
+})();
+</script>
+</body>
+</html>
