@@ -1,0 +1,914 @@
+<!doctype html>
+<!--
+  the teaching room · Wave — the biphase signal drawn and heard (workshop draft, not yet a face)
+  built by make.mjs from this file, wave-core.js and the rich face's ltc.js (inlined whole)
+  sound: nothing plays until a play button is clicked; the AudioContext is made on that click.
+    Changing step, or Hush, stops it.
+  check: Projects/SMPTE LTC/room/check.mjs runs the same core in Node and pins every number the words claim.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="">
+<title>SMPTE LTC · the teaching room · Wave</title>
+<style>
+  :root { color-scheme: dark; --bg0: #0a0a0f; --e1: #12121a; --e2: #1a1a28; --f1: #e8e8f0; --f2: #c8c8d8; --f3: #8a8aa0; --f4: #4a4a5a;
+    --ac: #e8b84a; --line: #4a4a5e; --one: #7fb8ff; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  body { margin: 0; background: var(--bg0); color: var(--f1); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .lede { color: var(--f2); margin: 0 0 12px; max-width: 780px; }
+  .eyebrow { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--f3); margin: 14px 0 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 13px var(--mono); color: var(--f1); background: var(--e2); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: rgba(232,184,74,.55); }
+  button.on { background: rgba(232,184,74,.12); border-color: var(--ac); color: var(--ac); }
+  .say { color: var(--f2); max-width: 820px; margin: 8px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  label { font: 12px var(--mono); color: var(--f3); display: inline-flex; gap: 6px; align-items: center; }
+  select { font: 12px var(--mono); background: var(--e1); color: var(--f1); border: 1px solid var(--line); border-radius: 2px; padding: 3px 4px; }
+  canvas { width: 100%; display: block; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .bits { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin: 6px 0; }
+  .bit { font: 11px var(--mono); text-align: center; padding: 3px 0; background: var(--e1); border: 1px solid rgba(255,255,255,.06); cursor: pointer; user-select: none; }
+  .bit.b1 { color: var(--one); } .bit.sync { border-color: rgba(232,184,74,.35); }
+  .bit.pol { border-color: #7fd19b; } .bit.flipped { background: rgba(255,107,107,.18); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; font: 13px var(--mono); margin: 8px 0; }
+  .stats b { display: block; font-size: 20px; font-weight: 400; color: var(--ac); }
+  .stats span { color: var(--f3); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .key { font: 11px var(--mono); color: var(--f3); }
+  .ok { color: #7fd19b; } .bad { color: #ff6b6b; }
+  .note { color: var(--f3); font-size: 13px; margin-top: 12px; max-width: 820px; }
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  th { color: var(--f3); font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wave</h1>
+  <p class="lede">The third stop in the teaching room. Count gave a frame its number, Bits laid that number out as eighty bits; here the bits become a sound. Five steps, each complete on its own. Nothing plays until you click; every wave here is made by GoButton's own encoder and read back by GoButton's own reader, told nothing.</p>
+  <nav id="nav"></nav>
+  <section id="step"></section>
+  <div class="row"><button id="hush">Hush</button><span class="key" id="playing"></span></div>
+  <p class="note">The numbers are measured, not written in: the wave is counted for its flips, and the reader's words are what it said. At 48 kHz the 30 fps pitches come out a hair under 1200 and 2400 because the count starts on a sample, not on an edge.</p>
+</main>
+<script>// ======================================================================
+// title: SMPTE LTC — rich — ltc.js
+// born: 2026-11-04
+// links: [[SMPTE LTC]] connects-to · rich-face-engine · loaded by the pieces in [[SMPTE LTC — rich.json]]
+// forward_vector: I am GoButton's tested LTC specification, copied whole so the teaching room runs
+//   the same code the show runs: counting with drop-frame, the 80 bits, the encoder and the decoder.
+//   I change only when the original does, and then I am copied again, never edited here.
+// source: GoButton Local/v2/device/ltc.js at commit b169078 (2026-10-06),
+//   sha256 40efd97cafc3a34f85196440ae9e457083a0eef9c4019ee2837bbefb2c38f7cc. Everything below the
+//   line of dashes is that file, byte for byte; "SMPTE LTC — rich — checks.mjs" holds it to that.
+// ----------------------------------------------------------------------
+// ======================================================================
+// ltc.js: LTC (SMPTE timecode as audio), in plain JavaScript
+// ======================================================================
+// THIS FILE GOES INTO MAX, in the device's folder: the timecode device's
+// scripts (timecode.js, timecodebuild.js, timecodecore.js) load it.
+//
+// It is also the SPECIFICATION and the TEST for the timecode device's two
+// gen~ codeboxes (v2/timecode/ltc-encoder.genexpr and ltc-decoder.genexpr).
+// gen~ code can't be run outside Max, so every algorithm is written here
+// first, tested in Node (tests/v2-ltc-tests.js), and the codebox then
+// follows it line for line. It is pure: no Max, Node or browser features.
+// v2/timecode/LTC-NOTES.md explains LTC in one page.
+//
+// The encoder and the decoder are written the way gen~ works: a few numbers
+// of state, and one small function called once for every sample. That is on
+// purpose, so the codebox can be compared with them a line at a time.
+//
+// CONTENTS
+//   1. RATES            the six standard frame rates
+//   2. COUNTING         a timecode ↔ a frame number, with drop-frame
+//   3. THE FRAME        one timecode as 80 bits
+//   4. THE ENCODER      frame numbers in, audio samples out, at any sample rate
+//   5. THE DECODER      audio samples in, timecodes out, with no rate setting
+//   6. CLIPS            the TIMECODE track: which timecode a place in the set has
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Ltc = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ====================================================================
+  // 1. RATES
+  // ====================================================================
+  // fps    real frames a second (the two "fractional" rates run 0.1% slow)
+  // count  how many frame numbers a second has: 0 to count - 1
+  // drop   drop-frame counting (only ever with 29.97)
+  const RATES = {
+    '23.976': { fps: 24000 / 1001, count: 24, drop: false },
+    '24': { fps: 24, count: 24, drop: false },
+    '25': { fps: 25, count: 25, drop: false },
+    '29.97': { fps: 30000 / 1001, count: 30, drop: false },
+    '29.97 drop': { fps: 30000 / 1001, count: 30, drop: true },
+    '30': { fps: 30, count: 30, drop: false },
+  };
+
+  // ====================================================================
+  // 2. COUNTING
+  // ====================================================================
+  // A timecode is { h, m, s, f }. A frame number counts frames from
+  // 00:00:00:00. Without drop-frame that is simple arithmetic.
+  //
+  // DROP-FRAME drops no pictures: it skips the frame NUMBERS 00 and 01 at
+  // the start of every minute, except every tenth minute, so a count that
+  // really runs at 29.97 stays with the clock on the wall. So a minute has
+  // 1798 frame numbers, a tenth minute has 1800, and ten minutes have 17982.
+  const DROP_MINUTE = 1798;
+  const DROP_TEN_MINUTES = 17982;
+
+  function toFrames(tc, rate) {
+    const minutes = tc.h * 60 + tc.m;
+    const plain = (minutes * 60 + tc.s) * rate.count + tc.f;
+    if (!rate.drop) return plain;
+    // Two numbers are skipped for every minute so far, but not for the tenth ones.
+    return plain - 2 * (minutes - Math.floor(minutes / 10));
+  }
+
+  function fromFrames(n, rate) {
+    const day = rate.drop ? 24 * 6 * DROP_TEN_MINUTES : 24 * 3600 * rate.count;
+    n = ((Math.floor(n) % day) + day) % day;   // timecode runs round the clock: after 23:59:59:29 comes 00:00:00:00
+    if (rate.drop) {
+      // Put back the numbers that were skipped, then it is plain arithmetic.
+      const tens = Math.floor(n / DROP_TEN_MINUTES);
+      const rest = n % DROP_TEN_MINUTES;
+      // The first minute of each ten has all 1800 numbers; the other nine have 1798.
+      const minutesIn = rest < 1800 ? 0 : 1 + Math.floor((rest - 1800) / DROP_MINUTE);
+      n += 2 * (tens * 9 + minutesIn);
+    }
+    const f = n % rate.count;
+    const seconds = Math.floor(n / rate.count);
+    return { h: Math.floor(seconds / 3600), m: Math.floor(seconds / 60) % 60, s: seconds % 60, f };
+  }
+
+  // "01:02:03:04" → { h, m, s, f }, or null when it is not a timecode. A ;
+  // or a . before the frames is accepted too (drop-frame is often written so).
+  function parse(text) {
+    const m = String(text).trim().match(/^(\d{1,2}):(\d{2}):(\d{2})[:;.](\d{2})$/);
+    if (!m) return null;
+    const tc = { h: Number(m[1]), m: Number(m[2]), s: Number(m[3]), f: Number(m[4]) };
+    if (tc.h > 23 || tc.m > 59 || tc.s > 59 || tc.f > 29) return null;
+    return tc;
+  }
+
+  function text(tc) {
+    const two = (n) => (n < 10 ? '0' : '') + n;
+    return two(tc.h) + ':' + two(tc.m) + ':' + two(tc.s) + ':' + two(tc.f);
+  }
+
+  // ====================================================================
+  // 3. THE FRAME
+  // ====================================================================
+  // One timecode as the 80 bits LTC sends, bit 0 first. Each number is sent
+  // as two decimal digits, each digit in binary, smallest bit first.
+  const SYNC = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1];   // bits 64 to 79, the same in every frame
+
+  // Where each digit goes: [first bit, how many bits].
+  const DIGITS = {
+    frameUnits: [0, 4], frameTens: [8, 2],
+    secondUnits: [16, 4], secondTens: [24, 3],
+    minuteUnits: [32, 4], minuteTens: [40, 3],
+    hourUnits: [48, 4], hourTens: [56, 2],
+  };
+  const DROP_BIT = 10;
+
+  function frameBits(tc, rate) {
+    const bits = new Array(80).fill(0);
+    const put = (place, digit) => {
+      for (let i = 0; i < place[1]; i++) bits[place[0] + i] = (digit >> i) & 1;
+    };
+    put(DIGITS.frameUnits, tc.f % 10); put(DIGITS.frameTens, Math.floor(tc.f / 10));
+    put(DIGITS.secondUnits, tc.s % 10); put(DIGITS.secondTens, Math.floor(tc.s / 10));
+    put(DIGITS.minuteUnits, tc.m % 10); put(DIGITS.minuteTens, Math.floor(tc.m / 10));
+    put(DIGITS.hourUnits, tc.h % 10); put(DIGITS.hourTens, Math.floor(tc.h / 10));
+    if (rate.drop) bits[DROP_BIT] = 1;
+    for (let i = 0; i < 16; i++) bits[64 + i] = SYNC[i];
+    // The polarity bit makes the number of 0 bits in the frame even, so the
+    // wave points the same way at every sync word. It is bit 59 at 25
+    // frames, bit 27 at every other rate.
+    let zeros = 0;
+    for (const b of bits) if (b === 0) zeros++;
+    if (zeros % 2 === 1) bits[rate.count === 25 ? 59 : 27] = 1;
+    return bits;
+  }
+
+  // The 80 bits back into a timecode (bits 27, 43, 58 and 59 are ignored).
+  function readBits(bits) {
+    const get = (place) => {
+      let digit = 0;
+      for (let i = 0; i < place[1]; i++) digit += bits[place[0] + i] << i;
+      return digit;
+    };
+    return {
+      h: get(DIGITS.hourTens) * 10 + get(DIGITS.hourUnits),
+      m: get(DIGITS.minuteTens) * 10 + get(DIGITS.minuteUnits),
+      s: get(DIGITS.secondTens) * 10 + get(DIGITS.secondUnits),
+      f: get(DIGITS.frameTens) * 10 + get(DIGITS.frameUnits),
+      drop: bits[DROP_BIT] === 1,
+    };
+  }
+
+  // ====================================================================
+  // 4. THE ENCODER
+  // ====================================================================
+  // Bi-phase mark: the level flips at the start of every bit, and a 1 flips
+  // again in its middle. The encoder keeps a PHASE that runs from 0 to 80
+  // through the frame (the whole number is the bit, the fraction is how far
+  // into it), moved on by 80 x fps / sample rate each sample. That works at
+  // any frame rate and any sample rate, whole number of samples per bit or
+  // not (29.97 at 48 kHz is 20.02).
+  //
+  // THE ENCODER COUNTS BY ITSELF, sample for sample, so timecode runs as
+  // evenly as the sound card's clock. JavaScript never says "be at this
+  // frame NOW" while the show plays: a message from JavaScript arrives some
+  // milliseconds late, a different number each time, and a frame at 30 a
+  // second is only 33 ms long. Three things from outside steer it instead:
+  //
+  //   NUDGE  move the count BY so many frames (the hack's lesson: move BY,
+  //          not TO). JavaScript reads where the playhead is and where the
+  //          encoder is in the same moment, and sends the difference. The
+  //          difference is right whenever it arrives.
+  //   FROM, TO   the encoder only SOUNDS from one place in the count up to
+  //          another: a clip's own first frame and its end. So a clip starts
+  //          and ends exactly on its frame, to the sample, with JavaScript
+  //          only having to say so in good time.
+  //   SET    be at this frame now. Only used while Live is stopped (the
+  //          three seconds of timecode up to the playhead), when there is no
+  //          music to be in time with.
+  //
+  // It is silent below 00:00:00:00, whatever it is told (Loudon, 2026-10-05:
+  // "never jump to hour 23"): a count that would be negative is not sent as
+  // 23:59:59, which a lighting desk would take for the end of the day.
+  //
+  // The state (the codebox keeps the same numbers):
+  //   frame   the frame number being sent (may be negative: then it is silent)
+  //   phase   0 to 80: where in the frame the next sample is
+  //   level   +1 or -1
+  //   bits    the 80 bits of that frame
+  //   run     true = send; false = silence (it goes on counting)
+  //   from    { frame, phase }: silent before this place in the count
+  //   to      { frame, phase }: silent from this place on
+  //   speed   1 normally; the tests run it a little fast or slow
+  const TINY = 1e-9;
+  const FOREVER = 100000000;   // a frame number no day reaches: "no end"
+  function newEncoder(rate, sampleRate, startFrame, startPhase) {
+    const e = { rate, sampleRate, frame: startFrame || 0, phase: startPhase || 0, level: 1, speed: 1, bits: null,
+      run: true, from: { frame: 0, phase: 0 }, to: { frame: FOREVER, phase: 0 } };
+    e.bits = frameBits(fromFrames(e.frame, rate), rate);
+    return e;
+  }
+
+  // set: be at this frame now. The next sample is the start of that frame's
+  // bit "phase".
+  function setEncoder(e, frame, phase) {
+    e.frame = frame;
+    e.phase = phase || 0;
+    e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+  }
+
+  // nudge: move the count by so many whole frames and so many bits (0 to 80).
+  function nudgeEncoder(e, frames, phase) {
+    e.phase += phase || 0;
+    const extra = Math.floor(e.phase / 80);   // the bits may carry into the next frame
+    e.phase -= extra * 80;
+    e.frame += Math.floor(frames) + extra;
+    e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+  }
+
+  // Would the next sample sound? Not below 00:00:00:00, not outside from/to.
+  // (Frames and bits are compared apart: put together as one number, a
+  // frame number in the millions leaves no room for the last digits of the
+  // bits. TINY as in encodeSample: a hair under counts as reached.)
+  function sounding(e) {
+    const p = e.phase + TINY;
+    const reached = e.frame > e.from.frame || (e.frame === e.from.frame && p >= e.from.phase);
+    const ended = e.frame > e.to.frame || (e.frame === e.to.frame && p >= e.to.phase);
+    return e.run && e.frame >= 0 && reached && !ended;
+  }
+
+  // One sample out.
+  function encodeSample(e) {
+    const step = (80 * e.rate.fps * e.speed) / e.sampleRate;   // how far the phase moves in one sample
+    // (TINY: adding a fraction 1600 times can come out a hair under the
+    // whole number it should reach. A hair under counts as reached.)
+    const before = e.phase + TINY;
+    const bit = Math.floor(before);
+    // The start of a bit was crossed during the last sample (or this is the
+    // very start of the frame): flip.
+    if (before - step < bit) e.level = -e.level;
+    // The middle of a 1 was crossed during the last sample: flip again.
+    const half = bit + 0.5;
+    if (e.bits[bit] === 1 && before >= half && before - step < half) e.level = -e.level;
+    const out = sounding(e) ? e.level : 0;
+    e.phase += step;
+    if (e.phase + TINY >= 80) {
+      // The frame is done: the next one.
+      e.phase = Math.max(0, e.phase - 80);
+      e.frame += 1;
+      e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+    }
+    return out;
+  }
+
+  // n samples in one go (for the tests and for writing WAV files).
+  function encode(e, n) {
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) out[i] = encodeSample(e);
+    return out;
+  }
+
+  // ====================================================================
+  // 5. THE DECODER
+  // ====================================================================
+  // It needs no frame-rate setting. It measures the time between flips, in
+  // samples, and keeps a running measure of how long one BIT is:
+  //   - a pulse shorter than 3/4 of a bit is a SHORT one (half a 1);
+  //   - a pulse up to 1 1/2 bits is a LONG one (a 0);
+  //   - two short pulses in a row are a 1.
+  // Every 0 and every 1 refreshes the measure, so it follows any frame rate
+  // and a tape that runs fast or slow. A pulse longer than 1 1/2 bits means
+  // the measure is wrong (or the signal stopped): start measuring again.
+  //
+  // Each bit is shifted into the last 80 bits heard. When the newest 16 are
+  // the sync word, the 64 before them are a frame: read its digits.
+  //
+  // The frame rate is worked out from the samples between one sync word and
+  // the next (averaged, because 23.976 and 24 differ by one part in 1000).
+  //
+  // The state (the codebox keeps the same numbers):
+  //   last      the sign of the last sample (+1 or -1)
+  //   count     samples since the last flip
+  //   bit       the running measure of one bit, in samples (0 = not known)
+  //   half      1 when a short pulse is waiting for its other half
+  //   bits      the last 80 bits heard
+  //   fresh     how many of them were heard since the measure last began
+  //             (a frame is only read when all 80 are: never half a frame)
+  //   since     samples since the last sync word
+  //   frameLen  the running measure of one frame, in samples (0 = not known)
+  const SMOOTH_BIT = 0.25;     // how fast the bit measure follows (1 = at once)
+  const SMOOTH_FRAME = 0.2;    // how fast the frame measure follows
+  const LOCK_FRAMES = 3;       // no sync word for this many frames: not locked
+
+  function newDecoder(sampleRate) {
+    return { sampleRate, last: 0, count: 0, bit: 0, half: 0, bits: new Array(80).fill(0), fresh: 0, since: 0, frameLen: 0, frames: 0, out: null };
+  }
+
+  // One sample in. Returns a frame when this sample completed one:
+  //   { h, m, s, f, drop, fps, rate, now }   (rate = the standard rate's name, or '')
+  // and null otherwise. h, m, s, f is the frame that was just READ; now is
+  // the time it is at this sample: the frame after it (THE TIME NOW, below).
+  function decodeSample(d, x) {
+    d.count += 1;
+    d.since += 1;
+    const sign = x >= 0 ? 1 : -1;
+    if (d.last === 0) { d.last = sign; return null; }
+    if (sign === d.last) return null;
+    // A flip: the pulse that just ended was "count" samples long.
+    d.last = sign;
+    const pulse = d.count;
+    d.count = 0;
+    if (d.bit === 0) { d.bit = pulse; d.half = 0; d.fresh = 0; return null; }   // the first pulse: take it for a whole bit, to start
+    if (pulse > d.bit * 1.5) {
+      // Too long for a bit: the measure was a short pulse's, or the signal
+      // paused. This pulse is the new measure.
+      d.bit = pulse;
+      d.half = 0;
+      d.fresh = 0;
+      return null;
+    }
+    if (pulse < d.bit * 0.75) {
+      // A short pulse: half of a 1. The second half completes it.
+      if (d.half === 0) { d.half = pulse; return null; }
+      d.bit += (d.half + pulse - d.bit) * SMOOTH_BIT;
+      d.half = 0;
+      return heard(d, 1);
+    }
+    // A long pulse: a 0. (A short one left waiting was noise: forget it.)
+    d.half = 0;
+    d.bit += (pulse - d.bit) * SMOOTH_BIT;
+    return heard(d, 0);
+  }
+
+  // One bit was heard: shift it in, and look for the sync word.
+  function heard(d, bit) {
+    d.bits.shift();
+    d.bits.push(bit);
+    d.fresh += 1;
+    for (let i = 0; i < 16; i++) if (d.bits[64 + i] !== SYNC[i]) return null;
+    if (d.fresh < 80) { d.since = 0; return null; }   // a sync word, but not a whole frame before it yet
+    // A frame. How long was it, in samples?
+    if (d.frames > 0 && d.since < d.bit * 80 * 1.5) {
+      d.frameLen = d.frameLen === 0 ? d.since : d.frameLen + (d.since - d.frameLen) * SMOOTH_FRAME;
+    }
+    d.since = 0;
+    d.frames += 1;
+    const tc = readBits(d.bits);
+    tc.fps = d.frameLen > 0 ? d.sampleRate / d.frameLen : d.sampleRate / (d.bit * 80);
+    tc.rate = nameRate(tc.fps, tc.drop);
+    tc.now = nextFrame(tc, countFor(tc.fps), tc.drop);
+    d.out = tc;
+    return tc;
+  }
+
+  // THE TIME NOW. A frame's number belongs to the START of the frame: the
+  // frame named 04:00:00:00 begins at the moment hour four begins. But a
+  // reader only has the number when the frame has ENDED, because the sync
+  // word that says "this was a frame" is its last 16 bits. So at the moment
+  // a frame has been read, the time it names is one frame old, and the time
+  // NOW is the next frame's. That is what a reader should show, and what the
+  // reader codebox sends out (Loudon's question, 2026-10-05).
+  //   count  how many frame numbers a second has (24, 25 or 30)
+  //   drop   drop-frame counting: frames 00 and 01 are skipped at the start
+  //          of a minute, except every tenth
+  function nextFrame(tc, count, drop) {
+    let f = tc.f + 1;
+    let s = tc.s;
+    let m = tc.m;
+    let h = tc.h;
+    if (f >= count) { f = 0; s += 1; }
+    if (s >= 60) { s = 0; m += 1; }
+    if (m >= 60) { m = 0; h += 1; }
+    if (h >= 24) h = 0;
+    if (drop && s === 0 && f < 2 && m % 10 !== 0) f = 2;
+    return { h, m, s, f };
+  }
+
+  // A TIME AS ONE NUMBER: the seconds since midnight, times 100, plus the
+  // frames (01:00:00:12 is 360012). The reader codebox sends the time now
+  // this way out of its 8th outlet, so that one [snapshot~] reads the whole
+  // time at one sample: four separate ones, each on its own clock, can
+  // catch a new second with an old frame number (seen in Live, 2026-10-05).
+  // It stays below 8,640,000, which every kind of number in Max holds exactly.
+  function packTime(tc) {
+    return ((tc.h * 60 + tc.m) * 60 + tc.s) * 100 + tc.f;
+  }
+
+  function unpackTime(n) {
+    const whole = Math.max(0, Math.round(n));
+    const seconds = Math.floor(whole / 100);
+    return { h: Math.floor(seconds / 3600), m: Math.floor(seconds / 60) % 60, s: seconds % 60, f: whole % 100 };
+  }
+
+  // How many frame numbers a second has, from the frame rate the reader
+  // measures (23.976 counts 24, 29.97 counts 30; a tape a little off speed
+  // still falls in the right one of the three).
+  function countFor(fps) {
+    if (fps < 24.5) return 24;
+    if (fps < 27.5) return 25;
+    return 30;
+  }
+
+  // Is the decoder hearing timecode right now?
+  function locked(d) {
+    return d.frames > 0 && d.bit > 0 && d.since < d.bit * 80 * LOCK_FRAMES;
+  }
+
+  // The standard rate nearest to a measured one (within 0.05%), or ''.
+  function nameRate(fps, drop) {
+    for (const name of Object.keys(RATES)) {
+      const r = RATES[name];
+      if (r.drop === !!drop && Math.abs(fps / r.fps - 1) < 0.0005) return name;
+    }
+    return '';
+  }
+
+  // Every frame in a block of samples (for the tests).
+  function decode(d, samples) {
+    const out = [];
+    for (let i = 0; i < samples.length; i++) {
+      const tc = decodeSample(d, samples[i]);
+      if (tc) out.push(Object.assign({ at: i }, tc));
+    }
+    return out;
+  }
+
+  // ====================================================================
+  // 6. CLIPS
+  // ====================================================================
+  // The TIMECODE track (the guide): a clip named hh:mm:ss:ff sends timecode
+  // that is exactly that time at the clip's start and runs on from there in
+  // real seconds, whatever the tempo does. A clip named Pre-Roll right
+  // before one counts UP INTO it, so the count arrives exactly on the clip's
+  // time at the clip's start: the run-in that lights, sound and projection
+  // need to lock on.
+  //
+  // A RUN is one unbroken stretch of timecode: a timecode clip, together
+  // with the Pre-Roll (or Pre-Rolls) right before it.
+  //
+  //   runs(clips, secondsAt, rate) → { runs, look }
+  //     clips      [{ start, end, name }] in beats, in time order (showset.js)
+  //     secondsAt  beat → seconds into the set, as Live plays (the plan's
+  //                clock: timecodecore.js, plan)
+  //     rate       one of RATES
+  //   a run: { start, end   the run in beats (start = its Pre-Roll's start)
+  //            clipStart    where the named clip starts
+  //            name, zero   the clip's name, and that time as a frame number
+  //            zeroSeconds  secondsAt(clipStart)
+  //            from, to     the count at the run's start and at its end, in
+  //                         frames (fractions too). Never below 0, never past
+  //                         the end of the day: timecode does not go round
+  //                         the clock here (Loudon, 2026-10-05).
+  //            preRoll      seconds of Pre-Roll before the clip (0 = none) }
+  //   look: what the programmer should look at: [{ beat, text }]
+
+  // How many frame numbers a day has.
+  function dayFrames(rate) {
+    return rate.drop ? 24 * 6 * DROP_TEN_MINUTES : 24 * 3600 * rate.count;
+  }
+
+  // Why a clip's name is not a timecode at this rate ('' = it is one).
+  function badTime(tc, rate) {
+    if (tc.f >= rate.count) return 'there is no frame ' + tc.f + ' at ' + rate.count + ' frames a second';
+    if (rate.drop && tc.s === 0 && tc.f < 2 && tc.m % 10 !== 0) return 'drop-frame skips that number (frames 00 and 01 at the start of a minute)';
+    return '';
+  }
+
+  function runs(clips, secondsAt, rate) {
+    const out = [];
+    const look = [];
+    const joined = (a, b) => Math.abs(a.end - b.start) < 1e-6;
+    for (let i = 0; i < clips.length; i++) {
+      const c = clips[i];
+      if (isPreRoll(c.name)) {
+        // A Pre-Roll belongs to the timecode clip right after it (other
+        // Pre-Rolls may sit between: Live splits a clip when one is dropped
+        // on it). With none, it has nothing to count up to.
+        let j = i;
+        while (clips[j + 1] && joined(clips[j], clips[j + 1]) && isPreRoll(clips[j + 1].name)) j++;
+        const next = clips[j + 1];
+        if (!next || !joined(clips[j], next) || !parse(next.name)) {
+          look.push({ beat: c.start, text: 'the Pre-Roll has no timecode clip right after it: it sends nothing' });
+        }
+        continue;
+      }
+      const tc = parse(c.name);
+      if (!tc) {
+        look.push({ beat: c.start, text: 'the clip "' + c.name + '" is not a timecode (hh:mm:ss:ff) or Pre-Roll: it sends nothing' });
+        continue;
+      }
+      const bad = badTime(tc, rate);
+      if (bad) {
+        look.push({ beat: c.start, text: 'the clip "' + c.name + '": ' + bad + ': it sends nothing' });
+        continue;
+      }
+      // The Pre-Roll (or Pre-Rolls) right before it: the run starts there.
+      let start = c.start;
+      for (let j = i - 1; j >= 0 && isPreRoll(clips[j].name) && Math.abs(clips[j].end - start) < 1e-6; j--) start = clips[j].start;
+      const before = clips[i - 1];
+      if (before && joined(before, c) && before.name.trim() === c.name.trim()) {
+        look.push({ beat: c.start, text: 'two clips in a row are named ' + c.name.trim() + ': the timecode starts again here. If Live split one clip, join the two (Cmd-J) or rename the second' });
+      }
+      const run = { start, end: c.end, clipStart: c.start, name: c.name.trim(), zero: toFrames(tc, rate), zeroSeconds: secondsAt(c.start) };
+      run.preRoll = run.zeroSeconds - secondsAt(start);
+      run.from = framesAt(run, start, secondsAt, rate);
+      run.to = framesAt(run, c.end, secondsAt, rate);
+      if (run.from < 0) {
+        look.push({ beat: start, text: 'the Pre-Roll before ' + run.name + ' would start before 00:00:00:00: it is silent until 00:00:00:00' });
+        run.from = 0;
+      }
+      if (run.to > dayFrames(rate)) {
+        look.push({ beat: c.start, text: 'the clip ' + run.name + ' runs past the end of the day: it is silent from 24:00:00:00' });
+        run.to = dayFrames(rate);
+      }
+      out.push(run);
+    }
+    return { runs: out, look };
+  }
+
+  // The count at a beat, by a run's clock: the clip's time, plus the real
+  // time since the clip's start (minus, in its Pre-Roll). In frames, with
+  // fractions; it may be below 0 or outside the run: the caller decides.
+  function framesAt(run, beat, secondsAt, rate) {
+    return run.zero + (secondsAt(beat) - run.zeroSeconds) * rate.fps;
+  }
+
+  // The run a beat is in, or null.
+  function runAt(list, beat) {
+    for (const run of list) if (beat >= run.start && beat < run.end) return run;
+    return null;
+  }
+
+  // A count in frames as the encoder takes it: { frame, phase } (whole
+  // frames, and bits 0 to 80 into the next one).
+  function split(frames) {
+    const frame = Math.floor(frames + 1e-9);
+    return { frame, phase: Math.max(0, (frames - frame) * 80) };
+  }
+
+  // Which timecode a beat has: { frame, phase }, or null where nothing is
+  // sent (outside every run, or where the count would be below 0).
+  function timecodeAt(clips, beat, secondsAt, rate) {
+    const run = runAt(runs(clips, secondsAt, rate).runs, beat);
+    if (!run) return null;
+    const frames = framesAt(run, beat, secondsAt, rate);
+    if (frames < run.from - 1e-9 || frames >= run.to) return null;
+    return split(frames);
+  }
+
+  function isPreRoll(name) {
+    return /^pre[- ]?roll$/i.test(String(name).trim());
+  }
+
+  return {
+    RATES, SYNC, FOREVER, toFrames, fromFrames, parse, text, frameBits, readBits, dayFrames,
+    newEncoder, setEncoder, nudgeEncoder, sounding, encodeSample, encode,
+    newDecoder, decodeSample, decode, locked, nameRate, nextFrame, countFor, packTime, unpackTime,
+    runs, runAt, framesAt, split, timecodeAt, isPreRoll,
+  };
+});
+</script>
+<script>// The Wave stop's core: any eighty bits, sent by GoButton's own encoder, and read back by GoButton's own
+// reader. Pure: give it the LTC library and a few settings, it gives back the samples, where every flip
+// fell, how high the wave sounds, and what the reader named. The page runs it in the browser; check.mjs
+// runs the same text in Node.
+//
+// Everything about LTC is ltc.js. The only thing this file adds is a way to send bits that no timecode
+// would make (all 0s, all 1s, a frame with a bit flipped by hand): it hands the encoder those bits at
+// the start of every frame, in place of the ones it would have built from the count.
+
+// The bits for a time at a rate, as ltc.js builds them, with some flipped by hand. When honest is true
+// the polarity bit is put right after the flips, as an encoder would; when false it is left as it falls.
+function waveBits(L, tc, rateName, flips, honest) {
+  const rate = L.RATES[rateName];
+  const bits = L.frameBits(tc, rate).slice();
+  const pol = rate.count === 25 ? 59 : 27;
+  for (const i of flips || []) bits[i] ^= 1;
+  if (honest) {
+    bits[pol] = 0;
+    if (bits.filter((b) => b === 0).length % 2 === 1) bits[pol] = 1;
+  }
+  return { bits, pol };
+}
+
+// n frames of the given bits through ltc.js's encoder. Each sample is +level or -level; with soft on,
+// the standard's 25 µs edge (a one-pole low-pass whose 10-90% rise is 25 µs).
+function sendBits(L, bits, rateName, sampleRate, frames, o) {
+  o = o || {};
+  const rate = L.RATES[rateName];
+  const e = L.newEncoder(rate, sampleRate, 0, 0);
+  e.bits = bits.slice();
+  const n = Math.round((frames * sampleRate) / rate.fps);
+  const y = new Float32Array(n), frameStarts = [0];
+  let frame = e.frame;
+  for (let i = 0; i < n; i++) {
+    y[i] = L.encodeSample(e);
+    if (e.frame !== frame) { frame = e.frame; e.bits = bits.slice(); frameStarts.push(i + 1); }
+  }
+  const gain = (o.invert ? -1 : 1) * (o.level == null ? 1 : o.level);
+  if (o.soft) {
+    const k = 1 - Math.exp(-2.2 / (25e-6 * sampleRate));
+    let z = y[0];
+    for (let i = 0; i < n; i++) y[i] = (z += k * (y[i] - z));
+  }
+  for (let i = 0; i < n; i++) y[i] *= gain;
+  return { y, frameStarts };
+}
+
+// Where the wave crosses zero, how many times a second, and what that sounds like: a square wave flips
+// twice a cycle, so the pitch is half the flips. Also which way the wave points at each frame's start.
+function measure(y, sampleRate, frameStarts) {
+  let flips = 0, last = Math.sign(y[0]) || 1;
+  for (let i = 1; i < y.length; i++) {
+    const s = y[i] >= 0 ? 1 : -1;
+    if (s !== last) { flips++; last = s; }
+  }
+  const seconds = y.length / sampleRate;
+  const starts = (frameStarts || []).filter((i) => i < y.length).map((i) => (y[i] >= 0 ? '+' : '-'));
+  return { flipsPerSecond: flips / seconds, pitch: flips / seconds / 2, starts };
+}
+
+// The reader: GoButton's, told nothing. The times it names, in order.
+function readBack(L, y, sampleRate) {
+  const d = L.newDecoder(sampleRate);
+  return L.decode(d, y).map((f) => ({ at: f.at, text: L.text(f), rate: f.rate, drop: f.drop }));
+}
+
+// One call for the page: bits, wave, measure and reading.
+function waveStop(L, s) {
+  const tc = L.parse(s.time || '01:00:00:00');
+  const { bits, pol } = s.bits ? { bits: s.bits, pol: -1 } : waveBits(L, tc, s.rate, s.flips, s.honest !== false);
+  const sent = sendBits(L, bits, s.rate, s.sampleRate, s.frames || 6, s);
+  const m = measure(sent.y, s.sampleRate, sent.frameStarts);
+  const read = readBack(L, sent.y, s.sampleRate);
+  const zeros = bits.filter((b) => b === 0).length;
+  return { bits, pol, zeros, ones: 80 - zeros, y: sent.y, frameStarts: sent.frameStarts, ...m, read };
+}
+
+if (typeof module === 'object' && module.exports) module.exports = { waveBits, sendBits, measure, readBack, waveStop };
+</script>
+<script>
+(function () {
+  const L = self.Ltc;
+  const W = { waveBits, sendBits, measure, readBack, waveStop };
+  const SR = 48000;
+  const RATES = ['23.976', '24', '25', '29.97', '29.97 drop', '30'];
+  const $ = (id) => document.getElementById(id);
+  let ctx = null, src = null, gainNode = null;
+
+  // ---------- sound: one second of what the core made, looped, quiet ----------
+  function play(settings, label) {
+    hush();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const r = W.waveStop(L, Object.assign({ sampleRate: ctx.sampleRate, frames: Math.round(L.RATES[settings.rate].fps) }, settings));
+    const buf = ctx.createBuffer(1, r.y.length, ctx.sampleRate);
+    buf.copyToChannel(r.y, 0);
+    src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    gainNode = ctx.createGain(); gainNode.gain.value = 0.08;
+    src.connect(gainNode).connect(ctx.destination); src.start();
+    $('playing').textContent = 'playing: ' + label + ' · about ' + Math.round(r.pitch) + ' Hz';
+  }
+  function hush() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } $('playing').textContent = ''; }
+  $('hush').onclick = hush;
+
+  // ---------- drawing ----------
+  function canvas(h) { const c = document.createElement('canvas'); c.height = h; c.style.height = h + 'px'; return c; }
+  function fit(c) { const w = c.clientWidth || 1000; const dpr = window.devicePixelRatio || 1; c.width = w * dpr; c.height = parseInt(c.style.height) * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); return { g, w, h: parseInt(c.style.height) }; }
+  // the wave, from sample a to b, with optional bit grid (bit length in samples) and labels
+  function drawWave(c, y, a, b, o) {
+    o = o || {};
+    const { g, w, h } = fit(c);
+    g.clearRect(0, 0, w, h);
+    const top = o.top || 22, bot = h - 10, mid = (top + bot) / 2, amp = (bot - top) / 2 * 0.85;
+    const X = (i) => ((i - a) / (b - a)) * w;
+    if (o.bitLen) {
+      for (let k = 0; ; k++) {
+        const i = a + k * o.bitLen; if (i > b) break;
+        g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(X(i), top - 4); g.lineTo(X(i), bot); g.stroke();
+        if (o.bits && k < o.bits.length && (b - a) / o.bitLen <= 100) {
+          g.fillStyle = o.bits[k] ? '#7fb8ff' : '#8a8aa0'; g.font = '10px ' + 'ui-monospace, Menlo, monospace'; g.textAlign = 'center';
+          g.fillText(String(o.bits[k]), X(i + o.bitLen / 2), top - 8);
+        }
+      }
+    }
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    g.strokeStyle = o.color || '#e8b84a'; g.lineWidth = 1.5; g.beginPath();
+    for (let i = a; i < b; i++) {
+      const x0 = X(i), x1 = X(i + 1), v = mid - y[i] * amp;
+      if (i === a) g.moveTo(x0, v); else g.lineTo(x0, v);
+      if (o.steps) g.lineTo(x1, v);
+    }
+    g.stroke();
+    if (o.dots) { g.fillStyle = o.color || '#e8b84a'; for (let i = a; i < b; i++) { g.beginPath(); g.arc(X(i), mid - y[i] * amp, 2.5, 0, 7); g.fill(); } }
+  }
+
+  // ---------- the steps ----------
+  const state = { rate: '30', flips: new Set(), honest: true, invert: false, level: 1 };
+  const STEPS = [
+    { name: 'one bit', build: stepCell },
+    { name: 'a frame', build: stepFrame },
+    { name: 'upside down', build: stepInvert },
+    { name: 'six rates', build: stepRates },
+    { name: 'the edge', build: stepEdge },
+  ];
+  let cur = 0;
+  function nav() {
+    $('nav').innerHTML = '';
+    STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = (i + 1) + ' · ' + s.name; if (i === cur) b.className = 'on'; b.onclick = () => go(i); $('nav').appendChild(b); });
+  }
+  function go(i) { hush(); cur = i; nav(); const el = $('step'); el.innerHTML = ''; STEPS[i].build(el); }
+
+  function stepCell(el) {
+    el.innerHTML = '<div class="eyebrow">step 1 · one bit</div><h2>A 0 flips once. A 1 flips twice.</h2>' +
+      '<p class="say">Biphase mark: the level flips at the start of every bit, and a 1 flips once more in its middle. Which way the level points carries nothing; only the time between flips does. So a run of 0s is a square wave one bit to each half, and a run of 1s is the same square wave twice as fast. At 30 fps a bit is 1/2400 of a second: all 0s sound at 1200 Hz, all 1s at 2400 Hz, exactly an octave apart.</p>';
+    const r0 = W.waveStop(L, { rate: '30', sampleRate: SR, bits: new Array(80).fill(0), frames: 1 });
+    const r1 = W.waveStop(L, { rate: '30', sampleRate: SR, bits: new Array(80).fill(1), frames: 1 });
+    const c0 = canvas(110), c1 = canvas(110);
+    const lab = (t) => { const p = document.createElement('div'); p.className = 'key'; p.textContent = t; return p; };
+    el.append(lab('eight 0s · one flip a bit'), c0, lab('eight 1s · two flips a bit'), c1);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<button id="p0">hear all 0s</button><button id="p1">hear all 1s</button><span class="key" id="mz"></span>';
+    el.appendChild(row);
+    $('mz').textContent = 'measured at 30 fps: all 0s ' + r0.pitch.toFixed(1) + ' Hz · all 1s ' + r1.pitch.toFixed(1) + ' Hz';
+    $('p0').onclick = () => play({ rate: '30', bits: new Array(80).fill(0) }, 'all 0s at 30 fps');
+    $('p1').onclick = () => play({ rate: '30', bits: new Array(80).fill(1) }, 'all 1s at 30 fps');
+    requestAnimationFrame(() => { drawWave(c0, r0.y, 0, 160, { bitLen: 20, bits: new Array(8).fill(0), steps: true }); drawWave(c1, r1.y, 0, 160, { bitLen: 20, bits: new Array(8).fill(1), steps: true, color: '#7fb8ff' }); });
+    el.appendChild(Object.assign(document.createElement('p'), { className: 'say', textContent: 'And neither is timecode: the reader, given either one, names nothing, because there is no sync word in it. A frame is a mix of the two pitches, which is why LTC sounds like a buzzing between them.' }));
+  }
+
+  function frameControls(el, redraw) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<label>rate <select id="rate">' + RATES.map((r) => '<option' + (r === state.rate ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label>' +
+      '<label><input type="checkbox" id="honest"' + (state.honest ? ' checked' : '') + '> keep the polarity bit honest</label>' +
+      '<button id="clear">put every bit back</button><button id="pf">hear this frame</button>';
+    el.appendChild(row);
+    $('rate').onchange = (e) => { state.rate = e.target.value; state.flips.clear(); redraw(); };
+    $('honest').onchange = (e) => { state.honest = e.target.checked; redraw(); };
+    $('clear').onclick = () => { state.flips.clear(); redraw(); };
+    $('pf').onclick = () => play(cfg(), 'the frame on screen, looped');
+  }
+  const cfg = () => ({ rate: state.rate, time: '01:00:00:00', flips: [...state.flips], honest: state.honest, invert: state.invert, level: state.level });
+
+  function readout(r) {
+    const said = r.read.length ? r.read[r.read.length - 1] : null;
+    const ok = said && said.text === r.read[0].text;
+    return '<div><span>zeros in the frame</span><b>' + r.zeros + (r.zeros % 2 ? ' · odd' : ' · even') + '</b></div>' +
+      '<div><span>pitch, measured</span><b>' + r.pitch.toFixed(0) + ' Hz</b></div>' +
+      '<div><span>frames start pointing</span><b>' + r.starts.slice(0, 6).join(' ') + '</b></div>' +
+      '<div><span>the reader says</span><b class="' + (said ? 'ok' : 'bad') + '">' + (said ? said.text + ' · ' + (said.rate || '?') : 'nothing') + '</b></div>';
+  }
+
+  function stepFrame(el) {
+    el.innerHTML = '<div class="eyebrow">step 2 · a frame</div><h2>Eighty bits, one sound. Flip one and hear it move.</h2>' +
+      '<p class="say">This is 01:00:00:00, as GoButton\'s encoder sends it. Click any bit to flip it. Flip bit 0 and the frame becomes 01:00:00:01: two fewer 0s, two more flips, the pitch goes up. Flip a bit in the sync word (the gold-edged last sixteen) and the reader hears nothing at all. The green-edged bit is the polarity bit: it keeps the 0s even, so every frame starts pointing the same way. Untick "honest" and flip one bit, and the frames start pointing alternately up and down.</p>';
+    const grid = document.createElement('div'); grid.className = 'bits'; el.appendChild(grid);
+    const c = canvas(150); el.appendChild(c);
+    const st = document.createElement('div'); st.className = 'stats'; el.appendChild(st);
+    const redraw = () => {
+      const r = W.waveStop(L, Object.assign({ sampleRate: SR, frames: 6 }, cfg()));
+      grid.innerHTML = '';
+      r.bits.forEach((b, i) => {
+        const d = document.createElement('div');
+        d.className = 'bit' + (b ? ' b1' : '') + (i >= 64 ? ' sync' : '') + (i === r.pol ? ' pol' : '') + (state.flips.has(i) ? ' flipped' : '');
+        d.textContent = b; d.title = 'bit ' + i;
+        d.onclick = () => { state.flips.has(i) ? state.flips.delete(i) : state.flips.add(i); redraw(); };
+        grid.appendChild(d);
+      });
+      const bitLen = SR / L.RATES[state.rate].fps / 80;
+      drawWave(c, r.y, Math.round(r.frameStarts[1]), Math.round(r.frameStarts[1] + 80 * bitLen), { bitLen, bits: r.bits, top: 24 });
+      st.innerHTML = readout(r);
+    };
+    frameControls(el, redraw);
+    requestAnimationFrame(redraw);
+  }
+
+  function stepInvert(el) {
+    el.innerHTML = '<div class="eyebrow">step 3 · upside down</div><h2>Turn the wave over, turn it down: it still reads.</h2>' +
+      '<p class="say">A cable wired the wrong way round turns the wave upside down. Every 0 is still one flip and every 1 still two, so the reader names the same time. Turn it down a hundred times and it still reads, because the reader only asks which side of zero the wave is on. The level carries nothing. (What it can\'t survive, a hum or an offset pushing the wave off zero, is the next stop\'s work, Break it.)</p>';
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<label><input type="checkbox" id="inv"' + (state.invert ? ' checked' : '') + '> upside down</label>' +
+      '<label>level <select id="lvl"><option value="1">full</option><option value="0.1">-20 dB</option><option value="0.01">-40 dB</option></select></label><button id="pi">hear it</button>';
+    el.appendChild(row);
+    const a = canvas(120), b = canvas(120), st = document.createElement('div'); st.className = 'stats';
+    const lab = (t) => Object.assign(document.createElement('div'), { className: 'key', textContent: t });
+    el.append(lab('as sent'), a, lab('as it arrives, drawn to the same scale'), b, st);
+    const redraw = () => {
+      const base = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 4 });
+      const r = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 6, invert: state.invert, level: state.level });
+      drawWave(a, base.y, 1600, 2400, { bitLen: 20, bits: base.bits, top: 24 });
+      drawWave(b, r.y, 1600, 2400, { bitLen: 20, color: '#7fb8ff' });
+      st.innerHTML = readout(r);
+    };
+    $('lvl').value = String(state.level);
+    $('inv').onchange = (e) => { state.invert = e.target.checked; redraw(); };
+    $('lvl').onchange = (e) => { state.level = Number(e.target.value); redraw(); };
+    $('pi').onclick = () => play({ rate: '30', invert: state.invert, level: state.level }, 'the frame, ' + (state.invert ? 'upside down' : 'as sent'));
+    requestAnimationFrame(redraw);
+  }
+
+  function stepRates(el) {
+    el.innerHTML = '<div class="eyebrow">step 4 · six rates</div><h2>The same time at six rates.</h2>' +
+      '<p class="say">Eighty bits a frame at every rate, so a faster rate is a shorter bit and a higher pitch. The strips are drawn to one time scale: a 24 fps frame is a quarter longer than a 30. 23.976 and 29.97 are the same bits, a thousandth slower, a pitch nobody can hear apart. Drop-frame sets one flag bit, so its pitch sits a little higher. The reader is told none of this; it names the rate from the spacing of the sync words. Watch the first frame it names at 23.976: it says 24, because it has not yet heard two sync words to time.</p>';
+    const tbl = document.createElement('table'); el.appendChild(tbl);
+    const strips = [];
+    let html = '<tr><th>rate</th><th>bits a second</th><th>pitch, measured</th><th>the reader names it</th><th></th></tr>';
+    const res = RATES.map((rate) => W.waveStop(L, { rate, sampleRate: SR, frames: 30 }));
+    RATES.forEach((rate, k) => {
+      const r = res[k], names = [...new Set(r.read.map((x) => x.rate || '?'))];
+      html += '<tr><td>' + rate + '</td><td>' + (80 * L.RATES[rate].fps).toFixed(1) + '</td><td>' + r.pitch.toFixed(1) + ' Hz</td><td>' + names.join(', then ') + '</td><td><button data-r="' + rate + '">hear</button></td></tr>';
+    });
+    tbl.innerHTML = html;
+    tbl.querySelectorAll('button').forEach((b) => (b.onclick = () => play({ rate: b.dataset.r }, b.dataset.r + ' fps')));
+    RATES.forEach((rate) => { const c = canvas(46); strips.push(c); el.append(Object.assign(document.createElement('div'), { className: 'key', textContent: rate }), c); });
+    requestAnimationFrame(() => RATES.forEach((rate, k) => {
+      const r = res[k], len = SR / 24 * 1.02, a = Math.round(r.frameStarts[2]);
+      const frameLen = SR / L.RATES[rate].fps;
+      const y = r.y.slice(a, a + Math.round(frameLen)); const pad = new Float32Array(Math.round(len)); pad.set(y);
+      drawWave(strips[k], pad, 0, pad.length, { top: 8, color: rate.includes('drop') ? '#7fd19b' : '#e8b84a' });
+    }));
+  }
+
+  function stepEdge(el) {
+    el.innerHTML = '<div class="eyebrow">step 5 · the edge</div><h2>A square wave, softened by 25 microseconds.</h2>' +
+      '<p class="say">The standard asks for edges that rise in about 25 µs, not instantly: a hard edge sprays energy far up the spectrum and bleeds into the cables beside it. At 48 kHz a sample is 20.8 µs, so the whole soft edge is barely more than one sample. Here is one flip, sample by sample, hard and softened, and the reader names the same time from both.</p>';
+    const c = canvas(200); el.appendChild(c);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<button id="ph">hear hard</button><button id="ps">hear soft</button><span class="key" id="er"></span>';
+    el.appendChild(row);
+    const hard = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 4 }), soft = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 4, soft: true });
+    let i0 = 1601; while (i0 < hard.y.length && hard.y[i0] === hard.y[i0 - 1]) i0++;
+    $('er').textContent = 'the reader names: hard ' + (hard.read[0] ? hard.read[0].text : 'nothing') + ' · soft ' + (soft.read[0] ? soft.read[0].text : 'nothing');
+    $('ph').onclick = () => play({ rate: '30' }, 'hard edges');
+    $('ps').onclick = () => play({ rate: '30', soft: true }, 'soft edges');
+    requestAnimationFrame(() => {
+      drawWave(c, hard.y, i0 - 6, i0 + 8, { steps: true, dots: true, color: '#8a8aa0', top: 20 });
+      const g = c.getContext('2d'); // the soft edge, on top of the hard one
+      const w = c.clientWidth, h = 200, top = 20, bot = h - 10, mid = (top + bot) / 2, amp = (bot - top) / 2 * 0.85, X = (i) => ((i - (i0 - 6)) / 14) * w;
+      g.strokeStyle = '#e8b84a'; g.lineWidth = 2; g.beginPath();
+      for (let i = i0 - 6; i < i0 + 8; i++) { const v = mid - soft.y[i] * amp; i === i0 - 6 ? g.moveTo(X(i), v) : g.lineTo(X(i), v); }
+      g.stroke(); g.fillStyle = '#e8b84a'; for (let i = i0 - 6; i < i0 + 8; i++) { g.beginPath(); g.arc(X(i), mid - soft.y[i] * amp, 3, 0, 7); g.fill(); }
+      g.fillStyle = '#8a8aa0'; g.font = '11px ui-monospace, Menlo, monospace'; g.fillText('grey: hard · gold: 25 µs soft · one dot a sample, 20.8 µs', 8, 14);
+    });
+  }
+
+  go(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<!--
+  the teaching room · Wave — the biphase signal drawn and heard (workshop draft, not yet a face)
+  built by make.mjs from this file, wave-core.js and the rich face's ltc.js (inlined whole)
+  sound: nothing plays until a play button is clicked; the AudioContext is made on that click.
+    Changing step, or Hush, stops it.
+  check: Projects/SMPTE LTC/room/check.mjs runs the same core in Node and pins every number the words claim.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="">
+<title>SMPTE LTC · the teaching room · Wave</title>
+<style>
+  :root { color-scheme: dark; --bg0: #0a0a0f; --e1: #12121a; --e2: #1a1a28; --f1: #e8e8f0; --f2: #c8c8d8; --f3: #8a8aa0; --f4: #4a4a5a;
+    --ac: #e8b84a; --line: #4a4a5e; --one: #7fb8ff; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  body { margin: 0; background: var(--bg0); color: var(--f1); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .lede { color: var(--f2); margin: 0 0 12px; max-width: 780px; }
+  .eyebrow { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--f3); margin: 14px 0 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 13px var(--mono); color: var(--f1); background: var(--e2); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: rgba(232,184,74,.55); }
+  button.on { background: rgba(232,184,74,.12); border-color: var(--ac); color: var(--ac); }
+  .say { color: var(--f2); max-width: 820px; margin: 8px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  label { font: 12px var(--mono); color: var(--f3); display: inline-flex; gap: 6px; align-items: center; }
+  select { font: 12px var(--mono); background: var(--e1); color: var(--f1); border: 1px solid var(--line); border-radius: 2px; padding: 3px 4px; }
+  canvas { width: 100%; display: block; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .bits { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin: 6px 0; }
+  .bit { font: 11px var(--mono); text-align: center; padding: 3px 0; background: var(--e1); border: 1px solid rgba(255,255,255,.06); cursor: pointer; user-select: none; }
+  .bit.b1 { color: var(--one); } .bit.sync { border-color: rgba(232,184,74,.35); }
+  .bit.pol { border-color: #7fd19b; } .bit.flipped { background: rgba(255,107,107,.18); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; font: 13px var(--mono); margin: 8px 0; }
+  .stats b { display: block; font-size: 20px; font-weight: 400; color: var(--ac); }
+  .stats span { color: var(--f3); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .key { font: 11px var(--mono); color: var(--f3); }
+  .ok { color: #7fd19b; } .bad { color: #ff6b6b; }
+  .note { color: var(--f3); font-size: 13px; margin-top: 12px; max-width: 820px; }
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  th { color: var(--f3); font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wave</h1>
+  <p class="lede">The third stop in the teaching room. Count gave a frame its number, Bits laid that number out as eighty bits; here the bits become a sound. Five steps, each complete on its own. Nothing plays until you click; every wave here is made by GoButton's own encoder and read back by GoButton's own reader, told nothing.</p>
+  <nav id="nav"></nav>
+  <section id="step"></section>
+  <div class="row"><button id="hush">Hush</button><span class="key" id="playing"></span></div>
+  <p class="note">The numbers are measured, not written in: the wave is counted for its flips, and the reader's words are what it said. At 48 kHz the 30 fps pitches come out a hair under 1200 and 2400 because the count starts on a sample, not on an edge.</p>
+</main>
+<script>/*@LTC*/</script>
+<script>/*@CORE*/</script>
+<script>
+(function () {
+  const L = self.Ltc;
+  const W = { waveBits, sendBits, measure, readBack, waveStop };
+  const SR = 48000;
+  const RATES = ['23.976', '24', '25', '29.97', '29.97 drop', '30'];
+  const $ = (id) => document.getElementById(id);
+  let ctx = null, src = null, gainNode = null;
+
+  // ---------- sound: one second of what the core made, looped, quiet ----------
+  function play(settings, label) {
+    hush();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const r = W.waveStop(L, Object.assign({ sampleRate: ctx.sampleRate, frames: Math.round(L.RATES[settings.rate].fps) }, settings));
+    const buf = ctx.createBuffer(1, r.y.length, ctx.sampleRate);
+    buf.copyToChannel(r.y, 0);
+    src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    gainNode = ctx.createGain(); gainNode.gain.value = 0.08;
+    src.connect(gainNode).connect(ctx.destination); src.start();
+    $('playing').textContent = 'playing: ' + label + ' · about ' + Math.round(r.pitch) + ' Hz';
+  }
+  function hush() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } $('playing').textContent = ''; }
+  $('hush').onclick = hush;
+
+  // ---------- drawing ----------
+  function canvas(h) { const c = document.createElement('canvas'); c.height = h; c.style.height = h + 'px'; return c; }
+  function fit(c) { const w = c.clientWidth || 1000; const dpr = window.devicePixelRatio || 1; c.width = w * dpr; c.height = parseInt(c.style.height) * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); return { g, w, h: parseInt(c.style.height) }; }
+  // the wave, from sample a to b, with optional bit grid (bit length in samples) and labels
+  function drawWave(c, y, a, b, o) {
+    o = o || {};
+    const { g, w, h } = fit(c);
+    g.clearRect(0, 0, w, h);
+    const top = o.top || 22, bot = h - 10, mid = (top + bot) / 2, amp = (bot - top) / 2 * 0.85;
+    const X = (i) => ((i - a) / (b - a)) * w;
+    if (o.bitLen) {
+      for (let k = 0; ; k++) {
+        const i = a + k * o.bitLen; if (i > b) break;
+        g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(X(i), top - 4); g.lineTo(X(i), bot); g.stroke();
+        if (o.bits && k < o.bits.length && (b - a) / o.bitLen <= 100) {
+          g.fillStyle = o.bits[k] ? '#7fb8ff' : '#8a8aa0'; g.font = '10px ' + 'ui-monospace, Menlo, monospace'; g.textAlign = 'center';
+          g.fillText(String(o.bits[k]), X(i + o.bitLen / 2), top - 8);
+        }
+      }
+    }
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    g.strokeStyle = o.color || '#e8b84a'; g.lineWidth = 1.5; g.beginPath();
+    for (let i = a; i < b; i++) {
+      const x0 = X(i), x1 = X(i + 1), v = mid - y[i] * amp;
+      if (i === a) g.moveTo(x0, v); else g.lineTo(x0, v);
+      if (o.steps) g.lineTo(x1, v);
+    }
+    g.stroke();
+    if (o.dots) { g.fillStyle = o.color || '#e8b84a'; for (let i = a; i < b; i++) { g.beginPath(); g.arc(X(i), mid - y[i] * amp, 2.5, 0, 7); g.fill(); } }
+  }
+
+  // ---------- the steps ----------
+  const state = { rate: '30', flips: new Set(), honest: true, invert: false, level: 1 };
+  const STEPS = [
+    { name: 'one bit', build: stepCell },
+    { name: 'a frame', build: stepFrame },
+    { name: 'upside down', build: stepInvert },
+    { name: 'six rates', build: stepRates },
+    { name: 'the edge', build: stepEdge },
+  ];
+  let cur = 0;
+  function nav() {
+    $('nav').innerHTML = '';
+    STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = (i + 1) + ' · ' + s.name; if (i === cur) b.className = 'on'; b.onclick = () => go(i); $('nav').appendChild(b); });
+  }
+  function go(i) { hush(); cur = i; nav(); const el = $('step'); el.innerHTML = ''; STEPS[i].build(el); }
+
+  function stepCell(el) {
+    el.innerHTML = '<div class="eyebrow">step 1 · one bit</div><h2>A 0 flips once. A 1 flips twice.</h2>' +
+      '<p class="say">Biphase mark: the level flips at the start of every bit, and a 1 flips once more in its middle. Which way the level points carries nothing; only the time between flips does. So a run of 0s is a square wave one bit to each half, and a run of 1s is the same square wave twice as fast. At 30 fps a bit is 1/2400 of a second: all 0s sound at 1200 Hz, all 1s at 2400 Hz, exactly an octave apart.</p>';
+    const r0 = W.waveStop(L, { rate: '30', sampleRate: SR, bits: new Array(80).fill(0), frames: 1 });
+    const r1 = W.waveStop(L, { rate: '30', sampleRate: SR, bits: new Array(80).fill(1), frames: 1 });
+    const c0 = canvas(110), c1 = canvas(110);
+    const lab = (t) => { const p = document.createElement('div'); p.className = 'key'; p.textContent = t; return p; };
+    el.append(lab('eight 0s · one flip a bit'), c0, lab('eight 1s · two flips a bit'), c1);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<button id="p0">hear all 0s</button><button id="p1">hear all 1s</button><span class="key" id="mz"></span>';
+    el.appendChild(row);
+    $('mz').textContent = 'measured at 30 fps: all 0s ' + r0.pitch.toFixed(1) + ' Hz · all 1s ' + r1.pitch.toFixed(1) + ' Hz';
+    $('p0').onclick = () => play({ rate: '30', bits: new Array(80).fill(0) }, 'all 0s at 30 fps');
+    $('p1').onclick = () => play({ rate: '30', bits: new Array(80).fill(1) }, 'all 1s at 30 fps');
+    requestAnimationFrame(() => { drawWave(c0, r0.y, 0, 160, { bitLen: 20, bits: new Array(8).fill(0), steps: true }); drawWave(c1, r1.y, 0, 160, { bitLen: 20, bits: new Array(8).fill(1), steps: true, color: '#7fb8ff' }); });
+    el.appendChild(Object.assign(document.createElement('p'), { className: 'say', textContent: 'And neither is timecode: the reader, given either one, names nothing, because there is no sync word in it. A frame is a mix of the two pitches, which is why LTC sounds like a buzzing between them.' }));
+  }
+
+  function frameControls(el, redraw) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<label>rate <select id="rate">' + RATES.map((r) => '<option' + (r === state.rate ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label>' +
+      '<label><input type="checkbox" id="honest"' + (state.honest ? ' checked' : '') + '> keep the polarity bit honest</label>' +
+      '<button id="clear">put every bit back</button><button id="pf">hear this frame</button>';
+    el.appendChild(row);
+    $('rate').onchange = (e) => { state.rate = e.target.value; state.flips.clear(); redraw(); };
+    $('honest').onchange = (e) => { state.honest = e.target.checked; redraw(); };
+    $('clear').onclick = () => { state.flips.clear(); redraw(); };
+    $('pf').onclick = () => play(cfg(), 'the frame on screen, looped');
+  }
+  const cfg = () => ({ rate: state.rate, time: '01:00:00:00', flips: [...state.flips], honest: state.honest, invert: state.invert, level: state.level });
+
+  function readout(r) {
+    const said = r.read.length ? r.read[r.read.length - 1] : null;
+    const ok = said && said.text === r.read[0].text;
+    return '<div><span>zeros in the frame</span><b>' + r.zeros + (r.zeros % 2 ? ' · odd' : ' · even') + '</b></div>' +
+      '<div><span>pitch, measured</span><b>' + r.pitch.toFixed(0) + ' Hz</b></div>' +
+      '<div><span>frames start pointing</span><b>' + r.starts.slice(0, 6).join(' ') + '</b></div>' +
+      '<div><span>the reader says</span><b class="' + (said ? 'ok' : 'bad') + '">' + (said ? said.text + ' · ' + (said.rate || '?') : 'nothing') + '</b></div>';
+  }
+
+  function stepFrame(el) {
+    el.innerHTML = '<div class="eyebrow">step 2 · a frame</div><h2>Eighty bits, one sound. Flip one and hear it move.</h2>' +
+      '<p class="say">This is 01:00:00:00, as GoButton\'s encoder sends it. Click any bit to flip it. Flip bit 0 and the frame becomes 01:00:00:01: two fewer 0s, two more flips, the pitch goes up. Flip a bit in the sync word (the gold-edged last sixteen) and the reader hears nothing at all. The green-edged bit is the polarity bit: it keeps the 0s even, so every frame starts pointing the same way. Untick "honest" and flip one bit, and the frames start pointing alternately up and down.</p>';
+    const grid = document.createElement('div'); grid.className = 'bits'; el.appendChild(grid);
+    const c = canvas(150); el.appendChild(c);
+    const st = document.createElement('div'); st.className = 'stats'; el.appendChild(st);
+    const redraw = () => {
+      const r = W.waveStop(L, Object.assign({ sampleRate: SR, frames: 6 }, cfg()));
+      grid.innerHTML = '';
+      r.bits.forEach((b, i) => {
+        const d = document.createElement('div');
+        d.className = 'bit' + (b ? ' b1' : '') + (i >= 64 ? ' sync' : '') + (i === r.pol ? ' pol' : '') + (state.flips.has(i) ? ' flipped' : '');
+        d.textContent = b; d.title = 'bit ' + i;
+        d.onclick = () => { state.flips.has(i) ? state.flips.delete(i) : state.flips.add(i); redraw(); };
+        grid.appendChild(d);
+      });
+      const bitLen = SR / L.RATES[state.rate].fps / 80;
+      drawWave(c, r.y, Math.round(r.frameStarts[1]), Math.round(r.frameStarts[1] + 80 * bitLen), { bitLen, bits: r.bits, top: 24 });
+      st.innerHTML = readout(r);
+    };
+    frameControls(el, redraw);
+    requestAnimationFrame(redraw);
+  }
+
+  function stepInvert(el) {
+    el.innerHTML = '<div class="eyebrow">step 3 · upside down</div><h2>Turn the wave over, turn it down: it still reads.</h2>' +
+      '<p class="say">A cable wired the wrong way round turns the wave upside down. Every 0 is still one flip and every 1 still two, so the reader names the same time. Turn it down a hundred times and it still reads, because the reader only asks which side of zero the wave is on. The level carries nothing. (What it can\'t survive, a hum or an offset pushing the wave off zero, is the next stop\'s work, Break it.)</p>';
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<label><input type="checkbox" id="inv"' + (state.invert ? ' checked' : '') + '> upside down</label>' +
+      '<label>level <select id="lvl"><option value="1">full</option><option value="0.1">-20 dB</option><option value="0.01">-40 dB</option></select></label><button id="pi">hear it</button>';
+    el.appendChild(row);
+    const a = canvas(120), b = canvas(120), st = document.createElement('div'); st.className = 'stats';
+    const lab = (t) => Object.assign(document.createElement('div'), { className: 'key', textContent: t });
+    el.append(lab('as sent'), a, lab('as it arrives, drawn to the same scale'), b, st);
+    const redraw = () => {
+      const base = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 4 });
+      const r = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 6, invert: state.invert, level: state.level });
+      drawWave(a, base.y, 1600, 2400, { bitLen: 20, bits: base.bits, top: 24 });
+      drawWave(b, r.y, 1600, 2400, { bitLen: 20, color: '#7fb8ff' });
+      st.innerHTML = readout(r);
+    };
+    $('lvl').value = String(state.level);
+    $('inv').onchange = (e) => { state.invert = e.target.checked; redraw(); };
+    $('lvl').onchange = (e) => { state.level = Number(e.target.value); redraw(); };
+    $('pi').onclick = () => play({ rate: '30', invert: state.invert, level: state.level }, 'the frame, ' + (state.invert ? 'upside down' : 'as sent'));
+    requestAnimationFrame(redraw);
+  }
+
+  function stepRates(el) {
+    el.innerHTML = '<div class="eyebrow">step 4 · six rates</div><h2>The same time at six rates.</h2>' +
+      '<p class="say">Eighty bits a frame at every rate, so a faster rate is a shorter bit and a higher pitch. The strips are drawn to one time scale: a 24 fps frame is a quarter longer than a 30. 23.976 and 29.97 are the same bits, a thousandth slower, a pitch nobody can hear apart. Drop-frame sets one flag bit, so its pitch sits a little higher. The reader is told none of this; it names the rate from the spacing of the sync words. Watch the first frame it names at 23.976: it says 24, because it has not yet heard two sync words to time.</p>';
+    const tbl = document.createElement('table'); el.appendChild(tbl);
+    const strips = [];
+    let html = '<tr><th>rate</th><th>bits a second</th><th>pitch, measured</th><th>the reader names it</th><th></th></tr>';
+    const res = RATES.map((rate) => W.waveStop(L, { rate, sampleRate: SR, frames: 30 }));
+    RATES.forEach((rate, k) => {
+      const r = res[k], names = [...new Set(r.read.map((x) => x.rate || '?'))];
+      html += '<tr><td>' + rate + '</td><td>' + (80 * L.RATES[rate].fps).toFixed(1) + '</td><td>' + r.pitch.toFixed(1) + ' Hz</td><td>' + names.join(', then ') + '</td><td><button data-r="' + rate + '">hear</button></td></tr>';
+    });
+    tbl.innerHTML = html;
+    tbl.querySelectorAll('button').forEach((b) => (b.onclick = () => play({ rate: b.dataset.r }, b.dataset.r + ' fps')));
+    RATES.forEach((rate) => { const c = canvas(46); strips.push(c); el.append(Object.assign(document.createElement('div'), { className: 'key', textContent: rate }), c); });
+    requestAnimationFrame(() => RATES.forEach((rate, k) => {
+      const r = res[k], len = SR / 24 * 1.02, a = Math.round(r.frameStarts[2]);
+      const frameLen = SR / L.RATES[rate].fps;
+      const y = r.y.slice(a, a + Math.round(frameLen)); const pad = new Float32Array(Math.round(len)); pad.set(y);
+      drawWave(strips[k], pad, 0, pad.length, { top: 8, color: rate.includes('drop') ? '#7fd19b' : '#e8b84a' });
+    }));
+  }
+
+  function stepEdge(el) {
+    el.innerHTML = '<div class="eyebrow">step 5 · the edge</div><h2>A square wave, softened by 25 microseconds.</h2>' +
+      '<p class="say">The standard asks for edges that rise in about 25 µs, not instantly: a hard edge sprays energy far up the spectrum and bleeds into the cables beside it. At 48 kHz a sample is 20.8 µs, so the whole soft edge is barely more than one sample. Here is one flip, sample by sample, hard and softened, and the reader names the same time from both.</p>';
+    const c = canvas(200); el.appendChild(c);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<button id="ph">hear hard</button><button id="ps">hear soft</button><span class="key" id="er"></span>';
+    el.appendChild(row);
+    const hard = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 4 }), soft = W.waveStop(L, { rate: '30', sampleRate: SR, frames: 4, soft: true });
+    let i0 = 1601; while (i0 < hard.y.length && hard.y[i0] === hard.y[i0 - 1]) i0++;
+    $('er').textContent = 'the reader names: hard ' + (hard.read[0] ? hard.read[0].text : 'nothing') + ' · soft ' + (soft.read[0] ? soft.read[0].text : 'nothing');
+    $('ph').onclick = () => play({ rate: '30' }, 'hard edges');
+    $('ps').onclick = () => play({ rate: '30', soft: true }, 'soft edges');
+    requestAnimationFrame(() => {
+      drawWave(c, hard.y, i0 - 6, i0 + 8, { steps: true, dots: true, color: '#8a8aa0', top: 20 });
+      const g = c.getContext('2d'); // the soft edge, on top of the hard one
+      const w = c.clientWidth, h = 200, top = 20, bot = h - 10, mid = (top + bot) / 2, amp = (bot - top) / 2 * 0.85, X = (i) => ((i - (i0 - 6)) / 14) * w;
+      g.strokeStyle = '#e8b84a'; g.lineWidth = 2; g.beginPath();
+      for (let i = i0 - 6; i < i0 + 8; i++) { const v = mid - soft.y[i] * amp; i === i0 - 6 ? g.moveTo(X(i), v) : g.lineTo(X(i), v); }
+      g.stroke(); g.fillStyle = '#e8b84a'; for (let i = i0 - 6; i < i0 + 8; i++) { g.beginPath(); g.arc(X(i), mid - soft.y[i] * amp, 3, 0, 7); g.fill(); }
+      g.fillStyle = '#8a8aa0'; g.font = '11px ui-monospace, Menlo, monospace'; g.fillText('grey: hard · gold: 25 µs soft · one dot a sample, 20.8 µs', 8, 14);
+    });
+  }
+
+  go(0);
+})();
+</script>
+</body>
+</html>

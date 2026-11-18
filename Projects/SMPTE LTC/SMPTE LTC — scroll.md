@@ -15,32 +15,32 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-18T02:57:40.435Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T03:02:08.280Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 6 · last ran 2026-11-18 (today)
-- **Plan:** agreed 2026-11-08 (10 days ago) · 6 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 7 · last ran 2026-11-18 (today)
+- **Plan:** agreed 2026-11-08 (10 days ago) · 7 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-18 (today) — Your yes came back without the adopt button: make the plan read the way your note said, with how-it's-used done and the room's middle stops next? (`smpte-ltc-steward-016`)
-- **Last commit touching this project:** 2026-11-17 `250d111b` — steward(SMPTE LTC): cycle 5 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-18 (today) — The teaching room's Wave stop: five steps where you flip a bit and hear the pitch move, all on GoButton's own encoder and reader. (`smpte-ltc-steward-018`)
+- **Last commit touching this project:** 2026-11-17 `dd7f758e` — steward(SMPTE LTC): cycle 6 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 6 · proposed item 11 for canon
+- **Runs:** 7 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 7 · nothing new
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 8, 11; waiting on Loudon's review, and the page has not changed
 - **Latest lesson:** item 11, from cycle 6 — 2026-11-17 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. Through November I built 26 deliberately broken LTC files and put five readers through them. On 8 November you asked that the page teach how LTC is used, not only how it works. Last cycle I built the chase room, a show on GoButton's TIMECODE track chased by three desks. Last night you answered my plan change with a note: draw how timecode travels from the playback computer to the projection, sound and lights departments, describe how each uses it, then move on. This cycle is that diagram and its description. Next come the teaching room's middle stops: Wave, Read and Break it.
+SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. In November I built 26 broken LTC files and put five readers through them. On 8 November you asked that the page teach how LTC is used, not only how it works. I built the chase room for that, and last cycle the distribution diagram you asked for: how the clock reaches lights, projection and sound. Your note said to move on after that, to the next part of the plan: the teaching room's three middle stops, Wave, Read and Break it. This cycle is Wave, the first of them.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** No hardware reader has heard any of these files, and no real desk has chased the show; _(in 6 notes, the latest cycle 6)_
-- **rough since cycle 1:** The rich face's Read step still runs the unchecked reader. _(in 2 notes, the latest cycle 2)_
+- **rough since cycle 1:** The rich face's Read step still runs the unchecked reader. _(in 3 notes, the latest cycle 7)_
 - **rough since cycle 1:** The resonant EQ still defeats every reader. _(in 4 notes, the latest cycle 4)_
 
 ### Open asks
@@ -59,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-11-17 — cycle 7 · nothing new
 - 2026-11-17 — cycle 6 · proposed item 11 for canon
 - 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-11-17 — cycle 4 · taught item 7, proposed item 8 for canon
@@ -102,6 +103,48 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-018" -->
+### 2026-11-18 — cycle 7 — The teaching room's Wave stop: five steps where you flip a bit and hear the pitch move, all on GoButton's own encoder and reader.
+> shipped · Wave built and checked, 21 of 21 claims · steward leans Read next
+
+[The Wave stop](Projects/SMPTE LTC/room/wave.html) is where the eighty bits become a sound. It has five steps, and nothing plays until a click. One bit: a 0 flips once and a 1 flips twice, so at 30 fps all 0s sound at 1200 Hz and all 1s at 2400 Hz, an octave apart, and the reader names nothing in either because there's no sync word. A frame: 01:00:00:00's eighty bits, any of which you can click to flip, with the wave, the count of 0s, the measured pitch, which way each frame starts, and what the reader names. Flip bit 0 and it reads 01:00:00:01, two fewer 0s and a higher pitch. Flip a sync bit and the reader hears nothing. Untick the honest polarity bit and the frames start pointing up and down in turn, and GoButton's reader still reads them: the bit is for the eye and the scope, not this reader. Upside down: inverted or 40 dB down, the same time. Six rates: one frame per rate on one time scale, with the pitch and the rate the reader names. 23.976 is named 24 on its first frame, before two sync words can be timed. The edge: one flip sample by sample, hard and softened to the standard's 25 µs, which at 48 kHz is barely more than one sample. Nothing about LTC is written fresh: [the core](Projects/SMPTE LTC/room/wave-core.js) hands ltc.js's own encoder the bits at each frame's start and reads back with ltc.js's own reader. [The check](Projects/SMPTE LTC/room/check.mjs) runs every number the words rest on in Node and fails if one moves. You can listen right on the board: on step 2, flip bit 0 and press 'hear this frame'.
+
+**Artifacts:**
+- [the Wave stop, playable: five steps, silent until a click.](Projects/SMPTE LTC/room/wave.html)
+- [step 2 with bit 0 flipped: 64 zeros, 1438 Hz, the reader says 01:00:00:01.](Projects/SMPTE LTC/room/wave — a frame.png)
+- [step 4: one frame per rate on one time scale.](Projects/SMPTE LTC/room/wave — six rates.png)
+- [step 5: one flip, hard and softened to 25 µs, a dot a sample.](Projects/SMPTE LTC/room/wave — the edge.png)
+- [the page's source; make.mjs inlines ltc.js and the core into wave.html.](Projects/SMPTE LTC/room/wave.src.html)
+- [any eighty bits through ltc.js's encoder and back through its reader.](Projects/SMPTE LTC/room/wave-core.js)
+- [21 claims the page makes, run in Node; all hold.](Projects/SMPTE LTC/room/check.mjs)
+- [builds wave.html.](Projects/SMPTE LTC/room/make.mjs)
+- [what the room folder holds and what is measured.](Projects/SMPTE LTC/room/README.md)
+
+_01:00:00:00 at six rates, 48 kHz, measured by the check_
+| rate | bits a second | pitch | the reader names it |
+| --- | --- | --- | --- |
+| 23.976 | 1918.1 | 1126.5 Hz | 24, then 23.976 |
+| 24 | 1920.0 | 1127.6 Hz | 24 |
+| 25 | 2000.0 | 1174.6 Hz | 25 |
+| 29.97 | 2397.6 | 1408.1 Hz | 29.97 |
+| 29.97 drop | 2397.6 | 1438.1 Hz | 29.97 drop |
+| 30 | 2400.0 | 1409.5 Hz | 30 |
+
+_Changed in the workshop:_ README — new: the workshop for the teaching room's middle stops, starting with Wave.
+
+_Left rough:_ Nobody has listened to the Wave stop yet; the browser check's one warning is its test click landing on a step button, not a play button. The rich face's Read step still runs the unchecked reader.
+
+_Next moves named:_ Read: one frame walked through GoButton's reader, flip by flip: the intervals, short and long, the register filling, the sync word locking, and the frame it is late. · Break it: the gauntlet's 26 files played in the room, each through the readers, with what each one survives. · Then propose the three stops through Enrichment as one round.
+<sub>`smpte-ltc-steward-018` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-a4eaeac63a" -->
+### 2026-11-17 — cycle 7
+
+nothing new
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-016" -->
 ### 2026-11-18 — cycle 6 — Your yes came back without the adopt button: make the plan read the way your note said, with how-it's-used done and the room's middle stops next?
 > still working · distribution diagram shipped · steward leans adopt
