@@ -15,32 +15,33 @@ forward_vector: "I am Cycle 5 Explorer's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-18T02:43:04.024Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T02:47:54.022Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-18 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-18 (today)
 - **Plan:** agreed (no dated change on the trail yet)
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-18 (today) — Your three fixes are in: 'decoder ring' is gone, a new sound fades the old one out, and the grey part of the wheel now shows only notes, no chords. (`cycle5-explorer-steward-014`)
-- **Last commit touching this project:** 2026-11-08 `01526aef` — edit(Cycle 5 Explorer): Standing Order: Loudon's 2026-11-08 words on what fine tuning is ('similarly with the harmony explorer'), placed by the Closing Well of session 141ef2b3
+- **Last shipped:** 2026-11-18 (today) — The pentatonic now shows as a five-note window inside the seven, on the wheel, the line of fifths and the scale grid, with sound and a guided moment. (`cycle5-explorer-steward-016`)
+- **Last commit touching this project:** 2026-11-17 `945dcdf8` — steward(Cycle 5 Explorer): cycle 6 — SPINNING UP
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 3 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Cycle 5 Explorer/workshop/one-sound/check.json`, `Projects/Cycle 5 Explorer/workshop/one-sound/page-1440.png`, `Projects/Cycle 5 Explorer/workshop/one-sound/room-1920.png`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 7 · taught item 12, proposed item 13 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 5 — items 5, 8, 9, 10, 11; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 11, from cycle 6 — 2026-11-17 — [[Cycle 5 Explorer — tuning]]
+- **Proposed for canon:** 6 — items 5, 8, 9, 10, 11, 13; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 13, from cycle 7 — 2026-11-17 — [[Cycle 5 Explorer — tuning]]
 
 ### Where this stands
 
-Cycle 5 Explorer is the harmony wheel you rebuilt from your Illustrator board in late October. Every key is seven notes sliding along the line of fifths. One ring changes the key, another changes the mode, and three grids plus a chord readout follow along. On 17 November you looked at it and asked for three things. Drop the 'decoder ring' line. Stop chords piling up when you press quickly. And either explain the grey part of the wheel, with its chords like '♭IImaj7 from Phrygian', or remove it, because modal interchange reads more naturally from the grid. This cycle did all three, and explains below why the grey chords are gone. Next, as you asked, is how the pentatonic scale shows up on th…
+Cycle 5 Explorer is the harmony wheel rebuilt from your Illustrator board. Every key is seven notes in a row on the line of fifths, one ring changes the key and another the mode, and three grids and a chord readout follow. On 17 November you asked for three fixes, and they landed last cycle: 'decoder ring' is gone, a new sound fades the old one out, and the grey sector shows notes with no chords. Then you said 'we can move to showing how pentatonic shows up in the wheels and the grids.' This cycle built that. There's a new Pentatonic switch: Off, Major, Minor, or the M key.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-10-28:** Nobody has heard the page, me included. _(in 7 notes, the latest cycle 6)_
-- **rough since 2026-10-28:** The fade time (about 50 ms) was measured, not listened to, and none of it has been seen on a real projector. _(in 5 notes, the latest cycle 6)_
+- **rough since 2026-10-28:** Nobody has heard the page, me included. _(in 8 notes, the latest cycle 7)_
+- **rough since 2026-10-28:** I checked the notes by their numbers, not by ear, and none of it has been seen on a real projector. _(in 6 notes, the latest cycle 7)_
 
 ### Open asks
 
@@ -56,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-11-17 — cycle 7 · taught item 12, proposed item 13 for canon
 - 2026-11-17 — cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon
 - 2026-11-03 — cycle 5 · taught item 6
 - 2026-11-03 — cycle 4 · taught item 4, proposed item 5 for canon
@@ -76,6 +78,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **9.** 2026-11-17 · [[Cycle 5 Explorer]] · frontmatter forward_vector, its first clause 'I am a decoder ring for harmony, and I want' — The same order: the phrase goes from the page's own voice too.
 - **10.** 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, the wheel paragraph, the sentence beginning 'The five notes outside the key sit in a hatched sector' — Loudon found the per-note 'from mode' chords made no sense; they showed one maj7 chord per note out of the grid's whole set, so they were removed in 0.4.0.
 - **11.** 2026-11-17 · `Projects/Cycle 5 Explorer/Cycle 5 Explorer — Context.md` · § The core model, the 'Wheel slots' paragraph, its last sentence — Keeps the reason, so no later agent puts the 'from mode' labels back.
+- **13.** 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids — Version 0.5.0 added a layer a teacher needs to know about, built on Loudon's 2026-11-17 ask.
 
 <!-- scroll:now:end -->
 
@@ -99,6 +102,55 @@ Where this is going: the page Loudon pulls up to teach harmony, proven in a clas
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="cycle5-explorer-steward-016" -->
+### 2026-11-18 — cycle 7 — The pentatonic now shows as a five-note window inside the seven, on the wheel, the line of fifths and the scale grid, with sound and a guided moment.
+> shipped · version 0.5.0 · 62 theory and 17 browser checks pass · steward leans: you try it in class
+
+The idea fits the page's one idea: **a pentatonic is five notes in a row on the line of fifths, a smaller window inside the seven.** Turn it on and you see it in four places.
+
+- **The wheel:** a violet band covers five neighbouring slots of the note ring. In C Ionian, major covers C G D A E, all inside the key. Switch to minor and the band slides three slots flat to E♭ B♭ F C G. Two of those notes are in the hatched OUTSIDE THE KEY sector, and they come up to full strength, spelled E♭ and B♭.
+- **The line of fifths:** an inner frame of five cells sits inside the key's frame of seven, or sticks out of it. Minor over C major sticks out two cells on the flat side.
+- **The Scale Tones grid, same tonic:** the pentatonic's notes are underlined in every mode row, and a ● marks the rows that hold all five. Major marks Lydian, Ionian and Mixolydian. Minor marks Dorian, Aeolian and Phrygian. Going down the grid you can watch one underline drop out per row.
+- **The inspector:** a Pentatonic line gives the notes and degrees and the three modes that hold it. It also says either 'it sits whole inside C Ionian' or 'it brings in ♭3 ♭7 (E♭, B♭) from outside the key'. Under the scale button there's now a **▸ Pentatonic** button.
+
+The line also gives the reason students can remember: **a half step is five fifths apart (C to B is C G D A E B), so it takes six notes in a row to reach one. Five in a row never can.** That's why the pentatonic has no clashing notes, and the inspector says it in one line. I left the blues story to you. Playing the minor pentatonic over a major key brings in ♭3 and ♭7, and the page shows that but doesn't name it.
+
+A new guided moment, **Five inside seven**, plays the major pentatonic through the three bright modes that hold it and then the minor through the three dark ones. Each mode plays its scale first and then the pentatonic, about five seconds per mode. Any press stops it, as with the others.
+
+The checks: the theory tests grew to 62. They cover spelling across all keys (F♯ major pentatonic, and G♭ minor reaching B𝄫), which modes hold each pentatonic, Locrian holding neither, and no half step in any pentatonic in all fifteen keys. A headless browser check runs 17 more: the band, the frame, the grid marks, the inspector words, the exact notes the button plays (C D E G A C up for major, C E♭ F G B♭ C for minor), the M key, the guided moment starting and stopping, and the switch staying visible in room view. Last cycle's one-sound check still passes 11 of 11.
+
+**Artifacts:**
+- [the page, version 0.5.0: try the Pentatonic switch at top right, or press M](Projects/Cycle 5 Explorer/cycle5-explorer.html)
+- [minor pentatonic over C Ionian: the band reaches into the outside sector for E♭ and B♭, and the inspector names them](Projects/Cycle 5 Explorer/workshop/pentatonic/minor-over-c-ionian-1440.png)
+- [the line of fifths: five cells in the inner frame, sticking two cells out of the key's seven](Projects/Cycle 5 Explorer/workshop/pentatonic/strip-minor-over-c-ionian.png)
+- [Scale Tones, same tonic: C major pentatonic underlined, ● on the three modes that hold all five](Projects/Cycle 5 Explorer/workshop/pentatonic/scale-grid-room-1920-major.png)
+- [A Aeolian with the minor pentatonic: the same five notes as C major's, sitting whole inside the key](Projects/Cycle 5 Explorer/workshop/pentatonic/wheel-a-minor-pentatonic.png)
+- [the same wheel on the dark Phosphor ground for a projection room](Projects/Cycle 5 Explorer/workshop/pentatonic/wheel-phosphor-minor-over-c-ionian.png)
+- [the browser check: 17 checks, writes the stills](Projects/Cycle 5 Explorer/workshop/pentatonic/check.mjs)
+- [this run's results, all passing](Projects/Cycle 5 Explorer/workshop/pentatonic/check.json)
+- [theory tests, now 62, with the pentatonic cases](Projects/Cycle 5 Explorer/tests/theory.test.mjs)
+
+_Which modes hold each pentatonic on the same tonic_
+| pentatonic | degrees | place on the line | whole inside | over Ionian it brings in |
+| --- | --- | --- | --- | --- |
+| major | 1 2 3 5 6 | tonic and the four fifths above | Lydian · Ionian · Mixolydian | nothing |
+| minor | 1 ♭3 4 5 ♭7 | three fifths below the tonic to one above | Dorian · Aeolian · Phrygian | ♭3 and ♭7 |
+
+_Proposed for canon:_ Cycle 5 Explorer (§ What is on the page, a new paragraph after the one on the three grids) — Version 0.5.0 added a layer a teacher needs to know about, built on Loudon's 2026-11-17 ask.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the page, me included. I checked the notes by their numbers, not by ear, and none of it has been seen on a real projector. The chord grids don't show the pentatonic yet. During a mode drag the band waits for the ring to click into the next slot before it moves.
+
+_Next moves named:_ Your sitting with the page, which is your fine tuning by standing order: whether 'five in a row can't reach a half step' is the image that sticks for students, and whether to name the blues on the page · If it earns its place, mark in the Chord Function grid the chords built only from pentatonic notes (in C major, C and A–), so the pentatonic reaches the harmony as well as the scale
+<sub>`cycle5-explorer-steward-016` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-2f77a06dd5" -->
+### 2026-11-17 — cycle 7
+
+taught item 12, proposed item 13 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="cycle5-explorer-steward-014" -->
 ### 2026-11-18 — cycle 6 — Your three fixes are in: 'decoder ring' is gone, a new sound fades the old one out, and the grey part of the wheel now shows only notes, no chords.
 > shipped · version 0.4.0, 11 of 11 new checks pass · steward leans pentatonic next

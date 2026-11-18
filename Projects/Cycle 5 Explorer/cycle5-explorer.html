@@ -146,13 +146,14 @@ label, input[type="range"] {user-select: none; -webkit-user-select: none;}
 /* The colour code keeps fixed meaning (Loudon, from the original video): each category is one token
    everywhere on the page, on both grounds. The mapping is written in the project's Context.
    notes = ink · degrees = ASSUMED amber (the tan) · functions = DATASHEET blue · qualities = cat-2 (dark green)
-   modes = cat-5 (rose) · accent = the one lit thing, the sounding chord. */
+   modes = cat-5 (rose) · pentatonic = cat-4 (violet) · accent = the one lit thing, the sounding chord. */
 :root {
   --note: var(--ink);
   --degree: var(--source-assumed);
   --function: var(--source-datasheet);
   --quality: var(--cat-2);
   --mode: var(--cat-5);
+  --pent: var(--cat-4);
   --font-music: 'JetBrains Mono', 'Noto Music', 'IBM Plex Mono', Menlo, monospace;
 }
 @property --rot { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
@@ -284,6 +285,11 @@ table.g td.ct { color: var(--note); font-weight: 600; }
 table.g td.tn { color: var(--function); border-style: dashed; }
 table.g td.av { color: var(--ink-3); text-decoration: line-through; border-style: dashed; border-color: var(--rule-soft); }
 table.g td.borrow { border-style: dashed; }
+table.g td.pent { box-shadow: inset 0 -4px 0 var(--pent); }
+table.g td.changed.pent { box-shadow: inset 0 0 0 2px var(--accent), inset 0 -6px 0 var(--pent); }
+table.g .pmark { display: inline-block; width: 1.1em; font-style: normal; color: var(--pent); }
+.pentband { fill: var(--pent); fill-opacity: .16; stroke: var(--pent); stroke-width: 2; }
+.lof .pwin { position: absolute; top: 34px; bottom: 4px; border: 2px solid var(--pent); transition: left 120ms linear; z-index: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink-2); font-size: 11px; margin-top: var(--space-2); }
 .legend i { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; border: var(--stroke-rule) solid var(--rule); }
 
@@ -379,6 +385,9 @@ body.room { padding-block: 6px; }
       <div class="ctl"><span class="eyebrow">Ground</span>
         <div class="seg" id="themeSeg" role="group" aria-label="Ground">
           <button data-v="paper">Paper</button><button data-v="phosphor">Phosphor</button></div></div>
+      <div class="ctl"><span class="eyebrow">Pentatonic</span>
+        <div class="seg" id="pentSeg" role="group" aria-label="Pentatonic">
+          <button data-v="off">Off</button><button data-v="major">Major</button><button data-v="minor">Minor</button></div></div>
     </div>
   </header>
 
@@ -434,7 +443,7 @@ body.room { padding-block: 6px; }
   </section>
 
   <section class="panel">
-    <div class="gridhead"><h2>Under the hood: the line of fifths</h2><span class="gridnote" style="margin:0">Every key is a 7-note window. Click a note to make it the tonic.</span></div>
+    <div class="gridhead"><h2>Under the hood: the line of fifths</h2><span class="gridnote" style="margin:0" id="lofNote">Every key is a 7-note window. Click a note to make it the tonic.</span></div>
     <div class="lof"><div class="lof-inner" id="lof"></div></div>
   </section>
 
@@ -447,6 +456,7 @@ body.room { padding-block: 6px; }
       <button class="btn" data-tour="cycle">Around the cycle</button>
       <button class="btn" data-tour="borrow">Borrow one chord</button>
       <button class="btn" data-tour="keys">Walk the keys</button>
+      <button class="btn" data-tour="pent">Five inside seven</button>
     </div>
   </section>
 
@@ -454,13 +464,13 @@ body.room { padding-block: 6px; }
     <div class="keys">
       <span><kbd>←</kbd> <kbd>→</kbd> key by fifths</span><span><kbd>↑</kbd> <kbd>↓</kbd> brighter / darker</span>
       <span><kbd>1</kbd>–<kbd>7</kbd> diatonic chords</span><span><kbd>S</kbd> scale</span><span><kbd>D</kbd> drone</span>
-      <span><kbd>T</kbd> same notes / same tonic</span><span><kbd>N</kbd> notation</span><span><kbd>P</kbd> ground</span><span><kbd>R</kbd> room view</span><span><kbd>Space</kbd> play progression</span>
+      <span><kbd>T</kbd> same notes / same tonic</span><span><kbd>N</kbd> notation</span><span><kbd>M</kbd> pentatonic</span><span><kbd>P</kbd> ground</span><span><kbd>R</kbd> room view</span><span><kbd>Space</kbd> play progression</span>
     </div>
     <div class="titleblock" aria-label="Title block">
       <div class="name"><span class="k">Name</span>CYCLE 5 EXPLORER</div>
       <div class="sub2"><span class="k">Subtitle</span>Keys and modes on the line of fifths</div>
       <div><span class="k">Number</span>C5E-01</div>
-      <div><span class="k">Version</span>0.4.0</div>
+      <div><span class="k">Version</span>0.5.0</div>
       <div class="status"><span class="k">Status</span>SKETCH · dialects unconfirmed</div>
       <div><span class="k">Drawn</span>2026-10-28</div>
       <div class="sub2"><span class="k">Source</span>Illustrator board, 2026-10-27 rebuild</div>
@@ -517,6 +527,7 @@ const S = {
   keep: "notes", dialect: "berklee", voicing: "seventh", view: "parallel",
   sel: { d: 0, src: "c" },  // selected chord, relative to tonic
   prog: [], progName: "", loop: false, build: false, tempo: 88, drone: false, theme: "paper",
+  pent: "off",              // "off" | "major" | "minor": the five-note window drawn inside the seven
 };
 const T = () => S.L + S.m;
 const okTonic = t => t >= -7 && t <= 7;   // C♭ … C♯
@@ -556,6 +567,20 @@ function outside(s) {
   if (v1 && v2) d = Math.abs(m - (6 - d1)) < Math.abs(m - (-d2)) ? d1 : d2;
   else d = v1 ? d1 : d2;
   return { k: t + d, d, src: d > 0 ? 6 - d : -d };
+}
+// The pentatonic is a five-note window inside the seven. Major starts on the tonic's own slot (1 5 2 6 3),
+// minor three fifths lower (♭3 ♭7 4 1 5). A half step is five fifths apart, so it takes six notes in a row
+// on the line to reach one: five in a row never can. A pentatonic sits whole inside exactly three modes on
+// its tonic (major: Lydian, Ionian, Mixolydian; minor: Dorian, Aeolian, Phrygian); anywhere else it brings
+// notes in from outside the key.
+const PENTS = { major: { lo: 0, name: "major pentatonic" }, minor: { lo: -3, name: "minor pentatonic" } };
+const autoPent = (m = S.m) => m <= 2 ? "major" : "minor";
+function pent(kind = S.pent, t = T(), m = S.m) {
+  if (!PENTS[kind]) kind = autoPent(m);
+  const lo = PENTS[kind].lo, ds = [0, 1, 2, 3, 4].map(i => lo + i);
+  const holds = [0, 1, 2, 3, 4, 5, 6].filter(r => lo >= -r && lo + 4 <= 6 - r);
+  const byStep = [...ds].sort((a, b) => stepOf(a) - stepOf(b));
+  return { kind, name: PENTS[kind].name, lo, ds, byStep, ks: byStep.map(d => t + d), out: ds.filter(d => d < -m || d > 6 - m), holds };
 }
 const slotNote = s => s <= 6 ? S.L + s : outside(s).k;
 const slotChord = s => s <= 6 ? { d: s - S.m, src: "c" } : { d: outside(s).d, src: outside(s).src };
@@ -634,6 +659,12 @@ function playScale(tonicK = T(), mode = S.m, when = 0) {
   const seq = withOctaves([...ks, tonicK], 4);
   seq.forEach((n, i) => voice(midiOf(n.k, n.oct), t0 + i * .2, i === seq.length - 1 ? .7 : .22, .2));
   return seq.length * .2 + .6;
+}
+function playPent(kind = S.pent, when = 0) {
+  newTake(); const t0 = AC.currentTime + .03 + when, p = pent(kind);
+  const seq = withOctaves([...p.ks, T()], 4);
+  seq.forEach((n, i) => voice(midiOf(n.k, n.oct), t0 + i * .22, i === seq.length - 1 ? .7 : .24, .2));
+  return seq.length * .22 + .6;
 }
 function playNote(k) { newTake(); voice(midiOf(k, 4), AC.currentTime + .02, .6, .22); }
 function drone(on) {
@@ -737,12 +768,20 @@ function renderWheel(degRot = 0, noteRot = 0, live = false) {
   h += `<circle r="${R.hub}" fill="none" stroke="var(--scope-grid)"/><circle r="${R.hub / 2}" fill="none" stroke="var(--scope-grid)"/>`;
   h += `<polygon points="${poly}" fill="none" stroke="var(--scope-trace)" stroke-width="1.5" stroke-linejoin="miter"/>`;
   toneSlots.forEach((s, i) => { const [x, y] = P(R.hub, s); h += `<circle cx="${x}" cy="${y}" r="${i === 0 ? 5 : 3.5}" fill="${i === 0 ? "var(--scope-trace-2)" : "var(--scope-trace)"}"/>`; });
+  // the pentatonic: five slots in a row on the note ring. Where it runs past the key into the hatched
+  // sector, the notes it borrows take its own spelling and full strength.
+  const pn = S.pent !== "off" ? pent() : null, pentAt = {};
+  if (pn) {
+    const s0 = pn.lo + S.m;
+    h += `<path class="pentband" d="${arc(R.note - 20, R.note + 20, s0 - .46, s0 + 4.46)}"/>`;
+    pn.ds.forEach(d => { pentAt[mod(d + S.m, 12)] = T() + d; });
+  }
   for (let s = 0; s < 12; s++) {
-    const k = slotNote(s), i = toneSlots.indexOf(s), tens = sel.tens.find(t => semis(t.k) === semis(k) && !t.avoid);
+    const k = pentAt[s] ?? slotNote(s), i = toneSlots.indexOf(s), tens = sel.tens.find(t => semis(t.k) === semis(k) && !t.avoid);
     let ring = "";
     if (i >= 0) ring = `<circle r="21" fill="none" stroke="var(--accent)" stroke-width="${i === 0 ? 2.5 : 1.5}"/>`;
     else if (tens) ring = `<circle r="21" fill="none" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".7"/>`;
-    h += up(R.note, s, `${ring}<text class="t-note" data-hit="note" data-s="${s}" opacity="${s > 6 ? .55 : 1}">${nm(k)}</text>`);
+    h += up(R.note, s, `${ring}<text class="t-note" data-hit="note" data-s="${s}" opacity="${s > 6 && !(s in pentAt) ? .55 : 1}">${nm(k)}</text>`);
   }
   h += `</g>`;
   W.innerHTML = h;
@@ -870,6 +909,16 @@ function staffSVG(notes, keySig) {
   return `<svg viewBox="0 0 480 150" role="img" aria-label="Staff notation">${clef}${sig}${body}${note}</svg>`;
 }
 let staffMode = "chord";
+function pentFact() {
+  if (S.pent === "off") return "";
+  const p = pent(), t = T(), here = `${nm(t)} ${MODES[S.m].name}`;
+  const fit = p.out.length
+    ? `In ${here} it brings in <span class="num deg">${p.out.map(SD).join(" ")}</span> (${p.out.map(d => nm(t + d)).join(", ")}) from outside the key.`
+    : `It sits whole inside ${here}.`;
+  return `<dt>Pentatonic</dt><dd><b>${nm(t)} ${p.name}</b>: ${p.ks.map(k => `<b>${nm(k)}</b>`).join(" ")} <span class="deg num">${p.byStep.map(SD).join(" ")}</span><br>
+    Five notes in a row on the line, so no half steps. It fits whole in three modes: ${p.holds.map(r => `<span class="md">${MODES[r].name}</span>`).join(", ")}. ${fit}</dd>`;
+}
+function setPent(v) { S.pent = v; renderHeader(); renderWheel(); renderInspector(); renderGrids(); renderStrip(); }
 function renderInspector() {
   const t = T(), m = S.m, P = S.L + 1, M = MODES[m];
   const vsMajor = []; for (let d = -m; d <= 6 - m; d++) if (accOf(d) !== 0 || d === 6) vsMajor.push(SD(d));
@@ -887,13 +936,16 @@ function renderInspector() {
       <dt>Key signature</dt><dd>${sig}, the notes of <b>${nm(P)}</b> major</dd>
       <dt>One step brighter</dt><dd><span class="num deg">${bright}</span></dd>
       <dt>One step darker</dt><dd><span class="num deg">${dark}</span></dd>
+      ${pentFact()}
     </dl>
     <div class="acts">
       <button class="btn" id="bScale">▸ Scale</button>
+      <button class="btn" id="bPent">▸ Pentatonic</button>
       <button class="btn" id="bTonic">▸ Tonic chord</button>
       <button class="btn" id="bDrone" aria-pressed="${S.drone}">Drone on ${nm(t)}</button>
     </div>`;
   document.getElementById("bScale").onclick = () => playScale();
+  document.getElementById("bPent").onclick = () => { if (S.pent === "off") setPent(autoPent()); playPent(); };
   document.getElementById("bTonic").onclick = () => selectChord({ d: 0, src: "c" });
   document.getElementById("bDrone").onclick = toggleDrone;
 
@@ -941,6 +993,10 @@ function renderGrids() {
   document.getElementById("scaleNote").textContent = par
     ? `Every mode on ${nm(t)}, bright to dark. Each row changes exactly one note from the row above.`
     : `The seven modes made from the notes of ${nm(L + 1)} major. Same notes, a different home each row.`;
+  const pn = S.pent !== "off" ? pent() : null;
+  if (pn) document.getElementById("scaleNote").textContent += par
+    ? ` Underlined: the ${nm(t)} ${pn.name}. The rows marked ● hold all five of its notes.`
+    : ` Underlined: the notes of the ${nm(t)} ${pn.name} that this key has.`;
   document.getElementById("funcNote").textContent = par
     ? `The modal interchange chart on ${nm(t)}. Any chord here can be borrowed into ${nm(t)} ${MODES[m].name}.`
     : `Each row reads the same chords from a different tonic. The functions move; the chords stay.`;
@@ -951,8 +1007,8 @@ function renderGrids() {
     h += `<tr><th></th>${ROMAN.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr>`;
     for (let r = 0; r < 7; r++) {
       const ds = []; for (let d = -r; d <= 6 - r; d++) ds.push(d); ds.sort((a, b) => stepOf(a) - stepOf(b));
-      h += `<tr class="${r === m ? "cur" : ""}"><th class="rowh" data-mode="${r}">${nm(t)} <span class="md">${MODES[r].name}</span></th>`;
-      ds.forEach(d => { const ch = r > 0 && d === -r; h += `<td class="${ch ? "changed" : ""} ${d === 0 ? "tonic" : ""}" data-k="${t + d}" title="${ch ? `was ${SD(7 - r)}` : ""}"><span class="deg num">${SD(d)}</span><small>${nm(t + d)}</small></td>`; });
+      h += `<tr class="${r === m ? "cur" : ""}"><th class="rowh" data-mode="${r}">${pn ? `<i class="pmark">${pn.holds.includes(r) ? "●" : ""}</i>` : ""}${nm(t)} <span class="md">${MODES[r].name}</span></th>`;
+      ds.forEach(d => { const ch = r > 0 && d === -r; h += `<td class="${ch ? "changed" : ""} ${d === 0 ? "tonic" : ""} ${pn && pn.ds.includes(d) ? "pent" : ""}" data-k="${t + d}" title="${ch ? `was ${SD(7 - r)}` : ""}"><span class="deg num">${SD(d)}</span><small>${nm(t + d)}</small></td>`; });
       h += `</tr>`;
     }
   } else {
@@ -960,7 +1016,7 @@ function renderGrids() {
     for (let r = 0; r < 7; r++) {
       if (!okTonic(L + r)) continue;
       h += `<tr class="${r === m ? "cur" : ""}"><th class="rowh" data-mode="${r}">${nm(L + r)} <span class="md">${MODES[r].name}</span></th>`;
-      for (let s = 0; s < 7; s++) h += `<td class="${s === r ? "tonic" : ""}" data-k="${L + s}"><span class="deg num">${SD(s - r)}</span></td>`;
+      for (let s = 0; s < 7; s++) h += `<td class="${s === r ? "tonic" : ""} ${pn && pn.ds.includes(L + s - t) ? "pent" : ""}" data-k="${L + s}"><span class="deg num">${SD(s - r)}</span></td>`;
       h += `</tr>`;
     }
   }
@@ -1031,6 +1087,11 @@ function renderStrip() {
   const t = T(), L = S.L, sel = resolve(S.sel), el = document.getElementById("lof");
   let h = `<div class="range" style="left:${(-7 - LOF_MIN) * CW + 4}px;width:${15 * CW - 8}px"><span>TONIC RANGE C♭ – C♯</span></div>`;
   h += `<div class="win" style="left:${(L - LOF_MIN) * CW + 2}px;width:${7 * CW - 4}px"></div>`;
+  const pn = S.pent !== "off" ? pent() : null;
+  if (pn) h += `<div class="pwin" style="left:${(t + pn.lo - LOF_MIN) * CW + 6}px;width:${5 * CW - 12}px"></div>`;
+  document.getElementById("lofNote").textContent = pn
+    ? `The inner frame is the ${nm(t)} ${pn.name}: five in a row, inside or sticking out of the seven.`
+    : "Every key is a 7-note window. Click a note to make it the tonic.";
   for (let k = LOF_MIN; k <= LOF_MAX; k++) {
     const d = k - t, inWin = k >= L && k <= L + 6, inPar = Math.abs(d) <= 6;
     const ci = sel.tones.findIndex(x => x === k), tn = sel.tens.find(x => x.k === k && !x.avoid);
@@ -1119,10 +1180,12 @@ function renderHeader() {
   document.querySelectorAll("#keepSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.keep));
   document.querySelectorAll("#voiceSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.voicing));
   document.querySelectorAll("#themeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.theme));
+  document.querySelectorAll("#pentSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.pent));
 }
 function setTheme(t) { S.theme = t; document.documentElement.setAttribute("data-theme", t); renderHeader(); }
 document.getElementById("themeSeg").onclick = e => { const b = e.target.closest("button"); if (b) setTheme(b.dataset.v); };
 if (new URLSearchParams(location.search).get("theme") === "phosphor") setTheme("phosphor");
+document.getElementById("pentSeg").onclick = e => { const b = e.target.closest("button"); if (b) { setPent(b.dataset.v); if (S.pent !== "off") playPent(); } };
 document.getElementById("keepSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.keep = b.dataset.v; renderHeader(); } };
 document.getElementById("voiceSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.voicing = b.dataset.v; renderHeader(); playChord(S.sel); } };
 document.getElementById("keyDown").onclick = () => { stopTour(); if (shiftKey(-1)) playChord({ d: 0, src: "c" }); };
@@ -1154,6 +1217,17 @@ async function runTour(name) {
     const p = PRESETS.find(x => x.name === (name === "cycle" ? "Diatonic cycle 5" : "IV to minor IV"));
     if (name === "borrow" && S.m !== 1) setMode(1, "tonic");
     S.prog = p.ch.map(([d, src]) => ({ d, src })); S.progName = p.name; renderProg(); startProg();
+  } else if (name === "pent") {
+    // the major pentatonic through the three bright modes that hold it, then the minor through the three dark ones
+    const keep = S.keep; S.keep = "tonic";
+    for (const [kind, modes] of [["major", [0, 1, 2]], ["minor", [3, 4, 5]]]) {
+      if (!alive()) break; setPent(kind);
+      for (const m of modes) {
+        if (!alive()) break; setMode(m, "tonic"); let len = seq(() => playScale()); await wait(len * 1000 + 250);
+        if (!alive()) break; len = seq(() => playPent()); await wait(len * 1000 + 500);
+      }
+    }
+    S.keep = keep; renderHeader();
   } else if (name === "keys") {
     // sharp side C G D A E B F♯, then back to C and down the flat side to G♭
     const path = [0, 1, 2, 3, 4, 5, 6, 0, -1, -2, -3, -4, -5, -6];
@@ -1178,6 +1252,7 @@ document.addEventListener("keydown", e => {
   else if (k === "d" || k === "D") toggleDrone();
   else if (k === "t" || k === "T") { S.keep = S.keep === "tonic" ? "notes" : "tonic"; renderHeader(); }
   else if (k === "n" || k === "N") { const ks = Object.keys(DIALECTS); S.dialect = ks[(ks.indexOf(S.dialect) + 1) % ks.length]; renderAll(); }
+  else if (k === "m" || k === "M") { const o = ["off", "major", "minor"]; setPent(o[(o.indexOf(S.pent) + 1) % 3]); if (S.pent !== "off") playPent(); }
   else if (k === "p" || k === "P") setTheme(S.theme === "paper" ? "phosphor" : "paper");
   else if (k === "r" || k === "R") { document.body.classList.toggle("room"); renderWheel(); }
   else if (k === " ") { stopTour(); playing ? stopProg(true) : startProg(); }

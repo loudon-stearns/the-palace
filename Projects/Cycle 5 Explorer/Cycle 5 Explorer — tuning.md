@@ -74,3 +74,13 @@ What Cycle 5 Explorer's steward cycles taught the page, and the changes to the h
     > Slots 7 to 11 are the five outside notes. They carry no chord (removed 2026-11-18 at Loudon's question): the old rule showed, for each, the chord on that note in the first darker parallel mode that contains it, which was always the maj7 one and never a chord like iv–7 whose root is diatonic. `outside()` still picks each outside note's spelling.
 
 - run · 2026-11-17 · cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon
+
+## From cycle 7 — 2026-11-17
+
+12. Function declarations in the page's script are properties of window, so a browser check can wrap voice() to record the exact MIDI notes a button plays and test sound without listening. *(offered by the steward, cycle 7)*
+13. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids · canon change owed *(proposed by the steward, cycle 7)*
+    Why: Version 0.5.0 added a layer a teacher needs to know about, built on Loudon's 2026-11-17 ask.
+    Path: `Projects/Cycle 5 Explorer.md`
+    > A **pentatonic** switch (Off, Major, Minor; key M) draws the five-note window inside the seven: a band on the note ring, an inner frame on the line of fifths, and underlines in the Scale Tones grid, with a dot on the three modes that hold all five (Lydian, Ionian and Mixolydian for major; Dorian, Aeolian and Phrygian for minor). A half step is five fifths apart, so five notes in a row never reach one, and that is why the pentatonic has no clashing notes. Where it runs outside the key, as the minor pentatonic does over a major key, the notes it brings in light up in the hatched sector. A guided moment, Five inside seven, plays it through the modes that hold it.
+
+- run · 2026-11-17 · cycle 7 · taught item 12, proposed item 13 for canon

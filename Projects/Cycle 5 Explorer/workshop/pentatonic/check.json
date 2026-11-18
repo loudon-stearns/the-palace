@@ -1,0 +1,90 @@
+{
+ "ran": "2026-11-18T02:52:33.305Z",
+ "checks": [
+  {
+   "name": "off by default: no band, no frame",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "major: band drawn on the wheel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "major: C Ionian row underlines C D E G A",
+   "pass": true,
+   "detail": "C D E G A"
+  },
+  {
+   "name": "major: ● on Lydian, Ionian, Mixolydian only",
+   "pass": true,
+   "detail": "●|●|●||||"
+  },
+  {
+   "name": "major: inspector says it sits whole inside C Ionian",
+   "pass": true,
+   "detail": "PentatonicC major pentatonic: C D E G A 1 2 3 5 6 Five notes in a row on the line, so no half steps. It fits whole in three modes: Lydian, Ionian, Mixolydian. It sits whole inside C Ionian. "
+  },
+  {
+   "name": "major: plays C D E G A C up",
+   "pass": true,
+   "detail": "60,62,64,67,69,72"
+  },
+  {
+   "name": "minor over C Ionian: wheel shows E♭ and B♭ at full strength",
+   "pass": true,
+   "detail": "F C G D A E B F♯~ D♭~ A♭~ E♭ B♭"
+  },
+  {
+   "name": "minor over C Ionian: inspector names ♭3 ♭7 from outside",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "minor: plays C E♭ F G B♭ C",
+   "pass": true,
+   "detail": "60,63,65,67,70,72"
+  },
+  {
+   "name": "minor over C Ionian: frame starts two cells left of the key's window (sticks out)",
+   "pass": true,
+   "detail": "{\"winL\":609,\"pL\":521,\"cw\":46}"
+  },
+  {
+   "name": "A Aeolian (via setTonic/setMode): minor pentatonic sits whole",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "M cycles major, minor, off",
+   "pass": true,
+   "detail": "major,minor,off"
+  },
+  {
+   "name": "relative view: F C G D A E B columns marked .xxxxx. ",
+   "pass": true,
+   "detail": ".xxxxx."
+  },
+  {
+   "name": "guided moment: starts major on Lydian and moves on",
+   "pass": true,
+   "detail": "major,0 → major,1"
+  },
+  {
+   "name": "guided moment: a key press stops it",
+   "pass": true,
+   "detail": "major,1 → major,1"
+  },
+  {
+   "name": "room view keeps the pentatonic switch visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

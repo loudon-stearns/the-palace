@@ -12,8 +12,8 @@ const html = readFileSync(join(here, "..", "cycle5-explorer.html"), "utf8");
 const core = html.split("<script>")[1].split("/* ============ audio")[0];
 // scaleKs lives in the audio section of the page; mirror it here for testing.
 const scaleKsSrc = `function scaleKs(tonicK = T(), mode = S.m) { const ds = []; for (let d = -mode; d <= 6 - mode; d++) ds.push(d); ds.sort((a, b) => stepOf(a) - stepOf(b)); return ds.map(d => tonicK + d); }`;
-const api = new Function(core + "\n" + scaleKsSrc + "\nreturn { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs };")();
-const { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs } = api;
+const api = new Function(core + "\n" + scaleKsSrc + "\nreturn { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs, pent, semis };")();
+const { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs, pent, semis } = api;
 
 let n = 0;
 const eq = (a, b, msg) => { assert.equal(a, b, msg); n++; };
@@ -63,5 +63,19 @@ eq(b(-5, 5), "D♭maj7 ♭IImaj7 Phrygian", "Phrygian ♭II");
 set(0, 1);
 eq([7, 8, 9, 10, 11].map(s => `${nm(slotNote(s))}:${SD(slotChord(s).d)}:${MODES[outside(s).src].name}`).join(" "),
   "F♯:♯4:Lydian D♭:♭2:Phrygian A♭:♭6:Aeolian E♭:♭3:Dorian B♭:♭7:Mixolydian", "outside slots");
+
+// --- the pentatonic: five in a row on the line, inside three modes on its tonic
+const pt = (kind) => { const p = pent(kind); return `${p.ks.map(nm).join(" ")} | ${p.byStep.map(SD).join(" ")} | ${p.holds.map(r => MODES[r].name).join(",")} | out ${p.out.map(SD).join(" ") || "-"}`; };
+set(0, 1); eq(pt("major"), "C D E G A | 1 2 3 5 6 | Lydian,Ionian,Mixolydian | out -", "C major pentatonic in C Ionian");
+set(0, 1); eq(pt("minor"), "C E♭ F G B♭ | 1 ♭3 4 5 ♭7 | Dorian,Aeolian,Phrygian | out ♭3 ♭7", "C minor pentatonic over C Ionian brings ♭3 ♭7");
+set(3, 4); eq(pt("minor"), "A C D E G | 1 ♭3 4 5 ♭7 | Dorian,Aeolian,Phrygian | out -", "A minor pentatonic = C major's notes");
+set(6, 1); eq(pt("major"), "F♯ G♯ A♯ C♯ D♯ | 1 2 3 5 6 | Lydian,Ionian,Mixolydian | out -", "F♯ major pentatonic spelled on the sharp side");
+set(-6, 4); eq(pt("minor"), "G♭ B𝄫 C♭ D♭ F♭ | 1 ♭3 4 5 ♭7 | Dorian,Aeolian,Phrygian | out -", "G♭ minor pentatonic reaches B𝄫");
+set(0, 6); eq(pt("minor").split(" | ")[3], "out 5", "Locrian holds neither: minor pentatonic brings in the natural 5");
+// no half step inside any pentatonic, in any key
+for (let t = -7; t <= 7; t++) for (const kind of ["major", "minor"]) {
+  set(t, 1); const pcs = pent(kind).ks.map(k => semis(k));
+  eq(pcs.some(a => pcs.includes((a + 1) % 12)), false, `no half step in ${nm(t)} ${kind} pentatonic`);
+}
 
 console.log(`theory core: ${n} checks passed`);
