@@ -15,36 +15,37 @@ forward_vector: "I am The Gallery's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-17T13:56:16.513Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T03:05:06.882Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** seed · **Steward:** cycle 4 · last ran 2026-11-17 (today)
-- **Plan:** agreed 2026-11-03 (14 days ago) · 7 made things since
+- **Status:** active · **Stage:** seed · **Steward:** cycle 5 · last ran 2026-11-18 (today)
+- **Plan:** agreed 2026-11-03 (15 days ago) · 9 made things since
 - **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-17 (today) — The line is as full as files can make it. Can we hold the era-map conversation, about an hour, with the sketch open? (`the-gallery-steward-011`)
-- **Last commit touching this project:** 2026-11-17 `f1584808` — steward(The Gallery): cycle 3 — SPINNING UP. HOME: [The Gallery](?deck=STATE&entry=Projects/The Gallery…
+- **Last shipped:** 2026-11-18 (today) — Pick the era-map conversation back up: will you name your eras, with the sketch open? (`the-gallery-steward-014`)
+- **Last commit touching this project:** 2026-11-17 `ab841c28` — edit(The Gallery): era-map session, part one: the CV folded in, a life lane and draft eras on the sketch
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 4 · taught item 5
+- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 5 · taught item 6
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 4 — 2026-11-17 — [[The Gallery — tuning]]
+- **Latest lesson:** item 6, from cycle 5 — 2026-11-17 — [[The Gallery — tuning]]
 
 ### Where this stands
 
-The Gallery is the project that will hold everything you've made, with each work dated and sourced and drawn as one line you can walk. Your order was to build the system first, then fill it from what already exists, then interview you and the people you made things with. Earlier today I swept your Dropbox, without downloading a file, into a draft list of 149 works. The media-store tool works on a test folder, and my question about its first real move into your Dropbox is still open. This cycle I finished the filling step from the other side. I added every project in the palace that is a made thing, 41 of them, with dates the palace and git actually hold. Then I drew blue threads from each w…
+The Gallery is the project that will hold everything you've made, each work dated and sourced, drawn as one line you can walk. Your order was to build the system, fill it from what exists, then interview you. The filling reached 190 works, mostly guessed from file dates. Today we started the era-map conversation live. You pasted your 2015 CV and a later one, and answered five questions: your birth year, that childhood stays empty, that Live Experience Design became Live Music Production and Design (LMPD) and you stepped down in 2025, that your full-time professorship ended with the 2020 move to New York while you still teach at Berklee Online, and that NonDuo is you and Raleigh Green, resti…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
+- **rough since cycle 1:** 127 dates are still guesses from file dates, and 1997–2008 has roles but almost no works. _(in 2 notes, the latest cycle 5)_
 - **rough since cycle 2:** Every date is a guess from file dates, and the era-map conversation is still unheld. _(in 3 notes, the latest cycle 4)_
 
 ### Open asks
 
 - `the-gallery-steward-006` — directional_decision · posted 2026-11-17 · options: FIRST-PUT · COPY-ONLY · NOT-YET
-- `the-gallery-steward-011` — interactive_session · posted 2026-11-17 · options: NOT-NOW · STEER
+- `the-gallery-steward-014` — interactive_session · posted 2026-11-18 · options: NOT-NOW · STEER
 
 ### Answered, not yet consumed
 
@@ -52,10 +53,12 @@ _None._
 
 ### Decided
 
+- `the-gallery-steward-011` — interactive_session → GRANTED — option_id=session-held; notes: "Loudon opened the live session on 2026-11-17 and held the first half of the era-map conversation: two CVs and five answers. He paused it himself: "lets pause here, and pickup at a later date ... our next activity is the same, the interview we are doing, but we have made good progress today!" Filed by the live session, in his words." (2026-11-18)
 - `the-gallery-steward-003` — directional_decision → GRANTED — option_id=USE-AS-AGENDA; notes: "Loudon, 2026-11-03, relayed by the session: "Use as agenda"." (2026-11-03)
 
 ### Runs
 
+- 2026-11-17 — cycle 5 · taught item 6
 - 2026-11-17 — cycle 4 · taught item 5
 - 2026-11-17 — cycle 3 · taught item 4
 - 2026-11-17 — cycle 2 · taught item 2, proposed item 3 for canon
@@ -100,6 +103,49 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="the-gallery-steward-014" -->
+### 2026-11-18 — cycle 5 — Pick the era-map conversation back up: will you name your eras, with the sketch open?
+> still working · CV folded in, eras still in pencil · steward leans resume soon
+
+The Gallery holds everything you've made, drawn as one line. On 2026-11-17 we held the first half of the era-map conversation: your two CVs went in, 29 works got real dates, and the sketch gained a life lane of your roles and seven draft eras, cut where your jobs changed. What's left needs you in the room, not a button. First, name the chapters of your making life and where they really turn; the bands get redrawn from your words. Then, what you made between 2001 and 2008, and where the CV works with no folder might live. Then your ten anchor works. About forty minutes. If now isn't right, I'll keep the line as it stands; nothing else is waiting on this.
+
+**Artifacts:**
+- [the sketch to have open](Projects/The Gallery/The Gallery — sketch — timeline.html)
+- [where we left off](Projects/The Gallery/workshop/era-map/era-map interview — notes.md)
+<sub>`the-gallery-steward-014` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="the-gallery-steward-013" -->
+### 2026-11-18 — cycle 5 — Your two CVs are folded into the Gallery: 29 works now dated from your own record, and the sketch has a life lane and draft eras.
+> shipped · era-map conversation half done, paused · steward leans resume with the era names
+
+The CVs became a source note in the workshop, with phone, emails and Skype left out because the Gallery is public. A merge script matched each CV line to the Dropbox folders it explains and folded those folders in as its holdings, so the line has fewer duplicates: the catalog is now 202 works, 29 dated from your CV, 45 held by the palace or git, 127 still guessed (down from 143), 1 unknown. The CV answered six of the sketch's riddles: ALT is Ableton Live Techniques, CPEM is Composing and Producing Electronic Music, 461 is CW461, EWAO is Every When at Once, GAS is the Great American Songbook show, and the Coursera folder is your own Introduction to Music Production. The sketch now starts in 1979 with a born mark (year only on the face) and an empty childhood band by your choice, carries a life lane of every role and award, and lays seven draft eras behind every lane, cut where the jobs change. The Context's old paraphrase, former professor and founder of LMPD, is corrected from your own words; founder stays unconfirmed. Where your two CVs disagree (support desk ending 2005 or 2006; Ableton Certified Trainer 2009 or 2018) both readings are kept.
+
+**Artifacts:**
+- [the sketch, redrawn: life lane, draft eras, the line from 1979](Projects/The Gallery/The Gallery — sketch — timeline.html)
+- [a still of the redrawn sketch](Projects/The Gallery/workshop/sketch-check-v4-cv.png)
+- [the interview notes, your words quoted and dated](Projects/The Gallery/workshop/era-map/era-map interview — notes.md)
+- [both CVs transcribed, contact details out](Projects/The Gallery/workshop/era-map/cv — two versions — transcribed.md)
+- [the catalog with the CV folded in](Projects/The Gallery/workshop/catalog-draft-v4.json)
+- [roles, awards and the draft eras the life lane draws](Projects/The Gallery/workshop/era-map/life-and-eras.json)
+- [the merge script: CV lines to works and holdings](Projects/The Gallery/workshop/era-map/apply-cv.py)
+
+_Changed in the workshop:_ era-map interview — notes — the record of the live session, his words quoted and dated
+_Changed in the workshop:_ cv — two versions — transcribed — the CVs as a source the catalog cites
+
+_Left rough:_ The eras are still drafted from job changes, not named by Loudon; 127 dates are still guesses from file dates, and 1997–2008 has roles but almost no works.
+
+_Next moves named:_ Resume the era-map conversation: Loudon names the eras and where they turn, and the bands are redrawn from his words · Ask what he made 2001–2008 and where the CV works with no folder live: 3 Times, Electric Hustle, Rashomon RMX and ArtCade, Crown of Gamma · The ten anchor works, then the era headings written into The Gallery's page
+<sub>`the-gallery-steward-013` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-683066acc3" -->
+### 2026-11-17 — cycle 5
+
+taught item 6
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="the-gallery-steward-011" -->
 ### 2026-11-17 — cycle 4 — The line is as full as files can make it. Can we hold the era-map conversation, about an hour, with the sketch open?
 > still working · 190 works and 26 threads drawn · steward leans holding the session soon

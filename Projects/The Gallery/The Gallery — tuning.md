@@ -46,3 +46,8 @@ What The Gallery's steward cycles taught the page, and the changes to the house 
 
 5. A palace page's last commit is a last-touched date just like a Dropbox file's: weaves and sweeps edit every page, so end a palace work at a date its own page or scroll names, and treat git's last date as the latest it could be. *(offered by the steward, cycle 4)*
 - run · 2026-11-17 · cycle 4 · taught item 5
+
+## From cycle 5 — 2026-11-17
+
+6. Ask for documents before memories: one pasted CV dated 29 works and answered six of the sketch's riddles in minutes, so the interview can spend its time on what only he can say, like naming the eras. *(offered by the steward, cycle 5)*
+- run · 2026-11-17 · cycle 5 · taught item 6
