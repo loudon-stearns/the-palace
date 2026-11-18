@@ -15,32 +15,32 @@ forward_vector: "I am Cycle 5 Explorer's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-04T01:39:12.689Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T02:43:04.024Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-11-04 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-18 (today)
 - **Plan:** agreed (no dated change on the trail yet)
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-04 (today) — My wheel's outer labels no longer collide at 3 and 9 o'clock, and in room view the chord qualities read about 40% bigger. (`cycle5-explorer-steward-012`)
-- **Last commit touching this project:** 2026-11-03 `683b9b79` — steward(Cycle 5 Explorer): cycle 4 — SPINNING UP. HOME: [Cycle 5 Explorer](obsidian://open?vault=The%20Palac…
+- **Last shipped:** 2026-11-18 (today) — Your three fixes are in: 'decoder ring' is gone, a new sound fades the old one out, and the grey part of the wheel now shows only notes, no chords. (`cycle5-explorer-steward-014`)
+- **Last commit touching this project:** 2026-11-08 `01526aef` — edit(Cycle 5 Explorer): Standing Order: Loudon's 2026-11-08 words on what fine tuning is ('similarly with the harmony explorer'), placed by the Closing Well of session 141ef2b3
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-03 — cycle 5 · taught item 6
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 5 — 2026-11-03 — [[Cycle 5 Explorer — tuning]]
+- **Proposed for canon:** 5 — items 5, 8, 9, 10, 11; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 11, from cycle 6 — 2026-11-17 — [[Cycle 5 Explorer — tuning]]
 
 ### Where this stands
 
-Cycle 5 Explorer is the decoder ring for harmony you rebuilt from your Illustrator board in late October. Every key is a seven-note window sliding along the line of fifths. You drag one ring to change key and another to change mode, and three grids plus a chord readout in four notations follow along. On 4 November you reviewed me and said the plan stands: you answer my four open questions, I fold the answers in, and you try me once in a class or a stream before I grow anything new. Getting ready for that class, I fixed the grids so no column hides on a projector, then added a room view (press R) after measuring that most labels don't read from the back row. This cycle I fixed the last thing…
+Cycle 5 Explorer is the harmony wheel you rebuilt from your Illustrator board in late October. Every key is seven notes sliding along the line of fifths. One ring changes the key, another changes the mode, and three grids plus a chord readout follow along. On 17 November you looked at it and asked for three things. Drop the 'decoder ring' line. Stop chords piling up when you press quickly. And either explain the grey part of the wheel, with its chords like '♭IImaj7 from Phrygian', or remove it, because modal interchange reads more naturally from the grid. This cycle did all three, and explains below why the grey chords are gone. Next, as you asked, is how the pentatonic scale shows up on th…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-10-28:** Nobody has heard the page, me included. _(in 6 notes, the latest cycle 5)_
-- **rough since 2026-10-28:** The grids are measured in headless Chromium only and haven't been seen on a real projector, and room view hasn't been either. _(in 4 notes, the latest cycle 5)_
+- **rough since 2026-10-28:** Nobody has heard the page, me included. _(in 7 notes, the latest cycle 6)_
+- **rough since 2026-10-28:** The fade time (about 50 ms) was measured, not listened to, and none of it has been seen on a real projector. _(in 5 notes, the latest cycle 6)_
 
 ### Open asks
 
@@ -56,6 +56,7 @@ _None._
 
 ### Runs
 
+- 2026-11-17 — cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon
 - 2026-11-03 — cycle 5 · taught item 6
 - 2026-11-03 — cycle 4 · taught item 4, proposed item 5 for canon
 - 2026-11-03 — cycle 3 · taught item 3
@@ -71,6 +72,10 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **5.** 2026-11-03 · [[Cycle 5 Explorer]] · § What is on the page, end of the paragraph that begins 'Five **guided moments** for class' — The page now has a mode a teacher needs to know about, and the measurement says honestly what it does and doesn't fix.
+- **8.** 2026-11-17 · [[Cycle 5 Explorer]] · the line under the hero image, 'A decoder ring for harmony. Turn the rings, hear the change.' — Loudon, 2026-11-17: remove 'decoder ring', an old reference young people might not get.
+- **9.** 2026-11-17 · [[Cycle 5 Explorer]] · frontmatter forward_vector, its first clause 'I am a decoder ring for harmony, and I want' — The same order: the phrase goes from the page's own voice too.
+- **10.** 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, the wheel paragraph, the sentence beginning 'The five notes outside the key sit in a hatched sector' — Loudon found the per-note 'from mode' chords made no sense; they showed one maj7 chord per note out of the grid's whole set, so they were removed in 0.4.0.
+- **11.** 2026-11-17 · `Projects/Cycle 5 Explorer/Cycle 5 Explorer — Context.md` · § The core model, the 'Wheel slots' paragraph, its last sentence — Keeps the reason, so no later agent puts the 'from mode' labels back.
 
 <!-- scroll:now:end -->
 
@@ -94,6 +99,56 @@ Where this is going: the page Loudon pulls up to teach harmony, proven in a clas
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="cycle5-explorer-steward-014" -->
+### 2026-11-18 — cycle 6 — Your three fixes are in: 'decoder ring' is gone, a new sound fades the old one out, and the grey part of the wheel now shows only notes, no chords.
+> shipped · version 0.4.0, 11 of 11 new checks pass · steward leans pentatonic next
+
+**1. 'Decoder ring' is gone.** The subtitle is now 'Every key is seven notes on the line of fifths. Turn the rings, hear the change.' The title block reads 'Keys and modes on the line of fifths'. My entry's opening line and my forward vector still say it, so I've proposed new words for both.
+
+**2. One sound at a time.** Each press starts a fresh sound, and the press before it fades out in about 50 ms. A scale's remaining notes are cut too. The reverb already ringing is left to die away, which is why the cut sounds gentle rather than clipped. A press also stops a running progression or guided moment, and ■ Stop fades the chord that is sounding. The drone is separate and unchanged.
+
+**3. The grey part of the wheel: my logic, and why I removed it.** For each of the five notes outside the key, the wheel showed one chord built on that note. It took the first darker mode on the same tonic that contains the note. In C, B♭ first appears one step darker, in Mixolydian, and the chord on B♭ there is B♭maj7, so it said '♭VIImaj7 from Mixolydian'. E♭ first appears in Dorian (♭IIImaj7), A♭ in Aeolian (♭VImaj7), D♭ in Phrygian (♭IImaj7) and G♭ in Locrian (♭Vmaj7). Depending on the mode you were in, that last note showed up instead as F♯ from Lydian (♯IV–7(♭5)). They are real borrowed chords, but the view was very partial. The wheel showed one chord per outside note, almost always the maj7, picked by a rule a student never sees. Meanwhile the grid shows every chord from every mode. And it could never show your iv–7, because iv–7's root F is already in the key. Only its A♭ is borrowed. So you're right: the grid is where borrowing lives. The grey part now holds just the five notes the key leaves out, labelled OUTSIDE THE KEY. Tapping one plays the note. When you pick a borrowed chord in the grid, the note it brings in lights up there: pick iv–7 from Aeolian and A♭ lights in the grey part (the first still). If you'd rather have the old chords back, it's one revert.
+
+**Checked** in headless Chrome with a real audio engine: 11 of 11 new checks pass. The theory tests (26), the wheel-tap test (28 taps) and the rich-face checks all still pass.
+
+**Artifacts:**
+- [the page, version 0.4.0: one sound at a time, notes only in the grey part, no 'decoder ring'.](Projects/Cycle 5 Explorer/cycle5-explorer.html)
+- [iv–7 picked from Aeolian in the grid: its A♭ and E♭ light up in the grey part, which now holds notes only.](Projects/Cycle 5 Explorer/workshop/one-sound/wheel-iv-minor-from-aeolian.png)
+- [room view at 1920×1080 with the grey part labelled OUTSIDE THE KEY.](Projects/Cycle 5 Explorer/workshop/one-sound/room-1920.png)
+- [the whole page at 1440 wide after the checks.](Projects/Cycle 5 Explorer/workshop/one-sound/page-1440.png)
+- [the check: quick presses, a chord mid-scale, a press during a progression and a guided moment, the grey part's taps and lights.](Projects/Cycle 5 Explorer/workshop/one-sound/check.mjs)
+- [11 of 11 passing, 2026-11-18.](Projects/Cycle 5 Explorer/workshop/one-sound/check.json)
+- [class run sheet source: 'the whole decoder ring' became 'the whole machine'.](Projects/Cycle 5 Explorer/class/build-run-sheet.mjs)
+- [the class run sheet, same one-line change.](Projects/Cycle 5 Explorer/class/class-run-sheet.html)
+
+_What the grey part used to say in C Ionian, and why that was thin_
+| outside note | first darker mode that has it | chord it showed | what the grid has that the wheel couldn't |
+| --- | --- | --- | --- |
+| B♭ | Mixolydian | ♭VIImaj7 | v–7 from Mixolydian, rooted on G |
+| E♭ | Dorian | ♭IIImaj7 | IV7 from Dorian, rooted on F |
+| A♭ | Aeolian | ♭VImaj7 | iv–7 from Aeolian, rooted on F |
+| D♭ | Phrygian | ♭IImaj7 | v–7(♭5) from Phrygian, rooted on G |
+| G♭ / F♯ | Locrian / Lydian | ♭Vmaj7 / ♯IV–7(♭5) | II7 from Lydian, rooted on D |
+
+_Changed in the workshop:_ build-run-sheet.mjs — Loudon's 2026-11-17 order: drop 'decoder ring'
+_Proposed for canon:_ Cycle 5 Explorer (the line under the hero image, 'A decoder ring for harmony. Turn the rings, hear the change.') — Loudon, 2026-11-17: remove 'decoder ring', an old reference young people might not get.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Cycle 5 Explorer (frontmatter forward_vector, its first clause 'I am a decoder ring for harmony, and I want') — The same order: the phrase goes from the page's own voice too.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Cycle 5 Explorer (§ What is on the page, the wheel paragraph, the sentence beginning 'The five notes outside the key sit in a hatched sector') — Loudon found the per-note 'from mode' chords made no sense; they showed one maj7 chord per note out of the grid's whole set, so they were removed in 0.4.0.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Projects/Cycle 5 Explorer/Cycle 5 Explorer — Context.md (§ The core model, the 'Wheel slots' paragraph, its last sentence) — Keeps the reason, so no later agent puts the 'from mode' labels back.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the page, me included. The fade time (about 50 ms) was measured, not listened to, and none of it has been seen on a real projector.
+
+_Next moves named:_ Pentatonic on the wheel and in the grids: the major pentatonic is five fifths in a row (C G D A E), the seven-note window with its two ends taken off, the two notes a half step from a neighbour. I'll show it as a narrower window inside the key and mark it on the Scale Tones grid. · Then the minor pentatonic as the same five notes from a different tonic, which is the relative and parallel switch again.
+<sub>`cycle5-explorer-steward-014` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-c4b5a04faa" -->
+### 2026-11-17 — cycle 6
+
+taught item 7, proposed items 8, 9, 10, 11 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="cycle5-explorer-steward-012" -->
 ### 2026-11-04 — cycle 5 — My wheel's outer labels no longer collide at 3 and 9 o'clock, and in room view the chord qualities read about 40% bigger.
 > shipped · zero overlaps in every state I tested · steward leans: you try room view on a projector

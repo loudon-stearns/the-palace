@@ -219,7 +219,7 @@ text { dominant-baseline: central; text-anchor: middle; font-family: var(--font-
 .t-note { fill: var(--note); font-size: 22px; font-weight: 600; }
 .t-deg  { fill: var(--degree); font-size: 18px; font-weight: 600; }
 .out .t-func, .out.t-func { fill: var(--ink-3); }
-.t-from { fill: var(--mode); font-size: 10px; opacity: .8; }
+.t-out { fill: var(--ink-3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .t-mode.sel { font-size: 18px; font-weight: 600; text-decoration: underline; }
 .t-legend { font-size: 9px; letter-spacing: .18em; fill: var(--ink-2); font-weight: 500; }
 
@@ -350,7 +350,7 @@ body.room { padding-block: 6px; }
 .room .wheelbox { gap: 0; }
 .room #wheel { width: min(calc(100vh - 110px), 56vw); max-width: none; }
 .room .t-note { font-size: 27px; } .room .t-deg { font-size: 22px; } .room .t-mode { font-size: 19px; } .room .t-mode.sel { font-size: 21px; }
-.room .t-func { font-size: 21px; } .room .t-qual { font-size: 17px; } .room .t-from { font-size: 15px; opacity: 1; }
+.room .t-func { font-size: 21px; } .room .t-qual { font-size: 17px; } .room .t-out { font-size: 15px; }
 .room .t-legend { display: none; }
 .room .stepper b, .room .stepper button { font-size: 15px; }
 .room .inspector { zoom: var(--room-zoom, 1.5); gap: var(--space-2); }
@@ -365,7 +365,7 @@ body.room { padding-block: 6px; }
   <header class="top">
     <div>
       <h1>Cycle 5 Explorer</h1>
-      <p class="sub">A decoder ring for harmony. Turn the rings, hear the change.</p>
+      <p class="sub">Every key is seven notes on the line of fifths. Turn the rings, hear the change.</p>
     </div>
     <div class="controls">
       <div class="ctl"><span class="eyebrow">Notation</span>
@@ -458,9 +458,9 @@ body.room { padding-block: 6px; }
     </div>
     <div class="titleblock" aria-label="Title block">
       <div class="name"><span class="k">Name</span>CYCLE 5 EXPLORER</div>
-      <div class="sub2"><span class="k">Subtitle</span>Decoder ring for harmony and modes</div>
+      <div class="sub2"><span class="k">Subtitle</span>Keys and modes on the line of fifths</div>
       <div><span class="k">Number</span>C5E-01</div>
-      <div><span class="k">Version</span>0.3.0</div>
+      <div><span class="k">Version</span>0.4.0</div>
       <div class="status"><span class="k">Status</span>SKETCH · dialects unconfirmed</div>
       <div><span class="k">Drawn</span>2026-10-28</div>
       <div class="sub2"><span class="k">Source</span>Illustrator board, 2026-10-27 rebuild</div>
@@ -575,6 +575,25 @@ function audio() {
   return AC;
 }
 const midiOf = (k, oct) => { const s = spell(k); return 12 * (oct + 1) + LETTER_SEMI[s.letter] + s.acc; };
+// One sound at a time. Every sound a press starts plays into its own take; a new take fades the last one
+// out over a few tens of milliseconds and stops its oscillators, so chords never pile up. The reverb
+// already ringing is left to ring out, which is what makes the cut sound gentle. The drone is apart.
+// A press also stops a progression or a guided moment that is running; their own notes come through seq().
+let take = null, inSeq = false;
+const seq = fn => { inSeq = true; try { return fn(); } finally { inSeq = false; } };
+function newTake(fade = .05) {
+  audio(); const now = AC.currentTime;
+  if (!inSeq) { if (playing) stopProg(); stopTour(); }
+  if (take) {
+    const old = take; old.g.gain.cancelScheduledValues(now); old.g.gain.setValueAtTime(old.g.gain.value, now);
+    old.g.gain.setTargetAtTime(0, now, fade / 3);
+    old.oscs.forEach(o => { try { o.stop(now + fade * 2); } catch (e) {} });
+    setTimeout(() => old.g.disconnect(), (fade * 2 + .1) * 1000);
+  }
+  const g = AC.createGain(); g.connect(master); g.connect(revIn);
+  take = { g, oscs: [] }; return take;
+}
+function silence() { if (take) newTake(); }
 function voice(midi, t, dur, vel = .22) {
   const f = 440 * Math.pow(2, (midi - 69) / 12);
   const o1 = AC.createOscillator(), o2 = AC.createOscillator(), g2 = AC.createGain(), lp = AC.createBiquadFilter(), g = AC.createGain();
@@ -583,7 +602,8 @@ function voice(midi, t, dur, vel = .22) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel, t + .01);
   g.gain.exponentialRampToValueAtTime(vel * .35, t + .55); g.gain.setValueAtTime(vel * .35, t + Math.max(.56, dur));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur + .7);
-  o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(master); g.connect(revIn);
+  const out = take || newTake(); out.oscs.push(o1, o2);
+  o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(out.g);
   o1.start(t); o2.start(t); o1.stop(t + dur + .8); o2.stop(t + dur + .8);
 }
 function chordMidis(c) {
@@ -597,7 +617,7 @@ function chordMidis(c) {
   return n;
 }
 function playChord(c, when = 0, dur = 1.4) {
-  audio(); const t = AC.currentTime + .02 + when;
+  newTake(); const t = AC.currentTime + .02 + when;
   chordMidis(c).forEach((m, i) => voice(m, t + i * .018, dur, i === 0 ? .26 : .17));
 }
 function scaleKs(tonicK = T(), mode = S.m) {
@@ -610,12 +630,12 @@ function withOctaves(ks, startOct) {   // ascending letters → octave numbers
   return ks.map(k => { const li = STEPS.indexOf(spell(k).letter); if (li <= prev) oct++; prev = li; return { k, oct }; });
 }
 function playScale(tonicK = T(), mode = S.m, when = 0) {
-  audio(); const t0 = AC.currentTime + .03 + when, ks = scaleKs(tonicK, mode);
+  newTake(); const t0 = AC.currentTime + .03 + when, ks = scaleKs(tonicK, mode);
   const seq = withOctaves([...ks, tonicK], 4);
   seq.forEach((n, i) => voice(midiOf(n.k, n.oct), t0 + i * .2, i === seq.length - 1 ? .7 : .22, .2));
   return seq.length * .2 + .6;
 }
-function playNote(k) { audio(); voice(midiOf(k, 4), AC.currentTime + .02, .6, .22); }
+function playNote(k) { newTake(); voice(midiOf(k, 4), AC.currentTime + .02, .6, .22); }
 function drone(on) {
   if (droneNodes) { const { oscs, g } = droneNodes; g.gain.setTargetAtTime(0, AC.currentTime, .15); oscs.forEach(o => o.stop(AC.currentTime + .8)); droneNodes = null; }
   if (!on) return;
@@ -653,11 +673,11 @@ const measurer = (() => { let svg; const cache = new Map();
     svg.innerHTML = `<text class="${cls}">${txt}</text>`; const b = svg.firstChild.getBBox(), r = { w: b.width, h: b.height };
     if (b.width) cache.set(key, r); return r; };
 })();
-const fromLabel = name => `<tspan x="0" dy="-.55em">from</tspan><tspan x="0" dy="1.1em">${name}</tspan>`;
+// The five slots outside the key carry no chord: they are only the notes the key leaves out. Borrowed
+// chords are picked from the grids, and the notes they bring in light up here.
 function outerLabels(s) {
   if (s <= 6) return { q: DIALECTS[S.dialect].suf[QUAL[s].id], m: MODES[s].name, mc: "t-mode" + (s === S.m ? " sel" : ""), qo: 1 };
-  const o = outside(s);
-  return { q: DIALECTS[S.dialect].suf[QUAL[o.d + o.src].id], m: fromLabel(MODES[o.src].name), mc: "t-from", qo: .55 };
+  return null;
 }
 let lastLay = null;
 function wheelLayout() {
@@ -667,7 +687,8 @@ function wheelLayout() {
   rule = Math.max(rule + 3, R.func + 22);
   const border = R.outer + 14, band = border - 6 - rule - GAP, r = rule + GAP + band / 2, slots = [];
   for (let s = 0; s < 12; s++) {
-    const t = outerLabels(s), qb = measurer("t-qual", t.q), mb = measurer(t.mc, t.m);
+    const t = outerLabels(s); if (!t) { slots.push(null); continue; }
+    const qb = measurer("t-qual", t.q), mb = measurer(t.mc, t.m);
     const h = qb.h + 6 + mb.h, f = Math.min(1, band / (2 * depth(Math.max(qb.w, mb.w), h, s)));
     const inward = Math.cos(ang(s)) >= 0 ? 1 : -1;      // +y is inward in the top half, outward in the bottom
     slots.push({ ...t, f, qy: inward * (h / 2 - qb.h / 2), my: -inward * (h / 2 - mb.h / 2) });
@@ -676,7 +697,7 @@ function wheelLayout() {
 }
 function renderWheel(degRot = 0, noteRot = 0, live = false) {
   const sel = resolve(S.sel), lay = lastLay = wheelLayout();
-  const selSlot = (() => { for (let s = 0; s < 12; s++) { const c = slotChord(s); if (c.d === sel.d && resolve(c).src === sel.src) return s; } return -1; })();
+  const selSlot = (() => { for (let s = 0; s < 7; s++) { const c = slotChord(s); if (c.d === sel.d && resolve(c).src === sel.src) return s; } return -1; })();
   let h = "";
   // board
   // Drafting Table: the sheet is paper, the two rings you can drag are slabs outlined in ink,
@@ -694,16 +715,18 @@ function renderWheel(degRot = 0, noteRot = 0, live = false) {
   for (let s = 0; s < 12; s++) {
     const c = slotChord(s), outCls = s > 6 ? " out" : "", d = c.d;
     h += up(R.deg, s, `<text class="t-deg" opacity="${s > 6 ? .45 : 1}" style="${d === 0 ? "font-size:24px" : ""}">${SD(d)}</text>`);
-    h += up(R.func, s, `<g class="${outCls.trim()}"><text class="t-func" data-hit="chord" data-s="${s}">${numeralOnly(c)}</text>${s === selSlot ? `<line x1="-16" x2="16" y1="15" y2="15" stroke="var(--accent)" stroke-width="2"/>` : ""}</g>`);
+    if (s <= 6) h += up(R.func, s, `<g class="${outCls.trim()}"><text class="t-func" data-hit="chord" data-s="${s}">${numeralOnly(c)}</text>${s === selSlot ? `<line x1="-16" x2="16" y1="15" y2="15" stroke="var(--accent)" stroke-width="2"/>` : ""}</g>`);
   }
   h += `</g>`;
   // fixed ring: modes + qualities (+ where outside notes are borrowed from), drawn over the hatched
   // selection wedge so the selected mode's name stays at full strength
   h += `<g style="--rot:0deg">`;
   lay.slots.forEach((b, s) => {
+    if (!b) return;
     const mHit = s <= 6 ? ` data-hit="mode" data-s="${s}"` : "";
     h += up(lay.r, s, `<g${b.f < .999 ? ` style="transform:scale(${b.f.toFixed(3)})"` : ""}><text class="t-qual" data-hit="qual" y="${b.qy.toFixed(1)}"${b.qo < 1 ? ` opacity="${b.qo}"` : ""}>${b.q}</text><text class="${b.mc}" y="${b.my.toFixed(1)}"${mHit}>${b.m}</text></g>`);
   });
+  h += up(lay.r, 9, `<text class="t-out"><tspan x="0" dy="-.55em">outside</tspan><tspan x="0" dy="1.1em">the key</tspan></text>`);
   h += `</g>`;
   // note ring + chord shape (rotates with the key)
   h += `<g class="rotor" id="noteRot">`;
@@ -804,7 +827,8 @@ W.addEventListener("pointerup", e => {
     if (dr.ring === "note") { playNote(slotNote(s)); return; }
     // the outer band: a tap on the quality picks the chord, on the mode name or the band's outer half the mode
     const onMode = dr.hit === "mode" || (dr.hit !== "qual" && Math.hypot(...dr.p0) > lastLay.r);
-    if (dr.ring === "fixed" && s <= 6 && onMode) { setMode(s); playScale(); return; }
+    if (s > 6) { playNote(slotNote(s)); return; }   // outside the key: just the note
+    if (dr.ring === "fixed" && onMode) { setMode(s); playScale(); return; }
     selectChord(slotChord(s)); return;
   }
   W.querySelectorAll(".rotor").forEach(g => { g.style.transition = ""; requestAnimationFrame(() => g.style.setProperty("--rot", "0deg")); });
@@ -1062,7 +1086,8 @@ document.getElementById("lane").addEventListener("click", e => {
   const x = e.target.closest("[data-x]"); if (x) { S.prog.splice(+x.dataset.x, 1); S.progName = ""; renderProg(); return; }
   const s = e.target.closest(".slot"); if (s) { const c = S.prog[+s.dataset.i]; S.sel = c; renderWheel(); renderInspector(); renderGrids(); renderStrip(); playChord(c); }
 });
-function stopProg() {
+function stopProg(hush = false) {
+  if (hush) silence();
   if (playing) { clearTimeout(playing.timer); playing = null; }
   document.getElementById("playProg").textContent = "▸ Play";
   document.querySelectorAll(".slot.play").forEach(n => n.classList.remove("play"));
@@ -1077,12 +1102,12 @@ function startProg() {
     const i = playing.i, c = S.prog[i];
     S.sel = c; renderWheel(); renderInspector(); renderGrids(); renderStrip();
     document.querySelectorAll(".slot").forEach(n => n.classList.toggle("play", +n.dataset.i === i));
-    playChord(c, 0, dur * .92);
+    seq(() => playChord(c, 0, dur * .92));
     playing.i++; playing.timer = setTimeout(tick, dur * 1000);
   };
   tick();
 }
-document.getElementById("playProg").onclick = () => { stopTour(); playing ? stopProg() : startProg(); };
+document.getElementById("playProg").onclick = () => { stopTour(); playing ? stopProg(true) : startProg(); };
 document.getElementById("loopBtn").onclick = e => { S.loop = !S.loop; e.currentTarget.setAttribute("aria-pressed", S.loop); };
 document.getElementById("tempo").oninput = e => { S.tempo = +e.target.value; document.getElementById("tempoVal").textContent = S.tempo; };
 document.getElementById("buildBtn").onclick = e => { S.build = !S.build; e.currentTarget.setAttribute("aria-pressed", S.build); };
@@ -1119,11 +1144,11 @@ async function runTour(name) {
   stopProg(); const id = ++tour, alive = () => id === tour;
   if (name === "bright") {
     const keep = S.keep; S.keep = "tonic"; renderHeader();
-    for (let m = 0; m < 7 && alive(); m++) { setMode(m, "tonic"); const len = playScale(); await wait(len * 1000 + 350); }
+    for (let m = 0; m < 7 && alive(); m++) { setMode(m, "tonic"); const len = seq(() => playScale()); await wait(len * 1000 + 350); }
     S.keep = keep; renderHeader();
   } else if (name === "relative") {
     const keep = S.keep; S.keep = "notes"; renderHeader();
-    const L = S.L; for (let m = 0; m < 7 && alive(); m++) { if (!okTonic(L + m)) continue; commit(L, m); const len = playScale(); await wait(len * 1000 + 350); }
+    const L = S.L; for (let m = 0; m < 7 && alive(); m++) { if (!okTonic(L + m)) continue; commit(L, m); const len = seq(() => playScale()); await wait(len * 1000 + 350); }
     S.keep = keep; renderHeader();
   } else if (name === "cycle" || name === "borrow") {
     const p = PRESETS.find(x => x.name === (name === "cycle" ? "Diatonic cycle 5" : "IV to minor IV"));
@@ -1134,7 +1159,7 @@ async function runTour(name) {
     const path = [0, 1, 2, 3, 4, 5, 6, 0, -1, -2, -3, -4, -5, -6];
     for (const k of path) {
       if (!alive()) break;
-      setTonic(k); playChord({ d: 0, src: "c" }); await wait(1000);
+      setTonic(k); seq(() => playChord({ d: 0, src: "c" })); await wait(1000);
     }
   }
 }
@@ -1155,7 +1180,7 @@ document.addEventListener("keydown", e => {
   else if (k === "n" || k === "N") { const ks = Object.keys(DIALECTS); S.dialect = ks[(ks.indexOf(S.dialect) + 1) % ks.length]; renderAll(); }
   else if (k === "p" || k === "P") setTheme(S.theme === "paper" ? "phosphor" : "paper");
   else if (k === "r" || k === "R") { document.body.classList.toggle("room"); renderWheel(); }
-  else if (k === " ") { stopTour(); playing ? stopProg() : startProg(); }
+  else if (k === " ") { stopTour(); playing ? stopProg(true) : startProg(); }
   else return;
   e.preventDefault();
 });

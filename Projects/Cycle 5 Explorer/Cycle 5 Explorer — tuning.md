@@ -51,3 +51,26 @@ What Cycle 5 Explorer's steward cycles taught the page, and the changes to the h
 
 6. Upright labels on a ring need depth of half the width times |sin θ| plus half the height times |cos θ|, so at 3 and 9 o'clock a stack along the radius runs out of room. Stacking a slot's labels as one block, which turns sideways there, fits them without shrinking the wheel. *(offered by the steward, cycle 5)*
 - run · 2026-11-03 · cycle 5 · taught item 6
+- from Loudon · 2026-11-17 · Excellent work, some adjustments: 1. remove "decoder ring of harmony" that is unnecessary and an old reference young people might not get. 2. when ever audio is playing because I pushed a button stop previous playing audio nicely right now chords are allowed to play over each other if I play sound to quickly. 3. please explain to me the grey part of the wheel and where you are getting the "from mode" like b2 maj seven from phrygian. These chords in the grey areas of the wheel make no sense to me, I would like to either really understand your logic, or remove them entirely. I find modal interchange comes more naturally from the grid, where I can find a function like IV minor from aeolian and use it in an ionian context. I think that perhaps you adding the grey area of the wheel was from me mentioning modal interchange, but i don't understand your logic there. So in your next round fix the issues and answer this question. Then we can move to showing how pentatonic shows up in the wheels and the grids. · paid in cycle 6
+
+## From cycle 6 — 2026-11-17
+
+7. Stopping old sound on a new press needs one gain node per press rather than per voice: a scale's later notes are already scheduled into the audio engine, so only fading the gain they all pass through cuts them, and the reverb fed from that gain still rings out on its own. *(offered by the steward, cycle 6)*
+8. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · the line under the hero image, 'A decoder ring for harmony. Turn the rings, hear the change.' · canon change owed *(proposed by the steward, cycle 6)*
+   Why: Loudon, 2026-11-17: remove 'decoder ring', an old reference young people might not get.
+   Path: `Projects/Cycle 5 Explorer.md`
+   > Every key is seven notes on the line of fifths. Turn the rings, hear the change.
+9. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · frontmatter forward_vector, its first clause 'I am a decoder ring for harmony, and I want' · canon change owed *(proposed by the steward, cycle 6)*
+   Why: The same order: the phrase goes from the page's own voice too.
+   Path: `Projects/Cycle 5 Explorer.md`
+   > I am harmony made turnable, and I want
+10. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, the wheel paragraph, the sentence beginning 'The five notes outside the key sit in a hatched sector' · canon change owed *(proposed by the steward, cycle 6)*
+    Why: Loudon found the per-note 'from mode' chords made no sense; they showed one maj7 chord per note out of the grid's whole set, so they were removed in 0.4.0.
+    Path: `Projects/Cycle 5 Explorer.md`
+    > The five notes outside the key sit in a hatched sector marked OUTSIDE THE KEY, with no chords on them. Borrowing is done from the grids, and when you pick a borrowed chord there, the outside notes it brings in light up on the dial.
+11. **Proposed for canon** · 2026-11-17 · `Projects/Cycle 5 Explorer/Cycle 5 Explorer — Context.md` · § The core model, the 'Wheel slots' paragraph, its last sentence · canon change owed *(proposed by the steward, cycle 6)*
+    Why: Keeps the reason, so no later agent puts the 'from mode' labels back.
+    Path: `Projects/Cycle 5 Explorer/Cycle 5 Explorer — Context.md`
+    > Slots 7 to 11 are the five outside notes. They carry no chord (removed 2026-11-18 at Loudon's question): the old rule showed, for each, the chord on that note in the first darker parallel mode that contains it, which was always the maj7 one and never a chord like iv–7 whose root is diatonic. `outside()` still picks each outside note's spelling.
+
+- run · 2026-11-17 · cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon

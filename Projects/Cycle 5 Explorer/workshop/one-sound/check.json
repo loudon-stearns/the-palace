@@ -1,0 +1,62 @@
+{
+  "when": "2026-11-18T02:46:35.525Z",
+  "passed": 11,
+  "of": 11,
+  "checks": [
+    {
+      "name": "a second chord fades the first out",
+      "pass": true,
+      "detail": "first take gain 0.0e+0, second 1"
+    },
+    {
+      "name": "ten quick presses: only the last is sounding",
+      "pass": true,
+      "detail": "current take gain 1"
+    },
+    {
+      "name": "a chord pressed mid-scale cuts the scale's remaining notes",
+      "pass": true,
+      "detail": "scale take gain 0.0e+0"
+    },
+    {
+      "name": "pressing a cell stops a running progression",
+      "pass": true,
+      "detail": "{\"playing\":false,\"same\":true,\"label\":\"▸ Play\"}"
+    },
+    {
+      "name": "Stop fades the progression's chord",
+      "pass": true,
+      "detail": "gain 0.0e+0"
+    },
+    {
+      "name": "pressing a key stops a guided moment",
+      "pass": true,
+      "detail": "mode before 0, after 2.5 s 0"
+    },
+    {
+      "name": "the wheel shows seven chords and twelve notes",
+      "pass": true,
+      "detail": "{\"funcs\":7,\"quals\":7,\"from\":0,\"out\":\"outsidethe key\",\"notes\":12}"
+    },
+    {
+      "name": "a tap in the grey sector plays the note and selects no chord",
+      "pass": true,
+      "detail": "{\"sel\":\"{\\\"d\\\":0,\\\"src\\\":\\\"c\\\"}\",\"newTake\":true}"
+    },
+    {
+      "name": "iv–7 borrowed from Aeolian lights A♭ in the grey sector",
+      "pass": true,
+      "detail": "F@0 C@1 A♭@9 E♭@10"
+    },
+    {
+      "name": "'decoder ring' is gone from the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
