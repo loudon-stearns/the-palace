@@ -12,8 +12,8 @@ const html = readFileSync(join(here, "..", "cycle5-explorer.html"), "utf8");
 const core = html.split("<script>")[1].split("/* ============ audio")[0];
 // scaleKs lives in the audio section of the page; mirror it here for testing.
 const scaleKsSrc = `function scaleKs(tonicK = T(), mode = S.m) { const ds = []; for (let d = -mode; d <= 6 - mode; d++) ds.push(d); ds.sort((a, b) => stepOf(a) - stepOf(b)); return ds.map(d => tonicK + d); }`;
-const api = new Function(core + "\n" + scaleKsSrc + "\nreturn { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs, pent, semis };")();
-const { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs, pent, semis } = api;
+const api = new Function(core + "\n" + scaleKsSrc + "\nreturn { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs, pent, pentOver, semis };")();
+const { S, T, nm, SD, CT, resolve, roman, symbol, slotNote, slotChord, outside, MODES, scaleKs, pent, pentOver, semis } = api;
 
 let n = 0;
 const eq = (a, b, msg) => { assert.equal(a, b, msg); n++; };
@@ -78,4 +78,12 @@ for (let t = -7; t <= 7; t++) for (const kind of ["major", "minor"]) {
   eq(pcs.some(a => pcs.includes((a + 1) % 12)), false, `no half step in ${nm(t)} ${kind} pentatonic`);
 }
 
+// --- the pentatonic over each chord: where it sits (no avoid note, nothing outside the chord's scale)
+const sitsOn = (kind, chords) => chords.filter(([d, src]) => pentOver({ d, src }, kind).sits).map(([d, src]) => symbol({ d, src })).join(" ");
+const diat = () => [0, 1, 2, 3, 4, 5, 6].map(i => [i - S.m, "c"]).sort((a, b) => ((a[0] % 7) + 7) % 7 - ((b[0] % 7) + 7) % 7 || 0);
+set(0, 1); eq(sitsOn("major", diat()).split(" ").sort().join(" "), "A–7 Cmaj7 D–7 Fmaj7", "C major pentatonic sits on I, II, IV, VI of C major");
+set(0, 1); eq(pentOver({ d: 1, src: "c" }, "major").notes.filter(n => n.role === "avoid").map(n => `${nm(n.k)}=${CT(n.e)}`).join(), "C=11", "over G7 its C is the avoid 11");
+set(0, 1); eq(pentOver({ d: -1, src: 4 }, "major").notes.filter(n => n.role === "outside").map(n => nm(n.k)).join(), "E,A", "over borrowed F–7 its E and A are outside the chord's scale");
+set(3, 4); eq(sitsOn("minor", diat()).split(" ").sort().join(" "), "A–7 Cmaj7 D–7 Fmaj7", "A minor pentatonic in A Aeolian sits on the same four chords: same five notes, same seven chords");
+set(0, 1); eq(sitsOn("minor", diat()), "", "C minor pentatonic over C major sits on none of its chords: its E♭ and B♭ are outside every one");
 console.log(`theory core: ${n} checks passed`);

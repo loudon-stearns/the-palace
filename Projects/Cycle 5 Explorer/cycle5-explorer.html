@@ -287,6 +287,7 @@ table.g td.av { color: var(--ink-3); text-decoration: line-through; border-style
 table.g td.borrow { border-style: dashed; }
 table.g td.pent { box-shadow: inset 0 -4px 0 var(--pent); }
 table.g td.changed.pent { box-shadow: inset 0 0 0 2px var(--accent), inset 0 -6px 0 var(--pent); }
+table.g td.psits::before { content: "●"; position: absolute; top: 1px; left: 3px; font-size: 9px; color: var(--pent); }
 table.g .pmark { display: inline-block; width: 1.1em; font-style: normal; color: var(--pent); }
 .pentband { fill: var(--pent); fill-opacity: .16; stroke: var(--pent); stroke-width: 2; }
 .lof .pwin { position: absolute; top: 34px; bottom: 4px; border: 2px solid var(--pent); transition: left 120ms linear; z-index: 0; }
@@ -421,7 +422,7 @@ body.room { padding-block: 6px; }
     </div>
     <div class="panel">
       <div class="gridhead"><h2>Chord tones</h2></div>
-      <p class="gridnote">Each diatonic chord against every note of the key. Read across: chord tones, available tensions, avoid notes.</p>
+      <p class="gridnote" id="toneNote">Each diatonic chord against every note of the key. Read across: chord tones, available tensions, avoid notes.</p>
       <div class="scroll"><table class="g" id="toneGrid"></table></div>
       <div class="legend"><span><i></i>chord tone</span><span><i style="border-style:dashed"></i>available tension</span><span><i style="border-style:dashed;border-color:var(--rule-soft)"></i><s>avoid note</s> (half step above a chord tone)</span></div>
     </div>
@@ -470,7 +471,7 @@ body.room { padding-block: 6px; }
       <div class="name"><span class="k">Name</span>CYCLE 5 EXPLORER</div>
       <div class="sub2"><span class="k">Subtitle</span>Keys and modes on the line of fifths</div>
       <div><span class="k">Number</span>C5E-01</div>
-      <div><span class="k">Version</span>0.5.0</div>
+      <div><span class="k">Version</span>0.6.0</div>
       <div class="status"><span class="k">Status</span>SKETCH · dialects unconfirmed</div>
       <div><span class="k">Drawn</span>2026-10-28</div>
       <div class="sub2"><span class="k">Source</span>Illustrator board, 2026-10-27 rebuild</div>
@@ -582,6 +583,20 @@ function pent(kind = S.pent, t = T(), m = S.m) {
   const byStep = [...ds].sort((a, b) => stepOf(a) - stepOf(b));
   return { kind, name: PENTS[kind].name, lo, ds, byStep, ks: byStep.map(d => t + d), out: ds.filter(d => d < -m || d > 6 - m), holds };
 }
+// The pentatonic over a chord: each of its five notes is a chord tone, an available tension, an avoid note
+// (a half step above a chord tone), or outside the chord's scale. It "sits" on a chord when every note is a
+// chord tone or an available tension. The positions are all on one line around one tonic, so equal integers
+// are equal notes, and no two of them are ever twelve apart.
+function pentOver(c, kind = S.pent) {
+  const p = pent(kind), r = resolve(c);
+  const notes = p.byStep.map(d => {
+    const k = T() + d, e = k - r.root;
+    if (r.tones.includes(k)) return { k, e, role: "tone" };
+    const tn = r.tens.find(x => x.k === k);
+    return tn ? { k, e, role: tn.avoid ? "avoid" : "tension" } : { k, e, role: "outside" };
+  });
+  return { p, notes, sits: notes.every(n => n.role === "tone" || n.role === "tension") };
+}
 const slotNote = s => s <= 6 ? S.L + s : outside(s).k;
 const slotChord = s => s <= 6 ? { d: s - S.m, src: "c" } : { d: outside(s).d, src: outside(s).src };
 
@@ -665,6 +680,15 @@ function playPent(kind = S.pent, when = 0) {
   const seq = withOctaves([...p.ks, T()], 4);
   seq.forEach((n, i) => voice(midiOf(n.k, n.oct), t0 + i * .22, i === seq.length - 1 ? .7 : .24, .2));
   return seq.length * .22 + .6;
+}
+// the chord held low, the pentatonic up and back down over it, so an avoid note is heard against the chord
+function playPentOver(c) {
+  newTake(); const t0 = AC.currentTime + .03, p = pent(), step = .26;
+  const up = withOctaves([...p.ks, T()], 4), run = [...up, ...up.slice(0, -1).reverse()];
+  const len = run.length * step + .4;
+  chordMidis(c).slice(0, 4).forEach((m, i) => voice(m, t0 + i * .018, len, i === 0 ? .2 : .12));
+  run.forEach((n, i) => voice(midiOf(n.k, n.oct) + 12, t0 + .35 + i * step, .22, .19));
+  return len + .8;
 }
 function playNote(k) { newTake(); voice(midiOf(k, 4), AC.currentTime + .02, .6, .22); }
 function drone(on) {
@@ -918,6 +942,15 @@ function pentFact() {
   return `<dt>Pentatonic</dt><dd><b>${nm(t)} ${p.name}</b>: ${p.ks.map(k => `<b>${nm(k)}</b>`).join(" ")} <span class="deg num">${p.byStep.map(SD).join(" ")}</span><br>
     Five notes in a row on the line, so no half steps. It fits whole in three modes: ${p.holds.map(r => `<span class="md">${MODES[r].name}</span>`).join(", ")}. ${fit}</dd>`;
 }
+const ROLE = { tone: "chord tone", tension: "tension", avoid: "avoid", outside: "not in its scale" };
+function pentOverFact(c) {
+  if (S.pent === "off") return "";
+  const o = pentOver(c), bad = o.notes.filter(n => n.role === "avoid" || n.role === "outside");
+  const verdict = o.sits ? "It sits on this chord: every note is a chord tone or a tension."
+    : bad.map(n => `<b>${nm(n.k)}</b> ${n.role === "avoid" ? `is ${CT(n.e)}, a half step above a chord tone` : "is not in the chord's scale"}`).join("; ") + ".";
+  return `<dt>${o.p.name[0].toUpperCase() + o.p.name.slice(1)} over it</dt><dd><div class="tones" style="margin:0 0 6px">${o.notes.map(n => `<span class="tone ${n.role === "tone" ? "" : n.role === "tension" ? "tens" : "avoid"}" title="${ROLE[n.role]}"><b>${nm(n.k)}</b><small>${n.role === "outside" ? "out" : CT(n.e)}</small></span>`).join("")}</div>${verdict}
+    <button class="btn" id="bPentOver" style="margin-top:6px">▸ Over this chord</button></dd>`;
+}
 function setPent(v) { S.pent = v; renderHeader(); renderWheel(); renderInspector(); renderGrids(); renderStrip(); }
 function renderInspector() {
   const t = T(), m = S.m, P = S.L + 1, M = MODES[m];
@@ -971,12 +1004,14 @@ function renderInspector() {
       <dt>With tensions</dt><dd><b>${nm(r.root)}${DIALECTS.berklee.suf[r.q.id]}${tenStr}</b> <span class="gridnote">(Berklee)</span></dd>
       <dt>Avoid</dt><dd>${avoid.length ? avoid.map(x => `<span class="num">${CT(x.e)}</span> (${nm(x.k)})`).join(", ") : "none"}</dd>
       <dt>Classical name</dt><dd>${cname} seventh, ${nm(r.root)} ${FULLQ[r.q.id]}</dd>
+      ${pentOverFact(c)}
     </dl>
     <div class="inline-seg" style="margin-top:12px"><h3 style="margin:0">On the staff</h3>
       <div class="seg" role="group" aria-label="Staff shows"><button id="stC" aria-pressed="${staffMode === "chord"}">Chord</button><button id="stS" aria-pressed="${staffMode === "scale"}">Scale</button></div></div>
     <div class="staffwrap" style="margin-top:8px">${staffMode === "chord"
       ? staffSVG({ chord: true, list: withOctaves([...r.q.tones].sort((a, b) => stepOf(a) - stepOf(b)).map(o => r.root + o), 4) }, P)
       : staffSVG({ chord: false, list: withOctaves([...scaleKs(), t], 4) }, P)}</div>`;
+  const bpo = document.getElementById("bPentOver"); if (bpo) bpo.onclick = () => playPentOver(S.sel);
   document.getElementById("stC").onclick = () => { staffMode = "chord"; renderInspector(); };
   document.getElementById("stS").onclick = () => { staffMode = "scale"; renderInspector(); };
 }
@@ -1036,7 +1071,8 @@ function renderGrids() {
       ds.forEach(d => {
         const c = { d, src: r }, isSel = sel.d === d && sel.src === r;
         const inKey = d >= -m && d <= 6 - m && QUAL[d + m].id === QUAL[d + r].id;
-        h += `<td class="${isSel ? "sel" : ""} ${r !== m && !inKey ? "borrow" : ""}" data-d="${d}" data-src="${r}"><span class="fun">${roman(c)}</span><small>${symbol(c)}</small></td>`;
+        const sits = pn && pentOver(c).sits;
+        h += `<td class="${isSel ? "sel" : ""} ${r !== m && !inKey ? "borrow" : ""} ${sits ? "psits" : ""}" data-d="${d}" data-src="${r}"${sits ? ` title="the ${pn.name} sits on this chord"` : ""}><span class="fun">${roman(c)}</span><small>${symbol(c)}</small></td>`;
       });
       h += `</tr>`;
     }
@@ -1050,7 +1086,8 @@ function renderGrids() {
         const minor = q === "m7" || q === "m7b5";
         const rn = ACC[accOf(dr)] + (S.dialect === "classical" && minor ? n.toLowerCase() : n) + DIALECTS[S.dialect].suf[q];
         const isSel = sel.diatonic && sel.d === s - m;
-        h += `<td class="${isSel ? "sel" : ""} ${dr === 0 ? "tonic" : ""}" data-d="${s - m}" data-src="${m}"><span class="fun">${rn}</span><small>${symbol({ d: s - m, src: m })}</small></td>`;
+        const sits = pn && pentOver({ d: s - m, src: "c" }).sits;
+        h += `<td class="${isSel ? "sel" : ""} ${dr === 0 ? "tonic" : ""} ${sits ? "psits" : ""}" data-d="${s - m}" data-src="${m}"><span class="fun">${rn}</span><small>${symbol({ d: s - m, src: m })}</small></td>`;
       }
       h += `</tr>`;
     }
@@ -1067,14 +1104,18 @@ function renderGrids() {
   h = `<tr><th></th>${[0,1,2,3,4,5,6].map(s => `<th>${nm(L + s)}</th>`).join("")}</tr>`;
   for (let s = 0; s < 7; s++) {
     const c = { d: s - m, src: "c" }, r = resolve(c), isSel = sel.diatonic && sel.d === c.d;
-    h += `<tr class="${isSel ? "cur" : ""}"><th class="rowh" data-d="${c.d}">${symbol(c)} <span class="fun" style="font-size:12px">${roman(c)}</span></th>`;
+    const sits = pn && pentOver(c).sits;
+    h += `<tr class="${isSel ? "cur" : ""}"><th class="rowh" data-d="${c.d}">${pn ? `<i class="pmark">${sits ? "●" : ""}</i>` : ""}${symbol(c)} <span class="fun" style="font-size:12px">${roman(c)}</span></th>`;
     for (let s2 = 0; s2 < 7; s2++) {
       const e = s2 - s, isTone = r.q.tones.includes(e), tn = r.tens.find(x => x.e === e);
-      h += `<td class="${isTone ? "ct" : tn && tn.avoid ? "av" : "tn"}" data-k="${L + s2}">${CT(e)}</td>`;
+      h += `<td class="${isTone ? "ct" : tn && tn.avoid ? "av" : "tn"} ${pn && pn.ds.includes(L + s2 - t) ? "pent" : ""}" data-k="${L + s2}">${CT(e)}</td>`;
     }
     h += `</tr>`;
   }
   const tg = document.getElementById("toneGrid"); tg.innerHTML = h;
+  document.getElementById("toneNote").textContent = "Each diatonic chord against every note of the key. Read across: chord tones, available tensions, avoid notes." + (pn
+    ? ` Underlined: the ${nm(t)} ${pn.name}${pn.out.length ? ` (its ${pn.out.map(SD).join(" and ")} are not in this key, so not on this grid)` : ""}. ● marks the chords it sits on: no avoid note, nothing outside the chord's scale.`
+    : "");
   tg.onclick = e => {
     const th = e.target.closest("th[data-d]"); if (th) { stopTour(); selectChord({ d: +th.dataset.d, src: "c" }); return; }
     const td = e.target.closest("td"); if (td) playNote(+td.dataset.k);

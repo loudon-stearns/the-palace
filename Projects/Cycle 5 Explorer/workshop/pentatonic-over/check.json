@@ -1,0 +1,85 @@
+{
+ "ran": "2026-11-18T02:56:55.448Z",
+ "checks": [
+  {
+   "name": "off: no ● in Chord Tones, no dots in Chord Function",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C major pentatonic in C Ionian: ● on Cmaj7 D–7 Fmaj7 A–7",
+   "pass": true,
+   "detail": "●Fmaj7 ●Cmaj7 G7 ●D–7 ●A–7 E–7 B–7(♭5)"
+  },
+  {
+   "name": "Chord Tones underlines the five columns (F C G D A E B → .xxxxx.)",
+   "pass": true,
+   "detail": ".xxxxx."
+  },
+  {
+   "name": "Chord Function, Ionian row: dots on I II IV VI",
+   "pass": true,
+   "detail": "●●·●·●·"
+  },
+  {
+   "name": "Chord Function: some borrowed chords carry the dot too",
+   "pass": true,
+   "detail": "13 cells"
+  },
+  {
+   "name": "G7: inspector says C is 11, a half step above a chord tone",
+   "pass": true,
+   "detail": "th Major pentatonic over itC11D5E13G1A9C is 11, a half step above a chord tone. ▸ Over this chord "
+  },
+  {
+   "name": "D–7: inspector says it sits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Over this chord: D–7 held (D2 F A C), then C D E G A C up and back an octave higher",
+   "pass": true,
+   "detail": "38,53,60,57,72,74,76,79,81,84,81,79,76,74,72"
+  },
+  {
+   "name": "C minor pentatonic over C Ionian: no ●",
+   "pass": true,
+   "detail": "Fmaj7 Cmaj7 G7 D–7 A–7 E–7 B–7(♭5)"
+  },
+  {
+   "name": "Chord Tones note says ♭3 and ♭7 are off this grid",
+   "pass": true,
+   "detail": "Each diatonic chord against every note of the key. Read across: chord tones, available tensions, avoid notes. Underlined: the C minor pentatonic (its ♭3 and ♭7 are not in this key, so not on this grid). ● marks the chords it sits on: no avoid note, nothing outside the chord's scale."
+  },
+  {
+   "name": "Cmaj7 with minor pentatonic: E♭ and B♭ are not in the chord's scale",
+   "pass": true,
+   "detail": "th Minor pentatonic over itC1E♭outF11G5B♭outE♭ is not in the chord's scale; F is 11, a half step above a chord tone; B♭ is not in the chord's scale. ▸ Over this chord "
+  },
+  {
+   "name": "A minor pentatonic in A Aeolian: ● on A–7 Cmaj7 D–7 Fmaj7",
+   "pass": true,
+   "detail": "●Fmaj7 ●Cmaj7 G7 ●D–7 ●A–7 E–7 B–7(♭5)"
+  },
+  {
+   "name": "no grid hides a column at 1280",
+   "pass": true,
+   "detail": "0,0,0"
+  },
+  {
+   "name": "no grid hides a column at 1440",
+   "pass": true,
+   "detail": "0,0,0"
+  },
+  {
+   "name": "no grid hides a column at 1920",
+   "pass": true,
+   "detail": "0,0,0"
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

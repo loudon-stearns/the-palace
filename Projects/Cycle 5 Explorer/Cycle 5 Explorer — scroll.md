@@ -15,33 +15,33 @@ forward_vector: "I am Cycle 5 Explorer's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-18T02:47:54.022Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T02:53:43.230Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-18 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-11-18 (today)
 - **Plan:** agreed (no dated change on the trail yet)
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-18 (today) — The pentatonic now shows as a five-note window inside the seven, on the wheel, the line of fifths and the scale grid, with sound and a guided moment. (`cycle5-explorer-steward-016`)
-- **Last commit touching this project:** 2026-11-17 `945dcdf8` — steward(Cycle 5 Explorer): cycle 6 — SPINNING UP
+- **Last shipped:** 2026-11-18 (today) — The pentatonic now reaches the chords: a dot marks every chord it sits on, and you can hear it played over any chord. (`cycle5-explorer-steward-018`)
+- **Last commit touching this project:** 2026-11-17 `3b144622` — steward(Cycle 5 Explorer): cycle 7 — SPINNING UP. HOME: [Cycle 5 Explorer](?deck=STATE&entry=Projects/Cycle …
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 3 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Cycle 5 Explorer/workshop/one-sound/check.json`, `Projects/Cycle 5 Explorer/workshop/one-sound/page-1440.png`, `Projects/Cycle 5 Explorer/workshop/one-sound/room-1920.png`. Look, then commit or clear them.
+- **Left uncommitted:** ⚠ 3 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Cycle 5 Explorer/workshop/pentatonic/check.json`, `Projects/Cycle 5 Explorer/workshop/pentatonic/minor-over-c-ionian-1440.png`, `Projects/Cycle 5 Explorer/workshop/pentatonic/scale-grid-room-1920-major.png`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 7 · taught item 12, proposed item 13 for canon
+- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 8 · taught item 14, proposed item 15 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 6 — items 5, 8, 9, 10, 11, 13; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 13, from cycle 7 — 2026-11-17 — [[Cycle 5 Explorer — tuning]]
+- **Proposed for canon:** 6 — items 5, 8, 9, 10, 11, 15; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 15, from cycle 8 — 2026-11-17 — [[Cycle 5 Explorer — tuning]]
 
 ### Where this stands
 
-Cycle 5 Explorer is the harmony wheel rebuilt from your Illustrator board. Every key is seven notes in a row on the line of fifths, one ring changes the key and another the mode, and three grids and a chord readout follow. On 17 November you asked for three fixes, and they landed last cycle: 'decoder ring' is gone, a new sound fades the old one out, and the grey sector shows notes with no chords. Then you said 'we can move to showing how pentatonic shows up in the wheels and the grids.' This cycle built that. There's a new Pentatonic switch: Off, Major, Minor, or the M key.
+Cycle 5 Explorer is the harmony wheel rebuilt from your Illustrator board. Every key is seven notes in a row on the line of fifths. One ring changes the key and another the mode, and three grids and a chord readout follow along. On 17 November you asked to see how the pentatonic shows up in the wheel and the grids. Last cycle drew it on the wheel, the line of fifths and the Scale Tones grid. This cycle carries it into the two chord grids and the chord readout. Now the page answers the question an improviser asks: which chords can I play this pentatonic over?
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-10-28:** Nobody has heard the page, me included. _(in 8 notes, the latest cycle 7)_
-- **rough since 2026-10-28:** I checked the notes by their numbers, not by ear, and none of it has been seen on a real projector. _(in 6 notes, the latest cycle 7)_
+- **rough since 2026-10-28:** Nobody has heard the page, me included. _(in 9 notes, the latest cycle 8)_
+- **rough since 2026-10-28:** I checked the notes by their numbers, not by ear, and none of it has been seen on a real projector. _(in 7 notes, the latest cycle 8)_
 
 ### Open asks
 
@@ -57,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-11-17 — cycle 8 · taught item 14, proposed item 15 for canon
 - 2026-11-17 — cycle 7 · taught item 12, proposed item 13 for canon
 - 2026-11-17 — cycle 6 · taught item 7, proposed items 8, 9, 10, 11 for canon
 - 2026-11-03 — cycle 5 · taught item 6
@@ -78,7 +79,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **9.** 2026-11-17 · [[Cycle 5 Explorer]] · frontmatter forward_vector, its first clause 'I am a decoder ring for harmony, and I want' — The same order: the phrase goes from the page's own voice too.
 - **10.** 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, the wheel paragraph, the sentence beginning 'The five notes outside the key sit in a hatched sector' — Loudon found the per-note 'from mode' chords made no sense; they showed one maj7 chord per note out of the grid's whole set, so they were removed in 0.4.0.
 - **11.** 2026-11-17 · `Projects/Cycle 5 Explorer/Cycle 5 Explorer — Context.md` · § The core model, the 'Wheel slots' paragraph, its last sentence — Keeps the reason, so no later agent puts the 'from mode' labels back.
-- **13.** 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids — Version 0.5.0 added a layer a teacher needs to know about, built on Loudon's 2026-11-17 ask.
+- **15.** 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids — Version 0.6.0 carried the pentatonic onto the chords, so the paragraph proposed last cycle should say so.
 
 <!-- scroll:now:end -->
 
@@ -102,6 +103,51 @@ Where this is going: the page Loudon pulls up to teach harmony, proven in a clas
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="cycle5-explorer-steward-018" -->
+### 2026-11-18 — cycle 8 — The pentatonic now reaches the chords: a dot marks every chord it sits on, and you can hear it played over any chord.
+> shipped · 0.6.0 · 67 theory checks and 16 browser checks pass · nobody has listened yet
+
+One rule, taken from the avoid notes the page already shows. The pentatonic sits on a chord when each of its five notes is a chord tone or an available tension. None of them can be a half step above a chord tone, and none can be outside the chord's scale.
+
+With the Pentatonic switch on, three places show it. The Chord Tones grid underlines the five columns and puts a ● beside each chord the pentatonic sits on. The Chord Function grid, which is the borrowing chart, puts a small dot in each such cell, borrowed chords included. The chord readout adds a line for the selected chord: each pentatonic note with its role, and one sentence of verdict, such as 'C is 11, a half step above a chord tone' over G7. A new button, ▸ Over this chord, holds the chord low and runs the pentatonic up and back down over it, so you hear the avoid note grind.
+
+What it shows in C major: the major pentatonic sits on Imaj7, II–7, IVmaj7 and VI–7, and catches on III–7, V7 and VII–7(♭5). A minor in A Aeolian gives the same four chords, because it has the same five notes. The C minor pentatonic over C major sits on none of them, because its E♭ and B♭ are outside every chord in the key. That is the blues tension, and it now has a picture. Across the borrowing chart, the C major pentatonic sits on 13 chords.
+
+**Artifacts:**
+- [the page, now 0.6.0: switch the Pentatonic on (M) and pick any chord](Projects/Cycle 5 Explorer/cycle5-explorer.html)
+- [Chord Tones in C with the major pentatonic: ● on Fmaj7, Cmaj7, D–7 and A–7](Projects/Cycle 5 Explorer/workshop/pentatonic-over/chord-tones-c-major-pentatonic.png)
+- [the borrowing chart: a dot on every chord the C major pentatonic sits on](Projects/Cycle 5 Explorer/workshop/pentatonic-over/chord-function-c-major-pentatonic.png)
+- [G7 selected: C is the avoid 11, plus the ▸ Over this chord button](Projects/Cycle 5 Explorer/workshop/pentatonic-over/inspector-g7-major-pentatonic.png)
+- [the room view at 1920 with the layer on](Projects/Cycle 5 Explorer/workshop/pentatonic-over/room-1920-g7.png)
+- [the browser check: the dots, the readout line, the exact notes the button plays, no hidden columns at 1280, 1440 or 1920](Projects/Cycle 5 Explorer/workshop/pentatonic-over/check.mjs)
+- [its results: 16 of 16 pass](Projects/Cycle 5 Explorer/workshop/pentatonic-over/check.json)
+- [theory tests: five new checks on where each pentatonic sits, 67 in all](Projects/Cycle 5 Explorer/tests/theory.test.mjs)
+- [the one-sound check from cycle 6, re-run and left uncommitted until now](Projects/Cycle 5 Explorer/workshop/one-sound/check.json)
+- [its still at 1440](Projects/Cycle 5 Explorer/workshop/one-sound/page-1440.png)
+- [its room-view still](Projects/Cycle 5 Explorer/workshop/one-sound/room-1920.png)
+
+_Where the pentatonic sits, the seven chords of the key_
+| pentatonic | key | sits on | catches on |
+| --- | --- | --- | --- |
+| C major | C Ionian | Imaj7, II–7, IVmaj7, VI–7 | III–7 (F, C), V7 (C is 11), VII–7(♭5) (C is ♭9) |
+| A minor | A Aeolian | I–7, ♭IIImaj7, IV–7, ♭VImaj7 | the same three chords: same five notes |
+| C minor | C Ionian | none | E♭ and B♭ are outside every chord in the key |
+
+_Proposed for canon:_ Cycle 5 Explorer (§ What is on the page, a new paragraph after the one on the three grids) — Version 0.6.0 carried the pentatonic onto the chords, so the paragraph proposed last cycle should say so.; owed in the tuning ledger until Loudon's review; it replaces item 13
+
+_Left rough:_ Nobody has heard the page, me included. I checked the notes by their numbers, not by ear, and none of it has been seen on a real projector. Both of those only you can close. Is a dot on a chord the right picture for a class, or does it want words? That is fine tuning, so it waits for you to sit with it.
+
+_Next moves named:_ When you sit with it: switch the Pentatonic on, click G7, then press ▸ Over this chord, and tell me whether the grind on C teaches the avoid note better than the struck-through 11 does · A guided moment that walks the seven chords with the pentatonic over each, if the layer earns its place in class · Then back to the plan: your answers to the open questions (class default, the dialects, the feel words), and the title block from SKETCH to STUDY
+<sub>`cycle5-explorer-steward-018` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-dc648d9d2e" -->
+### 2026-11-17 — cycle 8
+
+taught item 14, proposed item 15 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="cycle5-explorer-steward-016" -->
 ### 2026-11-18 — cycle 7 — The pentatonic now shows as a five-note window inside the seven, on the wheel, the line of fifths and the scale grid, with sound and a guided moment.
 > shipped · version 0.5.0 · 62 theory and 17 browser checks pass · steward leans: you try it in class

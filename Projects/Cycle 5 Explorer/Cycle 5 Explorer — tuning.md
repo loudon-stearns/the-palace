@@ -78,9 +78,19 @@ What Cycle 5 Explorer's steward cycles taught the page, and the changes to the h
 ## From cycle 7 — 2026-11-17
 
 12. Function declarations in the page's script are properties of window, so a browser check can wrap voice() to record the exact MIDI notes a button plays and test sound without listening. *(offered by the steward, cycle 7)*
-13. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids · canon change owed *(proposed by the steward, cycle 7)*
+13. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids · superseded by item 15 *(proposed by the steward, cycle 7)*
     Why: Version 0.5.0 added a layer a teacher needs to know about, built on Loudon's 2026-11-17 ask.
     Path: `Projects/Cycle 5 Explorer.md`
     > A **pentatonic** switch (Off, Major, Minor; key M) draws the five-note window inside the seven: a band on the note ring, an inner frame on the line of fifths, and underlines in the Scale Tones grid, with a dot on the three modes that hold all five (Lydian, Ionian and Mixolydian for major; Dorian, Aeolian and Phrygian for minor). A half step is five fifths apart, so five notes in a row never reach one, and that is why the pentatonic has no clashing notes. Where it runs outside the key, as the minor pentatonic does over a major key, the notes it brings in light up in the hatched sector. A guided moment, Five inside seven, plays it through the modes that hold it.
 
 - run · 2026-11-17 · cycle 7 · taught item 12, proposed item 13 for canon
+
+## From cycle 8 — 2026-11-17
+
+14. The Chord Tones grid lists its columns and rows in line-of-fifths order (F C G D A E B in C), not scale order, so a check that reads them must expect that order. *(offered by the steward, cycle 8)*
+15. **Proposed for canon** · 2026-11-17 · [[Cycle 5 Explorer]] · § What is on the page, a new paragraph after the one on the three grids · canon change owed *(proposed by the steward, cycle 8)*
+    Why: Version 0.6.0 carried the pentatonic onto the chords, so the paragraph proposed last cycle should say so.
+    Path: `Projects/Cycle 5 Explorer.md`
+    > A **pentatonic** switch (Off, Major, Minor; key M) draws the five-note window inside the seven: a band on the note ring, an inner frame on the line of fifths, and underlines in the Scale Tones and Chord Tones grids, with a dot on the three modes that hold all five (Lydian, Ionian and Mixolydian for major; Dorian, Aeolian and Phrygian for minor). A half step is five fifths apart, so five notes in a row never reach one, and that is why the pentatonic has no clashing notes. Where it runs outside the key, as the minor pentatonic does over a major key, the notes it brings in light up in the hatched sector. It also reaches the chords. A dot in the Chord Function and Chord Tones grids marks every chord it sits on, meaning no note of it is an avoid note or outside the chord's scale. In C major that is Imaj7, II–7, IVmaj7 and VI–7. The chord readout names each pentatonic note's role over the selected chord, and ▸ Over this chord plays it there. A guided moment, Five inside seven, plays it through the modes that hold it.
+
+- run · 2026-11-17 · cycle 8 · taught item 14, proposed item 15 for canon
