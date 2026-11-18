@@ -1,0 +1,115 @@
+{
+ "roles": [
+  {
+   "t": "Berklee, BM — Contemporary Writing & Production and Bass Performance",
+   "when": "1997..2001"
+  },
+  {
+   "t": "DayJams — live sound and recording engineer",
+   "when": "1999"
+  },
+  {
+   "t": "Berklee — Distributed Support Representative",
+   "when": "2001..2005",
+   "note": "2001–2005 on the 2015 CV, 2001–2006 on the later one"
+  },
+  {
+   "t": "Private instructor and technical consultant",
+   "when": "2004.."
+  },
+  {
+   "t": "Berklee — Assistant Professor, part-time",
+   "when": "2006..2013"
+  },
+  {
+   "t": "Berklee Online — facilitator, still teaching",
+   "when": "2008..",
+   "note": "Loudon, 2026-11-17: he still teaches at Berklee Online."
+  },
+  {
+   "t": "Emerson — MFA in Media Art",
+   "when": "2012..2015"
+  },
+  {
+   "t": "Berklee — Associate Professor, part-time",
+   "when": "2013..2015"
+  },
+  {
+   "t": "Berklee — Associate Professor, full-time (Boston)",
+   "when": "2015..2020",
+   "note": "Loudon, 2026-11-17: it ended when he moved to NYC for BerkleeNYC."
+  },
+  {
+   "t": "Berklee Yo-Team — GAS, Singer Showcase, Commencement",
+   "when": "2017..2020"
+  },
+  {
+   "t": "BerkleeNYC — Program Director, Live Experience Design, renamed Live Music Production and Design (LMPD)",
+   "when": "2020..2025",
+   "note": "Loudon, 2026-11-17: the program was renamed LMPD (Live Music Production and Design); he stepped down in 2025."
+  }
+ ],
+ "marks": [
+  {
+   "t": "Born",
+   "when": "1979",
+   "note": "Loudon, 2026-11-17. The public line shows the year only."
+  },
+  {
+   "t": "Apple Help Desk and Logic Pro certifications",
+   "when": "2006"
+  },
+  {
+   "t": "Ableton Certified Trainer",
+   "when": "2009",
+   "note": "2009 on the 2015 CV, 2018 on the later one"
+  },
+  {
+   "t": "UPCEA Excellence in Online Education",
+   "when": "2013"
+  },
+  {
+   "t": "Emerson Excellence in Media Art",
+   "when": "2014"
+  },
+  {
+   "t": "Don Wilkins Award, curriculum development",
+   "when": "2018"
+  }
+ ],
+ "eras_status": "draft by the steward from the CV's own breaks; the names are placeholders for Loudon's",
+ "eras": [
+  {
+   "name": "Childhood — left empty, by his choice",
+   "when": "1979..1997"
+  },
+  {
+   "name": "Student",
+   "when": "1997..2001"
+  },
+  {
+   "name": "The support desk, and the first lessons",
+   "when": "2001..2006"
+  },
+  {
+   "name": "Part-time professor: Ableton and online",
+   "when": "2006..2012"
+  },
+  {
+   "name": "Emerson: media art",
+   "when": "2012..2015"
+  },
+  {
+   "name": "Full-time: MOOCs, ALT, the Yo-Team",
+   "when": "2015..2020"
+  },
+  {
+   "name": "BerkleeNYC: live experience",
+   "when": "2020..2025"
+  },
+  {
+   "name": "After BerkleeNYC, to the palace",
+   "when": "2025.."
+  }
+ ]
+}

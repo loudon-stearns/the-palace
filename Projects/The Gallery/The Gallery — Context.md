@@ -48,7 +48,7 @@ No frontmatter field says when a thing happened; `born` is the month the page wa
 ## Not biography
 
 - `Projects/Phoneme Choir/proofs/2026-05-05-wikipedia-stub-2050.md` is an invented 2050 encyclopedia entry on "Loudon Stearns". A made thing; the timeline never reads it as fact.
-- "Former Berklee professor, founder of the LMPD program at Berklee NYC" exists only as a claude.ai session's paraphrase in a workshop file (`Projects/Cycle 5 Explorer/import/BRIEF.md`). Loudon confirms it before the timeline states it.
+- "Former Berklee professor, founder of the LMPD program at Berklee NYC" was a claude.ai session's paraphrase in a workshop file (`Projects/Cycle 5 Explorer/import/BRIEF.md`). Loudon corrected it in the era-map session, 2026-11-17: full-time Associate Professor at Berklee 2015–2020, ending when he moved to NYC; Program Director of Live Experience Design at BerkleeNYC 2020–2025, the program renamed Live Music Production and Design (LMPD); he still teaches at Berklee Online. "Founder" is unconfirmed. The record is `workshop/era-map/era-map interview — notes.md`.
 
 ## Two facts of the house that shape everything
 
