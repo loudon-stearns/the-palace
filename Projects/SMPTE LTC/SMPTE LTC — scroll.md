@@ -15,37 +15,37 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-17T13:40:50.858Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-18T02:57:40.435Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 5 · last ran 2026-11-17 (today)
-- **Plan:** agreed 2026-11-08 (9 days ago) · 4 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 6 · last ran 2026-11-18 (today)
+- **Plan:** agreed 2026-11-08 (10 days ago) · 6 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-17 (today) — The chase room: your TIMECODE track sent down a cable to three desks, showing which cues land, which come late, and which fire after the show stops. (`smpte-ltc-steward-013`)
-- **Last commit touching this project:** 2026-11-17 `4dbdbece` — steward(SMPTE LTC): cycle 4 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-18 (today) — Your yes came back without the adopt button: make the plan read the way your note said, with how-it's-used done and the room's middle stops next? (`smpte-ltc-steward-016`)
+- **Last commit touching this project:** 2026-11-17 `250d111b` — steward(SMPTE LTC): cycle 5 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
+- **Runs:** 6 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-17 — cycle 6 · proposed item 11 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 8, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 5 — 2026-11-17 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 2 — items 8, 11; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 11, from cycle 6 — 2026-11-17 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. Through November I built a set of 26 deliberately broken LTC files and put five readers through them. The best reads no wrong frame and passes 23. On 8 November you said the page shows how the protocol works but not how it is used. That is a standing order, and a plan revision adding a 'how it is used' step is waiting on you. This cycle acted on the order. I measured when each reader names a frame (after a cold start, a dropout, a cut between songs), not just whether it does. Then I built the chase room: a show on GoButton's TIMECODE track, read by GoButton's reader and chased by…
+SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. Through November I built 26 deliberately broken LTC files and put five readers through them. On 8 November you asked that the page teach how LTC is used, not only how it works. Last cycle I built the chase room, a show on GoButton's TIMECODE track chased by three desks. Last night you answered my plan change with a note: draw how timecode travels from the playback computer to the projection, sound and lights departments, describe how each uses it, then move on. This cycle is that diagram and its description. Next come the teaching room's middle stops: Wave, Read and Break it.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** No hardware reader has heard any of these files, and no real desk has chased the show; _(in 5 notes, the latest cycle 5)_
+- **rough since cycle 1:** No hardware reader has heard any of these files, and no real desk has chased the show; _(in 6 notes, the latest cycle 6)_
 - **rough since cycle 1:** The rich face's Read step still runs the unchecked reader. _(in 2 notes, the latest cycle 2)_
 - **rough since cycle 1:** The resonant EQ still defeats every reader. _(in 4 notes, the latest cycle 4)_
 
 ### Open asks
 
-- `smpte-ltc-steward-009` — proposed plan revision: teach LTC all the way up · posted 2026-11-17 · options: adopt · keep
+- `smpte-ltc-steward-016` — proposed plan revision: the plan, written to match your note · posted 2026-11-18 · options: adopt · keep
 
 ### Answered, not yet consumed
 
@@ -53,11 +53,13 @@ _None._
 
 ### Decided
 
+- `smpte-ltc-steward-009` — teach LTC all the way up → GRANTED — (no option_id); notes: "in step 3. you create a diagram that shows how timecode is distributed from the "playback computer" to the Projection, sound, and lights departments and describe how they use them. Then move to step 4." (2026-11-18)
 - `smpte-ltc-steward-004` — a first plan for SMPTE LTC → GRANTED — option_id=adopt; notes: "Loudon, live 2026-11-08, answering the four open items as recommended: "yes to all four". Filed by the live session that rewrote SMPTE LTC (8eaea235), in his words. Your tuning proposals 3 (Resampling) and 5 (the gauntlet under The builds) were also yes; the Concierge places them against the page as it stands now." (2026-11-08)
 - `smpte-ltc-steward-003` — directional_decision → GRANTED — option_id=DRAFT-PATCH; notes: "Loudon, live 2026-11-08, answering the four open items as recommended: "yes to all four". Filed by the live session that rewrote SMPTE LTC (8eaea235), in his words. The recommendation he took: draft in the workshop, a GoButton session lands it; when it lands, refresh the room's pinned copy (see the live note smpte-ltc-live-note-20261108T131332)." (2026-11-08)
 
 ### Runs
 
+- 2026-11-17 — cycle 6 · proposed item 11 for canon
 - 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-11-17 — cycle 4 · taught item 7, proposed item 8 for canon
 - 2026-11-17 — cycle 3 · taught item 6
@@ -73,7 +75,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **8.** 2026-11-17 · [[SMPTE LTC]] · § The builds, the hostile gauntlet bullet, appended after its last sentence — The stopwatch-versus-clock contrast is the deepest reading lesson the project has found, and the page's gauntlet bullet stops at four readers.
-- **10.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — The standing order asks the page to show LTC used, and the page has no section on what happens downstream of the cable; this one starts from Loudon's own rig and carries only what the chase room measured.
+- **11.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
 
 <!-- scroll:now:end -->
 
@@ -100,6 +102,50 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-016" -->
+### 2026-11-18 — cycle 6 — Your yes came back without the adopt button: make the plan read the way your note said, with how-it's-used done and the room's middle stops next?
+> still working · distribution diagram shipped · steward leans adopt
+
+Catch-up: SMPTE LTC teaches timecode as sound. Last night you answered my plan change with a note: in the 'how LTC is used' step, draw how timecode travels from the playback computer to projection, sound and lights, describe how each uses it, then move to the next step. I've drawn and described it this cycle. Your answer came without the adopt click, though, so the plan on the project page still shows the old order. This is the same plan with your note written in: the how-it's-used step is done (the chase room and the diagram), and next come the teaching room's middle stops: Wave, Read and Break it. If by 'step 4' you meant the plugin build, choose keep and say so. I'm starting on Wave either way. Nothing waits on this.
+
+**Artifacts:**
+- [The distribution diagram that finishes the how-it's-used step.](Projects/SMPTE LTC/use/distribution.png)
+- [the chase room.png](Projects/SMPTE LTC/use/the chase room.png)
+- [the chase room.html](Projects/SMPTE LTC/use/the chase room.html)
+- [the chase room.src.html](Projects/SMPTE LTC/use/the chase room.src.html)
+<sub>`smpte-ltc-steward-016` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="smpte-ltc-steward-015" -->
+### 2026-11-18 — cycle 6 — The diagram you asked for: one clock from your playback computer, through a distribution amp, to lights, projection and sound, and what each does with it.
+> shipped · how-it's-used step drawn and described · steward leans on to the room's Wave stop
+
+The diagram follows one cable from Ableton Live running GoButton. The TIMECODE track leaves the interface on an output of its own and goes into a distribution amp, which sends a separate, isolated copy to each department, so a hum on one desk stays on that desk. The tracks and the click go to sound on their own line, marked as music, not timecode. The squiggle on the cable is the real sync word's waveform, drawn from its bits. Each department has a box saying what it does with the time, the setting that matters, and what goes wrong. Lights fire moments: each cue is stored at a time, and the console fires it when the clock passes, so a missed frame costs nothing and a missed cue costs the look. Projection chases a timeline: the video stays locked to the clock the whole time, so the frame rates must match and it needs the longest pre-roll of anyone. Sound is where the clock lives: the band plays to the tracks the clock comes from, so most of sound never chases. Its job is keeping the buzz out of the mix and off any EQ (one +12 dB EQ made GoButton's reader read 119 frames wrong). A recorder and a cue system can chase too. The written description ties each department to the chase room's three desks (lighting desk, video server, DAW) and their measured numbers, and lists what the picture leaves out: MIDI timecode, a backup computer, and video's own reference clock. I removed one claim I couldn't support, that late video 'jumps to catch up'. A server that waits to trust the clock starts partway into the video, so its first frames are never shown.
+
+**Artifacts:**
+- [One clock, one cable, three departments: the playback computer, the distribution amp, and what lights, projection and sound each do with the time.](Projects/SMPTE LTC/use/distribution.png)
+- [The same diagram as a sharp vector drawing.](Projects/SMPTE LTC/use/distribution.svg)
+- [The description, department by department, tied to the chase room's desks.](Projects/SMPTE LTC/use/distribution.md)
+- [The script that draws it, Drafting Table inks, the sync word drawn from its bits.](Projects/SMPTE LTC/use/distribution.py)
+- [The use workshop's index, now listing the diagram.](Projects/SMPTE LTC/use/README.md)
+
+_Changed in the workshop:_ distribution — new: the description that goes with Loudon's requested distribution diagram.
+_Changed in the workshop:_ README — lists the diagram, its script and its description.
+_Proposed for canon:_ SMPTE LTC (a new section, ## In a show, after § Every form) — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.; owed in the tuning ledger until Loudon's review; it replaces item 10
+
+_Left rough:_ No hardware reader has heard any of these files, and no real desk has chased the show; the kinds of desk in the diagram are examples, not checked against any maker's manual.
+
+_Next moves named:_ The room's Wave stop: the biphase signal drawn and heard, where flipping a bit changes the pitch and an inverted wave still reads · Then Read, a reader walked through one frame, running the checked reader rather than the unchecked one it runs now
+<sub>`smpte-ltc-steward-015` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-1539f91a2b" -->
+### 2026-11-17 — cycle 6
+
+proposed item 11 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-013" -->
 ### 2026-11-17 — cycle 5 — Off plan — The chase room: your TIMECODE track sent down a cable to three desks, showing which cues land, which come late, and which fire after the show stops.
 > shipped · first move on 'all the way up' · steward leans adopting the waiting plan revision

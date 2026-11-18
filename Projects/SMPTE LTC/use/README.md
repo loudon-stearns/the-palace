@@ -16,6 +16,13 @@ Not an entry. It starts from Loudon's own rig, GoButton's TIMECODE track.
 - `check.mjs` — runs the five lessons in Node through the same core and prints every verdict; each
   lesson pins the verdicts its words claim, and the check fails if one moves.
 - `the chase room.png` — the piece on the show-stops lesson.
+- `distribution.svg`, `distribution.png` — one clock, one cable, three departments: the playback computer,
+  a distribution amp, and what lights, projection and sound each do with the time (lights fire moments,
+  projection chases a timeline, sound is where the clock lives and keeps it out of the mix). Drawn by
+  `distribution.py` in the Drafting Table inks; the squiggle on the cable is the real sync word's biphase.
+  Asked for by Loudon on the plan, 2026-11-18.
+- `distribution.md` — the description that goes with the diagram, department by department, tied to the
+  chase room's three desks (lighting desk, video server, DAW) and what the picture leaves out.
 
 Measured under it, in `../hostile/chase.mjs` (30 fps, 48 kHz): every reader in the hostile folder names
 its first frame 2 or 3 frames after the signal starts, and the frame it names is one behind the one

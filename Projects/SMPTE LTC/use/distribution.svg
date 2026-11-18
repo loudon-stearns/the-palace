@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1070" viewBox="0 0 1600 1070">
+<rect width="1600" height="1070" fill="#f0eee5"/>
+<text x="40" y="58" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="2">SMPTE LTC · HOW A SHOW'S CLOCK GETS TO EVERY DESK</text>
+<text x="40" y="96" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="0">One clock, one cable, three departments</text>
+<text x="40" y="126" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">The playback computer writes the time as sound. A distribution amp copies it. Each department does something different with it.</text>
+<rect x="40" y="330" width="330" height="330" fill="#dcd9ca" stroke="#1a1916" stroke-width="1.5"/>
+<text x="58" y="364" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="1.5">PLAYBACK COMPUTER</text>
+<text x="58" y="392" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">Ableton Live, running GoButton</text>
+<text x="58" y="434" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="0">TIMECODE track</text>
+<text x="58" y="458" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">a clip named 01:00:00:00 sends that time;</text>
+<text x="58" y="480" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">a Pre-Roll clip before it counts up into it</text>
+<text x="58" y="516" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="0">tracks and click</text>
+<text x="58" y="540" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">the music the band plays to,</text>
+<text x="58" y="562" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">from the same set</text>
+<text x="58" y="596" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">audio interface</text>
+<text x="58" y="618" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">LTC leaves on an output of its own,</text>
+<text x="58" y="638" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">never through the music's outputs</text>
+<rect x="354" y="480" width="16" height="26" fill="#1a1916" stroke="#1a1916" stroke-width="1.5"/>
+<rect x="354" y="630" width="16" height="18" fill="#6a6862" stroke="#6a6862" stroke-width="1.5"/>
+<path d="M370.0,493.0 L545.0,493.0" fill="none" stroke="#1a1916" stroke-width="2.5"/>
+<path d="M386.0,462.0 L386.0,462.0 L386.0,480.0 L392.6,480.0 L392.6,462.0 L399.2,462.0 L399.2,480.0 L402.5,480.0 L402.5,462.0 L405.8,462.0 L405.8,480.0 L409.1,480.0 L409.1,462.0 L412.4,462.0 L412.4,480.0 L415.7,480.0 L415.7,462.0 L419.0,462.0 L419.0,480.0 L422.3,480.0 L422.3,462.0 L425.6,462.0 L425.6,480.0 L428.9,480.0 L428.9,462.0 L432.2,462.0 L432.2,480.0 L435.5,480.0 L435.5,462.0 L438.8,462.0 L438.8,480.0 L442.1,480.0 L442.1,462.0 L445.4,462.0 L445.4,480.0 L448.7,480.0 L448.7,462.0 L452.0,462.0 L452.0,480.0 L455.3,480.0 L455.3,462.0 L458.6,462.0 L458.6,480.0 L461.9,480.0 L461.9,462.0 L465.2,462.0 L465.2,480.0 L468.5,480.0 L468.5,462.0 L471.8,462.0 L471.8,480.0 L475.1,480.0 L475.1,462.0 L478.4,462.0 L478.4,480.0 L485.0,480.0 L485.0,462.0 L488.3,462.0 L488.3,480.0 L491.6,480.0" fill="none" stroke="#c8261a" stroke-width="1.6"/>
+<text x="386" y="519" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">the sync word</text>
+<text x="386" y="451" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="0">LTC, one cable</text>
+<rect x="545" y="370" width="215" height="210" fill="#f0eee5" stroke="#1a1916" stroke-width="2"/>
+<text x="652.5" y="404" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a1916" text-anchor="middle" letter-spacing="1.5">LTC DISTRIBUTION</text>
+<text x="652.5" y="422" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a1916" text-anchor="middle" letter-spacing="1.5">AMP</text>
+<text x="652.5" y="458" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="middle" letter-spacing="0">one line in,</text>
+<text x="652.5" y="480" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="middle" letter-spacing="0">an isolated copy out</text>
+<text x="652.5" y="502" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="middle" letter-spacing="0">for each department,</text>
+<text x="652.5" y="524" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="middle" letter-spacing="0">so a fault or a hum</text>
+<text x="652.5" y="546" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#3a3a35" text-anchor="middle" letter-spacing="0">on one desk stays there</text>
+<rect x="840" y="165" width="720" height="265" fill="#f0eee5" stroke="#1a1916" stroke-width="1.5"/>
+<rect x="840" y="165" width="10" height="265" fill="#c8261a" stroke="#c8261a" stroke-width="0"/>
+<text x="870" y="199" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="2">LIGHTS</text>
+<text x="1538" y="199" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#c8261a" text-anchor="end" letter-spacing="1.5">FIRES MOMENTS</text>
+<text x="870" y="225" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">the lighting console, with an LTC input on the desk or through a gateway</text>
+<text x="870" y="257" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">Every cue is stored at a time in an event list. When the clock passes</text>
+<text x="870" y="279" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">01:00:12:08, that cue goes. Between cues the console only waits:</text>
+<text x="870" y="301" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">a missed frame costs nothing, a missed cue costs the look.</text>
+<path d="M870.0,321.0 L1538.0,321.0" fill="none" stroke="#b8b09a" stroke-width="1"/>
+<text x="870" y="341" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#6a6862" text-anchor="start" letter-spacing="1.5">THE SETTING</text>
+<text x="980" y="341" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">trust (frames before it believes the clock) · freewheel (how long it runs on alone)</text>
+<text x="870" y="367" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="1.5">GOES WRONG</text>
+<text x="980" y="367" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">too much freewheel fires the next cue into a stopped room;</text>
+<text x="980" y="387" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">no late-frame offset puts every cue a frame late</text>
+<rect x="840" y="450" width="720" height="265" fill="#f0eee5" stroke="#1a1916" stroke-width="1.5"/>
+<rect x="840" y="450" width="10" height="265" fill="#c8261a" stroke="#c8261a" stroke-width="0"/>
+<text x="870" y="484" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="2">PROJECTION</text>
+<text x="1538" y="484" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#c8261a" text-anchor="end" letter-spacing="1.5">CHASES A TIMELINE</text>
+<text x="870" y="510" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">the media server, reading LTC through an audio input or a timecode card</text>
+<text x="870" y="542" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">The video sits on a timeline that is the show's clock. The server finds the</text>
+<text x="870" y="564" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">time it reads and plays in step, a frame of picture to a frame of time,</text>
+<text x="870" y="586" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">and keeps following: if it drifts, the picture slides off the music.</text>
+<path d="M870.0,606.0 L1538.0,606.0" fill="none" stroke="#b8b09a" stroke-width="1"/>
+<text x="870" y="626" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#6a6862" text-anchor="start" letter-spacing="1.5">THE SETTING</text>
+<text x="980" y="626" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">frame rate (the clock's and the video's must match) · pre-roll (seeking a file takes time)</text>
+<text x="870" y="652" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="1.5">GOES WRONG</text>
+<text x="980" y="652" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">a song started cold, with no pre-roll: the picture starts late,</text>
+<text x="980" y="672" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">and its first frames are never shown</text>
+<rect x="840" y="735" width="720" height="290" fill="#f0eee5" stroke="#1a1916" stroke-width="1.5"/>
+<rect x="840" y="735" width="10" height="290" fill="#c8261a" stroke="#c8261a" stroke-width="0"/>
+<text x="870" y="769" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="2">SOUND</text>
+<text x="1538" y="769" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#c8261a" text-anchor="end" letter-spacing="1.5">IS WHERE THE CLOCK LIVES</text>
+<text x="870" y="795" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">the same computer plays the tracks and click; most of sound never chases at all</text>
+<text x="870" y="827" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">The band plays to the tracks the clock comes from, so sound's first job is to</text>
+<text x="870" y="849" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">keep LTC out of the mix: never on the console's bus, never in an in-ear. It is a</text>
+<text x="870" y="871" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">harsh buzz, and it bleeds. Some sound gear does chase: a multitrack recorder</text>
+<text x="870" y="893" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#1a1916" text-anchor="start" letter-spacing="0">stamps every take with show time, and a cue system can fire effects from it.</text>
+<path d="M870.0,913.0 L1538.0,913.0" fill="none" stroke="#b8b09a" stroke-width="1"/>
+<text x="870" y="933" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#6a6862" text-anchor="start" letter-spacing="1.5">THE SETTING</text>
+<text x="980" y="933" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">level (a few dB above what each reader needs, never clipped, no EQ, no compressor)</text>
+<text x="870" y="959" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="1.5">GOES WRONG</text>
+<text x="980" y="959" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">an EQ on the LTC line: the hostile file's +12 dB EQ</text>
+<text x="980" y="979" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">cost GoButton's reader 119 frames</text>
+<path d="M760.0,430.0 L800.0,430.0 L800.0,297.5 L840.0,297.5" fill="none" stroke="#1a1916" stroke-width="2.5"/>
+<rect x="760" y="424" width="10" height="12" fill="#1a1916" stroke="#1a1916" stroke-width="0"/>
+<text x="773" y="423" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="0">LTC</text>
+<path d="M760.0,475.0 L818.0,475.0 L818.0,582.5 L840.0,582.5" fill="none" stroke="#1a1916" stroke-width="2.5"/>
+<rect x="760" y="469" width="10" height="12" fill="#1a1916" stroke="#1a1916" stroke-width="0"/>
+<text x="773" y="468" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="0">LTC</text>
+<path d="M760.0,520.0 L800.0,520.0 L800.0,845.0 L840.0,845.0" fill="none" stroke="#1a1916" stroke-width="2.5"/>
+<rect x="760" y="514" width="10" height="12" fill="#1a1916" stroke="#1a1916" stroke-width="0"/>
+<text x="773" y="513" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#c8261a" text-anchor="start" letter-spacing="0">LTC</text>
+<path d="M370.0,639.0 L440.0,639.0 L440.0,950.0 L840.0,950.0" fill="none" stroke="#6a6862" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="452" y="975" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">tracks and click: music, not timecode</text>
+<text x="40" y="760" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1a1916" text-anchor="start" letter-spacing="1.5">THE SAME CABLE TO EVERY DESK.</text>
+<text x="40" y="790" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">What differs is what each desk</text>
+<text x="40" y="814" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">does with the time: lights fire</text>
+<text x="40" y="838" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">moments, projection chases a</text>
+<text x="40" y="862" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">timeline, and sound keeps the</text>
+<text x="40" y="886" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#3a3a35" text-anchor="start" letter-spacing="0">clock's buzz out of the music.</text>
+<text x="40" y="1050" font-family="'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a6862" text-anchor="start" letter-spacing="0">The kinds of desk are examples, not checked against any maker's manual. The numbers come from the hostile files and the chase room, Projects/SMPTE LTC/hostile and use (2026-11-17).</text>
+</svg>

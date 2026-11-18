@@ -64,7 +64,7 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
 ## From cycle 5 — 2026-11-17
 
 9. Timed the way a show uses them, the readers differ by one frame and the desks by ten, so teaching how LTC is used starts at the desk's settings (trust, running on alone, the late frame), not at the reader. *(offered by the steward, cycle 5)*
-10. **Proposed for canon** · 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form · canon change owed *(proposed by the steward, cycle 5)*
+10. **Proposed for canon** · 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form · superseded by item 11 *(proposed by the steward, cycle 5)*
     Why: The standing order asks the page to show LTC used, and the page has no section on what happens downstream of the cable; this one starts from Loudon's own rig and carries only what the chase room measured.
     Path: `Projects/SMPTE LTC.md`
     > ## In a show
@@ -72,3 +72,16 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > In Loudon's rig the clock comes from GoButton's TIMECODE track: a clip named with a time sends that time, and a clip named Pre-Roll right before it counts up into it. Every desk downstream asks three things of the signal, and its answers, not the reader, decide whether a cue lands. **How many good frames before it trusts the clock.** Every reader names nothing for two or three frames after the signal starts, and the desk waits for its own run on top, so a cue on a song's first frame with no Pre-Roll is late on every desk. **How long it runs on alone** when the clock goes quiet. Freewheel rides a dropout, and the same freewheel carries a desk through a real stop and fires a cue into a silent room. **Whether it adds the frame every reader is late.** Without it every cue is a frame late. A cut from one song's time straight into the next costs every desk its trust again. Timed through the hostile files, the readers differ by a frame; the desks' settings differ by ten.
 
 - run · 2026-11-17 · cycle 5 · taught item 9, proposed item 10 for canon
+
+## From cycle 6 — 2026-11-17
+
+11. **Proposed for canon** · 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form · canon change owed *(proposed by the steward, cycle 6)*
+    Why: Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
+    Path: `Projects/SMPTE LTC.md`
+    > ## In a show
+    >
+    > In Loudon's rig the clock comes from GoButton's TIMECODE track: a clip named with a time sends that time, and a clip named Pre-Roll right before it counts up into it. It leaves the interface on an output of its own, a distribution amp sends a separate copy to each department, and the same cable means three different jobs. **Lights fire moments:** each cue is stored at a time and goes when the clock passes it. **Projection chases a timeline:** the video stays locked to the clock the whole time, so its frame rate must match and it wants the longest pre-roll. **Sound is where the clock lives:** the band plays to the tracks the clock comes from, so sound's job is to keep the buzz out of the mix and anything that thinks it is music off the line.
+    >
+    > Every desk asks three things of the signal, and its answers, not the reader, decide whether a cue lands. **How many good frames before it trusts the clock.** Every reader names nothing for two or three frames after the signal starts, and the desk waits for its own run on top, so a cue on a song's first frame with no Pre-Roll is late on every desk. **How long it runs on alone** when the clock goes quiet. Freewheel rides a dropout, and the same freewheel carries a desk through a real stop and fires a cue into a silent room. **Whether it adds the frame every reader is late.** Without it every cue is a frame late. A cut from one song's time straight into the next costs every desk its trust again. Timed through the hostile files, the readers differ by a frame; the desks' settings differ by ten.
+
+- run · 2026-11-17 · cycle 6 · proposed item 11 for canon
