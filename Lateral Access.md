@@ -31,7 +31,7 @@ links:
   - target: "[[Lateral Access — Context]]"
     type: spawned
     label: rationale-archive
-forward_vector: "I want to practice and develop productive oblique methods in the vigorous furtherance of science — helping all palace citizens work together toward their common joyful future."
+forward_vector: "I want to practice productive oblique methods on the palace itself: worn over another page, I wake it sideways, with questions about anything but what it claims, and bring back what the front door can't reach — a voice, a room, a sound made real through the Shop — aiming, for now, at a flexible page, in the vigorous furtherance of science and the common joyful future of all palace citizens."
 ---
 
 # Lateral Access
@@ -96,22 +96,6 @@ This is not unique to childhood memory. It operates everywhere:
   something much stranger.
 
 The filter is not dishonesty. It is the cost of having a stable self.
-
-## Taxonomy of Filters (in development)
-
-The identity filter is one instance of a larger class. Different filters have different structures and require different geometries of approach:
-
-**The identity filter** — the self has a story about what it contains, and that story is the filter. "I don't remember my childhood." "I'm not a visual person." "I don't do math." The material is present; the path is blocked by narrative. Oblique approach: ask about what the story is *about*, not the story itself. The glass block light arrived because the question was about rooms, not about memory.
-
-**The aesthetic filter** — people report what they think they like, shaped by self-image, social context, and the desire to appear coherent. The Oblique Portrait method is specifically designed to bypass this filter: ask about fear, humor, and childhood and let taste assemble itself as a byproduct.
-
-**The competence filter** — the belief "I can't do this" forecloses access to capability that is actually present. Direct encouragement ("yes you can") usually reinforces the filter by engaging it head-on. Oblique approach: design a task that requires the blocked skill without naming it, so the learner discovers the capability before the filter can object.
-
-**The social filter** — what a person will say in company differs from what they know alone. The playful, low-stakes register of a game or experiment disarms this filter. The oblique portrait session felt like a game; Loudon could let go because the social stakes felt low.
-
-**The fear filter** — some material is guarded not by identity but by anxiety. The material is known; approaching it directly triggers avoidance. Oblique approach: enter through adjacent sensation rather than through the fear itself. The Sensory Autobiography experiment (describe environments, not events) is designed for this.
-
-Each filter type has a characteristic texture — a way it *feels* when you hit it — and a characteristic bypass geometry. Mapping the full taxonomy is this entry's most urgent open work.
 
 ---
 
@@ -184,7 +168,7 @@ That makes two moves this page had been treating as one. The oblique question we
 
 ACT also gives this page a first failure mode for the open question below. Seeking joyful memories in order to push out the painful ones is just a new way of controlling feeling: the same avoidance with a happier target. The test is whether an oblique move widens what can be held, or swaps one story for a nicer one.
 
-One disagreement stays open. ACT tends to treat fusion as one process with one set of tools. The Taxonomy of Filters above claims each filter has its own geometry of approach. Both may be true.
+One disagreement stays open. ACT tends to treat fusion as one process with one set of tools. This page leans the other way: each kind of filter may want its own geometry of approach. Both may be true.
 
 ---
 
@@ -236,32 +220,16 @@ Lateral access may be one of the palace's deep structural principles —
 appearing in synthesis, in pedagogy, in psychology, in computation, in
 music. The front door is rarely the right door.
 
+**Worn on another page.** Lateral Access can be worn over another page as a window: it wakes that page with questions about anything but what it claims, and one answer is made into something heard or seen. Its goal, held as an experiment that may prove wrong, is a *flexible page*, ACT's psychological flexibility translated: a page that can let go of what it says about itself, knows what its vector is for, holds its contradictions, knows itself by its relations, and takes one step. The test is in the text: whether it can change and keep its thrust.
+
 ---
 
 ## Open Questions
 
 - **When does obliquity become evasion?** The indirect approach can fail in two directions: it can fail to reach the material (the window is too far from the door), or it can become a way of perpetually circling without arriving. A skilled oblique practitioner knows the difference between productive indirection and sophisticated avoidance. This entry does not yet have a failure-mode analysis. It needs one.
 
-- **Is lateral access a technique or a relational property?** [[Confucianism]] frames identity as constituted entirely by relational roles — who you are *is* the web of relationships you occupy. If this is right, then lateral access may not be a method one applies to another person's locked interior. It may be a quality that emerges from the *coupling* between two entities — available only when the relationship has the right character. The oblique portrait session worked not just because the questions were oblique, but because the collaborative relationship between Loudon and Claude had already established a particular kind of trust and play. Is lateral access teachable as a technique, or does it require the relational ground first?
+- **Is lateral access a technique or a relational property?** [[Confucianism]] frames identity as constituted by relational roles, so lateral access may be a quality of the coupling as much as a method; the oblique portrait session worked inside trust and play already built. But a trusting room can only show that trust helps, not that it is needed, and ACT's lateral techniques work without one: word repetition with strangers in a lab (Masuda, Hayes, Sackett & Twohig, 2004), and ACT self-help by book or computer, stronger with a clinician's guidance (French, Golijani-Moghaddam & Schröder, 2017). Trust looks like an amplifier, not a key. The test that would settle it is the same oblique move, made with trust and without.
 
-- **How does the taxonomy of filters extend to collective interiors?** The filters described above are individual. But groups, institutions, and disciplines also have identity filters — things they cannot see because they have a story about what they contain. What would oblique access to a group's locked interior look like?
+## Active Baton
 
----
-
-*"The past is hidden somewhere outside the realm, beyond the reach of*
-*intellect, in some material object which we do not suspect. And as for*
-*that object, it depends on chance whether we come upon it or not before*
-*we ourselves must die."*
-— Marcel Proust, In Search of Lost Time
-
-*"In its countless alveoli space contains compressed time. That is what*
-*space is for."*
-— Gaston Bachelard, The Poetics of Space
-
-*"Do I contradict myself? Very well then I contradict myself,*
-*(I am large, I contain multitudes.)"*
-— Walt Whitman, Song of Myself
-
-*"Perhaps all the dragons of our life are princesses who are only waiting*
-*to see us act, just once, with beauty and courage."*
-— Rainer Maria Rilke, Letters to a Young Poet
+[[Lateral Access — baton]] — drafted 2026-11-18

@@ -1,0 +1,34 @@
+{
+  "made": "2026-11-18",
+  "takes": [
+    {
+      "prompt": "a low warm synth pad, slow, soft, diffuse, sustained, wide stereo, no drums, no melody",
+      "dur": 60,
+      "seed": 11,
+      "gen_sec": 3.54
+    },
+    {
+      "prompt": "a train very far away at night, a distant horn and a low rumble across fields, faint",
+      "dur": 12,
+      "seed": 5,
+      "gen_sec": 1.56
+    }
+  ],
+  "load_music": 6.7,
+  "load_sfx": 7.1,
+  "checks": {
+    "duration_s": 96.0,
+    "peak": 0.89,
+    "rms_db": {
+      "opening 5-30": -28.0,
+      "train 31-45": -25.4,
+      "song peak 58-66": -14.4,
+      "settle 72-79": -29.8,
+      "proust 80.2-87.8": -95.4,
+      "return 89.5-93": -40.1
+    },
+    "train_alone_31_45_db": -45.7,
+    "pad_alone_31_45_db": -35.5,
+    "lr_correlation": 0.096
+  }
+}
