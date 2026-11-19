@@ -353,8 +353,11 @@ function syncPlay() { dirty = true; $('play').textContent = playing ? '■ stop'
 
 // ---- the picture: drawn from the same frames and the same readFrame the sound uses ----
 function fit(c) {
-  const d = devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
-  if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+  // the CSS height is read once from the markup: c.height is the backing store, scaled by devicePixelRatio, and
+  // reading it back doubled the drawing on a Retina screen and again at every zoom (2026-11-18)
+  if (!c.dataset.cssH) c.dataset.cssH = c.getAttribute('height');
+  const d = devicePixelRatio || 1, w = c.clientWidth, h = +c.dataset.cssH;
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
   const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h };
 }
 function box(g, x, y, w, h, label) { g.strokeStyle = '#22222e'; g.lineWidth = 1; g.strokeRect(x, y, w, h); g.fillStyle = '#8a8aa0'; g.font = '10px JetBrains Mono, monospace'; g.textAlign = 'left'; g.fillText(label, x + 6, y + 13); }
