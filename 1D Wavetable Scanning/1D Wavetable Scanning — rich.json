@@ -21,9 +21,9 @@
   "sections": [
     {
       "heading": "The morph is a 2D linear interpolation",
-      "made_against": "75a21efe1b5a",
+      "made_against": "8677617e44d8",
       "made": "2026-11-03",
-      "stamped": "2026-11-03",
+      "stamped": "2026-11-19",
       "status": "proposal",
       "proposed": {
         "date": "2026-11-03",
@@ -51,6 +51,16 @@
           "near": "That second blend is what makes a wavetable a wavetable",
           "title": "switch or scan · five steps",
           "caption": "**One knob, two ways, walked up to a test.** One frame looped; Position picking the nearest of six frames; Position picking the blend, with the same sweeps rendered by the engine you hear and the energy between the harmonics measured (a 5 s sweep at fs/512: −26.5 dB picking, −69.1 dB blending, and switching at the cycle's start changes nothing); a saw and the same saw moved, which sound alike, and whose middle loses every odd harmonic when the move is half a cycle; and last, what the blend costs at the middle of each real pair, split into crossfade arithmetic and phase."
+        },
+        {
+          "file": "1D Wavetable Scanning — rich — level through the blend.html",
+          "origin": "made",
+          "by": "Web Audio · canvas",
+          "height": 1600,
+          "place": "band",
+          "near": "The blend loses level in the middle",
+          "title": "level through the blend · four steps",
+          "caption": "**Hear the blend’s level four ways.** The straight line that sags (−0.6 to −4.3 dB at the middle on these six frames); the power curve that lifts unrelated pairs and overshoots alike ones (+2.4 dB on vgsqu → saw); the exact curve, a gain worked out per pair from the parabola P(p), level to 1e-14 dB; and B turned to agree with A first, which more than halves the gain two of the three unrelated pairs need. Level is power, not loudness; a level middle still sounds thinner."
         }
       ]
     },

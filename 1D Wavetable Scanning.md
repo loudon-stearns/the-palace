@@ -47,6 +47,16 @@ That second blend is what makes a wavetable a wavetable. Skip it — pick the ne
 
 The blend is also why authoring quality matters less than ordering quality (see below). The per-sample linear blend smooths over small phase mismatches at frame boundaries — that's why frames whose start/end samples aren't at zero crossings (the AKWF *bitreduced* family, for instance) still morph cleanly. The smoothing isn't free; it dulls sharp transients between very different frames. But it's enough that you almost never hear clicks during a sweep.
 
+**The blend loses level in the middle, and the fix is exact.** Wherever two frames disagree, the straight-line blend partly cancels them, so the middle comes out quieter than either end: on the six AKWF frames, from 0.6 dB (vgsqu → saw) to 4.3 dB (cheeze → aguitar). An equal-power crossfade, the DJ's cos-and-sin curve, holds the level only for frames that share nothing; on alike frames it overshoots, by 2.4 dB on vgsqu → saw. The exact correction is cheap, because the straight blend's power is a parabola in Position, fixed by three numbers per pair:
+
+`P(p) = (1 − p)² · Pa + 2 · p · (1 − p) · C + p² · Pb`
+(the blend's power) = (1 − Position)² × (A's power) + 2 × Position × (1 − Position) × (how much A and B agree, their samples multiplied and averaged) + Position² × (B's power)
+
+`g(p) = √( ((1 − p) · Pa + p · Pb) ⁄ P(p) )`
+(the gain) = √( (the power on a straight line between the ends) ÷ (the blend's power) )
+
+Worked out once per pair when the table loads, that gain holds the level on the line between the ends everywhere. Turning B first, to the start in its cycle that agrees most with A (a loop sounds the same from any start), cuts the gain cheeze → aguitar and saw → bitreduced need by more than half; birds → vgsqu has no better start, and turning it saves almost nothing. Two things it does not do: this level is power, not loudness as the ear weighs it, and a level middle still sounds thinner than its ends, because the harmonics still partly cancel. Only blending the harmonics' strengths instead of the samples cures that. The [[2D Torus Wavetable Synthesizer]] names the same dip on its Y axis and the same cheapest fix.
+
 ## Frame ordering carries the axis's meaning
 
 A wavetable's axis is a hidden authorial decision. Three patterns:

@@ -1,6 +1,6 @@
 // title: 1D Wavetable Scanning — rich — check
 // born: 2026-11-03
-// links: [[1D Wavetable Scanning]] (connects-to · rich-face-check) · checks "1D Wavetable Scanning — rich — switch or scan.html" and "… — which order is brightness.html"
+// links: [[1D Wavetable Scanning]] (connects-to · rich-face-check) · checks "1D Wavetable Scanning — rich — switch or scan.html", "… — which order is brightness.html" and "… — level through the blend.html"
 // forward_vector: I run each piece's own engine, pulled out of its page, in Node, and hold it to every number the page and its offers state. Run me after any change to a piece: node "1D Wavetable Scanning/1D Wavetable Scanning — rich — check.mjs"
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,6 +116,33 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   ok(rw.bigFall > 4 && rf.bigFall > 4, 'file order and the walk both fall more than four octaves somewhere along the knob');
   const pc = B.axisCurve(H, [0, 4], 400, K); let up = true; for (let j = 1; j < pc.length; j++) if (pc[j] < pc[j - 1]) up = false;
   ok(up, 'cheeze to saw: brightness only rises along the blend');
+}
+
+// ---- level through the blend ----
+{
+  const L = load('1D Wavetable Scanning — rich — level through the blend.html', ['decodeFrames', 'makePair', 'along', 'cycleInto', 'FRAME']);
+  const F = L.decodeFrames(L.AKWF_B64, 6), N = L.AKWF_NAMES;
+  const rms2 = (x) => x.reduce((s, v) => s + v * v, 0) / x.length;
+  const want = [ // straight line's lowest · power curve's range · turned gain, from the piece's table
+    { line: -4.25, pw: [-1.30, 0.00], turn: 1.72 }, { line: -1.07, pw: [0.00, 1.94], turn: 0.65 }, { line: -3.02, pw: [-0.51, 0.56], turn: 2.99 },
+    { line: -0.61, pw: [0.00, 2.44], turn: 0.56 }, { line: -3.53, pw: [-0.87, 0.27], turn: 1.25 }];
+  const got = [];
+  for (let i = 0; i < 5; i++) {
+    const P = L.makePair(F[i], F[i + 1]), a = L.along(P, 'line'), p = L.along(P, 'power'), e = L.along(P, 'exact'), t = L.along(P, 'turn'), w = want[i], nm = `${N[i]} → ${N[i + 1]}`;
+    let flat = 0; const y = new Float64Array(L.FRAME);
+    for (let j = 0; j <= 100; j++) { const q = j / 100, target = (1 - q) * P.Pa + q * P.Pb;
+      for (const mode of ['exact', 'turn']) { L.cycleInto(y, P, mode, q); flat = Math.max(flat, Math.abs(10 * Math.log10(rms2(y) / target))); } }
+    ok(near(a.lo, w.line, 0.005), `${nm}: the straight line sags to ${a.lo.toFixed(2)} dB`);
+    ok(near(p.lo, w.pw[0], 0.005) && near(p.hi, w.pw[1], 0.005), `${nm}: the power curve runs ${p.lo.toFixed(2)} to +${p.hi.toFixed(2)} dB`);
+    ok(near(e.g, -a.lo, 0.005), `${nm}: the exact curve adds +${e.g.toFixed(2)} dB, the straight line’s dip`);
+    ok(near(t.g, w.turn, 0.005), `${nm}: turned first, it adds +${t.g.toFixed(2)} dB`);
+    ok(flat < 1e-12, `${nm}: exact and turned, measured on the samples, hold the line to ${flat.toExponential(1)} dB`);
+    got.push({ line: a.lo, pw: p, e: e.g, t: t.g });
+  }
+  ok(near(Math.min(...got.map((g) => -g.line)), 0.61, 0.005) && near(Math.max(...got.map((g) => -g.line)), 4.25, 0.005), 'the page: the middle comes out 0.6 dB (vgsqu → saw) to 4.3 dB (cheeze → aguitar) quieter');
+  ok(near(got[3].pw.hi, 2.44, 0.005), 'the page: on alike frames the power curve overshoots, by 2.4 dB on vgsqu → saw');
+  ok(got[0].t < got[0].e / 2 && got[4].t < got[4].e / 2, 'the page: turning B first more than halves the gain cheeze → aguitar and saw → bitreduced need');
+  ok(got[2].t > 2.9 && got[2].e - got[2].t < 0.1, 'the page: birds → vgsqu has no better start; turning it saves almost nothing');
 }
 console.log(fails ? `\n${fails} FAILED` : '\nall checks pass');
 process.exit(fails ? 1 : 0);
