@@ -317,7 +317,7 @@ function hearAudioRate(which) {
 }
 
 // ---- pictures ----
-function fit(c) { const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 900, h = +c.getAttribute('height'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
+function fit(c) { const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 900, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height'))); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function drawMotion() {
   const st = STEPS[S.step]; if (st.show.test) return;

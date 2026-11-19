@@ -275,7 +275,7 @@ const STEPS = [
 ];
 const sigPath = (() => { let s = ''; for (let i = 0; i <= 200; i++) { const t = i / 200 * 2 * Math.PI; s += (i ? 'L' : 'M') + (9 * Math.sin(3 * t + 0.6)).toFixed(2) + ' ' + (9 * Math.sin(2 * t)).toFixed(2); } return s; })();
 $('sig').setAttribute('d', sigPath);
-function fit(c) { const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 900, h = +c.getAttribute('height'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
+function fit(c) { const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 900, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height'))); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
 const f2 = (x, d) => x.toFixed(d);
 // ---- what is rendered, kept so each is made once ----
 const fits = new Map(), cache = new Map();

@@ -302,7 +302,7 @@ function pushParams() {
 
 // ---- pictures ----
 function fit(c) {
-  const dpr = devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
+  const dpr = devicePixelRatio || 1, w = c.clientWidth, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height')));
   if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.height = h + 'px'; }
   const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h };
 }

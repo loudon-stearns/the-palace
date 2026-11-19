@@ -559,7 +559,7 @@ UI.play = async (btn, y, sr, level) => {
 };
 document.querySelectorAll('.lp-go').forEach((b) => { b.dataset.label = b.textContent; });
 UI.canvas = (c) => {
-  const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 800, h = +c.getAttribute('height');
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 800, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height')));
   c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.height = h + 'px';
   const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
   return { g, w, h };

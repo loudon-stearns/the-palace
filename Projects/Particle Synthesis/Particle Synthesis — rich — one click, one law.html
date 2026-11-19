@@ -312,7 +312,7 @@ function play() {
 }
 
 // ---- pictures ----
-function fit(c) { const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 900, h = +c.getAttribute('height'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
+function fit(c) { const dpr = window.devicePixelRatio || 1, w = c.clientWidth || 900, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height'))); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const FMIN = 70, FMAX = 16000;
 function timeSpan(law) { if (law === 'click') return 0.12; return Math.max(0.12, T0 + arrival(law, S.r, law === 'ice' ? 90 : 1000) + 0.06); }

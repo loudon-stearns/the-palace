@@ -509,7 +509,7 @@ registerProcessor('qs-bank', QsBank);`;
 
   /* ── drawing ── */
   function cv(id) {
-    const c = $(id), dpr = window.devicePixelRatio || 1, w = c.clientWidth || 600, h = +c.getAttribute('height');
+    const c = $(id), dpr = window.devicePixelRatio || 1, w = c.clientWidth || 600, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height')));
     c.style.height = h + 'px';
     if (c.width !== Math.round(w * dpr) || c._h !== h) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c._h = h; }
     const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
