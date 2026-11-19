@@ -172,6 +172,22 @@ excavated. It needs to be approached differently.
 
 ---
 
+## Fusion and Defusion
+
+Loudon has been coming to know Acceptance and Commitment Therapy (ACT), and it names part of this page more exactly than the page names itself.
+
+"I don't remember my childhood" is what ACT calls fusion with the conceptualized self, or self-as-content. It means a description repeated until it stops sounding like a thought and starts sounding like a fact. The matter-of-fact tone in Personal Grounding is what fusion sounds like. The lock is not in the memory. It is in how tightly the sentence about the memory is held.
+
+Deliberate retrieval then works as experiential avoidance. The trip back finds regret and dread, then leaves through "the impulse to forgive himself and move on." Touch the painful material, get out. Each trip confirms the story.
+
+That makes two moves this page had been treating as one. The oblique question went around the story: the glass block light got past the filter, but the fusion was still standing afterward. The song loosened it. "I have well-worn paths sung through my past" turns the story into something noticed rather than something lived inside. "Is it just so I can keep telling others how lonely I was?" asks what the story does for its teller. "Who do I become without that story, am I still me? Well, that matters not, I am me, now" is self-as-context: the self as the one who notices, not the stories it carries. "With the pains serving to highlight the hilaritas" is acceptance. The painful past is held beside the joy, not erased by it. The window opened obliquely, and the defusion happened in the singing.
+
+ACT also gives this page a first failure mode for the open question below. Seeking joyful memories in order to push out the painful ones is just a new way of controlling feeling: the same avoidance with a happier target. The test is whether an oblique move widens what can be held, or swaps one story for a nicer one.
+
+One disagreement stays open. ACT tends to treat fusion as one process with one set of tools. The Taxonomy of Filters above claims each filter has its own geometry of approach. Both may be true.
+
+---
+
 ## Cross-Domain Resonance
 
 **Embeddings and relational meaning**
