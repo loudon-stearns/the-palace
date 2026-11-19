@@ -48,6 +48,9 @@ the helper with its defaults, then open Live.
 ~/miniconda3/envs/soulx/bin/python ../daemon/semantic_delay_daemon.py --backend soulx
 ```
 
+Or install it to start at every login: `../package/install-helper.sh`
+(the package, `../package/README.md`).
+
 With no helper running, the plugin passes the dry signal and stays silent on
 the wet side; it tries again on the next phrase.
 

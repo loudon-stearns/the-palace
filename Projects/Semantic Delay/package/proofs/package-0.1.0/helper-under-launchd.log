@@ -1,0 +1,167 @@
+2026-11-19 06:57:59,555 semantic-delay-daemon INFO prompt registry: scanned 0 entries from /private/var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/prompts
+2026-11-19 06:57:59,555 semantic-delay-daemon INFO inference worker: loading SoulX-Singer-SVC (~17 s on the M1 Max)
+2026-11-19 06:57:59,742 semantic-delay-daemon INFO listening on /private/tmp/sd-pkg-run-10p2svmc/daemon.sock
+2026-11-19 06:57:59,931 semantic-delay-daemon INFO [5143586832] connection opened
+2026-11-19 06:57:59,931 semantic-delay-daemon INFO [5143586832] client closed
+2026-11-19 06:58:00,443 semantic-delay-daemon INFO [5198396112] connection opened
+2026-11-19 06:58:00,443 semantic-delay-daemon INFO [5198396112] client closed
+/Users/loudonstearns/miniconda3/envs/soulx/lib/python3.11/site-packages/pyworld/__init__.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-11-19 06:58:00,952 semantic-delay-daemon INFO [5501615056] connection opened
+2026-11-19 06:58:00,953 semantic-delay-daemon INFO [5501615056] client closed
+2026-11-19 06:58:01,457 semantic-delay-daemon INFO [13532750992] connection opened
+2026-11-19 06:58:01,457 semantic-delay-daemon INFO [13532750992] client closed
+2026-11-19 06:58:01,965 semantic-delay-daemon INFO [13543777360] connection opened
+2026-11-19 06:58:01,965 semantic-delay-daemon INFO [13543777360] client closed
+2026-11-19 06:58:02,474 semantic-delay-daemon INFO [13543658960] connection opened
+2026-11-19 06:58:02,474 semantic-delay-daemon INFO [13543658960] client closed
+2026-11-19 06:58:02,977 semantic-delay-daemon INFO [13551469712] connection opened
+2026-11-19 06:58:02,977 semantic-delay-daemon INFO [13551469712] client closed
+2026-11-19 06:58:03,486 semantic-delay-daemon INFO [13551477200] connection opened
+2026-11-19 06:58:03,486 semantic-delay-daemon INFO [13551477200] client closed
+2026-11-19 06:58:03,993 semantic-delay-daemon INFO [13551476240] connection opened
+2026-11-19 06:58:03,994 semantic-delay-daemon INFO [13551476240] client closed
+2026-11-19 06:58:04,505 semantic-delay-daemon INFO [13551479888] connection opened
+2026-11-19 06:58:04,506 semantic-delay-daemon INFO [13551479888] client closed
+2026-11-19 06:58:05,010 semantic-delay-daemon INFO [13551477200] connection opened
+2026-11-19 06:58:05,010 semantic-delay-daemon INFO [13551477200] client closed
+2026-11-19 06:58:05,517 semantic-delay-daemon INFO [13551476240] connection opened
+2026-11-19 06:58:05,517 semantic-delay-daemon INFO [13551476240] client closed
+2026-11-19 06:58:06,020 semantic-delay-daemon INFO [13551479888] connection opened
+2026-11-19 06:58:06,021 semantic-delay-daemon INFO [13551479888] client closed
+2026-11-19 06:58:06,531 semantic-delay-daemon INFO [13551477200] connection opened
+2026-11-19 06:58:06,531 semantic-delay-daemon INFO [13551477200] client closed
+2026-11-19 06:58:07,040 semantic-delay-daemon INFO [13551476240] connection opened
+2026-11-19 06:58:07,040 semantic-delay-daemon INFO [13551476240] client closed
+2026-11-19 06:58:07,550 semantic-delay-daemon INFO [13551479888] connection opened
+2026-11-19 06:58:07,550 semantic-delay-daemon INFO [13551479888] client closed
+2026-11-19 06:58:08,051 semantic-delay-daemon INFO [13551895312] connection opened
+2026-11-19 06:58:08,052 semantic-delay-daemon INFO [13551895312] client closed
+2026-11-19 06:58:08,560 semantic-delay-daemon INFO [13552111376] connection opened
+2026-11-19 06:58:08,560 semantic-delay-daemon INFO [13552111376] client closed
+2026-11-19 06:58:09,077 semantic-delay-daemon INFO [13552111824] connection opened
+2026-11-19 06:58:09,077 semantic-delay-daemon INFO [13552111824] client closed
+2026-11-19 06:58:09,586 semantic-delay-daemon INFO [13552111632] connection opened
+2026-11-19 06:58:09,587 semantic-delay-daemon INFO [13552111632] client closed
+2026-11-19 06:58:10,104 semantic-delay-daemon INFO [13552111376] connection opened
+2026-11-19 06:58:10,104 semantic-delay-daemon INFO [13552111376] client closed
+Model initialized.
+Model parameters: 698.317314 M
+2026-11-19 06:58:10,610 semantic-delay-daemon INFO [13552247376] connection opened
+2026-11-19 06:58:10,611 semantic-delay-daemon INFO [13552247376] client closed
+Model checkpoint loaded.
+2026-11-19 06:58:11,121 semantic-delay-daemon INFO [13804977680] connection opened
+2026-11-19 06:58:11,121 semantic-delay-daemon INFO [13804977680] client closed
+/Users/loudonstearns/miniconda3/envs/soulx/lib/python3.11/site-packages/torch/functional.py:660: UserWarning: The operator 'aten::_fft_r2c' is not currently supported on the MPS backend and will fall back to run on the CPU. This may have performance implications. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/mps/MPSFallback.mm:13.)
+  return _VF.stft(input, n_fft, hop_length, win_length, window,  # type: ignore[attr-defined]
+2026-11-19 06:58:11,628 semantic-delay-daemon INFO [13804975504] connection opened
+2026-11-19 06:58:11,628 semantic-delay-daemon INFO [13804975504] client closed
+2026-11-19 06:58:12,133 semantic-delay-daemon INFO [13804976144] connection opened
+2026-11-19 06:58:12,133 semantic-delay-daemon INFO [13804976144] client closed
+2026-11-19 06:58:12,643 semantic-delay-daemon INFO [13804973008] connection opened
+2026-11-19 06:58:12,644 semantic-delay-daemon INFO [13804973008] client closed
+2026-11-19 06:58:13,152 semantic-delay-daemon INFO [13804863632] connection opened
+2026-11-19 06:58:13,153 semantic-delay-daemon INFO [13804863632] client closed
+2026-11-19 06:58:13,659 semantic-delay-daemon INFO [13804877136] connection opened
+2026-11-19 06:58:13,660 semantic-delay-daemon INFO [13804877136] client closed
+2026-11-19 06:58:14,167 semantic-delay-daemon INFO [13804971920] connection opened
+2026-11-19 06:58:14,167 semantic-delay-daemon INFO [13804971920] client closed
+2026-11-19 06:58:14,672 semantic-delay-daemon INFO [13804973968] connection opened
+2026-11-19 06:58:14,673 semantic-delay-daemon INFO [13804973968] client closed
+2026-11-19 06:58:15,182 semantic-delay-daemon INFO [13804971472] connection opened
+2026-11-19 06:58:15,183 semantic-delay-daemon INFO [13804971472] client closed
+2026-11-19 06:58:15,693 semantic-delay-daemon INFO [13804963088] connection opened
+2026-11-19 06:58:15,694 semantic-delay-daemon INFO [13804963088] client closed
+2026-11-19 06:58:15,868 semantic-delay-daemon INFO inference worker: model loaded on mps in 11.1 s, warmed up in 4.8 s; ready for jobs
+2026-11-19 06:58:16,201 semantic-delay-daemon INFO [13804970320] connection opened
+2026-11-19 06:58:16,204 semantic-delay-daemon INFO [13804970320] client closed
+2026-11-19 06:58:17,198 semantic-delay-daemon INFO [13804976592] connection opened
+2026-11-19 06:58:23,599 semantic-delay-daemon INFO convert packagetest.singer: 4.00 s in, rtf=1.41, shift=+10 st
+2026-11-19 06:58:23,603 semantic-delay-daemon INFO [13804976592] client closed
+2026-11-19 06:58:29,867 semantic-delay-daemon WARNING removing stale pidfile /private/tmp/sd-pkg-run-10p2svmc/daemon.pid
+2026-11-19 06:58:29,873 semantic-delay-daemon INFO prompt registry: scanned 1 entries from /private/var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/prompts
+2026-11-19 06:58:29,875 semantic-delay-daemon INFO inference worker: loading SoulX-Singer-SVC (~17 s on the M1 Max)
+2026-11-19 06:58:30,090 semantic-delay-daemon INFO listening on /private/tmp/sd-pkg-run-10p2svmc/daemon.sock
+2026-11-19 06:58:30,091 semantic-delay-daemon INFO [4363715344] connection opened
+2026-11-19 06:58:30,091 semantic-delay-daemon INFO [4363715344] client closed
+2026-11-19 06:58:30,597 semantic-delay-daemon INFO [5218491216] connection opened
+2026-11-19 06:58:30,601 semantic-delay-daemon INFO [5218491216] client closed
+2026-11-19 06:58:31,112 semantic-delay-daemon INFO [5435988368] connection opened
+2026-11-19 06:58:31,119 semantic-delay-daemon INFO [5435988368] client closed
+/Users/loudonstearns/miniconda3/envs/soulx/lib/python3.11/site-packages/pyworld/__init__.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-11-19 06:58:31,627 semantic-delay-daemon INFO [5633333712] connection opened
+2026-11-19 06:58:31,627 semantic-delay-daemon INFO [5633333712] client closed
+2026-11-19 06:58:32,132 semantic-delay-daemon INFO [13109198736] connection opened
+2026-11-19 06:58:32,133 semantic-delay-daemon INFO [13109198736] client closed
+2026-11-19 06:58:32,634 semantic-delay-daemon INFO [13131376592] connection opened
+2026-11-19 06:58:32,635 semantic-delay-daemon INFO [13131376592] client closed
+2026-11-19 06:58:33,141 semantic-delay-daemon INFO [13132075152] connection opened
+2026-11-19 06:58:33,142 semantic-delay-daemon INFO [13132075152] client closed
+2026-11-19 06:58:33,651 semantic-delay-daemon INFO [13133591824] connection opened
+2026-11-19 06:58:33,652 semantic-delay-daemon INFO [13133591824] client closed
+2026-11-19 06:58:34,162 semantic-delay-daemon INFO [13133588880] connection opened
+2026-11-19 06:58:34,162 semantic-delay-daemon INFO [13133588880] client closed
+2026-11-19 06:58:34,673 semantic-delay-daemon INFO [13133588816] connection opened
+2026-11-19 06:58:34,673 semantic-delay-daemon INFO [13133588816] client closed
+2026-11-19 06:58:35,175 semantic-delay-daemon INFO [13133592272] connection opened
+2026-11-19 06:58:35,176 semantic-delay-daemon INFO [13133592272] client closed
+2026-11-19 06:58:35,684 semantic-delay-daemon INFO [13133588880] connection opened
+2026-11-19 06:58:35,684 semantic-delay-daemon INFO [13133588880] client closed
+2026-11-19 06:58:36,194 semantic-delay-daemon INFO [13133588816] connection opened
+2026-11-19 06:58:36,195 semantic-delay-daemon INFO [13133588816] client closed
+2026-11-19 06:58:36,705 semantic-delay-daemon INFO [13133592272] connection opened
+2026-11-19 06:58:36,706 semantic-delay-daemon INFO [13133592272] client closed
+2026-11-19 06:58:37,209 semantic-delay-daemon INFO [13133588880] connection opened
+2026-11-19 06:58:37,210 semantic-delay-daemon INFO [13133588880] client closed
+2026-11-19 06:58:37,715 semantic-delay-daemon INFO [13133588816] connection opened
+2026-11-19 06:58:37,716 semantic-delay-daemon INFO [13133588816] client closed
+2026-11-19 06:58:38,223 semantic-delay-daemon INFO [13133731792] connection opened
+2026-11-19 06:58:38,223 semantic-delay-daemon INFO [13133731792] client closed
+2026-11-19 06:58:38,731 semantic-delay-daemon INFO [13134217488] connection opened
+2026-11-19 06:58:38,732 semantic-delay-daemon INFO [13134217488] client closed
+2026-11-19 06:58:39,236 semantic-delay-daemon INFO [13134223376] connection opened
+2026-11-19 06:58:39,237 semantic-delay-daemon INFO [13134223376] client closed
+2026-11-19 06:58:39,744 semantic-delay-daemon INFO [13134224144] connection opened
+2026-11-19 06:58:39,744 semantic-delay-daemon INFO [13134224144] client closed
+2026-11-19 06:58:40,253 semantic-delay-daemon INFO [13134224336] connection opened
+2026-11-19 06:58:40,253 semantic-delay-daemon INFO [13134224336] client closed
+2026-11-19 06:58:40,761 semantic-delay-daemon INFO [13134224528] connection opened
+2026-11-19 06:58:40,762 semantic-delay-daemon INFO [13134224528] client closed
+Model initialized.
+Model parameters: 698.317314 M
+2026-11-19 06:58:41,267 semantic-delay-daemon INFO [13134356432] connection opened
+2026-11-19 06:58:41,268 semantic-delay-daemon INFO [13134356432] client closed
+Model checkpoint loaded.
+2026-11-19 06:58:41,775 semantic-delay-daemon INFO [13142556304] connection opened
+2026-11-19 06:58:41,775 semantic-delay-daemon INFO [13142556304] client closed
+/Users/loudonstearns/miniconda3/envs/soulx/lib/python3.11/site-packages/torch/functional.py:660: UserWarning: The operator 'aten::_fft_r2c' is not currently supported on the MPS backend and will fall back to run on the CPU. This may have performance implications. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/mps/MPSFallback.mm:13.)
+  return _VF.stft(input, n_fft, hop_length, win_length, window,  # type: ignore[attr-defined]
+2026-11-19 06:58:42,277 semantic-delay-daemon INFO [13142555408] connection opened
+2026-11-19 06:58:42,277 semantic-delay-daemon INFO [13142555408] client closed
+2026-11-19 06:58:42,786 semantic-delay-daemon INFO [13142551440] connection opened
+2026-11-19 06:58:42,787 semantic-delay-daemon INFO [13142551440] client closed
+2026-11-19 06:58:43,298 semantic-delay-daemon INFO [13142458320] connection opened
+2026-11-19 06:58:43,298 semantic-delay-daemon INFO [13142458320] client closed
+2026-11-19 06:58:43,807 semantic-delay-daemon INFO [13142456144] connection opened
+2026-11-19 06:58:43,808 semantic-delay-daemon INFO [13142456144] client closed
+2026-11-19 06:58:44,310 semantic-delay-daemon INFO [13142446480] connection opened
+2026-11-19 06:58:44,311 semantic-delay-daemon INFO [13142446480] client closed
+2026-11-19 06:58:44,816 semantic-delay-daemon INFO [13142541776] connection opened
+2026-11-19 06:58:44,816 semantic-delay-daemon INFO [13142541776] client closed
+2026-11-19 06:58:45,326 semantic-delay-daemon INFO [13142456272] connection opened
+2026-11-19 06:58:45,327 semantic-delay-daemon INFO [13142456272] client closed
+2026-11-19 06:58:45,835 semantic-delay-daemon INFO [13142541584] connection opened
+2026-11-19 06:58:45,835 semantic-delay-daemon INFO [13142541584] client closed
+2026-11-19 06:58:46,337 semantic-delay-daemon INFO [13142554128] connection opened
+2026-11-19 06:58:46,338 semantic-delay-daemon INFO [13142554128] client closed
+2026-11-19 06:58:46,813 semantic-delay-daemon INFO inference worker: model loaded on mps in 11.4 s, warmed up in 5.0 s; ready for jobs
+2026-11-19 06:58:46,845 semantic-delay-daemon INFO [13142551376] connection opened
+2026-11-19 06:58:46,845 semantic-delay-daemon INFO [13142551376] client closed
+2026-11-19 06:58:46,845 semantic-delay-daemon INFO [13142541584] connection opened
+2026-11-19 06:58:46,846 semantic-delay-daemon INFO [13142541584] client closed
+2026-11-19 06:58:46,937 semantic-delay-daemon INFO [13142553232] connection opened
+2026-11-19 06:58:46,938 semantic-delay-daemon INFO [13142553232] client closed
+2026-11-19 06:58:46,957 semantic-delay-daemon INFO shutdown requested (signal)
+2026-11-19 06:58:46,958 semantic-delay-daemon INFO teardown: closing server
+2026-11-19 06:58:46,958 semantic-delay-daemon INFO teardown: complete

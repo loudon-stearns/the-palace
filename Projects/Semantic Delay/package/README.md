@@ -1,0 +1,48 @@
+# Semantic Delay — the package
+
+The plugin, with the helper installed on its own: the packaging move of the
+plan, in its first form. Made 2026-11-19.
+
+```bash
+./make-package.sh                                    # → dist/Semantic Delay 0.1.0.zip (4.4 MB)
+~/miniconda3/envs/soulx/bin/python test_package.py   # → proofs/package-0.1.0/report.json
+```
+
+## What is in the zip
+
+| file | what it does |
+|---|---|
+| `Semantic Delay.vst3`, `.component` | the built, signed plugin, taken from `../plugin/build` (never rebuilt here) |
+| `install-plugin.sh` | copies both into `~/Library/Audio/Plug-Ins` and clears a download quarantine |
+| `install-helper.sh` | checks the soulx Python and the SoulX weights, copies the helper, and hands launchd a login agent (`com.LoudonLive.SemanticDelay.helper`) that runs it at every login and restarts it if it dies. `--status`, `--uninstall` |
+| `helper/` | the helper's three Python files and its contract (RPC v0.2) |
+| `READ ME.txt` | the three steps, for someone who has never seen the project |
+
+The helper is not bundled with its Python: it runs in the existing soulx env
+and the SoulX working copy, with the April patches. Bundling a Python runtime
+waits until this is a product, as the plan says.
+
+## Checked by
+
+`test_package.py` meets the zip as a fresh install does, in scratch folders
+with a test label and its own socket, so it never touches the real install.
+On 2026-11-19 all thirteen checks passed: the zip unpacks; the plugin copies
+and its signatures hold; the installer refuses, writing nothing, when the
+model is missing; launchd starts the helper and the model loads on the GPU in
+17.6 s; a 4 s phrase is sung through it (RTF 1.41 at 16 steps); killed hard,
+launchd brings it back and it loads again in 23 s, singer intact; `--status`
+sees it; `--uninstall` stops it and nothing answers afterwards.
+
+## Gotchas
+
+- **The installer was not run for real.** The test installs under a test
+  label. Running `./install-helper.sh` with no options is what puts the agent
+  in `~/Library/LaunchAgents`; that, and loading 698M parameters at every
+  login, is Loudon's call.
+- **Signed for this Mac only.** Ad hoc, arm64, not notarized. On another Mac
+  the download quarantine is cleared by `install-plugin.sh`, but Gatekeeper
+  may still refuse; a Developer ID signature is the fix when it ships.
+- **A restart takes ~25 s.** launchd waits up to `ThrottleInterval` (30 s)
+  between starts, then the model loads; echoes in that window are silent.
+- **prompts.list entries carry `id`, not `prompt_id`.** `prompts.register`
+  takes `prompt_id`; the list hands it back as `id`.

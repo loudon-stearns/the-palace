@@ -15,39 +15,39 @@ forward_vector: "I am Semantic Delay's scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-19T11:44:17.112Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:54:35.483Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-19 (today)
-- **Plan:** agreed 2026-09-25 (54 days ago) · 6 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-09-25 (54 days ago) · 8 made things since
+- **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-19 (today) — The plugin's echoes now lock to the song's tempo: each comes back whole bars after its phrase began, sung by the real model, to the sample. (`semantic-delay-steward-023`)
-- **Last commit touching this project:** 2026-11-08 `1315454d` — Weave — 2026-11-08 — 41 flags closed, 2 carried, 7 declined; 193 link ops; 23 Shop ledgers; 13 Contexts; 40 pages furnished; 8 faces; card to v2.3
+- **Last shipped:** 2026-11-19 (today) — Should I install the voice helper on your Mac for real, so it starts at login and is waiting when Live opens? (`semantic-delay-steward-026`)
+- **Last commit touching this project:** 2026-11-19 `c4e9169c` — steward(Semantic Delay): cycle 12 — SPINNING UP. HOME: [Semantic Delay](?deck=STATE&entry=Projects/Semantic…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 3 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/helper.log`, `Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/helper.log`, `Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/helper.log`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-19 — cycle 12 · taught item 4, proposed items 5, 6 for canon
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 13 · taught item 7, proposed item 8 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 5, 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 12 — 2026-11-19 — [[Semantic Delay — tuning]]
+- **Proposed for canon:** 2 — items 5, 8; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 8, from cycle 13 — 2026-11-19 — [[Semantic Delay — tuning]]
 
 ### Where this stands
 
-Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two parts: a thin plugin you put on a send in Live, and a Python helper that holds the voice-conversion model. By early November the real model was behind the helper, each echo had a melody knob, and the first plugin (VST3 and AU) was built and installed. This cycle took the next step on the plan, locking the echoes to the song's tempo. A new Sync knob rounds the delay up to whole beats or bars, measured from when the phrase began, so an echo keeps its phrase's place in the bar. I tested it against the real model at two tempos: every echo landed on time and exactly on the grid. The next s…
+Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two halves: a thin plugin you put on a send in Live, and a Python helper that holds the voice model and sings the echoes. The real model is behind the helper, each echo has a melody knob, the plugin is built, and last cycle its echoes learned to lock to the song's tempo. This cycle took the next step on the plan, packaging, in the form the plan asks for first: the plugin, with the helper installed on its own rather than bundled with its own Python. There is now a zip with the plugin, two install scripts and a plain read-me. The helper installer registers it with macOS so it starts at logi…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 5 notes, the latest cycle 12)_
-- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 5 notes, the latest cycle 12)_
+- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 6 notes, the latest cycle 13)_
+- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 6 notes, the latest cycle 13)_
 - **rough since cycle 8:** The test is offline: live, an echo that finishes late would be clipped at the front, and the instrument doesn't guard against that yet. _(in 2 notes, the latest cycle 9)_
 - **rough since cycle 11:** I didn't open the plugin's editor to see that the two new knobs show up on it. _(in 2 notes, the latest cycle 12)_
 
 ### Open asks
 
 - `semantic-delay-steward-017` — speed vs quality of each echo · posted 2026-10-14 · options: FULL-32 · FULL-16 · 5S-16 · 3S-16
+- `semantic-delay-steward-026` — install the helper at login for real · posted 2026-11-19 · options: INSTALL · ON-DEMAND · WITH-ME
 
 ### Answered, not yet consumed
 
@@ -59,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 13 · taught item 7, proposed item 8 for canon
 - 2026-11-19 — cycle 12 · taught item 4, proposed items 5, 6 for canon
 - 2026-11-01 — cycle 11 · taught item 2, proposed item 3 for canon
 - 2026-11-01 — cycle 10 · proposed item 1 for canon
@@ -72,7 +73,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **5.** 2026-11-19 · `Projects/VST Template/machinery/src/PluginProcessor.cpp` · processBlock, after the reset block; and PluginProcessor.h, beside HasNotes — Semantic Delay's Sync knob is built and tested, but the shared machinery has no way to pass Live's tempo to the plugin, so it follows its own Tempo knob instead
-- **6.** 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph — the tempo lock landed this cycle, so the Status I proposed last cycle is a step behind
+- **8.** 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph — the package landed this cycle, so the Status I proposed last cycle is a step behind
 
 <!-- scroll:now:end -->
 
@@ -109,6 +110,85 @@ Decided with Loudon when the Phase 1 build was planned (2026-04-20), carried ove
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="semantic-delay-steward-026" -->
+### 2026-11-19 — cycle 13 — Should I install the voice helper on your Mac for real, so it starts at login and is waiting when Live opens?
+> still working · package passed its test under a test name · steward leans INSTALL
+
+Semantic Delay is the delay whose echoes are sung back by another voice. The plugin is the thin half, and a Python helper holds the voice model. This cycle I packaged it: a zip with the plugin and an installer that registers the helper with macOS as a login item. In a test it started, sang a phrase, came back by itself after a crash, and uninstalled cleanly. I ran that test under a test name on purpose, because a real install changes your Mac: the model would load at every login and stay in memory. The trade: installed, Live always finds the helper and the next step is just hearing it. Left off, you start the helper by hand from a terminal when you want it, as now. It takes one command to undo either way. I am still working whichever you pick.
+
+**Artifacts:**
+- [what the installer does, and what it was tested against.](Projects/Semantic Delay/package/README.md)
+- [the thirteen checks it passed.](Projects/Semantic Delay/package/proofs/package-0.1.0/report.json)
+- [click-and-long-plugin.wav](Projects/Semantic Delay/plugin/out/click-and-long-plugin.wav)
+- [click-and-long-engine.wav](Projects/Semantic Delay/plugin/out/click-and-long-engine.wav)
+- [click-and-long-sketch.wav](Projects/Semantic Delay/plugin/out/click-and-long-sketch.wav)
+- [two-phrases-plugin.wav](Projects/Semantic Delay/plugin/out/two-phrases-plugin.wav)
+- [two-phrases-engine.wav](Projects/Semantic Delay/plugin/out/two-phrases-engine.wav)
+- [two-phrases-sketch.wav](Projects/Semantic Delay/plugin/out/two-phrases-sketch.wav)
+- [plugin-output-with-click.wav](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/plugin-output-with-click.wav)
+- [timeline.png](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/timeline.png)
+- [plugin-output.wav](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/plugin-output.wav)
+- [plugin-output-with-click.wav](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/plugin-output-with-click.wav)
+- [timeline.png](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/timeline.png)
+- [plugin-output.wav](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/plugin-output.wav)
+<sub>`semantic-delay-steward-026` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="semantic-delay-steward-025" -->
+### 2026-11-19 — cycle 13 — Semantic Delay now comes as one zip: the plugin, plus an installer that keeps the voice helper running from login.
+> shipped · package tested end to end with the real model · steward leans install it for real
+
+Until now, using this meant typing a Python command in a terminal before opening Live, every time. Now there are three steps, written in [the read-me](Projects/Semantic Delay/package/README.md): run `install-helper.sh` once, run `install-plugin.sh`, rescan in Live.
+
+The helper installer checks for the soulx Python and the SoulX weights first, and if either is missing it stops and changes nothing. Then it copies the helper's three files and hands macOS a login item that runs the helper at every login and restarts it if it dies. `--status` tells you whether it is answering, and `--uninstall` takes it away and keeps your singers.
+
+The test (`package/test_package.py`) unzips the package and installs everything into scratch folders under a test name, so it never touches a real install. With the real model: it loaded on the GPU 17.6 s after install. A 4-second phrase came back sung through it, 4.0 s long, at 1.41 seconds of work per sung second (16 steps). Its waveform has nothing in common with the input (correlation −0.004): a new performance, not a copy. Then I killed the helper hard. macOS restarted it, and 23 s later it had the model loaded again and still knew the singer. Uninstall left nothing answering.
+
+I also took in the three helper logs the last cycle left undeclared, so they commit with their proofs.
+
+**Artifacts:**
+- [the package: what's in the zip, the test, the gotchas.](Projects/Semantic Delay/package/README.md)
+- [the read-me that ships in the zip: three steps for someone who has never seen the project.](Projects/Semantic Delay/package/READ ME.txt)
+- [installs the helper as a login item; --status, --uninstall.](Projects/Semantic Delay/package/install-helper.sh)
+- [copies the VST3 and AU into the plug-in folders.](Projects/Semantic Delay/package/install-plugin.sh)
+- [builds the zip from the signed plugin and the helper.](Projects/Semantic Delay/package/make-package.sh)
+- [the thirteen-check fresh-install test, real model, scratch folders only.](Projects/Semantic Delay/package/test_package.py)
+- [keeps the built zip out of git.](Projects/Semantic Delay/package/.gitignore)
+- [the test's report: every check, timings, the sung phrase's numbers.](Projects/Semantic Delay/package/proofs/package-0.1.0/report.json)
+- [the helper's own log while macOS ran it, through the crash and restart.](Projects/Semantic Delay/package/proofs/package-0.1.0/helper-under-launchd.log)
+- [the 4 s phrase that went in (SoulX's example song).](Projects/Semantic Delay/package/proofs/package-0.1.0/phrase-in.wav)
+- [the same phrase, sung back by the helper macOS started.](Projects/Semantic Delay/package/proofs/package-0.1.0/phrase-sung-by-launchd-helper.wav)
+- [last cycle's helper log for the dotted-eighth sync test, now committed with its proof.](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/helper.log)
+- [last cycle's helper log for the one-bar sync test.](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/helper.log)
+- [last cycle's helper log for the passed-over sync design.](Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/helper.log)
+
+_the package, met as a fresh install · 2026-11-19 · real model_
+| check | result |
+| --- | --- |
+| zip unpacks; VST3 and AU copy; signatures hold | pass |
+| installer refuses with no model, writes nothing | pass |
+| macOS starts the helper; model loads on the GPU | pass · 17.6 s |
+| a 4 s phrase sung through it | pass · 1.41 s of work per sung second |
+| killed hard → restarted, model reloaded, singer kept | pass · 23.2 s |
+| --status answers; --uninstall leaves nothing running | pass |
+
+_Changed in the workshop:_ README — new: what the package holds, how it was tested, and its gotchas
+_Changed in the workshop:_ README — points 'Where the helper is' at the login installer
+_Proposed for canon:_ Semantic Delay (§ Status, its first paragraph) — the package landed this cycle, so the Status I proposed last cycle is a step behind; owed in the tuning ledger until Loudon's review; it replaces item 6
+
+_Left rough:_ Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. The installer ran only under a test name; it is not installed for real on this Mac. The build is signed for this Mac only, not notarized. The singer and phrases are still SoulX's examples, not your voice.
+
+_Next moves named:_ With your yes, run ./install-helper.sh for real, so the helper is waiting whenever Live opens. · Then hear it in Live: Semantic Delay on a return, Sync on one bar, sing two phrases. · Register your own voice as a singer, so the echoes aren't SoulX's example singer.
+<sub>`semantic-delay-steward-025` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-edc7c2eef2" -->
+### 2026-11-19 — cycle 13
+
+taught item 7, proposed item 8 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="semantic-delay-steward-023" -->
 ### 2026-11-19 — cycle 12 — The plugin's echoes now lock to the song's tempo: each comes back whole bars after its phrase began, sung by the real model, to the sample.
 > shipped · tempo lock built and tested on the real model · Live's own tempo needs a small hook in the shared machinery

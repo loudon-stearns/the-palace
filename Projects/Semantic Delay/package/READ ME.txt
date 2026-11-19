@@ -1,0 +1,28 @@
+Semantic Delay {{VERSION}} — a delay whose echoes come back in another voice
+
+Two halves. The plugin goes on a send in Live: it cuts what you sing into
+phrases and plays each echo back, seconds later. The helper is a Python
+program that holds the voice model (SoulX-Singer-SVC) and sings the echoes.
+They talk over a socket on this Mac, so the model never runs inside Live.
+
+1. Install the helper (once). It starts at every login and restarts if it stops.
+     ./install-helper.sh
+   It needs the soulx Python env (~/miniconda3/envs/soulx) and the SoulX-Singer
+   working copy with its weights (~/Documents/soulx/SoulX-Singer); pass
+   --python or --soulx-root if yours live elsewhere. It checks both first and
+   changes nothing if either is missing.
+     ./install-helper.sh --status      is it answering?
+     ./install-helper.sh --uninstall   stop it (your singers are kept)
+
+2. Install the plugin.
+     ./install-plugin.sh
+   Then rescan plug-ins in Live and put "Semantic Delay" on a return.
+
+3. Sing. Set Delay longer than your phrases (the model needs about a second of
+   work per sung second), or turn Sync on and pick a note value.
+
+With no helper running the plugin passes your dry signal and stays quiet.
+Log: ~/Library/Logs/Semantic Delay/helper.log
+
+This build is for Apple-silicon Macs and is signed for this Mac only (ad hoc),
+not notarized: on another Mac, install-plugin.sh clears the download quarantine.

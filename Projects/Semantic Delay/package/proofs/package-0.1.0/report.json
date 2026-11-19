@@ -1,0 +1,97 @@
+{
+  "version": "0.1.0",
+  "zip_bytes": 4569569,
+  "install_output": "checked: python, helper files, backend soulx\ncopied the helper to /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/helper\nwrote /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/LaunchAgents/com.LoudonLive.SemanticDelay.helper.packagetest.plist\nstarted com.LoudonLive.SemanticDelay.helper.packagetest; the model takes about 15 s to load. Log: /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/logs/helper.log\ncheck it with: /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/Semantic Delay 0.1.0/install-helper.sh --status\nINSTALLED",
+  "hello": {
+    "device": "mps",
+    "loaded": true,
+    "seconds_from_install_to_ready": 17.6
+  },
+  "convert": {
+    "registered": true,
+    "seconds_in": 4.0,
+    "seconds_out": 4.0,
+    "rtf": 1.41,
+    "wall_clock_ms": 5634,
+    "waveform_corr_with_input": -0.004,
+    "peak": 0.122
+  },
+  "restart": {
+    "old_pid": 95075,
+    "new_pid": 95122,
+    "seconds_to_ready_again": 23.2
+  },
+  "checks": [
+    {
+      "check": "the zip unpacks",
+      "passed": true,
+      "detail": "/var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/Semantic Delay 0.1.0"
+    },
+    {
+      "check": "install-plugin.sh copies the VST3 and AU",
+      "passed": true,
+      "detail": "installed the VST3 and AU in /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/Plug-Ins. Rescan plug-ins in Live."
+    },
+    {
+      "check": "VST3 signature holds after the copy",
+      "passed": true,
+      "detail": "valid"
+    },
+    {
+      "check": "COMPONENT signature holds after the copy",
+      "passed": true,
+      "detail": "valid"
+    },
+    {
+      "check": "install-helper.sh refuses with no model, and writes nothing",
+      "passed": true,
+      "detail": "NOT INSTALLED: no model-svc.pt under /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/nowhere/pretrained_models/SoulX-Singer (pass --soulx-root)"
+    },
+    {
+      "check": "install-helper.sh installs and starts the helper",
+      "passed": true,
+      "detail": "INSTALLED"
+    },
+    {
+      "check": "launchd holds the helper",
+      "passed": true,
+      "detail": "pid 95075"
+    },
+    {
+      "check": "the model loads under launchd",
+      "passed": true,
+      "detail": "device mps, ready 17.6 s after install"
+    },
+    {
+      "check": "a phrase is sung through the launchd helper",
+      "passed": true,
+      "detail": "4.0 s out, RTF 1.41, waveform corr with the input -0.004"
+    },
+    {
+      "check": "launchd restarts the helper after a crash, and it loads again",
+      "passed": true,
+      "detail": "pid 95075 \u2192 95122, ready again in 23.2 s"
+    },
+    {
+      "check": "the singer survives the restart",
+      "passed": true,
+      "detail": "packagetest.singer"
+    },
+    {
+      "check": "--status sees it",
+      "passed": true,
+      "detail": "helper: answers at /tmp/sd-pkg-run-10p2svmc/daemon.sock - {'ok': True, 'id': 'h-1', 'protocol_version': '0.2', 'supported_versions': ['0.1', '0.2'], 'features':"
+    },
+    {
+      "check": "--uninstall stops it and removes the plist",
+      "passed": true,
+      "detail": "stopped com.LoudonLive.SemanticDelay.helper.packagetest; removed /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/LaunchAgents/com.LoudonLive.SemanticDelay.helper.packagetest.plist; kept the helper files in /var/folders/00/cptnslpd44z_1bq0w53rdx2h0000gn/T/sd-pkg-0ebz1ckp/helper and the singers in ~/.local/share/semantic-delay"
+    },
+    {
+      "check": "nothing answers on the socket afterwards",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": true
+}

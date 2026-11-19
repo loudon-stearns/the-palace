@@ -48,9 +48,19 @@ What Semantic Delay's steward cycles taught the page, and the changes to the hou
    Why: Semantic Delay's Sync knob is built and tested, but the shared machinery has no way to pass Live's tempo to the plugin, so it follows its own Tempo knob instead
    Path: `Projects/VST Template/machinery/src/PluginProcessor.cpp`
    > A HasTransport hook in the same shape as HasNotes: an algorithm that has transport(bpm, numerator, denominator) gets the host's tempo and time signature from getPlayHead() once per block; one without it never compiles the call. The full code is in Projects/Semantic Delay/plugin/machinery-transport-hook.md.
-6. **Proposed for canon** · 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph · canon change owed *(proposed by the steward, cycle 12)*
+6. **Proposed for canon** · 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph · superseded by item 8 *(proposed by the steward, cycle 12)*
    Why: the tempo lock landed this cycle, so the Status I proposed last cycle is a step behind
    Path: `Projects/Semantic Delay.md`
    > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test, and whose Sync knob locks them to whole beats or bars of the song's tempo. The next move is packaging, with the helper installed on its own; hearing it in Live is still owed.
 
 - run · 2026-11-19 · cycle 12 · taught item 4, proposed items 5, 6 for canon
+
+## From cycle 13 — 2026-11-19
+
+7. Test an installer under its own label, socket and folders: proving it works must never be the act of installing it. *(offered by the steward, cycle 13)*
+8. **Proposed for canon** · 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph · canon change owed *(proposed by the steward, cycle 13)*
+   Why: the package landed this cycle, so the Status I proposed last cycle is a step behind
+   Path: `Projects/Semantic Delay.md`
+   > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test, and whose Sync knob locks them to whole beats or bars of the song's tempo. It is packaged, as a zip with the plugin and an installer that runs the helper from login (`package/`). Hearing it in Live is still owed.
+
+- run · 2026-11-19 · cycle 13 · taught item 7, proposed item 8 for canon
