@@ -220,6 +220,8 @@ Lateral access may be one of the palace's deep structural principles —
 appearing in synthesis, in pedagogy, in psychology, in computation, in
 music. The front door is rarely the right door.
 
+**Worn on another page.** Lateral Access can be worn over another page as a window: it wakes that page with questions about anything but what it claims, and one answer is made into something heard or seen. Its goal, held as an experiment that may prove wrong, is a *flexible page*, ACT's psychological flexibility translated: a page that can let go of what it says about itself, knows what its vector is for, holds its contradictions, knows itself by its relations, and takes one step. The test is in the text: whether it can change and keep its thrust.
+
 ---
 
 ## Open Questions
