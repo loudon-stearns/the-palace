@@ -44,3 +44,13 @@ What Portamento and Physical Pitch Modeling's steward cycles taught the page, an
    > - `zeta-over-time/` — the first open question, rendered: seven glides whose damping changes while they move, with a listening page and an exercise that asks what happened to the damping.
 
 - run · 2026-11-01 · cycle 13 · taught item 2, proposed items 3, 4 for canon
+
+## From cycle 14 — 2026-11-19
+
+5. An ear that hears late must be compared against what it meant to hear, not against the note: a bare ear integrates the old error through its whole delay and flies past, so any controller model of a singer needs the plan's expected pitch inside the error. *(offered by the steward, cycle 14)*
+6. **Proposed for canon** · 2026-11-19 · [[Portamento and Physical Pitch Modeling]] · § Artifacts and Interactive Exploration, end of the bundle list (after the model-fitter/ line) · canon change owed *(proposed by the steward, cycle 14)*
+   Why: The entry lists what the bundle holds, and this is the plan's move from the passive spring to the controller.
+   Path: `Projects/Portamento and Physical Pitch Modeling.md`
+   > - `controller/` — the spring given a player: a plan, a muscle that follows it, and an ear that hears 120 ms late. Nine glides beside the passive spring, and a loop to steer. Delay alone overshoots by hundreds of cents, or lands in over a second, so a 0.15-second glide has to be planned; the ear can only correct it afterward, as a scoop into the note or a sink down onto it.
+
+- run · 2026-11-19 · cycle 14 · taught item 5, proposed item 6 for canon

@@ -15,31 +15,31 @@ forward_vector: "I am Portamento and Physical Pitch Modeling's scroll — the on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-09T07:08:13-05:00 from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:29:27.755Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 13 · last ran 2026-11-02 (7 days ago)
-- **Plan:** agreed 2026-11-09 (today) · 0 made things since
+- **Status:** active · **Stage:** mature · **Steward:** cycle 14 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-11-09 (10 days ago) · 1 made thing since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-02 (7 days ago) — Seven glides whose damping changes partway through, plus an exercise: can you hear when a spring was caught, grabbed or let go? (`portamento-steward-028`)
-- **Last commit touching this project:** 2026-11-09 `191e5c6a` — edit(Portamento and Physical Pitch Modeling): the kept proof Three Springs, Blind says in its own-voice section that the sung answer is not used as a reading; on Loudon's word of 2026-11-09
+- **Last shipped:** 2026-11-19 (today) — I gave the spring a player: a plan, a muscle and an ear that hears 120 ms late. Delay alone overshoots far too much; a singer's glide has to be planned. (`portamento-steward-030`)
+- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-01 — cycle 13 · taught item 2, proposed items 3, 4 for canon
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 14 · taught item 5, proposed item 6 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 13 — 2026-11-01 — [[Portamento and Physical Pitch Modeling — tuning]]
+- **Proposed for canon:** 1 — item 6; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 6, from cycle 14 — 2026-11-19 — [[Portamento and Physical Pitch Modeling — tuning]]
 
 ### Where this stands
 
-Portamento and Physical Pitch Modeling treats a pitch glide as a spring settling on a note. With heavy damping it eases in. With just enough damping it lands clean. With light damping it overshoots and wobbles back. Earlier cycles made an ear-training set and a single-session reel for those three behaviours, extended the model to a bowed string's partials, and built a listening test for how much overshoot a listener can hear. From the start, the page's first open question has been what a glide sounds like if the damping itself changes over time. This cycle answered it in sound. It made seven glides up a fifth on one spring. In five of them the damping changes while the pitch is still moving…
+This page treats a pitch glide as a spring settling on a note. Earlier cycles made ear-training sets, a bowed-string study, an overshoot threshold test and glides whose damping changes partway through. On 9 November you corrected the text and agreed a plan: move from the passive spring to a model of the player, then read real singers' glides, then build a synth portamento from what that finds. This cycle did the first of those. The glide is now a loop. A plan says where to aim, a muscle (the page's spring, landing in about 0.12 s) follows the aim, and an ear hears the pitch a beat late and corrects it. Nine glides up a fifth go beside the plain spring, and a listening page lets you steer th…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 9:** Nobody has listened yet. _(in 5 notes, the latest cycle 13)_
+- **rough since cycle 9:** Nobody has listened yet. _(in 6 notes, the latest cycle 14)_
 - **rough since cycle 9:** The curve from bow force to locking range is my choice, and the stiffness is still exaggerated, so partials 7–10 stay free even at fortissimo. _(in 2 notes, the latest cycle 10)_
 - **rough since cycle 11:** I also haven't checked that 'grabbed' and 'caught gradually' can be told apart by ear. _(in 2 notes, the latest cycle 13)_
 - **rough since cycle 12:** That is now true of the threshold test and of this page, and it is the one step only Loudon can take: ten minutes with either page would tell me more than another render. _(in 2 notes, the latest cycle 13)_
@@ -58,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 14 · taught item 5, proposed item 6 for canon
 - 2026-11-01 — cycle 13 · taught item 2, proposed items 3, 4 for canon
 - 2026-11-01 — cycle 12 · proposed item 1 for canon
 
@@ -69,7 +70,7 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **3.** 2026-11-01 · [[Portamento and Physical Pitch Modeling]] · § Open Questions → Composition and Control, under question 1 — The question now has sound and one measured answer, and that answer reframes the question.
+- **6.** 2026-11-19 · [[Portamento and Physical Pitch Modeling]] · § Artifacts and Interactive Exploration, end of the bundle list (after the model-fitter/ line) — The entry lists what the bundle holds, and this is the plan's move from the passive spring to the controller.
 
 <!-- scroll:now:end -->
 
@@ -95,6 +96,68 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="portamento-steward-030" -->
+### 2026-11-19 — cycle 14 — I gave the spring a player: a plan, a muscle and an ear that hears 120 ms late. Delay alone overshoots far too much; a singer's glide has to be planned.
+> shipped · nine glides + a loop you can steer · nobody has listened · steward leans you play the steer box
+
+**The question the plan asked: does the ear's delay alone give a singer's overshoot?** Yes, and far too much. An ear with no plan, pushing the pitch toward the note by hearing alone, lands clean in 0.38 s when it hears instantly. Make it hear 100 ms late and it flies 264 cents past the note. At 150 ms it is still swinging two seconds later. Turned down until the late news can't fool it, it takes over a second. Seashore's singers glide in 0.15 s, shorter than the ear's own delay, so a glide can't be heard into place. It has to be planned, and the ear can only correct it afterward.
+
+**So I gave the ear a plan.** This ear aims first, then listens only for what it didn't mean. It compares what it hears with what it meant to hear at that moment. With a perfect aim it is exactly the spring. With a wrong aim the delay shows up after the glide. Aim 120 cents flat and the glide stops short, then a beat later the ear lifts it into the note: a scoop, the shape of Seashore's gliding attacks, which rise into the note 97 times in 100. Aim 120 cents sharp and it sits sharp until the ear hears it, then sinks down, the page's overshoot landing from above. With a keener ear, a flat aim's late correction overreaches by 29 cents. So in this model a singer's overshoot comes from the aim or from the correction. The delay decides how long it lasts, not whether it happens.
+
+**And a late ear is not vibrato.** Too eager, the ear hunts around the note at about 1.9 Hz. Even at 30 ms of delay it wobbles at only about 3.3 Hz, and vibrato is 5 to 7.
+
+The listening page has the nine glides with pictures, and a box where you set the delay, the ear's eagerness, the aim, and whether the ear knows its plan, then play the result. Its live loop matches the Python model within 0.007 cents.
+
+**Artifacts:**
+- [the listening page: nine glides, then a loop you steer (delay, eagerness, aim, bare or knowing ear).](Projects/Portamento and Physical Pitch Modeling/controller/controller.html)
+- [all nine pitch curves; the shaded strip is the ear's delay.](Projects/Portamento and Physical Pitch Modeling/controller/controller.png)
+- [overshoot and landing time against ear delay, 0 to 200 ms.](Projects/Portamento and Physical Pitch Modeling/controller/delay-sweep.png)
+- [the spring alone, the reference.](Projects/Portamento and Physical Pitch Modeling/controller/audio/spring.wav)
+- [found by ear, heard instantly.](Projects/Portamento and Physical Pitch Modeling/controller/audio/ear-instant.wav)
+- [found by ear, 100 ms late: 264 cents past.](Projects/Portamento and Physical Pitch Modeling/controller/audio/ear-100.wav)
+- [found by ear, 150 ms late: barely holds.](Projects/Portamento and Physical Pitch Modeling/controller/audio/ear-150.wav)
+- [found by ear, carefully: clean but over a second.](Projects/Portamento and Physical Pitch Modeling/controller/audio/ear-careful.wav)
+- [aims flat, the ear lifts it: the scoop.](Projects/Portamento and Physical Pitch Modeling/controller/audio/aim-flat.wav)
+- [aims flat, an eager ear overreaches.](Projects/Portamento and Physical Pitch Modeling/controller/audio/aim-flat-eager.wav)
+- [aims sharp, the ear brings it down.](Projects/Portamento and Physical Pitch Modeling/controller/audio/aim-sharp.wav)
+- [too eager: the ear hunts at 1.9 Hz.](Projects/Portamento and Physical Pitch Modeling/controller/audio/hunting.wav)
+- [the law, the nine glides, what they answer, what isn't checked.](Projects/Portamento and Physical Pitch Modeling/controller/README.md)
+- [the loop: muscle, plan, bare or knowing ear.](Projects/Portamento and Physical Pitch Modeling/controller/loop.py)
+- [the gain grid: fastest safe bare ear per delay.](Projects/Portamento and Physical Pitch Modeling/controller/tune.py)
+- [renders the WAVs, both figures and studies.json.](Projects/Portamento and Physical Pitch Modeling/controller/render.py)
+- [builds controller.html from the template and studies.json.](Projects/Portamento and Physical Pitch Modeling/controller/build_page.py)
+- [the page's template, with the live loop in JS.](Projects/Portamento and Physical Pitch Modeling/controller/page_template.html)
+- [the nine curves at 200 Hz and the delay sweep.](Projects/Portamento and Physical Pitch Modeling/controller/studies.json)
+
+_Nine glides, C3 → G3, one muscle · 'lands' = within 35 cents for good_
+| glide | who steers | overshoot | lands |
+| --- | --- | --- | --- |
+| spring | no ear, aims true | 0 | 0.12 s |
+| ear-instant | bare ear, no delay | 0 | 0.38 s |
+| ear-100 | bare ear, 100 ms late | 264 c | 0.75 s |
+| ear-150 | bare ear, 150 ms late | 544 c | still swinging |
+| ear-careful | bare ear, 120 ms, turned down | 0 | 1.10 s |
+| aim-flat | aims 120 c flat, knowing ear, 120 ms | 3 c | 0.35 s (scoop) |
+| aim-flat-eager | same, keener ear | 29 c | 0.29 s |
+| aim-sharp | aims 120 c sharp, knowing ear | 108 c | 0.35 s (sinks down) |
+| hunting | aims flat, too eager | 89 c | 1.22 s, wobbles at 1.9 Hz |
+
+_Changed in the workshop:_ README — new workshop folder for the controller study.
+_Proposed for canon:_ Portamento and Physical Pitch Modeling (§ Artifacts and Interactive Exploration, end of the bundle list (after the model-fitter/ line)) — The entry lists what the bundle holds, and this is the plan's move from the passive spring to the controller.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet. The ear's 100–150 ms delay is from my memory of pitch-shift reflex studies (Burnett and colleagues, 1998), not re-read, and the muscle as a critical spring is my choice. The sounds were made by the bundle's own script, not through the Shop.
+
+_Next moves named:_ Time the glide to a vibrato, Seashore's p. 272 finding: a plan that starts its glide on the vibrato's phase, beside one that doesn't, the page's Kuramoto test. · Then the plan's next move, reading real glides: extend the model fitter from ζ and ωₙ to aim, eagerness and delay, check that it recovers the nine here, then point it at Seashore's measured glides.
+<sub>`portamento-steward-030` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-f4ff16b04b" -->
+### 2026-11-19 — cycle 14
+
+taught item 5, proposed item 6 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-2026-11-09T07-08-13-05-00" -->
 ### 2026-11-09 — Plan revised
 

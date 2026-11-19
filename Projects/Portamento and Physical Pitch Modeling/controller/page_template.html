@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><title>The glide as a loop — Portamento</title>
+<style>
+body{font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#222;background:#fbfaf7}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+.study,#play{border:1px solid #ddd;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+.z{color:#c05621;font-size:13px}.note{color:#555;font-size:14px;margin:4px 0}.small{font-size:13px;color:#666}
+canvas{width:100%;height:90px;display:block;margin:6px 0}#pc{height:150px}
+button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid #2b6cb0;background:#fff;color:#2b6cb0;cursor:pointer;margin:2px}
+button:hover{background:#ebf4ff}label{display:block;margin:6px 0;font-size:14px}input[type=range]{width:60%;vertical-align:middle}
+#play{border:2px solid #2b6cb0}#stat{font-size:14px;color:#2b6cb0}
+</style></head><body>
+<h1>The glide as a loop</h1>
+<p class="small">Portamento and Physical Pitch Modeling · the passive spring given a player: a plan, a muscle that follows it, and an ear that hears a beat late.</p>
+<p>Every glide here goes up a fifth, C3 to G3, on the same muscle: the page's spring, set so that alone it lands in about 0.12 s, close to the 0.15 s Carl Seashore measured for sung portamentos. What changes is who steers. A <b>bare ear</b> has no plan and pushes the pitch toward the note by hearing alone. A <b>knowing ear</b> aims first, then listens for what it didn't mean. The shaded strip is the ear's delay, when it hears nothing new yet. Blue is the pitch; the dashed line is the note.</p>
+<div id="studies"></div>
+<h2>Steer it yourself</h2>
+<div id="play">
+<label>ear delay <input id="tau" type="range" min="0" max="250" step="5" value="120"> <span id="tauv"></span></label>
+<label>ear eagerness <input id="g" type="range" min="0" max="1.2" step="0.05" value="0.2"> <span id="gv"></span></label>
+<label>aim <input id="aim" type="range" min="-250" max="250" step="10" value="-120"> <span id="aimv"></span></label>
+<label><input id="know" type="checkbox" checked> the ear knows its plan (uncheck: a bare ear, no plan, finds the note by hearing alone)</label>
+<canvas id="pc"></canvas><button id="pp">▶ play</button> <span id="stat"></span>
+</div>
+<p class="small" style="margin-top:24px">What the loop says: delay alone does make overshoot, but a glide steered by a late ear either flies far past the note or takes a second to arrive. A 0.15 s glide has to be planned; the ear can only fix it afterward, a tenth of a second late, as a scoop up into the note or a sink down onto it.</p>
+<script>
+const D=/*DATA*/null;
+let ctx;function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx}
+function play(curve){const c=ac(),t0=c.currentTime+0.05,dur=D.dur_s;
+ const f=new Float32Array(curve.map(x=>D.f_target_hz*Math.pow(2,Math.max(-2400,Math.min(2400,x))/1200)));
+ const real=new Float32Array(8),imag=new Float32Array(8);for(let k=1;k<7;k++)imag[k]=Math.pow(.6,k-1)/k;
+ const o=c.createOscillator();o.setPeriodicWave(c.createPeriodicWave(real,imag));
+ o.frequency.setValueAtTime(f[0],t0);o.frequency.setValueCurveAtTime(f,t0,dur);
+ const g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.25,t0+.02);
+ g.gain.setValueAtTime(.25,t0+dur-.25);g.gain.linearRampToValueAtTime(0,t0+dur);
+ o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+.05)}
+function draw(cv,curve,tau){const r=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*r;cv.height=H*r;
+ const x=cv.getContext('2d');x.scale(r,r);const n=curve.length,X=i=>i/(n-1)*W,Y=c=>H-(Math.max(-800,Math.min(700,c))+800)/1500*H;
+ if(tau){x.fillStyle='rgba(192,86,33,.13)';x.fillRect(D.pre_s/D.dur_s*W,0,tau/D.dur_s*W,H)}
+ x.strokeStyle='#aaa';x.setLineDash([3,3]);x.beginPath();x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();x.setLineDash([]);
+ x.strokeStyle='#2b6cb0';x.lineWidth=1.8;x.beginPath();curve.forEach((c,i)=>i?x.lineTo(X(i),Y(c)):x.moveTo(X(i),Y(c)));x.stroke()}
+const box=document.getElementById('studies');
+D.studies.forEach(s=>{const d=document.createElement('div');d.className='study';
+ const facts=[`overshoot ${Math.round(s.overshoot_cents)} cents`,s.arrive_s==null?'still swinging at the end':`lands in ${s.arrive_s.toFixed(2)} s`].concat(s.hunt_hz?[`hunts at ${s.hunt_hz} Hz`]:[]);
+ d.innerHTML=`<b>${s.name}</b> <span class="z">${s.setup}</span><div class="small">${facts.join(' · ')}</div><canvas></canvas>
+ <button>▶ play</button><div class="note">${s.hear}</div><div class="note small">${s.reads}</div>`;
+ box.appendChild(d);d.querySelector('button').onclick=()=>play(s.cents_200hz);requestAnimationFrame(()=>draw(d.querySelector('canvas'),s.cents_200hz,s.tau_s))});
+// the same loop as loop.py, run live
+const CR=2000,WM=D.wm_rad_s,C0=D.c0_cents;
+function run(plan,kp,ki,tau,expect,dur){const n=Math.floor(dur*CR),dt=1/CR,d=Math.round(tau*CR);
+ const sim=(pl,kp,ki,ex,pm)=>{const p=new Float64Array(n);p[0]=C0;let v=0,I=0;
+  for(let i=0;i<n-1;i++){const h=i>=d?p[i-d]:C0;const e=ex?((i>=d?pm[i-d]:C0)-h):-h;I+=e*dt;
+   const u=pl+kp*e+ki*I,a=-2*WM*v-WM*WM*(p[i]-u);v+=a*dt;p[i+1]=Math.max(-1e5,Math.min(1e5,p[i]+v*dt))}return p};
+ const pm=expect?sim(0,0,0,false):null;return sim(expect?plan:C0,kp,ki,expect,pm)}
+const $=id=>document.getElementById(id);let cur=null;
+function update(){const tau=+$('tau').value/1000,g=+$('g').value,aim=+$('aim').value,know=$('know').checked;
+ $('tauv').textContent=`${Math.round(tau*1000)} ms`;$('gv').textContent=`Kp ${g.toFixed(2)}, Ki ${(20*g).toFixed(1)}`;
+ $('aimv').textContent=know?(aim==0?'true':`${Math.abs(aim)} cents ${aim<0?'flat':'sharp'}`):'(a bare ear has no plan)';$('aim').disabled=!know;
+ const p=run(aim,g,20*g,tau,know,D.dur_s-D.pre_s),pre=Math.round(D.pre_s*200),step=CR/200;
+ cur=[];for(let i=0;i<pre;i++)cur.push(C0);for(let i=0;i<p.length;i+=step)cur.push(p[i]);
+ let over=0,last=0;p.forEach((c,i)=>{if(c>over)over=c;if(Math.abs(c)>35)last=i});
+ const end=Math.max(...Array.from(p.slice(-600)).map(Math.abs));
+ $('stat').textContent=end>350?'the loop has lost the note':`overshoot ${Math.round(over)} cents · lands in ${last>=p.length-1?'—':(last/CR).toFixed(2)+' s'}`;
+ draw($('pc'),cur,tau)}
+['tau','g','aim','know'].forEach(k=>$(k).oninput=update);$('pp').onclick=()=>play(cur);update();
+</script></body></html>
