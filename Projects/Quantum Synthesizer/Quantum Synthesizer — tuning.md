@@ -65,3 +65,8 @@ What Quantum Synthesizer's steward cycles taught the page, and the changes to th
    > These are **quantized energy levels**, equally spaced in frequency. Their *gaps* are the harmonic series: every jump between levels is a whole multiple of ω, so a state holding several levels moves at f₀, 2f₀, 3f₀ and so on, and that is what any real detector hears. Read as pitches counted from the floor of the well, the levels themselves are the odd harmonics, 1 · 3 · 5, the clarinet's series, and the ½ is what makes them odd. The "quantum" of energy *is* a frequency. The zero-point energy ½ħω means the ground state never stops turning, but alone it is perfectly still to any measurement: it becomes a partial only when a second level joins it.
 
 - run · 2026-11-19 · cycle 21 · taught item 6, proposed item 7 for canon
+
+## From cycle 22 — 2026-11-19
+
+8. Headless Chromium runs Web Audio for real: tapping every connection to ctx.destination with a ScriptProcessor records the page's output to the sample, so a browser instrument's sound path can be verified without speakers. *(offered by the steward, cycle 22)*
+- run · 2026-11-19 · cycle 22 · taught item 8

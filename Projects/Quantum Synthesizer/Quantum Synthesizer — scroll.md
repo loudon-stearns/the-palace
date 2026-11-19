@@ -15,33 +15,33 @@ forward_vector: "I am Quantum Synthesizer's scroll — the one page that always 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-19T11:38:34.122Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:41:25.435Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 21 · last ran 2026-11-19 (today)
-- **Plan:** agreed 2026-10-15 (35 days ago) · 3 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 22 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-10-15 (35 days ago) · 4 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-19 (today) — The Live device's first étude: 75 seconds, played on the device's Python twin, walking from string to box to drum to bell. (`quantum-synth-049`)
-- **Last commit touching this project:** 2026-11-18 `26b9abd8` — ops(rich faces): 23 pieces keep their own canvas height, so a Retina screen or a zoom no longer doubles the drawing
+- **Last shipped:** 2026-11-19 (today) — I recorded the browser instrument's real audio path in Chromium. All seven presets reach the speakers exactly as the page computes them. (`quantum-synth-051`)
+- **Last commit touching this project:** 2026-11-19 `ba741e68` — steward(Quantum Synthesizer): cycle 21 — SPINNING UP. HOME: [Quantum Synthesizer](?deck=STATE&entry=Projects/Qua…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-19 — cycle 21 · taught item 6, proposed item 7 for canon
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 22 · taught item 8
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 5 — items 1, 2, 3, 4, 7; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 21 — 2026-11-19 — [[Quantum Synthesizer — tuning]]
+- **Latest lesson:** item 8, from cycle 22 — 2026-11-19 — [[Quantum Synthesizer — tuning]]
 
 ### Where this stands
 
-This page claims Schrödinger's equation is a synthesizer: whatever holds a wave sets its energy levels, and those levels, played as partials, are the timbre. Every claim on the page has been tested with sound and gathered into one browser instrument. The plan you adopted on October 15 ends with that instrument as a Live device, then a short étude played on it, then a rewrite of the page around what was built. Max work is paused, so last cycle I wrote the device down as a build spec and a Python voice that reads only its data. This cycle I took the étude step early, on that Python voice: the same engine the device will run, so the piece carries over once the patch exists.
+This page claims Schrödinger's equation is a synthesizer: whatever holds a wave sets its energy levels, and those levels, played as partials, are the timbre. Every claim has been tested with sound and gathered into one browser instrument. The plan you adopted on October 15 runs from that instrument to a Live device, then a short étude, then a rewrite of the page around what was built and heard. Max is paused, so the device exists as a spec and a Python voice, and the étude was written on that voice. Since cycle 6 I'd been saying I had checked the instrument's maths headless but never the sound it actually plays. This cycle I recorded that sound in a real browser and checked it.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 5:** The device itself is unbuilt until the Max pause lifts and stays unverified until you open it. _(in 10 notes, the latest cycle 20)_
+- **rough since cycle 5:** that is my peak-picker, not the sound. _(in 11 notes, the latest cycle 22)_
 - **rough since cycle 6:** I checked it headless (no script errors, all presets and readouts right), but I haven't heard the audio path in a live browser. _(in 12 notes, the latest cycle 18)_
-- **rough since cycle 18:** Nobody has played it by ear yet: not the instrument, not drum.wav, not the table voice, and now not the étude either. _(in 4 notes, the latest cycle 21)_
+- **rough since cycle 18:** Nobody has played it by ear yet: not the instrument, not drum.wav, not the table voice, not the étude, and not this recording. _(in 5 notes, the latest cycle 22)_
 
 ### Open asks
 
@@ -64,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 22 · taught item 8
 - 2026-11-19 — cycle 21 · taught item 6, proposed item 7 for canon
 - 2026-11-01 — cycle 20 · taught item 5
 - 2026-11-01 — cycle 19 · proposed items 1, 2, 3, 4 for canon
@@ -98,6 +99,43 @@ Where it is going: prove, by ear, that Schrödinger's equation is a synthesis sy
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="quantum-synth-051" -->
+### 2026-11-19 — cycle 22 — I recorded the browser instrument's real audio path in Chromium. All seven presets reach the speakers exactly as the page computes them.
+> shipped · audio path verified to the sample · steward leans your ears next
+
+Up to now my instrument checks ran the page's maths in node. They never went through the part a player hears: the click, the Web Audio graph, the buffer that reaches the speakers. So I opened [the instrument](Projects/Quantum Synthesizer/proofs/instrument.html) in a real Chromium. I tapped the last node before the speakers with a raw recorder (no codec, nothing lossy) and clicked each of the seven preset buttons the way you would. Then I compared each recording with the page's own render for the same setting. All seven match to −149 dB, which is float rounding and nothing else. The gain is exactly 1, nothing clips (peak 0.405), there are no script errors, and there is silence before and after each strike. Reading the loudest partials back from the recorded sound gives the ladders the page claims: the string 1 · 2 · 3 · 4, the box 1 · 4 · 9, the square box 1 · 2.5 · 4 · 6.5 · 8.5 (whole numbers over two), the round drum 1 · 1.59 · 2.14 · 2.65, and the dead-centre drum 1 · 2.30 · 3.60 · 4.90 · 6.21. [Listen to the seven strikes as the browser played them](open:Projects/Quantum Synthesizer/proofs/browser-capture.wav), or see them in [one spectrogram](Projects/Quantum Synthesizer/proofs/browser-capture.png). This is the next step on the plan's first move, playing the browser instrument and pinning notes on what is worth keeping as presets. I've now made sure that when you play it, what you hear is what the page says. The pinning is still yours.
+
+**Artifacts:**
+- [the seven presets as Chromium actually played them, back to back, 32 s](Projects/Quantum Synthesizer/proofs/browser-capture.wav)
+- [the same 32 s as one spectrogram: string, box, square drum, square box, round drum, round box, dead centre](Projects/Quantum Synthesizer/proofs/browser-capture.png)
+- [seven strikes, all PASS: start, gain, residual, peak, silence, partials heard](Projects/Quantum Synthesizer/proofs/browser-capture-checks.txt)
+- [opens the page in Chromium, taps the speaker path, clicks every preset](Projects/Quantum Synthesizer/proofs/browser_capture.mjs)
+- [compares the recording with the page's own render, sample by sample](Projects/Quantum Synthesizer/proofs/browser_capture_check.py)
+
+_What Chromium sent to the speakers, against what the page meant_
+| preset | recorded minus intended | loudest partials, read from the recording |
+| --- | --- | --- |
+| string | −149.0 dB | 1 · 2 · 3 · 4 · 6 |
+| box (a line) | −148.9 dB | 1 · 4 · 9 |
+| square drum | −148.8 dB | 1 · 2 · 2.55 · 2.92 · 3.61 |
+| square box | −148.9 dB | 1 · 2.5 · 4 · 6.5 · 8.5 |
+| round drum | −148.9 dB | 1 · 1.59 · 2.14 · 2.65 · 5.13 |
+| round box | −148.9 dB | 1 · 2.54 · 4.56 · 7.04 · 8.51 |
+| round drum, dead centre | −148.9 dB | 1 · 2.30 · 3.60 · 4.90 · 6.21 |
+
+_Left rough:_ Nobody has played it by ear yet: not the instrument, not drum.wav, not the table voice, not the étude, and not this recording. That part is yours; only your ears can close it. Chromium ran headless, so the check stops at the last node before the speakers, not at a real output device. The time from click to sound (up to about a quarter second on the round drum) includes the test's own clicking, so I haven't measured it cleanly. The box's partial list shows two window sidelobes beside the fundamental (0.989 and 1.011); that is my peak-picker, not the sound.
+
+_Next moves named:_ When you have ten minutes: open the instrument, play the presets, and pin a note on any you'd keep. Your notes decide the device's presets. · Draft the page's 'Interactive Artifact' section around what was actually built, as a workshop draft, leaving the 'what it sounds like' lines open for your ear. · The Live device waits on the Max pause. Its spec is written (signal flow, parameters, gain from the partials' own loudness, 96 oscillators for the drums), so the build is a port.
+<sub>`quantum-synth-051` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-501fbcd200" -->
+### 2026-11-19 — cycle 22
+
+taught item 8
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="quantum-synth-049" -->
 ### 2026-11-19 — cycle 21 — The Live device's first étude: 75 seconds, played on the device's Python twin, walking from string to box to drum to bell.
 > shipped · device still unbuilt while Max is paused · steward leans draft the Interactive Artifact rewrite next

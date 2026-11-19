@@ -1,0 +1,19 @@
+browser_capture.mjs + browser_capture_check.py — the instrument's audio path in a real Chromium
+(headless, so no speaker: the tap sits on the last node before the speakers)
+
+page errors while playing: 0
+  string                   starts    0.0 ms after the click · gain 1.00000 · capture minus intended -149.0 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 1.000 2.000 3.000 4.000 6.000   PASS
+    setting: wave · line · θ 0.030° · mallet 0.25 · strike 0.23 · pickup 0.37
+  box (a line)             starts   98.7 ms after the click · gain 1.00000 · capture minus intended -148.9 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 0.989 1.000 1.011 4.000 9.000   PASS
+    setting: Schrödinger · line · θ 0.030° · mallet 0.25 · strike 0.23 · pickup 0.37
+  square drum              starts   81.3 ms after the click · gain 1.00000 · capture minus intended -148.8 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 1.000 2.000 2.549 2.916 3.606   PASS
+    setting: wave · square · θ 0.030° · mallet 0.25 · strike (0.23, 0.31) · pickup (0.37, 0.71)
+  square box               starts   58.0 ms after the click · gain 1.00000 · capture minus intended -148.9 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 1.000 2.500 4.000 6.500 8.500   PASS
+    setting: Schrödinger · square · θ 0.030° · mallet 0.25 · strike (0.23, 0.31) · pickup (0.37, 0.71)
+  round drum               starts  238.0 ms after the click · gain 1.00000 · capture minus intended -148.9 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 1.000 1.593 2.136 2.653 5.131   PASS
+    setting: wave · circle · θ 0.030° · mallet 0.25 · strike (0.42, 0.30) · pickup (0.63, 2.20)
+  round box                starts   52.2 ms after the click · gain 1.00000 · capture minus intended -148.9 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 1.000 2.539 4.561 7.039 8.511   PASS
+    setting: Schrödinger · circle · θ 0.030° · mallet 0.25 · strike (0.42, 0.30) · pickup (0.63, 2.20)
+  round drum, dead centre  starts  104.5 ms after the click · gain 1.00000 · capture minus intended -148.9 dB · peak 0.405 · silence around it 0e+00 · loudest partials heard 1.000 2.295 3.599 4.903 6.209   PASS
+    setting: wave · circle · θ 0.030° · mallet 0.25 · strike (0.00, 0.00) · pickup (0.63, 2.20)
+  ALL PASS
