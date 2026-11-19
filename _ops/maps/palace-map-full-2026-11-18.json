@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated": "2026-11-14",
+    "generated": "2026-11-18",
     "scope": "full",
-    "node_count": 330,
+    "node_count": 333,
     "use": {
-      "head": "dceff32d",
+      "head": "9930bc01",
       "window_days": 90,
-      "window_since": "2026-08-16",
+      "window_since": "2026-08-20",
       "sweep_threshold": 10
     },
-    "edge_count": 2472,
+    "edge_count": 2515,
     "yaml_errors": [],
     "ghost_taxonomy": {
       "error_ghosts": [],
@@ -71,6 +71,7 @@
         "Mixture of Experts \u2014 Context",
         "Modes of Collaboration \u2014 Context",
         "Neural Granular Synthesis \u2014 spec \u2014 control-vocabulary-math",
+        "Oblique Portrait \u2014 Context",
         "Palace Ceremonies \u2014 Context",
         "Palace Enchantment \u2014 Context",
         "Palace Graffiti \u2014 Context",
@@ -102,6 +103,7 @@
         "The Gallery \u2014 Context",
         "The Multilinear Self \u2014 projection roster",
         "The Shop \u2014 Context",
+        "The Shop \u2014 sketch \u2014 the hand's pages",
         "Tract Mirror \u2014 build plan \u2014 JUCE VST",
         "Trickster \u2014 Context",
         "VCV Patch Generator \u2014 spec \u2014 PDL generation prompt",
@@ -193,17 +195,17 @@
       "type": "project",
       "stage": "dormant",
       "has_forward_vector": true,
-      "last_used": "2026-10-25",
+      "last_used": "2026-11-16",
       "use": {
-        "page": 4,
+        "page": 5,
         "bundle": 2,
         "linked": 17,
-        "use": 23,
+        "use": 24,
         "recent": {
-          "page": 3,
+          "page": 4,
           "bundle": 1,
           "linked": 4,
-          "use": 8
+          "use": 9
         }
       },
       "outbound_count": 1,
@@ -239,17 +241,17 @@
       "type": "project",
       "stage": "fruiting",
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-14",
       "use": {
         "page": 6,
         "bundle": 12,
-        "linked": 38,
-        "use": 56,
+        "linked": 39,
+        "use": 57,
         "recent": {
           "page": 3,
           "bundle": 9,
-          "linked": 10,
-          "use": 22
+          "linked": 11,
+          "use": 23
         }
       },
       "outbound_count": 9,
@@ -262,17 +264,17 @@
       "type": "concept",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-10-25",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 1,
-        "linked": 16,
-        "use": 21,
+        "linked": 17,
+        "use": 22,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 4,
-          "use": 5
+          "linked": 5,
+          "use": 6
         }
       },
       "outbound_count": 9,
@@ -285,17 +287,17 @@
       "type": "practice",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-09-26",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 2,
+        "page": 3,
         "bundle": 1,
-        "linked": 10,
-        "use": 13,
+        "linked": 11,
+        "use": 15,
         "recent": {
-          "page": 1,
+          "page": 2,
           "bundle": 0,
-          "linked": 1,
-          "use": 2
+          "linked": 2,
+          "use": 4
         }
       },
       "outbound_count": 5,
@@ -308,17 +310,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 3,
-        "bundle": 1,
-        "linked": 36,
-        "use": 40,
+        "page": 4,
+        "bundle": 3,
+        "linked": 37,
+        "use": 44,
         "recent": {
-          "page": 3,
-          "bundle": 1,
-          "linked": 36,
-          "use": 40
+          "page": 4,
+          "bundle": 3,
+          "linked": 37,
+          "use": 44
         }
       },
       "outbound_count": 9,
@@ -331,17 +333,17 @@
       "type": "project",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-14",
       "use": {
         "page": 8,
         "bundle": 12,
-        "linked": 44,
-        "use": 64,
+        "linked": 45,
+        "use": 65,
         "recent": {
           "page": 1,
           "bundle": 9,
-          "linked": 8,
-          "use": 18
+          "linked": 9,
+          "use": 19
         }
       },
       "outbound_count": 5,
@@ -354,21 +356,21 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 3,
-        "bundle": 3,
-        "linked": 21,
-        "use": 27,
+        "page": 4,
+        "bundle": 4,
+        "linked": 22,
+        "use": 30,
         "recent": {
-          "page": 1,
-          "bundle": 2,
-          "linked": 9,
-          "use": 12
+          "page": 2,
+          "bundle": 3,
+          "linked": 10,
+          "use": 15
         }
       },
-      "outbound_count": 4,
-      "inbound_count": 12,
+      "outbound_count": 3,
+      "inbound_count": 13,
       "ops_card": false
     },
     {
@@ -377,17 +379,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 17,
-        "use": 20,
+        "linked": 18,
+        "use": 21,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 12,
-          "use": 13
+          "linked": 13,
+          "use": 14
         }
       },
       "outbound_count": 4,
@@ -469,17 +471,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-09-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
-        "bundle": 0,
-        "linked": 7,
-        "use": 8,
+        "bundle": 1,
+        "linked": 8,
+        "use": 10,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 4,
-          "use": 4
+          "bundle": 1,
+          "linked": 5,
+          "use": 6
         }
       },
       "outbound_count": 6,
@@ -492,17 +494,17 @@
       "type": "person",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-11-04",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 4,
-        "use": 7,
+        "linked": 5,
+        "use": 8,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "linked": 4,
+          "use": 4
         }
       },
       "outbound_count": 8,
@@ -515,17 +517,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 1,
-        "bundle": 0,
-        "linked": 33,
-        "use": 34,
+        "page": 2,
+        "bundle": 2,
+        "linked": 35,
+        "use": 39,
         "recent": {
-          "page": 1,
-          "bundle": 0,
-          "linked": 33,
-          "use": 34
+          "page": 2,
+          "bundle": 2,
+          "linked": 35,
+          "use": 39
         }
       },
       "outbound_count": 5,
@@ -584,17 +586,17 @@
       "type": "concept",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 0,
-        "linked": 12,
-        "use": 15,
+        "linked": 13,
+        "use": 16,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 5,
-          "use": 5
+          "linked": 6,
+          "use": 6
         }
       },
       "outbound_count": 3,
@@ -630,17 +632,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-17",
       "use": {
         "page": 20,
-        "bundle": 27,
-        "linked": 53,
-        "use": 100,
+        "bundle": 28,
+        "linked": 55,
+        "use": 103,
         "recent": {
           "page": 5,
-          "bundle": 11,
-          "linked": 12,
-          "use": 28
+          "bundle": 12,
+          "linked": 14,
+          "use": 31
         }
       },
       "outbound_count": 18,
@@ -653,17 +655,17 @@
       "type": "practice",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-16",
       "use": {
         "page": 17,
-        "bundle": 19,
-        "linked": 39,
-        "use": 75,
+        "bundle": 20,
+        "linked": 40,
+        "use": 77,
         "recent": {
           "page": 9,
-          "bundle": 16,
-          "linked": 18,
-          "use": 43
+          "bundle": 17,
+          "linked": 19,
+          "use": 45
         }
       },
       "outbound_count": 5,
@@ -689,7 +691,7 @@
           "use": 11
         }
       },
-      "outbound_count": 5,
+      "outbound_count": 6,
       "inbound_count": 1,
       "ops_card": false
     },
@@ -745,17 +747,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-15",
       "use": {
         "page": 2,
-        "bundle": 4,
-        "linked": 19,
-        "use": 25,
+        "bundle": 5,
+        "linked": 21,
+        "use": 28,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 5,
-          "use": 5
+          "bundle": 1,
+          "linked": 7,
+          "use": 8
         }
       },
       "outbound_count": 4,
@@ -768,17 +770,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-09-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 0,
-        "linked": 4,
-        "use": 5,
+        "linked": 5,
+        "use": 6,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 4,
-          "use": 4
+          "linked": 5,
+          "use": 5
         }
       },
       "outbound_count": 8,
@@ -791,21 +793,21 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": false,
-      "last_used": "2026-10-22",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 4,
+        "page": 5,
         "bundle": 2,
-        "linked": 18,
-        "use": 24,
+        "linked": 19,
+        "use": 26,
         "recent": {
-          "page": 0,
+          "page": 1,
           "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "linked": 2,
+          "use": 3
         }
       },
-      "outbound_count": 2,
-      "inbound_count": 13,
+      "outbound_count": 3,
+      "inbound_count": 12,
       "ops_card": false
     },
     {
@@ -883,17 +885,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-09-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 0,
-        "linked": 4,
-        "use": 5,
+        "linked": 5,
+        "use": 6,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 2,
-          "use": 2
+          "linked": 3,
+          "use": 3
         }
       },
       "outbound_count": 3,
@@ -929,17 +931,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 1,
-        "bundle": 1,
-        "linked": 40,
-        "use": 42,
+        "page": 2,
+        "bundle": 3,
+        "linked": 42,
+        "use": 47,
         "recent": {
-          "page": 1,
-          "bundle": 1,
-          "linked": 40,
-          "use": 42
+          "page": 2,
+          "bundle": 3,
+          "linked": 42,
+          "use": 47
         }
       },
       "outbound_count": 5,
@@ -952,17 +954,17 @@
       "type": "meta",
       "stage": "foundational",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-16",
       "use": {
-        "page": 4,
+        "page": 5,
         "bundle": 0,
-        "linked": 68,
-        "use": 72,
+        "linked": 71,
+        "use": 76,
         "recent": {
-          "page": 4,
+          "page": 5,
           "bundle": 0,
-          "linked": 68,
-          "use": 72
+          "linked": 71,
+          "use": 76
         }
       },
       "outbound_count": 7,
@@ -998,17 +1000,17 @@
       "type": "question",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 0,
-        "linked": 34,
-        "use": 35,
+        "linked": 35,
+        "use": 36,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 34,
-          "use": 35
+          "linked": 35,
+          "use": 36
         }
       },
       "outbound_count": 3,
@@ -1090,17 +1092,17 @@
       "type": "hub",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
         "page": 20,
-        "bundle": 33,
+        "bundle": 34,
         "linked": 72,
-        "use": 125,
+        "use": 126,
         "recent": {
           "page": 14,
-          "bundle": 25,
+          "bundle": 26,
           "linked": 30,
-          "use": 69
+          "use": 70
         }
       },
       "outbound_count": 15,
@@ -1136,21 +1138,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-09-26",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 3,
-        "bundle": 1,
-        "linked": 18,
-        "use": 22,
+        "page": 4,
+        "bundle": 2,
+        "linked": 21,
+        "use": 27,
         "recent": {
-          "page": 1,
-          "bundle": 0,
-          "linked": 2,
-          "use": 3
+          "page": 2,
+          "bundle": 1,
+          "linked": 5,
+          "use": 8
         }
       },
       "outbound_count": 6,
-      "inbound_count": 9,
+      "inbound_count": 10,
       "ops_card": false
     },
     {
@@ -1159,17 +1161,17 @@
       "type": "concept",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-10-29",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 0,
-        "linked": 10,
-        "use": 11,
+        "linked": 11,
+        "use": 12,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 2,
-          "use": 2
+          "linked": 3,
+          "use": 3
         }
       },
       "outbound_count": 5,
@@ -1228,17 +1230,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 11,
         "bundle": 7,
-        "linked": 48,
-        "use": 66,
+        "linked": 51,
+        "use": 69,
         "recent": {
           "page": 7,
           "bundle": 4,
-          "linked": 35,
-          "use": 46
+          "linked": 38,
+          "use": 49
         }
       },
       "outbound_count": 9,
@@ -1251,17 +1253,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-13",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 27,
-        "use": 30,
+        "linked": 28,
+        "use": 31,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 4,
-          "use": 4
+          "linked": 5,
+          "use": 5
         }
       },
       "outbound_count": 4,
@@ -1320,17 +1322,17 @@
       "type": "hub",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-10-25",
+      "last_used": "2026-11-16",
       "use": {
         "page": 7,
-        "bundle": 3,
+        "bundle": 4,
         "linked": 79,
-        "use": 89,
+        "use": 90,
         "recent": {
           "page": 1,
-          "bundle": 1,
+          "bundle": 2,
           "linked": 10,
-          "use": 12
+          "use": 13
         }
       },
       "outbound_count": 5,
@@ -1343,17 +1345,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-28",
+      "last_used": "2026-11-17",
       "use": {
         "page": 7,
         "bundle": 2,
-        "linked": 19,
-        "use": 28,
+        "linked": 21,
+        "use": 30,
         "recent": {
           "page": 7,
           "bundle": 2,
-          "linked": 16,
-          "use": 25
+          "linked": 18,
+          "use": 27
         }
       },
       "outbound_count": 13,
@@ -1389,20 +1391,20 @@
       "type": "project",
       "stage": "fruiting",
       "has_forward_vector": true,
-      "last_used": "2026-11-13",
+      "last_used": "2026-11-15",
       "use": {
         "page": 4,
         "bundle": 12,
-        "linked": 36,
-        "use": 52,
+        "linked": 37,
+        "use": 53,
         "recent": {
           "page": 0,
           "bundle": 9,
-          "linked": 11,
-          "use": 20
+          "linked": 12,
+          "use": 21
         }
       },
-      "outbound_count": 8,
+      "outbound_count": 9,
       "inbound_count": 11,
       "ops_card": false
     },
@@ -1412,17 +1414,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
-        "bundle": 4,
-        "linked": 2,
-        "use": 7,
+        "bundle": 5,
+        "linked": 3,
+        "use": 9,
         "recent": {
           "page": 1,
-          "bundle": 4,
-          "linked": 2,
-          "use": 7
+          "bundle": 5,
+          "linked": 3,
+          "use": 9
         }
       },
       "outbound_count": 8,
@@ -1435,21 +1437,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-06-16",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 2,
-        "bundle": 0,
-        "linked": 4,
-        "use": 6,
+        "page": 3,
+        "bundle": 2,
+        "linked": 8,
+        "use": 13,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 0,
-          "use": 0
+          "page": 1,
+          "bundle": 2,
+          "linked": 4,
+          "use": 7
         }
       },
       "outbound_count": 5,
-      "inbound_count": 1,
+      "inbound_count": 2,
       "ops_card": false
     },
     {
@@ -1458,17 +1460,17 @@
       "type": "hub",
       "stage": "growing",
       "has_forward_vector": false,
-      "last_used": "2026-11-04",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 1,
-        "linked": 14,
-        "use": 16,
+        "linked": 15,
+        "use": 17,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 4,
-          "use": 4
+          "linked": 5,
+          "use": 5
         }
       },
       "outbound_count": 2,
@@ -1481,17 +1483,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-14",
       "use": {
         "page": 2,
         "bundle": 3,
-        "linked": 22,
-        "use": 27,
+        "linked": 23,
+        "use": 28,
         "recent": {
           "page": 1,
           "bundle": 2,
-          "linked": 5,
-          "use": 8
+          "linked": 6,
+          "use": 9
         }
       },
       "outbound_count": 10,
@@ -1504,17 +1506,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-13",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 1,
-        "linked": 18,
-        "use": 20,
+        "linked": 19,
+        "use": 21,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "linked": 2,
+          "use": 2
         }
       },
       "outbound_count": 10,
@@ -1527,17 +1529,17 @@
       "type": "hub",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-17",
       "use": {
         "page": 29,
-        "bundle": 22,
-        "linked": 85,
-        "use": 136,
+        "bundle": 23,
+        "linked": 87,
+        "use": 139,
         "recent": {
           "page": 16,
-          "bundle": 21,
-          "linked": 34,
-          "use": 71
+          "bundle": 22,
+          "linked": 36,
+          "use": 74
         }
       },
       "outbound_count": 4,
@@ -1550,17 +1552,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-06-26",
+      "last_used": "2026-11-15",
       "use": {
         "page": 1,
-        "bundle": 0,
-        "linked": 1,
-        "use": 2,
+        "bundle": 1,
+        "linked": 4,
+        "use": 6,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 0,
-          "use": 0
+          "bundle": 1,
+          "linked": 3,
+          "use": 4
         }
       },
       "outbound_count": 4,
@@ -1596,17 +1598,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 9,
-        "use": 12,
+        "linked": 10,
+        "use": 13,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "linked": 4,
+          "use": 4
         }
       },
       "outbound_count": 8,
@@ -1711,17 +1713,17 @@
       "type": "question",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-09-22",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 2,
-        "linked": 10,
-        "use": 13,
+        "linked": 11,
+        "use": 14,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 2,
-          "use": 2
+          "linked": 3,
+          "use": 3
         }
       },
       "outbound_count": 2,
@@ -1734,17 +1736,17 @@
       "type": "question",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-11-02",
+      "last_used": "2026-11-17",
       "use": {
         "page": 0,
         "bundle": 0,
-        "linked": 2,
-        "use": 2,
+        "linked": 3,
+        "use": 3,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 2,
-          "use": 2
+          "linked": 3,
+          "use": 3
         }
       },
       "outbound_count": 7,
@@ -1826,21 +1828,44 @@
       "type": "source",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-15",
       "use": {
         "page": 5,
         "bundle": 1,
-        "linked": 21,
-        "use": 27,
+        "linked": 25,
+        "use": 31,
         "recent": {
           "page": 5,
           "bundle": 1,
-          "linked": 21,
-          "use": 27
+          "linked": 25,
+          "use": 31
         }
       },
       "outbound_count": 11,
-      "inbound_count": 4,
+      "inbound_count": 5,
+      "ops_card": false
+    },
+    {
+      "id": "Drawn SVG",
+      "path": "Shop/Drawn SVG.md",
+      "type": "specialist",
+      "stage": null,
+      "has_forward_vector": true,
+      "last_used": "2026-11-17",
+      "use": {
+        "page": 1,
+        "bundle": 2,
+        "linked": 2,
+        "use": 5,
+        "recent": {
+          "page": 1,
+          "bundle": 2,
+          "linked": 2,
+          "use": 5
+        }
+      },
+      "outbound_count": 7,
+      "inbound_count": 0,
       "ops_card": false
     },
     {
@@ -1964,17 +1989,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-21",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 1,
-        "linked": 22,
-        "use": 26,
+        "linked": 23,
+        "use": 27,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "linked": 4,
+          "use": 4
         }
       },
       "outbound_count": 7,
@@ -2010,21 +2035,21 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 18,
-        "bundle": 22,
-        "linked": 66,
-        "use": 106,
+        "page": 19,
+        "bundle": 24,
+        "linked": 68,
+        "use": 111,
         "recent": {
-          "page": 15,
-          "bundle": 15,
-          "linked": 49,
-          "use": 79
+          "page": 16,
+          "bundle": 17,
+          "linked": 51,
+          "use": 84
         }
       },
       "outbound_count": 12,
-      "inbound_count": 12,
+      "inbound_count": 13,
       "ops_card": false
     },
     {
@@ -2033,17 +2058,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-16",
       "use": {
-        "page": 3,
+        "page": 4,
         "bundle": 1,
         "linked": 20,
-        "use": 24,
+        "use": 25,
         "recent": {
-          "page": 2,
+          "page": 3,
           "bundle": 0,
           "linked": 7,
-          "use": 9
+          "use": 10
         }
       },
       "outbound_count": 7,
@@ -2125,21 +2150,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-15",
       "use": {
         "page": 4,
-        "bundle": 4,
-        "linked": 11,
-        "use": 19,
+        "bundle": 5,
+        "linked": 12,
+        "use": 21,
         "recent": {
           "page": 2,
-          "bundle": 2,
-          "linked": 3,
-          "use": 7
+          "bundle": 3,
+          "linked": 4,
+          "use": 9
         }
       },
       "outbound_count": 5,
-      "inbound_count": 3,
+      "inbound_count": 4,
       "ops_card": false
     },
     {
@@ -2194,17 +2219,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-15",
       "use": {
         "page": 5,
-        "bundle": 4,
-        "linked": 9,
-        "use": 18,
+        "bundle": 5,
+        "linked": 12,
+        "use": 22,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "bundle": 1,
+          "linked": 4,
+          "use": 5
         }
       },
       "outbound_count": 10,
@@ -2276,7 +2301,7 @@
           "use": 12
         }
       },
-      "outbound_count": 21,
+      "outbound_count": 22,
       "inbound_count": 6,
       "ops_card": false
     },
@@ -2286,17 +2311,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-09-26",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 1,
-        "linked": 10,
-        "use": 12,
+        "linked": 11,
+        "use": 13,
         "recent": {
           "page": 0,
           "bundle": 1,
-          "linked": 3,
-          "use": 4
+          "linked": 4,
+          "use": 5
         }
       },
       "outbound_count": 4,
@@ -2391,7 +2416,7 @@
           "use": 20
         }
       },
-      "outbound_count": 6,
+      "outbound_count": 7,
       "inbound_count": 28,
       "ops_card": false
     },
@@ -2447,17 +2472,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-17",
       "use": {
         "page": 12,
         "bundle": 12,
-        "linked": 27,
-        "use": 51,
+        "linked": 28,
+        "use": 52,
         "recent": {
           "page": 5,
           "bundle": 9,
-          "linked": 8,
-          "use": 22
+          "linked": 9,
+          "use": 23
         }
       },
       "outbound_count": 6,
@@ -2516,17 +2541,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-04",
+      "last_used": "2026-11-17",
       "use": {
         "page": 8,
         "bundle": 15,
-        "linked": 32,
-        "use": 55,
+        "linked": 33,
+        "use": 56,
         "recent": {
           "page": 5,
           "bundle": 10,
-          "linked": 11,
-          "use": 26
+          "linked": 12,
+          "use": 27
         }
       },
       "outbound_count": 12,
@@ -2539,17 +2564,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-15",
       "use": {
         "page": 7,
-        "bundle": 9,
+        "bundle": 10,
         "linked": 10,
-        "use": 26,
+        "use": 27,
         "recent": {
           "page": 4,
-          "bundle": 5,
+          "bundle": 6,
           "linked": 6,
-          "use": 15
+          "use": 16
         }
       },
       "outbound_count": 9,
@@ -2667,7 +2692,7 @@
           "use": 30
         }
       },
-      "outbound_count": 17,
+      "outbound_count": 18,
       "inbound_count": 4,
       "ops_card": false
     },
@@ -2700,17 +2725,17 @@
       "type": "practice",
       "stage": "mature",
       "has_forward_vector": false,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-17",
       "use": {
         "page": 10,
         "bundle": 11,
-        "linked": 34,
-        "use": 55,
+        "linked": 35,
+        "use": 56,
         "recent": {
           "page": 6,
           "bundle": 9,
-          "linked": 12,
-          "use": 27
+          "linked": 13,
+          "use": 28
         }
       },
       "outbound_count": 6,
@@ -2861,17 +2886,17 @@
       "type": "meta",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-14",
       "use": {
         "page": 3,
         "bundle": 0,
-        "linked": 10,
-        "use": 13,
+        "linked": 11,
+        "use": 14,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 5,
-          "use": 6
+          "linked": 6,
+          "use": 7
         }
       },
       "outbound_count": 5,
@@ -2884,17 +2909,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-21",
+      "last_used": "2026-11-15",
       "use": {
         "page": 0,
-        "bundle": 0,
-        "linked": 3,
-        "use": 3,
+        "bundle": 1,
+        "linked": 5,
+        "use": 6,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "bundle": 1,
+          "linked": 3,
+          "use": 4
         }
       },
       "outbound_count": 6,
@@ -2907,20 +2932,20 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-15",
       "use": {
         "page": 9,
-        "bundle": 9,
+        "bundle": 10,
         "linked": 14,
-        "use": 32,
+        "use": 33,
         "recent": {
           "page": 5,
-          "bundle": 7,
+          "bundle": 8,
           "linked": 7,
-          "use": 19
+          "use": 20
         }
       },
-      "outbound_count": 13,
+      "outbound_count": 14,
       "inbound_count": 7,
       "ops_card": false
     },
@@ -3068,21 +3093,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-18",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 4,
-        "bundle": 0,
-        "linked": 17,
-        "use": 21,
+        "page": 5,
+        "bundle": 3,
+        "linked": 18,
+        "use": 26,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 5,
-          "use": 5
+          "page": 1,
+          "bundle": 3,
+          "linked": 6,
+          "use": 10
         }
       },
       "outbound_count": 6,
-      "inbound_count": 6,
+      "inbound_count": 7,
       "ops_card": false
     },
     {
@@ -3114,17 +3139,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-02",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 2,
-        "linked": 46,
-        "use": 52,
+        "linked": 47,
+        "use": 53,
         "recent": {
           "page": 4,
           "bundle": 2,
-          "linked": 46,
-          "use": 52
+          "linked": 47,
+          "use": 53
         }
       },
       "outbound_count": 6,
@@ -3137,17 +3162,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-09-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
-        "bundle": 0,
-        "linked": 5,
-        "use": 6,
+        "bundle": 2,
+        "linked": 9,
+        "use": 12,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "bundle": 2,
+          "linked": 5,
+          "use": 7
         }
       },
       "outbound_count": 5,
@@ -3160,21 +3185,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 1,
-        "bundle": 0,
-        "linked": 4,
-        "use": 5,
+        "page": 3,
+        "bundle": 2,
+        "linked": 7,
+        "use": 12,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "page": 2,
+          "bundle": 2,
+          "linked": 4,
+          "use": 8
         }
       },
       "outbound_count": 4,
-      "inbound_count": 0,
+      "inbound_count": 1,
       "ops_card": false
     },
     {
@@ -3252,17 +3277,17 @@
       "type": "hub",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-17",
       "use": {
         "page": 5,
         "bundle": 3,
-        "linked": 44,
-        "use": 52,
+        "linked": 45,
+        "use": 53,
         "recent": {
           "page": 1,
           "bundle": 2,
-          "linked": 7,
-          "use": 10
+          "linked": 8,
+          "use": 11
         }
       },
       "outbound_count": 7,
@@ -3298,17 +3323,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
-        "bundle": 1,
-        "linked": 5,
-        "use": 8,
+        "bundle": 3,
+        "linked": 8,
+        "use": 13,
         "recent": {
           "page": 0,
-          "bundle": 1,
-          "linked": 3,
-          "use": 4
+          "bundle": 3,
+          "linked": 6,
+          "use": 9
         }
       },
       "outbound_count": 8,
@@ -3321,17 +3346,17 @@
       "type": "concept",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-04",
+      "last_used": "2026-11-16",
       "use": {
         "page": 3,
-        "bundle": 4,
+        "bundle": 5,
         "linked": 18,
-        "use": 25,
+        "use": 26,
         "recent": {
           "page": 1,
-          "bundle": 2,
+          "bundle": 3,
           "linked": 1,
-          "use": 4
+          "use": 5
         }
       },
       "outbound_count": 5,
@@ -3344,17 +3369,17 @@
       "type": "practice",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-14",
       "use": {
-        "page": 1,
+        "page": 2,
         "bundle": 1,
-        "linked": 1,
-        "use": 3,
+        "linked": 2,
+        "use": 5,
         "recent": {
-          "page": 1,
+          "page": 2,
           "bundle": 1,
-          "linked": 1,
-          "use": 3
+          "linked": 2,
+          "use": 5
         }
       },
       "outbound_count": 7,
@@ -3367,17 +3392,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 1,
-        "bundle": 1,
-        "linked": 2,
-        "use": 4,
+        "page": 2,
+        "bundle": 2,
+        "linked": 3,
+        "use": 7,
         "recent": {
-          "page": 1,
-          "bundle": 1,
-          "linked": 2,
-          "use": 4
+          "page": 2,
+          "bundle": 2,
+          "linked": 3,
+          "use": 7
         }
       },
       "outbound_count": 3,
@@ -3390,17 +3415,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-13",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
-        "bundle": 1,
-        "linked": 16,
-        "use": 19,
+        "bundle": 2,
+        "linked": 17,
+        "use": 21,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "bundle": 1,
+          "linked": 4,
+          "use": 5
         }
       },
       "outbound_count": 6,
@@ -3436,17 +3461,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-15",
       "use": {
         "page": 4,
-        "bundle": 0,
+        "bundle": 1,
         "linked": 6,
-        "use": 10,
+        "use": 11,
         "recent": {
           "page": 3,
-          "bundle": 0,
+          "bundle": 1,
           "linked": 3,
-          "use": 6
+          "use": 7
         }
       },
       "outbound_count": 4,
@@ -3574,17 +3599,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 4,
-        "linked": 11,
-        "use": 18,
+        "linked": 12,
+        "use": 19,
         "recent": {
           "page": 2,
           "bundle": 3,
-          "linked": 5,
-          "use": 10
+          "linked": 6,
+          "use": 11
         }
       },
       "outbound_count": 6,
@@ -3597,21 +3622,21 @@
       "type": "maker",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 24,
-        "bundle": 10,
-        "linked": 65,
-        "use": 99,
+        "page": 26,
+        "bundle": 12,
+        "linked": 68,
+        "use": 106,
         "recent": {
-          "page": 8,
-          "bundle": 6,
-          "linked": 13,
-          "use": 27
+          "page": 10,
+          "bundle": 8,
+          "linked": 16,
+          "use": 34
         }
       },
       "outbound_count": 12,
-      "inbound_count": 43,
+      "inbound_count": 46,
       "ops_card": false
     },
     {
@@ -3620,17 +3645,17 @@
       "type": "hub",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-04",
+      "last_used": "2026-11-17",
       "use": {
         "page": 6,
         "bundle": 8,
-        "linked": 40,
-        "use": 54,
+        "linked": 41,
+        "use": 55,
         "recent": {
           "page": 2,
           "bundle": 3,
-          "linked": 33,
-          "use": 38
+          "linked": 34,
+          "use": 39
         }
       },
       "outbound_count": 10,
@@ -3643,17 +3668,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-02",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 9,
-        "bundle": 3,
-        "linked": 10,
-        "use": 22,
+        "page": 10,
+        "bundle": 5,
+        "linked": 11,
+        "use": 26,
         "recent": {
-          "page": 1,
-          "bundle": 1,
-          "linked": 0,
-          "use": 2
+          "page": 2,
+          "bundle": 3,
+          "linked": 1,
+          "use": 6
         }
       },
       "outbound_count": 9,
@@ -3689,17 +3714,17 @@
       "type": "person",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-10-22",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
-        "bundle": 2,
-        "linked": 11,
-        "use": 15,
+        "bundle": 3,
+        "linked": 12,
+        "use": 17,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "bundle": 1,
+          "linked": 2,
+          "use": 3
         }
       },
       "outbound_count": 8,
@@ -3781,17 +3806,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-09-26",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 3,
-        "bundle": 1,
-        "linked": 6,
-        "use": 10,
+        "page": 4,
+        "bundle": 3,
+        "linked": 9,
+        "use": 16,
         "recent": {
-          "page": 1,
-          "bundle": 1,
-          "linked": 0,
-          "use": 2
+          "page": 2,
+          "bundle": 3,
+          "linked": 3,
+          "use": 8
         }
       },
       "outbound_count": 2,
@@ -3804,17 +3829,17 @@
       "type": "source",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-25",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 2,
-        "linked": 9,
-        "use": 14,
+        "linked": 10,
+        "use": 15,
         "recent": {
           "page": 1,
           "bundle": 1,
-          "linked": 2,
-          "use": 4
+          "linked": 3,
+          "use": 5
         }
       },
       "outbound_count": 2,
@@ -3827,17 +3852,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
-        "bundle": 8,
-        "linked": 4,
-        "use": 14,
+        "bundle": 9,
+        "linked": 5,
+        "use": 16,
         "recent": {
           "page": 1,
-          "bundle": 6,
-          "linked": 3,
-          "use": 10
+          "bundle": 7,
+          "linked": 4,
+          "use": 12
         }
       },
       "outbound_count": 3,
@@ -3873,17 +3898,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 20,
-        "use": 23,
+        "linked": 21,
+        "use": 24,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 8,
-          "use": 9
+          "linked": 9,
+          "use": 10
         }
       },
       "outbound_count": 8,
@@ -3896,17 +3921,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-09-26",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 2,
-        "bundle": 0,
-        "linked": 2,
-        "use": 4,
+        "page": 4,
+        "bundle": 2,
+        "linked": 5,
+        "use": 11,
         "recent": {
-          "page": 1,
-          "bundle": 0,
-          "linked": 0,
-          "use": 1
+          "page": 3,
+          "bundle": 2,
+          "linked": 3,
+          "use": 8
         }
       },
       "outbound_count": 2,
@@ -3919,17 +3944,17 @@
       "type": "meta",
       "stage": "mature",
       "has_forward_vector": false,
-      "last_used": "2026-11-02",
+      "last_used": "2026-11-15",
       "use": {
         "page": 4,
         "bundle": 1,
-        "linked": 5,
-        "use": 10,
+        "linked": 6,
+        "use": 11,
         "recent": {
           "page": 1,
           "bundle": 1,
-          "linked": 2,
-          "use": 4
+          "linked": 3,
+          "use": 5
         }
       },
       "outbound_count": 4,
@@ -4070,7 +4095,7 @@
           "use": 7
         }
       },
-      "outbound_count": 11,
+      "outbound_count": 12,
       "inbound_count": 1,
       "ops_card": false
     },
@@ -4080,17 +4105,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
-        "bundle": 1,
-        "linked": 2,
-        "use": 4,
+        "bundle": 2,
+        "linked": 3,
+        "use": 6,
         "recent": {
           "page": 1,
-          "bundle": 1,
-          "linked": 2,
-          "use": 4
+          "bundle": 2,
+          "linked": 3,
+          "use": 6
         }
       },
       "outbound_count": 5,
@@ -4116,7 +4141,7 @@
           "use": 19
         }
       },
-      "outbound_count": 4,
+      "outbound_count": 5,
       "inbound_count": 8,
       "ops_card": false
     },
@@ -4149,17 +4174,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-13",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 2,
-        "bundle": 0,
-        "linked": 7,
-        "use": 9,
+        "page": 3,
+        "bundle": 1,
+        "linked": 8,
+        "use": 12,
         "recent": {
-          "page": 2,
-          "bundle": 0,
-          "linked": 7,
-          "use": 9
+          "page": 3,
+          "bundle": 1,
+          "linked": 8,
+          "use": 12
         }
       },
       "outbound_count": 7,
@@ -4172,21 +4197,21 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 2,
-        "bundle": 3,
-        "linked": 10,
-        "use": 15,
+        "page": 3,
+        "bundle": 4,
+        "linked": 28,
+        "use": 35,
         "recent": {
-          "page": 2,
-          "bundle": 3,
-          "linked": 10,
-          "use": 15
+          "page": 3,
+          "bundle": 4,
+          "linked": 28,
+          "use": 35
         }
       },
       "outbound_count": 5,
-      "inbound_count": 6,
+      "inbound_count": 24,
       "ops_card": false
     },
     {
@@ -4195,17 +4220,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 5,
-        "bundle": 4,
-        "linked": 24,
-        "use": 33,
+        "page": 6,
+        "bundle": 5,
+        "linked": 25,
+        "use": 36,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 5,
-          "use": 5
+          "page": 1,
+          "bundle": 1,
+          "linked": 6,
+          "use": 8
         }
       },
       "outbound_count": 4,
@@ -4218,21 +4243,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 2,
-        "bundle": 0,
-        "linked": 7,
-        "use": 9,
+        "page": 3,
+        "bundle": 2,
+        "linked": 11,
+        "use": 16,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "page": 1,
+          "bundle": 2,
+          "linked": 5,
+          "use": 8
         }
       },
       "outbound_count": 5,
-      "inbound_count": 1,
+      "inbound_count": 3,
       "ops_card": false
     },
     {
@@ -4356,17 +4381,17 @@
       "type": "project",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-11",
       "use": {
-        "page": 12,
+        "page": 13,
         "bundle": 5,
         "linked": 57,
-        "use": 74,
+        "use": 75,
         "recent": {
-          "page": 5,
+          "page": 6,
           "bundle": 4,
           "linked": 13,
-          "use": 22
+          "use": 23
         }
       },
       "outbound_count": 13,
@@ -4379,17 +4404,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": false,
-      "last_used": "2026-11-02",
+      "last_used": "2026-11-15",
       "use": {
         "page": 4,
         "bundle": 1,
-        "linked": 6,
-        "use": 11,
+        "linked": 7,
+        "use": 12,
         "recent": {
           "page": 1,
           "bundle": 1,
-          "linked": 2,
-          "use": 4
+          "linked": 3,
+          "use": 5
         }
       },
       "outbound_count": 5,
@@ -4425,17 +4450,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 8,
         "bundle": 4,
-        "linked": 26,
-        "use": 38,
+        "linked": 27,
+        "use": 39,
         "recent": {
           "page": 6,
           "bundle": 2,
-          "linked": 8,
-          "use": 16
+          "linked": 9,
+          "use": 17
         }
       },
       "outbound_count": 5,
@@ -4494,17 +4519,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-15",
       "use": {
         "page": 6,
         "bundle": 6,
-        "linked": 46,
-        "use": 58,
+        "linked": 47,
+        "use": 59,
         "recent": {
           "page": 2,
           "bundle": 5,
-          "linked": 25,
-          "use": 32
+          "linked": 26,
+          "use": 33
         }
       },
       "outbound_count": 12,
@@ -4553,7 +4578,7 @@
           "use": 9
         }
       },
-      "outbound_count": 5,
+      "outbound_count": 6,
       "inbound_count": 7,
       "ops_card": false
     },
@@ -4563,21 +4588,21 @@
       "type": "person",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-15",
       "use": {
         "page": 1,
-        "bundle": 1,
-        "linked": 7,
-        "use": 9,
+        "bundle": 2,
+        "linked": 10,
+        "use": 13,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "bundle": 1,
+          "linked": 6,
+          "use": 7
         }
       },
       "outbound_count": 7,
-      "inbound_count": 2,
+      "inbound_count": 3,
       "ops_card": false
     },
     {
@@ -4632,17 +4657,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-13",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 2,
-        "linked": 16,
-        "use": 21,
+        "linked": 17,
+        "use": 22,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 2,
-          "use": 3
+          "linked": 3,
+          "use": 4
         }
       },
       "outbound_count": 14,
@@ -4701,20 +4726,20 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-15",
       "use": {
         "page": 6,
         "bundle": 5,
-        "linked": 27,
-        "use": 38,
+        "linked": 28,
+        "use": 39,
         "recent": {
           "page": 2,
           "bundle": 3,
-          "linked": 7,
-          "use": 12
+          "linked": 8,
+          "use": 13
         }
       },
-      "outbound_count": 7,
+      "outbound_count": 8,
       "inbound_count": 11,
       "ops_card": false
     },
@@ -4724,17 +4749,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-14",
       "use": {
         "page": 5,
         "bundle": 6,
-        "linked": 15,
-        "use": 26,
+        "linked": 16,
+        "use": 27,
         "recent": {
           "page": 4,
           "bundle": 4,
-          "linked": 7,
-          "use": 15
+          "linked": 8,
+          "use": 16
         }
       },
       "outbound_count": 6,
@@ -4760,7 +4785,7 @@
           "use": 15
         }
       },
-      "outbound_count": 5,
+      "outbound_count": 6,
       "inbound_count": 10,
       "ops_card": false
     },
@@ -4770,17 +4795,17 @@
       "type": "project",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 3,
-        "linked": 11,
-        "use": 16,
+        "linked": 12,
+        "use": 17,
         "recent": {
           "page": 1,
           "bundle": 2,
-          "linked": 5,
-          "use": 8
+          "linked": 6,
+          "use": 9
         }
       },
       "outbound_count": 4,
@@ -4889,13 +4914,13 @@
       "use": {
         "page": 4,
         "bundle": 5,
-        "linked": 5,
-        "use": 14,
+        "linked": 6,
+        "use": 15,
         "recent": {
           "page": 3,
           "bundle": 4,
-          "linked": 4,
-          "use": 11
+          "linked": 5,
+          "use": 12
         }
       },
       "outbound_count": 7,
@@ -4921,7 +4946,7 @@
           "use": 17
         }
       },
-      "outbound_count": 5,
+      "outbound_count": 6,
       "inbound_count": 4,
       "ops_card": false
     },
@@ -4931,17 +4956,17 @@
       "type": "meta",
       "stage": "foundational",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-15",
       "use": {
         "page": 23,
         "bundle": 4,
-        "linked": 24,
-        "use": 51,
+        "linked": 25,
+        "use": 52,
         "recent": {
           "page": 13,
           "bundle": 4,
-          "linked": 7,
-          "use": 24
+          "linked": 8,
+          "use": 25
         }
       },
       "outbound_count": 5,
@@ -4954,17 +4979,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-17",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 0,
-        "bundle": 0,
-        "linked": 7,
-        "use": 7,
+        "page": 1,
+        "bundle": 1,
+        "linked": 8,
+        "use": 10,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "page": 1,
+          "bundle": 1,
+          "linked": 4,
+          "use": 6
         }
       },
       "outbound_count": 4,
@@ -4977,17 +5002,17 @@
       "type": "meta",
       "stage": "foundational",
       "has_forward_vector": false,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-15",
       "use": {
         "page": 25,
         "bundle": 3,
-        "linked": 24,
-        "use": 52,
+        "linked": 25,
+        "use": 53,
         "recent": {
           "page": 16,
           "bundle": 2,
-          "linked": 10,
-          "use": 28
+          "linked": 11,
+          "use": 29
         }
       },
       "outbound_count": 4,
@@ -5000,17 +5025,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-14",
       "use": {
         "page": 2,
         "bundle": 2,
-        "linked": 13,
-        "use": 17,
+        "linked": 14,
+        "use": 18,
         "recent": {
           "page": 1,
           "bundle": 2,
-          "linked": 4,
-          "use": 7
+          "linked": 5,
+          "use": 8
         }
       },
       "outbound_count": 4,
@@ -5046,17 +5071,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-15",
       "use": {
         "page": 2,
-        "bundle": 5,
+        "bundle": 6,
         "linked": 3,
-        "use": 10,
+        "use": 11,
         "recent": {
           "page": 2,
-          "bundle": 5,
+          "bundle": 6,
           "linked": 3,
-          "use": 10
+          "use": 11
         }
       },
       "outbound_count": 10,
@@ -5138,17 +5163,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-06-30",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 1,
-        "bundle": 0,
-        "linked": 3,
-        "use": 4,
+        "page": 2,
+        "bundle": 2,
+        "linked": 6,
+        "use": 10,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 0,
-          "use": 0
+          "page": 1,
+          "bundle": 2,
+          "linked": 3,
+          "use": 6
         }
       },
       "outbound_count": 3,
@@ -5220,7 +5245,7 @@
           "use": 14
         }
       },
-      "outbound_count": 5,
+      "outbound_count": 6,
       "inbound_count": 9,
       "ops_card": false
     },
@@ -5230,17 +5255,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
         "page": 12,
         "bundle": 11,
-        "linked": 17,
-        "use": 40,
+        "linked": 18,
+        "use": 41,
         "recent": {
           "page": 12,
           "bundle": 11,
-          "linked": 17,
-          "use": 40
+          "linked": 18,
+          "use": 41
         }
       },
       "outbound_count": 8,
@@ -5340,6 +5365,29 @@
       "ops_card": true
     },
     {
+      "id": "Rich-face Kit",
+      "path": "Shop/Rich-face Kit.md",
+      "type": "specialist",
+      "stage": null,
+      "has_forward_vector": true,
+      "last_used": "2026-11-15",
+      "use": {
+        "page": 1,
+        "bundle": 1,
+        "linked": 0,
+        "use": 2,
+        "recent": {
+          "page": 1,
+          "bundle": 1,
+          "linked": 0,
+          "use": 2
+        }
+      },
+      "outbound_count": 10,
+      "inbound_count": 0,
+      "ops_card": false
+    },
+    {
       "id": "Rick Rubin",
       "path": "People/Rick Rubin.md",
       "type": "person",
@@ -5391,17 +5439,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-06-26",
+      "last_used": "2026-11-15",
       "use": {
         "page": 1,
-        "bundle": 0,
-        "linked": 2,
-        "use": 3,
+        "bundle": 1,
+        "linked": 5,
+        "use": 7,
         "recent": {
           "page": 0,
-          "bundle": 0,
-          "linked": 0,
-          "use": 0
+          "bundle": 1,
+          "linked": 3,
+          "use": 4
         }
       },
       "outbound_count": 4,
@@ -5414,17 +5462,17 @@
       "type": "meta",
       "stage": "foundational",
       "has_forward_vector": false,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-15",
       "use": {
         "page": 29,
         "bundle": 12,
-        "linked": 89,
-        "use": 130,
+        "linked": 90,
+        "use": 131,
         "recent": {
           "page": 11,
           "bundle": 11,
-          "linked": 28,
-          "use": 50
+          "linked": 29,
+          "use": 51
         }
       },
       "outbound_count": 9,
@@ -5460,17 +5508,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
-        "bundle": 4,
+        "bundle": 5,
         "linked": 4,
-        "use": 12,
+        "use": 13,
         "recent": {
           "page": 4,
-          "bundle": 4,
+          "bundle": 5,
           "linked": 3,
-          "use": 11
+          "use": 12
         }
       },
       "outbound_count": 7,
@@ -5483,17 +5531,17 @@
       "type": "meta",
       "stage": "fruiting",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-15",
       "use": {
         "page": 24,
         "bundle": 18,
-        "linked": 156,
-        "use": 198,
+        "linked": 157,
+        "use": 199,
         "recent": {
           "page": 19,
           "bundle": 16,
-          "linked": 60,
-          "use": 95
+          "linked": 61,
+          "use": 96
         }
       },
       "outbound_count": 7,
@@ -5506,17 +5554,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-02",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 2,
-        "linked": 16,
-        "use": 22,
+        "linked": 17,
+        "use": 23,
         "recent": {
           "page": 2,
           "bundle": 1,
-          "linked": 6,
-          "use": 9
+          "linked": 7,
+          "use": 10
         }
       },
       "outbound_count": 17,
@@ -5529,17 +5577,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-15",
       "use": {
         "page": 15,
         "bundle": 5,
-        "linked": 62,
-        "use": 82,
+        "linked": 63,
+        "use": 83,
         "recent": {
           "page": 6,
           "bundle": 4,
-          "linked": 13,
-          "use": 23
+          "linked": 14,
+          "use": 24
         }
       },
       "outbound_count": 14,
@@ -5598,17 +5646,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
-        "bundle": 0,
-        "linked": 18,
-        "use": 21,
+        "bundle": 1,
+        "linked": 20,
+        "use": 24,
         "recent": {
           "page": 2,
-          "bundle": 0,
-          "linked": 18,
-          "use": 20
+          "bundle": 1,
+          "linked": 20,
+          "use": 23
         }
       },
       "outbound_count": 3,
@@ -5621,17 +5669,17 @@
       "type": "hub",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 5,
-        "linked": 13,
-        "use": 22,
+        "linked": 14,
+        "use": 23,
         "recent": {
           "page": 2,
           "bundle": 4,
-          "linked": 7,
-          "use": 13
+          "linked": 8,
+          "use": 14
         }
       },
       "outbound_count": 7,
@@ -5703,7 +5751,7 @@
           "use": 7
         }
       },
-      "outbound_count": 7,
+      "outbound_count": 8,
       "inbound_count": 2,
       "ops_card": false
     },
@@ -5713,17 +5761,17 @@
       "type": "person",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-10-22",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 2,
-        "linked": 7,
-        "use": 11,
+        "linked": 8,
+        "use": 12,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "linked": 2,
+          "use": 2
         }
       },
       "outbound_count": 8,
@@ -5736,17 +5784,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-17",
       "use": {
         "page": 6,
         "bundle": 10,
-        "linked": 22,
-        "use": 38,
+        "linked": 23,
+        "use": 39,
         "recent": {
           "page": 6,
           "bundle": 10,
-          "linked": 22,
-          "use": 38
+          "linked": 23,
+          "use": 39
         }
       },
       "outbound_count": 10,
@@ -5772,7 +5820,7 @@
           "use": 19
         }
       },
-      "outbound_count": 3,
+      "outbound_count": 4,
       "inbound_count": 7,
       "ops_card": false
     },
@@ -5805,17 +5853,17 @@
       "type": "maker",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-17",
       "use": {
         "page": 8,
         "bundle": 16,
-        "linked": 12,
-        "use": 36,
+        "linked": 14,
+        "use": 38,
         "recent": {
           "page": 6,
           "bundle": 13,
-          "linked": 10,
-          "use": 29
+          "linked": 12,
+          "use": 31
         }
       },
       "outbound_count": 10,
@@ -5897,17 +5945,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-15",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 18,
-        "use": 21,
+        "linked": 19,
+        "use": 22,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 5,
-          "use": 5
+          "linked": 6,
+          "use": 6
         }
       },
       "outbound_count": 8,
@@ -5920,17 +5968,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-23",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 11,
-        "use": 14,
+        "linked": 12,
+        "use": 15,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 5,
-          "use": 6
+          "linked": 6,
+          "use": 7
         }
       },
       "outbound_count": 9,
@@ -5956,7 +6004,7 @@
           "use": 16
         }
       },
-      "outbound_count": 7,
+      "outbound_count": 8,
       "inbound_count": 2,
       "ops_card": false
     },
@@ -5981,6 +6029,29 @@
       },
       "outbound_count": 4,
       "inbound_count": 2,
+      "ops_card": false
+    },
+    {
+      "id": "Sound from Code",
+      "path": "Shop/Sound from Code.md",
+      "type": "specialist",
+      "stage": null,
+      "has_forward_vector": true,
+      "last_used": "2026-11-17",
+      "use": {
+        "page": 1,
+        "bundle": 2,
+        "linked": 2,
+        "use": 5,
+        "recent": {
+          "page": 1,
+          "bundle": 2,
+          "linked": 2,
+          "use": 5
+        }
+      },
+      "outbound_count": 6,
+      "inbound_count": 0,
       "ops_card": false
     },
     {
@@ -6035,17 +6106,17 @@
       "type": "person",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 2,
-        "linked": 14,
-        "use": 19,
+        "linked": 15,
+        "use": 20,
         "recent": {
           "page": 1,
           "bundle": 1,
-          "linked": 5,
-          "use": 7
+          "linked": 6,
+          "use": 8
         }
       },
       "outbound_count": 6,
@@ -6081,17 +6152,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-13",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 5,
-        "linked": 5,
-        "use": 11,
+        "linked": 6,
+        "use": 12,
         "recent": {
           "page": 1,
           "bundle": 5,
-          "linked": 5,
-          "use": 11
+          "linked": 6,
+          "use": 12
         }
       },
       "outbound_count": 7,
@@ -6127,21 +6198,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-09-25",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 3,
-        "bundle": 0,
-        "linked": 7,
-        "use": 10,
+        "page": 4,
+        "bundle": 3,
+        "linked": 11,
+        "use": 18,
         "recent": {
-          "page": 1,
-          "bundle": 0,
-          "linked": 0,
-          "use": 1
+          "page": 2,
+          "bundle": 3,
+          "linked": 4,
+          "use": 9
         }
       },
       "outbound_count": 7,
-      "inbound_count": 3,
+      "inbound_count": 4,
       "ops_card": false
     },
     {
@@ -6173,17 +6244,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 1,
-        "linked": 14,
-        "use": 19,
+        "linked": 15,
+        "use": 20,
         "recent": {
           "page": 2,
           "bundle": 0,
-          "linked": 2,
-          "use": 4
+          "linked": 3,
+          "use": 5
         }
       },
       "outbound_count": 5,
@@ -6242,17 +6313,17 @@
       "type": "meta",
       "stage": "mature",
       "has_forward_vector": false,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-15",
       "use": {
         "page": 27,
         "bundle": 2,
-        "linked": 54,
-        "use": 83,
+        "linked": 55,
+        "use": 84,
         "recent": {
           "page": 17,
           "bundle": 1,
-          "linked": 18,
-          "use": 36
+          "linked": 19,
+          "use": 37
         }
       },
       "outbound_count": 6,
@@ -6265,17 +6336,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-07",
+      "last_used": "2026-11-17",
       "use": {
         "page": 13,
         "bundle": 4,
-        "linked": 47,
-        "use": 64,
+        "linked": 48,
+        "use": 65,
         "recent": {
           "page": 6,
           "bundle": 2,
-          "linked": 7,
-          "use": 15
+          "linked": 8,
+          "use": 16
         }
       },
       "outbound_count": 13,
@@ -6288,17 +6359,17 @@
       "type": "project",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-05",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
-        "bundle": 6,
+        "bundle": 7,
         "linked": 7,
-        "use": 16,
+        "use": 17,
         "recent": {
           "page": 3,
-          "bundle": 6,
+          "bundle": 7,
           "linked": 7,
-          "use": 16
+          "use": 17
         }
       },
       "outbound_count": 16,
@@ -6403,17 +6474,17 @@
       "type": "meta",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-14",
       "use": {
         "page": 7,
         "bundle": 1,
-        "linked": 13,
-        "use": 21,
+        "linked": 16,
+        "use": 24,
         "recent": {
           "page": 4,
           "bundle": 0,
-          "linked": 8,
-          "use": 12
+          "linked": 11,
+          "use": 15
         }
       },
       "outbound_count": 5,
@@ -6449,17 +6520,17 @@
       "type": "concept",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-10-20",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 0,
-        "linked": 1,
-        "use": 3,
+        "linked": 2,
+        "use": 4,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 1,
-          "use": 2
+          "linked": 2,
+          "use": 3
         }
       },
       "outbound_count": 4,
@@ -6495,17 +6566,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 0,
-        "linked": 14,
-        "use": 15,
+        "linked": 15,
+        "use": 16,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 8,
-          "use": 8
+          "linked": 9,
+          "use": 9
         }
       },
       "outbound_count": 6,
@@ -6541,17 +6612,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-06-25",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 4,
-        "use": 7,
+        "linked": 5,
+        "use": 8,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 0,
-          "use": 0
+          "linked": 1,
+          "use": 1
         }
       },
       "outbound_count": 7,
@@ -6587,17 +6658,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 11,
-        "bundle": 17,
-        "linked": 33,
-        "use": 61,
+        "page": 12,
+        "bundle": 20,
+        "linked": 35,
+        "use": 67,
         "recent": {
-          "page": 11,
-          "bundle": 17,
-          "linked": 33,
-          "use": 61
+          "page": 12,
+          "bundle": 20,
+          "linked": 35,
+          "use": 67
         }
       },
       "outbound_count": 11,
@@ -6725,17 +6796,17 @@
       "type": "project",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
-        "bundle": 2,
-        "linked": 1,
-        "use": 4,
+        "bundle": 3,
+        "linked": 3,
+        "use": 7,
         "recent": {
           "page": 1,
-          "bundle": 2,
-          "linked": 1,
-          "use": 4
+          "bundle": 3,
+          "linked": 3,
+          "use": 7
         }
       },
       "outbound_count": 11,
@@ -6748,17 +6819,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 7,
-        "bundle": 10,
-        "linked": 19,
-        "use": 36,
+        "page": 8,
+        "bundle": 11,
+        "linked": 20,
+        "use": 39,
         "recent": {
-          "page": 4,
-          "bundle": 8,
-          "linked": 15,
-          "use": 27
+          "page": 5,
+          "bundle": 9,
+          "linked": 16,
+          "use": 30
         }
       },
       "outbound_count": 20,
@@ -6817,17 +6888,17 @@
       "type": "concept",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 1,
         "bundle": 1,
-        "linked": 12,
-        "use": 14,
+        "linked": 13,
+        "use": 15,
         "recent": {
           "page": 0,
           "bundle": 1,
-          "linked": 9,
-          "use": 10
+          "linked": 10,
+          "use": 11
         }
       },
       "outbound_count": 3,
@@ -6840,17 +6911,17 @@
       "type": "meta",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-09-22",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 7,
-        "use": 10,
+        "linked": 8,
+        "use": 11,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 2,
-          "use": 3
+          "linked": 3,
+          "use": 4
         }
       },
       "outbound_count": 6,
@@ -6863,17 +6934,17 @@
       "type": "meta",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-10-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 3,
-        "linked": 18,
-        "use": 23,
+        "linked": 19,
+        "use": 24,
         "recent": {
           "page": 0,
           "bundle": 1,
-          "linked": 11,
-          "use": 12
+          "linked": 12,
+          "use": 13
         }
       },
       "outbound_count": 4,
@@ -6909,17 +6980,17 @@
       "type": "concept",
       "stage": "seed",
       "has_forward_vector": true,
-      "last_used": "2026-09-24",
+      "last_used": "2026-11-17",
       "use": {
         "page": 0,
         "bundle": 0,
-        "linked": 4,
-        "use": 4,
+        "linked": 5,
+        "use": 5,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 3,
-          "use": 3
+          "linked": 4,
+          "use": 4
         }
       },
       "outbound_count": 9,
@@ -6978,21 +7049,21 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-16",
       "use": {
         "page": 12,
         "bundle": 2,
-        "linked": 93,
-        "use": 107,
+        "linked": 131,
+        "use": 145,
         "recent": {
           "page": 10,
           "bundle": 2,
-          "linked": 91,
-          "use": 103
+          "linked": 129,
+          "use": 141
         }
       },
       "outbound_count": 5,
-      "inbound_count": 5,
+      "inbound_count": 6,
       "ops_card": false
     },
     {
@@ -7001,21 +7072,21 @@
       "type": "hub",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 11,
-        "bundle": 1,
-        "linked": 85,
-        "use": 97,
+        "page": 13,
+        "bundle": 5,
+        "linked": 90,
+        "use": 108,
         "recent": {
-          "page": 8,
-          "bundle": 0,
-          "linked": 22,
-          "use": 30
+          "page": 10,
+          "bundle": 4,
+          "linked": 27,
+          "use": 41
         }
       },
       "outbound_count": 14,
-      "inbound_count": 54,
+      "inbound_count": 57,
       "ops_card": false
     },
     {
@@ -7070,21 +7141,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-10-12",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 5,
-        "bundle": 1,
-        "linked": 7,
-        "use": 13,
+        "page": 6,
+        "bundle": 4,
+        "linked": 10,
+        "use": 20,
         "recent": {
-          "page": 1,
-          "bundle": 0,
-          "linked": 0,
-          "use": 1
+          "page": 2,
+          "bundle": 3,
+          "linked": 3,
+          "use": 8
         }
       },
       "outbound_count": 8,
-      "inbound_count": 5,
+      "inbound_count": 6,
       "ops_card": false
     },
     {
@@ -7116,21 +7187,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 2,
-        "bundle": 1,
-        "linked": 7,
-        "use": 10,
+        "page": 3,
+        "bundle": 3,
+        "linked": 9,
+        "use": 15,
         "recent": {
-          "page": 0,
-          "bundle": 1,
-          "linked": 1,
-          "use": 2
+          "page": 1,
+          "bundle": 3,
+          "linked": 3,
+          "use": 7
         }
       },
       "outbound_count": 4,
-      "inbound_count": 3,
+      "inbound_count": 4,
       "ops_card": false
     },
     {
@@ -7139,17 +7210,17 @@
       "type": "practice",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-10-22",
+      "last_used": "2026-11-17",
       "use": {
         "page": 3,
         "bundle": 1,
-        "linked": 9,
-        "use": 13,
+        "linked": 10,
+        "use": 14,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 8,
-          "use": 9
+          "linked": 9,
+          "use": 10
         }
       },
       "outbound_count": 6,
@@ -7162,20 +7233,20 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-05",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
-        "bundle": 6,
+        "bundle": 7,
         "linked": 6,
-        "use": 14,
+        "use": 15,
         "recent": {
           "page": 0,
-          "bundle": 3,
+          "bundle": 4,
           "linked": 6,
-          "use": 9
+          "use": 10
         }
       },
-      "outbound_count": 4,
+      "outbound_count": 5,
       "inbound_count": 2,
       "ops_card": false
     },
@@ -7231,17 +7302,17 @@
       "type": "concept",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-05",
+      "last_used": "2026-11-16",
       "use": {
         "page": 1,
         "bundle": 0,
-        "linked": 6,
-        "use": 7,
+        "linked": 7,
+        "use": 8,
         "recent": {
           "page": 0,
           "bundle": 0,
-          "linked": 4,
-          "use": 4
+          "linked": 5,
+          "use": 5
         }
       },
       "outbound_count": 3,
@@ -7300,17 +7371,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-08",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 5,
-        "bundle": 4,
-        "linked": 8,
-        "use": 17,
+        "page": 6,
+        "bundle": 5,
+        "linked": 11,
+        "use": 22,
         "recent": {
-          "page": 2,
-          "bundle": 2,
-          "linked": 6,
-          "use": 10
+          "page": 3,
+          "bundle": 3,
+          "linked": 9,
+          "use": 15
         }
       },
       "outbound_count": 7,
@@ -7369,17 +7440,17 @@
       "type": "practice",
       "stage": "growing",
       "has_forward_vector": false,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 7,
-        "bundle": 3,
+        "bundle": 4,
         "linked": 18,
-        "use": 28,
+        "use": 29,
         "recent": {
           "page": 3,
-          "bundle": 2,
+          "bundle": 3,
           "linked": 8,
-          "use": 13
+          "use": 14
         }
       },
       "outbound_count": 1,
@@ -7415,20 +7486,20 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-10",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
-        "bundle": 11,
+        "bundle": 12,
         "linked": 19,
-        "use": 32,
+        "use": 33,
         "recent": {
           "page": 1,
-          "bundle": 9,
+          "bundle": 10,
           "linked": 10,
-          "use": 20
+          "use": 21
         }
       },
-      "outbound_count": 10,
+      "outbound_count": 11,
       "inbound_count": 11,
       "ops_card": false
     },
@@ -7461,17 +7532,17 @@
       "type": "project",
       "stage": "growing",
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 6,
-        "linked": 10,
-        "use": 20,
+        "linked": 11,
+        "use": 21,
         "recent": {
           "page": 2,
           "bundle": 3,
-          "linked": 5,
-          "use": 10
+          "linked": 6,
+          "use": 11
         }
       },
       "outbound_count": 7,
@@ -7507,17 +7578,17 @@
       "type": "concept",
       "stage": "mature",
       "has_forward_vector": true,
-      "last_used": "2026-11-09",
+      "last_used": "2026-11-17",
       "use": {
         "page": 4,
         "bundle": 2,
-        "linked": 13,
-        "use": 19,
+        "linked": 14,
+        "use": 20,
         "recent": {
           "page": 3,
           "bundle": 1,
-          "linked": 4,
-          "use": 8
+          "linked": 5,
+          "use": 9
         }
       },
       "outbound_count": 9,
@@ -7576,21 +7647,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-03",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 3,
-        "bundle": 2,
-        "linked": 11,
-        "use": 16,
+        "page": 4,
+        "bundle": 5,
+        "linked": 14,
+        "use": 23,
         "recent": {
-          "page": 0,
-          "bundle": 1,
-          "linked": 5,
-          "use": 6
+          "page": 1,
+          "bundle": 4,
+          "linked": 8,
+          "use": 13
         }
       },
       "outbound_count": 9,
-      "inbound_count": 5,
+      "inbound_count": 7,
       "ops_card": false
     },
     {
@@ -7599,17 +7670,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-04",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 1,
-        "bundle": 0,
-        "linked": 9,
-        "use": 10,
+        "page": 2,
+        "bundle": 2,
+        "linked": 12,
+        "use": 16,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 2,
-          "use": 2
+          "page": 1,
+          "bundle": 2,
+          "linked": 5,
+          "use": 8
         }
       },
       "outbound_count": 4,
@@ -7691,17 +7762,17 @@
       "type": "practice",
       "stage": "sprout",
       "has_forward_vector": true,
-      "last_used": "2026-10-21",
+      "last_used": "2026-11-17",
       "use": {
         "page": 2,
         "bundle": 1,
-        "linked": 7,
-        "use": 10,
+        "linked": 8,
+        "use": 11,
         "recent": {
           "page": 1,
           "bundle": 0,
-          "linked": 6,
-          "use": 7
+          "linked": 7,
+          "use": 8
         }
       },
       "outbound_count": 2,
@@ -7737,17 +7808,17 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-09-25",
+      "last_used": "2026-11-17",
       "use": {
-        "page": 4,
-        "bundle": 0,
-        "linked": 12,
-        "use": 16,
+        "page": 5,
+        "bundle": 3,
+        "linked": 14,
+        "use": 22,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 2,
-          "use": 2
+          "page": 1,
+          "bundle": 3,
+          "linked": 4,
+          "use": 8
         }
       },
       "outbound_count": 12,
@@ -7760,21 +7831,21 @@
       "type": "specialist",
       "stage": null,
       "has_forward_vector": true,
-      "last_used": "2026-11-11",
+      "last_used": "2026-11-15",
       "use": {
-        "page": 5,
-        "bundle": 1,
-        "linked": 11,
-        "use": 17,
+        "page": 6,
+        "bundle": 3,
+        "linked": 13,
+        "use": 22,
         "recent": {
-          "page": 0,
-          "bundle": 0,
-          "linked": 1,
-          "use": 1
+          "page": 1,
+          "bundle": 2,
+          "linked": 3,
+          "use": 6
         }
       },
       "outbound_count": 6,
-      "inbound_count": 4,
+      "inbound_count": 5,
       "ops_card": false
     }
   ],
@@ -10674,12 +10745,6 @@
     {
       "source": "Adopt the Craft, Author the Seam",
       "type": "connects-to",
-      "target": "Blocked, Not Prompted",
-      "label": "the-render-seam"
-    },
-    {
-      "source": "Adopt the Craft, Author the Seam",
-      "type": "connects-to",
       "target": "Blender",
       "label": "the-2D-3D-seam"
     },
@@ -11474,6 +11539,12 @@
       "type": "exemplifies",
       "target": "Blender",
       "label": "the-keystone"
+    },
+    {
+      "source": "Blocked, Not Prompted",
+      "type": "exemplifies",
+      "target": "Adopt the Craft, Author the Seam",
+      "label": "the-render-seam"
     },
     {
       "source": "Enrichment",
@@ -14453,6 +14524,12 @@
     },
     {
       "source": "Murmuration",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Murmuration",
       "type": "mirrors",
       "target": "Particle Synthesis",
       "label": "agents-drive-the-grain-cloud"
@@ -14516,6 +14593,12 @@
       "type": "member-of",
       "target": "Synthesis Topologies",
       "label": "a-loop-walked-by-a-crowd"
+    },
+    {
+      "source": "Piano String Inharmonicity",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Piano String Inharmonicity",
@@ -14603,6 +14686,12 @@
     },
     {
       "source": "Particle Synthesis",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Particle Synthesis",
       "type": "mirrors",
       "target": "Boundary-Crossing Instruments",
       "label": null
@@ -14630,6 +14719,12 @@
       "type": "deepens",
       "target": "Granular Synthesis",
       "label": "grains-reconceived-as-particles"
+    },
+    {
+      "source": "Shepard Tone Synthesizer",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Shepard Tone Synthesizer",
@@ -14684,6 +14779,12 @@
       "type": "connects-to",
       "target": "Spinoza Conatus",
       "label": "monism"
+    },
+    {
+      "source": "Slime Mold Delay",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Slime Mold Delay",
@@ -14858,6 +14959,12 @@
       "type": "couples-with",
       "target": "Cycle 5 Explorer",
       "label": "the-fifth-heard-and-the-fifth-walked"
+    },
+    {
+      "source": "Semantic Webcam",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Semantic Webcam",
@@ -15161,6 +15268,12 @@
     },
     {
       "source": "Inharmonic Wavetable Synthesis",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Inharmonic Wavetable Synthesis",
       "type": "deepens",
       "target": "Categorizing Inharmonicity",
       "label": "instrument-form"
@@ -15302,6 +15415,12 @@
       "type": "spawned",
       "target": "Synth Templates",
       "label": "vocabulary-shared"
+    },
+    {
+      "source": "Haptic Handwheel",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Haptic Handwheel",
@@ -15779,6 +15898,12 @@
     },
     {
       "source": "Tract Mirror",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Tract Mirror",
       "type": "emerged-from",
       "target": "Linear Predictive Coding",
       "label": "mirror-made-playable"
@@ -15806,6 +15931,12 @@
       "type": "connects-to",
       "target": "Tract Mirror \u2014 build plan \u2014 JUCE VST",
       "label": "build-log"
+    },
+    {
+      "source": "Floquet Time-Modulated Loops",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Floquet Time-Modulated Loops",
@@ -15947,6 +16078,12 @@
     },
     {
       "source": "Bayesian Granular Synthesizer",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Bayesian Granular Synthesizer",
       "type": "connects-to",
       "target": "Neural Granular Synthesis",
       "label": "grain-cloud-sibling"
@@ -15974,6 +16111,12 @@
       "type": "member-of",
       "target": "Synthesis Topologies",
       "label": "the-chord-grows-the-cloud"
+    },
+    {
+      "source": "Portamento and Physical Pitch Modeling",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Portamento and Physical Pitch Modeling",
@@ -16493,6 +16636,12 @@
     },
     {
       "source": "Frequency-Time Duality",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Frequency-Time Duality",
       "type": "mirrors",
       "target": "Hyperdimensional Prism",
       "label": null
@@ -16526,6 +16675,12 @@
       "type": "enables",
       "target": "Boundary-Crossing Instruments",
       "label": "clearest-single-demonstration"
+    },
+    {
+      "source": "Waveguide Synthesizer",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Waveguide Synthesizer",
@@ -16631,6 +16786,12 @@
     },
     {
       "source": "Neural Granular Synthesis",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Neural Granular Synthesis",
       "type": "deepens",
       "target": "Granular Synthesis",
       "label": null
@@ -16694,6 +16855,12 @@
       "type": "connects-to",
       "target": "Generative Wavetable Libraries",
       "label": "borrows-its-packer"
+    },
+    {
+      "source": "Quantum Synthesizer",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Quantum Synthesizer",
@@ -16823,6 +16990,12 @@
     },
     {
       "source": "Crystal Synthesizer",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
+    },
+    {
+      "source": "Crystal Synthesizer",
       "type": "deepens",
       "target": "Wallpaper Groups",
       "label": null
@@ -16880,6 +17053,12 @@
       "type": "deepens",
       "target": "Harmonicity and Inharmonicity",
       "label": "symmetry-sets-the-spacing"
+    },
+    {
+      "source": "Retrospective Delay",
+      "type": "exemplifies",
+      "target": "Objects to Think With",
+      "label": "object-to-think-with"
     },
     {
       "source": "Retrospective Delay",
@@ -17591,7 +17770,7 @@
     },
     {
       "source": "Stable Audio Open",
-      "type": "spawned",
+      "type": "connects-to",
       "target": "Kuramoto Coupling",
       "label": "auditory-rendering"
     },
@@ -17611,7 +17790,7 @@
       "source": "Stable Audio Open",
       "type": "connects-to",
       "target": "Whisper",
-      "label": "vram-contends-with"
+      "label": "shares-the-machine-with"
     },
     {
       "source": "Stable Audio Open",
@@ -17654,6 +17833,54 @@
       "type": "connects-to",
       "target": "Observable Plot",
       "label": "sibling-lens"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "connects-to",
+      "target": "Maker",
+      "label": "directed-by"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "member-of",
+      "target": "The Shop",
+      "label": "roster-member"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "connects-to",
+      "target": "Drafting Table Design System",
+      "label": "wears"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "couples-with",
+      "target": "FLUX (Hugging Face)",
+      "label": "draws-over-its-plates"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "connects-to",
+      "target": "ComfyUI",
+      "label": "routes-photographs-to"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "connects-to",
+      "target": "Observable Plot",
+      "label": "routes-charts-to-explore-to"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "connects-to",
+      "target": "LaTeX",
+      "label": "routes-typeset-math-to"
+    },
+    {
+      "source": "Drawn SVG",
+      "type": "grew-from",
+      "target": "The Shop \u2014 sketch \u2014 the hand's pages",
+      "label": "draft-two"
     },
     {
       "source": "RunPod GPU Backend",
@@ -17804,6 +18031,42 @@
       "type": "connects-to",
       "target": "Remnants in Depth",
       "label": "ink-that-moves-with-the-camera"
+    },
+    {
+      "source": "Sound from Code",
+      "type": "connects-to",
+      "target": "Maker",
+      "label": "directed-by"
+    },
+    {
+      "source": "Sound from Code",
+      "type": "member-of",
+      "target": "The Shop",
+      "label": "roster-member"
+    },
+    {
+      "source": "Sound from Code",
+      "type": "couples-with",
+      "target": "Stable Audio Open",
+      "label": "cuts-and-places"
+    },
+    {
+      "source": "Sound from Code",
+      "type": "connects-to",
+      "target": "Kokoro",
+      "label": "takes-a-voice-from"
+    },
+    {
+      "source": "Sound from Code",
+      "type": "connects-to",
+      "target": "Web Audio Worklet",
+      "label": "sibling-of"
+    },
+    {
+      "source": "Sound from Code",
+      "type": "connects-to",
+      "target": "Pauline Oliveros",
+      "label": "edited-her-room"
     },
     {
       "source": "VCV Patch Generator",
@@ -18224,6 +18487,66 @@
       "type": "contrasts-with",
       "target": "Plotly",
       "label": "alternative-to"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "member-of",
+      "target": "The Shop",
+      "label": "roster-member"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "Maker",
+      "label": "directed-by"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "Enrichment",
+      "label": "every-face-maker-starts-here"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "Web Audio Worklet",
+      "label": "starter-for"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "Tone.js",
+      "label": "starter-for"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "p5.js",
+      "label": "starter-for"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "D3.js",
+      "label": "starter-for"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "Observable Plot",
+      "label": "starter-for"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "Three.js",
+      "label": "starter-for"
+    },
+    {
+      "source": "Rich-face Kit",
+      "type": "connects-to",
+      "target": "The Scroll",
+      "label": "frames-on"
     },
     {
       "source": "RNBO codebox~ smith",
@@ -20966,6 +21289,12 @@
       "type": "connects-to",
       "target": "Reflective Practice",
       "label": "reflects-in-action"
+    },
+    {
+      "source": "Oblique Portrait",
+      "type": "spawned",
+      "target": "Oblique Portrait \u2014 Context",
+      "label": "rationale-archive"
     },
     {
       "source": "Dialectic",

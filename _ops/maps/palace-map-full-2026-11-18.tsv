@@ -481,7 +481,6 @@ Lateral Access	connects-to	Songlines
 Lateral Access	enables	Identity Molting
 Lateral Access	connects-to	Creative Coach
 Lateral Access	spawned	Lateral Access — Context
-Adopt the Craft, Author the Seam	connects-to	Blocked, Not Prompted
 Adopt the Craft, Author the Seam	connects-to	Blender
 Adopt the Craft, Author the Seam	contradicts	FOUR PILLARS
 Adopt the Craft, Author the Seam	mirrors	Simondon
@@ -615,6 +614,7 @@ SCHEMA — Reference	connects-to	Resonant Link Labels
 SCHEMA — Reference	connects-to	Worktree Practice
 Blocked, Not Prompted	connects-to	ComfyUI
 Blocked, Not Prompted	exemplifies	Blender
+Blocked, Not Prompted	exemplifies	Adopt the Craft, Author the Seam
 Enrichment	connects-to	Palace Ceremonies
 Enrichment	connects-to	The Scroll
 Enrichment	connects-to	The Shop
@@ -1111,6 +1111,7 @@ LDN RTM	enables	Loudon Live Post-producer
 LDN RTM	connects-to	Loudon Live Design System
 LDN RTM	connects-to	Quality Manifesto
 LDN RTM	spawned	LDN RTM — Live 12
+Murmuration	exemplifies	Objects to Think With
 Murmuration	mirrors	Particle Synthesis
 Murmuration	emerged-from	Flocking
 Murmuration	connects-to	2D Torus Wavetable Synthesizer
@@ -1122,6 +1123,7 @@ Murmuration	exemplifies	Review Layer
 Murmuration	connects-to	Diversity of Thought in Many-Agent Systems
 Murmuration	exemplifies	Granular Synthesis
 Murmuration	member-of	Synthesis Topologies
+Piano String Inharmonicity	exemplifies	Objects to Think With
 Piano String Inharmonicity	deepens	Boundary-Crossing Instruments
 Piano String Inharmonicity	mirrors	Frequency-Time Duality
 Piano String Inharmonicity	mirrors	Ohm's Law
@@ -1136,11 +1138,13 @@ Splice Instrument Forge	exemplifies	Audition Gate
 Splice Instrument Forge	exemplifies	Search Before You Build
 Splice Instrument Forge	enables	Loudon Live
 Splice Instrument Forge	connects-to	FOUR PILLARS
+Particle Synthesis	exemplifies	Objects to Think With
 Particle Synthesis	mirrors	Boundary-Crossing Instruments
 Particle Synthesis	contrasts-with	Neural Granular Synthesis
 Particle Synthesis	connects-to	Frequency-Time Duality
 Particle Synthesis	connects-to	Differential Equations
 Particle Synthesis	deepens	Granular Synthesis
+Shepard Tone Synthesizer	exemplifies	Objects to Think With
 Shepard Tone Synthesizer	deepens	Portamento and Physical Pitch Modeling
 Shepard Tone Synthesizer	connects-to	Frequency-Time Duality
 Shepard Tone Synthesizer	mirrors	Hyperdimensional Prism
@@ -1150,6 +1154,7 @@ Bessel Functions in Synthesis	deepens	Harmonicity and Inharmonicity
 Bessel Functions in Synthesis	connects-to	Hyperdimensional Prism
 Bessel Functions in Synthesis	connects-to	Crystal Synthesizer
 Bessel Functions in Synthesis	connects-to	Spinoza Conatus
+Slime Mold Delay	exemplifies	Objects to Think With
 Slime Mold Delay	contrasts-with	Retrospective Delay
 Slime Mold Delay	connects-to	Semantic Delay
 Slime Mold Delay	deepens	Particle Synthesis
@@ -1179,6 +1184,7 @@ Rational Hearing	connects-to	Frequency-Time Duality
 Rational Hearing	connects-to	Kuramoto Coupling
 Rational Hearing	connects-to	Portamento and Physical Pitch Modeling
 Rational Hearing	couples-with	Cycle 5 Explorer
+Semantic Webcam	exemplifies	Objects to Think With
 Semantic Webcam	emerged-from	Enrichment
 Semantic Webcam	connects-to	Oblique Portrait
 Semantic Webcam	connects-to	Convolution
@@ -1229,6 +1235,7 @@ The Gallery	connects-to	Drafting Table Design System
 The Gallery	connects-to	Loudon Live Design System
 The Gallery	connects-to	FOUR PILLARS
 The Gallery	spawned	The Gallery — Context
+Inharmonic Wavetable Synthesis	exemplifies	Objects to Think With
 Inharmonic Wavetable Synthesis	deepens	Categorizing Inharmonicity
 Inharmonic Wavetable Synthesis	emerged-from	Piano String Inharmonicity
 Inharmonic Wavetable Synthesis	emerged-from	Harmonicity and Inharmonicity
@@ -1253,6 +1260,7 @@ Generative Preset Development	deepens	Action Potential Oscillator
 Generative Preset Development	mirrors	Floquet Theory
 Generative Preset Development	couples-with	Generative Sample Libraries
 Generative Preset Development	spawned	Synth Templates
+Haptic Handwheel	exemplifies	Objects to Think With
 Haptic Handwheel	mirrors	Portamento and Physical Pitch Modeling
 Haptic Handwheel	connects-to	Kuramoto Coupling
 Haptic Handwheel	connects-to	Merleau-Ponty
@@ -1332,11 +1340,13 @@ Reverb Design	connects-to	Reverb ↔ Space-Time
 Reverb Design	connects-to	Waveguide Synthesizer
 Reverb Design	exemplifies	DSP in Looping Dimensions
 Reverb Design	connects-to	Auditory Illusions
+Tract Mirror	exemplifies	Objects to Think With
 Tract Mirror	emerged-from	Linear Predictive Coding
 Tract Mirror	mirrors	Waveguide Synthesizer
 Tract Mirror	couples-with	Three.js
 Tract Mirror	connects-to	Boundary-Crossing Instruments
 Tract Mirror	connects-to	Tract Mirror — build plan — JUCE VST
+Floquet Time-Modulated Loops	exemplifies	Objects to Think With
 Floquet Time-Modulated Loops	deepens	DSP in Looping Dimensions
 Floquet Time-Modulated Loops	couples-with	2D Torus Wavetable Synthesizer
 Floquet Time-Modulated Loops	connects-to	Three Kinds of Warp
@@ -1360,11 +1370,13 @@ Floquet Time-Modulated Loops	connects-to	Bessel Functions in Synthesis
 Floquet Time-Modulated Loops	member-of	Synthesis Topologies
 Floquet Time-Modulated Loops	spawned	Floquet Time-Modulated Loops — Context
 Floquet Time-Modulated Loops	connects-to	FM Synthesis
+Bayesian Granular Synthesizer	exemplifies	Objects to Think With
 Bayesian Granular Synthesizer	connects-to	Neural Granular Synthesis
 Bayesian Granular Synthesizer	couples-with	Phase Reduction
 Bayesian Granular Synthesizer	connects-to	Frequency-Time Duality
 Bayesian Granular Synthesizer	connects-to	Loudon Live
 Bayesian Granular Synthesizer	member-of	Synthesis Topologies
+Portamento and Physical Pitch Modeling	exemplifies	Objects to Think With
 Portamento and Physical Pitch Modeling	deepens	Frequency-Time Duality
 Portamento and Physical Pitch Modeling	couples-with	Kuramoto Coupling
 Portamento and Physical Pitch Modeling	connects-to	Biomechanical Synthesis
@@ -1451,12 +1463,14 @@ Project Stewardship System	couples-with	The Scroll
 Project Stewardship System	connects-to	SCHEMA — Reference
 Project Stewardship System	spawned	Project Stewardship System — Context
 Project Stewardship System	connects-to	VST Template
+Frequency-Time Duality	exemplifies	Objects to Think With
 Frequency-Time Duality	mirrors	Hyperdimensional Prism
 Frequency-Time Duality	connects-to	Action Potential Oscillator
 Frequency-Time Duality	connects-to	Wavetable Oscillator
 Frequency-Time Duality	connects-to	Bessel Functions in Synthesis
 Frequency-Time Duality	connects-to	Loudon Live
 Frequency-Time Duality	enables	Boundary-Crossing Instruments
+Waveguide Synthesizer	exemplifies	Objects to Think With
 Waveguide Synthesizer	connects-to	The Shop
 Waveguide Synthesizer	couples-with	Three.js
 Waveguide Synthesizer	connects-to	Tone.js
@@ -1474,6 +1488,7 @@ Action Potential Oscillator	connects-to	Compressor Design
 Action Potential Oscillator	connects-to	Piano String Inharmonicity
 Action Potential Oscillator	enables	Neural Granular Synthesis — spec — control-vocabulary-math
 Action Potential Oscillator	spawned	Action Potential Oscillator — Context
+Neural Granular Synthesis	exemplifies	Objects to Think With
 Neural Granular Synthesis	deepens	Granular Synthesis
 Neural Granular Synthesis	connects-to	Harmonicity and Inharmonicity
 Neural Granular Synthesis	couples-with	Kuramoto Coupling
@@ -1485,6 +1500,7 @@ Wavetable Scanner	mirrors	2D Torus Wavetable Synthesizer
 Wavetable Scanner	mirrors	Waveguide Synthesizer
 Wavetable Scanner	exemplifies	Progressive Staging
 Wavetable Scanner	connects-to	Generative Wavetable Libraries
+Quantum Synthesizer	exemplifies	Objects to Think With
 Quantum Synthesizer	deepens	Spinoza Conatus
 Quantum Synthesizer	mirrors	Boundary-Crossing Instruments
 Quantum Synthesizer	deepens	Harmonicity and Inharmonicity
@@ -1506,6 +1522,7 @@ Generative Audio Devices	mirrors	Preset Oracle
 Generative Audio Devices	deepens	Self-Describing Knowledge Module
 Generative Audio Devices	enables	Signal-Rate CV Architecture
 Generative Audio Devices	spawned	Synth Templates
+Crystal Synthesizer	exemplifies	Objects to Think With
 Crystal Synthesizer	deepens	Wallpaper Groups
 Crystal Synthesizer	mirrors	Quantum Synthesizer
 Crystal Synthesizer	emerged-from	Dispersion
@@ -1516,6 +1533,7 @@ Crystal Synthesizer	exemplifies	Hyperdimensional Prism
 Crystal Synthesizer	exemplifies	Biomechanical Synthesis
 Crystal Synthesizer	spawned	Crystal Synthesizer — Context
 Crystal Synthesizer	deepens	Harmonicity and Inharmonicity
+Retrospective Delay	exemplifies	Objects to Think With
 Retrospective Delay	connects-to	Semantic Delay
 Retrospective Delay	emerged-from	Dub Lineage
 Retrospective Delay	deepens	Frequency-Time Duality
@@ -1634,7 +1652,7 @@ Ableton Session Writer	connects-to	Generative Preset Development
 Ableton Session Writer	mirrors	VCV Patch Generator
 Stable Audio Open	connects-to	Maker
 Stable Audio Open	member-of	The Shop
-Stable Audio Open	spawned	Kuramoto Coupling
+Stable Audio Open	connects-to	Kuramoto Coupling
 Stable Audio Open	connects-to	Kokoro
 Stable Audio Open	enables	Loudon Live
 Stable Audio Open	connects-to	Whisper
@@ -1645,6 +1663,14 @@ p5.js	connects-to	Kuramoto Coupling
 p5.js	connects-to	Flocking
 p5.js	enables	Playful Interface Design
 p5.js	connects-to	Observable Plot
+Drawn SVG	connects-to	Maker
+Drawn SVG	member-of	The Shop
+Drawn SVG	connects-to	Drafting Table Design System
+Drawn SVG	couples-with	FLUX (Hugging Face)
+Drawn SVG	connects-to	ComfyUI
+Drawn SVG	connects-to	Observable Plot
+Drawn SVG	connects-to	LaTeX
+Drawn SVG	grew-from	The Shop — sketch — the hand's pages
 RunPod GPU Backend	enables	The Shop
 RunPod GPU Backend	couples-with	Maker
 RunPod GPU Backend	connects-to	ComfyUI
@@ -1670,6 +1696,12 @@ Frame Designer	connects-to	The Commons
 Frame Designer	connects-to	Block It in Blender, Ink It in genAI
 Frame Designer	exemplifies	Steer the Generator
 Frame Designer	connects-to	Remnants in Depth
+Sound from Code	connects-to	Maker
+Sound from Code	member-of	The Shop
+Sound from Code	couples-with	Stable Audio Open
+Sound from Code	connects-to	Kokoro
+Sound from Code	connects-to	Web Audio Worklet
+Sound from Code	connects-to	Pauline Oliveros
 VCV Patch Generator	connects-to	Maker
 VCV Patch Generator	member-of	The Shop
 VCV Patch Generator	connects-to	Generative Audio Devices
@@ -1740,6 +1772,16 @@ Three.js	connects-to	Shimmer Cloud
 Matplotlib	connects-to	Maker
 Matplotlib	member-of	The Shop
 Matplotlib	contrasts-with	Plotly
+Rich-face Kit	member-of	The Shop
+Rich-face Kit	connects-to	Maker
+Rich-face Kit	connects-to	Enrichment
+Rich-face Kit	connects-to	Web Audio Worklet
+Rich-face Kit	connects-to	Tone.js
+Rich-face Kit	connects-to	p5.js
+Rich-face Kit	connects-to	D3.js
+Rich-face Kit	connects-to	Observable Plot
+Rich-face Kit	connects-to	Three.js
+Rich-face Kit	connects-to	The Scroll
 RNBO codebox~ smith	connects-to	Maker
 RNBO codebox~ smith	member-of	The Shop
 RNBO codebox~ smith	enables	ffmpeg
@@ -2197,6 +2239,7 @@ Oblique Portrait	mirrors	Embeddings as Relational Meaning
 Oblique Portrait	contradicts	Excellent Adventure
 Oblique Portrait	member-of	Modes of Collaboration
 Oblique Portrait	connects-to	Reflective Practice
+Oblique Portrait	spawned	Oblique Portrait — Context
 Dialectic	couples-with	Oblique Portrait
 Dialectic	deepens	Hilaritas Generator
 Dialectic	enables	Palace Philosophies
