@@ -276,7 +276,7 @@ function stopSound() {
 }
 function soundChanged() { document.querySelectorAll('button.go').forEach((b) => { b.textContent = src ? '■ stop' : b.dataset.label; }); }
 function fit(c) {
-  const d = window.devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
+  const d = window.devicePixelRatio || 1, w = c.clientWidth, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height')));
   if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
   const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h };
 }

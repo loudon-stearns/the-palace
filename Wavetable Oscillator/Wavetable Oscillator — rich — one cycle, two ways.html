@@ -338,7 +338,7 @@ function changed() { const was = playing; stopSound(); clearTimeout(pend); pend 
 
 // ---- the picture ----
 function fit(c) {
-  const d = devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
+  const d = devicePixelRatio || 1, w = c.clientWidth, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height')));
   if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
   const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h };
 }

@@ -233,7 +233,7 @@ function showVals() { $('eps_v').textContent = (+$('eps').value).toFixed(3); $('
 function setPreset(pr) { cur = pr.id; const p = pr.p; $('eps').value = p.eps; $('epsRamp').checked = p.epsRamp; $('gR').value = p.gRatio; $('gC').value = p.gCents;
   $('D').value = p.lenDepth; $('rL').value = p.lenRatio; $('lenRamp').checked = p.lenRamp; $('seed').value = p.seed; $('pluck').checked = p.pluck;
   $('idea').textContent = pr.idea; document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === pr.id)); showVals(); }
-function sizeCanvas(c) { const r = window.devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height'); c.width = w * r; c.height = h * r; const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return [g, w, h]; }
+function sizeCanvas(c) { const r = window.devicePixelRatio || 1, w = c.clientWidth, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height'))); c.width = w * r; c.height = h * r; const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return [g, w, h]; }
 const FMAX = 2400;
 function rulers(g, w, h, p, vertical) { // harmonics amber, length ladder cyan
   const X = f => f / FMAX * (vertical ? h : w);

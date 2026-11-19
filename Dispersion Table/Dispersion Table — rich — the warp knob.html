@@ -433,7 +433,7 @@ function stopSound() {
 function nowSample() { if (!src) return 0; const n = Math.floor((actx.currentTime - src.t0) * SR); return src.loop ? n % src.len : Math.min(n, src.len - 1); }
 function soundChanged() { document.querySelectorAll('button.go').forEach((b) => { b.textContent = src ? '■ stop' : b.dataset.label; }); }
 function fit(c) {
-  const d = window.devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute('height');
+  const d = window.devicePixelRatio || 1, w = c.clientWidth, h = +(c.dataset.cssH || (c.dataset.cssH = c.getAttribute('height')));
   if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
   const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h };
 }
