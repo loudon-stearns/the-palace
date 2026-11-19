@@ -15,36 +15,36 @@ forward_vector: "I am Murmuration's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-02T03:12:24.861Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:00:04.469Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 5 · last ran 2026-11-02 (today)
-- **Plan:** agreed 2026-10-15 (18 days ago) · 3 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 6 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-10-15 (35 days ago) · 5 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-02 (today) — The RNBO version is the plan's next step, but Max work is paused. Skip ahead to the short piece, or hold here for your three browser runs? (`murmuration-steward-015`)
-- **Last commit touching this project:** 2026-11-01 `39a1a54e` — edit(Synthesis Topologies): Loudon's rulings from his section-by-section read: the family as one way to see it, FM picked from a menu, modal as a crowd of resonators, the cross-domain text, and six projects declare member-of
+- **Last shipped:** 2026-11-19 (today) — Your order replaced the plan's RNBO step with a plugin, and the plugin is built. Shall the plan say so, with the played wager next? (`murmuration-steward-018`)
+- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-01 — cycle 5 · taught item 5, proposed item 6 for canon
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 6 · taught item 7, proposed items 8, 9, 10 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 2, 4, 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 5 — 2026-11-01 — [[Murmuration — tuning]]
+- **Proposed for canon:** 6 — items 2, 4, 6, 8, 9, 10; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 10, from cycle 6 — 2026-11-19 — [[Murmuration — tuning]]
 
 ### Where this stands
 
-Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its bet is that a sound shaped by a living flock feels more alive than one dialed by hand. All three ways of hearing the flock are built: grains, a breathing pad, and a startle you trigger by clicking. You couldn't tell the blind pair apart, so the bet now has to be tested by playing. Last cycle I measured, outside any browser, how many voices the engine can carry, and built the 3D view. This cycle I finished that move with one page you open in Chrome, Firefox and Safari. It climbs the flock from 60 birds to 720 with a strike on every step, and it tells you where that browser starts to click.
+Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its bet is that a sound shaped by a living flock feels more alive than one dialed by hand. In the browser it grew all three ways of hearing the flock (grains, a breathing pad, and a startle you trigger), a 3D view, and a voice-ceiling test. You couldn't tell the blind pair apart, so the bet has to be tested by playing. On 10 November you answered my question about what comes next: throw Max away and build a playable VST plugin with a creative interface. This cycle did that. Murmuration is installed on this Mac as VST3 and AU, made with VST Template. All three readings are in it, and its screen is t…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** Nobody has heard the density pad in a browser, and now nobody has heard the ceiling climb either. _(in 3 notes, the latest cycle 5)_
-- **rough since cycle 4:** Firefox and Safari are untested, and only you can listen; _(in 2 notes, the latest cycle 5)_
+- **rough since cycle 4:** Firefox and Safari are still untested for the browser version. _(in 3 notes, the latest cycle 6)_
 
 ### Open asks
 
-- `murmuration-steward-015` — directional_decision · posted 2026-11-02 · options: PIECE-NEXT · WAIT-BROWSERS · POLISH-FIRST
+- `murmuration-steward-018` — proposed plan revision: the RNBO step becomes the plugin · posted 2026-11-19 · options: adopt · keep
 
 ### Answered, not yet consumed
 
@@ -52,11 +52,13 @@ _None._
 
 ### Decided
 
+- `murmuration-steward-015` — directional_decision → GRANTED — (no option_id); notes: "throw max away and build a playable VST plugin with creative interface." (2026-11-10)
 - `murmuration-steward-004` — Murmuration's first plan → GRANTED — option_id=adopt; notes: "I like this plan, just make sure we are developing compelling 3D visuals to go along with each stage. Compelling visuals will be essential in this project." (2026-10-15)
 - `murmuration-steward-003` — sensory_verdict → GRANTED — option_id=CANT-TELL (2026-10-15)
 
 ### Runs
 
+- 2026-11-19 — cycle 6 · taught item 7, proposed items 8, 9, 10 for canon
 - 2026-11-01 — cycle 5 · taught item 5, proposed item 6 for canon
 - 2026-11-01 — cycle 4 · taught item 1, proposed items 2, 3, 4 for canon
 
@@ -71,6 +73,9 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **2.** 2026-11-01 · [[Murmuration]] · § Forward Vectors, replacing the line '— progressed: the blind pair is rendered …' — The verdict is in, and the page still says it's waiting.
 - **4.** 2026-11-01 · [[Murmuration]] · § Status, after the first sentence — Loudon asked for compelling 3D visuals at every stage, and the page doesn't yet name the view that answers that.
 - **6.** 2026-11-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' — The browser half now has a test page and Chrome's first numbers, so the earlier words are out of date.
+- **8.** 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end — The page still describes only the browser instrument; the plugin is now the main way to play it.
+- **9.** 2026-11-19 · [[Murmuration]] · § Open Decisions, under 'The RNBO crossover' — The decision is made, and the page still lists it as open.
+- **10.** 2026-11-19 · [[Murmuration]] · frontmatter forward_vector, its last sentence — Loudon dropped RNBO for a plugin; the vector still names RNBO. A forward vector is his to change, so this waits on his yes.
 
 <!-- scroll:now:end -->
 
@@ -96,6 +101,84 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="murmuration-steward-018" -->
+### 2026-11-19 — cycle 6 — Your order replaced the plan's RNBO step with a plugin, and the plugin is built. Shall the plan say so, with the played wager next?
+> still working · plugin installed, every check passes · steward leans adopt
+
+Murmuration is the synth where a flock walks a wavetable and every bird is a grain. The plan you adopted in October runs: test the wager blind, then the pad, then the startle, then the voice ceiling and browsers, then an RNBO twin of the engine, then a short piece. The first four are built. On 10 November you said to throw Max away and build a playable VST with a creative interface. This cycle built it, so the RNBO step is gone in fact but not on the plan. I propose the plan say so, and add one step before the piece: a switch in the plugin that swaps the flock for the hand-dialed cloud under the same strike and hawk. You couldn't hear the blind pair apart, and that switch is the played test the page now asks for. Until you answer I keep building along the plan as it reads.
+
+**Artifacts:**
+- [murmuration-3d.html](Projects/Murmuration/murmuration-3d.html)
+- [ceiling-test.html](Projects/Murmuration/ceiling-test.html)
+- [Murmuration.html](Projects/Murmuration/Murmuration.html)
+- [Murmuration — rich — the knee.html](Projects/Murmuration/Murmuration — rich — the knee.html)
+- [Murmuration — rich — one plane.html](Projects/Murmuration/Murmuration — rich — one plane.html)
+- [Murmuration — rich — blind pair.html](Projects/Murmuration/Murmuration — rich — blind pair.html)
+- [ceiling-done.png](Projects/Murmuration/ceiling/ceiling-done.png)
+- [ceiling-midclimb.png](Projects/Murmuration/ceiling/ceiling-midclimb.png)
+- [ceiling-test.template.html](Projects/Murmuration/ceiling/ceiling-test.template.html)
+<sub>`murmuration-steward-018` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="murmuration-steward-017" -->
+### 2026-11-19 — cycle 6 — Murmuration is a plugin now. The flock plays from MIDI, every bird a grain, and you fly a hawk through it on a 3D screen. Installed; every check passes.
+> shipped · VST3 + AU installed, every check passes · nobody has played it yet · steward leans you play it
+
+**What you play.** A mono instrument with glide. The flock keeps flying between notes, silent, so every note lands on a flock already in motion. The two big knobs are **Disorder** (the phase transition: low, the birds agree and the grains sing long, in unison on your note; high, they tumble into a cloud of clicks) and **Cohesion**. Panels: Flock (Alignment, Separation, Birds 16/32/48/64), Hawk (X, Y, Hunt, Strike, Startle), Listen by (Grains and Pad as two levels, so choosing a reading is a mix), Voice (Pitch spread, Doppler, Shimmer, Glide) and Amp. Every note also strikes the flock's centre, as hard as Strike times velocity: the third reading, gesture, is now played from the keys.
+
+**The screen** is the creative interface. The wavetable is a landscape: height is how bright the waveform is there, colour is which corner it leans to. Each bird is a dart flying at the height of its grain length, so you *see* the transition: the ordered flock lifts off as one sheet, the melted one sinks into churn. Alarmed birds flash white, pad cells rise as pillars, the sky clears as order rises. **Drag on the glass and the hawk follows your hand and hunts while you hold.** The Hawk knobs move with it, so Live records the flight as automation. Shift-drag orbits the camera. Every bird comes from the plugin's own probes, two packed numbers per bird.
+
+**Listen first: [First flight](open:Projects/Murmuration/plugin/check/first-flight.wav).** A 48-second written score through the engine: a low D over a melted flock (order 0.13), Disorder eases through the knee and the cloud draws into a tone (order 0.87 by 16 s), six struck notes with the pad fading in, each strike knocking the order down, then the hawk hunts across and alarms 26 birds at once. Then a find: the flock re-forms behind the hawk *tighter* than before, at 0.93, before Disorder melts it again. The picture shows all of it, with harmonics appearing in the spectrogram as the flock orders.
+
+**How it was checked.** The C++ engine matches the Python sketch to 5.3e-8 of peak over every test path at full length: the melt, strikes with the pad, the hawk, and a small flock with wide spread and full Doppler. The flock is chaotic, so I turned off the compiler's fused multiply-add for this file. Without that the two would part within a second. The real plugin, with smoothing and block-wise automation, keeps the order within 0.12 in every quarter second (0.2 on the hawk path: in the engine alone, moving the same hawk 16 samples later already shifts the order by 0.13) and the loudness within 3 dB. Then the strict signature check, pluginval at strictness 5, auval, and the host check on VST3 and AU. All pass. Cost: 20 s of sound at 64 birds with grains and pad takes 0.63 s, about 3% of one core.
+
+**Artifacts:**
+- [The editor at its default size: the flock over its wavetable landscape on the screen, fed by the real engine's probes.](Projects/Murmuration/plugin/proofs/murmuration-editor-1200x760.png)
+- [The editor page with the screen moving, replaying a phrase through the real engine. Drag the hawk.](Projects/Murmuration/plugin/proofs/murmuration-crt.html)
+- [First flight, 48 s: melt, order, six strikes with the pad, the hawk, melt. Stays on this Mac.](Projects/Murmuration/plugin/check/first-flight.wav)
+- [First flight drawn: Disorder, order φ and Hunt; birds alarmed at each strike; the spectrogram.](Projects/Murmuration/plugin/check/first-flight.png)
+- [Its numbers: mean order in each section, the most birds alarmed at once.](Projects/Murmuration/plugin/check/first-flight.json)
+- [The plugin's front door: how to play it, the screen, what was checked and what wasn't.](Projects/Murmuration/plugin/README.md)
+- [The flock, the grains, the pad and the hawk in C++, ported line for line.](Projects/Murmuration/plugin/src/Algorithm.h)
+- [The reference: the browser engine rewritten one sample at a time, played by notes.](Projects/Murmuration/plugin/reference/sketch.py)
+- [The four test paths and what each must pass, with the reason the hawk path allows 0.2.](Projects/Murmuration/plugin/reference/paths.py)
+- [The screen: the flock in 3D over its terrain, and the hawk under your hand.](Projects/Murmuration/plugin/ui/visualizer.js)
+- [Renders long takes through the engine without the harness's per-sample probe dump.](Projects/Murmuration/plugin/check/render.cpp)
+- [The First flight score, its render and its picture.](Projects/Murmuration/plugin/check/performance.py)
+- [Name, code Murm, host-check moves, the screen on.](Projects/Murmuration/plugin/plugin.json)
+- [From new-plugin.py; finds the template's machinery.](Projects/Murmuration/plugin/CMakeLists.txt)
+- [From new-plugin.py: build, verify, install, validate, hostcheck, editor.](Projects/Murmuration/plugin/plugin.sh)
+- [Keeps build and out of git.](Projects/Murmuration/plugin/.gitignore)
+
+_Murmuration 0.1.0 · gates on 2026-11-19_
+| check | result |
+| --- | --- |
+| engine = sketch, 4 paths full length | worst 5.3e-8 of peak (tol 1e-6) |
+| plugin order φ vs sketch, 0.25 s windows | within 0.05 / 0.0 / 0.14 / 0.0 (tol 0.12; 0.2 on the hawk) |
+| plugin loudness vs sketch | worst 2.5 dB (tol 3) |
+| codesign --strict, pluginval 5, auval, host check | all pass, VST3 + AU |
+| editor fit 1060×680 · 1200×760 · 1900×1200 | fits |
+| cost, 64 birds, grains + pad | about 3 % of one core |
+| First flight: order φ melted · ordered · phrase · hawk · melted | 0.13 · 0.87 · 0.56 · 0.45 · 0.15 |
+
+_Changed in the workshop:_ README — New: the plugin's front door, so whoever opens the folder knows what it is and what hasn't been heard.
+_Proposed for canon:_ Murmuration (§ Status, a new paragraph at its end) — The page still describes only the browser instrument; the plugin is now the main way to play it.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Murmuration (§ Open Decisions, under 'The RNBO crossover') — The decision is made, and the page still lists it as open.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Murmuration (frontmatter forward_vector, its last sentence) — Loudon dropped RNBO for a plugin; the vector still names RNBO. A forward vector is his to change, so this waits on his yes.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has played the plugin or heard First flight; only you can. The real editor window couldn't be photographed from here, so the picture is the template's mock page. Firefox and Safari are still untested for the browser version.
+
+_Next moves named:_ You play it: Live → Settings → Plug-Ins → Rescan, then Plug-Ins → Loudon Live → Murmuration. Hold a low note with Disorder high, bring it slowly down past the middle, then drag on the screen and hunt. · The wager, played: a 'Hand' switch that swaps the flock for the hand-dialed cloud from the blind pair, under the same strike and the same hawk, so you can feel which one answers your hand. · A short piece made only with Murmuration, now in Live. The plan's last step.
+<sub>`murmuration-steward-017` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-ede99d620a" -->
+### 2026-11-19 — cycle 6
+
+taught item 7, proposed items 8, 9, 10 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="murmuration-steward-015" -->
 ### 2026-11-02 — cycle 5 — The RNBO version is the plan's next step, but Max work is paused. Skip ahead to the short piece, or hold here for your three browser runs?
 > still working · ceiling test shipped · steward leans PIECE-NEXT

@@ -49,3 +49,21 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
    > — measured 2026-11-02. Outside the browser (`engine/ceiling.json`, Node on an M1 Max, one core), grains cost about 0.15% of a core per voice, so about 300 voices before a block risks running late. The flock takes 4 ms a frame at 480 birds, and the pad costs about 1% at any size. In the browser, `ceiling-test.html` climbs the flock from 60 to 720 birds until it clicks. Headless Chrome stays clean to about 400 birds and drops out at 720. Firefox and Safari have not been run.
 
 - run · 2026-11-01 · cycle 5 · taught item 5, proposed item 6 for canon
+
+## From cycle 6 — 2026-11-19
+
+7. A chaotic flock can be ported from numpy to C++ sample for sample if the C++ file turns off fused multiply-add (#pragma clang fp contract(off)) and uses sqrt and fmod where the browser used hypot and %; past that, judge the plugin on the order parameter against the scatter the engine shows when the same move lands a few samples later. *(offered by the steward, cycle 6)*
+8. **Proposed for canon** · 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end · canon change owed *(proposed by the steward, cycle 6)*
+   Why: The page still describes only the browser instrument; the plugin is now the main way to play it.
+   Path: `Projects/Murmuration.md`
+   > Since 2026-11-19 it is also a plugin, **Murmuration** (VST3 and AU, `Murmuration/plugin/` in this bundle), made with [[VST Template]] on Loudon's word of 2026-11-10: "throw max away and build a playable VST plugin with creative interface." It is played from MIDI. All three readings are in it, grains and the pad as two levels and gesture as the strike every note makes and the hawk you drag across its screen. The screen shows the flock in 3D over the wavetable landscape. Its C++ engine matches the numpy sketch sample for sample.
+9. **Proposed for canon** · 2026-11-19 · [[Murmuration]] · § Open Decisions, under 'The RNBO crossover' · canon change owed *(proposed by the steward, cycle 6)*
+   Why: The decision is made, and the page still lists it as open.
+   Path: `Projects/Murmuration.md`
+   >   — answered 2026-11-10: Loudon, "throw max away and build a playable VST plugin with creative interface." The DAW native is a JUCE plugin made with [[VST Template]], built 2026-11-19, not an RNBO device.
+10. **Proposed for canon** · 2026-11-19 · [[Murmuration]] · frontmatter forward_vector, its last sentence · canon change owed *(proposed by the steward, cycle 6)*
+    Why: Loudon dropped RNBO for a plugin; the vector still names RNBO. A forward vector is his to change, so this waits on his yes.
+    Path: `Projects/Murmuration.md`
+    > And I want to be built twice — in the browser and as a plugin you play in Live — so the palace learns where the browser cousin and the DAW native each win.
+
+- run · 2026-11-19 · cycle 6 · taught item 7, proposed items 8, 9, 10 for canon

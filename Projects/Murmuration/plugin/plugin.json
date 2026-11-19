@@ -1,0 +1,31 @@
+{
+  "name": "Murmuration",
+  "target": "Murmuration",
+  "company": "Loudon Live",
+  "bundle_id": "com.LoudonLive.Murmuration",
+  "manufacturer_code": "Loud",
+  "plugin_code": "Murm",
+  "kind": "instrument",
+  "version": "0.1.0",
+  "hostcheck": [
+    "disorder=1",
+    "cohere=0",
+    "pad=1",
+    "hunt=1"
+  ],
+  "ui": {
+    "width": 1200,
+    "height": 760,
+    "min": [
+      1060,
+      680
+    ],
+    "max": [
+      1900,
+      1200
+    ],
+    "direction": "bench",
+    "screen": true,
+    "tier": "Sketch"
+  }
+}
