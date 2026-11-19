@@ -250,13 +250,14 @@ const MurmurationSky = (() => {
     g.font = `${fs}px "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace`;
     g.textBaseline = "top";
     const state = !haveFlock ? "waiting for the flock" : phiS > 0.7 ? "ordered · a tone" : phiS > 0.3 ? "at the knee" : "melted · a cloud";
-    g.fillStyle = "rgba(200,255,225,.9)"; g.fillText(`order φ ${phiS.toFixed(2)}  ${state}`, pad8, pad8);
+    const who = (params.hand ?? 0) > 0.5 ? "HAND · dialed cloud  " : "";
+    g.fillStyle = "rgba(200,255,225,.9)"; g.fillText(`${who}order φ ${phiS.toFixed(2)}  ${state}`, pad8, pad8);
     const gw = Math.min(180, VW * 0.3), gy = pad8 + fs + 6;
     g.strokeStyle = "rgba(200,255,225,.35)"; g.lineWidth = 1; g.strokeRect(pad8 + 0.5, gy + 0.5, gw, 6);
     g.fillStyle = "rgba(124,255,178,.85)"; g.fillRect(pad8 + 1, gy + 1, Math.max(0, Math.min(1, phiS)) * (gw - 1), 5);
     g.fillStyle = "rgba(200,255,225,.45)"; g.fillText("cloud", pad8, gy + 10); const tw = g.measureText("tone").width; g.fillText("tone", pad8 + gw - tw, gy + 10);
     const m = Math.round(69 + 12 * Math.log2((now.base || 110) / 440)), nn = NOTE[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
-    const right = `${nn}${now.env > 0.01 ? " ●" : ""}  ·  ${now.n || "—"} birds`;
+    const right = `${nn}${now.env > 0.01 ? " ●" : ""}  ·  ${now.n || "—"} ${(params.hand ?? 0) > 0.5 ? "voices" : "birds"}`;
     g.fillStyle = "rgba(200,255,225,.75)"; g.fillText(right, VW - pad8 - g.measureText(right).width, pad8);
     const hint = drag && !drag.orbit ? "hunting" : "drag: the hawk · shift-drag: orbit";
     g.fillStyle = "rgba(200,255,225,.4)"; g.textBaseline = "bottom"; g.fillText(hint, VW - pad8 - g.measureText(hint).width, VH - pad8);

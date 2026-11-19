@@ -18,9 +18,9 @@ HERE = Path(__file__).resolve().parent
 EXE = sys.argv[1] if len(sys.argv) > 1 else "/tmp/murm-render"
 SR, SECS = 44100, 48.0
 IDS = ["disorder", "cohere", "align", "separate", "birds", "hawk_x", "hawk_y", "hunt", "strike", "startle",
-       "grains", "pad", "spread", "doppler", "shimmer", "glide", "attack", "release", "level"]
+       "grains", "pad", "spread", "doppler", "shimmer", "glide", "attack", "release", "level", "hand"]
 DEF = dict(disorder=0.4, cohere=1.0, align=1.0, separate=1.5, birds=3, hawk_x=0.5, hawk_y=0.5, hunt=0.0, strike=0.6,
-           startle=1, grains=1.0, pad=0.0, spread=12.0, doppler=0.5, shimmer=0.55, glide=0.08, attack=0.6, release=3.0, level=-3.0)
+           startle=1, grains=1.0, pad=0.0, spread=12.0, doppler=0.5, shimmer=0.55, glide=0.08, attack=0.6, release=3.0, level=-3.0, hand=0)
 
 n = int(SR * SECS); t = np.arange(n) / SR
 v = {k: np.full(n, float(x)) for k, x in DEF.items()}

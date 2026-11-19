@@ -11,7 +11,8 @@
     "disorder=1",
     "cohere=0",
     "pad=1",
-    "hunt=1"
+    "hunt=1",
+    "hand=1"
   ],
   "ui": {
     "width": 1200,

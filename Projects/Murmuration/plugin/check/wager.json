@@ -1,0 +1,141 @@
+{
+ "flock": {
+  "strikes": [
+   {
+    "at": 12.0,
+    "before": 0.955,
+    "lowest": 0.302,
+    "dip": 0.653,
+    "back_in_s": NaN,
+    "alarmed": 27
+   },
+   {
+    "at": 16.0,
+    "before": 0.558,
+    "lowest": 0.094,
+    "dip": 0.464,
+    "back_in_s": NaN,
+    "alarmed": 26
+   },
+   {
+    "at": 20.0,
+    "before": 0.351,
+    "lowest": 0.074,
+    "dip": 0.277,
+    "back_in_s": 1.97,
+    "alarmed": 38
+   },
+   {
+    "at": 24.0,
+    "before": 0.64,
+    "lowest": 0.007,
+    "dip": 0.633,
+    "back_in_s": NaN,
+    "alarmed": 33
+   },
+   {
+    "at": 28.0,
+    "before": 0.559,
+    "lowest": 0.008,
+    "dip": 0.551,
+    "back_in_s": NaN,
+    "alarmed": 53
+   },
+   {
+    "at": 32.0,
+    "before": 0.381,
+    "lowest": 0.009,
+    "dip": 0.372,
+    "back_in_s": 2.58,
+    "alarmed": 59
+   }
+  ],
+  "spread_of_answers": {
+   "dip_sd": 0.136,
+   "back_sd_s": 0.31,
+   "alarmed_range": [
+    26,
+    59
+   ]
+  },
+  "hawk": {
+   "mean_phi": 0.523,
+   "max_alarmed": 39
+  },
+  "knee": {
+   "melts_below_half_at_s": 47.77,
+   "orders_above_half_at_s": null
+  },
+  "phi_after_return": 0.303
+ },
+ "hand": {
+  "strikes": [
+   {
+    "at": 12.0,
+    "before": 0.914,
+    "lowest": 0.215,
+    "dip": 0.699,
+    "back_in_s": 0.25,
+    "alarmed": 10
+   },
+   {
+    "at": 16.0,
+    "before": 0.922,
+    "lowest": 0.207,
+    "dip": 0.715,
+    "back_in_s": 0.25,
+    "alarmed": 7
+   },
+   {
+    "at": 20.0,
+    "before": 0.936,
+    "lowest": 0.157,
+    "dip": 0.779,
+    "back_in_s": 0.23,
+    "alarmed": 8
+   },
+   {
+    "at": 24.0,
+    "before": 0.937,
+    "lowest": 0.154,
+    "dip": 0.783,
+    "back_in_s": 0.25,
+    "alarmed": 10
+   },
+   {
+    "at": 28.0,
+    "before": 0.947,
+    "lowest": 0.263,
+    "dip": 0.685,
+    "back_in_s": 0.25,
+    "alarmed": 7
+   },
+   {
+    "at": 32.0,
+    "before": 0.917,
+    "lowest": 0.18,
+    "dip": 0.737,
+    "back_in_s": 0.23,
+    "alarmed": 8
+   }
+  ],
+  "spread_of_answers": {
+   "dip_sd": 0.037,
+   "back_sd_s": 0.01,
+   "alarmed_range": [
+    7,
+    10
+   ]
+  },
+  "hawk": {
+   "mean_phi": 0.853,
+   "max_alarmed": 20
+  },
+  "knee": {
+   "melts_below_half_at_s": 46.17,
+   "orders_above_half_at_s": 51.98
+  },
+  "phi_after_return": 0.933
+ },
+ "level_match_gain_hand": 1.135
+}

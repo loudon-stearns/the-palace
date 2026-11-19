@@ -13,6 +13,7 @@ A mono instrument, last note priority, with glide. The flock runs between notes,
 - **Listen by.** Grains: each bird a grain voice reading the waveform under it. Pad: the flock's density over an 8 × 5 grid, each cell an octave pair at the pitch of the birds' local heading. They are two levels, so choosing a reading is a mix.
 - **Voice.** Pitch spread is how far a bird's pitch bends with its heading away from the flock's mean (12 = half an octave either way). Doppler adds pitch from each bird's speed toward or away from the centre. Shimmer is how much a grain re-phases at random when it restarts.
 - **Amp.** Attack, Release, Level.
+- **Hand** (in Flock) is the wager's control. On, the voices are fed by a cloud dialed by hand instead of the flock: what a good granular patch would do with the same knobs. Disorder sets how far each voice's heading strays, through the flock's own measured curve of order against Disorder, so a held setting sits where the flock would settle. Alignment sets how smooth each voice's wander is, Cohesion how far it strays from home; Separation does nothing. A strike widens the whole cloud's spread through its envelope, and the strike and the hawk push near voices away and swell them, but nothing passes between voices and nothing re-forms. The flock keeps flying underneath, so the switch is an A/B you can throw mid-phrase.
 
 ## The screen
 
@@ -22,13 +23,24 @@ The screen gets every bird from the probes, packed two to a bird so it stays exa
 
 ## What was checked (2026-11-19)
 
-- **Engine = sketch, sample for sample**, on all four paths at full length: worst 5.3e-8 of peak (tolerance 1e-6). The paths cover the melt, strikes with the pad, the hawk, and a small flock with wide spread and full Doppler. The flock is chaotic, so `#pragma clang fp contract(off)` keeps the C++ from fusing a multiply-add that numpy doesn't. Without that the two would part within a second.
+- **Engine = sketch, sample for sample**, on all five paths at full length: worst 5.3e-8 of peak (tolerance 1e-6). The paths cover the melt, strikes with the pad, the hawk, the Hand switch thrown and thrown back under strikes and the hawk (added 2026-11-19), and a small flock with wide spread and full Doppler. The flock is chaotic, so `#pragma clang fp contract(off)` keeps the C++ from fusing a multiply-add that numpy doesn't. Without that the two would part within a second.
 - **The real plugin**, with smoothing and automation once a 64-sample block, keeps the order φ within 0.12 in every quarter second (0.2 on the hawk path, see `reference/paths.py`: moving the hawk 16 samples later in the engine alone shifts φ by up to 0.13), and loudness within 3 dB.
 - `codesign --strict`, pluginval at strictness 5, auval, and the host check on VST3 and AU: all pass. The editor fits at 1060 × 680, 1200 × 760 and 1900 × 1200.
 
+## The wager, played (2026-11-19)
+
+`check/wager.py` plays one score twice through the engine, flock and Hand: six identical strikes on A2, 4 s apart, then the hawk, then Disorder up through the knee and back (`check/wager.png`, `check/wager.json`, the takes `check/wager-flock.wav`, `check/wager-hand.wav`, and both in one file, `check/wager-flock-then-hand.wav`). Times below are in the takes.
+
+- **The hand cloud answers every strike the same way.** Order drops to 0.15–0.26 and is back within 0.25 s, six times out of six (spread 0.01 s); 7–10 voices alarmed.
+- **The flock remembers.** The first strike knocks a settled flock from 0.96 to 0.30, and it hasn't come back when the next lands 4 s later, so the strikes pile up. The alarm runs through 26 to 59 birds, different every time.
+- **Under the hawk the flock re-forms while the hawk is still there**, to 0.9, and its alarm ends; the hand cloud's alarm lasts as long as the hawk is near.
+- **The knee has hysteresis in the flock only.** Going up, the flock melts 1.6 s after the cloud. Coming back, the cloud is ordered again by 41 s; the flock is still at 0.3 when the take ends.
+
+The blind pair copied the flock's statistics frame by frame and couldn't be told apart. Here the statistics are free to differ, and they do: the flock has a history, and the dialed cloud has none. Whether that history feels alive or just sluggish under the hand is the question only playing answers.
+
 ## What wasn't
 
-- **Nobody has played or heard it.** Every sound here is a render.
+- **Nobody has played or heard it.** Every sound here is a render, the wager takes included.
 - The real editor window wasn't photographed (`plugin.sh editor` gets no picture from this session). `proofs/` holds the mock page, which draws the same screen from a harness replay.
 - The flock's cost per block hasn't been measured inside a DAW. In the browser twin, 64 birds sat well under the ceiling.
 
@@ -36,5 +48,6 @@ The screen gets every bird from the probes, packed two to a bird so it stays exa
 
 - `reference/sketch.py` the reference, one sample at a time; `reference/paths.py` the four paths and their gates.
 - `src/Algorithm.h` the port. `ui/visualizer.js` the screen.
+- `check/wager.py` the wager, played (above).
 - `check/render.cpp` renders long takes through the engine without the harness's per-sample probe dump. `check/performance.py` writes *First flight*, a 48 s score: melt, order, six struck notes with the pad coming in, the hawk, melt again. Run it with `~/.venvs/palace-vital/bin/python3` (it needs matplotlib).
 - `proofs/murmuration-crt.html` the editor page with the screen replaying a phrase; `proofs/murmuration-editor-1200x760.png` its picture.

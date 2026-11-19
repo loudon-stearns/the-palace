@@ -21,7 +21,7 @@ namespace algo
 
     // ── 1. Parameters ──────────────────────────────────────────────────────────
     enum Param { Disorder, Cohere, Align, Separate, Birds, HawkX, HawkY, Hunt, Strike, Startle,
-                 Grains, Pad, Spread, Doppler, Shimmer, Glide, Attack, Release, Level, kNumParams };
+                 Grains, Pad, Spread, Doppler, Shimmer, Glide, Attack, Release, Level, Hand, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id          name            unit  min     max    default taper          smooth choices          auto   group        hero
@@ -44,6 +44,8 @@ namespace algo
         { "attack",   "Attack",       "s",  0.001,  5.0,   0.02,   Taper::Log,    0.0,  "",              true,  "Amp" },
         { "release",  "Release",      "s",  0.005,  10.0,  1.2,    Taper::Log,    0.0,  "",              true,  "Amp" },
         { "level",    "Level",        "dB", -60.0,  6.0,   -6.0,   Taper::Linear, 20.0, "",              true,  "Amp" },
+        // the wager's control: the voices fed by a cloud dialed by hand (sketch.py § HAND)
+        { "hand",     "Hand",         "",   0.0,    1.0,   0.0,    Taper::Toggle, 0.0,  "",              true,  "Flock" },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -85,6 +87,10 @@ namespace algo
     inline constexpr double kFSig2 = 2.0 * 80.0 * 80.0, kFSmooth = 0.85;
     inline constexpr double kTwoPi = 2.0 * M_PI;
     inline constexpr double kInf = std::numeric_limits<double>::infinity();
+    // the flock's settled order, mean speed and speed spread at Disorder 0, 0.1, ... 1 (sketch.py)
+    inline constexpr double kHandPhi[11] = { 0.965, 0.961, 0.949, 0.903, 0.840, 0.483, 0.358, 0.212, 0.145, 0.131, 0.131 };
+    inline constexpr double kHandSp[11]  = { 2.208, 2.170, 2.178, 2.025, 1.884, 1.602, 1.370, 1.140, 0.921, 0.767, 0.647 };
+    inline constexpr double kHandSd[11]  = { 0.453, 0.465, 0.473, 0.489, 0.487, 0.523, 0.495, 0.462, 0.402, 0.351, 0.302 };
 
     struct Mulberry
     {
@@ -122,7 +128,12 @@ namespace algo
         double sr = 44100.0, kgain = 0.0, kpad = 0.0;
         int period = 735, count = 0;
         std::array<double, kL> TL {}, TR {}, BL {}, BR {}, HN {};
-        Mulberry rng, grng;
+        Mulberry rng, grng, hrng;
+        // the hand-dialed cloud
+        std::array<double, kMax> hhx {}, hhy {}, hdx {}, hdy {}, ha {}, hX {}, hY {}, hVX {}, hVY {};
+        std::array<std::array<double, 4>, kMax> hz {};
+        std::array<int, kMax> hNb {};
+        double hH = 0.0, hzH = 0.0, hCx = 0.0, hCy = 0.0;
         // the flock
         int n = 0;
         std::array<double, kMax> x {}, y {}, vx {}, vy {}, al {}, mx {}, my {}, qv {};
@@ -186,6 +197,105 @@ namespace algo
                 my[(size_t) i] = vy[(size_t) i] / m;
             }
             ffirst = true;
+            seedHand();
+        }
+
+        // ── the hand-dialed cloud ──────────────────────────────────────────────
+        double gauss()
+        {
+            double uu = 0.0;
+            while (uu == 0.0) uu = hrng();
+            return std::sqrt (-2.0 * std::log (uu)) * std::cos (kTwoPi * hrng());
+        }
+
+        void seedHand()
+        {
+            hrng.a = 107u;
+            for (int i = 0; i < n; ++i)
+            {
+                const size_t k = (size_t) i;
+                hhx[k] = hrng() * kW;
+                hhy[k] = hrng() * kH;
+                for (int q2 = 0; q2 < 4; ++q2) hz[k][(size_t) q2] = gauss();
+            }
+            hH = hrng() * kTwoPi;
+            hzH = 0.0; hCx = 0.0; hCy = 0.0;
+            for (int i = 0; i < n; ++i)
+            {
+                const size_t k = (size_t) i;
+                hdx[k] = 0.0; hdy[k] = 0.0; ha[k] = 0.0;
+                hX[k] = hhx[k]; hY[k] = hhy[k];
+                hVX[k] = std::cos (hH); hVY[k] = std::sin (hH);
+                hNb[k] = 0;
+            }
+        }
+
+        void handFrame (const double* v, const double* prx, const double* pry, const double* prT, int np, bool st)
+        {
+            const double f = v[Disorder] * 10.0;
+            const int i0 = std::min (9, (int) std::floor (f));
+            const double fr = f - i0;
+            const double phiT = kHandPhi[i0] + fr * (kHandPhi[i0 + 1] - kHandPhi[i0]);
+            const double spm = kHandSp[i0] + fr * (kHandSp[i0 + 1] - kHandSp[i0]);
+            const double spsd = kHandSd[i0] + fr * (kHandSd[i0 + 1] - kHandSd[i0]);
+            const double sig = std::sqrt (-2.0 * std::log (phiT));
+            const double a = std::exp (-1.0 / (0.3 * (1.0 + v[Align]) * 60.0));
+            const double k = std::sqrt (1.0 - a * a);
+            const double R = 60.0 / (0.5 + v[Cohere]);
+            const double aH = std::exp (-1.0 / 120.0);
+            hzH = aH * hzH + std::sqrt (1.0 - aH * aH) * gauss();
+            hH = hH + 0.02 * hzH;
+            hCx = std::fmod (hCx + std::cos (hH) * spm + kW, kW);
+            hCy = std::fmod (hCy + std::sin (hH) * spm + kH, kH);
+            for (int i = 0; i < n; ++i)
+            {
+                const size_t ik = (size_t) i;
+                auto& z = hz[ik];
+                for (int q2 = 0; q2 < 4; ++q2) z[(size_t) q2] = a * z[(size_t) q2] + k * gauss();
+                const double bx = std::fmod (hhx[ik] + hCx + R * z[0] + 2.0 * kW, kW);
+                const double by = std::fmod (hhy[ik] + hCy + R * z[1] + 2.0 * kH, kH);
+                double tdx = 0.0, tdy = 0.0, see = 0.0;
+                for (int p = 0; p < np; ++p)
+                {
+                    double dx, dy;
+                    tor (prx[p], pry[p], bx, by, dx, dy);
+                    const double dd = std::sqrt (dx * dx + dy * dy) + 1e-6;
+                    if (dd < 200.0)
+                    {
+                        const double gg = prT[p] * (1.0 - dd / 200.0);
+                        tdx += 90.0 * gg * dx / dd; tdy += 90.0 * gg * dy / dd;
+                    }
+                    if (dd < kSeeR) see = std::max (see, std::min (1.0, 1.6 * prT[p] * (1.0 - dd / kSeeR)));
+                }
+                hdx[ik] += 0.15 * (tdx - hdx[ik]);
+                hdy[ik] += 0.15 * (tdy - hdy[ik]);
+                if (st)
+                {
+                    const double a0 = ha[ik];
+                    ha[ik] = see > a0 ? a0 + kRise * (see - a0) : a0 * kDecay;
+                }
+                else ha[ik] = 0.0;
+                const double al_ = ha[ik];
+                const double head = hH + (sig + 2.0 * sT + 1.5 * al_) * z[3];
+                const double sp = std::min (kMaxS, std::max (0.0, spm + spsd * z[2])) * (1.0 + 0.8 * al_);
+                hX[ik] = std::fmod (bx + hdx[ik] + 2.0 * kW, kW);
+                hY[ik] = std::fmod (by + hdy[ik] + 2.0 * kH, kH);
+                hVX[ik] = std::cos (head) * sp;
+                hVY[ik] = std::sin (head) * sp;
+            }
+            for (int i = 0; i < n; ++i)
+            {
+                int c = 0;
+                for (int j = 0; j < n; ++j)
+                {
+                    if (i == j) continue;
+                    double dx, dy;
+                    tor (hX[(size_t) i], hY[(size_t) i], hX[(size_t) j], hY[(size_t) j], dx, dy);
+                    const double d2 = dx * dx + dy * dy;
+                    if (d2 > 0 && d2 < kNR2) ++c;
+                }
+                hNb[(size_t) i] = c;
+            }
         }
 
         void reset (const double* v)
@@ -252,12 +362,15 @@ namespace algo
             const double d = v[Disorder];
             const double eta = 0.25 * d * d;
             const double wsep = v[Separate], wali = v[Align], wcoh = v[Cohere];
+            const bool hand = v[Hand] > 0.5;
             if (pending > 0.0)
             {
+                const double* CX = hand ? hX.data() : x.data();
+                const double* CY = hand ? hY.data() : y.data();
                 double cx = 0.0, sxx = 0.0, cy = 0.0, syy = 0.0;
                 for (int i = 0; i < n; ++i)
                 {
-                    const double ax = x[(size_t) i] / kW * kTwoPi, ay = y[(size_t) i] / kH * kTwoPi;
+                    const double ax = CX[i] / kW * kTwoPi, ay = CY[i] / kH * kTwoPi;
                     cx += std::cos (ax); sxx += std::sin (ax); cy += std::cos (ay); syy += std::sin (ay);
                 }
                 sx = std::fmod (std::atan2 (sxx, cx) / kTwoPi + 1.0, 1.0) * kW;
@@ -377,13 +490,21 @@ namespace algo
                 x[(size_t) i] = std::fmod (x[(size_t) i] + vx[(size_t) i] + kW, kW);
                 y[(size_t) i] = std::fmod (y[(size_t) i] + vy[(size_t) i] + kH, kH);
             }
+            handFrame (v, prx, pry, prT, np, st);
             if (sT > 0.0) sT = std::max (0.0, sT - 0.045);
+            // whichever is playing feeds the voices, the pad and the screen
+            const double* X = hand ? hX.data() : x.data();
+            const double* Y = hand ? hY.data() : y.data();
+            const double* VX = hand ? hVX.data() : vx.data();
+            const double* VY = hand ? hVY.data() : vy.data();
+            const double* AL = hand ? ha.data() : al.data();
+            const int* NB = hand ? hNb.data() : nb.data();
 
             double hx = 0.0, hy = 0.0;
             for (int i = 0; i < n; ++i)
             {
-                const double m = std::sqrt (vx[(size_t) i] * vx[(size_t) i] + vy[(size_t) i] * vy[(size_t) i]);
-                if (m > 0) { hx += vx[(size_t) i] / m; hy += vy[(size_t) i] / m; }
+                const double m = std::sqrt (VX[i] * VX[i] + VY[i] * VY[i]);
+                if (m > 0) { hx += VX[i] / m; hy += VY[i] / m; }
             }
             phi = std::sqrt (hx * hx + hy * hy) / n;
             hd = std::atan2 (hy, hx);
@@ -393,28 +514,28 @@ namespace algo
             for (int i = 0; i < n; ++i)
             {
                 const size_t k = (size_t) i;
-                double m = std::sqrt (vx[k] * vx[k] + vy[k] * vy[k]);
+                double m = std::sqrt (VX[k] * VX[k] + VY[k] * VY[k]);
                 if (m == 0.0) m = 1.0;
-                const double head = std::atan2 (vy[k], vx[k]);
+                const double head = std::atan2 (VY[k], VX[k]);
                 const double semis = spread * wrapPi (head - hd) / kTwoPi;
-                const double rdx = x[k] - kW * 0.5, rdy = y[k] - kH * 0.5;
+                const double rdx = X[k] - kW * 0.5, rdy = Y[k] - kH * 0.5;
                 const double rd = std::sqrt (rdx * rdx + rdy * rdy) + 1e-6;
-                const double vrad = (vx[k] * rdx + vy[k] * rdy) / rd;
+                const double vrad = (VX[k] * rdx + VY[k] * rdy) / rd;
                 ratio[k] = std::pow (2.0, semis / 12.0) * (1.0 - 0.024 * dop * vrad);
-                mx[k] = 0.93 * mx[k] + 0.07 * vx[k] / m;
-                my[k] = 0.93 * my[k] + 0.07 * vy[k] / m;
+                mx[k] = 0.93 * mx[k] + 0.07 * VX[k] / m;
+                my[k] = 0.93 * my[k] + 0.07 * VY[k] / m;
                 const double pers = std::min (1.0, std::sqrt (mx[k] * mx[k] + my[k] * my[k]));
                 const double qq = std::pow (pers, 6.0);
                 qv[k] = qq;
                 ghz[k] = 4.0 + (1.0 - qq) * 100.0;
-                gt[k] = (0.55 + 0.45 * std::min (1.0, nb[k] / 6.0)) * (1.0 + 1.5 * al[k]);
-                const double uu = x[k] / kW;
+                gt[k] = (0.55 + 0.45 * std::min (1.0, NB[k] / 6.0)) * (1.0 + 1.5 * AL[k]);
+                const double uu = X[k] / kW;
                 u[k] = uu;
-                vv[k] = y[k] / kH;
+                vv[k] = Y[k] / kH;
                 pl[k] = std::cos (uu * M_PI * 0.5);
                 pr[k] = std::sin (uu * M_PI * 0.5);
-                probes[kPA + i] = q (x[k] / kW, 4095.0) + 4096.0 * q (y[k] / kH, 4095.0);
-                probes[kPB + i] = q (qq, 255.0) + 256.0 * q (al[k], 255.0) + 65536.0 * q (head / kTwoPi + (head < 0 ? 1.0 : 0.0), 255.0);
+                probes[kPA + i] = q (X[k] / kW, 4095.0) + 4096.0 * q (Y[k] / kH, 4095.0);
+                probes[kPB + i] = q (qq, 255.0) + 256.0 * q (AL[k], 255.0) + 65536.0 * q (head / kTwoPi + (head < 0 ? 1.0 : 0.0), 255.0);
             }
 
             // reading two: the flock's density over the grid
@@ -428,13 +549,13 @@ namespace algo
                 for (int i = 0; i < n; ++i)
                 {
                     const size_t k = (size_t) i;
-                    double dx = x[k] - x0, dy = y[k] - y0;
+                    double dx = X[k] - x0, dy = Y[k] - y0;
                     if (dx > kW * 0.5) dx -= kW; else if (dx < -kW * 0.5) dx += kW;
                     if (dy > kH * 0.5) dy -= kH; else if (dy < -kH * 0.5) dy += kH;
                     const double kk = std::exp (-(dx * dx + dy * dy) / kFSig2);
-                    double m = std::sqrt (vx[k] * vx[k] + vy[k] * vy[k]);
+                    double m = std::sqrt (VX[k] * VX[k] + VY[k] * VY[k]);
                     if (m == 0.0) m = 1.0;
-                    dd += kk; hx_ += kk * vx[k] / m; hy_ += kk * vy[k] / m; alc += kk * al[k];
+                    dd += kk; hx_ += kk * VX[k] / m; hy_ += kk * VY[k] / m; alc += kk * AL[k];
                 }
                 fD[ck] = a * fD[ck] + (1.0 - a) * dd;
                 fHx[ck] = a * fHx[ck] + (1.0 - a) * hx_;

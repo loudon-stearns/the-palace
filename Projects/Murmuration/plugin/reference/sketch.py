@@ -26,6 +26,19 @@ twin, engine/murmur_engine.js) turned into something you play from a keyboard:
   READING THREE, GESTURE, is the hawk and the strike above. Grains and Pad are two levels,
   so choosing a reading is a mix.
 
+  HAND, THE WAGER'S CONTROL. With Hand on, the voices are fed by a cloud dialed by hand
+  instead of the flock: what a good granular patch would do with the same knobs. Disorder
+  sets how far each voice's heading strays from a common one, through the flock's own measured
+  curve of order against Disorder (HAND_PHI, 64 birds at the defaults, 2026-11-19), so a held
+  setting sits where the flock would settle. Each voice jitters on its own smooth random walk;
+  Alignment sets how smooth (0.3 s x (1 + Alignment)), Cohesion how far it strays from its home
+  (60 / (0.5 + Cohesion) px), and the whole sheet travels on the common heading. The strike and
+  the hawk get an authored response: the strike's own envelope widens every voice's heading
+  spread at once (velocity to spread, the classic patch), and voices near the strike or the hawk
+  are pushed away and swell, with the flock's rise and decay. Nothing passes from voice to voice
+  and nothing re-forms; when the envelope ends, the cloud is where it was.
+  Separation does nothing here. The flock keeps flying underneath, so the switch is an A/B.
+
 Played mono, last note priority, with glide. The flock runs between notes, silent, so a note
 lands on a flock already in motion.
 
@@ -54,7 +67,12 @@ FNC = FGX * FGY
 FSIG2 = 2.0 * 80.0 * 80.0
 FSMOOTH = 0.85
 TWO_PI = 2.0 * math.pi
-SEED_FLOCK, SEED_GRAIN = 7, 1007
+SEED_FLOCK, SEED_GRAIN, SEED_HAND = 7, 1007, 107
+# the flock's settled order phi, mean speed and speed spread at Disorder 0, 0.1, ... 1
+# (64 birds, every other knob at its default, 30 s after 10 s of settling; 2026-11-19)
+HAND_PHI = (0.965, 0.961, 0.949, 0.903, 0.840, 0.483, 0.358, 0.212, 0.145, 0.131, 0.131)
+HAND_SP = (2.208, 2.170, 2.178, 2.025, 1.884, 1.602, 1.370, 1.140, 0.921, 0.767, 0.647)
+HAND_SD = (0.453, 0.465, 0.473, 0.489, 0.487, 0.523, 0.495, 0.462, 0.402, 0.351, 0.302)
 M32 = 0xFFFFFFFF
 
 
@@ -173,6 +191,87 @@ class Murmuration:
             self.mx[i] = self.vx[i] / m
             self.my[i] = self.vy[i] / m
         self.ffirst = True
+        self.seed_hand(n)
+
+    # ── the hand-dialed cloud ─────────────────────────────────────────────────
+    def gauss(self):
+        u = 0.0
+        while u == 0.0:
+            u = self.hrng()
+        return math.sqrt(-2.0 * math.log(u)) * math.cos(TWO_PI * self.hrng())
+
+    def seed_hand(self, n):
+        self.hrng = Mulberry(SEED_HAND)
+        self.hhx, self.hhy, self.hz = [0.0] * n, [0.0] * n, []
+        for i in range(n):
+            self.hhx[i] = self.hrng() * W
+            self.hhy[i] = self.hrng() * H
+            self.hz.append([self.gauss(), self.gauss(), self.gauss(), self.gauss()])
+        self.hH = self.hrng() * TWO_PI
+        self.hzH, self.hCx, self.hCy = 0.0, 0.0, 0.0
+        self.hdx, self.hdy, self.ha = [0.0] * n, [0.0] * n, [0.0] * n
+        self.hX, self.hY = list(self.hhx), list(self.hhy)
+        self.hVX = [math.cos(self.hH)] * n
+        self.hVY = [math.sin(self.hH)] * n
+        self.hNb = [0] * n
+
+    def hand_frame(self, v, preds, st):
+        n = self.n
+        d = v["disorder"]
+        f = d * 10.0
+        i0 = min(9, int(math.floor(f)))
+        fr = f - i0
+        phiT = HAND_PHI[i0] + fr * (HAND_PHI[i0 + 1] - HAND_PHI[i0])
+        spm = HAND_SP[i0] + fr * (HAND_SP[i0 + 1] - HAND_SP[i0])
+        spsd = HAND_SD[i0] + fr * (HAND_SD[i0 + 1] - HAND_SD[i0])
+        sig = math.sqrt(-2.0 * math.log(phiT))
+        a = math.exp(-1.0 / (0.3 * (1.0 + v["align"]) * 60.0))
+        k = math.sqrt(1.0 - a * a)
+        R = 60.0 / (0.5 + v["cohere"])
+        aH = math.exp(-1.0 / 120.0)
+        self.hzH = aH * self.hzH + math.sqrt(1.0 - aH * aH) * self.gauss()
+        self.hH = self.hH + 0.02 * self.hzH
+        self.hCx = math.fmod(self.hCx + math.cos(self.hH) * spm + W, W)
+        self.hCy = math.fmod(self.hCy + math.sin(self.hH) * spm + H, H)
+        for i in range(n):
+            z = self.hz[i]
+            for q in range(4):
+                z[q] = a * z[q] + k * self.gauss()
+            bx = math.fmod(self.hhx[i] + self.hCx + R * z[0] + 2.0 * W, W)
+            by = math.fmod(self.hhy[i] + self.hCy + R * z[1] + 2.0 * H, H)
+            tdx = tdy = see = 0.0
+            for (px, py, pT) in preds:
+                dx, dy = tor(px, py, bx, by)
+                dd = math.sqrt(dx * dx + dy * dy) + 1e-6
+                if dd < 200.0:
+                    gg = pT * (1.0 - dd / 200.0)
+                    tdx += 90.0 * gg * dx / dd; tdy += 90.0 * gg * dy / dd
+                if dd < SEE_R:
+                    see = max(see, min(1.0, 1.6 * pT * (1.0 - dd / SEE_R)))
+            self.hdx[i] += 0.15 * (tdx - self.hdx[i])
+            self.hdy[i] += 0.15 * (tdy - self.hdy[i])
+            if st:
+                a0 = self.ha[i]
+                self.ha[i] = a0 + A_RISE * (see - a0) if see > a0 else a0 * A_DECAY
+            else:
+                self.ha[i] = 0.0
+            al = self.ha[i]
+            hd = self.hH + (sig + 2.0 * self.sT + 1.5 * al) * z[3]
+            sp = min(MAXS, max(0.0, spm + spsd * z[2])) * (1.0 + 0.8 * al)
+            self.hX[i] = math.fmod(bx + self.hdx[i] + 2.0 * W, W)
+            self.hY[i] = math.fmod(by + self.hdy[i] + 2.0 * H, H)
+            self.hVX[i] = math.cos(hd) * sp
+            self.hVY[i] = math.sin(hd) * sp
+        for i in range(n):
+            c = 0
+            for j in range(n):
+                if i == j:
+                    continue
+                dx, dy = tor(self.hX[i], self.hY[i], self.hX[j], self.hY[j])
+                d2 = dx * dx + dy * dy
+                if d2 > 0 and d2 < NR2:
+                    c += 1
+            self.hNb[i] = c
 
     # ── MIDI ──────────────────────────────────────────────────────────────────
     def note_on(self, note, vel):
@@ -203,12 +302,14 @@ class Murmuration:
         d = v["disorder"]
         eta = 0.25 * d * d
         wsep, wali, wcoh = v["separate"], v["align"], v["cohere"]
-        # the strike lands on the flock's centre (circular mean on the torus)
+        hand = v["hand"] > 0.5
+        # the strike lands on the centre of whichever is playing (circular mean on the torus)
         if self.pending > 0.0:
+            CX, CY = (self.hX, self.hY) if hand else (self.x, self.y)
             cx = sx = cy = sy = 0.0
             for i in range(n):
-                ax = self.x[i] / W * TWO_PI
-                ay = self.y[i] / H * TWO_PI
+                ax = CX[i] / W * TWO_PI
+                ay = CY[i] / H * TWO_PI
                 cx += math.cos(ax); sx += math.sin(ax); cy += math.cos(ay); sy += math.sin(ay)
             self.sx = math.fmod(math.atan2(sx, cx) / TWO_PI + 1.0, 1.0) * W
             self.sy = math.fmod(math.atan2(sy, cy) / TWO_PI + 1.0, 1.0) * H
@@ -308,8 +409,12 @@ class Murmuration:
             AL[i] = na[i] if st else 0.0
             X[i] = math.fmod(X[i] + VX[i] + W, W)
             Y[i] = math.fmod(Y[i] + VY[i] + H, H)
+        self.hand_frame(v, preds, st)
         if self.sT > 0.0:
             self.sT = max(0.0, self.sT - 0.045)
+        NB = self.nb
+        if hand:
+            X, Y, VX, VY, AL, NB = self.hX, self.hY, self.hVX, self.hVY, self.ha, self.hNb
 
         # order parameter and mean heading
         hx = hy = 0.0
@@ -336,7 +441,7 @@ class Murmuration:
             pers = min(1.0, math.sqrt(self.mx[i] * self.mx[i] + self.my[i] * self.my[i]))
             q = math.pow(pers, 6.0)
             self.ghz[i] = 4.0 + (1.0 - q) * 100.0
-            self.gt[i] = (0.55 + 0.45 * min(1.0, self.nb[i] / 6.0)) * (1.0 + 1.5 * AL[i])
+            self.gt[i] = (0.55 + 0.45 * min(1.0, NB[i] / 6.0)) * (1.0 + 1.5 * AL[i])
             u = X[i] / W
             self.u[i] = u
             self.vv[i] = Y[i] / H

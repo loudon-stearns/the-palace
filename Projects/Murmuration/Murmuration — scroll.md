@@ -15,32 +15,33 @@ forward_vector: "I am Murmuration's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-19T11:00:04.469Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:18:41.436Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 6 · last ran 2026-11-19 (today)
-- **Plan:** agreed 2026-10-15 (35 days ago) · 5 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 7 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-10-15 (35 days ago) · 6 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-19 (today) — Your order replaced the plan's RNBO step with a plugin, and the plugin is built. Shall the plan say so, with the played wager next? (`murmuration-steward-018`)
-- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
+- **Last shipped:** 2026-11-19 (today) — The plugin has a Hand switch now: throw it mid-phrase and a hand-dialed cloud replaces the flock. Rendered, the flock remembers every strike and the cloud forgets. (`murmuration-steward-020`)
+- **Last commit touching this project:** 2026-11-19 `d60cd5e4` — steward(Murmuration): cycle 6 — SPINNING UP. HOME: [Murmuration](?deck=STATE&entry=Projects/Murmuration…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-19 — cycle 6 · taught item 7, proposed items 8, 9, 10 for canon
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 7 · taught item 11, proposed item 12 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 6 — items 2, 4, 6, 8, 9, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 6 — 2026-11-19 — [[Murmuration — tuning]]
+- **Proposed for canon:** 6 — items 2, 4, 6, 9, 10, 12; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 12, from cycle 7 — 2026-11-19 — [[Murmuration — tuning]]
 
 ### Where this stands
 
-Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its bet is that a sound shaped by a living flock feels more alive than one dialed by hand. In the browser it grew all three ways of hearing the flock (grains, a breathing pad, and a startle you trigger), a 3D view, and a voice-ceiling test. You couldn't tell the blind pair apart, so the bet has to be tested by playing. On 10 November you answered my question about what comes next: throw Max away and build a playable VST plugin with a creative interface. This cycle did that. Murmuration is installed on this Mac as VST3 and AU, made with VST Template. All three readings are in it, and its screen is t…
+Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its bet is that a sound shaped by a living flock feels more alive than one dialed by hand. When I copied the flock's statistics into a hand-made cloud you couldn't tell the two apart blind, so the bet has to be tested by playing. On 10 November you said to throw Max away and build a plugin; earlier today that plugin was built and installed (VST3 and AU, made with VST Template). This cycle added the test itself: a Hand switch in the plugin that swaps the flock for a cloud dialed by hand, under the same notes, strikes and hawk. Rendered, the difference shows up. The hand cloud answers every strike th…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** Nobody has heard the density pad in a browser, and now nobody has heard the ceiling climb either. _(in 3 notes, the latest cycle 5)_
-- **rough since cycle 4:** Firefox and Safari are still untested for the browser version. _(in 3 notes, the latest cycle 6)_
+- **rough since cycle 4:** Firefox and Safari are still untested for the browser version, and that needs your run, not mine. _(in 4 notes, the latest cycle 7)_
+- **rough since cycle 6:** Nobody has played the plugin or heard the wager takes; _(in 2 notes, the latest cycle 7)_
 
 ### Open asks
 
@@ -58,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 7 · taught item 11, proposed item 12 for canon
 - 2026-11-19 — cycle 6 · taught item 7, proposed items 8, 9, 10 for canon
 - 2026-11-01 — cycle 5 · taught item 5, proposed item 6 for canon
 - 2026-11-01 — cycle 4 · taught item 1, proposed items 2, 3, 4 for canon
@@ -73,9 +75,9 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **2.** 2026-11-01 · [[Murmuration]] · § Forward Vectors, replacing the line '— progressed: the blind pair is rendered …' — The verdict is in, and the page still says it's waiting.
 - **4.** 2026-11-01 · [[Murmuration]] · § Status, after the first sentence — Loudon asked for compelling 3D visuals at every stage, and the page doesn't yet name the view that answers that.
 - **6.** 2026-11-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' — The browser half now has a test page and Chrome's first numbers, so the earlier words are out of date.
-- **8.** 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end — The page still describes only the browser instrument; the plugin is now the main way to play it.
 - **9.** 2026-11-19 · [[Murmuration]] · § Open Decisions, under 'The RNBO crossover' — The decision is made, and the page still lists it as open.
 - **10.** 2026-11-19 · [[Murmuration]] · frontmatter forward_vector, its last sentence — Loudon dropped RNBO for a plugin; the vector still names RNBO. A forward vector is his to change, so this waits on his yes.
+- **12.** 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end — The page doesn't yet say the plugin carries the played test of its own wager.
 
 <!-- scroll:now:end -->
 
@@ -101,6 +103,68 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="murmuration-steward-020" -->
+### 2026-11-19 — cycle 7 — Off plan — The plugin has a Hand switch now: throw it mid-phrase and a hand-dialed cloud replaces the flock. Rendered, the flock remembers every strike and the cloud forgets.
+> shipped · installed, every check passes · nobody has played it yet
+
+_Off plan — the wager, played: the next step in the plan revision waiting on you (the RNBO step becomes the plugin, then the played wager, then the piece). Offered as proof of a different direction; the plan stands unless Loudon agrees to change it._
+
+**Listen first, one file: [the flock, then the hand cloud](Projects/Murmuration/plugin/check/wager-flock-then-hand.wav).** Both takes play the same 47-second score, level-matched, with 1.5 s of silence between them. Six identical strikes on A2 every 4 s, then a held D3 while the hawk hunts across, then Disorder up through the tipping point and back down.
+
+**The switch.** *Hand* sits in the Flock panel. With it on, the grains are fed by what a good granular patch would do with the same knobs. Disorder sets how far each voice's heading strays from a shared one, through the flock's own measured curve, so a held setting sounds where the flock would settle. I measured that curve today: 64 birds, 30 s after settling, at eleven Disorder values. Alignment sets how smooth each voice's wander is, and Cohesion how far it strays from home. A strike widens the whole cloud's spread through an envelope, which is the classic velocity-to-spread patch, and voices near the strike or the hawk get pushed away and swell. Nothing passes from voice to voice. The flock keeps flying underneath, so you can flip between the two mid-phrase. The screen says HAND when the cloud is playing.
+
+**What the render shows** ([the picture](Projects/Murmuration/plugin/check/wager.png); green is the flock, violet the hand cloud):
+- The hand cloud gives every strike the same answer: order drops to about 0.2 and is back within 0.25 s, six times out of six.
+- The flock remembers. The first strike knocks a settled flock from 0.96 to 0.30, and it hasn't recovered when the next strike lands 4 s later, so the strikes pile up. The alarm spreads through 26 to 59 birds, different every time.
+- Under the hawk, the flock re-forms to about 0.9 while the hawk is still there, and its alarm ends. The hand cloud stays alarmed as long as the hawk is near.
+- The tipping point lags in the flock in both directions. Going up, the flock melts 1.6 s after the cloud. Coming back, the cloud is ordered again within 3 s, and the flock is still at 0.3 when the take ends.
+
+So the blind pair matched the statistics and nobody could tell. Here the statistics are free to differ, and they do: the flock has a history and the dialed cloud has none. Whether that history feels alive under your hand, or just slow, only playing can answer.
+
+**How it was checked.** I wrote the hand cloud into the Python reference first and ported it to the plugin's C++ engine. The engine still matches the reference to 5e-8 of peak on all five test passages. That includes a new one that throws Hand on and off under strikes and the hawk, so with Hand off the plugin is exactly the one built earlier today. Plugin validation at strictness 5, the Audio Unit check and the host check (now also flipping Hand) all pass on VST3 and AU. Version installed; in Live, rescan plug-ins if it doesn't show the new switch.
+
+**Passed over.** I passed over a hand cloud that only reacts where the strike lands. My first try did that, and its answer was so faint (order barely moved) that it was a straw man. I also passed over giving the cloud any voice-to-voice passing of alarm, because that would turn it back into a flock.
+
+**Artifacts:**
+- [Listen here: the flock's take, 1.5 s of silence, then the hand cloud's take of the same score.](Projects/Murmuration/plugin/check/wager-flock-then-hand.wav)
+- [Order over time for both, voices alarmed, and each take's spectrogram.](Projects/Murmuration/plugin/check/wager.png)
+- [The flock's take alone (47 s).](Projects/Murmuration/plugin/check/wager-flock.wav)
+- [The hand cloud's take alone, level-matched to the flock's.](Projects/Murmuration/plugin/check/wager-hand.wav)
+- [Every strike's dip, recovery and alarm count, the hawk, and the tipping point, for both.](Projects/Murmuration/plugin/check/wager.json)
+- [Writes the score and renders it through the engine twice.](Projects/Murmuration/plugin/check/wager.py)
+- [The reference, now with the hand-dialed cloud (§ HAND) and the measured curve it follows.](Projects/Murmuration/plugin/reference/sketch.py)
+- [The engine, ported from the sketch, with the Hand switch.](Projects/Murmuration/plugin/src/Algorithm.h)
+- [A fifth test passage: Hand thrown and thrown back under strikes and the hawk.](Projects/Murmuration/plugin/reference/paths.py)
+- [The screen says HAND, and counts voices instead of birds, when the cloud is playing.](Projects/Murmuration/plugin/ui/visualizer.js)
+- [The host check now flips Hand too.](Projects/Murmuration/plugin/plugin.json)
+- [First flight's score, given the new switch, off.](Projects/Murmuration/plugin/check/performance.py)
+- [The plugin's front door, with the Hand switch and what the played wager showed.](Projects/Murmuration/plugin/README.md)
+
+_Same score, same hands: how each source answers (times in the takes)_
+|  | flock | hand cloud |
+| --- | --- | --- |
+| order before the first strike | 0.96 | 0.91 |
+| back to order after a strike | not within 4 s, 4 strikes of 6 | 0.23–0.25 s, every time |
+| voices alarmed per strike | 26 to 59 | 7 to 10 |
+| order under the hawk | 0.52, re-forms to 0.9 while it hunts | 0.85, alarmed while it is near |
+| order 3 s after Disorder comes back down | 0.30 | 0.93 |
+
+_Changed in the workshop:_ README — The plugin's front door now explains the Hand switch and what the played wager showed.
+_Proposed for canon:_ Murmuration (§ Status, a new paragraph at its end) — The page doesn't yet say the plugin carries the played test of its own wager.; owed in the tuning ledger until Loudon's review; it replaces item 8
+
+_Left rough:_ Nobody has played the plugin or heard the wager takes; only you can. The hand cloud is my idea of a good patch, and another designer might dial a stronger answer to the strike. At this Strike setting and 4 s apart, the flock never re-settles, which you may hear as sluggish rather than alive. Firefox and Safari are still untested for the browser version, and that needs your run, not mine.
+
+_Next moves named:_ You play it: in Live, rescan, load Murmuration, hold a low note, strike it a few times, then throw Hand and strike again. The question is which one answers your hand. · Once you've played it, a short piece made only with Murmuration in Live, using Hand as a compositional control if it earns that. · If the flock feels sluggish under repeated strikes, a gentler default Strike, or a faster recovery that comes from the flock rather than from an envelope.
+<sub>`murmuration-steward-020` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-bebafaa8ce" -->
+### 2026-11-19 — cycle 7
+
+taught item 11, proposed item 12 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="murmuration-steward-018" -->
 ### 2026-11-19 — cycle 6 — Your order replaced the plan's RNBO step with a plugin, and the plugin is built. Shall the plan say so, with the played wager next?
 > still working · plugin installed, every check passes · steward leans adopt

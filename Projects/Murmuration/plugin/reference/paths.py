@@ -35,6 +35,15 @@ PATHS = [
                      hawk_y=0.5, glide=0.15, pad=0.4),
          notes=[(0.0, 1.0, 50, 100), (0.9, 1.0, 53, 100), (1.8, 1.1, 57, 100)],
          gate=dict(exact_until=None, plugin_rms_db=3.0, behaviour=[dict(PHI, mean_tol=0.2)])),
+    # the wager's control: the flock plays, then the hand-dialed cloud takes over at 1 s under the
+    # same struck notes and the same hawk, then the flock again at 2.2 s. The switch is thrown 10 ms
+    # before a flock frame: thrown on one, the plugin (which lands it once a 64-sample block) catches
+    # it a frame late, and one frame of the other source in a window moves phi's spread by 0.19.
+    dict(name="hand", secs=3.0,
+         values=dict(birds=2, hand=lambda t: ((t >= 0.99) & (t < 2.19)).astype(float), disorder=0.35, strike=1.0,
+                     hunt=lambda t: np.clip((t - 1.4) / 0.3, 0.0, 1.0), hawk_x=lambda t: 0.3 + 0.2 * t, pad=0.5),
+         notes=[(0.0, 0.9, 45, 110), (1.1, 0.9, 52, 127), (2.0, 0.9, 57, 100)],
+         gate=dict(exact_until=None, plugin_rms_db=3.0, behaviour=[dict(PHI, mean_tol=0.2)])),
     # a small flock with wide pitch spread, full Doppler, little shimmer, no startle
     dict(name="small-wide", secs=2.0,
          values=dict(birds=0, spread=24.0, doppler=1.0, shimmer=0.2, startle=0, cohere=2.0, separate=0.5),

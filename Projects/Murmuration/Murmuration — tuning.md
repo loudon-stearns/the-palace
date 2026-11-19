@@ -53,7 +53,7 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
 ## From cycle 6 — 2026-11-19
 
 7. A chaotic flock can be ported from numpy to C++ sample for sample if the C++ file turns off fused multiply-add (#pragma clang fp contract(off)) and uses sqrt and fmod where the browser used hypot and %; past that, judge the plugin on the order parameter against the scatter the engine shows when the same move lands a few samples later. *(offered by the steward, cycle 6)*
-8. **Proposed for canon** · 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end · canon change owed *(proposed by the steward, cycle 6)*
+8. **Proposed for canon** · 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end · superseded by item 12 *(proposed by the steward, cycle 6)*
    Why: The page still describes only the browser instrument; the plugin is now the main way to play it.
    Path: `Projects/Murmuration.md`
    > Since 2026-11-19 it is also a plugin, **Murmuration** (VST3 and AU, `Murmuration/plugin/` in this bundle), made with [[VST Template]] on Loudon's word of 2026-11-10: "throw max away and build a playable VST plugin with creative interface." It is played from MIDI. All three readings are in it, grains and the pad as two levels and gesture as the strike every note makes and the hawk you drag across its screen. The screen shows the flock in 3D over the wavetable landscape. Its C++ engine matches the numpy sketch sample for sample.
@@ -67,3 +67,13 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
     > And I want to be built twice — in the browser and as a plugin you play in Live — so the palace learns where the browser cousin and the DAW native each win.
 
 - run · 2026-11-19 · cycle 6 · taught item 7, proposed items 8, 9, 10 for canon
+
+## From cycle 7 — 2026-11-19
+
+11. A switch tested on a flock frame fails on timing alone: the plugin lands parameters once a 64-sample block and reads them once a frame, so it catches a toggle thrown on a frame boundary a frame late; throw test toggles between frames. *(offered by the steward, cycle 7)*
+12. **Proposed for canon** · 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end · canon change owed *(proposed by the steward, cycle 7)*
+    Why: The page doesn't yet say the plugin carries the played test of its own wager.
+    Path: `Projects/Murmuration.md`
+    > Since 2026-11-19 it is also a plugin, **Murmuration** (VST3 and AU, `Murmuration/plugin/` in this bundle), made with [[VST Template]] on Loudon's word of 2026-11-10: "throw max away and build a playable VST plugin with creative interface." It is played from MIDI. All three readings are in it: grains and the pad as two levels, and gesture as the strike every note makes and the hawk you drag across its screen. The screen shows the flock in 3D over the wavetable landscape. A **Hand** switch swaps the flock for a cloud dialed by hand under the same notes, strikes and hawk, so the wager can be played. Rendered, the dialed cloud answers every strike the same way and forgets it within a quarter second, while the flock carries each strike forward. Its C++ engine matches the numpy sketch sample for sample.
+
+- run · 2026-11-19 · cycle 7 · taught item 11, proposed item 12 for canon
