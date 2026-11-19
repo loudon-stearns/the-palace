@@ -1,0 +1,20 @@
+Étude No. 1, "Two Knobs" — checks
+  51 notes, 75.0 s, 48000 Hz stereo; one normalising gain at the end: -1.1 dB
+  partials per note: 5–96 (budget 96)
+  every note's own peak under the fixed gain 1/sum|a|: max 0.984 (must be <= 1: the spec's no-clip promise)
+  no-clip promise holds on all 51 notes: PASS
+  what each section asks the ear to hear (loudest six partials, ratio to the note):
+    I   string, strike 0.11:     1.00 · 2.00 · 3.00 · 4.00 · 5.00 · 6.00
+    I   string, strike 0.5:      1.00 · 3.00 · 5.00 · 7.00 · 9.00 · 11.00   (the middle: even partials gone)
+    II  box, strike 0.11:        1.00 · 4.00 · 9.00 · 16.00 · 25.00 · 36.00
+    III square drum:             1.00 · 2.00 · 3.61 · 3.81 · 4.30 · 5.15
+    III square box:              1.00 · 4.00 · 13.00 · 14.50 · 18.50 · 26.50   (whole numbers over 2: it repeats)
+    IV  round drum, r 0.85:      2.14 · 2.65 · 3.65 · 4.61 · 5.08 · 5.13
+    IV  round drum, dead centre: 1.00 · 2.30 · 4.90 · 6.21 · 7.51 · 8.82   (only the m = 0 modes)
+    V   round box:               1.00 · 2.54 · 4.56 · 7.04 · 26.32 · 42.62
+    V   angle of i 0.004°: fundamental 80 dB down after   190.88 s; the ninth partial (x81 in a box) after 2.357 s
+    V   angle of i  0.02°: fundamental 80 dB down after    38.18 s; the ninth partial (x81 in a box) after 0.471 s
+    V   angle of i   0.1°: fundamental 80 dB down after     7.64 s; the ninth partial (x81 in a box) after 0.094 s
+    V   angle of i   0.4°: fundamental 80 dB down after     1.91 s; the ninth partial (x81 in a box) after 0.024 s
+    V   angle of i   1.2°: fundamental 80 dB down after     0.64 s; the ninth partial (x81 in a box) after 0.008 s
+    V   angle of i   3.0°: fundamental 80 dB down after     0.25 s; the ninth partial (x81 in a box) after 0.003 s

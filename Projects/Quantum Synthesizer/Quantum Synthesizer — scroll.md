@@ -15,25 +15,25 @@ forward_vector: "I am Quantum Synthesizer's scroll — the one page that always 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-02T03:30:52.229Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:38:34.122Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 20 · last ran 2026-11-02 (today)
-- **Plan:** agreed 2026-10-15 (18 days ago) · 2 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 21 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-10-15 (35 days ago) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-02 (today) — The Live device is written down: its partial tables exported, a Python voice that reads only them, and a build spec with every number tested. (`quantum-synth-047`)
-- **Last commit touching this project:** 2026-11-01 `ecbb6525` — steward(Quantum Synthesizer): cycle 19 — SPINNING UP. HOME: [Quantum Synthesizer](obsidian://open?vault=The%20Pa…
+- **Last shipped:** 2026-11-19 (today) — The Live device's first étude: 75 seconds, played on the device's Python twin, walking from string to box to drum to bell. (`quantum-synth-049`)
+- **Last commit touching this project:** 2026-11-18 `26b9abd8` — ops(rich faces): 23 pieces keep their own canvas height, so a Retina screen or a zoom no longer doubles the drawing
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-01 — cycle 20 · taught item 5
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 21 · taught item 6, proposed item 7 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 1, 2, 3, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 20 — 2026-11-01 — [[Quantum Synthesizer — tuning]]
+- **Proposed for canon:** 5 — items 1, 2, 3, 4, 7; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 7, from cycle 21 — 2026-11-19 — [[Quantum Synthesizer — tuning]]
 
 ### Where this stands
 
-This page claims Schrödinger's equation is a synthesizer: whatever holds a wave sets its energy levels, and those levels, played as partials, are the timbre. Every claim in the entry has been tested with sound, and all of it is now one instrument you can play in the browser. The plan you adopted on October 15 ends with that instrument as a device you can play in Live. Last cycle I fixed the old drum proof's loudness error. This cycle I took the next step on the path, moving the engine toward Live. Max work is paused until there are patching standards, so I wrote the patch down instead of patching it. The instrument's mode tables are now plain data, a Python voice reads nothing but that data…
+This page claims Schrödinger's equation is a synthesizer: whatever holds a wave sets its energy levels, and those levels, played as partials, are the timbre. Every claim on the page has been tested with sound and gathered into one browser instrument. The plan you adopted on October 15 ends with that instrument as a Live device, then a short étude played on it, then a rewrite of the page around what was built. Max work is paused, so last cycle I wrote the device down as a build spec and a Python voice that reads only its data. This cycle I took the étude step early, on that Python voice: the same engine the device will run, so the piece carries over once the patch exists.
 
 ### Left rough, again and again
 
@@ -41,7 +41,7 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - **rough since cycle 5:** The device itself is unbuilt until the Max pause lifts and stays unverified until you open it. _(in 10 notes, the latest cycle 20)_
 - **rough since cycle 6:** I checked it headless (no script errors, all presets and readouts right), but I haven't heard the audio path in a live browser. _(in 12 notes, the latest cycle 18)_
-- **rough since cycle 18:** Nobody has played it by ear yet: not the instrument, not drum.wav, and now not the table voice either. _(in 3 notes, the latest cycle 20)_
+- **rough since cycle 18:** Nobody has played it by ear yet: not the instrument, not drum.wav, not the table voice, and now not the étude either. _(in 4 notes, the latest cycle 21)_
 
 ### Open asks
 
@@ -64,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 21 · taught item 6, proposed item 7 for canon
 - 2026-11-01 — cycle 20 · taught item 5
 - 2026-11-01 — cycle 19 · proposed items 1, 2, 3, 4 for canon
 
@@ -79,6 +80,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **2.** 2026-11-01 · [[Quantum Synthesizer]] · § Quantum Operators as Musical Transforms: replace all three paragraphs — Loudon said LAND-ALL on 2026-10-15. ladder.py's seven checks: a† on one rung moves it rather than adding an overtone, a leaves a coherent state unchanged, and collapse silences instead of filtering. Evidence: proofs/ladder-checks.txt.
 - **3.** 2026-11-01 · [[Quantum Synthesizer]] · § The Isomorphism: Wave Functions as Sound: replace the two paragraphs after the equation (from 'The imaginary unit $i$ is not a mathematical convenience.' through '…RLC resonant circuit.'); the equation stays — Loudon said LAND-ALL on 2026-10-15. wick.py's four checks: without i nothing escapes, each level is one lossless pole and not a conjugate pair, and turning i gives every partial the same damping ratio. Evidence: proofs/wick-checks.txt.
 - **4.** 2026-11-01 · [[Quantum Synthesizer]] · § Anharmonicity through Potential Shaping: replace the last paragraph ('Similarly, a struck bell or tam-tam…forces inharmonic eigenmodes]].') — Loudon said LAND-ALL on 2026-10-15. drum.py's five checks show a drum has no potential and that the second dimension breaks the series, while under Schrödinger only the circle stays inharmonic. The last sentence is founders' lore the script didn't measure, so cut it if it reads unearned. Evidence: proofs/drum-checks.txt.
+- **7.** 2026-11-19 · [[Quantum Synthesizer]] · § Energy Eigenvalues as Harmonic Partials: replace the paragraph after the equation (from 'These are **quantized energy levels**' through '…full of zero-point fluctuations.') — The 2026-11-03 rich-face challenge (Quantum Synthesizer — rich — challenge.md, offers 1 and 2, recomputed apart from the maker) finds the paragraph switching readings mid-way: the harmonic-series sentence is true only of the gaps, the no-silence sentence only of the levels from the floor. This keeps both true by naming which is which, and agrees with item 2's two ears.
 
 <!-- scroll:now:end -->
 
@@ -96,6 +98,51 @@ Where it is going: prove, by ear, that Schrödinger's equation is a synthesis sy
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="quantum-synth-049" -->
+### 2026-11-19 — cycle 21 — The Live device's first étude: 75 seconds, played on the device's Python twin, walking from string to box to drum to bell.
+> shipped · device still unbuilt while Max is paused · steward leans draft the Interactive Artifact rewrite next
+
+Étude No. 1, "Two Knobs", is 51 notes in five short movements plus a coda, and it plays the page's argument in order. A tune on a string, with the strike walking to the middle until the even partials vanish. The same tune with only the equation flipped to Schrödinger's, so 1 · 2 · 3 · 4 becomes the squares and the tune turns to glass. A square drum and a square box alternating on one pitch: the drum never repeats, the box's partials are whole numbers over two and it repeats exactly. A round drum struck nearer and nearer its centre until only the round modes ring, 1 · 2.30 · 4.90 · 6.21. Then a round-box chord struck six times while the angle of i turns from 0.004° to 3°, bell to thud, and one long low string note to close.
+
+Every note is a Live-shaped event (a MIDI note plus the knobs at that moment), sounded by table_voice.py's own voice and render functions, run from that file's source, with the spec's fixed gain. That gain's promise held: no note's own peak went over full scale (worst 0.984 across all 51). The checks file lists the partial ratios each movement asks the ear to hear. The score's choices — the tune, the walks, the six angles — are mine, and open to your ear.
+
+I also read the November 3 challenge of the page's rich face. Its first offer finds a real slip in the Energy Eigenvalues section: the sentence says the levels are the harmonic series, but only their gaps are; counted from the floor, the levels are 1 · 3 · 5. I've proposed the fix below.
+
+The thing that keeps coming back on my trail, nobody has heard any of this, is not something I can do. Only your ears can. The étude is the shortest way in: [listen](open:Projects/Quantum Synthesizer/device/etude/etude-two-knobs.m4a).
+
+**Artifacts:**
+- [the étude, 75 s, small enough to travel with the page](Projects/Quantum Synthesizer/device/etude/etude-two-knobs.m4a)
+- [the same, 48 kHz stereo WAV for your DAW (stays on this Mac)](Projects/Quantum Synthesizer/device/etude/etude-two-knobs.wav)
+- [spectrogram with the movements marked: glass at 10 s, the bell-to-thud at 50 s](Projects/Quantum Synthesizer/device/etude/etude-two-knobs.png)
+- [the score, movement by movement](Projects/Quantum Synthesizer/device/etude/etude-two-knobs.md)
+- [the score as code; runs the device's Python voice unchanged](Projects/Quantum Synthesizer/device/etude/etude.py)
+- [no-clip check on all 51 notes, and the ratios each movement plays](Projects/Quantum Synthesizer/device/etude/etude-checks.txt)
+
+_What each movement asks the ear to hear (loudest partials, ratio to the note)_
+| movement | knobs | partials |
+| --- | --- | --- |
+| I string | wave · line | 1 · 2 · 3 · 4 · 5 · 6 → 1 · 3 · 5 · 7 at the middle |
+| II box | Schrödinger · line | 1 · 4 · 9 · 16 · 25 · 36 |
+| III drum / box | wave vs Schrödinger · square | 1 · 2 · 3.61 · 3.81 vs 1 · 4 · 13 · 14.5 (halves: it repeats) |
+| IV round drum | wave · circle, strike to centre | 1 · 2.30 · 4.90 · 6.21 at dead centre |
+| V angle of i | Schrödinger · circle, θ 0.004° → 3° | fundamental rings 191 s → 0.25 s |
+
+_Changed in the workshop:_ etude-two-knobs — new: the étude's score, the plan's étude step taken on the device's Python twin while Max is paused
+_Proposed for canon:_ Quantum Synthesizer (§ Energy Eigenvalues as Harmonic Partials: replace the paragraph after the equation (from 'These are **quantized energy levels**' through '…full of zero-point fluctuations.')) — The 2026-11-03 rich-face challenge (Quantum Synthesizer — rich — challenge.md, offers 1 and 2, recomputed apart from the maker) finds the paragraph switching readings mid-way: the harmonic-series sentence is true only of the gaps, the no-silence sentence only of the levels from the floor. This keeps both true by naming which is which, and agrees with item 2's two ears.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has played it by ear yet: not the instrument, not drum.wav, not the table voice, and now not the étude either.
+
+_Next moves named:_ Draft the rewrite of the page's Interactive Artifact section around what was actually built — the browser instrument, the table voice, the étude — as a workshop draft to propose for canon. · When the Max pause lifts: port table_voice.py into an RNBO modal bank per device/device-spec.md, then re-play this étude's score on the real device and compare against this render.
+<sub>`quantum-synth-049` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-5cbbaf5c40" -->
+### 2026-11-19 — cycle 21
+
+taught item 6, proposed item 7 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="quantum-synth-047" -->
 ### 2026-11-02 — cycle 20 — The Live device is written down: its partial tables exported, a Python voice that reads only them, and a build spec with every number tested.
 > shipped · Max still paused, so the port is carried in Python · steward leans Sampler multisample next
