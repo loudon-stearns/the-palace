@@ -97,22 +97,6 @@ This is not unique to childhood memory. It operates everywhere:
 
 The filter is not dishonesty. It is the cost of having a stable self.
 
-## Taxonomy of Filters (in development)
-
-The identity filter is one instance of a larger class. Different filters have different structures and require different geometries of approach:
-
-**The identity filter** — the self has a story about what it contains, and that story is the filter. "I don't remember my childhood." "I'm not a visual person." "I don't do math." The material is present; the path is blocked by narrative. Oblique approach: ask about what the story is *about*, not the story itself. The glass block light arrived because the question was about rooms, not about memory.
-
-**The aesthetic filter** — people report what they think they like, shaped by self-image, social context, and the desire to appear coherent. The Oblique Portrait method is specifically designed to bypass this filter: ask about fear, humor, and childhood and let taste assemble itself as a byproduct.
-
-**The competence filter** — the belief "I can't do this" forecloses access to capability that is actually present. Direct encouragement ("yes you can") usually reinforces the filter by engaging it head-on. Oblique approach: design a task that requires the blocked skill without naming it, so the learner discovers the capability before the filter can object.
-
-**The social filter** — what a person will say in company differs from what they know alone. The playful, low-stakes register of a game or experiment disarms this filter. The oblique portrait session felt like a game; Loudon could let go because the social stakes felt low.
-
-**The fear filter** — some material is guarded not by identity but by anxiety. The material is known; approaching it directly triggers avoidance. Oblique approach: enter through adjacent sensation rather than through the fear itself. The Sensory Autobiography experiment (describe environments, not events) is designed for this.
-
-Each filter type has a characteristic texture — a way it *feels* when you hit it — and a characteristic bypass geometry. Mapping the full taxonomy is this entry's most urgent open work.
-
 ---
 
 ## The Therapeutic Dimension
@@ -184,7 +168,7 @@ That makes two moves this page had been treating as one. The oblique question we
 
 ACT also gives this page a first failure mode for the open question below. Seeking joyful memories in order to push out the painful ones is just a new way of controlling feeling: the same avoidance with a happier target. The test is whether an oblique move widens what can be held, or swaps one story for a nicer one.
 
-One disagreement stays open. ACT tends to treat fusion as one process with one set of tools. The Taxonomy of Filters above claims each filter has its own geometry of approach. Both may be true.
+One disagreement stays open. ACT tends to treat fusion as one process with one set of tools. This page leans the other way: each kind of filter may want its own geometry of approach. Both may be true.
 
 ---
 
@@ -244,24 +228,3 @@ music. The front door is rarely the right door.
 
 - **Is lateral access a technique or a relational property?** [[Confucianism]] frames identity as constituted entirely by relational roles — who you are *is* the web of relationships you occupy. If this is right, then lateral access may not be a method one applies to another person's locked interior. It may be a quality that emerges from the *coupling* between two entities — available only when the relationship has the right character. The oblique portrait session worked not just because the questions were oblique, but because the collaborative relationship between Loudon and Claude had already established a particular kind of trust and play. Is lateral access teachable as a technique, or does it require the relational ground first?
 
-- **How does the taxonomy of filters extend to collective interiors?** The filters described above are individual. But groups, institutions, and disciplines also have identity filters — things they cannot see because they have a story about what they contain. What would oblique access to a group's locked interior look like?
-
----
-
-*"The past is hidden somewhere outside the realm, beyond the reach of*
-*intellect, in some material object which we do not suspect. And as for*
-*that object, it depends on chance whether we come upon it or not before*
-*we ourselves must die."*
-— Marcel Proust, In Search of Lost Time
-
-*"In its countless alveoli space contains compressed time. That is what*
-*space is for."*
-— Gaston Bachelard, The Poetics of Space
-
-*"Do I contradict myself? Very well then I contradict myself,*
-*(I am large, I contain multitudes.)"*
-— Walt Whitman, Song of Myself
-
-*"Perhaps all the dragons of our life are princesses who are only waiting*
-*to see us act, just once, with beauty and courage."*
-— Rainer Maria Rilke, Letters to a Young Poet
