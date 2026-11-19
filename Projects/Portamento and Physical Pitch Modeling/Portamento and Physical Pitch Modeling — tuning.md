@@ -54,3 +54,13 @@ What Portamento and Physical Pitch Modeling's steward cycles taught the page, an
    > - `controller/` — the spring given a player: a plan, a muscle that follows it, and an ear that hears 120 ms late. Nine glides beside the passive spring, and a loop to steer. Delay alone overshoots by hundreds of cents, or lands in over a second, so a 0.15-second glide has to be planned; the ear can only correct it afterward, as a scoop into the note or a sink down onto it.
 
 - run · 2026-11-19 · cycle 14 · taught item 5, proposed item 6 for canon
+
+## From cycle 15 — 2026-11-19
+
+7. A damping ratio fitted to a glide made by a player is a description of the curve, not of its cause: a short aim reads as deep overdamping and an aim past the note reads as ringing, so a real glide must be fitted with the player as well as the spring before its ζ means anything. *(offered by the steward, cycle 15)*
+8. **Proposed for canon** · 2026-11-19 · [[Portamento and Physical Pitch Modeling]] · § Open Questions → Analysis and Listening, question 6, after its existing 'Progressed' line · canon change owed *(proposed by the steward, cycle 15)*
+   Why: The question's measurement now has a second model, and the first result changes what a fitted ζ can be taken to mean.
+   Path: `Projects/Portamento and Physical Pitch Modeling.md`
+   >    - Progressed (2026-11-19, the scroll's cycle 15): `model-fitter/fit_controller.py` fits the player too, a plan, a muscle and a late ear. On the controller's own glides it recovers the aim within 5 cents and the ear's delay within 12 ms, and it shows the spring misreading a player: a scoop fits as ζ ≈ 3, an aim past the note as ζ = 0.5, though nothing rings. A ζ fitted to a singer describes the curve, not its cause. No real glide has been fitted yet.
+
+- run · 2026-11-19 · cycle 15 · taught item 7, proposed item 8 for canon

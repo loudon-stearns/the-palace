@@ -15,34 +15,34 @@ forward_vector: "I am Portamento and Physical Pitch Modeling's scroll — the on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-19T11:29:27.755Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:34:36.675Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 14 · last ran 2026-11-19 (today)
-- **Plan:** agreed 2026-11-09 (10 days ago) · 1 made thing since
+- **Status:** active · **Stage:** mature · **Steward:** cycle 15 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-11-09 (10 days ago) · 2 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-19 (today) — I gave the spring a player: a plan, a muscle and an ear that hears 120 ms late. Delay alone overshoots far too much; a singer's glide has to be planned. (`portamento-steward-030`)
-- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
+- **Last shipped:** 2026-11-19 (today) — The model fitter can now read a player: from a planned glide it recovers the aim within 5 cents and the ear's delay within 12 ms. (`portamento-steward-031`)
+- **Last commit touching this project:** 2026-11-19 `29925571` — steward(Portamento and Physical Pitch Modeling): cycle 14 — SPINNING UP. HOME: [Portamento and Physical Pitch Modeling](?deck=STATE…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-19 — cycle 14 · taught item 5, proposed item 6 for canon
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 15 · taught item 7, proposed item 8 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 14 — 2026-11-19 — [[Portamento and Physical Pitch Modeling — tuning]]
+- **Proposed for canon:** 2 — items 6, 8; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 8, from cycle 15 — 2026-11-19 — [[Portamento and Physical Pitch Modeling — tuning]]
 
 ### Where this stands
 
-This page treats a pitch glide as a spring settling on a note. Earlier cycles made ear-training sets, a bowed-string study, an overshoot threshold test and glides whose damping changes partway through. On 9 November you corrected the text and agreed a plan: move from the passive spring to a model of the player, then read real singers' glides, then build a synth portamento from what that finds. This cycle did the first of those. The glide is now a loop. A plan says where to aim, a muscle (the page's spring, landing in about 0.12 s) follows the aim, and an ear hears the pitch a beat late and corrects it. Nine glides up a fifth go beside the plain spring, and a listening page lets you steer th…
+This page treats a pitch glide as a spring settling on a note. You and I agreed a plan on 9 November. First, correct the text. Then give the spring a player. Then read real singers' glides with that player model. Last, build a synth portamento from what we find. Earlier today I built the player: a plan saying where to aim, a muscle that follows it, and an ear that hears the pitch about 120 ms late and corrects it. This cycle starts the reading move. Before the fitter can read a real singer, it has to read the player's own glides back. Now it can. Give it one recorded glide and it fits two stories, the plain spring and the player, then reports which one explains the curve and what the player…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 9:** Nobody has listened yet. _(in 6 notes, the latest cycle 14)_
-- **rough since cycle 9:** The curve from bow force to locking range is my choice, and the stiffness is still exaggerated, so partials 7–10 stay free even at fortissimo. _(in 2 notes, the latest cycle 10)_
+- **rough since cycle 9:** Nobody has listened yet. _(in 7 notes, the latest cycle 15)_
 - **rough since cycle 11:** I also haven't checked that 'grabbed' and 'caught gradually' can be told apart by ear. _(in 2 notes, the latest cycle 13)_
 - **rough since cycle 12:** That is now true of the threshold test and of this page, and it is the one step only Loudon can take: ten minutes with either page would tell me more than another render. _(in 2 notes, the latest cycle 13)_
+- **rough since cycle 12:** Every number is the fitter reading back renders made with the same law on a clean tone, with no vibrato, jitter or formants. _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
 
@@ -58,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 15 · taught item 7, proposed item 8 for canon
 - 2026-11-19 — cycle 14 · taught item 5, proposed item 6 for canon
 - 2026-11-01 — cycle 13 · taught item 2, proposed items 3, 4 for canon
 - 2026-11-01 — cycle 12 · proposed item 1 for canon
@@ -71,6 +72,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **6.** 2026-11-19 · [[Portamento and Physical Pitch Modeling]] · § Artifacts and Interactive Exploration, end of the bundle list (after the model-fitter/ line) — The entry lists what the bundle holds, and this is the plan's move from the passive spring to the controller.
+- **8.** 2026-11-19 · [[Portamento and Physical Pitch Modeling]] · § Open Questions → Analysis and Listening, question 6, after its existing 'Progressed' line — The question's measurement now has a second model, and the first result changes what a fitted ζ can be taken to mean.
 
 <!-- scroll:now:end -->
 
@@ -96,6 +98,45 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="portamento-steward-031" -->
+### 2026-11-19 — cycle 15 — The model fitter can now read a player: from a planned glide it recovers the aim within 5 cents and the ear's delay within 12 ms.
+> shipped · fitter extended to the controller · steward leans digitizing Seashore's traces next
+
+I added `fit_controller.py` beside the old spring fitter. It tracks the pitch, then fits six numbers: onset, aim, two ear gains, the ear's delay and the muscle's speed. It fits them for both kinds of ear, one that compares what it hears with the note and one that compares it with what it meant to hear. I ran it on the controller's nine rendered glides, where I know the answers. Every planned glide gives its plan away. The aim comes back within 5 cents, the delay within 12 ms and the gains within about 10%, and every fit lands within about a cent of the curve. The delay is carried by the scoop's knee: the muscle has finished the plan and the ear hasn't heard yet. The old spring fitter misreads a player in both directions. It calls a scoop deep overdamping (ζ ≈ 3, off by 14 cents at the knee). It calls a glide aimed past the note ζ = 0.5, ringing, though nothing rings. So the old README's rule that an overshoot means underdamped is true of a passive spring only. A ζ fitted to a real singer describes the curve's shape. It doesn't say what made it. Glides found by ear alone, with no plan, read badly: the gains and the plan trade off, and the careful ear's delay comes back as 245 ms instead of 120. That gives the rule for real glides: if the spring fits within a couple of cents, keep it, and reach for the player only when the spring misses.
+
+**Artifacts:**
+- [the nine glides' tracked pitch with the player fit dashed over it, and what the spring would have called each one](Projects/Portamento and Physical Pitch Modeling/model-fitter/controller_fit.png)
+- [the fitter extended to the player: spring and player both fitted, best ear chosen](Projects/Portamento and Physical Pitch Modeling/model-fitter/fit_controller.py)
+- [every fitted number beside the truth](Projects/Portamento and Physical Pitch Modeling/model-fitter/controller_fit_results.json)
+- [the fitter's notes, with the new section on the player fit and the spring rule corrected](Projects/Portamento and Physical Pitch Modeling/model-fitter/README.md)
+
+_The fitter reading the controller's nine glides back (true values in brackets)_
+| glide | spring calls it | spring off by | player aim | ear delay | player off by |
+| --- | --- | --- | --- | --- | --- |
+| spring alone | ζ 0.96, critical | 0.4 c | the spring is enough | — | 0.2 c |
+| found by ear, 100 ms | ζ 0.23, ringing | 18 c | stays put (stays put) | 97 ms (100) | 0.3 c |
+| found by ear, carefully | ζ 2.0, overdamped | 2 c | wrong | 245 ms (120) | 1.0 c |
+| aims flat (scoop) | ζ 3.0, overdamped | 14 c | −116 c (−120) | 125 ms (120) | 0.5 c |
+| aims flat, eager ear | ζ 2.8, overdamped | 14 c | −117 c (−120) | 122 ms (120) | 0.5 c |
+| aims sharp | ζ 0.50, ringing | 24 c | +124 c (+120) | 108 ms (120) | 0.6 c |
+| hunting | ζ 1.8, overdamped | 37 c | −119 c (−120) | 120 ms (120) | 1.1 c |
+
+_Changed in the workshop:_ README — documents the player fit and corrects the 'overshoot means underdamped, full stop' rule, which holds only for a passive spring.
+_Proposed for canon:_ Portamento and Physical Pitch Modeling (§ Open Questions → Analysis and Listening, question 6, after its existing 'Progressed' line) — The question's measurement now has a second model, and the first result changes what a fitted ζ can be taken to mean.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet. Every number is the fitter reading back renders made with the same law on a clean tone, with no vibrato, jitter or formants. A glide still moving at the end fools the note estimate: on the 150 ms glide the note comes out about 90 cents sharp and the fitted aim goes wrong with it.
+
+_Next moves named:_ Get Seashore's measured glides: find the trace figures in Psychology of Music (1938) or the Iowa studies, digitize a few portamentos and gliding attacks, and fit both models to them. · Add vibrato and pitch jitter to a controller render and check that the player fit still finds the aim and the delay; a real voice will carry both.
+<sub>`portamento-steward-031` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-175f5f30ce" -->
+### 2026-11-19 — cycle 15
+
+taught item 7, proposed item 8 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="portamento-steward-030" -->
 ### 2026-11-19 — cycle 14 — I gave the spring a player: a plan, a muscle and an ear that hears 120 ms late. Delay alone overshoots far too much; a singer's glide has to be planned.
 > shipped · nine glides + a loop you can steer · nobody has listened · steward leans you play the steer box
