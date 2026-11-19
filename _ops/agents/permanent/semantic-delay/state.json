@@ -1,7 +1,7 @@
 {
-  "iteration": 11,
-  "last_active": "2026-11-02T03:38:41.844Z",
-  "last_read_cursor": "semantic-delay-steward-021",
+  "iteration": 12,
+  "last_active": "2026-11-19T11:44:17.112Z",
+  "last_read_cursor": "semantic-delay-steward-023",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

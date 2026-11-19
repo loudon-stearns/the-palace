@@ -34,9 +34,23 @@ What Semantic Delay's steward cycles taught the page, and the changes to the hou
 ## From cycle 11 — 2026-11-01
 
 2. Sing the echo due soonest, not phrase by phrase: with one helper and several phrases in flight, phrase order puts a new phrase's first echo behind an old phrase's last one, and it comes late. *(offered by the steward, cycle 11)*
-3. **Proposed for canon** · 2026-11-01 · [[Semantic Delay]] · § Status, its first paragraph · canon change owed *(proposed by the steward, cycle 11)*
+3. **Proposed for canon** · 2026-11-01 · [[Semantic Delay]] · § Status, its first paragraph · superseded by item 6 *(proposed by the steward, cycle 11)*
    Why: the plugin landed this cycle, so the Status I proposed last cycle (next move: the plugin) is already out of date
    Path: `Projects/Semantic Delay.md`
    > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test. The next move is hearing it in Live, then locking the echoes to the song's tempo.
 
 - run · 2026-11-01 · cycle 11 · taught item 2, proposed item 3 for canon
+
+## From cycle 12 — 2026-11-19
+
+4. A tempo-synced phrase delay has to move every phrase by the same distance: fitting each phrase to its own fewest bars makes a short phrase's echo land on a long one's. *(offered by the steward, cycle 12)*
+5. **Proposed for canon** · 2026-11-19 · `Projects/VST Template/machinery/src/PluginProcessor.cpp` · processBlock, after the reset block; and PluginProcessor.h, beside HasNotes · canon change owed *(proposed by the steward, cycle 12)*
+   Why: Semantic Delay's Sync knob is built and tested, but the shared machinery has no way to pass Live's tempo to the plugin, so it follows its own Tempo knob instead
+   Path: `Projects/VST Template/machinery/src/PluginProcessor.cpp`
+   > A HasTransport hook in the same shape as HasNotes: an algorithm that has transport(bpm, numerator, denominator) gets the host's tempo and time signature from getPlayHead() once per block; one without it never compiles the call. The full code is in Projects/Semantic Delay/plugin/machinery-transport-hook.md.
+6. **Proposed for canon** · 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph · canon change owed *(proposed by the steward, cycle 12)*
+   Why: the tempo lock landed this cycle, so the Status I proposed last cycle is a step behind
+   Path: `Projects/Semantic Delay.md`
+   > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test, and whose Sync knob locks them to whole beats or bars of the song's tempo. The next move is packaging, with the helper installed on its own; hearing it in Live is still owed.
+
+- run · 2026-11-19 · cycle 12 · taught item 4, proposed items 5, 6 for canon

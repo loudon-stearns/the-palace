@@ -1,0 +1,107 @@
+{
+  "phrases": 2,
+  "late": 0,
+  "helper": true,
+  "coupling": true,
+  "voices": 1,
+  "echoes": [
+    {
+      "phrase": 1,
+      "repeat": 1,
+      "due_s": 14.899,
+      "start_s": 14.899,
+      "late_s": 0.0,
+      "len_s": 6.699,
+      "onset_s": 0.499252,
+      "phrase_end_s": 7.198186,
+      "start_sample": 657057,
+      "onset_sample": 22017
+    },
+    {
+      "phrase": 1,
+      "repeat": 2,
+      "due_s": 29.299,
+      "start_s": 29.299,
+      "late_s": 0.0,
+      "len_s": 6.699,
+      "onset_s": 0.499252,
+      "phrase_end_s": 7.198186,
+      "start_sample": 1292097,
+      "onset_sample": 22017
+    },
+    {
+      "phrase": 2,
+      "repeat": 1,
+      "due_s": 20.905,
+      "start_s": 20.905,
+      "late_s": 0.0,
+      "len_s": 4.795,
+      "onset_s": 8.904875,
+      "phrase_end_s": 13.699773,
+      "start_sample": 921905,
+      "onset_sample": 392705
+    },
+    {
+      "phrase": 2,
+      "repeat": 2,
+      "due_s": 32.905,
+      "start_s": 32.905,
+      "late_s": 0.0,
+      "len_s": 4.795,
+      "onset_s": 8.904875,
+      "phrase_end_s": 13.699773,
+      "start_sample": 1451105,
+      "onset_sample": 392705
+    }
+  ],
+  "grid": {
+    "unit": "1 bar",
+    "unit_s": 2.4,
+    "tempo": 100.0,
+    "rows": [
+      {
+        "phrase": 1,
+        "repeat": 1,
+        "units": 6.0,
+        "off_grid_samples": 0.0,
+        "quiet_after_phrase_s": 7.701
+      },
+      {
+        "phrase": 1,
+        "repeat": 2,
+        "units": 12.0,
+        "off_grid_samples": 0.0,
+        "quiet_after_phrase_s": null
+      },
+      {
+        "phrase": 2,
+        "repeat": 1,
+        "units": 5.0,
+        "off_grid_samples": 0.0,
+        "quiet_after_phrase_s": 7.205
+      },
+      {
+        "phrase": 2,
+        "repeat": 2,
+        "units": 10.0,
+        "off_grid_samples": 0.0,
+        "quiet_after_phrase_s": null
+      }
+    ],
+    "on_grid": true,
+    "enough_quiet": true
+  },
+  "backend": "soulx",
+  "device": "mps",
+  "helper_ready_s": 18.8,
+  "run_wall_s": 37.8,
+  "delay_s": 6.0,
+  "repeats": 2,
+  "hold": 1.0,
+  "letgo": 0.5,
+  "steps": 16,
+  "sync": "1 bar",
+  "tempo": 100.0,
+  "output_peak": 0.329,
+  "finite": true
+}

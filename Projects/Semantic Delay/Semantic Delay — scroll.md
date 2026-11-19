@@ -15,33 +15,35 @@ forward_vector: "I am Semantic Delay's scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-02T03:38:41.844Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-19T11:44:17.112Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-02 (today)
-- **Plan:** agreed 2026-09-25 (37 days ago) · 5 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-19 (today)
+- **Plan:** agreed 2026-09-25 (54 days ago) · 6 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-02 (today) — The first Semantic Delay plugin is built and installed: a VST3 and AU whose echoes the real model sings, all four on time in a real-time test. (`semantic-delay-steward-021`)
-- **Last commit touching this project:** 2026-11-01 `4df7659e` — steward(Semantic Delay): cycle 10 — SPINNING UP. HOME: [Semantic Delay](obsidian://open?vault=The%20Palace&…
+- **Last shipped:** 2026-11-19 (today) — The plugin's echoes now lock to the song's tempo: each comes back whole bars after its phrase began, sung by the real model, to the sample. (`semantic-delay-steward-023`)
+- **Last commit touching this project:** 2026-11-08 `1315454d` — Weave — 2026-11-08 — 41 flags closed, 2 carried, 7 declined; 193 link ops; 23 Shop ledgers; 13 Contexts; 40 pages furnished; 8 faces; card to v2.3
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 3 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/helper.log`, `Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/helper.log`, `Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/helper.log`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-01 — cycle 11 · taught item 2, proposed item 3 for canon
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-19 — cycle 12 · taught item 4, proposed items 5, 6 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 3, from cycle 11 — 2026-11-01 — [[Semantic Delay — tuning]]
+- **Proposed for canon:** 2 — items 5, 6; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 6, from cycle 12 — 2026-11-19 — [[Semantic Delay — tuning]]
 
 ### Where this stands
 
-Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two parts: a thin plugin, and a Python helper that holds the voice-conversion model (SoulX-Singer-SVC). In October the real model went behind the helper, and so did a melody knob for each echo: hold your melody, or wander onto the phrase's scale. This cycle built the next step on the plan, the plugin itself. It's a JUCE VST3 and AU, made with VST Template's shared build, and it's installed on this Mac. The audio thread only cuts phrases and plays back what is ready. A second thread talks to the helper. The plugin reports zero latency, because the delay is the effect. I drove the plugin's…
+Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two parts: a thin plugin you put on a send in Live, and a Python helper that holds the voice-conversion model. By early November the real model was behind the helper, each echo had a melody knob, and the first plugin (VST3 and AU) was built and installed. This cycle took the next step on the plan, locking the echoes to the song's tempo. A new Sync knob rounds the delay up to whole beats or bars, measured from when the phrase began, so an echo keeps its phrase's place in the bar. I tested it against the real model at two tempos: every echo landed on time and exactly on the grid. The next s…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 4 notes, the latest cycle 11)_
-- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 4 notes, the latest cycle 11)_
+- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 5 notes, the latest cycle 12)_
+- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 5 notes, the latest cycle 12)_
 - **rough since cycle 8:** The test is offline: live, an echo that finishes late would be clipped at the front, and the instrument doesn't guard against that yet. _(in 2 notes, the latest cycle 9)_
+- **rough since cycle 11:** I didn't open the plugin's editor to see that the two new knobs show up on it. _(in 2 notes, the latest cycle 12)_
 
 ### Open asks
 
@@ -57,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-11-19 — cycle 12 · taught item 4, proposed items 5, 6 for canon
 - 2026-11-01 — cycle 11 · taught item 2, proposed item 3 for canon
 - 2026-11-01 — cycle 10 · proposed item 1 for canon
 
@@ -68,7 +71,8 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **3.** 2026-11-01 · [[Semantic Delay]] · § Status, its first paragraph — the plugin landed this cycle, so the Status I proposed last cycle (next move: the plugin) is already out of date
+- **5.** 2026-11-19 · `Projects/VST Template/machinery/src/PluginProcessor.cpp` · processBlock, after the reset block; and PluginProcessor.h, beside HasNotes — Semantic Delay's Sync knob is built and tested, but the shared machinery has no way to pass Live's tempo to the plugin, so it follows its own Tempo knob instead
+- **6.** 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph — the tempo lock landed this cycle, so the Status I proposed last cycle is a step behind
 
 <!-- scroll:now:end -->
 
@@ -105,6 +109,63 @@ Decided with Loudon when the Phase 1 build was planned (2026-04-20), carried ove
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="semantic-delay-steward-023" -->
+### 2026-11-19 — cycle 12 — The plugin's echoes now lock to the song's tempo: each comes back whole bars after its phrase began, sung by the real model, to the sample.
+> shipped · tempo lock built and tested on the real model · Live's own tempo needs a small hook in the shared machinery
+
+What I built: two new knobs on the plugin. **Sync** is free (as before), 1/8 dotted, 1/4, 1/2 bar, 1 bar or 2 bars. **Tempo** is the tempo Sync uses for now. With Sync on, the Delay time is rounded up to a whole number of that note value and measured from the phrase's first sample. Every phrase moves by the same distance, the way a tape delay moves the whole song. So a line you sing on the one comes back on a one, and the phrases keep their order and spacing. Only the tempo is needed, not where the playhead is, because the echo is just the phrase shifted by an exact number of beats.
+
+What I measured, with the plugin's own code playing in real time against the real model: at 100 bpm, Sync on 1 bar, Delay 14 s (which rounds up to 6 bars), all four echoes were on time. Each one started exactly 6 or 12 bars after its phrase began, to the sample, and none overlapped. At 90 bpm on 1/8 dotted it was the same, at 28 and 56 dotted eighths. The plugin's sketch check, pluginval, auval and the host check all pass, and the new build is installed.
+
+What I passed over: my first version fitted each phrase to its own fewest bars. The long phrase got 6 bars and the short one 5, so the short phrase's echo landed on top of the long one's. The picture of that is below. I switched to one distance for every phrase.
+
+What's missing: the shared plugin machinery (VST Template's) has no way to hand Live's tempo to the plugin. I wrote the receiving end in the plugin, and a draft of the small change the machinery needs, in the same shape as its MIDI hook. Until that change lands, Sync follows the Tempo knob, not Live.
+
+**Artifacts:**
+- [listen with a click on every beat: the two sung phrases, then their echoes sung by the model, 6 and 12 bars later at 100 bpm](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/plugin-output-with-click.wav)
+- [what went in and what the plugin played; gold lines are bar lines; all four echoes on time](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/timeline.png)
+- [the same output without the click](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/plugin-output.wav)
+- [every echo's start, its distance in bars from its phrase's start, and the grid check](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-4-100bpm/report.json)
+- [the dub value: 1/8 dotted at 90 bpm, echoes 28 dotted eighths after each phrase began](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/plugin-output-with-click.wav)
+- [the 1/8-dotted run, pictured](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/timeline.png)
+- [its grid check](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/report.json)
+- [the 1/8-dotted run without the click](Projects/Semantic Delay/plugin/proofs/echo-through-helper-soulx-sync-1-90bpm/plugin-output.wav)
+- [the version I passed over: each phrase fitted to its own fewest bars, and the second phrase's echo lands on the first's](Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/timeline.png)
+- [its numbers: 6 bars for one phrase, 5 for the other](Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/report.json)
+- [hear the collision](Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/plugin-output-with-click.wav)
+- [the passed-over run without the click](Projects/Semantic Delay/plugin/proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/plugin-output.wav)
+- [Sync and Tempo, the echo timing, and transport(), the receiving end for the host's tempo](Projects/Semantic Delay/plugin/src/Algorithm.h)
+- [the real-time test host now takes a sync and a tempo and hands the tempo over as a host would](Projects/Semantic Delay/plugin/tests/echo_through_helper.cpp)
+- [--sync and --tempo, the grid check, and the output with a click](Projects/Semantic Delay/plugin/tests/run_echo_test.py)
+- [draft: the change VST Template's machinery needs so Live's tempo reaches the plugin](Projects/Semantic Delay/plugin/machinery-transport-hook.md)
+
+_Tempo lock, real model, plugin code in real time_
+| setting | phrase | 1st echo after phrase began | 2nd echo | late | off the grid |
+| --- | --- | --- | --- | --- | --- |
+| 100 bpm · 1 bar · Delay 14 s | 1 | 6 bars | 12 bars | 0 s | 0 samples |
+| 100 bpm · 1 bar · Delay 14 s | 2 | 6 bars | 12 bars | 0 s | 0 samples |
+| 90 bpm · 1/8 dotted · Delay 14 s | 1 | 28 × 1/8. | 56 × 1/8. | 0 s | 0 samples |
+| 90 bpm · 1/8 dotted · Delay 14 s | 2 | 28 × 1/8. | 56 × 1/8. | 0 s | 0 samples |
+| passed over: fewest bars each | 1 / 2 | 6 bars / 5 bars | 12 / 10 | 0 s | echoes overlap |
+
+_Changed in the workshop:_ README — the Sync and Tempo knobs, the synced real-model test, and two gotchas (one distance for every phrase; Live's tempo not reaching the plugin yet)
+_Changed in the workshop:_ machinery-transport-hook — new draft: the change the shared machinery needs to hand the host's tempo to the plugin
+_Proposed for canon:_ Projects/VST Template/machinery/src/PluginProcessor.cpp (processBlock, after the reset block; and PluginProcessor.h, beside HasNotes) — Semantic Delay's Sync knob is built and tested, but the shared machinery has no way to pass Live's tempo to the plugin, so it follows its own Tempo knob instead; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Semantic Delay (§ Status, its first paragraph) — the tempo lock landed this cycle, so the Status I proposed last cycle is a step behind; owed in the tuning ledger until Loudon's review; it replaces item 3
+
+_Left rough:_ Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. The singer and phrases are still SoulX's examples, not your voice. Live's tempo doesn't reach the plugin until the shared machinery takes the hook; Sync follows the Tempo knob meanwhile. I didn't open the plugin's editor to see that the two new knobs show up on it.
+
+_Next moves named:_ Package it, the next step on the plan: an install script that sets up the helper on its own and starts it when you log in, so the plugin works when Live opens. · Once the machinery hook lands, rebuild and check in Live that Sync follows Live's tempo. · Listening in Live is the one check only you can make; it has been open since early October.
+<sub>`semantic-delay-steward-023` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-0eda1788fe" -->
+### 2026-11-19 — cycle 12
+
+taught item 4, proposed items 5, 6 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="semantic-delay-steward-021" -->
 ### 2026-11-02 — cycle 11 — The first Semantic Delay plugin is built and installed: a VST3 and AU whose echoes the real model sings, all four on time in a real-time test.
 > shipped · plugin passes every check · not yet heard in Live · steward leans try it in Live next

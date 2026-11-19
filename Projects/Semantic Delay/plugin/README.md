@@ -28,12 +28,14 @@ front, and is counted.
 
 | knob | what it does |
 |---|---|
-| Delay | 2–30 s from the end of a phrase to its first echo. With the model at about 1 s of compute per sung second (16 steps), the delay must be at least the phrase length plus a little, or the echo comes late. |
+| Delay | free: 2–30 s from the end of a phrase to its first echo. Synced: rounded up to whole note values and measured from when the phrase began. With the model at about 1 s of compute per sung second (16 steps), the delay must be at least the phrase length plus a little, or the echo comes late. |
 | Repeats, Feedback | 1–4 echoes; each repeat is quieter by the feedback amount. |
 | Voice | which of the helper's reference singers sings, in the helper's own order (`prompts.list`). |
 | Hold melody | the melody knob of the first echo: 1 sings your melody, 0 wanders onto the phrase's scale. |
 | Let go | how much each later repeat loosens: repeat i is held at `hold × (1 − letgo)^i`. Repeats with the same setting are sung once and reused. |
 | Quality | 16 steps (fast) or 32 (fine): the half of the open speed-vs-quality question a knob can answer. |
+| Sync | free, or lock the echoes to the tempo: 1/8 dotted, 1/4, 1/2 bar, 1 bar, 2 bars. Every phrase moves by the same whole number of the note value, so an echo keeps its phrase's place in the bar. |
+| Tempo | the tempo Sync uses until the machinery hands over the host's (`machinery-transport-hook.md`); then it is used only when the host gives none. |
 | Dry, Wet, Phrase gate | levels, and how loud a sound must be to start a phrase. |
 
 ## Where the helper is
@@ -63,8 +65,23 @@ the wet side; it tries again on the next phrase.
   time, all sung by the reference singer. Report, picture and output in
   `proofs/echo-through-helper-soulx/`. `--backend stub` checks the timing
   without the model.
+- `tests/run_echo_test.py --backend soulx --sync 4 --tempo 100 --delay 14`
+  (2026-11-19): synced to one bar, 14 s rounds up to 6 bars. All four echoes on
+  time, each exactly 6 or 12 bars after its phrase began, to the sample, none
+  overlapping; output with a click on every beat in
+  `proofs/echo-through-helper-soulx-sync-4-100bpm/`. The same at 1/8 dotted,
+  90 bpm (28 dotted eighths).
 
 ## Gotchas
+
+- **Sync moves every phrase by the same distance.** Fitting each phrase to its
+  own fewest bars gave a long phrase 6 bars and a short one 5, and the short
+  one's echo landed on the long one's
+  (`proofs/passed-over-fewest-bars-per-phrase-soulx-100bpm/timeline.png`). A
+  tape delay moves the whole song; so does this.
+- **Live's tempo doesn't reach the plugin yet.** The shared machinery has no
+  way to hand the host's tempo to the algorithm; Sync follows the Tempo knob
+  until the hook in `machinery-transport-hook.md` lands.
 
 - **The phrase gate counted its own hangover.** The 0.3 s of quiet that closes
   a phrase counted toward the 0.2 s minimum, so a click was always long enough

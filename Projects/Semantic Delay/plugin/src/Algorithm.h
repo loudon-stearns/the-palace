@@ -17,6 +17,19 @@
 // An echo that comes back after its time plays at once, late, rather than
 // clipped at the front, and is counted in the `late` probe.
 //
+// Sync locks the echoes to the song's tempo. Free, an echo starts Delay
+// seconds after its phrase ends. Synced, the Delay is rounded up to a whole
+// number of the chosen note value and measured from when the phrase *began*,
+// the same distance for every phrase, as a tape delay moves the whole song: an
+// echo keeps its phrase's place in the bar (sung on the one, it comes back on
+// a one) and the phrases keep their order and spacing. Only the tempo is
+// needed, not the playhead, because the echo is the phrase moved by an exact
+// number of beats. A phrase too long to be sung inside that distance comes late.
+// (Fitting each phrase to its own fewest bars was tried on 2026-11-19 and let
+// a short phrase's echo land on a long one's: proofs/passed-over-….) The tempo
+// is the host's when the machinery hands it over (transport(), below), else
+// the Tempo knob.
+//
 // reference/sketch.py mirrors the audio thread with no helper reachable: the
 // gate, the phrase count and the dry path. tests/echo_through_helper.cpp drives
 // this same file against the real helper in real time.
@@ -40,7 +53,7 @@ namespace algo
     using tpl::Taper;
 
     // ── 1. Parameters ──────────────────────────────────────────────────────────
-    enum Param { Delay, Repeats, Feedback, Voice, Hold, LetGo, Steps, Dry, Wet, Gate, kNumParams };
+    enum Param { Delay, Repeats, Feedback, Voice, Hold, LetGo, Steps, Dry, Wet, Gate, Sync, Tempo, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id          name           unit  min    max    default taper          smooth  choices             auto   group     hero
@@ -54,6 +67,8 @@ namespace algo
         { "dry",      "Dry",          "dB", -60.0,  6.0,   0.0,  Taper::Linear, 20.0,  "",                 true,  "Mix"           },
         { "wet",      "Wet",          "dB", -60.0,  6.0,   0.0,  Taper::Linear, 20.0,  "",                 true,  "Mix"           },
         { "gate",     "Phrase gate",  "dB", -70.0, -20.0, -45.0, Taper::Linear,  0.0,  "",                 true,  "Phrase"        },
+        { "sync",     "Sync",         "",    0.0,   5.0,   0.0,  Taper::Choice,  0.0,  "free|1/8 dotted|1/4|1/2 bar|1 bar|2 bars", true, "Echo" },
+        { "tempo",    "Tempo",        "bpm", 60.0, 200.0, 120.0, Taper::Linear,  0.0,  "",                 true,  "Echo"          },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -80,7 +95,7 @@ namespace algo
         int len = 0;
 
         // Written by the audio thread before Queued; read by the worker after.
-        int64_t end = 0, delay = 0;
+        int64_t end = 0, anchor = 0, period = 0;
         int repeats = 1, voice = 0, steps = 16, seq = 0;
         int next = 0;                          // the worker's: the next repeat to sing
         double feedback = 0.6, hold = 1.0, letgo = 0.5;
@@ -94,6 +109,25 @@ namespace algo
         std::array<int64_t, kMaxTaps> tapStart {};
         std::array<int, kMaxTaps> tapPos {};
     };
+
+    // Sync's note values, in beats; the bar ones are scaled by the bar's length.
+    inline constexpr double kSyncBeats[] = { 0.0, 0.75, 1.0, 0.5, 1.0, 2.0 };
+    inline constexpr bool   kSyncInBars[] = { false, false, false, true, true, true };
+
+    // Where repeat i of a phrase is due: anchor + (i + 1) × period, in samples.
+    // Free, the anchor is the phrase's end and the period the Delay; synced, the
+    // anchor is the phrase's first sample and the period the Delay rounded up to
+    // a whole number of the note value.
+    struct Timing { int64_t anchor, period; };
+    inline Timing echoTiming (int64_t begin, int64_t end, double delaySec, int sync, double bpm, double beatsPerBar, double sr)
+    {
+        const int64_t delay = (int64_t) std::lround (delaySec * sr);
+        if (sync <= 0 || sync >= (int) std::size (kSyncBeats) || bpm <= 0.0) return { end, delay };
+        const double beats = kSyncBeats[sync] * (kSyncInBars[sync] ? beatsPerBar : 1.0);
+        const double unit = beats * 60.0 / bpm * sr;
+        const double n = std::max (1.0, std::ceil ((double) delay / unit - 1e-9));
+        return { begin, (int64_t) std::llround (n * unit) };
+    }
 
     // The melody knob of repeat i: the first holds `hold`, each later one lets go by `letgo`.
     inline double tapCoupling (double hold, double letgo, int i) { return hold * std::pow (1.0 - letgo, (double) i); }
@@ -118,6 +152,7 @@ namespace algo
         double acc = 0.0;
         int capturing = -1, seq = 0;
         double sent = 0, late = 0;
+        double hostBpm = 0.0, hostBeatsPerBar = 4.0;   // from transport(); 0 bpm = none, use the knob
 
         Algorithm() = default;
         Algorithm (const Algorithm&) = delete;
@@ -148,6 +183,15 @@ namespace algo
             }
             quit = false;
             worker = std::thread ([this] { run(); });
+        }
+
+        // Audio thread, once per block, before step(): the host's tempo and time
+        // signature. Called by the machinery when it can read the host's playhead;
+        // a bpm of 0 means the host gave none, and the Tempo knob is used.
+        void transport (double bpm, int numerator, int denominator)
+        {
+            hostBpm = bpm > 0.0 ? bpm : 0.0;
+            hostBeatsPerBar = numerator > 0 && denominator > 0 ? numerator * 4.0 / denominator : 4.0;
         }
 
         // Audio thread. Clears the phrase cutter; echoes already on their way keep coming.
@@ -209,7 +253,7 @@ namespace algo
                     if (len == 0) continue;   // the helper gave nothing back for this repeat
                     if (s.tapStart[(size_t) i] < 0)
                     {
-                        const int64_t due = s.end + (int64_t) (i + 1) * s.delay;
+                        const int64_t due = s.anchor + (int64_t) (i + 1) * s.period;
                         s.tapStart[(size_t) i] = std::max (due, now);
                         if (now > due) late += 1;
                     }
@@ -261,7 +305,13 @@ namespace algo
             above = below = 0;
             if (sung < minLen) { s.state.store (Free, std::memory_order_release); capturing = -1; return; }
             s.end      = now + 1;
-            s.delay    = (int64_t) std::lround (v[Delay] * sr);
+            const double bpm = hostBpm > 0.0 ? hostBpm : v[Tempo];
+            // s.in[0] was heard at end − len; the audio thread plays a tap's first
+            // sample one step before its due time, hence the + 1, so a synced echo
+            // lands exactly whole beats after its phrase's first sample.
+            const auto t = echoTiming (s.end - s.len + 1, s.end, v[Delay], (int) v[Sync], bpm, hostBeatsPerBar, sr);
+            s.anchor   = t.anchor;
+            s.period   = t.period;
             s.repeats  = std::clamp ((int) v[Repeats] + 1, 1, kMaxTaps);
             s.feedback = v[Feedback];
             s.voice    = (int) v[Voice];
@@ -301,7 +351,7 @@ namespace algo
                 for (auto& s : slots)
                 {
                     if (s.state.load (std::memory_order_acquire) != Converting || s.next >= s.repeats) continue;
-                    const int64_t due = s.end + (int64_t) (s.next + 1) * s.delay;
+                    const int64_t due = s.anchor + (int64_t) (s.next + 1) * s.period;
                     if (job == nullptr || due < soonest) { job = &s; soonest = due; }
                 }
                 if (job == nullptr) { std::this_thread::sleep_for (std::chrono::milliseconds (10)); continue; }

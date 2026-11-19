@@ -7,7 +7,8 @@
 // and prints one line per echo: when it was due, when it started, how late.
 // run_echo_test.py starts the helper, makes the files, and measures the result.
 //
-//   echo_through_helper in.f32 sr out.f32 delay repeats hold letgo steps voice
+//   echo_through_helper in.f32 sr out.f32 delay repeats hold letgo steps voice [sync tempo]
+//   sync is Sync's index (0 free … 4 one bar); tempo in bpm, handed over as the host's.
 #include "Algorithm.h"
 
 #include <chrono>
@@ -39,16 +40,18 @@ int main (int argc, char** argv)
     v[algo::Voice] = std::atof (argv[9]);
     v[algo::Dry] = 0.0;
     v[algo::Wet] = 0.0;
+    if (argc > 11) { v[algo::Sync] = std::atof (argv[10]); v[algo::Tempo] = std::atof (argv[11]); }
 
     auto alg = std::make_unique<algo::Algorithm>();
     alg->prepare (sr);
     alg->reset (v);
+    if (argc > 11) alg->transport (v[algo::Tempo], 4, 4);   // as the machinery would, from the host's playhead
 
     const int block = 512;
     const int64_t total = (int64_t) in.size() + (int64_t) ((v[algo::Repeats] + 1) * v[algo::Delay] * sr) + (int64_t) (12 * sr);
     std::vector<float> out;
     out.reserve ((size_t) total * 2);
-    std::map<std::tuple<int, int>, std::tuple<int64_t, int64_t, int>> echoes;   // (phrase, repeat) -> due, start, length
+    std::map<std::tuple<int, int>, std::tuple<int64_t, int64_t, int, int64_t, int64_t>> echoes;   // (phrase, repeat) -> due, start, length, anchor, phrase length
     const auto t0 = std::chrono::steady_clock::now();
     bool helperSeen = false;
 
@@ -67,7 +70,7 @@ int main (int argc, char** argv)
         for (auto& s : alg->slots)
             for (int i = 0; i < s.repeats; ++i)
                 if (s.tapStart[(size_t) i] >= 0 && s.tapLen[(size_t) i] > 0)
-                    echoes[{ s.seq, i }] = { s.end + (int64_t) (i + 1) * s.delay, s.tapStart[(size_t) i], s.tapLen[(size_t) i] };
+                    echoes[{ s.seq, i }] = { s.anchor + (int64_t) (i + 1) * s.period, s.tapStart[(size_t) i], s.tapLen[(size_t) i], s.end - s.len + 1, s.end };
         // pace to the wall clock, as a sound card would
         const auto due = t0 + std::chrono::duration<double> ((double) (n + block) / sr);
         std::this_thread::sleep_until (due);
@@ -81,9 +84,10 @@ int main (int argc, char** argv)
     bool first = true;
     for (auto& [key, val] : echoes)
     {
-        std::printf ("%s{\"phrase\":%d,\"repeat\":%d,\"due_s\":%.3f,\"start_s\":%.3f,\"late_s\":%.3f,\"len_s\":%.3f}",
+        std::printf ("%s{\"phrase\":%d,\"repeat\":%d,\"due_s\":%.3f,\"start_s\":%.3f,\"late_s\":%.3f,\"len_s\":%.3f,\"onset_s\":%.6f,\"phrase_end_s\":%.6f,\"start_sample\":%lld,\"onset_sample\":%lld}",
                      first ? "" : ",", std::get<0> (key), std::get<1> (key) + 1,
-                     std::get<0> (val) / sr, std::get<1> (val) / sr, (std::get<1> (val) - std::get<0> (val)) / sr, std::get<2> (val) / sr);
+                     std::get<0> (val) / sr, std::get<1> (val) / sr, (std::get<1> (val) - std::get<0> (val)) / sr, std::get<2> (val) / sr,
+                     std::get<3> (val) / sr, std::get<4> (val) / sr, (long long) std::get<1> (val), (long long) std::get<3> (val));
         first = false;
     }
     std::printf ("]}\n");
