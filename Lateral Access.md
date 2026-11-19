@@ -230,3 +230,6 @@ music. The front door is rarely the right door.
 
 - **Is lateral access a technique or a relational property?** [[Confucianism]] frames identity as constituted by relational roles, so lateral access may be a quality of the coupling as much as a method; the oblique portrait session worked inside trust and play already built. But a trusting room can only show that trust helps, not that it is needed, and ACT's lateral techniques work without one: word repetition with strangers in a lab (Masuda, Hayes, Sackett & Twohig, 2004), and ACT self-help by book or computer, stronger with a clinician's guidance (French, Golijani-Moghaddam & Schröder, 2017). Trust looks like an amplifier, not a key. The test that would settle it is the same oblique move, made with trust and without.
 
+## Active Baton
+
+[[Lateral Access — baton]] — drafted 2026-11-18
