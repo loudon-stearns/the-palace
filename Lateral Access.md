@@ -31,7 +31,7 @@ links:
   - target: "[[Lateral Access — Context]]"
     type: spawned
     label: rationale-archive
-forward_vector: "I want to practice and develop productive oblique methods in the vigorous furtherance of science — helping all palace citizens work together toward their common joyful future."
+forward_vector: "I want to practice productive oblique methods on the palace itself: worn over another page, I wake it sideways, with questions about anything but what it claims, and bring back what the front door can't reach — a voice, a room, a sound made real through the Shop — aiming, for now, at a flexible page, in the vigorous furtherance of science and the common joyful future of all palace citizens."
 ---
 
 # Lateral Access
