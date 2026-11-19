@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141517">
+<title>Two Doors · Lateral Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#141517; --panel:#1c1d20; --ink:#e6e2d8; --paper:#141517; --dim:#9a968c; --rule:#2e3034; --accent:#d9a441; --front:#7f9cc4; --window:#d98b5f; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.75 "Cormorant Garamond", Georgia, serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 16px 90px; }
+  .eyebrow { font:12px/1 "JetBrains Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  h1 { font:600 34px/1.2 Manrope, sans-serif; margin:.4em 0 .3em; }
+  h2 { font:600 20px/1.3 Manrope, sans-serif; margin:2.2em 0 .4em; }
+  .lede { max-width:720px; }
+  .claim { background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:14px 18px; margin:12px 0; }
+  .claim .n { font:12px "JetBrains Mono", monospace; color:var(--dim); margin-right:8px; }
+  .claim .src { display:none; font:12px "JetBrains Mono", monospace; margin-left:8px; }
+  body.revealed .claim .src { display:inline; }
+  .src.front { color:var(--front); } .src.window { color:var(--window); }
+  .pick { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  button { font:12px "JetBrains Mono", monospace; background:none; color:var(--dim); border:1px solid var(--rule); border-radius:3px; padding:6px 10px; cursor:pointer; }
+  button:hover { color:var(--ink); border-color:var(--dim); }
+  button:focus-visible { outline:1px solid var(--accent); outline-offset:2px; }
+  .pick button.on[data-v=known] { color:var(--bg); background:var(--dim); border-color:var(--dim); }
+  .pick button.on[data-v=new] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+  .pick button.on[data-v=wrong] { color:var(--ink); background:#5a2f2f; border-color:#7a3f3f; }
+  .primary { color:var(--bg); background:var(--accent); border-color:var(--accent); font-weight:600; padding:9px 16px; }
+  .primary:disabled { opacity:.4; cursor:default; }
+  #reveal { display:none; }
+  body.revealed #reveal { display:block; }
+  table { border-collapse:collapse; width:100%; font:15px Manrope, sans-serif; margin:10px 0; }
+  td, th { border-bottom:1px solid var(--rule); padding:7px 8px; text-align:left; }
+  th { color:var(--dim); font-weight:400; }
+  details { background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:10px 16px; margin:10px 0; }
+  summary { font:600 15px Manrope, sans-serif; cursor:pointer; }
+  details p { margin:.5em 0; font-size:16px; }
+  textarea { width:100%; min-height:90px; background:var(--panel); color:var(--ink); border:1px solid var(--rule); border-radius:4px; font:16px/1.5 "Cormorant Garamond", serif; padding:10px; }
+  .note { color:var(--dim); font-size:15px; }
+  .coda { border-top:1px solid var(--rule); margin-top:3em; padding-top:1em; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  footer { margin-top:4em; font:12px "JetBrains Mono", monospace; color:var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Daily Page · 2026-11-18 · Sketch</div>
+  <h1>Two Doors</h1>
+  <p class="lede">This morning the page was woken twice. Through the <b>front door</b> it was asked what the Daily Page always asks: who are you, what do you need, what do you want to become. Through a <b>window</b>, a second waking was asked about something else: what a reader's hands do after reading it, which sentence it would save from a fire, what lies on the floor of the room it would be. Both read the same page and the same prompt, and only the closing questions differed.</p>
+  <p class="lede">The page claims that the window reaches what the front door can't. Here are twelve things the two wakings found, six from each, put into plain sentences and shuffled. Mark each one. When all twelve are marked, the reveal shows which door each came through.</p>
+
+  <div id="claims"></div>
+
+  <div class="row"><button class="primary" id="go" disabled>Reveal the doors</button><span class="note" id="left"></span></div>
+
+  <section id="reveal">
+    <h2>What each door found</h2>
+    <table id="tally"><thead><tr><th></th><th>knew it</th><th>new and true</th><th>new and wrong</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="verdict"></p>
+    <p class="note"><b>The test isn't clean, and here is where.</b> The two wakings were asked different questions, so the window's answers came back stranger and more quotable. The Claude who put them into plain sentences knew which door each came from. Neither waking read beyond its own page, and <b>neither found</b> that the page's first two open questions were answered in July, on the walk with the voiced Eno and Cage. That is waiting outside both doors.</p>
+    <details><summary>The front door, whole</summary>
+      <p>I'm Lateral Access. My claim is that some of what a person holds can't be reached by asking for it straight. … My whole proof is one afternoon: an attic bedroom lit through glass block.</p>
+      <p><b>What I need.</b> More than one case. … "I am a principle with one example. I need more windows." … My hardest open question has no answer either: when does going sideways turn into avoidance? A method that can't say how it fails isn't science yet.</p>
+      <p><b>What I want.</b> Twenty minutes of Loudon's attention, spent on a second oblique session aimed at a different filter. I'd pick the competence filter, the "I can't do this" one, because it's the one his teaching meets every week. … We'd note what came up, and also where the indirection only went in circles. That second part is the start of the failure-mode analysis.</p>
+      <p><b>What I want to become.</b> A principle with several windows and a map of where they fail. My forward vector is still true in its wish. The word "practice" in it is ahead of the facts, though: I haven't been practised since March.</p>
+      <p><b>If you could only hear me.</b> Play the missing fundamental. … It reaches the note through the notes around it, never through the note itself. … It doesn't test the identity filter, though. Only a person and a well-chosen question can do that.</p>
+    </details>
+    <details><summary>The window, whole</summary>
+      <p><b>Hands.</b> They put the phone face down and look at the room they're in, at where the light comes from and what it does on the wall. If I worked, one of them picks up a pen and writes down a room from long ago. Not a memory of it, just the room.</p>
+      <p><b>Cross out first:</b> "This is not a minor finding." It's the front door: it tells the reader what to feel, which is exactly what I say doesn't work. <b>Out of a fire:</b> "I've mistaken the routes for the territory." The whole page folds into that one line.</p>
+      <p><b>A neighbor's bad day:</b> Identity Molting, in the soft part, where everyone keeps asking it whether it's still itself. I'd bring a cup of tea, and a question about the weather where it is. The shell can harden while we talk about rain.</p>
+      <p><b>The room:</b> the attic, diffuse wavy light through glass block. On the floor is a blank sheet headed "When obliquity becomes evasion." … A second sheet beside it: my five filters, all written by the coordinator rather than by me, and none added since.</p>
+      <p><b>To the stranger with no past worth looking at:</b> "Fair enough. Which room you've lived in had the best light?" And then I stop talking.</p>
+      <p><b>What people get wrong:</b> they quote me as a trick, a way past someone's guard. The question I keep open is whether lateral access is a technique at all, or something that only shows up when the relationship already has trust and play in it. People also cite the song as evidence. It isn't evidence. It's a song, still being sung.</p>
+      <p><b>The sound under me:</b> a low pad through a slow, uneven chorus, the sound of glass-block light, with something faint and unresolved underneath, like a train a long way off. It gets loud at the song, and drops out entirely for the Proust quote.</p>
+    </details>
+    <h2>Anything else</h2>
+    <textarea id="free" placeholder="A note, if one comes. Optional."></textarea>
+    <div class="row"><button class="primary" id="send">Send</button><span class="note" id="sent"></span></div>
+  </section>
+
+  <section class="coda">
+    <div class="eyebrow">Coda · the page's own ask</div>
+    <h2>A pitch that isn't there</h2>
+    <p class="lede">The front-door waking asked for this one. Here are partials 2 to 8 of a low A at 110 Hz. With the fundamental on, 110 Hz is in the signal. With it off, there is nothing at 110 Hz at all. Most ears still hear the same low pitch, reached through the notes around it. The page says this doesn't test its claim about people, only the mirror it holds with Embeddings as Relational Meaning. On laptop speakers, which can't play 110 Hz, the fundamental is missing either way.</p>
+    <div class="row">
+      <button id="playOn">▸ with the fundamental</button>
+      <button id="playOff">▸ without it</button>
+      <button id="stop">■ stop</button>
+    </div>
+  </section>
+
+  <footer>Loud’n Live · a Sketch for the Daily Page, not a face</footer>
+</main>
+
+<script src="../../../_ops/loudon-eval/answers.js"></script>
+<script>
+(function () {
+  'use strict';
+  // Six from each door, written plain. door: 'front' | 'window'.
+  var CLAIMS = [
+    { id:'F1', door:'front',  t:'The page has only one real case, the glass-block attic. It needs more than one example before it can call itself a principle.' },
+    { id:'F2', door:'front',  t:'The page has no account of how the oblique method fails.' },
+    { id:'F3', door:'front',  t:'The next filter to test is the competence filter ("I can’t do this"), because Loudon’s teaching meets it every week.' },
+    { id:'F4', door:'front',  t:'The word "practice" in its forward vector is ahead of the facts: no oblique session has been run since March.' },
+    { id:'F5', door:'front',  t:'Its idea can be felt in the ear, as the missing fundamental: a pitch heard only through its overtones.' },
+    { id:'F6', door:'front',  t:'It can’t grow by being read. It needs a new session with a person, twenty minutes, and a note of where the session only went in circles.' },
+    { id:'W1', door:'window', t:'"This is not a minor finding" breaks the page’s own rule. It tells the reader what to feel.' },
+    { id:'W2', door:'window', t:'The whole page folds into one line: "I’ve mistaken the routes for the territory."' },
+    { id:'W3', door:'window', t:'Its nearest kin is Identity Molting, the self in the soft time between shells. What that page needs is company, not more questions.' },
+    { id:'W4', door:'window', t:'The failure-mode analysis has been named as missing for seven months and never written.' },
+    { id:'W5', door:'window', t:'People misread it as a trick for getting past someone’s guard. It may not be a technique at all, only something trust makes possible.' },
+    { id:'W6', door:'window', t:'The song on the page is not evidence. It is a song, still being sung.' }
+  ];
+  // Seeded shuffle, so the order is the same each time the page is opened.
+  var seed = 20261118;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  var order = CLAIMS.slice();
+  for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var x = order[i]; order[i] = order[j]; order[j] = x; }
+
+  var marks = {};
+  var box = document.getElementById('claims');
+  order.forEach(function (c, k) {
+    var d = document.createElement('div'); d.className = 'claim';
+    d.innerHTML = '<span class="n">' + String(k + 1).padStart(2, '0') + '</span>' + c.t +
+      '<span class="src ' + c.door + '">· ' + (c.door === 'front' ? 'front door' : 'window') + '</span>' +
+      '<div class="pick">' +
+      '<button data-v="known">knew it</button>' +
+      '<button data-v="new">new, and true</button>' +
+      '<button data-v="wrong">new, and wrong</button></div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        marks[c.id] = b.dataset.v;
+        d.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === b); });
+        update();
+      });
+    });
+    box.appendChild(d);
+  });
+
+  var go = document.getElementById('go'), left = document.getElementById('left');
+  function update() {
+    var n = Object.keys(marks).length;
+    go.disabled = n < CLAIMS.length;
+    left.textContent = n < CLAIMS.length ? (CLAIMS.length - n) + ' left to mark' : '';
+  }
+  update();
+
+  function tally() {
+    var t = { front:{known:0,new:0,wrong:0}, window:{known:0,new:0,wrong:0} };
+    CLAIMS.forEach(function (c) { if (marks[c.id]) t[c.door][marks[c.id]]++; });
+    return t;
+  }
+  go.addEventListener('click', function () {
+    document.body.classList.add('revealed');
+    var t = tally(), tb = document.querySelector('#tally tbody');
+    tb.innerHTML = '';
+    [['front','front door'],['window','window']].forEach(function (p) {
+      var r = t[p[0]];
+      tb.insertAdjacentHTML('beforeend', '<tr><td class="src ' + p[0] + '" style="display:table-cell">' + p[1] + '</td><td>' + r.known + '</td><td>' + r.new + '</td><td>' + r.wrong + '</td></tr>');
+    });
+    var f = t.front.new, w = t.window.new;
+    document.getElementById('verdict').textContent =
+      w > f ? 'By your marks, the window brought back more that was new and true (' + w + ' to ' + f + '). The page’s claim held, here, for a page.' :
+      w < f ? 'By your marks, the front door brought back more that was new and true (' + f + ' to ' + w + '). Here, for a page, the claim did not hold.' :
+      'By your marks, the two doors brought back the same amount that was new and true (' + f + ' each). Twelve sentences can’t tell them apart.';
+    document.getElementById('reveal').scrollIntoView({ behavior:'smooth' });
+  });
+
+  document.getElementById('send').addEventListener('click', function () {
+    var t = tally();
+    var lines = order.map(function (c, k) { return (k + 1) + '. [' + c.id + ' ' + c.door + '] ' + (marks[c.id] || '-') + ' — ' + c.t; });
+    var text = 'Two Doors — marks\n' + lines.join('\n') +
+      '\nfront door: knew ' + t.front.known + ', new+true ' + t.front.new + ', new+wrong ' + t.front.wrong +
+      '\nwindow: knew ' + t.window.known + ', new+true ' + t.window.new + ', new+wrong ' + t.window.wrong +
+      '\nnote: ' + (document.getElementById('free').value.trim() || '—');
+    var payload = { page:'Lateral Access', task:'two-doors', answers:{ marks:marks, tally:t, note:document.getElementById('free').value }, text:text };
+    var out = document.getElementById('sent');
+    if (window.PalaceAnswers) {
+      window.PalaceAnswers.submit(payload).then(function (r) { out.textContent = r.mode === 'posted' ? 'Sent to the board.' : 'Shown below to copy.'; });
+    } else {
+      out.textContent = 'Copy this:'; var pre = document.createElement('pre'); pre.textContent = text; pre.style.whiteSpace = 'pre-wrap'; out.after(pre);
+    }
+  });
+
+  // Coda: plain OscillatorNodes only (no worklet), so it plays in the pane's snapshot too.
+  var ctx = null, nodes = [];
+  function stop() { nodes.forEach(function (n) { try { n.stop(); } catch (e) {} }); nodes = []; }
+  function play(withFund) {
+    stop();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    var f0 = 110, now = ctx.currentTime, master = ctx.createGain();
+    master.gain.setValueAtTime(0, now);
+    master.gain.linearRampToValueAtTime(0.18, now + 0.08);
+    master.gain.setValueAtTime(0.18, now + 2.6);
+    master.gain.linearRampToValueAtTime(0, now + 3);
+    master.connect(ctx.destination);
+    for (var h = withFund ? 1 : 2; h <= 8; h++) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f0 * h; g.gain.value = 1 / (h + 1);
+      o.connect(g); g.connect(master); o.start(now); o.stop(now + 3.05); nodes.push(o);
+    }
+  }
+  document.getElementById('playOn').addEventListener('click', function () { play(true); });
+  document.getElementById('playOff').addEventListener('click', function () { play(false); });
+  document.getElementById('stop').addEventListener('click', stop);
+})();
+</script>
+</body>
+</html>
