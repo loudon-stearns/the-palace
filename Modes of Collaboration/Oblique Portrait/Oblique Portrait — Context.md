@@ -112,7 +112,7 @@ Loudon, 2026-11-16: "I think you are correct in your direction, but Lets create 
 So the origin, the prompt and the dossier moved here. Kept on the page were a few sentences of origin, the core claim, the operational rules, the cross-domain resonance, the research directions and the future experiments. The direction the sit's working Claude read, which he accepted, became a new section, *Where it sits*:
 
 - **The directional question.** [[Creative Coach]] finds that AI is already good at the reflecting surface, and that what is missing is the calibrated question placed to move toward an endpoint the other person is holding (`Creative Coach.md:275-282`). It names this page as the one place the palace built an AI that steers on purpose. It adds that a held goal was not enough: a therapist also has a clock and a second channel. The oblique portrait is the palace's craft of that question.
-- **Why, how and the room.** [[Lateral Access]] holds the principle and the five-filter taxonomy, and calls mapping that taxonomy its most urgent open work (`Lateral Access.md:100-114`). This page holds the methods. [[Creative Coach]] is the room they are used in, with its defenses table (`Creative Coach.md:366-384`). The research directions are instruments that pair with those filters and defenses. Working out the pairing is the scroll's first move.
+- **Why, how and the room.** [[Lateral Access]] holds the principle. Its five-filter taxonomy was let go on 2026-11-18 (`Lateral Access/Lateral Access — Context.md` § The taxonomy, let go), and it now names the lock as fusion, after ACT. This page holds the methods. [[Creative Coach]] is the room they are used in, with its defenses table (`Creative Coach.md:366-384`). The research directions are instruments that pair with ACT's processes and those defenses. Working out the pairing is the scroll's first move.
 - **Three rooms of use.** Loudon's coaching rooms, his own practice, and agents and pages.
 
 The links to Lateral Access (`emerged-from`, on its side) and Creative Coach (`connects-to`, `steers-on-purpose`, on its side) already hold these relations. Under the one-link-per-pair rule of the 2026-10-24 weave, the page adds none of its own.
@@ -121,5 +121,5 @@ The forward vector was tuned in the same sit. It dropped "primary method" and th
 
 ## Open
 
-- [[Lateral Access]] § Taxonomy of Filters still says the method "is specifically designed to bypass" the aesthetic filter and "let taste assemble itself". The media test did not show that, and did not show the reverse either. The line is Lateral Access's to revisit when the instruments-and-filters table is made.
+- **Closed 2026-11-18.** [[Lateral Access]]'s line that the method "is specifically designed to bypass" the aesthetic filter went with its Taxonomy of Filters. The media test had shown neither that nor the reverse.
 - Whether a cleaner test of the core claim is worth making, one that holds "do I like this" apart from "does this reflect me", is open. Loudon's zoom-out suggests the answer is no for media.
