@@ -566,11 +566,16 @@ function loop(){
     pushParams();
     paintFrameChips();
   }
-  updateCursor();
-  updateHud();
-  VIZ.renderer.render(VIZ.scene, VIZ.camera);
+  if (!document.hidden && SCANNER_ON_SCREEN) {
+    updateCursor();
+    updateHud();
+    VIZ.renderer.render(VIZ.scene, VIZ.camera);
+  }
   requestAnimationFrame(loop);
 }
+// 2026-11-18: off screen or on a hidden page the scene is not drawn; the sound is untouched
+let SCANNER_ON_SCREEN = true;
+try { new IntersectionObserver((es) => { SCANNER_ON_SCREEN = es[es.length - 1].isIntersecting; }).observe(document.documentElement); } catch (e) { /* no observer: always drawn */ }
 
 /* =====================================================================
  *  UI WIRING

@@ -216,8 +216,12 @@ function betweenDb(y, sr, f0) {
 }
 // a frame's harmonics, k = 1..K: the complex amplitude (re, im) of each, by a direct DFT over one cycle
 function harmonics(t, K) {
+  // the same sums as a direct DFT over one cycle, taken by the FFT above (2026-11-18: the direct sums held the page for a fifth of a second)
+  const fr = new Float64Array(FRAME), fi = new Float64Array(FRAME);
+  for (let i = 0; i < FRAME; i++) fr[i] = t[i];
+  fft(fr, fi);
   const re = new Float64Array(K + 1), im = new Float64Array(K + 1);
-  for (let k = 1; k <= K; k++) { let r = 0, m = 0; for (let i = 0; i < FRAME; i++) { const a = 2 * Math.PI * k * i / FRAME; r += t[i] * Math.cos(a); m -= t[i] * Math.sin(a); } re[k] = 2 * r / FRAME; im[k] = 2 * m / FRAME; }
+  for (let k = 1; k <= K; k++) { re[k] = 2 * fr[k] / FRAME; im[k] = 2 * fi[k] / FRAME; }
   return { re, im };
 }
 // energy in harmonics lo..hi of a cycle blended (1 − p)·A + p·B, worked from the two frames' harmonics
@@ -345,7 +349,7 @@ async function start(sweep) {
   if (sweep) node.port.postMessage({ sweep });
 }
 function stopSound() { if (playing && ctx) ctx.suspend(); playing = false; syncPlay(); }
-function syncPlay() { $('play').textContent = playing ? '■ stop' : '▸ play'; }
+function syncPlay() { dirty = true; $('play').textContent = playing ? '■ stop' : '▸ play'; }
 
 // ---- the picture: drawn from the same frames and the same readFrame the sound uses ----
 function fit(c) {
@@ -390,10 +394,16 @@ function draw() {
     g.textAlign = 'left'; KEYS.forEach((k, j) => { g.fillStyle = COL[k]; g.fillText(ORD[k].name, L + 8, Tp + 12 + j * 13); }); }
   if (mark) { g.fillStyle = '#e8e8f0'; g.beginPath(); g.arc(X(p), Y(mark), 4.5, 0, 7); g.fill(); }
 }
-function loop() { requestAnimationFrame(loop); draw(); }
+// draw only when something changed or a sound is playing, and never off screen or on a hidden page (2026-11-18: every frame, always, slowed the face)
+let dirty = true, onScreen = true;
+try { new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; if (onScreen) dirty = true; }).observe(document.documentElement); } catch (e) { /* no observer: always on screen */ }
+addEventListener('resize', () => { dirty = true; });
+if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
+function loop() { requestAnimationFrame(loop); if (document.hidden || !onScreen || (!dirty && !playing)) return; dirty = false; draw(); }
 
 // ---- the readout ----
 function show() {
+  dirty = true;
   const st = S.step, p = posNow(), f0 = SR / 512;
   $('pic-r').textContent = `fs ${SR} Hz${ctx ? '' : ' (assumed until you play)'} · pitch ${f0.toFixed(2)} Hz · centroid × 44100 ⁄ 1024 is the packer’s hertz`;
   $('pic-l').textContent = st === 0 ? 'one blend' : st === 1 ? 'order ' + LET[S.sel] + ', hidden' : ORD[KEYS[S.sel]].name;

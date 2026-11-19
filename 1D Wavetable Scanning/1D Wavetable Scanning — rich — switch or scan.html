@@ -222,8 +222,12 @@ function betweenDb(y, sr, f0) {
 }
 // a frame's harmonics, k = 1..K: the complex amplitude (re, im) of each, by a direct DFT over one cycle
 function harmonics(t, K) {
+  // the same sums as a direct DFT over one cycle, taken by the FFT above (2026-11-18: the direct sums held the page for a fifth of a second)
+  const fr = new Float64Array(FRAME), fi = new Float64Array(FRAME);
+  for (let i = 0; i < FRAME; i++) fr[i] = t[i];
+  fft(fr, fi);
   const re = new Float64Array(K + 1), im = new Float64Array(K + 1);
-  for (let k = 1; k <= K; k++) { let r = 0, m = 0; for (let i = 0; i < FRAME; i++) { const a = 2 * Math.PI * k * i / FRAME; r += t[i] * Math.cos(a); m -= t[i] * Math.sin(a); } re[k] = 2 * r / FRAME; im[k] = 2 * m / FRAME; }
+  for (let k = 1; k <= K; k++) { re[k] = 2 * fr[k] / FRAME; im[k] = 2 * fi[k] / FRAME; }
   return { re, im };
 }
 // energy in harmonics lo..hi of a cycle blended (1 − p)·A + p·B, worked from the two frames' harmonics
@@ -321,19 +325,29 @@ async function start(sweep) {
   if (sweep) node.port.postMessage({ sweep, mode: modeNow(), at: S.at });
 }
 function stopSound() { if (playing && ctx) { ctx.suspend(); } playing = false; syncPlay(); }
-function syncPlay() { $('play').textContent = playing ? '■ stop' : '▸ play'; }
+function syncPlay() { dirty = true; $('play').textContent = playing ? '■ stop' : '▸ play'; }
 
 // ---- the measured tables ----
-let SR = 48000, TAB = null, MID = null;
+let SR = 48000, TAB = null, MID = null, MEASURING = 0;
 function measure() {
   if (TAB && TAB.sr === SR) return;
   $('meter').innerHTML = 'measuring each sweep…';
-  setTimeout(() => {
-    const f0 = SR / 512, rows = [];
-    for (const secs of [5, 2, 0.5]) rows.push({ secs, any: betweenDb(renderSweep(F, 'switch', 'any', SR, f0, secs), SR, f0), start: betweenDb(renderSweep(F, 'switch', 'start', SR, f0, secs), SR, f0), scan: betweenDb(renderSweep(F, 'scan', 'any', SR, f0, secs), SR, f0) });
-    const still = betweenDb(renderSweep([F[3], F[3]], 'scan', 'any', SR, f0, 5), SR, f0);
-    TAB = { sr: SR, rows, still }; if (S.step === 2) show();
-  }, 30);
+  // one measurement at a time, one sweep per task, so the page answers while it runs
+  // (2026-11-18: each show() while measuring started another full measurement)
+  if (MEASURING === SR) return;
+  const sr = MEASURING = SR, idle = () => new Promise((r) => setTimeout(r, 0));
+  (async () => {
+    await idle();
+    const f0 = sr / 512, rows = [];
+    for (const secs of [5, 2, 0.5]) {
+      const row = { secs };
+      for (const [key, mode, at] of [['any', 'switch', 'any'], ['start', 'switch', 'start'], ['scan', 'scan', 'any']]) { row[key] = betweenDb(renderSweep(F, mode, at, sr, f0, secs), sr, f0); await idle(); if (SR !== sr) return; }
+      rows.push(row);
+    }
+    const still = betweenDb(renderSweep([F[3], F[3]], 'scan', 'any', sr, f0, 5), sr, f0);
+    if (SR !== sr) return;
+    MEASURING = 0; TAB = { sr, rows, still }; if (S.step === 2) show();
+  })();
 }
 function middles() {
   if (MID) return MID;
@@ -402,11 +416,17 @@ function draw() {
     if (k === 1 || k % 5 === 0) { g.fillStyle = '#8a8aa0'; g.textAlign = 'center'; g.fillText(k, X(k), h - 6); }
   }
 }
-function loop() { requestAnimationFrame(loop); draw(); }
+// draw only when something changed or a sound is playing, and never off screen or on a hidden page (2026-11-18: every frame, always, slowed the face)
+let dirty = true, onScreen = true;
+try { new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; if (onScreen) dirty = true; }).observe(document.documentElement); } catch (e) { /* no observer: always on screen */ }
+addEventListener('resize', () => { dirty = true; });
+if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
+function loop() { requestAnimationFrame(loop); if (document.hidden || !onScreen || (!dirty && !playing)) return; dirty = false; draw(); }
 
 // ---- the readout ----
 const db = (v) => (v < -200 ? 'none' : v.toFixed(1) + ' dB');
 function show() {
+  dirty = true;
   const st = S.step, mode = modeNow(), p = posNow(), f0 = SR / 512;
   $('pic-r').textContent = `fs ${SR} Hz${ctx ? '' : ' (assumed until you play)'} · one cycle 512 samples · pitch ${f0.toFixed(2)} Hz`;
   $('pic-l').textContent = st === 0 ? 'one frame' : mode === 'scan' ? 'Position picks the blend' : 'Position picks a frame';
