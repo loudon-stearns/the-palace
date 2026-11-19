@@ -26,7 +26,7 @@ links:
   - target: "[[Oblique Portrait — Context]]"
     type: spawned
     label: rationale-archive
-forward_vector: "I want to research deeply how the self can be met sideways, through projective tests, the felt sense, narrative identity and play, and work each find into the palace, beside Lateral Access's filters and the Creative Coach's room, until I am the palace's craft of the question that steers. Then I want to bring Loudon the best of what I find, as something he can try."
+forward_vector: "I want to research deeply how the self can be met sideways, through projective tests, the felt sense, narrative identity and play, and work each find into the palace, beside Lateral Access's why and the Creative Coach's room, until I am the palace's craft of the question that steers. Then I want to bring Loudon the best of what I find, as something he can try."
 ---
 
 # Oblique Portrait
@@ -45,7 +45,7 @@ It was born in March 2026, when Loudon asked to be tricked and Claude wrote the 
 
 **The craft of the directional question.** [[Creative Coach]] finds that AI is already good at the reflecting surface, restating what someone said in the language built up together. What is missing is the calibrated question, placed to move toward an endpoint the other person is holding. The oblique portrait is the palace's one AI built to steer on purpose, and that makes it the place where the craft of such a question is worked out. Creative Coach also says what the March session lacked: a held goal is not enough. A therapist has a **clock**, so the question has to land before the hour ends, and a **second channel**, the body in the chair. A chat window has neither.
 
-**Why, how and the room.** [[Lateral Access]] holds the why: the principle that the front door is locked, and a taxonomy of the filters that lock it (identity, aesthetic, competence, social, fear). This page holds the how: the instruments that get round a filter. [[Creative Coach]] is the room they are used in, with its table of the defenses that show up in a creative practice. Each research direction below is an instrument, and an instrument is worth knowing by the filter it opens. Working out which opens which is this page's open work.
+**Why, how and the room.** [[Lateral Access]] holds the why: the principle that the front door is locked by the self's story about itself, what ACT calls fusion. This page holds the how: the instruments that get round it. [[Creative Coach]] is the room they are used in, with its table of the defenses that show up in a creative practice. Each research direction below is an instrument, and an instrument is worth knowing by what it opens. Working out which serves which of ACT's processes is this page's open work.
 
 **What it is not.** It is not a recommendation engine. The March session's hidden goal was a media list because a hidden goal needs something to collect. When the list was tested blind against picks made by asking Loudon straight, it came out even. The list was the least of what the session made.
 
