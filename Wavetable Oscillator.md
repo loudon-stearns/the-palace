@@ -81,3 +81,7 @@ Minted 2026-10-06, after a survey of the palace's wavetable entries found the gr
 ---
 
 *"Fourier's Theorem … is not only one of the most beautiful results of modern analysis, but it may be said to furnish an indispensable instrument in the treatment of nearly every recondite question in modern physics."* — William Thomson and Peter Guthrie Tait, *Treatise on Natural Philosophy* (1867)
+
+## Active Baton
+
+[[Wavetable Oscillator — baton — level]] — drafted 2026-11-19
