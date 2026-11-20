@@ -96,3 +96,7 @@ The instrument is `Murmuration/Murmuration.html` in this entry's bundle: p5.js d
 The instrument wants to be played, not just demonstrated — the proof is a short piece made only with it, the same bar the [[2D Torus Wavetable Synthesizer]] holds itself to. It wants its three readings all alive so the *choice* between them becomes a compositional control. And it carries one philosophical question worth keeping sharp: does an emergent, perturbable grain distribution actually *sound* more alive than an authored one, or is that a story we tell about the picture? The honest test is blind — render the same cloud both ways and listen.
 
 — progressed: the blind pair is rendered (`blind-X.wav`, `blind-Y.wav` in the bundle); the verdict is Loudon's, waiting on the board as `murmuration-steward-003` (2026-10-24)
+
+## Active Baton
+
+[[Murmuration — baton — level]] — drafted 2026-11-19
