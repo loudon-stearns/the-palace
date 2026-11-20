@@ -95,3 +95,7 @@ The full build-time record is [[Wavetable Scanner — gotchas]] (`Projects/Wavet
 ## Forward vector
 
 Next session's most-likely-shape move: spike the JS port of `pack_wavetable.py`'s resampler and centroid analysis, so the user can drag a folder of arbitrary single-cycle WAVs onto the artifact and get a centroid-sorted morphable table in the browser without leaving the page. That earns the Sketch → Study transition the entry's tier ladder names, and threads the 2026-05-31 work into a single self-contained tool the user can use for the rest of their AKWF library.
+
+## Active Baton
+
+[[Wavetable Scanner — baton — level]] — drafted 2026-11-19

@@ -123,3 +123,9 @@ What each baton taught the ceremony. Each item names what the run showed and the
 - run · 2026-11-11 · v1.8 · Enrichment, the hook pilot's unfinished audition and its open rulings (continuation, at a close) · nothing new
 - run · 2026-11-14 · v1.8 · The Shop, shop specialist discovery (cold start, commissioned at the Daily Page) · nothing new
 - run · 2026-11-18 · v1.8 · Lateral Access, the window wake (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-19 · v1.8 · Murmuration, hold the level across the four corners with the 2D Gram gain, the dip rendered first (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-19 · v1.8 · Inharmonic Wavetable Synthesis, blend each partial's level by power in the VST, the instrument and the sketch (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-19 · v1.8 · Wavetable Scanner, close the Crossfade and 257-frame level gaps and export level-true (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-19 · v1.8 · 2D Torus Wavetable Synthesizer, the Y-axis level decision implemented in the tables and the bank (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-19 · v1.8 · Generative Wavetable Libraries, generators and packers made level-true (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-19 · v1.8 · Wavetable Oscillator, the level finding carried into the pages that teach wavetables (cold start, commissioned at the Daily Page) · nothing new

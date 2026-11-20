@@ -180,3 +180,7 @@ This page is tended by a permanent steward and **may lag its live state** — th
 - **Not yet folded in here:** the Floquet Modes table, the AKWF import pipeline (`akwf-import-pipeline/pack_wavetable.py`), and the interview skill (`_ops/wavetable-libraries/skills/interview/SKILL.md`, still a draft). All three are on the scroll, and so is what comes next.
 
 This footer is placed at enchantment and pruned at consolidation. See [[Drift and Consolidation]].
+
+## Active Baton
+
+[[Generative Wavetable Libraries — baton — level]] — drafted 2026-11-19
