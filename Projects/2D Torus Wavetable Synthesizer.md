@@ -198,3 +198,7 @@ For what the project has made, newest first, and where it stands now, see [[2D T
 > *"What we call music is only what falls between the cracks of the harmonic series."*
 > *"The torus is my favorite surface. It has no inside or outside, no privileged point, no hierarchy. It is the surface of music."*
 > *"In nature, the laws are not so much obeyed as they are disclosed."* — Spinoza
+
+## Active Baton
+
+[[2D Torus Wavetable Synthesizer — baton — level]] — drafted 2026-11-19
