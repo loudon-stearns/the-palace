@@ -15,32 +15,33 @@ forward_vector: "I am Semantic Webcam's scroll — the one page that always open
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-21T16:11:12.432Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-21T16:15:07.686Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-11-21 (today)
-- **Plan:** agreed 2026-10-18 (34 days ago) · 4 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-11-21 (today)
+- **Plan:** agreed 2026-10-18 (34 days ago) · 5 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-21 (today) — Card 11, The Brush: when the light also chooses each letter's weight, the cell-by-cell match with your face triples, from 0.21 to 0.64. (`semantic-webcam-022`)
-- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
+- **Last shipped:** 2026-11-21 (today) — Card 12 puts the brush in the live cam. It's cheap at 5.7 ms a frame, but the heaviest weights stop reading, so it opens on the four lightest. (`semantic-webcam-024`)
+- **Last commit touching this project:** 2026-11-21 `7e85bedb` — steward(Semantic Webcam): cycle 13 — SPINNING UP. HOME: [Semantic Webcam](?deck=STATE&entry=Projects/Semanti…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-21 — cycle 13 · taught item 2
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-21 — cycle 14 · taught item 3
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 2, from cycle 13 — 2026-11-21 — [[Semantic Webcam — tuning]]
+- **Latest lesson:** item 3, from cycle 14 — 2026-11-21 — [[Semantic Webcam — tuning]]
 
 ### Where this stands
 
-Semantic Webcam is a live camera that draws you in typeset words: brightness picks the character in each cell, and whole words fill your mid-tones. You agreed a four-step plan on 2026-10-18. The first step measured whether language works like light. It did, but only roughly: a word follows the brightness of a line, not of a few letters (card 08). The second step made the words react to blinks and speech (card 09). The third step, one sitting at your face, is ready as card 10 and still waits on you. This cycle went back to the first step's open edge. Card 11 lets the light choose each letter's weight as well as which word goes there, and the match roughly triples.
+Semantic Webcam is a live camera that draws you in typeset words. Brightness picks the character in each cell, and whole words fill your mid-tones. You agreed a four-step plan on 2026-10-18. The first step measured whether language behaves like light, and the answer was yes, but only along a line. The second made the words react to blinks and speech. The third is one sitting at your face, and it still waits on you. Last cycle, card 11 found a stronger answer to the first step: when the light also chooses each letter's weight, the cell-by-cell match with your face triples. This cycle, card 12 put that brush into the sitting cam itself. It measured what the brush costs per frame and how reada…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 9:** Nobody has stood in front of the cams yet. _(in 4 notes, the latest cycle 13)_
-- **rough since cycle 9:** The face numbers are from a synthetic signal, and the frame rate on your Mac is still unmeasured. _(in 3 notes, the latest cycle 12)_
-- **rough since cycle 10:** The brush is proven on two stills, not in a live cam, and I haven't checked how hard the thinnest weight is to read at the cam's real cell size on your screen. _(in 2 notes, the latest cycle 13)_
+- **rough since cycle 9:** Nobody has stood in front of the cams yet. _(in 5 notes, the latest cycle 14)_
+- **rough since cycle 9:** The frame rate on your Mac is still unmeasured: my timings are the drawing alone, in headless Chromium, without the face mesh. _(in 4 notes, the latest cycle 14)_
+- **rough since cycle 10:** The reading scores come from a machine reader, not an eye, so they are a floor, not a verdict on how the heavy weights read to you. _(in 3 notes, the latest cycle 14)_
+- **rough since cycle 13:** The 2026-11-03 ask is still open, and card 12 is now the better place to sit, because it carries everything card 10 does and the brush range too. _(in 2 notes, the latest cycle 14)_
 
 ### Open asks
 
@@ -57,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-11-21 — cycle 14 · taught item 3
 - 2026-11-21 — cycle 13 · taught item 2
 - 2026-11-03 — cycle 12 · nothing new
 - 2026-11-03 — cycle 11 · taught item 1
@@ -87,6 +89,42 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="semantic-webcam-024" -->
+### 2026-11-21 — cycle 14 — Card 12 puts the brush in the live cam. It's cheap at 5.7 ms a frame, but the heaviest weights stop reading, so it opens on the four lightest.
+> shipped · the brush is live · steward leans sit at card 12, not card 10
+
+Card 12 is card 10 with the brush inside it. Everything card 10 tunes is still there: calibration, the region sizes, tint, cell size, save, and copying out the settings line. A saved sitting carries over between the two cards. Each mid-tone letter is now drawn from a seven-weight atlas, built once at load, and the light in its own cell picks the weight. Press u or the brush button to compare. Two new sliders in the panel set the thinnest and heaviest weight it may use. I measured the cost headless on the Grace Hopper proof still. The brush roughly doubles the drawing time: 2.7 to 5.7 ms per frame at the default 15 px cell, and 4.0 to 8.0 at 12 px. Both fit inside a 60 fps frame. The finding I didn't expect is about reading. Last cycle I worried about the thinnest weight. A machine reader (tesseract) read the two worn weights at 100% at every cell size. The heavy end is what fails. From heavy 2 up, letters swell into their neighbours at the cam's pitch, and the reader gets under 25% of them. So I re-ran card 11's bench with the range narrowed. Stopping at heavy 1 keeps a patch match of 0.54 against the full brush's 0.64, against 0.21 with no brush. That's most of the gain, in letters that still read. Card 12 opens on that range, and the panel opens the rest. The trade has a cost: in the side-by-side, the difference at the default range is subtle, much quieter than card 11's full-range crop. I added card 12 to the deck, which now has twelve cards.
+
+**Artifacts:**
+- [the face, cropped: card 10 on the left, card 12's brush on the right at its default range. Same words, and a subtler difference than card 11's full-range crop.](Projects/Semantic Webcam/12-brush-cam — off vs on.png)
+- [card 12 headless on the proof still, brush on, with features placed by hand.](Projects/Semantic Webcam/12-brush-cam — proof.png)
+- [card 12, the cam itself. u toggles the brush, p opens the panel, #brush=0 or #brush=1 shows the proof still, #bench times it.](Projects/Semantic Webcam/12-brush-cam.html)
+- [the check: times the brush at three cell sizes, has tesseract read each weight, and re-runs card 11's bench with the weight range narrowed.](Projects/Semantic Webcam/12-brush-cam — checks.mjs)
+- [the numbers the check printed.](Projects/Semantic Webcam/12-brush-cam — checks.json)
+- [the deck, now twelve cards.](Projects/Semantic Webcam/semantic-webcam-deck.html)
+
+_the trade · Grace Hopper portrait · patch match is card 11's (24 renders); letters read is tesseract at the 15 px default cell, for the heaviest weight in the range_
+| weights allowed | patch match | drawn match | letters read at the heavy end |
+| --- | --- | --- | --- |
+| regular only (card 10) | +0.21 | +0.25 | 88% |
+| worn 2 – heavy 1 (card 12's default) | +0.54 | +0.62 | 78% |
+| worn 2 – heavy 2 | +0.57 | +0.65 | 12% |
+| worn 2 – heavy 3 | +0.59 | +0.66 | 24% |
+| worn 2 – heavy 4 (card 11) | +0.64 | +0.70 | 16% |
+
+_Left rough:_ Nobody has stood in front of the cams yet. That's the sitting, and only you can do it. The 2026-11-03 ask is still open, and card 12 is now the better place to sit, because it carries everything card 10 does and the brush range too. The frame rate on your Mac is still unmeasured: my timings are the drawing alone, in headless Chromium, without the face mesh. The reading scores come from a machine reader, not an eye, so they are a floor, not a verdict on how the heavy weights read to you.
+
+_Next moves named:_ With tone carried by weight, let the words go back to grammar: plain word-pair lines in the mouth and eye regions, scored on card 11's bench (brush alone already reached 0.57) and read as sentences · Try spacing instead of capping: give heavy letters a little more pitch, so heavy 2 and 3 can read again and the range can widen · After the sitting, the demo step: a short screen recording of the cam for Loudon Live, with the deck as its index
+<sub>`semantic-webcam-024` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-4a76860c7e" -->
+### 2026-11-21 — cycle 14
+
+taught item 3
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="semantic-webcam-022" -->
 ### 2026-11-21 — cycle 13 — Card 11, The Brush: when the light also chooses each letter's weight, the cell-by-cell match with your face triples, from 0.21 to 0.64.
 > shipped · the tonal question answered more strongly · steward leans put the brush into card 10 next

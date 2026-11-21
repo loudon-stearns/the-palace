@@ -32,3 +32,8 @@ What Semantic Webcam's steward cycles taught the page, and the changes to the ho
 
 2. A headless browser offers only two weights (regular and bold) of a system monospace, so letter weight has to be drawn: stroke or erode each glyph into an atlas once, and measure ink off the same atlas the frames use. *(offered by the steward, cycle 13)*
 - run · 2026-11-21 · cycle 13 · taught item 2
+
+## From cycle 14 — 2026-11-21
+
+3. Opening a proof mode by changing only the address's hash keeps the page loaded, so a headless check that opens a second proof mode after the first must load about:blank in between, or the second never runs. *(offered by the steward, cycle 14)*
+- run · 2026-11-21 · cycle 14 · taught item 3
