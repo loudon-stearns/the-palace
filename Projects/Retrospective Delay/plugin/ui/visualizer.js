@@ -27,11 +27,16 @@
 //    holding, the column comes back a little shorter and a little more rust-brown, and
 //    frayed at its top, as the tape re-records itself through a little tape: the dub
 //    loop wearing out. Play again and the planchette inks it fresh and bright.
+//  - On cue marks where the phrase begins: a small crescent on the ring, just after the
+//    longest quiet stretch, with the word "begins". A ghost summoned from zero with On cue
+//    set waits: its ring hangs dim, no ectoplasm rises, and a dotted thread runs from the
+//    read head round to the crescent, shortening as the head walks there. When the head
+//    reaches it the door opens and the ghost comes in on its first note.
 //  - Drag up or down anywhere on the screen to turn Summon: lifting your hand raises the
 //    ghost. It is the knob moving, with automation and undo.
 //
 // Everything drawn comes from the plugin's probes: knob, presence, holding, head, lag,
-// level, ghost, speed, wear (Algorithm.h kProbes). The ring is rebuilt here from the head position,
+// level, ghost, speed, wear, cue, door (Algorithm.h kProbes). The ring is rebuilt here from the head position,
 // the input level and whether the tape is listening, read at every probe frame (about
 // 480 a second, window.editorProbes.h), so it is a picture of the tape's loudness, not
 // the tape itself.
@@ -49,7 +54,8 @@ const SeanceTable = (() => {
   let el = null, cv = null, g = null, W = 0, H = 0, dpr = 1, hooks = null;
   const amp = new Float32Array(N), age = new Float32Array(N).fill(99), rust = new Float32Array(N);
   let lastSlot = -1, time = 0, flick = 0;
-  let now = { knob: 0, presence: 0, holding: 1, head: 0, lag: 0.5, level: 0, ghost: 0, bpm: 120, speed: 1, wear: 0 };
+  let now = { knob: 0, presence: 0, holding: 1, head: 0, lag: 0.5, level: 0, ghost: 0, bpm: 120, speed: 1, wear: 0, cue: -1, door: 1 };
+  const GOLD = [255, 222, 140];
   const motes = [];      // ectoplasm: { a (angle), y (0 table .. 1 ghost ring), s (size), life }
   const stars = [];
 
@@ -120,10 +126,11 @@ const SeanceTable = (() => {
     const p = probes || [];
     now = { knob: +p[0] || 0, presence: +p[1] || 0, holding: p[2] === undefined ? 1 : +p[2], head: +p[3] || 0,
             lag: +p[4] || 0.5, level: +p[5] || 0, ghost: +p[6] || 0, bpm: +params.bpm || 120, lagi: Math.round(params.lag || 0),
-            speed: p[7] === undefined ? 1 : +p[7], wear: +p[8] || 0 };
+            speed: p[7] === undefined ? 1 : +p[7], wear: +p[8] || 0,
+            cue: p[9] === undefined ? -1 : +p[9], door: p[10] === undefined ? 1 : +p[10] };
     const adrift = Math.abs(now.speed - 1) > 1e-3;
     // ectoplasm rises from the read head, as thick as the ghost is loud
-    const born = Math.min(6, now.ghost * 40 + now.knob * now.presence * 1.5);
+    const born = Math.min(6, now.ghost * 40 + now.knob * now.presence * 1.5) * now.door;
     for (let i = 0; i < born; ++i) if (Math.random() < born / 6)
       motes.push({ a: now.head - now.lag + (Math.random() - 0.5) * 0.01, y: 0, s: 0.5 + Math.random(), life: 1, sw: Math.random() * 6.28 });
     const swirl = adrift ? (now.speed - 1) * 0.12 : 0;     // a drifting head drags its ectoplasm round the table
@@ -237,7 +244,25 @@ const SeanceTable = (() => {
     const gy = 0.05 + 0.5 * k;
     if (k > 0.005) {
       ringPath(0.6, gy); g.strokeStyle = rgba(ECTO, 0.15 * k); g.lineWidth = 1; g.stroke();
-      bars(0.6, gy, 0.2, Math.min(1, k * 1.3), true);
+      bars(0.6, gy, 0.2, Math.min(1, k * 1.3) * (0.2 + 0.8 * now.door), true);
+    }
+    // On cue: the crescent where the phrase begins, and while the ghost waits, the thread to it
+    const waiting = now.cue >= 0 && k > 0.02 && now.door < 0.5;
+    if (now.cue >= 0) {
+      const ca = now.cue, [x0, y0] = P(ca, 0.95, 0), [x1, y1] = P(ca, 1.05, 0), [tx, ty] = P(ca, 1.2, 0);
+      const al = waiting ? 0.6 + 0.35 * Math.sin(time * 5) : 0.55;
+      g.strokeStyle = rgba(GOLD, al); g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      const cr = R * 0.035;
+      g.fillStyle = rgba(GOLD, al); g.beginPath(); g.arc(tx, ty, cr, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#0b0710"; g.beginPath(); g.arc(tx + cr * 0.45, ty - cr * 0.2, cr * 0.85, 0, Math.PI * 2); g.fill();
+      g.fillStyle = rgba(GOLD, al * 0.8); g.font = `italic ${Math.max(9, Math.round(R * 0.05))}px Georgia, serif`;
+      g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("begins", tx, ty + cr * (depth(ca) < 0 ? -2.1 : 2.1));   // on the near side the word sits above, inside the frame
+      if (waiting) {
+        const rd = now.head - now.lag, left = ((ca - rd) % 1 + 1) % 1;
+        g.setLineDash([3, 5]); g.strokeStyle = rgba(GOLD, 0.45); g.lineWidth = 1.5; g.beginPath();
+        for (let i = 0; i <= 64; ++i) { const [x, y] = P(rd + left * i / 64, 1.12, 0); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke(); g.setLineDash([]);
+      }
     }
     // ectoplasm: from the read head on the table up to the same place on the ghost ring
     g.globalCompositeOperation = "lighter";
@@ -284,6 +309,10 @@ const SeanceTable = (() => {
       let worn = 0, inked = 0; for (let i = 0; i < N; ++i) if (amp[i] > 0.01) { worn += rust[i]; inked++; }
       g.fillStyle = rgba(RUST, 0.85);
       g.fillText(`tape wearing ${Math.round(now.wear * 100)}%${hold && inked ? ` · worn ${Math.round(100 * worn / inked)}%` : ""}`, ix, iy + H * (spWord ? 0.15 : 0.1));
+    }
+    if (now.cue >= 0) {
+      g.fillStyle = rgba(GOLD, 0.8);
+      g.fillText(waiting ? "on cue · waiting for the first note" : "on cue", ix, iy + H * (0.1 + (spWord ? 0.05 : 0) + (now.wear > 0.01 ? 0.05 : 0)));
     }
     g.textAlign = "right";
     g.fillText(k < 0.04 ? "dormant" : k < 0.8 ? "awakening" : "triumphant", W - ix, iy);

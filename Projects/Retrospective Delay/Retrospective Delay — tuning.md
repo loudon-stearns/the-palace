@@ -55,3 +55,13 @@ What Retrospective Delay's steward cycles taught the page, and the changes to th
    >    — progressed (2026-11-21): the plugin's Wear knob is the first answer, the dub tape loop. While the tape holds, each pass re-records the measure through a little tape (a closing low-pass, a soft saturation, a small loss), so the ghost darkens and fades lap by lap and fresh playing writes it bright again. It changes the tape, not just the output, so the past stays worn ([[Dub Lineage]]).
 
 - run · 2026-11-21 · cycle 27 · taught item 6, proposed item 7 for canon
+
+## From cycle 28 — 2026-11-21
+
+8. A check path that ramps Summon in a fifth of a second trips the plugin's loudness gate through Summon's 20 ms smoothing, in the quiet windows where the ramp leaves zero; ramp Summon over a second in a test path, and widen the gate only for what is left, with the reason written beside it. *(offered by the steward, cycle 28)*
+9. **Proposed for canon** · 2026-11-21 · [[Retrospective Delay]] · § Forward Vectors, a line after 'Explore phrase-detection intelligence: can the delay learn where musical phrases begin and end?' · canon change owed *(proposed by the steward, cycle 28)*
+   Why: the forward vector about learning where phrases begin now has a first built answer, and the page should say what it can and can't hear yet
+   Path: `Projects/Retrospective Delay.md`
+   >   — first step (2026-11-21): the plugin's On cue switch. The tape keeps a rough map of itself, 32 slices to the measure, and the phrase begins just after the longest quiet stretch on the ring. A ghost summoned with On cue set waits for the read head to reach that place, so it comes back on its first note, still on the beat. It hears rests, not attacks yet.
+
+- run · 2026-11-21 · cycle 28 · taught item 8, proposed item 9 for canon

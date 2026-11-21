@@ -32,6 +32,10 @@ def phrase(starts_notes, pan=0.3):
 # 120 bpm: one measure is 2 s. The phrase fills the first measure, then you stop.
 ONE_BAR = [(0.0, 62), (0.25, 65), (0.5, 69), (0.75, 72), (1.0, 70), (1.25, 69), (1.5, 65)]
 
+# A phrase that begins on beat three of the first bar and runs over the bar line: held, its
+# first note sits halfway round the ring, after the gap where you stopped.
+PICKUP = [(1.0, 62), (1.25, 65), (1.5, 69), (1.75, 72), (2.0, 70), (2.25, 69), (2.5, 65)]
+
 
 def ramp(points):
     ts, vs = zip(*points)
@@ -88,4 +92,17 @@ PATHS = [
                  "wear": ramp([(0, 0), (2.5, 0), (3.5, 1.0), (16, 1.0)])},
          inputs=phrase(ONE_BAR + [(12.0, 74), (12.25, 72), (12.5, 69), (12.75, 67)]),
          gate=dict(exact_until=None)),
+    # On cue: a phrase that starts on beat three and runs over the bar line is held; Summon
+    # comes up mid-phrase with On cue off (the ghost enters halfway through a word), is
+    # dismissed, then comes up again with On cue set and waits for the phrase's first note.
+    dict(name="cue", secs=12.0,
+         values={"gain": ramp([(0, 0), (3.6, 0), (4.6, 0.8), (6.2, 0.8), (7.2, 0), (8.1, 0), (9.1, 0.8), (12, 0.8)]),
+                 "lag": "half", "cue": lambda t: np.where(t < 7.4, 0.0, 1.0)},
+         inputs=phrase(PICKUP),
+         # Summon's 20 ms smoothing trails its ramps, as on the summon path, so the ramps take
+         # a second (at 0.2 s the trail read 4.4 dB in a window at -43 dB). Even so, the window
+         # where the first ramp leaves zero (3.5 s, -57 dB, On cue off) reads 2.4 dB; every
+         # other window is within 1.1 dB. The door opens on the same sample in both, at the
+         # read head's entry to the phrase's cell. Measured 2026-11-21.
+         gate=dict(exact_until=None, plugin_rms_db=2.5)),
 ]

@@ -13,6 +13,12 @@
 // and fades lap by lap, the way a King Tubby loop wears out, and fresh playing writes
 // it bright again. At Wear 0 the held measure is kept exactly, as before.
 //
+// On cue (2026-11-21) is the page's third forward vector, a first ear for phrases: the
+// tape keeps a coarse map of itself, 32 cells to the measure, and the phrase begins at
+// the cell just after the longest quiet stretch on the ring. With On cue set, a ghost
+// summoned from zero waits shut until the read head reaches that cell, then opens over
+// 5 ms: the past comes back on its first note, still on the beat. Off, nothing changes.
+//
 // Audio-thread rules: the tape is sized once in prepare() for the slowest tempo at
 // this sample rate; step() and reset() allocate nothing and take no locks.
 #pragma once
@@ -28,7 +34,7 @@ namespace algo
     using tpl::Taper;
 
     // ── 1. Parameters. ────────────────────────────────────────────────────────
-    enum Param { Gain, Lag, Bpm, Thresh, Dry, Speed, Wear, kNumParams };
+    enum Param { Gain, Lag, Bpm, Thresh, Dry, Speed, Wear, Cue, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id        name         unit   min     max     default taper          smooth  choices                  auto  group       hero
@@ -39,13 +45,14 @@ namespace algo
         { "dry",    "Dry",       "",    0.0,    1.0,    1.0,    Taper::Toggle, 0.0,    "",                      true, "Output" },
         { "speed",  "Speed",     "x",   -2.0,   2.0,    1.0,    Taper::Linear, 60.0,   "",                      true, "Séance" },
         { "wear",   "Wear",      "",    0.0,    1.0,    0.0,    Taper::Linear, 20.0,   "",                      true, "Séance" },
+        { "cue",    "On cue",    "",    0.0,    1.0,    0.0,    Taper::Toggle, 0.0,    "",                      true, "Séance" },
     };
 
     // ── 2. Audio in and out, and probes. ──────────────────────────────────────
     inline constexpr int kInputs  = 2;
     inline constexpr int kOutputs = 2;
-    inline constexpr const char* kProbes[] = { "knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear" };
-    inline constexpr int kNumProbes = 9;
+    inline constexpr const char* kProbes[] = { "knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear", "cue", "door" };
+    inline constexpr int kNumProbes = 11;
 
     inline constexpr double kLags[3] = { 0.25, 0.5, 1.0 };
     inline constexpr double kMinBpm  = 30.0;
@@ -55,6 +62,8 @@ namespace algo
     inline constexpr double kWearHz  = 16000.0; // the tape's low-pass at the lightest wear ...
     inline constexpr double kWearLow = 0.08;    // ... closes by this factor at full wear (1280 Hz)
     inline constexpr double kWearLoss = 0.08;   // the level a lap loses at full wear (0.72 dB)
+    inline constexpr int    kCells   = 32;      // the tape's map of itself: cells to the measure
+    inline constexpr double kArm     = 0.02;    // Summon below this re-arms the cue
 
     // ── 3. State and the per-sample update. ───────────────────────────────────
     struct Algorithm
@@ -68,6 +77,10 @@ namespace algo
         double duck = 1.0, ducks = 0.0;
         int last = 1;
         double wl = 0.0, wr = 0.0;                                 // the wearing tape's low-pass, run along the tape
+        double cellPk[kCells] {};                                  // On cue: each cell's loudest sample this lap
+        int cell = -1, start = -1, rPrev = -1;
+        double cPk = 0.0, door = 1.0;
+        bool waiting = false;
         double rel = 0.0, prel = 0.0, grel = 0.0, xstep = 0.0, lstep = 0.0;
         double probes[kNumProbes] {};
 
@@ -96,6 +109,27 @@ namespace algo
             fade = target = 0.0;
             duck = 1.0;
             wl = wr = 0.0;
+            std::fill (cellPk, cellPk + kCells, 0.0);
+            cell = start = rPrev = -1;
+            cPk = 0.0;
+            waiting = v[Cue] > 0.5 && v[Gain] < kArm;
+            door = waiting ? 0.0 : 1.0;
+        }
+
+        // The cell just after the longest run of quiet cells round the ring; -1 when the
+        // ring is all quiet or never quiet. A tie goes to the run that ends first from cell 0.
+        int phraseStart (double quiet) const
+        {
+            int best = 0, run = 0, at = -1;
+            for (int k = 0; k < 2 * kCells; ++k)
+            {
+                if (cellPk[k % kCells] < quiet)
+                {
+                    if (++run > best && run <= kCells) { best = run; at = (k + 1) % kCells; }
+                }
+                else run = 0;
+            }
+            return best == 0 || best >= kCells ? -1 : at;
         }
 
         static double clampStep (double d, double s) { return d > s ? s : (d < -s ? -s : d); }
@@ -153,6 +187,14 @@ namespace algo
                 duck = duck + clampStep (want - duck, lstep);
                 gl *= duck; gr *= duck;
             }
+            // On cue: a ghost summoned from zero waits for the read head to reach the phrase's start.
+            const int rc = std::min ((int) ((fade < 0.5 ? pa : pb) * kCells / M), kCells - 1);
+            const double g = v[Gain];
+            if (v[Cue] <= 0.5) waiting = false;
+            else if (g < kArm) waiting = true;
+            else if (waiting && (start < 0 || (rc == start && rPrev != start))) waiting = false;
+            rPrev = rc;
+            door = door + clampStep ((waiting ? 0.0 : 1.0) - door, lstep);
             if (! home)
             {
                 const double dd = (1.0 - sp) / M;
@@ -178,9 +220,19 @@ namespace algo
             old = old + wv * (wloss * std::tanh (wk * wr) / wk - old);
             tr[(size_t) w] = old + listen * (sR - old);
 
-            const double g = v[Gain];
-            out[0] = (float) (v[Dry] * sl + g * gl);
-            out[1] = (float) (v[Dry] * sR + g * gr);
+            // the map: each cell as loud as the loudest sample written there this lap
+            const int c = std::min ((int) ((long long) w * kCells / M), kCells - 1);
+            if (c != cell)
+            {
+                cell = c;
+                cPk = 0.0;
+                start = phraseStart (std::pow (10.0, v[Thresh] / 20.0));
+            }
+            cPk = std::max ({ cPk, std::abs (tl[(size_t) w]), std::abs (tr[(size_t) w]) });
+            cellPk[c] = cPk;
+
+            out[0] = (float) (v[Dry] * sl + g * door * gl);
+            out[1] = (float) (v[Dry] * sR + g * door * gr);
 
             const double ga = std::max (std::abs (gl), std::abs (gr));
             penv = ga > penv ? ga : penv * prel;
@@ -191,9 +243,11 @@ namespace algo
             probes[3] = (double) w / M;
             probes[4] = lagA + (lagB - lagA) * fade;
             probes[5] = env;
-            probes[6] = genv * g;
+            probes[6] = genv * g * door;
             probes[7] = sp;
             probes[8] = wv;
+            probes[9] = v[Cue] > 0.5 ? (start >= 0 ? (double) start / kCells : -1.0) : -1.0;
+            probes[10] = door;
             w = w + 1;
             if (w >= M) w = 0;
         }

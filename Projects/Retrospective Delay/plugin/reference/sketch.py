@@ -21,6 +21,12 @@ in the order Algorithm.h runs it. One measure of tape, always listening:
     planchette re-records the measure through a little tape (a low-pass that closes
     as Wear rises, a soft saturation, a small loss), so a held ghost darkens and fades
     lap by lap and fresh playing writes it bright again. At Wear 0 nothing changes;
+  * On cue (2026-11-21), the delay's first ear for phrases: the tape keeps a coarse map
+    of itself, 32 cells to the measure, each as loud as the loudest sample written there
+    this lap. The phrase begins at the cell just after the longest quiet stretch on the
+    ring. With On cue set, a ghost summoned from zero waits: it stays shut until the read
+    head enters that cell, then opens over 5 ms, so the past comes back on its first
+    note, still on the beat, instead of halfway through a word. Off, nothing changes;
   * the heads read between samples, linearly;
   * Summon (the one knob) multiplies the ghost on its way OUT of the tape, so turning
     it down hides the past without erasing it.
@@ -42,6 +48,8 @@ HOME = 1e-3                      # within this of 1, Speed is home
 WEAR_HZ = 16000.0                # the wearing tape's low-pass at the lightest wear
 WEAR_LOW = 0.08                  # closes by this at full wear (1280 Hz)
 WEAR_LOSS = 0.08                 # level a lap loses at full wear (0.72 dB)
+CELLS = 32                       # the tape's map of itself: cells to the measure
+ARM = 0.02                       # Summon below this re-arms the cue
 
 
 def at(t, pos, M):
@@ -66,6 +74,22 @@ def turns(a, b):
     return min(d, 1.0 - d)
 
 
+def phrase_start(pk, quiet):
+    """The cell just after the longest run of quiet cells round the ring; -1 when the
+    ring is all quiet or never quiet. A tie goes to the run that ends first from cell 0."""
+    best = run = 0
+    at_ = -1
+    for k in range(2 * CELLS):
+        if pk[k % CELLS] < quiet:
+            run += 1
+            if run > best and run <= CELLS:
+                best = run
+                at_ = (k + 1) % CELLS
+        else:
+            run = 0
+    return -1 if best == 0 or best >= CELLS else at_
+
+
 def tape_len(sr):
     return int(math.floor(sr * 240.0 / MIN_BPM + 0.5)) + 1
 
@@ -79,13 +103,16 @@ def render(v, sr, inputs=None, notes=()):
     wear = v.get("wear")
     if wear is None:
         wear = np.zeros(len(gain))
+    cue = v.get("cue")
+    if cue is None:
+        cue = np.zeros(len(gain))
     steps = len(gain)
     xl, xr = inputs[0], inputs[1]
     T = tape_len(sr)
     tl = np.zeros(T)
     tr = np.zeros(T)
     out = np.zeros((2, steps))
-    names = ("knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear")
+    names = ("knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear", "cue", "door")
     pr = {k: np.zeros(steps) for k in names}
 
     rel = math.exp(-1.0 / (sr * 0.1))       # 100 ms release: is anyone playing?
@@ -102,6 +129,13 @@ def render(v, sr, inputs=None, notes=()):
     fade = target = 0.0
     duck = 1.0
     wl = wr = 0.0
+    cellpk = np.zeros(CELLS)
+    cell = -1
+    cpk = 0.0
+    start = -1
+    waiting = cue[0] > 0.5 and gain[0] < ARM
+    door = 0.0 if waiting else 1.0
+    rprev = -1
 
     for n in range(steps):
         M = min(int(math.floor(sr * 240.0 / bpm[n] + 0.5)), T)
@@ -137,6 +171,18 @@ def render(v, sr, inputs=None, notes=()):
             duck = duck + (lstep if d > lstep else (-lstep if d < -lstep else d))
             gl *= duck
             gr *= duck
+        # On cue: a ghost summoned from zero waits for the read head to reach the phrase's start.
+        rc = min(int((pa if fade < 0.5 else pb) * CELLS / M), CELLS - 1)
+        g = gain[n]
+        if cue[n] <= 0.5:
+            waiting = False
+        elif g < ARM:
+            waiting = True
+        elif waiting and (start < 0 or (rc == start and rprev != start)):
+            waiting = False
+        rprev = rc
+        d = (0.0 if waiting else 1.0) - door
+        door = door + (lstep if d > lstep else (-lstep if d < -lstep else d))
         if not home:
             dd = (1.0 - sp) / M
             lag_a = wrap(lag_a + dd)
@@ -162,9 +208,17 @@ def render(v, sr, inputs=None, notes=()):
         old = old + wv * (wloss * math.tanh(wk * wr) / wk - old)
         tr[w] = old + listen * (sr_ - old)
 
-        g = gain[n]
-        out[0, n] = dry[n] * sl + g * gl
-        out[1, n] = dry[n] * sr_ + g * gr
+        # the map: each cell as loud as the loudest sample written there this lap
+        c = min(w * CELLS // M, CELLS - 1)
+        if c != cell:
+            cell = c
+            cpk = 0.0
+            start = phrase_start(cellpk, math.pow(10.0, thresh_db[n] / 20.0))
+        cpk = max(cpk, abs(tl[w]), abs(tr[w]))
+        cellpk[c] = cpk
+
+        out[0, n] = dry[n] * sl + g * door * gl
+        out[1, n] = dry[n] * sr_ + g * door * gr
 
         ga = max(abs(gl), abs(gr))
         penv = ga if ga > penv else penv * prel
@@ -175,9 +229,11 @@ def render(v, sr, inputs=None, notes=()):
         pr["head"][n] = w / M
         pr["lag"][n] = lag_a + (lag_b - lag_a) * fade
         pr["level"][n] = env
-        pr["ghost"][n] = genv * g
+        pr["ghost"][n] = genv * g * door
         pr["speed"][n] = sp
         pr["wear"][n] = wv
+        pr["cue"][n] = (start / CELLS if start >= 0 else -1.0) if cue[n] > 0.5 else -1.0
+        pr["door"][n] = door
         w = w + 1
         if w >= M:
             w = 0

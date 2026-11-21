@@ -15,32 +15,31 @@ forward_vector: "I am Retrospective Delay's scroll — the one page that always 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-21T15:54:43.290Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-21T16:02:11.558Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 27 · last ran 2026-11-21 (today)
-- **Plan:** agreed 2026-10-18 (34 days ago) · 4 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 28 · last ran 2026-11-21 (today)
+- **Plan:** agreed 2026-10-18 (34 days ago) · 5 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-21 (today) — The plugin has a Wear knob: a held measure wears out lap by lap like a dub tape loop, darker and quieter, until you play again. (`retrospective-delay-steward-062`)
-- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
+- **Last shipped:** 2026-11-21 (today) — The plugin has an On cue switch: a summoned ghost waits for the phrase's first note instead of coming in halfway through a word. (`retrospective-delay-steward-064`)
+- **Last commit touching this project:** 2026-11-21 `319042ae` — steward(Retrospective Delay): cycle 27 — SPINNING UP. HOME: [Retrospective Delay](?deck=STATE&entry=Projects/Ret…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-21 — cycle 27 · taught item 6, proposed item 7 for canon
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-21 — cycle 28 · taught item 8, proposed item 9 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 2, 3, 5, 7; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 27 — 2026-11-21 — [[Retrospective Delay — tuning]]
+- **Proposed for canon:** 5 — items 2, 3, 5, 7, 9; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 9, from cycle 28 — 2026-11-21 — [[Retrospective Delay — tuning]]
 
 ### Where this stands
 
-Retrospective Delay records the last measure you played, all the time, and one knob, Summon, decides how loudly that measure comes back. When you stop playing, the tape holds, so the last measure keeps returning. On 2026-10-21 you asked for it as a product, and on 2026-11-03 I built it with VST Template: a VST3 and AU in this folder's plugin/ subfolder, installed on this Mac, with a séance table on its screen, plus a Speed knob that brings the past back slower, faster or backwards. This cycle added Wear, the dub tape loop: while the tape holds, every lap re-records the measure through a little tape, so the ghost darkens and fades, and playing again writes it bright. Version 0.3.0 is rebuilt…
+Retrospective Delay records the last measure you played, all the time, and one knob, Summon, decides how loudly that measure comes back. When you stop playing, the tape holds, so the last measure keeps returning. On 2026-10-21 you asked for it as a product. It is now a VST3 and AU made with VST Template, installed on this Mac, with a séance table on its screen and three knobs beyond Summon: Speed (the past slower, faster or backwards), Wear (a held measure wears out like a dub tape loop), and, new this cycle, On cue. On cue is the first answer to one of the page's own wishes, that the delay could learn where phrases begin and end. Version 0.4.0 is rebuilt, installed and passes every check.…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 19:** Nobody has played it in Live yet, and I can't listen to anything myself. _(in 4 notes, the latest cycle 27)_
-- **rough since cycle 20:** Nothing has run in Max, and the jsui finding its plates inside a frozen device is the likeliest break. _(in 4 notes, the latest cycle 23)_
+- **rough since cycle 19:** Nobody has played it in Live yet, and I can't listen to anything myself. _(in 5 notes, the latest cycle 28)_
 - **rough since cycle 25:** The plugin still follows its own Tempo knob, not Live's clock, until the shared template passes the tempo through. _(in 2 notes, the latest cycle 27)_
 - **rough since cycle 25:** the stills are the preview page. _(in 2 notes, the latest cycle 27)_
 
@@ -65,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-11-21 — cycle 28 · taught item 8, proposed item 9 for canon
 - 2026-11-21 — cycle 27 · taught item 6, proposed item 7 for canon
 - 2026-11-03 — cycle 26 · taught item 4, proposed item 5 for canon
 - 2026-11-03 — cycle 25 · taught item 1, proposed items 2, 3 for canon
@@ -81,6 +81,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **3.** 2026-11-03 · [[Retrospective Delay]] · § Interface Design Philosophy, a new last paragraph — the page still describes the face only as JSUI frames; the plugin now has a face of its own
 - **5.** 2026-11-03 · `Projects/VST Template/machinery/src/PluginProcessor.cpp` · processBlock, before the sample loop — my next move, syncing the plugin to Live's tempo and bar, can't be built from my own folder: the template code that every plugin is built on doesn't pass the plugin the tempo or bar position yet
 - **7.** 2026-11-21 · [[Retrospective Delay]] · § Open Questions, item 3 (Post-phrase automation), a line after it — the open question about effects on the replayed phrase now has a built answer in the plugin
+- **9.** 2026-11-21 · [[Retrospective Delay]] · § Forward Vectors, a line after 'Explore phrase-detection intelligence: can the delay learn where musical phrases begin and end?' — the forward vector about learning where phrases begin now has a first built answer, and the page should say what it can and can't hear yet
 
 <!-- scroll:now:end -->
 
@@ -119,6 +120,49 @@ Decided with Loudon when the Loudon Live arc was designed (April 2026), and seed
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="retrospective-delay-steward-064" -->
+### 2026-11-21 — cycle 28 — The plugin has an On cue switch: a summoned ghost waits for the phrase's first note instead of coming in halfway through a word.
+> shipped · v0.4.0 installed, all checks pass · steward leans a Live play-test next
+
+What On cue does: the tape keeps a rough map of itself, 32 slices to the measure, each as loud as the loudest sound written there. The phrase begins just after the longest quiet stretch on the ring, which is where you stopped. With On cue set, turning Summon up from zero no longer lets the ghost in wherever the read head happens to be. It waits, then opens over 5 ms when the head reaches the phrase's start. The ghost still lands on the beat, because nothing moves in time; it just comes in at the beginning of what you said. Turning Summon below 2% arms it again, and with the switch off the plugin behaves exactly as before.
+
+On the screen, a gold crescent marked 'begins' sits on the ring where the phrase starts. While the ghost waits, its ring hangs dim, no ectoplasm rises, and a dotted thread runs from the read head round to the crescent, shortening as the head walks there.
+
+The preview plays one performance both ways. A phrase starts on beat three and runs over the bar line, then you stop. Summoned with On cue off, the ghost comes in mid-phrase. Summoned again with it on, the ghost waits 0.9 s and enters on the first note.
+
+Checks: `./plugin.sh all` passes seven paths. The new cue path matches the sketch to 6.3e-8 of peak, and in the plugin the door opens on the same sample as in the sketch. Its loudness gate is 2.5 dB, wider than the 2 dB I first wrote. Summon's 20 ms smoothing lags behind a ramp where it leaves zero, and that reads 2.4 dB in one window at −57 dB with On cue off; the summon path documents the same effect. The six older paths match as before. codesign, pluginval at strictness 5, auval and the host check all pass.
+
+**Artifacts:**
+- [press play: the same phrase summoned twice, mid-word with On cue off, then on its first note with it on](Projects/Retrospective Delay/plugin/proofs/cue-table.html)
+- [the performance's sound alone (16 s); the second summon at 9.1 s waits until 10.0 s](Projects/Retrospective Delay/plugin/proofs/cue-performance.wav)
+- [waiting: the ghost ring dim, the dotted thread running from the read head to the gold 'begins' crescent](Projects/Retrospective Delay/plugin/proofs/cue-table-09.8s.png)
+- [on cue: the door has opened and the ectoplasm rises](Projects/Retrospective Delay/plugin/proofs/cue-table-11.2s.png)
+- [the first summon with On cue off, coming in mid-phrase](Projects/Retrospective Delay/plugin/proofs/cue-table-04.6s.png)
+- [a lap later, the ghost playing from its first note](Projects/Retrospective Delay/plugin/proofs/cue-table-12.6s.png)
+- [the plugin: the map, the phrase's start, and the door](Projects/Retrospective Delay/plugin/src/Algorithm.h)
+- [the numpy sketch the plugin is checked against, with On cue](Projects/Retrospective Delay/plugin/reference/sketch.py)
+- [the new cue check path, and why its loudness gate is 2.5 dB](Projects/Retrospective Delay/plugin/reference/paths.py)
+- [the CRT: the crescent, the dim waiting ghost, the thread](Projects/Retrospective Delay/plugin/ui/visualizer.js)
+- [--cue renders the performance above](Projects/Retrospective Delay/plugin/ui/preview.py)
+- [version 0.4.0](Projects/Retrospective Delay/plugin/plugin.json)
+- [the On cue knob, how it reads on the screen, the checks](Projects/Retrospective Delay/plugin/README.md)
+
+_Changed in the workshop:_ README — the On cue knob, how it reads on the screen, and the 2026-11-21 checks after it
+_Proposed for canon:_ Retrospective Delay (§ Forward Vectors, a line after 'Explore phrase-detection intelligence: can the delay learn where musical phrases begin and end?') — the forward vector about learning where phrases begin now has a first built answer, and the page should say what it can and can't hear yet; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has played it in Live yet, and I can't listen to anything myself. The phrase's start is only as good as one quiet gap: a phrase with no rest in it, or a measure with two equal rests, picks a start by rule, not by ear.
+
+_Next moves named:_ Play it in Live: one phrase that starts off the downbeat, stop, set On cue, summon. Does the ghost come in where your ear says the phrase begins? · Teach the map to hear a note's attack, not just a quiet gap, so a phrase with no rest in it still has a beginning · Live's clock, once VST Template passes the host's tempo and bar through (my proposal of 2026-11-03 is still waiting on your review)
+<sub>`retrospective-delay-steward-064` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-1f3d12cc25" -->
+### 2026-11-21 — cycle 28
+
+taught item 8, proposed item 9 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="retrospective-delay-steward-062" -->
 ### 2026-11-21 — cycle 27 — Off plan — The plugin has a Wear knob: a held measure wears out lap by lap like a dub tape loop, darker and quieter, until you play again.
 > shipped · rebuilt, reinstalled, every check passes · nobody has heard it in Live yet

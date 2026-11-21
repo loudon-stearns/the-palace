@@ -18,6 +18,7 @@ line: `reference/sketch.py` is the numpy sketch, `src/Algorithm.h` the plugin.
 | **Listen above** | the level that counts as playing. Below it the tape holds. |
 | **Speed** | how fast the read head runs, from −2 to 2. At 1 it is the séance as it was. At 0.5 the ghost comes back slower and an octave down, at 2 faster and an octave up, below 0 backwards. A head that crosses the planchette fades out over the last 5 ms before it (that is where now meets a measure ago), and one that stalls near 0 fades rather than hums. Bring Speed home to 1 and the head fades back onto the lag in 30 ms, so the ghost lands on the beat again. Smoothed over 60 ms, so a turn sounds like tape speeding up or slowing down. |
 | **Wear** | the dub tape loop. While the tape holds, every pass of the planchette re-records the measure through a little tape: a one-pole low-pass (16 kHz at the lightest wear, closing to 1280 Hz at full), a soft tanh saturation, and a loss of up to 0.72 dB. So a held ghost darkens and fades lap by lap; play again and the fresh phrase is written bright over the worn one. At 0 the held measure is kept exactly. At full, measured on one held bar at 120 bpm: −2.4 dB after one lap, −6.5 after four, −15.9 after twelve. Wear touches only what the tape is holding, so it does nothing while you play. |
+| **On cue** | the delay's first ear for phrases. The tape keeps a coarse map of itself, 32 cells to the measure, each as loud as the loudest sample written there this lap, and the phrase begins at the cell just after the longest quiet stretch on the ring (quiet means under Listen above). With On cue set, a ghost summoned from zero waits shut until the read head reaches that cell, then opens over 5 ms: the past comes back on its first note, still on the beat, not halfway through a word. Summon below 2 % re-arms it. Off, nothing changes. |
 | **Dry** | off for a send. |
 
 ## The CRT: the séance table
@@ -32,6 +33,10 @@ bright place on the ghost ring travel round on their own, the lag's arc reads "a
 and the ectoplasm is dragged the way it drifts. When Wear is up, each column the
 planchette passes while the tape holds comes back shorter and more rust-brown, frayed at
 its top, and the corner reads "tape wearing · worn N%"; fresh playing inks it amber again.
+With On cue set, a gold crescent on the ring marks where the phrase begins, with the word
+"begins". While a summoned ghost waits for it, the ghost ring hangs dim, no ectoplasm rises,
+a dotted thread runs from the read head round to the crescent, and the corner reads "on cue ·
+waiting for the first note"; when the head arrives the ghost comes in.
 
 `python3 ui/preview.py --shots` plays a 16-second performance through the sketch and writes
 `proofs/seance-table.html` (the picture and the sound together, standalone) and stills.
@@ -42,7 +47,21 @@ summoned, slowed to half, turned backwards, raced at double, stalled, brought ho
 summoned, worn at full for five laps, then a new phrase written over it):
 `proofs/wear-table.html` and `proofs/wear-performance.wav`.
 
-## Checks (2026-11-21)
+`python3 ui/preview.py --cue --shots` plays a 16-second On cue performance (a phrase that
+starts on beat three and runs over the bar line, held; summoned with On cue off, so it comes
+in mid-phrase; dismissed; summoned again with On cue set, so it waits 0.9 s and comes in on
+its first note): `proofs/cue-table.html` and `proofs/cue-performance.wav`.
+
+## Checks (2026-11-21, On cue)
+
+`./plugin.sh all`, after On cue (version 0.4.0): seven paths, all gates pass. The cue path
+matches the sketch to 6.3e-8 of peak in the engine; in the plugin the door opens on the same
+sample as the sketch's, and the loudness gate is 2.5 dB for the same reason as the summon
+path's: Summon's 20 ms smoothing trails a ramp where it leaves zero (3.5 s, at −57 dB, with
+On cue off). The six older paths match as before, so On cue off changes nothing. On cue is
+not in the host check: it needs a held phrase, and the host check plays a steady saw.
+
+## Checks (2026-11-21, Wear)
 
 `./plugin.sh all`, after Wear (version 0.3.0): six paths, all gates pass. The wear path
 (one bar held, Wear raised to full, a new phrase played over it at 12 s) matches the

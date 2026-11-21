@@ -9,6 +9,7 @@ probes, with the performance's audio inline so picture and sound play together.
     python3 ui/preview.py --shots             also photographs four moments with headless Chrome
     python3 ui/preview.py --speed [--shots]   the Speed performance instead -> proofs/speed-table.html
     python3 ui/preview.py --wear [--shots]    the Wear performance instead -> proofs/wear-table.html
+    python3 ui/preview.py --cue [--shots]     the On cue performance instead -> proofs/cue-table.html
 
 The performance: play one bar and stop (the tape holds it); summon the ghost; re-lag it
 to a quarter, then a whole bar; play a new phrase over it (the tape listens again and
@@ -28,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PLUG = HERE.parent
 sys.path.insert(0, str(PLUG / "reference"))
 import sketch                                    # noqa: E402
-from paths import ONE_BAR, phrase                # noqa: E402
+from paths import ONE_BAR, PICKUP, phrase                # noqa: E402
 
 SR, SECS, FEED = 44100, 16.0, 480
 WEAR_SECS = 24.0
@@ -66,6 +67,21 @@ def wear_performance():
     return r["out"], r["probes"], x
 
 
+def cue_performance():
+    """Play a phrase that starts on beat three and runs over the bar line, and stop;
+    summon it with On cue off (it comes in halfway through a word); dismiss it; set
+    On cue and summon again: the ghost waits, then comes in on its first note."""
+    steps = int(SR * SECS)
+    t = np.arange(steps) / SR
+    gain = np.interp(t, [0, 4.1, 4.3, 7.6, 7.8, 9.1, 9.3, 16], [0, 0, 0.85, 0.85, 0, 0, 0.85, 0.85])
+    cue = np.where(t < 8.4, 0.0, 1.0)
+    x = phrase(PICKUP)(t, SR)
+    v = dict(gain=gain, lag=np.ones(steps), bpm=np.full(steps, 120.0), thresh=np.full(steps, -50.0),
+             dry=np.ones(steps), cue=cue)
+    r = sketch.render(v, SR, x)
+    return r["out"], r["probes"], x
+
+
 def performance():
     steps = int(SR * SECS)
     t = np.arange(steps) / SR
@@ -90,10 +106,10 @@ def wav_bytes(y, sr):
 
 
 def main():
-    sp, wr = "--speed" in sys.argv, "--wear" in sys.argv
-    out, pr, _ = speed_performance() if sp else wear_performance() if wr else performance()
-    stem = "speed" if sp else "wear" if wr else "seance"
-    names = ["knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear"]
+    sp, wr, cu = "--speed" in sys.argv, "--wear" in sys.argv, "--cue" in sys.argv
+    out, pr, _ = speed_performance() if sp else wear_performance() if wr else cue_performance() if cu else performance()
+    stem = "speed" if sp else "wear" if wr else "cue" if cu else "seance"
+    names = ["knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear", "cue", "door"]
     hop = SR // FEED
     frames = [[round(float(pr[n][i]), 5) for n in names] + [0.0] for i in range(hop - 1, len(pr["knob"]), hop)]
     audio, mono = wav_bytes(out, SR)
@@ -108,7 +124,7 @@ def main():
     (proofs / f"{stem}-table.html").write_text(page)
     print(f"{len(frames)} probe frames, {len(page) // 1024} KB -> {proofs / f'{stem}-table.html'}")
     if "--shots" in sys.argv:
-        for t in ((3.6, 6.0, 8.6, 11.2, 15.0) if sp else (3.8, 9.0, 15.8, 18.4) if wr else (1.2, 4.0, 8.2, 9.4, 12.0)):
+        for t in ((3.6, 6.0, 8.6, 11.2, 15.0) if sp else (3.8, 9.0, 15.8, 18.4) if wr else (4.6, 9.8, 11.2, 12.6) if cu else (1.2, 4.0, 8.2, 9.4, 12.0)):
             png = proofs / f"{stem}-table-{t:04.1f}s.png"
             subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                             "--window-size=760,440", "--virtual-time-budget=4000", f"--screenshot={png}",
