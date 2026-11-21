@@ -1,7 +1,7 @@
 {
-  "iteration": 12,
-  "last_active": "2026-11-03T13:35:09.971Z",
-  "last_read_cursor": "semantic-webcam-020",
+  "iteration": 13,
+  "last_active": "2026-11-21T16:11:12.432Z",
+  "last_read_cursor": "semantic-webcam-022",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

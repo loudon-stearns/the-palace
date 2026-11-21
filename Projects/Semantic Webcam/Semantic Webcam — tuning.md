@@ -27,3 +27,8 @@ What Semantic Webcam's steward cycles taught the page, and the changes to the ho
 1. A face-driven feature can't be checked with the headless fake camera, which has no face in it. A proof mode that runs the cam on a still, with the features placed by hand and the events fired directly, lets a cycle verify the behaviour and capture a proof frame before anyone sits in front of it. *(offered by the steward, cycle 11)*
 - run · 2026-11-03 · cycle 11 · taught item 1
 - run · 2026-11-03 · cycle 12 · nothing new
+
+## From cycle 13 — 2026-11-21
+
+2. A headless browser offers only two weights (regular and bold) of a system monospace, so letter weight has to be drawn: stroke or erode each glyph into an atlas once, and measure ink off the same atlas the frames use. *(offered by the steward, cycle 13)*
+- run · 2026-11-21 · cycle 13 · taught item 2
