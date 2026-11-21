@@ -17,6 +17,10 @@ in the order Algorithm.h runs it. One measure of tape, always listening:
     fades out over the last 5 ms before it crosses the planchette (where now meets a
     measure ago), and fades as it stalls near Speed 0. When Speed comes home to 1 the
     drifted head fades back onto the lag, so the ghost lands on the beat again;
+  * Wear (2026-11-21), the dub tape loop: while the tape holds, each pass of the
+    planchette re-records the measure through a little tape (a low-pass that closes
+    as Wear rises, a soft saturation, a small loss), so a held ghost darkens and fades
+    lap by lap and fresh playing writes it bright again. At Wear 0 nothing changes;
   * the heads read between samples, linearly;
   * Summon (the one knob) multiplies the ghost on its way OUT of the tape, so turning
     it down hides the past without erasing it.
@@ -35,6 +39,9 @@ LAGS = (0.25, 0.5, 1.0)          # quarter, half, whole measure
 MIN_BPM = 30.0
 PSCALE = 4.0                     # presence gain: a held phrase reads ~0.8
 HOME = 1e-3                      # within this of 1, Speed is home
+WEAR_HZ = 16000.0                # the wearing tape's low-pass at the lightest wear
+WEAR_LOW = 0.08                  # closes by this at full wear (1280 Hz)
+WEAR_LOSS = 0.08                 # level a lap loses at full wear (0.72 dB)
 
 
 def at(t, pos, M):
@@ -69,13 +76,16 @@ def render(v, sr, inputs=None, notes=()):
     speed = v.get("speed")
     if speed is None:
         speed = np.ones(len(gain))
+    wear = v.get("wear")
+    if wear is None:
+        wear = np.zeros(len(gain))
     steps = len(gain)
     xl, xr = inputs[0], inputs[1]
     T = tape_len(sr)
     tl = np.zeros(T)
     tr = np.zeros(T)
     out = np.zeros((2, steps))
-    names = ("knob", "presence", "holding", "head", "lag", "level", "ghost", "speed")
+    names = ("knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear")
     pr = {k: np.zeros(steps) for k in names}
 
     rel = math.exp(-1.0 / (sr * 0.1))       # 100 ms release: is anyone playing?
@@ -91,6 +101,7 @@ def render(v, sr, inputs=None, notes=()):
     last = int(lag[0])
     fade = target = 0.0
     duck = 1.0
+    wl = wr = 0.0
 
     for n in range(steps):
         M = min(int(math.floor(sr * 240.0 / bpm[n] + 0.5)), T)
@@ -138,9 +149,17 @@ def render(v, sr, inputs=None, notes=()):
         want = 1.0 if env > math.pow(10.0, thresh_db[n] / 20.0) else 0.0
         d = want - listen
         listen = listen + (lstep if d > lstep else (-lstep if d < -lstep else d))
+        wv = float(wear[n])
+        wc = 1.0 - math.exp(-2.0 * math.pi * WEAR_HZ * math.pow(WEAR_LOW, wv) / sr)
+        wk = 1.0 + 2.0 * wv
+        wloss = 1.0 - WEAR_LOSS * wv
         old = tl[w]
+        wl = wl + wc * (old - wl)
+        old = old + wv * (wloss * math.tanh(wk * wl) / wk - old)
         tl[w] = old + listen * (sl - old)
         old = tr[w]
+        wr = wr + wc * (old - wr)
+        old = old + wv * (wloss * math.tanh(wk * wr) / wk - old)
         tr[w] = old + listen * (sr_ - old)
 
         g = gain[n]
@@ -158,6 +177,7 @@ def render(v, sr, inputs=None, notes=()):
         pr["level"][n] = env
         pr["ghost"][n] = genv * g
         pr["speed"][n] = sp
+        pr["wear"][n] = wv
         w = w + 1
         if w >= M:
             w = 0

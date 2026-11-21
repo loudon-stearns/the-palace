@@ -45,3 +45,13 @@ What Retrospective Delay's steward cycles taught the page, and the changes to th
    > Read the host's play head once per block (getPlayHead()->getPosition()) and pass its tempo, its position in quarter notes at the block's first sample, its time signature and whether it is playing to an optional Algorithm::transport(bpm, ppq, num, den, playing) hook, called only when Algorithm.h declares one, so plugins that don't need it stay unchanged. Retrospective Delay would set its measure to Live's bar and put its write head at the bar's downbeat.
 
 - run · 2026-11-03 · cycle 26 · taught item 4, proposed item 5 for canon
+
+## From cycle 27 — 2026-11-21
+
+6. VST Template's host check plays a steady tone for one second, so the tape never holds; a knob that only acts on what the tape holds can't show there, and its check is the sample-for-sample path instead. *(offered by the steward, cycle 27)*
+7. **Proposed for canon** · 2026-11-21 · [[Retrospective Delay]] · § Open Questions, item 3 (Post-phrase automation), a line after it · canon change owed *(proposed by the steward, cycle 27)*
+   Why: the open question about effects on the replayed phrase now has a built answer in the plugin
+   Path: `Projects/Retrospective Delay.md`
+   >    — progressed (2026-11-21): the plugin's Wear knob is the first answer, the dub tape loop. While the tape holds, each pass re-records the measure through a little tape (a closing low-pass, a soft saturation, a small loss), so the ghost darkens and fades lap by lap and fresh playing writes it bright again. It changes the tape, not just the output, so the past stays worn ([[Dub Lineage]]).
+
+- run · 2026-11-21 · cycle 27 · taught item 6, proposed item 7 for canon

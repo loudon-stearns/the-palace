@@ -7,6 +7,12 @@
 // backwards. Each read head keeps how far behind the planchette it sits, as a fraction
 // of the measure; at Speed 1 that never moves and the device is the séance as it was.
 //
+// Wear (2026-11-21) is the dub tape loop: while the tape holds, every pass of the
+// planchette re-records the measure through a little tape, a low-pass that closes as
+// Wear rises, a soft saturation and a small loss. So a held ghost darkens, thickens
+// and fades lap by lap, the way a King Tubby loop wears out, and fresh playing writes
+// it bright again. At Wear 0 the held measure is kept exactly, as before.
+//
 // Audio-thread rules: the tape is sized once in prepare() for the slowest tempo at
 // this sample rate; step() and reset() allocate nothing and take no locks.
 #pragma once
@@ -22,7 +28,7 @@ namespace algo
     using tpl::Taper;
 
     // ── 1. Parameters. ────────────────────────────────────────────────────────
-    enum Param { Gain, Lag, Bpm, Thresh, Dry, Speed, kNumParams };
+    enum Param { Gain, Lag, Bpm, Thresh, Dry, Speed, Wear, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id        name         unit   min     max     default taper          smooth  choices                  auto  group       hero
@@ -32,18 +38,23 @@ namespace algo
         { "thresh", "Listen above", "dB", -80.0, -20.0, -50.0,  Taper::Linear, 20.0,   "",                      true, "Measure" },
         { "dry",    "Dry",       "",    0.0,    1.0,    1.0,    Taper::Toggle, 0.0,    "",                      true, "Output" },
         { "speed",  "Speed",     "x",   -2.0,   2.0,    1.0,    Taper::Linear, 60.0,   "",                      true, "Séance" },
+        { "wear",   "Wear",      "",    0.0,    1.0,    0.0,    Taper::Linear, 20.0,   "",                      true, "Séance" },
     };
 
     // ── 2. Audio in and out, and probes. ──────────────────────────────────────
     inline constexpr int kInputs  = 2;
     inline constexpr int kOutputs = 2;
-    inline constexpr const char* kProbes[] = { "knob", "presence", "holding", "head", "lag", "level", "ghost", "speed" };
-    inline constexpr int kNumProbes = 8;
+    inline constexpr const char* kProbes[] = { "knob", "presence", "holding", "head", "lag", "level", "ghost", "speed", "wear" };
+    inline constexpr int kNumProbes = 9;
 
     inline constexpr double kLags[3] = { 0.25, 0.5, 1.0 };
     inline constexpr double kMinBpm  = 30.0;
     inline constexpr double kPScale  = 4.0;
     inline constexpr double kHome    = 1e-3;   // within this of 1, Speed is home: the heads stop drifting
+    inline constexpr double kPi      = 3.141592653589793;
+    inline constexpr double kWearHz  = 16000.0; // the tape's low-pass at the lightest wear ...
+    inline constexpr double kWearLow = 0.08;    // ... closes by this factor at full wear (1280 Hz)
+    inline constexpr double kWearLoss = 0.08;   // the level a lap loses at full wear (0.72 dB)
 
     // ── 3. State and the per-sample update. ───────────────────────────────────
     struct Algorithm
@@ -56,6 +67,7 @@ namespace algo
         double lagA = 0.5, lagB = 0.5, fade = 0.0, target = 0.0;   // each head: measures behind the planchette
         double duck = 1.0, ducks = 0.0;
         int last = 1;
+        double wl = 0.0, wr = 0.0;                                 // the wearing tape's low-pass, run along the tape
         double rel = 0.0, prel = 0.0, grel = 0.0, xstep = 0.0, lstep = 0.0;
         double probes[kNumProbes] {};
 
@@ -83,6 +95,7 @@ namespace algo
             lagA = lagB = kLags[last];
             fade = target = 0.0;
             duck = 1.0;
+            wl = wr = 0.0;
         }
 
         static double clampStep (double d, double s) { return d > s ? s : (d < -s ? -s : d); }
@@ -152,9 +165,17 @@ namespace algo
             env = ax > env ? ax : env * rel;
             const double want = env > std::pow (10.0, v[Thresh] / 20.0) ? 1.0 : 0.0;
             listen = listen + clampStep (want - listen, lstep);
+            // Wear: what the tape holds is re-recorded through a little tape as it passes.
+            const double wv = v[Wear];
+            const double wc = 1.0 - std::exp (-2.0 * kPi * kWearHz * std::pow (kWearLow, wv) / sr);
+            const double wk = 1.0 + 2.0 * wv, wloss = 1.0 - kWearLoss * wv;
             double old = tl[(size_t) w];
+            wl = wl + wc * (old - wl);
+            old = old + wv * (wloss * std::tanh (wk * wl) / wk - old);
             tl[(size_t) w] = old + listen * (sl - old);
             old = tr[(size_t) w];
+            wr = wr + wc * (old - wr);
+            old = old + wv * (wloss * std::tanh (wk * wr) / wk - old);
             tr[(size_t) w] = old + listen * (sR - old);
 
             const double g = v[Gain];
@@ -172,6 +193,7 @@ namespace algo
             probes[5] = env;
             probes[6] = genv * g;
             probes[7] = sp;
+            probes[8] = wv;
             w = w + 1;
             if (w >= M) w = 0;
         }

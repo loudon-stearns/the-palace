@@ -80,4 +80,12 @@ PATHS = [
          # This loudness gate is therefore wide open; the exact gate is the real check.
          # Measured 2026-11-03.
          gate=dict(exact_until=None, plugin_rms_db=17.0)),
+    # Wear: one bar held and summoned; Wear rises, and every lap the held measure is
+    # re-recorded through a little tape, darker and quieter; then you play again and
+    # the fresh phrase is written bright over the worn one.
+    dict(name="wear", secs=16.0,
+         values={"gain": 0.8, "lag": "half",
+                 "wear": ramp([(0, 0), (2.5, 0), (3.5, 1.0), (16, 1.0)])},
+         inputs=phrase(ONE_BAR + [(12.0, 74), (12.25, 72), (12.5, 69), (12.75, 67)]),
+         gate=dict(exact_until=None)),
 ]

@@ -23,11 +23,15 @@
 //    travel with it, the arc between it and the planchette stretches and shrinks and
 //    reads "adrift", and the ectoplasm is dragged round the table the way it drifts.
 //    Bring Speed home to 1 and the head fades back onto the lag.
+//  - Wear rusts the held measure. Each time the planchette passes a column the tape is
+//    holding, the column comes back a little shorter and a little more rust-brown, and
+//    frayed at its top, as the tape re-records itself through a little tape: the dub
+//    loop wearing out. Play again and the planchette inks it fresh and bright.
 //  - Drag up or down anywhere on the screen to turn Summon: lifting your hand raises the
 //    ghost. It is the knob moving, with automation and undo.
 //
 // Everything drawn comes from the plugin's probes: knob, presence, holding, head, lag,
-// level, ghost, speed (Algorithm.h kProbes). The ring is rebuilt here from the head position,
+// level, ghost, speed, wear (Algorithm.h kProbes). The ring is rebuilt here from the head position,
 // the input level and whether the tape is listening, read at every probe frame (about
 // 480 a second, window.editorProbes.h), so it is a picture of the tape's loudness, not
 // the tape itself.
@@ -39,13 +43,13 @@
 const SeanceTable = (() => {
   const N = 360, TILT = 0.36, LAGNAME = ["¼", "½", "1"];
   const AMBER = [255, 179, 71], VIOLET = [176, 140, 255], PHOS = [124, 255, 178], ECTO = [214, 255, 236];
-  const BLUE = [120, 170, 255], WOOD = [34, 22, 18], INK = [190, 205, 196];
+  const BLUE = [120, 170, 255], WOOD = [34, 22, 18], INK = [190, 205, 196], RUST = [168, 92, 52];
   const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   let el = null, cv = null, g = null, W = 0, H = 0, dpr = 1, hooks = null;
-  const amp = new Float32Array(N), age = new Float32Array(N).fill(99);
+  const amp = new Float32Array(N), age = new Float32Array(N).fill(99), rust = new Float32Array(N);
   let lastSlot = -1, time = 0, flick = 0;
-  let now = { knob: 0, presence: 0, holding: 1, head: 0, lag: 0.5, level: 0, ghost: 0, bpm: 120, speed: 1 };
+  let now = { knob: 0, presence: 0, holding: 1, head: 0, lag: 0.5, level: 0, ghost: 0, bpm: 120, speed: 1, wear: 0 };
   const motes = [];      // ectoplasm: { a (angle), y (0 table .. 1 ghost ring), s (size), life }
   const stars = [];
 
@@ -91,7 +95,7 @@ const SeanceTable = (() => {
 
   // ── the tape as the picture knows it: ink laid at the head while the tape listens ──
   function ink(f) {
-    const head = f[3], holding = f[2], level = f[5];
+    const head = f[3], holding = f[2], level = f[5], wear = +f[8] || 0;
     const s = Math.min(N - 1, Math.max(0, Math.floor(head * N)));
     if (lastSlot < 0) lastSlot = s;
     let k = lastSlot, steps = 0;
@@ -99,7 +103,8 @@ const SeanceTable = (() => {
     if (span < N / 2) {
       while (k !== s && steps++ < N) {
         k = (k + 1) % N;
-        if (holding < 0.5) { amp[k] = Math.min(1, Math.pow(level / 0.3, 1.4)); age[k] = 0; }
+        if (holding < 0.5) { amp[k] = Math.min(1, Math.pow(level / 0.3, 1.4)); age[k] = 0; rust[k] = 0; }
+        else if (wear > 0) { amp[k] *= 1 - 0.13 * wear; rust[k] = Math.min(1, rust[k] + 0.14 * wear); }   // a lap through the tape
       }
     }
     lastSlot = s;
@@ -115,7 +120,7 @@ const SeanceTable = (() => {
     const p = probes || [];
     now = { knob: +p[0] || 0, presence: +p[1] || 0, holding: p[2] === undefined ? 1 : +p[2], head: +p[3] || 0,
             lag: +p[4] || 0.5, level: +p[5] || 0, ghost: +p[6] || 0, bpm: +params.bpm || 120, lagi: Math.round(params.lag || 0),
-            speed: p[7] === undefined ? 1 : +p[7] };
+            speed: p[7] === undefined ? 1 : +p[7], wear: +p[8] || 0 };
     const adrift = Math.abs(now.speed - 1) > 1e-3;
     // ectoplasm rises from the read head, as thick as the ghost is loud
     const born = Math.min(6, now.ghost * 40 + now.knob * now.presence * 1.5);
@@ -148,10 +153,10 @@ const SeanceTable = (() => {
     for (const i of order) {
       const v = amp[i]; if (v < 0.01) continue;
       const a = (i + 0.5) / N;
-      let c = mix(AMBER, VIOLET, Math.min(1, age[i] / (480 / now.bpm)));
+      let c = mix(mix(AMBER, VIOLET, Math.min(1, age[i] / (480 / now.bpm))), RUST, rust[i]);
       let al = alpha * (0.35 + 0.65 * v);
       if (ghostRing) {
-        c = mix(VIOLET, ECTO, 0.5);
+        c = mix(mix(VIOLET, ECTO, 0.5), RUST, rust[i] * 0.8);
         const d = Math.abs(((a - readA) % 1 + 1.5) % 1 - 0.5);       // distance from the read head, in turns
         al *= 0.25 + 0.75 * Math.exp(-d * d / 0.0012);
       }
@@ -159,6 +164,10 @@ const SeanceTable = (() => {
       g.strokeStyle = rgba(c, al);
       g.lineWidth = Math.max(1, R * 0.011 * (1.15 - 0.3 * depth(a)));
       g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      if (rust[i] > 0.15 && (i * 7919) % 3 === 0) {   // worn tape frays: a few loose flecks above the column
+        const [fx, fy] = P(a + ((i * 37) % 11 - 5) * 0.0006, r, y + v * lift + rust[i] * lift * 0.25 * (0.4 + ((i * 13) % 7) / 7));
+        g.fillStyle = rgba(RUST, al * 0.7); g.fillRect(fx - 1, fy - 1, 2, 2);
+      }
     }
   }
 
@@ -271,6 +280,11 @@ const SeanceTable = (() => {
     g.fillText(`${Math.round(now.bpm)} bpm · lag ${LAGNAME[now.lagi] || ""} · summon ${Math.round(k * 100)}%`, ix, iy + H * 0.05);
     const sp = now.speed, spWord = Math.abs(sp - 1) < 1e-3 ? "" : Math.abs(sp) < 0.05 ? "stalled" : sp < 0 ? `backwards ×${(-sp).toFixed(2)}` : `×${sp.toFixed(2)}`;
     if (spWord) { g.fillStyle = rgba(ECTO, 0.75); g.fillText(`memory ${spWord}`, ix, iy + H * 0.1); }
+    if (now.wear > 0.01) {
+      let worn = 0, inked = 0; for (let i = 0; i < N; ++i) if (amp[i] > 0.01) { worn += rust[i]; inked++; }
+      g.fillStyle = rgba(RUST, 0.85);
+      g.fillText(`tape wearing ${Math.round(now.wear * 100)}%${hold && inked ? ` · worn ${Math.round(100 * worn / inked)}%` : ""}`, ix, iy + H * (spWord ? 0.15 : 0.1));
+    }
     g.textAlign = "right";
     g.fillText(k < 0.04 ? "dormant" : k < 0.8 ? "awakening" : "triumphant", W - ix, iy);
   }

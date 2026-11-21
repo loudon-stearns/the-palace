@@ -17,6 +17,7 @@ line: `reference/sketch.py` is the numpy sketch, `src/Algorithm.h` the plugin.
 | **Tempo** | the measure's length (4/4). Set it to the song's tempo; the plugin does not read Live's clock yet. |
 | **Listen above** | the level that counts as playing. Below it the tape holds. |
 | **Speed** | how fast the read head runs, from −2 to 2. At 1 it is the séance as it was. At 0.5 the ghost comes back slower and an octave down, at 2 faster and an octave up, below 0 backwards. A head that crosses the planchette fades out over the last 5 ms before it (that is where now meets a measure ago), and one that stalls near 0 fades rather than hums. Bring Speed home to 1 and the head fades back onto the lag in 30 ms, so the ghost lands on the beat again. Smoothed over 60 ms, so a turn sounds like tape speeding up or slowing down. |
+| **Wear** | the dub tape loop. While the tape holds, every pass of the planchette re-records the measure through a little tape: a one-pole low-pass (16 kHz at the lightest wear, closing to 1280 Hz at full), a soft tanh saturation, and a loss of up to 0.72 dB. So a held ghost darkens and fades lap by lap; play again and the fresh phrase is written bright over the worn one. At 0 the held measure is kept exactly. At full, measured on one held bar at 120 bpm: −2.4 dB after one lap, −6.5 after four, −15.9 after twelve. Wear touches only what the tape is holding, so it does nothing while you play. |
 | **Dry** | off for a send. |
 
 ## The CRT: the séance table
@@ -28,13 +29,27 @@ a ghost ring above the table, and ectoplasm rises to it from the read head. A ca
 table's edge sleeps at zero and wakes as you turn it up. Drag up or down on the screen to
 turn Summon. When Speed is away from 1 the read head goes adrift: its glow and the
 bright place on the ghost ring travel round on their own, the lag's arc reads "adrift",
-and the ectoplasm is dragged the way it drifts.
+and the ectoplasm is dragged the way it drifts. When Wear is up, each column the
+planchette passes while the tape holds comes back shorter and more rust-brown, frayed at
+its top, and the corner reads "tape wearing · worn N%"; fresh playing inks it amber again.
 
 `python3 ui/preview.py --shots` plays a 16-second performance through the sketch and writes
 `proofs/seance-table.html` (the picture and the sound together, standalone) and stills.
 `python3 ui/preview.py --speed --shots` does the same for a Speed performance (one bar held,
 summoned, slowed to half, turned backwards, raced at double, stalled, brought home):
 `proofs/speed-table.html` and `proofs/speed-performance.wav`.
+`python3 ui/preview.py --wear --shots` plays a 24-second Wear performance (one bar held,
+summoned, worn at full for five laps, then a new phrase written over it):
+`proofs/wear-table.html` and `proofs/wear-performance.wav`.
+
+## Checks (2026-11-21)
+
+`./plugin.sh all`, after Wear (version 0.3.0): six paths, all gates pass. The wear path
+(one bar held, Wear raised to full, a new phrase played over it at 12 s) matches the
+sketch to 6.4e-8 of peak in the engine and to 0.06 dB in the plugin; the five older paths
+match as before, so Wear at 0 changes nothing. codesign, pluginval at strictness 5, auval
+and the host check pass. Wear is not in `plugin.json`'s host check on purpose: that check
+plays a steady saw for one second, so the tape never holds and Wear has nothing to wear.
 
 ## Checks (2026-11-03)
 

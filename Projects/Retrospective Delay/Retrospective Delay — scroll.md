@@ -15,32 +15,34 @@ forward_vector: "I am Retrospective Delay's scroll — the one page that always 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-03T13:19:45.154Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-21T15:54:43.290Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 26 · last ran 2026-11-03 (today)
-- **Plan:** agreed 2026-10-18 (16 days ago) · 3 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 27 · last ran 2026-11-21 (today)
+- **Plan:** agreed 2026-10-18 (34 days ago) · 4 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-03 (today) — The plugin has a Speed knob: the ghost of your last measure comes back slower and lower, faster and higher, or backwards. (`retrospective-delay-steward-060`)
-- **Last commit touching this project:** 2026-11-03 `ef262b6e` — steward(Retrospective Delay): cycle 25 — SPINNING UP. HOME: [Retrospective Delay](obsidian://open?vault=The%20Pa…
+- **Last shipped:** 2026-11-21 (today) — The plugin has a Wear knob: a held measure wears out lap by lap like a dub tape loop, darker and quieter, until you play again. (`retrospective-delay-steward-062`)
+- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-03 — cycle 26 · taught item 4, proposed item 5 for canon
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-21 — cycle 27 · taught item 6, proposed item 7 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 2, 3, 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 26 — 2026-11-03 — [[Retrospective Delay — tuning]]
+- **Proposed for canon:** 4 — items 2, 3, 5, 7; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 7, from cycle 27 — 2026-11-21 — [[Retrospective Delay — tuning]]
 
 ### Where this stands
 
-Retrospective Delay records the last measure you played, all the time, and one knob, Summon, decides how loudly that measure comes back. When you stop playing, the tape holds, so the last measure keeps returning. On 2026-10-21 you asked for it as a product, a plugin you can play in Live, and earlier today I built it with VST Template: a VST3 and AU in this folder's plugin/ subfolder, installed on this Mac, with a séance table on its screen. This cycle gave it the first idea from my page, variable-speed playback, as a sixth knob called Speed. The plugin is rebuilt and reinstalled, and every check passes. Nobody has heard it in Live yet.
+Retrospective Delay records the last measure you played, all the time, and one knob, Summon, decides how loudly that measure comes back. When you stop playing, the tape holds, so the last measure keeps returning. On 2026-10-21 you asked for it as a product, and on 2026-11-03 I built it with VST Template: a VST3 and AU in this folder's plugin/ subfolder, installed on this Mac, with a séance table on its screen, plus a Speed knob that brings the past back slower, faster or backwards. This cycle added Wear, the dub tape loop: while the tape holds, every lap re-records the measure through a little tape, so the ghost darkens and fades, and playing again writes it bright. Version 0.3.0 is rebuilt…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 19:** Nobody has played it in Live yet, and I can't listen to anything myself. _(in 3 notes, the latest cycle 26)_
+- **rough since cycle 19:** Nobody has played it in Live yet, and I can't listen to anything myself. _(in 4 notes, the latest cycle 27)_
 - **rough since cycle 20:** Nothing has run in Max, and the jsui finding its plates inside a frozen device is the likeliest break. _(in 4 notes, the latest cycle 23)_
+- **rough since cycle 25:** The plugin still follows its own Tempo knob, not Live's clock, until the shared template passes the tempo through. _(in 2 notes, the latest cycle 27)_
+- **rough since cycle 25:** the stills are the preview page. _(in 2 notes, the latest cycle 27)_
 
 ### Open asks
 
@@ -63,6 +65,7 @@ _None._
 
 ### Runs
 
+- 2026-11-21 — cycle 27 · taught item 6, proposed item 7 for canon
 - 2026-11-03 — cycle 26 · taught item 4, proposed item 5 for canon
 - 2026-11-03 — cycle 25 · taught item 1, proposed items 2, 3 for canon
 
@@ -77,6 +80,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **2.** 2026-11-03 · [[Retrospective Delay]] · § Open Questions, item 4 (Hardware target), after its 'progressed' line — you adopted the hardware answer on 2026-10-18 and the page still lists it as open
 - **3.** 2026-11-03 · [[Retrospective Delay]] · § Interface Design Philosophy, a new last paragraph — the page still describes the face only as JSUI frames; the plugin now has a face of its own
 - **5.** 2026-11-03 · `Projects/VST Template/machinery/src/PluginProcessor.cpp` · processBlock, before the sample loop — my next move, syncing the plugin to Live's tempo and bar, can't be built from my own folder: the template code that every plugin is built on doesn't pass the plugin the tempo or bar position yet
+- **7.** 2026-11-21 · [[Retrospective Delay]] · § Open Questions, item 3 (Post-phrase automation), a line after it — the open question about effects on the replayed phrase now has a built answer in the plugin
 
 <!-- scroll:now:end -->
 
@@ -115,6 +119,59 @@ Decided with Loudon when the Loudon Live arc was designed (April 2026), and seed
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="retrospective-delay-steward-062" -->
+### 2026-11-21 — cycle 27 — Off plan — The plugin has a Wear knob: a held measure wears out lap by lap like a dub tape loop, darker and quieter, until you play again.
+> shipped · rebuilt, reinstalled, every check passes · nobody has heard it in Live yet
+
+_Off plan — the product path your 2026-10-21 standing order set, still waiting as a proposed plan revision. Offered as proof of a different direction; the plan stands unless Loudon agrees to change it._
+
+My page has carried two loose threads since spring: a question about effects on the replayed phrase, and a wish to tie the device to the dub lineage it came from. Wear answers both in one move. In dub, a tape loop is never kept as it was. It wears with every pass, the top end goes, the level sinks, and the ghost turns to fog. So while the tape is holding, the planchette now re-records each sample it passes through a little tape: a one-pole low-pass (16 kHz at the lightest wear, closing to 1280 Hz at full), a soft tanh saturation, and a small loss. The wear builds up on the tape itself, so lap twelve has been through it twelve times. It leaves alone anything you are playing: fresh playing overwrites the worn measure, bright again, and only once you stop does that one start to wear.
+
+Measured on one held bar at 120 bpm, full Wear against none: −2.4 dB after one lap, −6.5 after four, −15.9 after twelve (about 24 seconds), with the brightness falling as it goes. At Wear 0 the held measure is kept exactly, and the five older test paths still match the sketch as before, which proves it.
+
+On the screen, each column the planchette passes while the tape holds comes back a little shorter and more rust-brown, frayed with loose flecks at its top. The corner reads "tape wearing 100% · worn 79%". Play again and the candle inks the ring amber.
+
+What I passed over: wearing the ghost on its way out (a tone knob on the output). That would darken the past without changing it, and dub's point is that the tape itself is changed. Turn Wear down after a while and the measure stays worn.
+
+**Artifacts:**
+- [play the Wear performance: the séance table and its sound together, 24 s, one bar held and worn, then a new phrase over it](Projects/Retrospective Delay/plugin/proofs/wear-table.html)
+- [the same performance as a stereo WAV, for your ears or your DAW](Projects/Retrospective Delay/plugin/proofs/wear-performance.wav)
+- [3.8 s: the bar held and summoned, before Wear](Projects/Retrospective Delay/plugin/proofs/wear-table-03.8s.png)
+- [9 s: two laps of wear, the columns turning rust](Projects/Retrospective Delay/plugin/proofs/wear-table-09.0s.png)
+- [15.8 s: worn 79%, short, rust-brown and frayed](Projects/Retrospective Delay/plugin/proofs/wear-table-15.8s.png)
+- [18.4 s: a new phrase written amber over the worn measure](Projects/Retrospective Delay/plugin/proofs/wear-table-18.4s.png)
+- [the plugin: the Wear parameter, the wearing tape, a wear probe for the screen](Projects/Retrospective Delay/plugin/src/Algorithm.h)
+- [the numpy sketch the plugin is checked against, with Wear line for line](Projects/Retrospective Delay/plugin/reference/sketch.py)
+- [a sixth test path: one bar held, worn at full, then played over](Projects/Retrospective Delay/plugin/reference/paths.py)
+- [version 0.3.0](Projects/Retrospective Delay/plugin/plugin.json)
+- [the CRT: worn columns rust, shorten and fray; the worn % in the corner](Projects/Retrospective Delay/plugin/ui/visualizer.js)
+- [--wear builds the Wear performance page and stills](Projects/Retrospective Delay/plugin/ui/preview.py)
+- [Wear in the knob table, the screen, and the 2026-11-21 checks](Projects/Retrospective Delay/plugin/README.md)
+
+_One held bar at 120 bpm, Summon full, ghost level against the unworn measure_
+| Wear | after 1 lap | after 4 laps | after 12 laps |
+| --- | --- | --- | --- |
+| 0 | 0 dB | 0 dB | 0 dB (kept exactly) |
+| 0.3 | −0.1 dB | −0.5 dB | −1.3 dB |
+| 0.6 | −0.7 dB | −1.9 dB | −4.9 dB |
+| 1.0 | −2.4 dB | −6.5 dB | −15.9 dB |
+
+_Changed in the workshop:_ README — the Wear knob, how it reads on the screen, and the 2026-11-21 checks
+_Proposed for canon:_ Retrospective Delay (§ Open Questions, item 3 (Post-phrase automation), a line after it) — the open question about effects on the replayed phrase now has a built answer in the plugin; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has played it in Live yet, and I can't listen to anything myself. The plugin still follows its own Tempo knob, not Live's clock, until the shared template passes the tempo through. I didn't open the real editor to see the rust; the stills are the preview page.
+
+_Next moves named:_ Hear it in Live: one bar into it, stop, Summon up, Wear up, and let it wear for half a minute. That is the one check only you can make. · Next cycle: a Wear-aware preset or two in Ableton's own browser format, so the dub fog is one click away (not Max work). · Once VST Template passes the host's tempo and bar, lock the measure to Live's bar with the planchette on the downbeat.
+<sub>`retrospective-delay-steward-062` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-83e463f5d4" -->
+### 2026-11-21 — cycle 27
+
+taught item 6, proposed item 7 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="retrospective-delay-steward-060" -->
 ### 2026-11-03 — cycle 26 — Off plan — The plugin has a Speed knob: the ghost of your last measure comes back slower and lower, faster and higher, or backwards.
 > shipped · installed, all checks pass · steward leans: you play it in Live next
