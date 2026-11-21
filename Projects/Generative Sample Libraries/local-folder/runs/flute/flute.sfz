@@ -1,0 +1,97 @@
+// flute — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 C3.flac
+pitch_keycenter=60 tune=11
+lokey=0 hikey=61 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 D3.flac
+pitch_keycenter=62 tune=-10
+lokey=62 hikey=63 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 F3.flac
+pitch_keycenter=65 tune=-12
+lokey=64 hikey=66 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 G#3.flac
+pitch_keycenter=68 tune=-13
+lokey=67 hikey=69 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 A#3.flac
+pitch_keycenter=70 tune=-2
+lokey=70 hikey=71 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 C4.flac
+pitch_keycenter=72 tune=-13
+lokey=72 hikey=73 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 D4.flac
+pitch_keycenter=74 tune=-23
+lokey=74 hikey=75 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 E4.flac
+pitch_keycenter=76 tune=-15
+lokey=76 hikey=77 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 F#4.flac
+pitch_keycenter=78 tune=-13
+lokey=78 hikey=79 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 G#4.flac
+pitch_keycenter=80 tune=-6
+lokey=80 hikey=81 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 A#4.flac
+pitch_keycenter=82 tune=-6
+lokey=82 hikey=83 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 C5.flac
+pitch_keycenter=84 tune=-9
+lokey=84 hikey=86 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 E5.flac
+pitch_keycenter=88 tune=-26
+lokey=87 hikey=89 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long 02 F#5.flac
+pitch_keycenter=90 tune=-24
+lokey=90 hikey=91 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Flute Long Samples/XFflute long-02 02 G#5.flac
+pitch_keycenter=92 tune=-28
+lokey=92 hikey=127 lovel=1 hivel=127
+offset=0

@@ -1,0 +1,79 @@
+// cello_pizz — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 C1.flac
+pitch_keycenter=36 tune=-7
+lokey=0 hikey=37 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 D1.flac
+pitch_keycenter=38 tune=-18
+lokey=38 hikey=42 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 A#1.flac
+pitch_keycenter=46 tune=12
+lokey=43 hikey=48 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 D2.flac
+pitch_keycenter=50 tune=-19
+lokey=49 hikey=51 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 E2.flac
+pitch_keycenter=52 tune=13
+lokey=52 hikey=53 lovel=1 hivel=127
+offset=118
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 F#2.flac
+pitch_keycenter=54 tune=-7
+lokey=54 hikey=55 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 G#2.flac
+pitch_keycenter=56 tune=-22
+lokey=56 hikey=58 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 C3.flac
+pitch_keycenter=60 tune=16
+lokey=59 hikey=61 lovel=1 hivel=127
+offset=196
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz-02 02 D3.flac
+pitch_keycenter=62 tune=8
+lokey=62 hikey=64 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 F#3.flac
+pitch_keycenter=66 tune=16
+lokey=65 hikey=67 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 G#3.flac
+pitch_keycenter=68 tune=13
+lokey=68 hikey=69 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Pizz Samples/XFcello pizz 02 A#3.flac
+pitch_keycenter=70 tune=14
+lokey=70 hikey=127 lovel=1 hivel=127
+offset=0

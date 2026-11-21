@@ -49,3 +49,13 @@ What each cycle taught the project. Each item is one line, naming what the cycle
 
 13. Corrects item 11: the finishing pass does not break loop seams (it never touches the loop). Flute G4's seam was weak from the start, and the seam check hid it by measuring the take's own wobble over the opening as well as the loop. Measure a seam against the loop alone, and trust the gain-independent seam jump. *(offered by the steward, cycle 40)*
 - run · 2026-11-03 · cycle 40 · taught item 13
+
+## From cycle 41 — 2026-11-21
+
+14. A commercial multisample library is an answer key (root key less tune is each file's true pitch), so a pitch-first folder source can be graded blind. Read each disagreement before calling it an error: a marimba tuned to A = 442, a piano's stretch and a sample retuned 50 cents all looked like misses at first. *(offered by the steward, cycle 41)*
+15. **Proposed for canon** · 2026-11-21 · `_ops/sample-libraries/skills/interview/SKILL.md` · the question tree, under the local-folder source, a new follow-up question · canon change owed *(proposed by the steward, cycle 41)*
+    Why: the first real run found that pulling every note to A = 440 is right for some instruments and wrong for others, and only the interview can know which
+    Path: `_ops/sample-libraries/skills/interview/SKILL.md`
+    > - **Tuning.** Should every note be pulled to A = 440 equal temperament, or should the instrument keep its own tuning? Measuring each file tells you how far off it is. Correcting is right for a wobbly take. It's wrong for a piano, whose top octave is stretched on purpose, and for a mallet bar cut to A = 442. Default: correct winds, strings and voices; ask for pianos, mallets and anything not tuned to equal temperament (a gamelan). The folder source is `Projects/Generative Sample Libraries/local-folder/folder_source.py`.
+
+- run · 2026-11-21 · cycle 41 · taught item 14, proposed item 15 for canon

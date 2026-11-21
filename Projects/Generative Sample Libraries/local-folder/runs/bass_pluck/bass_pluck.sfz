@@ -1,0 +1,133 @@
+// bass_pluck — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 E0.flac
+pitch_keycenter=28 tune=-7
+lokey=0 hikey=29 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 02 E0.flac
+pitch_keycenter=28 tune=-8
+lokey=0 hikey=29 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 E0.flac
+pitch_keycenter=28 tune=-10
+lokey=0 hikey=29 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 G0.flac
+pitch_keycenter=31 tune=-14
+lokey=30 hikey=34 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 C#1.flac
+pitch_keycenter=37 tune=0
+lokey=35 hikey=38 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 02 C#1.flac
+pitch_keycenter=37 tune=1
+lokey=35 hikey=38 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 E1.flac
+pitch_keycenter=40 tune=-7
+lokey=39 hikey=41 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 G1.flac
+pitch_keycenter=43 tune=-6
+lokey=42 hikey=44 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 02 A#1.flac
+pitch_keycenter=46 tune=-2
+lokey=45 hikey=47 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 C#2.flac
+pitch_keycenter=49 tune=-4
+lokey=48 hikey=50 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 C#2.flac
+pitch_keycenter=49 tune=-3
+lokey=48 hikey=50 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 02 E2.flac
+pitch_keycenter=52 tune=-6
+lokey=51 hikey=53 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 E2.flac
+pitch_keycenter=52 tune=-7
+lokey=51 hikey=53 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 G2.flac
+pitch_keycenter=55 tune=-10
+lokey=54 hikey=56 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 A#2.flac
+pitch_keycenter=58 tune=-16
+lokey=57 hikey=59 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 02 A#2.flac
+pitch_keycenter=58 tune=-14
+lokey=57 hikey=59 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 A#2.flac
+pitch_keycenter=58 tune=-12
+lokey=57 hikey=59 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 C#3.flac
+pitch_keycenter=61 tune=-19
+lokey=60 hikey=62 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 02 C#3.flac
+pitch_keycenter=61 tune=-19
+lokey=60 hikey=62 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 01 E3.flac
+pitch_keycenter=64 tune=-22
+lokey=63 hikey=127 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Bass/BassPluck Samples/XFBassPluck 03 E3.flac
+pitch_keycenter=64 tune=-23
+lokey=63 hikey=127 lovel=64 hivel=127
+offset=0

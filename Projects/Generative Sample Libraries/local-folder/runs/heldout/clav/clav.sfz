@@ -1,0 +1,319 @@
+// clav — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 F#0.flac
+pitch_keycenter=30 tune=-2
+lokey=0 hikey=31 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 F#0.flac
+pitch_keycenter=30 tune=-2
+lokey=0 hikey=31 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 F#0.flac
+pitch_keycenter=30 tune=-8
+lokey=0 hikey=31 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 A0.flac
+pitch_keycenter=33 tune=-6
+lokey=32 hikey=34 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 A0.flac
+pitch_keycenter=33 tune=-6
+lokey=32 hikey=34 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 D#3.flac
+pitch_keycenter=35 tune=-21
+lokey=35 hikey=37 lovel=1 hivel=31
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 D#3.flac
+pitch_keycenter=35 tune=-21
+lokey=35 hikey=37 lovel=32 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 D#3.flac
+pitch_keycenter=35 tune=-22
+lokey=35 hikey=37 lovel=64 hivel=95
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 04 D#3.flac
+pitch_keycenter=35 tune=-24
+lokey=35 hikey=37 lovel=96 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 D#1.flac
+pitch_keycenter=39 tune=-11
+lokey=38 hikey=42 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 D#1.flac
+pitch_keycenter=39 tune=-10
+lokey=38 hikey=42 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 A1.flac
+pitch_keycenter=45 tune=-8
+lokey=43 hikey=46 lovel=1 hivel=25
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 A1.flac
+pitch_keycenter=45 tune=-4
+lokey=43 hikey=46 lovel=26 hivel=50
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 A1.flac
+pitch_keycenter=45 tune=-7
+lokey=43 hikey=46 lovel=51 hivel=76
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 04 A1.flac
+pitch_keycenter=45 tune=-5
+lokey=43 hikey=46 lovel=77 hivel=101
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 05 A1.flac
+pitch_keycenter=45 tune=-3
+lokey=43 hikey=46 lovel=102 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 C2.flac
+pitch_keycenter=48 tune=-6
+lokey=47 hikey=49 lovel=1 hivel=31
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 C2.flac
+pitch_keycenter=48 tune=-5
+lokey=47 hikey=49 lovel=32 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 C2.flac
+pitch_keycenter=48 tune=-3
+lokey=47 hikey=49 lovel=64 hivel=95
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 04 C2.flac
+pitch_keycenter=48 tune=-10
+lokey=47 hikey=49 lovel=96 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 D#2.flac
+pitch_keycenter=51 tune=-10
+lokey=50 hikey=52 lovel=1 hivel=31
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 D#2.flac
+pitch_keycenter=51 tune=-7
+lokey=50 hikey=52 lovel=32 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 D#2.flac
+pitch_keycenter=51 tune=-5
+lokey=50 hikey=52 lovel=64 hivel=95
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 05 D#2.flac
+pitch_keycenter=51 tune=-3
+lokey=50 hikey=52 lovel=96 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 A4.flac
+pitch_keycenter=53 tune=-19
+lokey=53 hikey=53 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 F#2.flac
+pitch_keycenter=54 tune=-29
+lokey=54 hikey=60 lovel=1 hivel=31
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 F#2.flac
+pitch_keycenter=54 tune=-27
+lokey=54 hikey=60 lovel=32 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 F#2.flac
+pitch_keycenter=54 tune=-22
+lokey=54 hikey=60 lovel=64 hivel=95
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 04 F#2.flac
+pitch_keycenter=54 tune=-27
+lokey=54 hikey=60 lovel=96 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 F#3.flac
+pitch_keycenter=66 tune=-14
+lokey=61 hikey=67 lovel=1 hivel=25
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 F#4.flac
+pitch_keycenter=66 tune=-26
+lokey=61 hikey=67 lovel=26 hivel=50
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 F#3.flac
+pitch_keycenter=66 tune=-18
+lokey=61 hikey=67 lovel=51 hivel=76
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 F#3.flac
+pitch_keycenter=66 tune=-16
+lokey=61 hikey=67 lovel=77 hivel=101
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 04 F#3.flac
+pitch_keycenter=66 tune=-15
+lokey=61 hikey=67 lovel=102 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 A3.flac
+pitch_keycenter=69 tune=-12
+lokey=68 hikey=70 lovel=1 hivel=25
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 A3.flac
+pitch_keycenter=69 tune=-14
+lokey=68 hikey=70 lovel=26 hivel=50
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 A3.flac
+pitch_keycenter=69 tune=-4
+lokey=68 hikey=70 lovel=51 hivel=76
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 A4.flac
+pitch_keycenter=69 tune=-9
+lokey=68 hikey=70 lovel=77 hivel=101
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 04 A3.flac
+pitch_keycenter=69 tune=-2
+lokey=68 hikey=70 lovel=102 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 C4.flac
+pitch_keycenter=72 tune=-30
+lokey=71 hikey=73 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 C4.flac
+pitch_keycenter=72 tune=-25
+lokey=71 hikey=73 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 C4.flac
+pitch_keycenter=72 tune=-32
+lokey=71 hikey=73 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 D#4.flac
+pitch_keycenter=75 tune=-25
+lokey=74 hikey=76 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 D#4.flac
+pitch_keycenter=75 tune=-23
+lokey=74 hikey=76 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 D#4.flac
+pitch_keycenter=75 tune=-23
+lokey=74 hikey=76 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 F#4.flac
+pitch_keycenter=78 tune=-34
+lokey=77 hikey=79 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 A4.flac
+pitch_keycenter=81 tune=-18
+lokey=80 hikey=82 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 C5.flac
+pitch_keycenter=84 tune=-12
+lokey=83 hikey=85 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 C5.flac
+pitch_keycenter=84 tune=-20
+lokey=83 hikey=85 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 01 D#5.flac
+pitch_keycenter=87 tune=-19
+lokey=86 hikey=127 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 02 D#5.flac
+pitch_keycenter=87 tune=-13
+lokey=86 hikey=127 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Keys/Clav Samples/XFClav 03 D#5.flac
+pitch_keycenter=87 tune=-17
+lokey=86 hikey=127 lovel=85 hivel=127
+offset=0

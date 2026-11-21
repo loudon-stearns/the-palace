@@ -1,0 +1,139 @@
+// sax_tenor — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 A1.flac
+pitch_keycenter=45 tune=-6
+lokey=0 hikey=46 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 A1.flac
+pitch_keycenter=45 tune=-8
+lokey=0 hikey=46 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 C2.flac
+pitch_keycenter=48 tune=-1
+lokey=47 hikey=49 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 C2.flac
+pitch_keycenter=48 tune=3
+lokey=47 hikey=49 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 Eb2.flac
+pitch_keycenter=51 tune=-2
+lokey=50 hikey=52 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 Eb2.flac
+pitch_keycenter=51 tune=3
+lokey=50 hikey=52 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 Gb2.flac
+pitch_keycenter=54 tune=0
+lokey=53 hikey=55 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 Gb2.flac
+pitch_keycenter=54 tune=5
+lokey=53 hikey=55 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 A2.flac
+pitch_keycenter=57 tune=-2
+lokey=56 hikey=58 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 A2.flac
+pitch_keycenter=57 tune=-4
+lokey=56 hikey=58 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 C3.flac
+pitch_keycenter=60 tune=-4
+lokey=59 hikey=61 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 C3.flac
+pitch_keycenter=60 tune=-3
+lokey=59 hikey=61 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 Eb3.flac
+pitch_keycenter=63 tune=-10
+lokey=62 hikey=64 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 Eb3.flac
+pitch_keycenter=63 tune=-8
+lokey=62 hikey=64 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 Gb3.flac
+pitch_keycenter=66 tune=6
+lokey=65 hikey=67 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 Gb3.flac
+pitch_keycenter=66 tune=4
+lokey=65 hikey=67 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 A3.flac
+pitch_keycenter=69 tune=0
+lokey=68 hikey=70 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 A3.flac
+pitch_keycenter=69 tune=-1
+lokey=68 hikey=70 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 C4.flac
+pitch_keycenter=72 tune=-6
+lokey=71 hikey=73 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 C4.flac
+pitch_keycenter=72 tune=-1
+lokey=71 hikey=73 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 01 Eb4.flac
+pitch_keycenter=75 tune=-2
+lokey=74 hikey=127 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Sax Tenor Samples/XFSaxT 02 Eb4.flac
+pitch_keycenter=75 tune=-5
+lokey=74 hikey=127 lovel=64 hivel=127
+offset=0

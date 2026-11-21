@@ -1,0 +1,499 @@
+// glockenspiel — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 G4.flac
+pitch_keycenter=79 tune=1
+lokey=0 hikey=79 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 G4.flac
+pitch_keycenter=79 tune=-2
+lokey=0 hikey=79 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 G4.flac
+pitch_keycenter=79 tune=0
+lokey=0 hikey=79 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 G#4.flac
+pitch_keycenter=80 tune=-4
+lokey=80 hikey=80 lovel=1 hivel=31
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 G#4.flac
+pitch_keycenter=80 tune=24
+lokey=80 hikey=80 lovel=32 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 A4.flac
+pitch_keycenter=80 tune=-12
+lokey=80 hikey=80 lovel=64 hivel=95
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 G#4.flac
+pitch_keycenter=80 tune=-24
+lokey=80 hikey=80 lovel=96 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 A4.flac
+pitch_keycenter=81 tune=-2
+lokey=81 hikey=81 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 A#4.flac
+pitch_keycenter=81 tune=33
+lokey=81 hikey=81 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 A4.flac
+pitch_keycenter=81 tune=0
+lokey=81 hikey=81 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 A#4.flac
+pitch_keycenter=82 tune=-2
+lokey=82 hikey=82 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 A#4.flac
+pitch_keycenter=82 tune=-1
+lokey=82 hikey=82 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 B4.flac
+pitch_keycenter=82 tune=-8
+lokey=82 hikey=82 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 B4.flac
+pitch_keycenter=83 tune=-4
+lokey=83 hikey=83 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 B4.flac
+pitch_keycenter=83 tune=-4
+lokey=83 hikey=83 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 C5.flac
+pitch_keycenter=84 tune=1
+lokey=84 hikey=84 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 C5.flac
+pitch_keycenter=84 tune=1
+lokey=84 hikey=84 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 C5.flac
+pitch_keycenter=84 tune=1
+lokey=84 hikey=84 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 C#5.flac
+pitch_keycenter=85 tune=-1
+lokey=85 hikey=85 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 C#5.flac
+pitch_keycenter=85 tune=-1
+lokey=85 hikey=85 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 C#5.flac
+pitch_keycenter=85 tune=-1
+lokey=85 hikey=85 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 D5.flac
+pitch_keycenter=86 tune=1
+lokey=86 hikey=86 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 D5.flac
+pitch_keycenter=86 tune=1
+lokey=86 hikey=86 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 D5.flac
+pitch_keycenter=86 tune=1
+lokey=86 hikey=86 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 D#5.flac
+pitch_keycenter=87 tune=-1
+lokey=87 hikey=87 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 D#5.flac
+pitch_keycenter=87 tune=-1
+lokey=87 hikey=87 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 E5.flac
+pitch_keycenter=88 tune=-5
+lokey=88 hikey=88 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 E5.flac
+pitch_keycenter=88 tune=-5
+lokey=88 hikey=88 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 E5.flac
+pitch_keycenter=88 tune=-4
+lokey=88 hikey=88 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 F5.flac
+pitch_keycenter=89 tune=0
+lokey=89 hikey=89 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 F5.flac
+pitch_keycenter=89 tune=0
+lokey=89 hikey=89 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 F5.flac
+pitch_keycenter=89 tune=1
+lokey=89 hikey=89 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 F#5.flac
+pitch_keycenter=90 tune=-4
+lokey=90 hikey=90 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 F#5.flac
+pitch_keycenter=90 tune=-4
+lokey=90 hikey=90 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 F#5.flac
+pitch_keycenter=90 tune=-4
+lokey=90 hikey=90 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 G5.flac
+pitch_keycenter=91 tune=0
+lokey=91 hikey=91 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 G5.flac
+pitch_keycenter=91 tune=1
+lokey=91 hikey=91 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 G5.flac
+pitch_keycenter=91 tune=1
+lokey=91 hikey=91 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 G#5.flac
+pitch_keycenter=92 tune=-2
+lokey=92 hikey=92 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 G#5.flac
+pitch_keycenter=92 tune=-2
+lokey=92 hikey=92 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 G#5.flac
+pitch_keycenter=92 tune=-2
+lokey=92 hikey=92 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 A5.flac
+pitch_keycenter=93 tune=-1
+lokey=93 hikey=93 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 A#5.flac
+pitch_keycenter=94 tune=-7
+lokey=94 hikey=94 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 A#5.flac
+pitch_keycenter=94 tune=-7
+lokey=94 hikey=94 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 B5.flac
+pitch_keycenter=95 tune=-7
+lokey=95 hikey=95 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 B5.flac
+pitch_keycenter=95 tune=-7
+lokey=95 hikey=95 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 B5.flac
+pitch_keycenter=95 tune=-6
+lokey=95 hikey=95 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 C6.flac
+pitch_keycenter=96 tune=-6
+lokey=96 hikey=96 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 C6.flac
+pitch_keycenter=96 tune=-5
+lokey=96 hikey=96 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 C#6.flac
+pitch_keycenter=97 tune=-4
+lokey=97 hikey=97 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 C#6.flac
+pitch_keycenter=97 tune=-4
+lokey=97 hikey=97 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 C#6.flac
+pitch_keycenter=97 tune=-4
+lokey=97 hikey=97 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 D6.flac
+pitch_keycenter=98 tune=-2
+lokey=98 hikey=98 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 D6.flac
+pitch_keycenter=98 tune=-2
+lokey=98 hikey=98 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 D6.flac
+pitch_keycenter=98 tune=-2
+lokey=98 hikey=98 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 D#6.flac
+pitch_keycenter=99 tune=-8
+lokey=99 hikey=99 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 D#6.flac
+pitch_keycenter=99 tune=-8
+lokey=99 hikey=99 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 E6.flac
+pitch_keycenter=100 tune=-5
+lokey=100 hikey=100 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 E6.flac
+pitch_keycenter=100 tune=-4
+lokey=100 hikey=100 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 E6.flac
+pitch_keycenter=100 tune=-4
+lokey=100 hikey=100 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 F6.flac
+pitch_keycenter=101 tune=-3
+lokey=101 hikey=101 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 F6.flac
+pitch_keycenter=101 tune=-3
+lokey=101 hikey=101 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 F6.flac
+pitch_keycenter=101 tune=-2
+lokey=101 hikey=101 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 F#6.flac
+pitch_keycenter=102 tune=-3
+lokey=102 hikey=102 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 G6.flac
+pitch_keycenter=103 tune=-5
+lokey=103 hikey=103 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 G6.flac
+pitch_keycenter=103 tune=-6
+lokey=103 hikey=103 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 G6.flac
+pitch_keycenter=103 tune=-5
+lokey=103 hikey=103 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 G#6.flac
+pitch_keycenter=104 tune=0
+lokey=104 hikey=104 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 G#6.flac
+pitch_keycenter=104 tune=0
+lokey=104 hikey=104 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 G#6.flac
+pitch_keycenter=104 tune=0
+lokey=104 hikey=104 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 A6.flac
+pitch_keycenter=105 tune=-6
+lokey=105 hikey=105 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 A6.flac
+pitch_keycenter=105 tune=-6
+lokey=105 hikey=105 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 A6.flac
+pitch_keycenter=105 tune=-21
+lokey=105 hikey=105 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 A#6.flac
+pitch_keycenter=106 tune=-4
+lokey=106 hikey=106 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 A#6.flac
+pitch_keycenter=106 tune=-8
+lokey=106 hikey=106 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 A#6.flac
+pitch_keycenter=106 tune=-8
+lokey=106 hikey=106 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 B6.flac
+pitch_keycenter=107 tune=-27
+lokey=107 hikey=107 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 B6.flac
+pitch_keycenter=107 tune=-36
+lokey=107 hikey=107 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 B6.flac
+pitch_keycenter=107 tune=-40
+lokey=107 hikey=107 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 01 C7.flac
+pitch_keycenter=108 tune=-2
+lokey=108 hikey=111 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 02 C7.flac
+pitch_keycenter=108 tune=-2
+lokey=108 hikey=111 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Glockenspiel Samples/XFGlockenspiel 03 C7.flac
+pitch_keycenter=114 tune=16
+lokey=112 hikey=127 lovel=1 hivel=127
+offset=0

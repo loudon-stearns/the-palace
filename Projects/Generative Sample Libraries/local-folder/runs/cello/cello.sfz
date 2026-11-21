@@ -1,0 +1,91 @@
+// cello — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-04 01 C1.flac
+pitch_keycenter=36 tune=-3
+lokey=0 hikey=37 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 D1.flac
+pitch_keycenter=38 tune=19
+lokey=38 hikey=39 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 E1.flac
+pitch_keycenter=40 tune=24
+lokey=40 hikey=41 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long 01 F#1.flac
+pitch_keycenter=42 tune=28
+lokey=42 hikey=43 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 G#1.flac
+pitch_keycenter=44 tune=-3
+lokey=44 hikey=46 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 C2.flac
+pitch_keycenter=48 tune=14
+lokey=47 hikey=51 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 F#2.flac
+pitch_keycenter=54 tune=12
+lokey=52 hikey=55 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 G#2.flac
+pitch_keycenter=56 tune=7
+lokey=56 hikey=57 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long 01 A#2.flac
+pitch_keycenter=58 tune=2
+lokey=58 hikey=61 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long 01 E3.flac
+pitch_keycenter=64 tune=-9
+lokey=62 hikey=65 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long 01 F#3.flac
+pitch_keycenter=66 tune=4
+lokey=66 hikey=67 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long 01 A#3.flac
+pitch_keycenter=69 tune=-50
+lokey=68 hikey=70 lovel=1 hivel=127
+offset=103
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 C4.flac
+pitch_keycenter=72 tune=17
+lokey=71 hikey=73 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Cello Long Samples/XFcello long-02 01 D4.flac
+pitch_keycenter=74 tune=28
+lokey=74 hikey=127 lovel=1 hivel=127
+offset=0

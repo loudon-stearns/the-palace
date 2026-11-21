@@ -1,0 +1,313 @@
+// marimba — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 A1.flac
+pitch_keycenter=45 tune=-21
+lokey=0 hikey=46 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 A1.flac
+pitch_keycenter=45 tune=-17
+lokey=0 hikey=46 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 A1.flac
+pitch_keycenter=45 tune=-13
+lokey=0 hikey=46 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 C2.flac
+pitch_keycenter=48 tune=-15
+lokey=47 hikey=49 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 C2.flac
+pitch_keycenter=48 tune=-14
+lokey=47 hikey=49 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 C2.flac
+pitch_keycenter=48 tune=-14
+lokey=47 hikey=49 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Eb2.flac
+pitch_keycenter=51 tune=-13
+lokey=50 hikey=52 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Eb2.flac
+pitch_keycenter=51 tune=-13
+lokey=50 hikey=52 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Eb2.flac
+pitch_keycenter=51 tune=-11
+lokey=50 hikey=52 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Gb2.flac
+pitch_keycenter=54 tune=-12
+lokey=53 hikey=55 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Gb2.flac
+pitch_keycenter=54 tune=-12
+lokey=53 hikey=55 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Gb2.flac
+pitch_keycenter=54 tune=-12
+lokey=53 hikey=55 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 A2.flac
+pitch_keycenter=57 tune=-17
+lokey=56 hikey=58 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 A2.flac
+pitch_keycenter=57 tune=-15
+lokey=56 hikey=58 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 A2.flac
+pitch_keycenter=57 tune=-16
+lokey=56 hikey=58 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 C3.flac
+pitch_keycenter=60 tune=-13
+lokey=59 hikey=63 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 C3.flac
+pitch_keycenter=60 tune=-12
+lokey=59 hikey=63 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 C3.flac
+pitch_keycenter=60 tune=-10
+lokey=59 hikey=63 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Gb3.flac
+pitch_keycenter=66 tune=-9
+lokey=64 hikey=67 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Gb3.flac
+pitch_keycenter=66 tune=-7
+lokey=64 hikey=67 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Gb3.flac
+pitch_keycenter=66 tune=-7
+lokey=64 hikey=67 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 A3.flac
+pitch_keycenter=69 tune=-6
+lokey=68 hikey=70 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 A3.flac
+pitch_keycenter=69 tune=-6
+lokey=68 hikey=70 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 A3.flac
+pitch_keycenter=69 tune=-6
+lokey=68 hikey=70 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 C4.flac
+pitch_keycenter=72 tune=-12
+lokey=71 hikey=73 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 C4.flac
+pitch_keycenter=72 tune=-12
+lokey=71 hikey=73 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 C4.flac
+pitch_keycenter=72 tune=-12
+lokey=71 hikey=73 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Eb4.flac
+pitch_keycenter=75 tune=-9
+lokey=74 hikey=76 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Eb4.flac
+pitch_keycenter=75 tune=-9
+lokey=74 hikey=76 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Eb4.flac
+pitch_keycenter=75 tune=-7
+lokey=74 hikey=76 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Gb4.flac
+pitch_keycenter=78 tune=-10
+lokey=77 hikey=79 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Gb4.flac
+pitch_keycenter=78 tune=-10
+lokey=77 hikey=79 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Gb4.flac
+pitch_keycenter=78 tune=-8
+lokey=77 hikey=79 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 A4.flac
+pitch_keycenter=81 tune=-7
+lokey=80 hikey=82 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 A4.flac
+pitch_keycenter=81 tune=-7
+lokey=80 hikey=82 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 A4.flac
+pitch_keycenter=81 tune=-14
+lokey=80 hikey=82 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 C5.flac
+pitch_keycenter=84 tune=-11
+lokey=83 hikey=85 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 C5.flac
+pitch_keycenter=84 tune=-11
+lokey=83 hikey=85 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 C5.flac
+pitch_keycenter=84 tune=-15
+lokey=83 hikey=85 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Eb5.flac
+pitch_keycenter=87 tune=-16
+lokey=86 hikey=88 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Eb5.flac
+pitch_keycenter=87 tune=-13
+lokey=86 hikey=88 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Eb5.flac
+pitch_keycenter=87 tune=-13
+lokey=86 hikey=88 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 Gb5.flac
+pitch_keycenter=90 tune=-10
+lokey=89 hikey=91 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 Gb5.flac
+pitch_keycenter=90 tune=-10
+lokey=89 hikey=91 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 Gb5.flac
+pitch_keycenter=90 tune=-10
+lokey=89 hikey=91 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 A5.flac
+pitch_keycenter=93 tune=-19
+lokey=92 hikey=94 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 A5.flac
+pitch_keycenter=93 tune=-17
+lokey=92 hikey=94 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 A5.flac
+pitch_keycenter=93 tune=-17
+lokey=92 hikey=94 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 01 C6.flac
+pitch_keycenter=96 tune=-25
+lokey=95 hikey=127 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 02 C6.flac
+pitch_keycenter=96 tune=-25
+lokey=95 hikey=127 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Marimba Samples/XFMarimba 03 C6.flac
+pitch_keycenter=96 tune=-25
+lokey=95 hikey=127 lovel=85 hivel=127
+offset=0

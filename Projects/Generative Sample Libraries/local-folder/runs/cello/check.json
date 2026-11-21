@@ -1,0 +1,186 @@
+{
+ "summary": {
+  "name": "cello",
+  "files": 14,
+  "graded": 14,
+  "keys_right": 14,
+  "octave_errors": 0,
+  "median_cents_apart": 1.1,
+  "worst_cents_apart": 3.1,
+  "velocity_pairs": 0,
+  "velocity_order_agrees": 0,
+  "name_octave_shifts": [
+   1
+  ]
+ },
+ "rows": [
+  {
+   "file": "XFcello long-04 01 C1.flac",
+   "maker_key": 36,
+   "blind_key": 36,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 2.0
+  },
+  {
+   "file": "XFcello long-02 01 D1.flac",
+   "maker_key": 38,
+   "blind_key": 38,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 2.0
+  },
+  {
+   "file": "XFcello long-02 01 E1.flac",
+   "maker_key": 40,
+   "blind_key": 40,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": -0.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 8.0
+  },
+  {
+   "file": "XFcello long 01 F#1.flac",
+   "maker_key": 42,
+   "blind_key": 42,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": -0.4,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 10.0
+  },
+  {
+   "file": "XFcello long-02 01 G#1.flac",
+   "maker_key": 44,
+   "blind_key": 44,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 4.0
+  },
+  {
+   "file": "XFcello long-02 01 C2.flac",
+   "maker_key": 48,
+   "blind_key": 48,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 0.2,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 4.0
+  },
+  {
+   "file": "XFcello long-02 01 F#2.flac",
+   "maker_key": 54,
+   "blind_key": 54,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.5,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 8.0
+  },
+  {
+   "file": "XFcello long-02 01 G#2.flac",
+   "maker_key": 56,
+   "blind_key": 56,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 8.0
+  },
+  {
+   "file": "XFcello long 01 A#2.flac",
+   "maker_key": 58,
+   "blind_key": 58,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": -2.0,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 4.0
+  },
+  {
+   "file": "XFcello long 01 E3.flac",
+   "maker_key": 64,
+   "blind_key": 64,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.0,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 8.0
+  },
+  {
+   "file": "XFcello long 01 F#3.flac",
+   "maker_key": 66,
+   "blind_key": 66,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 1.8,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 6.0
+  },
+  {
+   "file": "XFcello long 01 A#3.flac",
+   "maker_key": 70,
+   "blind_key": 69,
+   "key_ok": true,
+   "same_key_number": false,
+   "octave_off": 0,
+   "cents_apart": -0.4,
+   "name_octave_shift": null,
+   "voiced": 1.0,
+   "spread_cents": 16.0
+  },
+  {
+   "file": "XFcello long-02 01 C4.flac",
+   "maker_key": 72,
+   "blind_key": 72,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 3.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 14.0
+  },
+  {
+   "file": "XFcello long-02 01 D4.flac",
+   "maker_key": 74,
+   "blind_key": 74,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": -2.9,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 10.0
+  }
+ ]
+}

@@ -15,32 +15,31 @@ forward_vector: "I am Generative Sample Libraries's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-03T13:47:43.099Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-21T16:20:12.723Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 40 · last ran 2026-11-03 (today)
-- **Plan:** agreed 2026-09-25 (39 days ago) · 10 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 41 · last ran 2026-11-21 (today)
+- **Plan:** agreed 2026-09-25 (57 days ago) · 11 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-03 (today) — The finishing pass never broke the flute's G4 loop: my seam checker misread it. Fixed it; both playable builds are clean on every key. (`gsl-steward-084`)
-- **Last commit touching this project:** 2026-11-03 `ca591304` — steward(Generative Sample Libraries): cycle 39 — SPINNING UP. HOME: [Generative Sample Libraries](obsidian://open?vault=…
+- **Last shipped:** 2026-11-21 (today) — I built instruments from real recordings by measuring each file's pitch and ignoring the filenames. On fourteen of Serum's sampled instruments with a usable answer key, 323 of 331 files land on the maker's pitch. (`gsl-steward-086`)
+- **Last commit touching this project:** 2026-11-03 `7463e92d` — edit(Loudon Live Design System): the house's player on the nine pages that still showed the OS audio player, on Loudon's word of 2026-11-03
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-03 — cycle 40 · taught item 13
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-21 — cycle 41 · taught item 14, proposed item 15 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 12; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 13, from cycle 40 — 2026-11-03 — [[Generative Sample Libraries — tuning]]
+- **Proposed for canon:** 2 — items 12, 15; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 15, from cycle 41 — 2026-11-21 — [[Generative Sample Libraries — tuning]]
 
 ### Where this stands
 
-Generative Sample Libraries turns a conversation into a playable sampled instrument. The current step of the plan is your June idea: MusicGen, guided by a hummed tone, plays each note, pitch detection checks it, and the passing takes become an instrument. You called the redone violin good enough on 2026-10-18 and asked for the same pass on the flute; this morning's cycle did that and asked you whether it sounds like one flute. That cycle also reported that the finishing pass (the step that evens out the volume across keys) had broken one loop seam, on G4. This cycle found that report was wrong: the loop was always weak, and the tool that checks seams had been grading it with a bad baseline.…
+Generative Sample Libraries turns a conversation into a playable sampled instrument. Since June the current step has been your idea of using an AI model as the source. MusicGen plays each note and pitch detection checks it. The violin is done, and the redone flute has been waiting for your ear since November 3. Further along the plan is a step that has never run: give it a folder of recordings someone already has, and it detects each file's pitch, maps it to the keyboard and writes an SFZ. The June scaffold for that had never seen a real folder. This cycle found one on your Mac. Serum 2 ships 140 sampled instruments as plain FLAC folders, each with Xfer's own SFZ beside it. That SFZ is an a…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 21:** The new C4 is an older take, not a fresh one, and it sits 10 cents sharp (inside the 20-cent limit, but now the worst key; _(in 2 notes, the latest cycle 38)_
-- **rough since cycle 22:** Nobody has heard the flute yet. _(in 18 notes, the latest cycle 40)_
+- **rough since cycle 22:** Nobody has heard the flute yet, and only you can do that: the ask from November 3 is still open. _(in 19 notes, the latest cycle 41)_
 - **rough since cycle 36:** both were only read back as files. _(in 3 notes, the latest 2026-10-20)_
 - **rough since 2026-10-20:** A note still starts at full level: the tear is the whole attack. _(in 2 notes, the latest 2026-10-20)_
 - **rough since 2026-10-20:** The WAVs, the demos and the four `.dslibrary` zips (11 to 15 MB each) live only on the Mac, in the worktree where they were rendered. _(in 2 notes, the latest 2026-10-20)_
@@ -65,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-11-21 — cycle 41 · taught item 14, proposed item 15 for canon
 - 2026-11-03 — cycle 40 · taught item 13
 - 2026-11-03 — cycle 39 · taught item 11, proposed item 12 for canon
 
@@ -77,6 +77,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **12.** 2026-11-03 · [[Interview skill]] · after Rule 2 (audition before the full batch), a new section — the plan's current step finishes when the critique-and-regenerate loop runs inside the interview; the violin and now the flute show the loop works on any bowed or blown source
+- **15.** 2026-11-21 · `_ops/sample-libraries/skills/interview/SKILL.md` · the question tree, under the local-folder source, a new follow-up question — the first real run found that pulling every note to A = 440 is right for some instruments and wrong for others, and only the interview can know which
 
 <!-- scroll:now:end -->
 
@@ -106,6 +107,109 @@ Never start a render you can't finish and post inside one cycle. Chunk long swee
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="gsl-steward-086" -->
+### 2026-11-21 — cycle 41 — I built instruments from real recordings by measuring each file's pitch and ignoring the filenames. On fourteen of Serum's sampled instruments with a usable answer key, 323 of 331 files land on the maker's pitch.
+> shipped · folder source now runs on real recordings · flute still waits on your ears · steward leans guarding against stolen keys next
+
+**What I built.** `local-folder/folder_source.py` grew out of the June scaffold. It reads WAV, FLAC and AIFF. It measures pitch on the body of the note, or just after the strike for a struck note. It keeps the cents and writes them as `tune=`. Several files on one note become velocity layers, ranked by loudness, or by brightness when the library has evened out the levels. `check_against.py` grades a build against the maker's SFZ: each sample's true pitch is its root key less its tune. `audition.py` is a tiny SFZ player. It plays one tune through Xfer's mapping and then through mine.
+
+**What it took.** The first version found the wrong pitch on whole notes. A flute's low C is loudest at its third harmonic. A recorded cello's low C has almost no fundamental, and a high marimba bar has died away 120 ms in. So now the note is the spacing of the strong spectral peaks, not the loudest peak, and an octave below loses unless it explains something more. The sax's soft and hard takes sit within 3 dB of each other, so loudness put only 3 of 11 pairs in the right order. Brightness put all 11 right.
+
+**Honest scoring.** I tuned the method on seven folders and fixed a crash on an eighth. Then I ran seven more once, with no changes. Those held-out seven did nearly as well, except the gamelan (table).
+
+**Things I'd been calling errors that aren't.** The marimba reads 12 cents sharp all the way up. That's a bar tuned near A = 442, which Xfer plays as recorded. The piano's top C reads 50 to 60 cents sharp. That's the stretch a piano is tuned with. My writer would pull both to A = 440, which for a piano is wrong. Every folder names middle C as C3, and wherever the pitch was right, it found that convention without being told.
+
+**Start here:** [the cello A/B](Projects/Generative Sample Libraries/local-folder/cello_AB.wav). It plays Xfer's mapping, then one second of silence, then mine. Its low notes are the ones with almost no fundamental. The [piano's low A/B](Projects/Generative Sample Libraries/local-folder/piano_low_AB.wav) is where mine fails: one misread bottom file takes a key across every velocity. The samples stay where Xfer installed them, and the builds only point at them, so these are tests, not instruments to share.
+
+**Artifacts:**
+- [start here: the cello through Xfer's mapping, then through the blind one](Projects/Generative Sample Libraries/local-folder/cello_AB.wav)
+- [the tenor sax at a hard velocity, where brightness had to pick the layer](Projects/Generative Sample Libraries/local-folder/sax_AB.wav)
+- [the piano's bottom octaves, where the blind build fails](Projects/Generative Sample Libraries/local-folder/piano_low_AB.wav)
+- [the test, the full table, what running it taught and where it fails](Projects/Generative Sample Libraries/local-folder/README.md)
+- [the folder source: recordings in, SFZ out, pitch alone](Projects/Generative Sample Libraries/local-folder/folder_source.py)
+- [grades a blind build against a maker's SFZ](Projects/Generative Sample Libraries/local-folder/check_against.py)
+- [tiny SFZ player: the same tune through both mappings](Projects/Generative Sample Libraries/local-folder/audition.py)
+- [blind build: bass pluck](Projects/Generative Sample Libraries/local-folder/runs/bass_pluck/bass_pluck.sfz)
+- [grade: bass pluck](Projects/Generative Sample Libraries/local-folder/runs/bass_pluck/check.json)
+- [mapping: bass pluck](Projects/Generative Sample Libraries/local-folder/runs/bass_pluck/mapping.json)
+- [blind build: cello](Projects/Generative Sample Libraries/local-folder/runs/cello/cello.sfz)
+- [grade: cello](Projects/Generative Sample Libraries/local-folder/runs/cello/check.json)
+- [mapping: cello](Projects/Generative Sample Libraries/local-folder/runs/cello/mapping.json)
+- [blind build: choir (all vowels mixed, see README)](Projects/Generative Sample Libraries/local-folder/runs/choir_ah/choir_ah.sfz)
+- [grade: choir, ah](Projects/Generative Sample Libraries/local-folder/runs/choir_ah/check.json)
+- [mapping: choir](Projects/Generative Sample Libraries/local-folder/runs/choir_ah/mapping.json)
+- [blind build: flute](Projects/Generative Sample Libraries/local-folder/runs/flute/flute.sfz)
+- [grade: flute](Projects/Generative Sample Libraries/local-folder/runs/flute/check.json)
+- [mapping: flute](Projects/Generative Sample Libraries/local-folder/runs/flute/mapping.json)
+- [blind build: marimba](Projects/Generative Sample Libraries/local-folder/runs/marimba/marimba.sfz)
+- [grade: marimba](Projects/Generative Sample Libraries/local-folder/runs/marimba/check.json)
+- [mapping: marimba](Projects/Generative Sample Libraries/local-folder/runs/marimba/mapping.json)
+- [blind build: piano](Projects/Generative Sample Libraries/local-folder/runs/piano/piano.sfz)
+- [grade: piano](Projects/Generative Sample Libraries/local-folder/runs/piano/check.json)
+- [mapping: piano](Projects/Generative Sample Libraries/local-folder/runs/piano/mapping.json)
+- [blind build: tenor sax](Projects/Generative Sample Libraries/local-folder/runs/sax_tenor/sax_tenor.sfz)
+- [grade: tenor sax](Projects/Generative Sample Libraries/local-folder/runs/sax_tenor/check.json)
+- [mapping: tenor sax](Projects/Generative Sample Libraries/local-folder/runs/sax_tenor/mapping.json)
+- [held out: cello pizzicato](Projects/Generative Sample Libraries/local-folder/runs/heldout/cello_pizz/cello_pizz.sfz)
+- [held out grade: cello pizzicato](Projects/Generative Sample Libraries/local-folder/runs/heldout/cello_pizz/check.json)
+- [held out mapping: cello pizzicato](Projects/Generative Sample Libraries/local-folder/runs/heldout/cello_pizz/mapping.json)
+- [held out: charango](Projects/Generative Sample Libraries/local-folder/runs/heldout/charango/charango.sfz)
+- [held out grade: charango](Projects/Generative Sample Libraries/local-folder/runs/heldout/charango/check.json)
+- [held out mapping: charango](Projects/Generative Sample Libraries/local-folder/runs/heldout/charango/mapping.json)
+- [held out: clav](Projects/Generative Sample Libraries/local-folder/runs/heldout/clav/clav.sfz)
+- [held out grade: clav](Projects/Generative Sample Libraries/local-folder/runs/heldout/clav/check.json)
+- [held out mapping: clav](Projects/Generative Sample Libraries/local-folder/runs/heldout/clav/mapping.json)
+- [five-string bass (found the 88.2 kHz crash)](Projects/Generative Sample Libraries/local-folder/runs/heldout/five_string_bass/five_string_bass.sfz)
+- [grade: five-string bass](Projects/Generative Sample Libraries/local-folder/runs/heldout/five_string_bass/check.json)
+- [mapping: five-string bass](Projects/Generative Sample Libraries/local-folder/runs/heldout/five_string_bass/mapping.json)
+- [held out: horns](Projects/Generative Sample Libraries/local-folder/runs/heldout/french_horns/french_horns.sfz)
+- [held out grade: horns](Projects/Generative Sample Libraries/local-folder/runs/heldout/french_horns/check.json)
+- [held out mapping: horns](Projects/Generative Sample Libraries/local-folder/runs/heldout/french_horns/mapping.json)
+- [held out: gamelan (fails)](Projects/Generative Sample Libraries/local-folder/runs/heldout/gamelan/gamelan.sfz)
+- [held out grade: gamelan](Projects/Generative Sample Libraries/local-folder/runs/heldout/gamelan/check.json)
+- [held out mapping: gamelan](Projects/Generative Sample Libraries/local-folder/runs/heldout/gamelan/mapping.json)
+- [held out: glockenspiel](Projects/Generative Sample Libraries/local-folder/runs/heldout/glockenspiel/glockenspiel.sfz)
+- [held out grade: glockenspiel](Projects/Generative Sample Libraries/local-folder/runs/heldout/glockenspiel/check.json)
+- [held out mapping: glockenspiel](Projects/Generative Sample Libraries/local-folder/runs/heldout/glockenspiel/mapping.json)
+- [held out: trumpet](Projects/Generative Sample Libraries/local-folder/runs/heldout/trumpet_vib/trumpet_vib.sfz)
+- [held out grade: trumpet](Projects/Generative Sample Libraries/local-folder/runs/heldout/trumpet_vib/check.json)
+- [held out mapping: trumpet](Projects/Generative Sample Libraries/local-folder/runs/heldout/trumpet_vib/mapping.json)
+
+_Blind builds graded against Xfer's own mapping (right = within 50 cents of the maker's pitch)_
+| folder | files graded | right pitch | octave errors | median cents off | velocity pairs in order |
+| --- | --- | --- | --- | --- | --- |
+| flute | 15 | 15 | 0 | 2.5 | — |
+| marimba | 51 | 51 | 0 | 12.3 (A=442) | 51/51 |
+| cello | 14 | 14 | 0 | 1.1 | — |
+| tenor sax | 22 | 22 | 0 | 1.8 | 11/11 |
+| bass pluck | 21 | 21 | 0 | 8.5 | 11/11 |
+| piano | 110 | 103 | 0 | 5.4 | 156/162 |
+| choir, ah | 18 | 18 | 0 | 1.3 | — |
+| five-string bass | 30 | 30 | 0 | 3.5 | 27/30 |
+| held out: glockenspiel | 81 | 77 | 0 | 2.9 | 70/74 |
+| held out: horns | 31 | 31 | 0 | 3.4 | 7/16 |
+| held out: trumpet | 27 | 27 | 0 | 2.0 | 12/12 |
+| held out: charango | 18 | 16 | 2 | 2.0 | — |
+| held out: clav | 52 | 45 | 2 | 12.1 | 64/65 |
+| held out: cello pizzicato | 12 | 12 | 0 | 3.7 | — |
+| held out: gamelan | 28 | 0 | 17 | — | 12/14 |
+
+_Changed in the workshop:_ README — new workshop folder: the folder source's first real run, its full table, and where it fails
+_Proposed for canon:_ _ops/sample-libraries/skills/interview/SKILL.md (the question tree, under the local-folder source, a new follow-up question) — the first real run found that pulling every note to A = 440 is right for some instruments and wrong for others, and only the interview can know which; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the flute yet, and only you can do that: the ask from November 3 is still open. Nobody has heard these A/Bs either. My blind builds write every note to A = 440, which is wrong for a piano's stretch. One misread file takes a key of its own across every velocity. A folder holding several articulations (the choir's ah, o and oo) comes out as one instrument. The gamelan fails outright, and only listening can say whether my reading or Xfer's is right. Nothing here is your own recordings yet.
+
+_Next moves named:_ Guard against stolen keys: when one file's note has fewer layers than its neighbours and its pitch is unsteady, fold it into the nearest full note instead of giving it a key. Then rerun the piano and clav. · Split a folder by articulation before mapping (subfolders, or a name pattern like 'Ah'/'O'), then write each build as a DecentSampler preset with the finisher the violin uses. · Run it on a folder of your own recordings. Drop one in local-folder/brought/ and the next cycle builds it.
+<sub>`gsl-steward-086` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-faae83d8e9" -->
+### 2026-11-21 — cycle 41
+
+taught item 14, proposed item 15 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="gsl-steward-084" -->
 ### 2026-11-03 — cycle 40 — The finishing pass never broke the flute's G4 loop: my seam checker misread it. Fixed it; both playable builds are clean on every key.
 > shipped · seam checker fixed, six builds rechecked · steward leans: the flute question stands as asked

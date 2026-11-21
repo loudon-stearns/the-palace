@@ -1,0 +1,193 @@
+// french_horns — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 02 F1.flac
+pitch_keycenter=41 tune=0
+lokey=0 hikey=42 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 F1.flac
+pitch_keycenter=41 tune=-4
+lokey=0 hikey=42 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-01 02 G1.flac
+pitch_keycenter=43 tune=-19
+lokey=43 hikey=44 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-06 03 G1.flac
+pitch_keycenter=43 tune=-18
+lokey=43 hikey=44 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-01 03 A1.flac
+pitch_keycenter=45 tune=-15
+lokey=45 hikey=46 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 B1.flac
+pitch_keycenter=47 tune=-18
+lokey=47 hikey=48 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-01 02 B1.flac
+pitch_keycenter=47 tune=-19
+lokey=47 hikey=48 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 02 C#2.flac
+pitch_keycenter=49 tune=-20
+lokey=49 hikey=50 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-01 02 D#2.flac
+pitch_keycenter=51 tune=-22
+lokey=51 hikey=52 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 D#2.flac
+pitch_keycenter=51 tune=-20
+lokey=51 hikey=52 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 F2.flac
+pitch_keycenter=53 tune=-10
+lokey=53 hikey=54 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 02 G2.flac
+pitch_keycenter=55 tune=-27
+lokey=55 hikey=56 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 A2.flac
+pitch_keycenter=57 tune=-12
+lokey=57 hikey=58 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 01 A2.flac
+pitch_keycenter=57 tune=-24
+lokey=57 hikey=58 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 B2.flac
+pitch_keycenter=59 tune=-20
+lokey=59 hikey=60 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 01 B2.flac
+pitch_keycenter=59 tune=-27
+lokey=59 hikey=60 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 02 B2.flac
+pitch_keycenter=59 tune=-24
+lokey=59 hikey=60 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 02 C#3.flac
+pitch_keycenter=61 tune=-22
+lokey=61 hikey=62 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-04 01 C#3.flac
+pitch_keycenter=61 tune=-24
+lokey=61 hikey=62 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-06 03 D#3.flac
+pitch_keycenter=63 tune=-16
+lokey=63 hikey=64 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-03 02 D#3.flac
+pitch_keycenter=63 tune=-21
+lokey=63 hikey=64 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-04 01 F3.flac
+pitch_keycenter=65 tune=-11
+lokey=65 hikey=66 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-03 02 F3.flac
+pitch_keycenter=65 tune=-12
+lokey=65 hikey=66 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 G3.flac
+pitch_keycenter=67 tune=-25
+lokey=67 hikey=68 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-04 01 G3.flac
+pitch_keycenter=67 tune=-28
+lokey=67 hikey=68 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-03 02 A3.flac
+pitch_keycenter=69 tune=-5
+lokey=69 hikey=70 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 02 B3.flac
+pitch_keycenter=71 tune=-15
+lokey=71 hikey=72 lovel=1 hivel=42
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 01 B3.flac
+pitch_keycenter=71 tune=-21
+lokey=71 hikey=72 lovel=43 hivel=84
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-02 03 B3.flac
+pitch_keycenter=71 tune=-20
+lokey=71 hikey=72 lovel=85 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-09 03 C#4.flac
+pitch_keycenter=73 tune=-18
+lokey=73 hikey=127 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/French Horns Long Samples/XFfrench horns long-21 01 C#4.flac
+pitch_keycenter=73 tune=-17
+lokey=73 hikey=127 lovel=64 hivel=127
+offset=0

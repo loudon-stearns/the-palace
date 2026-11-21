@@ -1,0 +1,175 @@
+// gamelan — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 G#2.flac
+pitch_keycenter=68 tune=-7
+lokey=0 hikey=71 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 G#2.flac
+pitch_keycenter=68 tune=-1
+lokey=0 hikey=71 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 D#2.flac
+pitch_keycenter=75 tune=47
+lokey=72 hikey=75 lovel=1 hivel=31
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 D#3.flac
+pitch_keycenter=75 tune=3
+lokey=72 hikey=75 lovel=32 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 D#2.flac
+pitch_keycenter=75 tune=47
+lokey=72 hikey=75 lovel=64 hivel=95
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 D#3.flac
+pitch_keycenter=75 tune=-1
+lokey=72 hikey=75 lovel=96 hivel=127
+offset=1517
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 E3.flac
+pitch_keycenter=76 tune=-40
+lokey=76 hikey=78 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 E3.flac
+pitch_keycenter=76 tune=-40
+lokey=76 hikey=78 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 G#3.flac
+pitch_keycenter=80 tune=-25
+lokey=79 hikey=83 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 C#4.flac
+pitch_keycenter=86 tune=44
+lokey=84 hikey=86 lovel=1 hivel=63
+offset=3199
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 C#4.flac
+pitch_keycenter=86 tune=50
+lokey=84 hikey=86 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 D4.flac
+pitch_keycenter=87 tune=33
+lokey=87 hikey=87 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 D4.flac
+pitch_keycenter=87 tune=35
+lokey=87 hikey=87 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 E4.flac
+pitch_keycenter=88 tune=-48
+lokey=88 hikey=90 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 E4.flac
+pitch_keycenter=88 tune=-49
+lokey=88 hikey=90 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 G#4.flac
+pitch_keycenter=92 tune=8
+lokey=91 hikey=92 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 G#4.flac
+pitch_keycenter=92 tune=8
+lokey=91 hikey=92 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 A4.flac
+pitch_keycenter=93 tune=-4
+lokey=93 hikey=95 lovel=1 hivel=63
+offset=1550
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 A4.flac
+pitch_keycenter=93 tune=-4
+lokey=93 hikey=95 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 C#5.flac
+pitch_keycenter=97 tune=-1
+lokey=96 hikey=97 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 C#5.flac
+pitch_keycenter=97 tune=-1
+lokey=96 hikey=97 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 A3.flac
+pitch_keycenter=98 tune=-30
+lokey=98 hikey=98 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 F2.flac
+pitch_keycenter=98 tune=26
+lokey=98 hikey=98 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 A#2.flac
+pitch_keycenter=99 tune=-18
+lokey=99 hikey=99 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 A#2.flac
+pitch_keycenter=100 tune=-17
+lokey=100 hikey=102 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 1 F2.flac
+pitch_keycenter=104 tune=36
+lokey=103 hikey=106 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 G#3.flac
+pitch_keycenter=108 tune=23
+lokey=107 hikey=108 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Mallet/Gamelan Samples/XFGamelan 2 A3.flac
+pitch_keycenter=109 tune=-9
+lokey=109 hikey=127 lovel=1 hivel=127
+offset=0

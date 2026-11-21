@@ -1,0 +1,169 @@
+// trumpet_vib — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples
+// filenames ignored; each file's root and tune measured from its sound
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 F#2.flac
+pitch_keycenter=54 tune=14
+lokey=0 hikey=55 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 F#2.flac
+pitch_keycenter=54 tune=13
+lokey=0 hikey=55 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 G#2.flac
+pitch_keycenter=56 tune=-6
+lokey=56 hikey=57 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 G#2.flac
+pitch_keycenter=56 tune=6
+lokey=56 hikey=57 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 A#2.flac
+pitch_keycenter=58 tune=-15
+lokey=58 hikey=59 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-02 03 A#2.flac
+pitch_keycenter=58 tune=-9
+lokey=58 hikey=59 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 C3.flac
+pitch_keycenter=60 tune=-28
+lokey=60 hikey=61 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 D3.flac
+pitch_keycenter=62 tune=-24
+lokey=62 hikey=63 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-02 03 D3.flac
+pitch_keycenter=62 tune=-25
+lokey=62 hikey=63 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 E3.flac
+pitch_keycenter=64 tune=-14
+lokey=64 hikey=65 lovel=1 hivel=63
+offset=149
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-04 03 E3.flac
+pitch_keycenter=64 tune=-12
+lokey=64 hikey=65 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 F#3.flac
+pitch_keycenter=66 tune=-5
+lokey=66 hikey=67 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 F#3.flac
+pitch_keycenter=66 tune=-5
+lokey=66 hikey=67 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 G#3.flac
+pitch_keycenter=68 tune=-16
+lokey=68 hikey=69 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 G#3.flac
+pitch_keycenter=68 tune=-18
+lokey=68 hikey=69 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 A#3.flac
+pitch_keycenter=70 tune=-12
+lokey=70 hikey=71 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 A#3.flac
+pitch_keycenter=70 tune=-10
+lokey=70 hikey=71 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-03 03 C4.flac
+pitch_keycenter=72 tune=-2
+lokey=72 hikey=73 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 D4.flac
+pitch_keycenter=74 tune=-16
+lokey=74 hikey=75 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 D4.flac
+pitch_keycenter=74 tune=-13
+lokey=74 hikey=75 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 E4.flac
+pitch_keycenter=76 tune=-20
+lokey=76 hikey=78 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 E4.flac
+pitch_keycenter=76 tune=-18
+lokey=76 hikey=78 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 G#4.flac
+pitch_keycenter=80 tune=-34
+lokey=79 hikey=81 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 03 G#4.flac
+pitch_keycenter=80 tune=-26
+lokey=79 hikey=81 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 A#4.flac
+pitch_keycenter=82 tune=-26
+lokey=82 hikey=83 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-02 03 A#4.flac
+pitch_keycenter=82 tune=-38
+lokey=82 hikey=83 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Winds/Trumpet Vib Samples/XFTrumpet Vib-01 02 C5.flac
+pitch_keycenter=84 tune=-43
+lokey=84 hikey=127 lovel=1 hivel=127
+offset=0
