@@ -56,7 +56,16 @@ _cache: dict[Path, tuple[np.ndarray, int]] = {}
 
 
 def note(regions: list[dict], key: int, vel: int, dur: float) -> np.ndarray:
-    r = next(x for x in regions if x["lo"] <= key <= x["hi"] and x["lv"] <= vel <= x["hv"])
+    """Every region the key and velocity reach sounds, as in a sampler: stacked sections sum."""
+    rs = [x for x in regions if x["lo"] <= key <= x["hi"] and x["lv"] <= vel <= x["hv"]]
+    parts = [one(r, key, dur) for r in rs]
+    out = np.zeros(max(len(p) for p in parts))
+    for p in parts:
+        out[:len(p)] += p
+    return out
+
+
+def one(r: dict, key: int, dur: float) -> np.ndarray:
     if r["path"] not in _cache:
         y, sr = sf.read(str(r["path"]), always_2d=True)
         _cache[r["path"]] = (y.mean(axis=1), sr)
@@ -90,6 +99,18 @@ def play(regions: list[dict], low: int, beat: float, vel: int) -> np.ndarray:
 
 def main() -> int:
     blind, maker, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    if "--blind-only" in sys.argv:       # several blind builds in a row: maker is a comma list of more blind SFZs
+        low = int(sys.argv[sys.argv.index("--low") + 1]) if "--low" in sys.argv else 48
+        beat = float(sys.argv[sys.argv.index("--beat") + 1]) if "--beat" in sys.argv else 0.45
+        vel = int(sys.argv[sys.argv.index("--vel") + 1]) if "--vel" in sys.argv else 90
+        parts = []
+        for s in [blind] + [Path(x) for x in str(maker).split(",") if x]:
+            parts += [play(regions_of(s), low, beat, vel), np.zeros(SR // 2)]
+        mix = np.concatenate(parts)
+        mix *= 10 ** (-1 / 20) / (np.abs(mix).max() + 1e-12)
+        sf.write(str(out), mix.astype(np.float32), SR, subtype="PCM_16")
+        print(f"{out}: {len(mix) / SR:.1f}s")
+        return 0
     low = int(sys.argv[sys.argv.index("--low") + 1]) if "--low" in sys.argv else 48
     beat = float(sys.argv[sys.argv.index("--beat") + 1]) if "--beat" in sys.argv else 0.45
     vel = int(sys.argv[sys.argv.index("--vel") + 1]) if "--vel" in sys.argv else 90

@@ -1,0 +1,85 @@
+// Double Bass — Pizz Jazz — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples
+// filenames ignored for pitch; each file's root and tune measured from its sound, pulled to A = 440
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C0.flac
+pitch_keycenter=24 tune=-3
+lokey=0 hikey=25 lovel=1 hivel=127
+offset=170
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Eb0.flac
+pitch_keycenter=27 tune=2
+lokey=26 hikey=28 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Gb0.flac
+pitch_keycenter=30 tune=-3
+lokey=29 hikey=31 lovel=1 hivel=127
+offset=72
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 A0.flac
+pitch_keycenter=33 tune=-3
+lokey=32 hikey=34 lovel=1 hivel=127
+offset=109
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C1.flac
+pitch_keycenter=36 tune=-8
+lokey=35 hikey=37 lovel=1 hivel=127
+offset=283
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Eb1.flac
+pitch_keycenter=39 tune=-12
+lokey=38 hikey=40 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Gb1.flac
+pitch_keycenter=42 tune=-5
+lokey=41 hikey=43 lovel=1 hivel=127
+offset=101
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 A1.flac
+pitch_keycenter=45 tune=-7
+lokey=44 hikey=46 lovel=1 hivel=127
+offset=294
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C2.flac
+pitch_keycenter=48 tune=-4
+lokey=47 hikey=49 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Eb2.flac
+pitch_keycenter=51 tune=-7
+lokey=50 hikey=52 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Gb2.flac
+pitch_keycenter=54 tune=-4
+lokey=53 hikey=55 lovel=1 hivel=127
+offset=23
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 A2.flac
+pitch_keycenter=57 tune=-5
+lokey=56 hikey=58 lovel=1 hivel=127
+offset=124
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C3.flac
+pitch_keycenter=60 tune=-3
+lokey=59 hikey=127 lovel=1 hivel=127
+offset=226

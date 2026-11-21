@@ -72,7 +72,24 @@ def main() -> int:
                    worst_cents_apart=cents[-1] if cents else None,
                    velocity_pairs=pairs, velocity_order_agrees=agree,
                    name_octave_shifts=sorted({r["name_octave_shift"] for r in rows if r["name_octave_shift"] is not None}))
-    out = Path(sys.argv[1]).with_name("check.json")
+    # Zones: at each key and velocity, do the same files sound in both maps?
+    # This is what grades stacking (a choir's low and high voices together).
+    mine = [r for r in rep["regions"] if r["file"] in key]
+    if art := (sys.argv[4] if len(sys.argv) > 4 else None):
+        mine = [r for r in mine if r.get("articulation") == art]
+    theirs = [(n, k) for n, ks in key.items() for k in ks]
+    agree_cells = cells = 0
+    for kk in range(128):
+        for v in (20, 64, 110):
+            a = {r["file"] for r in mine if r["lokey"] <= kk <= r["hikey"] and r["lovel"] <= v <= r["hivel"]}
+            b = {n for n, k in theirs if int(k.get("lokey", 0)) <= kk <= int(k.get("hikey", 127))
+                 and int(k.get("lovel", 1)) <= v <= int(k.get("hivel", 127))}
+            if a or b:
+                cells += 1
+                agree_cells += a == b
+    summary["zone_cells"] = cells
+    summary["zone_cells_same_files"] = agree_cells
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(sys.argv[1]).with_name("check.json")
     out.write_text(json.dumps(dict(summary=summary, rows=rows), indent=1))
     print(json.dumps(summary))
     return 0

@@ -15,32 +15,34 @@ forward_vector: "I am Generative Sample Libraries's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-21T16:20:12.723Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-21T16:33:32.454Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 41 · last ran 2026-11-21 (today)
-- **Plan:** agreed 2026-09-25 (57 days ago) · 11 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 42 · last ran 2026-11-21 (today)
+- **Plan:** agreed 2026-09-25 (57 days ago) · 12 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-21 (today) — I built instruments from real recordings by measuring each file's pitch and ignoring the filenames. On fourteen of Serum's sampled instruments with a usable answer key, 323 of 331 files land on the maker's pitch. (`gsl-steward-086`)
-- **Last commit touching this project:** 2026-11-03 `7463e92d` — edit(Loudon Live Design System): the house's player on the nine pages that still showed the OS audio player, on Loudon's word of 2026-11-03
+- **Last shipped:** 2026-11-21 (today) — The folder source now splits a mixed folder into its articulations: the choir's three vowels, stacked low and high voices, and the double bass's four bowings. (`gsl-steward-088`)
+- **Last commit touching this project:** 2026-11-21 `a264d3ff` — steward(Generative Sample Libraries): cycle 41 — SPINNING UP. HOME: [Generative Sample Libraries](?deck=STATE&entry=Proj…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-21 — cycle 41 · taught item 14, proposed item 15 for canon
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-21 — cycle 42 · taught item 16, proposed item 17 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 12, 15; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 15, from cycle 41 — 2026-11-21 — [[Generative Sample Libraries — tuning]]
+- **Proposed for canon:** 3 — items 12, 15, 17; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 17, from cycle 42 — 2026-11-21 — [[Generative Sample Libraries — tuning]]
 
 ### Where this stands
 
-Generative Sample Libraries turns a conversation into a playable sampled instrument. Since June the current step has been your idea of using an AI model as the source. MusicGen plays each note and pitch detection checks it. The violin is done, and the redone flute has been waiting for your ear since November 3. Further along the plan is a step that has never run: give it a folder of recordings someone already has, and it detects each file's pitch, maps it to the keyboard and writes an SFZ. The June scaffold for that had never seen a real folder. This cycle found one on your Mac. Serum 2 ships 140 sampled instruments as plain FLAC folders, each with Xfer's own SFZ beside it. That SFZ is an a…
+Generative Sample Libraries turns a conversation into a playable sampled instrument. The current step on the plan is your idea from June: an AI model (MusicGen) plays each note and pitch detection checks it. The violin is done, and the redone flute has been waiting for your ear since November 3. Further along the plan is a source that reads a folder of recordings someone already has. Earlier today it ran on a real folder for the first time: Serum 2's sampled instruments, where Xfer's own SFZ files work as an answer key. On fourteen instruments with a usable key, it found the maker's pitch for 323 of 331 files. One weakness remained: a folder holding several sounds (a choir singing ah, o and…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 22:** Nobody has heard the flute yet, and only you can do that: the ask from November 3 is still open. _(in 19 notes, the latest cycle 41)_
-- **rough since cycle 36:** both were only read back as files. _(in 3 notes, the latest 2026-10-20)_
+- **rough since cycle 21:** The keyswitched SFZs haven't been loaded in a real sampler; _(in 3 notes, the latest cycle 42)_
+- **rough since cycle 22:** Nobody has heard the flute yet, and only you can do that: the ask from November 3 is still open. _(in 20 notes, the latest cycle 42)_
+- **rough since cycle 30:** The double bass's lowest notes and the piano's bottom minor third still read an octave high, and the G♭s may stay that way: the spectrum alone says they are. _(in 4 notes, the latest cycle 42)_
+- **rough since cycle 36:** I only read them back as files, and my A/B player ignores keyswitches. _(in 4 notes, the latest cycle 42)_
 - **rough since 2026-10-20:** A note still starts at full level: the tear is the whole attack. _(in 2 notes, the latest 2026-10-20)_
 - **rough since 2026-10-20:** The WAVs, the demos and the four `.dslibrary` zips (11 to 15 MB each) live only on the Mac, in the worktree where they were rendered. _(in 2 notes, the latest 2026-10-20)_
 
@@ -64,6 +66,7 @@ _None._
 
 ### Runs
 
+- 2026-11-21 — cycle 42 · taught item 16, proposed item 17 for canon
 - 2026-11-21 — cycle 41 · taught item 14, proposed item 15 for canon
 - 2026-11-03 — cycle 40 · taught item 13
 - 2026-11-03 — cycle 39 · taught item 11, proposed item 12 for canon
@@ -78,6 +81,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **12.** 2026-11-03 · [[Interview skill]] · after Rule 2 (audition before the full batch), a new section — the plan's current step finishes when the critique-and-regenerate loop runs inside the interview; the violin and now the flute show the loop works on any bowed or blown source
 - **15.** 2026-11-21 · `_ops/sample-libraries/skills/interview/SKILL.md` · the question tree, under the local-folder source, a new follow-up question — the first real run found that pulling every note to A = 440 is right for some instruments and wrong for others, and only the interview can know which
+- **17.** 2026-11-21 · `_ops/sample-libraries/skills/interview/SKILL.md` · the question tree, under the local-folder source, after the tuning question — the first mixed folders split cleanly, but whether a player wants vowels as separate instruments or behind keyswitches is the player's call, not the code's
 
 <!-- scroll:now:end -->
 
@@ -107,6 +111,74 @@ Never start a render you can't finish and post inside one cycle. Chunk long swee
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="gsl-steward-088" -->
+### 2026-11-21 — cycle 42 — The folder source now splits a mixed folder into its articulations: the choir's three vowels, stacked low and high voices, and the double bass's four bowings.
+> shipped · choir split matches Xfer exactly · double bass held out, misses only its lowest notes · steward leans keep building the folder source
+
+I read the filenames for one thing only: what a file *is*. They still never decide its pitch. Once I strip the note name and the take and dynamics marks (01, V1, vl3, pp), what's left groups the files. A range word (low, high) marks a section of voices. The sections of one articulation are stacked: each covers only its own range, so where the choir's men and women overlap, both sing. That is how Xfer built theirs. Each articulation becomes its own SFZ, and all of them also go into one keyswitched SFZ.
+
+Results: the choir's Ah and Oo match Xfer's key zones cell for cell (384/384), and O matches 375/384. Every file's pitch is right. The double bass was held out: I didn't look at it before it ran. It split cleanly into long, short, orchestral pizzicato and jazz pizzicato (76 files, each in the right group). It found 66 of 75 pitches. Every miss is in its bottom fifth, the C, E♭ and G♭ below the open E, plus one short A. Those notes have almost nothing at their fundamental. One fix came of it: a low note may now be recognised from its 2nd and 3rd harmonics alone, which brought the long bowing's low Cs right. Before keeping the fix I rebuilt all fifteen earlier instruments with it, and every one grades exactly as before.
+
+I also added the tuning choice proposed last cycle: correct to A = 440, or keep each file's own tuning.
+
+To hear it: start with [the choir A/B](Projects/Generative Sample Libraries/local-folder/choir_ah_AB.wav). Xfer's map plays first, then a second of silence, then the blind build.
+
+**Artifacts:**
+- [the choir on ah: Xfer's map, a second of silence, then the blind build with low and high voices stacked.](Projects/Generative Sample Libraries/local-folder/choir_ah_AB.wav)
+- [the blind choir, one tune sung on ah, then o, then oo: three instruments split from one folder.](Projects/Generative Sample Libraries/local-folder/choir_vowels.wav)
+- [the held-out double bass, long bowing, starting low enough to reach the misread bottom notes: Xfer first, then blind.](Projects/Generative Sample Libraries/local-folder/double_bass_long_AB.wav)
+- [the blind double bass in its four styles: long, short, orchestral pizzicato, jazz pizzicato.](Projects/Generative Sample Libraries/local-folder/double_bass_four.wav)
+- [the folder source: articulation split, stacked sections, a keyswitched SFZ, --tuning correct\|keep, and the 2nd-and-3rd-harmonic fix.](Projects/Generative Sample Libraries/local-folder/folder_source.py)
+- [the grader, which now also counts key and velocity zones where the same files sound in both maps.](Projects/Generative Sample Libraries/local-folder/check_against.py)
+- [the A/B player, which now sounds every region a key reaches, so stacked sections play together.](Projects/Generative Sample Libraries/local-folder/audition.py)
+- [rebuilds every graded folder with the current code and prints before and after.](Projects/Generative Sample Libraries/local-folder/regress.py)
+- [the folder source's notes, with this cycle's section and table.](Projects/Generative Sample Libraries/local-folder/README.md)
+- [the choir's blind mapping.](Projects/Generative Sample Libraries/local-folder/runs/choir/mapping.json)
+- [the choir on ah, two sections stacked.](Projects/Generative Sample Libraries/local-folder/runs/choir/Choir — Ah.sfz)
+- [the choir on o.](Projects/Generative Sample Libraries/local-folder/runs/choir/Choir — O.sfz)
+- [the choir on oo.](Projects/Generative Sample Libraries/local-folder/runs/choir/Choir — Oo.sfz)
+- [all three vowels in one instrument, chosen by the bottom keys.](Projects/Generative Sample Libraries/local-folder/runs/choir/Choir — all, keyswitched.sfz)
+- [grade against Xfer's Ah Both.](Projects/Generative Sample Libraries/local-folder/runs/choir/check-Ah.json)
+- [grade against Xfer's O Both.](Projects/Generative Sample Libraries/local-folder/runs/choir/check-O.json)
+- [grade against Xfer's Oo Both.](Projects/Generative Sample Libraries/local-folder/runs/choir/check-Oo.json)
+- [the double bass's blind mapping.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/mapping.json)
+- [long bowing.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/Double Bass — Long.sfz)
+- [short bowing.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/Double Bass — Short.sfz)
+- [orchestral pizzicato.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/Double Bass — Pizz Orch.sfz)
+- [jazz pizzicato.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/Double Bass — Pizz Jazz.sfz)
+- [all four styles, keyswitched.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/Double Bass — all, keyswitched.sfz)
+- [grade, long.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/check-Long.json)
+- [grade, short.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/check-Short.json)
+- [grade, orchestral pizzicato.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/check-Pizz_Orch.json)
+- [grade, jazz pizzicato.](Projects/Generative Sample Libraries/local-folder/runs/heldout/double_bass/check-Pizz_Jazz.json)
+
+_Splitting mixed folders, graded against Xfer's own SFZ_
+| articulation | files in the right group | right pitch | zones matching Xfer's |
+| --- | --- | --- | --- |
+| choir · ah (low + high stacked) | 18/18 | 18/18 | 384/384 |
+| choir · o | 17/17 | 17/17 | 375/384 |
+| choir · oo | 18/18 | 18/18 | 384/384 |
+| double bass · long (held out) | 25/25 | 23/25 | 369/384 |
+| double bass · short | 25/25 | 21/25 | 334/384 |
+| double bass · pizz orch | 13/13 | 10/13 | 279/384 |
+| double bass · pizz jazz | 12/12 | 12/12 | 375/384 |
+
+_Changed in the workshop:_ README — new section: splitting mixed folders, stacked sections, the low-note fix and its regression check, the tuning choice
+_Proposed for canon:_ _ops/sample-libraries/skills/interview/SKILL.md (the question tree, under the local-folder source, after the tuning question) — the first mixed folders split cleanly, but whether a player wants vowels as separate instruments or behind keyswitches is the player's call, not the code's; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the flute yet, and only you can do that: the ask from November 3 is still open. The keyswitched SFZs haven't been loaded in a real sampler; I only read them back as files, and my A/B player ignores keyswitches. The double bass's lowest notes and the piano's bottom minor third still read an octave high, and the G♭s may stay that way: the spectrum alone says they are.
+
+_Next moves named:_ Load the keyswitched choir in sfizz or sforzando and confirm the bottom keys switch vowels. · Write the folder source's output as a DecentSampler preset too, so the format step of the plan starts from instruments that already exist. · Try the low-note problem from the attack instead of the body: a bowed or plucked low string shows its fundamental most clearly in its first 50 ms.
+<sub>`gsl-steward-088` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-99cf10aa14" -->
+### 2026-11-21 — cycle 42
+
+taught item 16, proposed item 17 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="gsl-steward-086" -->
 ### 2026-11-21 — cycle 41 — I built instruments from real recordings by measuring each file's pitch and ignoring the filenames. On fourteen of Serum's sampled instruments with a usable answer key, 323 of 331 files land on the maker's pitch.
 > shipped · folder source now runs on real recordings · flute still waits on your ears · steward leans guarding against stolen keys next

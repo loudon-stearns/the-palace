@@ -71,6 +71,26 @@ def name_from_filename(stem: str) -> int | None:
     return (int(octv) + 1) * 12 + pc
 
 
+# Tokens that say how hard or which time a note was played, not what it is:
+# files differing only in these stay together as velocity layers.
+DYNAMIC = re.compile(r"^(\d+|v\d+|vl\d+|vel\d+|rr\d+|layer\d+|p+|mp|mf|f+|soft|med|medium|hard|loud)$", re.I)
+# Words naming a range of voices — a low and a high section of one choir.
+SECTION = {"low", "lo", "high", "hi", "upper", "lower", "bass", "treble"}
+NOTE_TOKEN = re.compile(r"(?<![A-Za-z])[A-Ga-g](#|b)?-?\d(?!\d)")
+
+
+def name_parts(stem: str) -> tuple[str, str]:
+    """(articulation, section) read from a filename once its note and dynamics are gone.
+
+    The filename never decides pitch. It is read only for what a sound can't
+    say about itself: which files are the same articulation.
+    """
+    words = [w for w in re.split(r"[\s_\-]+", NOTE_TOKEN.sub(" ", stem)) if w and not DYNAMIC.match(w)]
+    sect = [w for w in words if w.lower() in SECTION]
+    art = " ".join(w for w in words if w.lower() not in SECTION)
+    return art, " ".join(sect)
+
+
 def onset_sample(y: np.ndarray, sr: int) -> int:
     win = max(1, int(0.005 * sr))
     c = np.concatenate(([0.0], np.cumsum(y.astype(np.float64) ** 2)))
@@ -127,7 +147,12 @@ def spectral_guess(body: np.ndarray, sr: int) -> float:
         # bar rings at 1, 4 and 10 times its note, and two chance hits on room
         # noise must not outvote it, while a plucked bass's low note may show
         # only its first two harmonics
-        if not hit or (f < loudest * 0.99 and len(hit) < 3
+        # Two neighbouring harmonics both within 20 dB pin the spacing too: a
+        # double bass's low C shows its 2nd and 3rd harmonics and almost no
+        # fundamental, and the 3rd is a peak the octave above can't explain.
+        # Only the 2nd and 3rd: a 3rd and 4th pinned a pizzicato A a twelfth low.
+        pinned = {2, 3} <= hit and level(2 * f) > 0.1 and level(3 * f) > 0.1
+        if not hit or (f < loudest * 0.99 and len(hit) < 3 and not pinned
                        and not (1 in hit and level(f) > 10 ** (-12 / 20))):
             return -1.0
         gaps = sum(1 for h in range(2, max(hit)) if h not in hit)
@@ -193,8 +218,14 @@ def analyse(path: Path) -> Take | None:
                 named, shift)
 
 
-def layout(takes: list[Take]) -> list[dict]:
-    """Key zones split between neighbouring notes; files on one note become velocity layers."""
+def layout(takes: list[Take], lo_edge: int = 0, hi_edge: int = 127) -> list[dict]:
+    """Key zones split between neighbouring notes; files on one note become velocity layers.
+
+    lo_edge / hi_edge: how far the outermost zones reach. A lone instrument
+    reaches the whole keyboard; a section stacked with another (a choir's low
+    and high voices) stops where its own samples stop, so the two only sound
+    together where both really sing.
+    """
     by_note: dict[int, list[Take]] = {}
     for t in takes:
         by_note.setdefault(t.note, []).append(t)
@@ -207,8 +238,8 @@ def layout(takes: list[Take]) -> list[dict]:
     loud_ranks = not spreads or float(np.median(spreads)) >= 3.0
     regions = []
     for i, n in enumerate(notes):
-        lo = 0 if i == 0 else (notes[i - 1] + n) // 2 + 1
-        hi = 127 if i == len(notes) - 1 else (n + notes[i + 1]) // 2
+        lo = min(lo_edge, n) if i == 0 else (notes[i - 1] + n) // 2 + 1
+        hi = max(hi_edge, n) if i == len(notes) - 1 else (n + notes[i + 1]) // 2
         layer = sorted(by_note[n], key=lambda t: t.attack_db if loud_ranks else t.bright)
         k = len(layer)
         for j, t in enumerate(layer):
@@ -219,18 +250,74 @@ def layout(takes: list[Take]) -> list[dict]:
     return regions
 
 
-def write_sfz(regions: list[dict], path: Path, name: str, src: Path) -> None:
-    out = [f"// {name} — built from a folder of recordings by pitch alone",
-           f"// source: {src}",
-           "// filenames ignored; each file's root and tune measured from its sound",
-           "", "<global>", f"ampeg_attack={ATTACK_S}", "ampeg_release=0.4", ""]
-    for r in regions:
-        t: Take = r["take"]
-        out += ["<region>", f"sample={t.path}",
-                f"pitch_keycenter={t.note} tune={-int(round(t.cents))}",
-                f"lokey={r['lokey']} hikey={r['hikey']} lovel={r['lovel']} hivel={r['hivel']}",
-                f"offset={t.offset}", ""]
+def stack(sections: dict[str, list[Take]], floor: int = 0) -> list[dict]:
+    """One articulation: its sections laid out side by side, overlapping where they overlap."""
+    order = sorted(sections, key=lambda s: np.median([t.midi_f for t in sections[s]]))
+    out = []
+    for i, s in enumerate(order):
+        ns = sorted(t.note for t in sections[s])
+        step = max(1, int(np.median(np.diff(ns)))) if len(ns) > 1 else 2
+        lo = floor if i == 0 else ns[0] - step // 2
+        hi = 127 if i == len(order) - 1 else ns[-1] + step - step // 2 - 1
+        for r in layout(sections[s], lo, hi):
+            out.append({**r, "section": s})
+    return out
+
+
+def sfz_region(r: dict, tuning: str) -> list[str]:
+    t: Take = r["take"]
+    tune = -int(round(t.cents)) if tuning == "correct" else 0
+    return ["<region>", f"sample={t.path}",
+            f"pitch_keycenter={t.note} tune={tune}",
+            f"lokey={r['lokey']} hikey={r['hikey']} lovel={r['lovel']} hivel={r['hivel']}",
+            f"offset={t.offset}", ""]
+
+
+def header(name: str, src: Path, tuning: str) -> list[str]:
+    how = ("each file's root and tune measured from its sound, pulled to A = 440"
+           if tuning == "correct" else
+           "each file's root measured from its sound; its own tuning kept")
+    return [f"// {name} — built from a folder of recordings by pitch alone",
+            f"// source: {src}", f"// filenames ignored for pitch; {how}", "",
+            "<global>", f"ampeg_attack={ATTACK_S}", "ampeg_release=0.4", ""]
+
+
+def write_sfz(regions: list[dict], path: Path, name: str, src: Path, tuning: str = "correct") -> None:
+    out = header(name, src, tuning)
+    for sec in dict.fromkeys(r.get("section", "") for r in regions):
+        if sec:
+            out += [f"<group> // {sec} voices", ""]
+        for r in regions:
+            if r.get("section", "") == sec:
+                out += sfz_region(r, tuning)
     path.write_text("\n".join(out))
+
+
+def write_keyswitched(arts: dict[str, list[dict]], path: Path, name: str, src: Path, tuning: str) -> list[dict]:
+    """Every articulation in one instrument, chosen by a key in the bottom octave (C-1 upward)."""
+    out = header(name, src, tuning)
+    keys = []
+    for i, (art, regions) in enumerate(arts.items()):
+        out += [f"<group> // {art}", f"sw_lokey=0 sw_hikey={len(arts) - 1} sw_last={i}"
+                + (f" sw_default=0" if i == 0 else ""), f"sw_label={art}", ""]
+        for r in regions:
+            out += sfz_region({**r, "lokey": max(r["lokey"], 12)}, tuning)
+        keys.append(dict(key=i, note=note_name(i), articulation=art))
+    path.write_text("\n".join(out))
+    return keys
+
+
+def articulations(takes: list[Take]) -> dict[str, dict[str, list[Take]]]:
+    """Files grouped by what their names say they are, once note and dynamics are gone."""
+    arts: dict[str, dict[str, list[Take]]] = {}
+    for t in takes:
+        art, sec = name_parts(Path(t.file).stem)
+        arts.setdefault(art, {}).setdefault(sec, []).append(t)
+    return arts
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "_", s).strip("_").lower()
 
 
 def main() -> int:
@@ -238,20 +325,48 @@ def main() -> int:
     p.add_argument("--src", type=Path, required=True)
     p.add_argument("--name", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--tuning", choices=["correct", "keep"], default="correct",
+                   help="correct: pull every note to A = 440 equal temperament; "
+                        "keep: play each file at the tuning it was recorded in (a stretched piano, a bar cut to 442)")
+    p.add_argument("--together", action="store_true",
+                   help="one instrument from the whole folder, as before: no splitting by articulation")
     a = p.parse_args()
     files = sorted(f for f in a.src.iterdir() if f.suffix.lower() in EXTS)
     if not files:
         raise SystemExit(f"no audio in {a.src}")
     takes = [t for f in files if (t := analyse(f))]
-    regions = layout(takes)
     a.out.mkdir(parents=True, exist_ok=True)
-    write_sfz(regions, a.out / f"{a.name}.sfz", a.name, a.src)
-    rep = dict(name=a.name, src=str(a.src), files=len(files), mapped=len(takes),
-               notes=len({t.note for t in takes}),
-               regions=[{**{k: v for k, v in r.items() if k != "take"}, **asdict(r["take"])}
-                        for r in regions])
+    arts = {"": {"": takes}} if a.together else articulations(takes)
+    # label each articulation by what sets it apart: drop the words every name shares
+    if len(arts) > 1:
+        common = set.intersection(*(set(k.split()) for k in arts))
+        pre = __import__("os").path.commonprefix([k for k in arts])
+
+        def short(k):
+            w = " ".join(x for x in k.split() if x not in common)
+            if not w or w == k:          # no word shared: drop the shared letters instead
+                w = k[len(pre):].strip()
+            return w or k
+        arts = {short(k): v for k, v in arts.items()}
+    built, all_regions = [], {}
+    for art, sections in arts.items():
+        label = art or a.name
+        regions = stack(sections) if len(sections) > 1 else layout(next(iter(sections.values())))
+        stem = a.name if len(arts) == 1 else f"{a.name} — {label}"
+        write_sfz(regions, a.out / f"{stem}.sfz", stem, a.src, a.tuning)
+        all_regions[label] = regions
+        built.append(dict(articulation=label, sfz=f"{stem}.sfz", files=sum(len(v) for v in sections.values()),
+                          sections=sorted(s for s in sections if s), notes=len({r["take"].note for r in regions})))
+    keyswitches = None
+    if len(arts) > 1:
+        keyswitches = write_keyswitched(all_regions, a.out / f"{a.name} — all, keyswitched.sfz",
+                                        a.name, a.src, a.tuning)
+    rep = dict(name=a.name, src=str(a.src), tuning=a.tuning, files=len(files), mapped=len(takes),
+               notes=len({t.note for t in takes}), articulations=built, keyswitches=keyswitches,
+               regions=[{**{k: v for k, v in r.items() if k != "take"}, "articulation": art, **asdict(r["take"])}
+                        for art, rs in all_regions.items() for r in rs])
     (a.out / "mapping.json").write_text(json.dumps(rep, indent=1))
-    print(json.dumps({k: rep[k] for k in ("name", "files", "mapped", "notes")}))
+    print(json.dumps({k: rep[k] for k in ("name", "files", "mapped", "notes")} | {"articulations": [b["articulation"] for b in built]}))
     return 0
 
 

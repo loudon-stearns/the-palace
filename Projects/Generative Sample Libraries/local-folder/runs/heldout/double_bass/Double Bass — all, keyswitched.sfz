@@ -1,0 +1,479 @@
+// Double Bass — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples
+// filenames ignored for pitch; each file's root and tune measured from its sound, pulled to A = 440
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<group> // Long
+sw_lokey=0 sw_hikey=3 sw_last=0 sw_default=0
+sw_label=Long
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 C0.flac
+pitch_keycenter=24 tune=2
+lokey=12 hikey=25 lovel=1 hivel=63
+offset=111
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 C0.flac
+pitch_keycenter=24 tune=1
+lokey=12 hikey=25 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 Eb0.flac
+pitch_keycenter=27 tune=-2
+lokey=26 hikey=30 lovel=1 hivel=63
+offset=2641
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 Eb0.flac
+pitch_keycenter=27 tune=3
+lokey=26 hikey=30 lovel=64 hivel=127
+offset=106
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 A0.flac
+pitch_keycenter=33 tune=0
+lokey=31 hikey=34 lovel=1 hivel=63
+offset=13
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 A0.flac
+pitch_keycenter=33 tune=0
+lokey=31 hikey=34 lovel=64 hivel=127
+offset=126
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 C1.flac
+pitch_keycenter=36 tune=-8
+lokey=35 hikey=37 lovel=1 hivel=63
+offset=476
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 C1.flac
+pitch_keycenter=36 tune=-5
+lokey=35 hikey=37 lovel=64 hivel=127
+offset=385
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 Eb1.flac
+pitch_keycenter=39 tune=-6
+lokey=38 hikey=40 lovel=1 hivel=63
+offset=115
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 Eb1.flac
+pitch_keycenter=39 tune=-2
+lokey=38 hikey=40 lovel=64 hivel=127
+offset=176
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 Gb0.flac
+pitch_keycenter=42 tune=0
+lokey=41 hikey=43 lovel=1 hivel=31
+offset=240
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 Gb1.flac
+pitch_keycenter=42 tune=-4
+lokey=41 hikey=43 lovel=32 hivel=63
+offset=49
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 Gb0.flac
+pitch_keycenter=42 tune=-9
+lokey=41 hikey=43 lovel=64 hivel=95
+offset=111
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 Gb1.flac
+pitch_keycenter=42 tune=-4
+lokey=41 hikey=43 lovel=96 hivel=127
+offset=267
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 A1.flac
+pitch_keycenter=45 tune=-2
+lokey=44 hikey=46 lovel=1 hivel=63
+offset=221
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 A1.flac
+pitch_keycenter=45 tune=-1
+lokey=44 hikey=46 lovel=64 hivel=127
+offset=490
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 C2.flac
+pitch_keycenter=48 tune=-2
+lokey=47 hikey=49 lovel=1 hivel=63
+offset=88
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 C2.flac
+pitch_keycenter=48 tune=-2
+lokey=47 hikey=49 lovel=64 hivel=127
+offset=66
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 Eb2.flac
+pitch_keycenter=51 tune=-2
+lokey=50 hikey=52 lovel=1 hivel=63
+offset=32
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 Eb2.flac
+pitch_keycenter=51 tune=-2
+lokey=50 hikey=52 lovel=64 hivel=127
+offset=33
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 Gb2.flac
+pitch_keycenter=54 tune=-2
+lokey=53 hikey=55 lovel=1 hivel=63
+offset=810
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 Gb2.flac
+pitch_keycenter=54 tune=-2
+lokey=53 hikey=55 lovel=64 hivel=127
+offset=72
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 A2.flac
+pitch_keycenter=57 tune=0
+lokey=56 hikey=58 lovel=1 hivel=127
+offset=56
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 01 C3.flac
+pitch_keycenter=60 tune=-2
+lokey=59 hikey=127 lovel=1 hivel=63
+offset=181
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassLong 02 C3.flac
+pitch_keycenter=60 tune=-2
+lokey=59 hikey=127 lovel=64 hivel=127
+offset=86
+
+<group> // Pizz Jazz
+sw_lokey=0 sw_hikey=3 sw_last=1
+sw_label=Pizz Jazz
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C0.flac
+pitch_keycenter=24 tune=-3
+lokey=12 hikey=25 lovel=1 hivel=127
+offset=170
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Eb0.flac
+pitch_keycenter=27 tune=2
+lokey=26 hikey=28 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Gb0.flac
+pitch_keycenter=30 tune=-3
+lokey=29 hikey=31 lovel=1 hivel=127
+offset=72
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 A0.flac
+pitch_keycenter=33 tune=-3
+lokey=32 hikey=34 lovel=1 hivel=127
+offset=109
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C1.flac
+pitch_keycenter=36 tune=-8
+lokey=35 hikey=37 lovel=1 hivel=127
+offset=283
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Eb1.flac
+pitch_keycenter=39 tune=-12
+lokey=38 hikey=40 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Gb1.flac
+pitch_keycenter=42 tune=-5
+lokey=41 hikey=43 lovel=1 hivel=127
+offset=101
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 A1.flac
+pitch_keycenter=45 tune=-7
+lokey=44 hikey=46 lovel=1 hivel=127
+offset=294
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C2.flac
+pitch_keycenter=48 tune=-4
+lokey=47 hikey=49 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Eb2.flac
+pitch_keycenter=51 tune=-7
+lokey=50 hikey=52 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 Gb2.flac
+pitch_keycenter=54 tune=-4
+lokey=53 hikey=55 lovel=1 hivel=127
+offset=23
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 A2.flac
+pitch_keycenter=57 tune=-5
+lokey=56 hikey=58 lovel=1 hivel=127
+offset=124
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Jazz 02 C3.flac
+pitch_keycenter=60 tune=-3
+lokey=59 hikey=127 lovel=1 hivel=127
+offset=226
+
+<group> // Pizz Orch
+sw_lokey=0 sw_hikey=3 sw_last=2
+sw_label=Pizz Orch
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 A0.flac
+pitch_keycenter=33 tune=-10
+lokey=12 hikey=34 lovel=1 hivel=127
+offset=17
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 C0.flac
+pitch_keycenter=36 tune=-6
+lokey=35 hikey=37 lovel=1 hivel=63
+offset=126
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 C1.flac
+pitch_keycenter=36 tune=-4
+lokey=35 hikey=37 lovel=64 hivel=127
+offset=188
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 Eb0.flac
+pitch_keycenter=39 tune=-10
+lokey=38 hikey=40 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 Eb1.flac
+pitch_keycenter=39 tune=-15
+lokey=38 hikey=40 lovel=64 hivel=127
+offset=127
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 Gb0.flac
+pitch_keycenter=42 tune=-29
+lokey=41 hikey=43 lovel=1 hivel=63
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 Gb1.flac
+pitch_keycenter=42 tune=-6
+lokey=41 hikey=43 lovel=64 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 A1.flac
+pitch_keycenter=45 tune=8
+lokey=44 hikey=46 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 C2.flac
+pitch_keycenter=48 tune=0
+lokey=47 hikey=49 lovel=1 hivel=127
+offset=113
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 Eb2.flac
+pitch_keycenter=51 tune=-6
+lokey=50 hikey=52 lovel=1 hivel=127
+offset=39
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 Gb2.flac
+pitch_keycenter=54 tune=17
+lokey=53 hikey=55 lovel=1 hivel=127
+offset=0
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 A2.flac
+pitch_keycenter=57 tune=-1
+lokey=56 hikey=58 lovel=1 hivel=127
+offset=119
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassPizz_Orch 02 C3.flac
+pitch_keycenter=60 tune=-6
+lokey=59 hikey=127 lovel=1 hivel=127
+offset=0
+
+<group> // Short
+sw_lokey=0 sw_hikey=3 sw_last=3
+sw_label=Short
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 C0.flac
+pitch_keycenter=24 tune=4
+lokey=12 hikey=25 lovel=1 hivel=127
+offset=246
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 Eb0.flac
+pitch_keycenter=27 tune=-3
+lokey=26 hikey=30 lovel=1 hivel=63
+offset=136
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 Eb0.flac
+pitch_keycenter=27 tune=-4
+lokey=26 hikey=30 lovel=64 hivel=127
+offset=1096
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 A0.flac
+pitch_keycenter=33 tune=-6
+lokey=31 hikey=34 lovel=1 hivel=42
+offset=4
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 A1.flac
+pitch_keycenter=33 tune=-16
+lokey=31 hikey=34 lovel=43 hivel=84
+offset=177
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 A0.flac
+pitch_keycenter=33 tune=-6
+lokey=31 hikey=34 lovel=85 hivel=127
+offset=478
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 C1.flac
+pitch_keycenter=36 tune=-8
+lokey=35 hikey=37 lovel=1 hivel=42
+offset=39
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 C0.flac
+pitch_keycenter=36 tune=-8
+lokey=35 hikey=37 lovel=43 hivel=84
+offset=222
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 C1.flac
+pitch_keycenter=36 tune=-6
+lokey=35 hikey=37 lovel=85 hivel=127
+offset=9
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 Eb1.flac
+pitch_keycenter=39 tune=-13
+lokey=38 hikey=40 lovel=1 hivel=63
+offset=71
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 Eb1.flac
+pitch_keycenter=39 tune=-15
+lokey=38 hikey=40 lovel=64 hivel=127
+offset=186
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 Gb1.flac
+pitch_keycenter=42 tune=-12
+lokey=41 hikey=43 lovel=1 hivel=31
+offset=95
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 Gb0.flac
+pitch_keycenter=42 tune=-21
+lokey=41 hikey=43 lovel=32 hivel=63
+offset=260
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 Gb0.flac
+pitch_keycenter=42 tune=39
+lokey=41 hikey=43 lovel=64 hivel=95
+offset=548
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 Gb1.flac
+pitch_keycenter=42 tune=-10
+lokey=41 hikey=43 lovel=96 hivel=127
+offset=228
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 A1.flac
+pitch_keycenter=45 tune=-28
+lokey=44 hikey=46 lovel=1 hivel=127
+offset=67
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 C2.flac
+pitch_keycenter=48 tune=-4
+lokey=47 hikey=49 lovel=1 hivel=63
+offset=267
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 C2.flac
+pitch_keycenter=48 tune=-6
+lokey=47 hikey=49 lovel=64 hivel=127
+offset=228
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 Eb2.flac
+pitch_keycenter=51 tune=-6
+lokey=50 hikey=52 lovel=1 hivel=63
+offset=906
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 Eb2.flac
+pitch_keycenter=51 tune=-5
+lokey=50 hikey=52 lovel=64 hivel=127
+offset=320
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 Gb2.flac
+pitch_keycenter=54 tune=2
+lokey=53 hikey=55 lovel=1 hivel=127
+offset=276
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 A2.flac
+pitch_keycenter=57 tune=6
+lokey=56 hikey=58 lovel=1 hivel=63
+offset=404
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 A2.flac
+pitch_keycenter=57 tune=0
+lokey=56 hikey=58 lovel=64 hivel=127
+offset=199
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 01 C3.flac
+pitch_keycenter=60 tune=-3
+lokey=59 hikey=127 lovel=1 hivel=63
+offset=244
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Strings/Double Bass Samples/XFDbleBassShort 02 C3.flac
+pitch_keycenter=60 tune=-31
+lokey=59 hikey=127 lovel=64 hivel=127
+offset=428

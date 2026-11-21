@@ -59,3 +59,13 @@ What each cycle taught the project. Each item is one line, naming what the cycle
     > - **Tuning.** Should every note be pulled to A = 440 equal temperament, or should the instrument keep its own tuning? Measuring each file tells you how far off it is. Correcting is right for a wobbly take. It's wrong for a piano, whose top octave is stretched on purpose, and for a mallet bar cut to A = 442. Default: correct winds, strings and voices; ask for pianos, mallets and anything not tuned to equal temperament (a gamelan). The folder source is `Projects/Generative Sample Libraries/local-folder/folder_source.py`.
 
 - run · 2026-11-21 · cycle 41 · taught item 14, proposed item 15 for canon
+
+## From cycle 42 — 2026-11-21
+
+16. Read a folder's filenames for what a file is (its articulation and section), never for what note it is. Grouping by name with the note and take marks removed split every mixed Serum folder correctly, while pitch still came only from the sound. *(offered by the steward, cycle 42)*
+17. **Proposed for canon** · 2026-11-21 · `_ops/sample-libraries/skills/interview/SKILL.md` · the question tree, under the local-folder source, after the tuning question · canon change owed *(proposed by the steward, cycle 42)*
+    Why: the first mixed folders split cleanly, but whether a player wants vowels as separate instruments or behind keyswitches is the player's call, not the code's
+    Path: `_ops/sample-libraries/skills/interview/SKILL.md`
+    > - **Articulations.** The folder source groups files by name, ignoring the note and any take marks, and reports what it finds (for example, a choir: ah, o, oo, each with low and high voices). Ask: one instrument for each, all of them in one keyswitched instrument, or the whole folder as one? Default: one for each, plus the keyswitched one. Sections of one articulation (low and high voices) are stacked, not split.
+
+- run · 2026-11-21 · cycle 42 · taught item 16, proposed item 17 for canon

@@ -44,13 +44,37 @@ The samples are Xfer's and are not copied: each built SFZ points at them where t
 - **The piano's bottom minor third** (A0 to D#1, four files): very low strings with weak fundamentals and stretched partials. One mis-read file then takes a key of its own across every velocity, which the piano A/B makes audible.
 - **The charango** reads two notes an octave up: its courses are strung in octaves, so the octave is genuinely ambiguous.
 - **The gamelan** fails outright: bronze partials and a tuning that isn't equal temperament. Its maker places the notes by name and octave, and pitch puts them two or three octaves away. Without listening it can't be said which is right.
-- **A folder holding several articulations** (the choir's ah, o and oo) becomes one instrument with vowels as velocity layers. A folder source needs to split by subfolder or name pattern first.
+- ~~**A folder holding several articulations**~~ — split since cycle 42, below.
+
+## A folder of several instruments (cycle 42, 2026-11-21)
+
+Five of Serum's pitched folders hold more than one articulation: the choir's three vowels, each sung by a low and a high section, and the double bass's long, short, orchestral pizzicato and jazz pizzicato. The first runs made each of them one instrument, with vowels or bowings sorted into velocity layers.
+
+The folder source now splits a folder by what the filenames say each file *is*, never what note it is: it removes the note name and any dynamics or take marks (`01`, `V1`, `vl3`, `pp`, `rr2`) and groups what is left. A range word (low, high, upper, lower) marks a section, and the sections of one articulation are stacked: each covers only its own range, so where the choir's men and women overlap both sing, the way Xfer built theirs. Each articulation becomes its own SFZ, and all of them also go into one keyswitched SFZ (the bottom keys, C-1 upward, pick the articulation). `--together` builds the old way.
+
+| folder | articulations found | files in the right one | right pitch | zones matching the maker's (key × 3 velocities) |
+|---|---|---|---|---|
+| choir: Ah | low + high, stacked | 18/18 | 18/18 | 384/384 |
+| choir: O | low + high, stacked | 17/17 | 17/17 | 375/384 (the maker has one high note we don't use) |
+| choir: Oo | low + high, stacked | 18/18 | 18/18 | 384/384 |
+| *held out:* double bass, long | — | 25/25 | 23/25 | 369/384 |
+| double bass, short | — | 25/25 | 21/25 | 334/384 |
+| double bass, pizz orch | — | 13/13 | 10/13 | 279/384 |
+| double bass, pizz jazz | — | 12/12 (one more not in the maker's map) | 12/12 | 375/384 |
+
+The double bass was not looked at before its run. Every pitch miss is in its bottom fifth (C, E♭ and G♭ below the open E, on an extension) plus one short A read an octave low. Those low notes show almost nothing at their fundamental. One fix came of it: a candidate below the loudest peak may now stand on its 2nd and 3rd harmonics, both within 20 dB, because the 3rd is a peak the octave above can't explain. That brought the long bowing's low Cs right. Allowing any two neighbouring harmonics brought in a pizzicato A a twelfth low, so it is the 2nd and 3rd only. The G♭s show their 2nd and 4th and not their 3rd; on the spectrum alone they *are* an octave up, and only the maker knows what was played. `regress.py` rebuilt all fifteen earlier folders with the fix: every one grades exactly as before.
+
+The other three folders (bolon hits, paracho and its `p` takes, an organ's one click file) split the same way; they have not been graded.
+
+**Tuning is now a choice.** `--tuning correct` (the default) pulls each note to A = 440; `--tuning keep` plays each file at the pitch it was recorded at, for a piano's stretch or a bar cut to 442. Which to use is a question for the interview.
 
 ## Files
 
-- `folder_source.py` — the folder source. `--src`, `--name`, `--out`; writes `<name>.sfz` and `mapping.json`.
+- `folder_source.py` — the folder source. `--src`, `--name`, `--out`, `--tuning correct|keep`, `--together`; writes one SFZ per articulation (plus a keyswitched one when there are several) and `mapping.json`.
 - `check_against.py` — grades a mapping against a maker's SFZ; writes `check.json`.
 - `audition.py` — plays one tune through the maker's mapping, then through the blind one. A tiny SFZ player, no loops, so only the sample choice and tuning can differ.
-- `cello_AB.wav`, `sax_AB.wav`, `piano_low_AB.wav` — the three A/Bs: maker first, a second of silence, then blind.
+- `regress.py` — rebuilds every graded folder with the current code and prints before and after. Run it after any change to how pitch is read.
+- `cello_AB.wav`, `sax_AB.wav`, `piano_low_AB.wav`, `choir_ah_AB.wav`, `double_bass_long_AB.wav` — the A/Bs: maker first, a second of silence, then blind. The player now sums every region a key reaches, so stacked sections sound together.
+- `choir_vowels.wav` — the blind choir, the same tune on ah, then o, then oo. `double_bass_four.wav` — the blind double bass, long, short, orchestral pizzicato, jazz pizzicato.
 
 Run with `.venvs/gsl-probe/bin/python` (it has librosa).

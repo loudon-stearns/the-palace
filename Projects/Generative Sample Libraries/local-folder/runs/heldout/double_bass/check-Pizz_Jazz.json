@@ -1,0 +1,164 @@
+{
+ "summary": {
+  "name": "Double Bass",
+  "files": 76,
+  "graded": 12,
+  "keys_right": 12,
+  "octave_errors": 0,
+  "median_cents_apart": 4.6,
+  "worst_cents_apart": 11.9,
+  "velocity_pairs": 0,
+  "velocity_order_agrees": 0,
+  "name_octave_shifts": [
+   1
+  ],
+  "zone_cells": 384,
+  "zone_cells_same_files": 375
+ },
+ "rows": [
+  {
+   "file": "XFDbleBassPizz_Jazz 02 C0.flac",
+   "maker_key": 24,
+   "blind_key": 24,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 2.9,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 16.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 Eb0.flac",
+   "maker_key": 27,
+   "blind_key": 27,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": -1.6,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 10.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 Gb0.flac",
+   "maker_key": 30,
+   "blind_key": 30,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 3.2,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 14.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 A0.flac",
+   "maker_key": 33,
+   "blind_key": 33,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 3.4,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 14.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 C1.flac",
+   "maker_key": 36,
+   "blind_key": 36,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 8.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 6.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 Eb1.flac",
+   "maker_key": 39,
+   "blind_key": 39,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 11.9,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 10.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 Gb1.flac",
+   "maker_key": 42,
+   "blind_key": 42,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 5.4,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 16.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 A1.flac",
+   "maker_key": 45,
+   "blind_key": 45,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 7.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 10.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 C2.flac",
+   "maker_key": 48,
+   "blind_key": 48,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 4.1,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 4.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 Eb2.flac",
+   "maker_key": 51,
+   "blind_key": 51,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 6.9,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 4.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 A2.flac",
+   "maker_key": 57,
+   "blind_key": 57,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 4.6,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 4.0
+  },
+  {
+   "file": "XFDbleBassPizz_Jazz 02 C3.flac",
+   "maker_key": 60,
+   "blind_key": 60,
+   "key_ok": true,
+   "same_key_number": true,
+   "octave_off": 0,
+   "cents_apart": 3.4,
+   "name_octave_shift": 1,
+   "voiced": 1.0,
+   "spread_cents": 10.0
+  }
+ ]
+}

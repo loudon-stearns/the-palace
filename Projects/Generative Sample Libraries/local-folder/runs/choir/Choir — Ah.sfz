@@ -1,0 +1,119 @@
+// Choir — Ah — built from a folder of recordings by pitch alone
+// source: /Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples
+// filenames ignored for pitch; each file's root and tune measured from its sound, pulled to A = 440
+
+<global>
+ampeg_attack=0.003
+ampeg_release=0.4
+
+<group> // Low voices
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low E1.flac
+pitch_keycenter=40 tune=-6
+lokey=0 hikey=41 lovel=1 hivel=127
+offset=242
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low G1.flac
+pitch_keycenter=43 tune=-3
+lokey=42 hikey=44 lovel=1 hivel=127
+offset=115
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low A#1.flac
+pitch_keycenter=46 tune=-1
+lokey=45 hikey=47 lovel=1 hivel=127
+offset=540
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low C#2.flac
+pitch_keycenter=49 tune=1
+lokey=48 hikey=50 lovel=1 hivel=127
+offset=339
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low E2.flac
+pitch_keycenter=52 tune=6
+lokey=51 hikey=53 lovel=1 hivel=127
+offset=514
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low G2.flac
+pitch_keycenter=55 tune=1
+lokey=54 hikey=56 lovel=1 hivel=127
+offset=348
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low A#2.flac
+pitch_keycenter=58 tune=-1
+lokey=57 hikey=59 lovel=1 hivel=127
+offset=50
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low C#3.flac
+pitch_keycenter=61 tune=0
+lokey=60 hikey=62 lovel=1 hivel=127
+offset=544
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah Low E3.flac
+pitch_keycenter=64 tune=-1
+lokey=63 hikey=65 lovel=1 hivel=127
+offset=0
+
+<group> // High voices
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High A#2.flac
+pitch_keycenter=58 tune=1
+lokey=57 hikey=59 lovel=1 hivel=127
+offset=58
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High C#3.flac
+pitch_keycenter=61 tune=-2
+lokey=60 hikey=62 lovel=1 hivel=127
+offset=206
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High E3.flac
+pitch_keycenter=64 tune=2
+lokey=63 hikey=65 lovel=1 hivel=127
+offset=502
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High G3.flac
+pitch_keycenter=67 tune=1
+lokey=66 hikey=68 lovel=1 hivel=127
+offset=203
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High A#3.flac
+pitch_keycenter=70 tune=1
+lokey=69 hikey=71 lovel=1 hivel=127
+offset=176
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High C#4.flac
+pitch_keycenter=73 tune=-2
+lokey=72 hikey=74 lovel=1 hivel=127
+offset=731
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High E4.flac
+pitch_keycenter=76 tune=2
+lokey=75 hikey=77 lovel=1 hivel=127
+offset=286
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High G4.flac
+pitch_keycenter=79 tune=-1
+lokey=78 hikey=80 lovel=1 hivel=127
+offset=721
+
+<region>
+sample=/Library/Audio/Presets/Xfer Records/Serum 2 Presets/Multisamples/Factory/Choir/Choir Samples/XFChoir Ah High A#4.flac
+pitch_keycenter=82 tune=2
+lokey=81 hikey=127 lovel=1 hivel=127
+offset=239
