@@ -22,13 +22,19 @@ What the four proofs settled, in one loop (Theory § Stages 1–4 on the page):
   amplifier   a linear attack, a release falling 99 % in its time, level in dB, then
               a soft clip. Mono, last note priority.
 
-Two teaching switches break the illusion on purpose, the two ways the proofs found:
+Three teaching switches break the illusion on purpose, the three ways the proofs found:
 
   drift       gives each voice its own glide time, spread by up to ±drift (Stage 3's
               failure). Play a climb with glide on: the octaves stop agreeing.
   track_note  wires the cutoff from the played note folded into one octave, one
               signal for every voice (Stage 4's failure): the brightness steps
               once an octave, and the seam comes back in the tone.
+  on_mix      takes the window off the voices and puts it on the mix, as a filter:
+              a bank of third-octave bands, each three two-pole band-passes deep,
+              weighted by the same Gaussian at the band's centre (Stage 4's third
+              finding). With sines it sounds the same. With saws every overtone is
+              weighed where it lands, so the voices below hearing come in through
+              their upper overtones: a low buzz, and a thump at each wrap.
 
 Written with scalar `math` calls, one sample at a time, in the order
 src/Algorithm.h runs it.
@@ -46,6 +52,10 @@ MAX_HELD = 16
 # how far each voice's glide time strays when drift is 1: fixed, so the
 # plugin and the sketch agree, and spread so neighbours disagree
 SPREAD = [-1.0, 0.56, -0.33, 0.78, -0.78, 0.11, 1.0, -0.56, 0.33, -0.11]
+# the bank on the mix: third-octave bands from 8 Hz, three band-passes deep,
+# Q 3.4, and the bank's flat gain (all weights 1) averaged over 40 Hz – 8 kHz
+BANK_LO, BANK_STEP, BANK_Q, BANK_NORM = 8.0, 1.0 / 3.0, 3.4, 0.588
+BANK_MAX, BANK_DEPTH = 40, 3
 PROBES = ["env", "climb_pos"] + [f"s{k}" for k in range(N)]
 
 
@@ -74,6 +84,23 @@ def render(v, sr, inputs=None, notes=()):
     climb_pos = 0.0
     stage, env = 0, 0.0      # 0 idle, 1 attack, 2 sustain, 3 release
     events, e = list(notes), 0
+
+    nb = 0
+    while nb < BANK_MAX and BANK_LO * math.pow(2.0, BANK_STEP * nb) < 0.45 * sr:
+        nb += 1
+    bk = 1.0 / BANK_Q
+    bl2, ba1, ba2, ba3 = [], [], [], []
+    for b in range(nb):
+        fb = BANK_LO * math.pow(2.0, BANK_STEP * b)
+        bl2.append(math.log2(fb / 440.0))
+        g = math.tan(math.pi * fb / sr)
+        a1 = 1.0 / (1.0 + g * (g + bk))
+        ba1.append(a1)
+        ba2.append(g * a1)
+        ba3.append(g * g * a1)
+    bs1 = [[0.0] * BANK_DEPTH for _ in range(nb)]
+    bs2 = [[0.0] * BANK_DEPTH for _ in range(nb)]
+    was_on = False
 
     for i in range(steps):
         while e < len(events) and events[e][0] <= i:
@@ -123,6 +150,11 @@ def render(v, sr, inputs=None, notes=()):
         tone, kq = p["tone"][i], 2.0 - 1.95 * p["resonance"][i]
         track_note = p["track_note"][i] > 0.5
         nyq = 0.45 * sr
+        on_mix = p["on_mix"][i] > 0.5
+        if on_mix and not was_on:
+            bs1 = [[0.0] * BANK_DEPTH for _ in range(nb)]
+            bs2 = [[0.0] * BANK_DEPTH for _ in range(nb)]
+        was_on = on_mix
         if track_note:
             fold = pk[0] + climb_pos - 60.0
             fold -= ist * math.floor(fold / ist)
@@ -138,7 +170,7 @@ def render(v, sr, inputs=None, notes=()):
             probes[f"s{k}"][i] = s
             f = min(440.0 * math.pow(2.0, (s - 69.0) / 12.0), nyq)
             x = (s - 69.0) / 12.0 - log2c
-            g_win = math.exp(-x * x * inv2w2)
+            g_win = 1.0 if on_mix else math.exp(-x * x * inv2w2)
 
             dt = f / sr
             t = phase[k]
@@ -163,6 +195,21 @@ def render(v, sr, inputs=None, notes=()):
             ic2[k] = 2.0 * v2 - ic2[k]
 
             acc += g_win * v2
+
+        if on_mix:
+            mix, acc = acc, 0.0
+            for b in range(nb):
+                d = bl2[b] - log2c
+                y = mix
+                for j in range(BANK_DEPTH):
+                    v3 = y - bs2[b][j]
+                    v1 = ba1[b] * bs1[b][j] + ba2[b] * v3
+                    v2 = bs2[b][j] + ba2[b] * bs1[b][j] + ba3[b] * v3
+                    bs1[b][j] = 2.0 * v1 - bs1[b][j]
+                    bs2[b][j] = 2.0 * v2 - bs2[b][j]
+                    y = bk * v1
+                acc += math.exp(-d * d * inv2w2) * y
+            acc /= BANK_NORM
 
         gain = math.pow(10.0, p["level"][i] / 20.0) / (w * SQRT2PI)
         out[0, i] = math.tanh(gain * env * acc)

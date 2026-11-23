@@ -35,7 +35,7 @@ What Shepard Tone Synthesizer's steward cycles taught the page. The orchestrator
 ## From cycle 12 — 2026-11-03
 
 3. Stage 4's 'track the note' failure has to take the cutoff from the played note folded into one octave, one value for every voice. Computing it from each voice's own wrapped octave gives back exactly the voice's pitch and breaks nothing. *(offered by the steward, cycle 12)*
-4. **Proposed for canon** · 2026-11-03 · [[Shepard Tone Synthesizer]] · § The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note · canon change owed *(proposed by the steward, cycle 12)*
+4. **Proposed for canon** · 2026-11-03 · [[Shepard Tone Synthesizer]] · § The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note · superseded by item 10 *(proposed by the steward, cycle 12)*
    Why: The page's forward vector asks to become a staged teaching instrument, and now there is one to play. The architecture section should say where it lives and what it holds.
    Path: `Projects/Shepard Tone Synthesizer.md`
    > **The plugin (2026-11-03).** All four stages now play in Live as one instrument, Shepard Tone (VST3 and AU, built with [[VST Template]], in the bundle's `plugin/`). It runs one glide on pitch before the stack, ten voices from C0 to C10, the window on each voice, and each voice's filter following that voice. A Climb knob turns it into the endless glissando. Two switches break it on purpose, the way Stages 3 and 4 found it breaks: Drift gives each octave its own glide time, and Track the note takes the cutoff from the played note. Its screen draws Shepard's helix as a staircase and tilts between the side view, which is finite and shows the wrap, and the view from above, which is Escher's endless circle and the one the ear hears.
@@ -71,3 +71,13 @@ What Shepard Tone Synthesizer's steward cycles taught the page. The orchestrator
    > - **Inharmonic timbres.** In stretched-partial instruments (see [[Piano String Inharmonicity]]), octave 'sameness' becomes approximate rather than exact. Stage 5 found the wrap survives a stretch; what fails is the agreement between a voice's overtones and the spacing. Whether a real piano's stretch, which grows across the keyboard rather than staying constant, can be matched by one Interval setting is still open.
 
 - run · 2026-11-23 · cycle 14 · taught item 6, proposed items 7, 8 for canon
+
+## From cycle 15 — 2026-11-23
+
+9. A break measured in a proof has to be measured again on the instrument: how far the stack reaches below hearing sets how loud the window-on-the-mix leak is, and the plugin's 16 Hz floor made it 31 dB rather than the proof's 104. *(offered by the steward, cycle 15)*
+10. **Proposed for canon** · 2026-11-23 · [[Shepard Tone Synthesizer]] · § The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note · canon change owed *(proposed by the steward, cycle 15)*
+    Why: The plugin now has an Interval knob and a third break-it switch, and the architecture paragraph should name what the instrument holds.
+    Path: `Projects/Shepard Tone Synthesizer.md`
+    > **The plugin (2026-11-03).** All four stages now play in Live as one instrument, Shepard Tone (VST3 and AU, built with [[VST Template]], in the bundle's `plugin/`). It runs one glide on pitch before the stack, ten voices from C0 to C10, the window on each voice, and each voice's filter following that voice. A Climb knob turns it into the endless glissando, and an Interval knob sets the distance between voices. Three switches break it on purpose, the ways Stages 3 and 4 found it breaks: Drift gives each octave its own glide time, Track the note takes the cutoff from the played note, and Window on the mix moves the window onto the summed audio as a filter. With sines that last one changes nothing; with saws the sound darkens and the voices below hearing leak in through their overtones. Its screen draws Shepard's helix as a staircase and tilts between the side view, which is finite and shows the wrap, and the view from above, which is Escher's endless circle and the one the ear hears.
+
+- run · 2026-11-23 · cycle 15 · taught item 9, proposed item 10 for canon

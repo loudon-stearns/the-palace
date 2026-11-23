@@ -18,7 +18,7 @@ namespace algo
     enum Param
     {
         Center, Width, Glide, Climb, Wave, Tone, Resonance, Drift, TrackNote,
-        Attack, Release, Level, Interval,
+        Attack, Release, Level, Interval, OnMix,
         kNumParams
     };
 
@@ -37,6 +37,7 @@ namespace algo
         { "release",     "Release",        "s",    0.001,  10.0,    0.6,     Taper::Log,     0.0,   "",          true,  "Output" },
         { "level",       "Level",          "dB",   -60.0,  6.0,     -6.0,    Taper::Linear,  20.0,  "",          true,  "Output" },
         { "interval",    "Interval",       "cents",700.0,  2000.0,  1200.0,  Taper::Linear,  20.0,  "",          true,  "Window" },
+        { "on_mix",      "Window on the mix", "",  0.0,    1.0,     0.0,     Taper::Toggle,  0.0,   "",          true,  "Break it" },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -52,6 +53,9 @@ namespace algo
     inline constexpr double kLo     = 12.0;                 // C0, the stack's floor
     inline constexpr double kSqrt2Pi = 2.5066282746310002;
     inline constexpr double kFC4    = 261.6255653005986;
+    // the bank on the mix (= sketch.py BANK_*)
+    inline constexpr double kBankLo = 8.0, kBankStep = 1.0 / 3.0, kBankQ = 3.4, kBankNorm = 0.588;
+    inline constexpr int kBankMax = 40, kBankDepth = 3;
     inline constexpr double kSpread[N] = { -1.0, 0.56, -0.33, 0.78, -0.78, 0.11, 1.0, -0.56, 0.33, -0.11 };
 
     inline double blep (double t, double dt)
@@ -73,14 +77,41 @@ namespace algo
         int stage = 0;   // 0 idle, 1 attack, 2 sustain, 3 release
         std::array<double, N> pk {}, phase {}, ic1 {}, ic2 {};
         double probes[kNumProbes] {};
+        int nb = 0;
+        bool wasOn = false;
+        double bl2[kBankMax] {}, ba1[kBankMax] {}, ba2[kBankMax] {}, ba3[kBankMax] {};
+        double bs1[kBankMax][kBankDepth] {}, bs2[kBankMax][kBankDepth] {};
 
-        void prepare (double sampleRate) { sr = sampleRate; }
+        void clearBank()
+        {
+            for (int b = 0; b < kBankMax; ++b)
+                for (int j = 0; j < kBankDepth; ++j) { bs1[b][j] = 0.0; bs2[b][j] = 0.0; }
+        }
+
+        void prepare (double sampleRate)
+        {
+            sr = sampleRate;
+            nb = 0;
+            while (nb < kBankMax && kBankLo * std::pow (2.0, kBankStep * nb) < 0.45 * sr) ++nb;
+            const double bk = 1.0 / kBankQ;
+            for (int b = 0; b < nb; ++b)
+            {
+                const double fb = kBankLo * std::pow (2.0, kBankStep * b);
+                bl2[b] = std::log2 (fb / 440.0);
+                const double g = std::tan (M_PI * fb / sr);
+                ba1[b] = 1.0 / (1.0 + g * (g + bk));
+                ba2[b] = g * ba1[b];
+                ba3[b] = g * g * ba1[b];
+            }
+            clearBank();
+        }
 
         void reset (const double*)
         {
             numHeld = 0; current = -1; primed = false;
             target = 60.0; climbPos = 0.0; env = 0.0; stage = 0;
             pk.fill (60.0); phase.fill (0.0); ic1.fill (0.0); ic2.fill (0.0);
+            wasOn = false; clearBank();
         }
 
         void removeHeld (int note)
@@ -137,6 +168,9 @@ namespace algo
             const double tone = v[Tone], kq = 2.0 - 1.95 * v[Resonance];
             const bool trackNote = v[TrackNote] > 0.5;
             const double nyq = 0.45 * sr;
+            const bool onMix = v[OnMix] > 0.5;
+            if (onMix && ! wasOn) clearBank();
+            wasOn = onMix;
             double fcNote = 0.0;
             if (trackNote)
             {
@@ -156,7 +190,7 @@ namespace algo
                 probes[2 + k] = s;
                 const double f = std::min (440.0 * std::pow (2.0, (s - 69.0) / 12.0), nyq);
                 const double x = (s - 69.0) / 12.0 - log2c;
-                const double gWin = std::exp (-x * x * inv2w2);
+                const double gWin = onMix ? 1.0 : std::exp (-x * x * inv2w2);
 
                 const double dt = f / sr;
                 double t = phase[(size_t) k];
@@ -178,6 +212,28 @@ namespace algo
                 ic2[(size_t) k] = 2.0 * v2 - ic2[(size_t) k];
 
                 acc += gWin * v2;
+            }
+
+            if (onMix)
+            {
+                const double mix = acc, bk = 1.0 / kBankQ;
+                acc = 0.0;
+                for (int b = 0; b < nb; ++b)
+                {
+                    const double d = bl2[b] - log2c;
+                    double y = mix;
+                    for (int j = 0; j < kBankDepth; ++j)
+                    {
+                        const double v3 = y - bs2[b][j];
+                        const double v1 = ba1[b] * bs1[b][j] + ba2[b] * v3;
+                        const double v2 = bs2[b][j] + ba2[b] * bs1[b][j] + ba3[b] * v3;
+                        bs1[b][j] = 2.0 * v1 - bs1[b][j];
+                        bs2[b][j] = 2.0 * v2 - bs2[b][j];
+                        y = bk * v1;
+                    }
+                    acc += std::exp (-d * d * inv2w2) * y;
+                }
+                acc /= kBankNorm;
             }
 
             const double gain = std::pow (10.0, v[Level] / 20.0) / (w * kSqrt2Pi);

@@ -8,6 +8,10 @@
 //  - The lamp is the window: a band of amber light at the height of `center`, `width`
 //    octaves tall. It lights the treads it passes and the beads inside it. A bead's
 //    brightness is exactly that voice's loudness in the sound.
+//  - With "Window on the mix" on, the lamp weighs each overtone where it lands, not
+//    the voice by its fundamental. A saw bead then glows by what its overtones let
+//    through, so the bottom bead, far below hearing, lights up: that is the buzz,
+//    and the red seam at the wrap now marks a voice that arrives loud.
 //  - The camera breathes between two views. From the SIDE the staircase is what the
 //    physics is: finite, ten turns, a floor and a ceiling, and you can see the top bead
 //    drop to the floor when it wraps (a red seam flashes). From ABOVE every turn lies
@@ -30,11 +34,25 @@ const ShepardStair = (() => {
   let t = 0, yaw = 0.6, yawHand = 0, tilt = 0.3;
   const voices = Array.from({ length: N }, () => ({ s: 60, trail: [], flash: 0, from: null }));
   let env = 0, center = 440, width = 1.4, climb = 0, wrapFlash = 0, played = null;
+  let onMix = false, saw = true, tone = 4;
 
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
   const octOf = s => (s - LO) / 12;                         // height on the stair, 0..10
   const centerOct = () => Math.log2(center / 440) + (69 - LO) / 12;
   const lampAt = oct => Math.exp(-((oct - centerOct()) ** 2) / (2 * width * width));
+  // a voice's loudness: the lamp at its fundamental, or, with the window on the mix
+  // and a saw, the lamp at each overtone h (1/h loud, through the voice's own filter
+  // at tone × its pitch), as an rms against the voice's whole saw
+  function loudAt(oct) {
+    if (!onMix || !saw) return lampAt(oct);
+    let num = 0, den = 0;
+    for (let h = 1; h <= 48; ++h) {
+      const r = h / tone, a = 1 / (h * Math.sqrt((1 - r * r) ** 2 + 4 * r * r));
+      const l = lampAt(oct + Math.log2(h));
+      num += a * a * l * l; den += a * a;
+    }
+    return Math.sqrt(num / den);
+  }
 
   // a point on the stair: pitch s → (angle, height); then the camera
   function world(s, r) {
@@ -91,6 +109,9 @@ const ShepardStair = (() => {
     center = params.center || center;
     width = params.width || width;
     climb = params.climb || 0;
+    onMix = (params.on_mix || 0) > 0.5;
+    if (params.wave !== undefined) saw = params.wave > 0.5;
+    if (params.tone) tone = params.tone;
     // the camera breathes: 14 s from the side to above and back, and turns slowly
     tilt = 0.18 + 1.22 * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 14));
     yaw += dt * 0.12;
@@ -168,7 +189,7 @@ const ShepardStair = (() => {
 
     // the voices: beads with trails, as bright as they are loud
     for (const v of voices) {
-      const lit = lampAt(octOf(v.s)) * (0.25 + 0.75 * env);
+      const lit = loudAt(octOf(v.s)) * (0.25 + 0.75 * env);
       for (let i = v.trail.length - 1; i >= 1; --i) {
         const p = project(world(v.trail[i], R)), q = project(world(v.trail[i - 1], R));
         g.strokeStyle = rgba(PHOS, lit * 0.6 * (1 - i / TRAIL)); g.lineWidth = 2;

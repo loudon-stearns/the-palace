@@ -37,4 +37,13 @@ PATHS = [
          values=dict(climb=2.0, interval=lambda t: np.interp(t, [0.0, 3.5, 4.5, 6.0], [1200.0, 1260.0, 702.0, 702.0])),
          notes=[(0.5 * j, 0.52, 48 + 2 * j, 100) for j in range(11)],
          gate=dict(exact_until=None)),
+    # the window on the mix, four seconds of each: a held note on Climb, sine
+    # with the window on the voices, then on the mix (no change), then saw on
+    # the voices, then saw on the mix (the low buzz and the thump at each wrap)
+    dict(name="break-on-mix", secs=8.0,
+         values=dict(climb=6.0, tone=16.0,
+                     wave=lambda t: np.where(t < 4.0, 0.0, 1.0),
+                     on_mix=lambda t: np.where((t % 4.0) < 2.0, 0.0, 1.0)),
+         notes=[(0.0, 7.8, 60, 100)],
+         gate=dict(exact_until=None)),
 ]

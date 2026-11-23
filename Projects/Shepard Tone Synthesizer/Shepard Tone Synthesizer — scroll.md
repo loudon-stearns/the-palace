@@ -15,33 +15,34 @@ forward_vector: "I am Shepard Tone Synthesizer's scroll — the one page that al
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-23T17:06:01.305Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-23T17:20:32.181Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-11-23 (today)
-- **Plan:** agreed 2026-11-04 (19 days ago) · 3 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 15 · last ran 2026-11-23 (today)
+- **Plan:** agreed 2026-11-04 (19 days ago) · 4 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-23 (today) — Shepard Tone now has an Interval knob. A stretched octave never breaks the wrap. It breaks the keys, and it breaks a saw's overtones within a few cents. (`shepard-steward-036`)
-- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
+- **Last shipped:** 2026-11-23 (today) — Shepard Tone has a third break-it switch, Window on the mix. With sines it changes nothing. With saws the sound darkens and the bass voices leak in. (`shepard-steward-038`)
+- **Last commit touching this project:** 2026-11-23 `30c95a52` — steward(Shepard Tone Synthesizer): cycle 14 — SPINNING UP. HOME: [Shepard Tone Synthesizer](?deck=STATE&entry=Project…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-11-23 — cycle 14 · taught item 6, proposed items 7, 8 for canon
+- **Runs:** 6 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-11-23 — cycle 15 · taught item 9, proposed item 10 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 4, 7, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 14 — 2026-11-23 — [[Shepard Tone Synthesizer — tuning]]
+- **Proposed for canon:** 3 — items 7, 8, 10; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 10, from cycle 15 — 2026-11-23 — [[Shepard Tone Synthesizer — tuning]]
 
 ### Where this stands
 
-The Shepard Tone Synthesizer is the endless staircase in sound. One note plays in every octave at once, and a loudness window hides the top and bottom, so it climbs forever and never arrives. Four layers were proven one at a time and built into one plugin, Shepard Tone, which plays in Live. On 17 November you heard the play-through and said it climbs forever and both breaks read. The plan's next step was the stretched octave: make the distance between the voices adjustable, like a piano's slightly wide octaves or a stack of fifths, and find where the illusion stops working. This cycle did both. The plugin has an Interval knob, and a measurement shows where it breaks. It isn't where the page…
+The Shepard Tone Synthesizer is the endless staircase in sound: one note in every octave at once, with a loudness window that hides the top and bottom, so it climbs forever and never arrives. It's a plugin, Shepard Tone, that plays in Live. On 17 November you heard it and said it climbs forever and both breaks read. Earlier today it got an Interval knob for stretched octaves. This cycle did the next step of the plan: a third switch that breaks the illusion the third way the proofs found. The loudness window moves off each voice and becomes a filter on the whole mix, the way most people first build a Shepard tone. Next on the plan is the open door: a no-prerequisites rack for a first Loudon…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 10:** Nobody has listened yet. _(in 5 notes, the latest cycle 14)_
+- **rough since cycle 10:** Nobody has listened yet. _(in 6 notes, the latest cycle 15)_
 - **rough since cycle 10:** Nobody has opened the plugin in Live either, and its screen has only been seen in Chrome. _(in 3 notes, the latest cycle 13)_
-- **rough since cycle 11:** The roughness numbers are a model, not an ear. _(in 2 notes, the latest cycle 14)_
+- **rough since cycle 11:** The roughness numbers are a model, not an ear. _(in 3 notes, the latest cycle 15)_
+- **rough since cycle 13:** The new build is installed but Live loads it only after a restart, and the break is gentler than Stage 4's proof because the plugin's floor is 16 Hz, not 6. _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
 
@@ -60,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-11-23 — cycle 15 · taught item 9, proposed item 10 for canon
 - 2026-11-23 — cycle 14 · taught item 6, proposed items 7, 8 for canon
 - 2026-11-04 — cycle 13 · taught item 5
 - 2026-11-03 — cycle 12 · taught item 3, proposed item 4 for canon
@@ -74,9 +76,9 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **4.** 2026-11-03 · [[Shepard Tone Synthesizer]] · § The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note — The page's forward vector asks to become a staged teaching instrument, and now there is one to play. The architecture section should say where it lives and what it holds.
 - **7.** 2026-11-23 · [[Shepard Tone Synthesizer]] · § Theory — Octave Equivalence, a new subsection after Stage 4 and before 'Where the Theory Still Has an Edge' — The forward vector pairs every stage of the instrument with a theory section, and the Interval knob is the next stage. Its measurement also overturns a sentence in the current Edge list.
 - **8.** 2026-11-23 · [[Shepard Tone Synthesizer]] · § Where the Theory Still Has an Edge, the 'Inharmonic timbres' bullet, replacing it — Stage 5's measurement shows the bullet's guess, that the dropped voice misses its pitch class and the seam shows, is wrong for this stack.
+- **10.** 2026-11-23 · [[Shepard Tone Synthesizer]] · § The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note — The plugin now has an Interval knob and a third break-it switch, and the architecture paragraph should name what the instrument holds.
 
 <!-- scroll:now:end -->
 
@@ -113,6 +115,52 @@ Decided with Loudon when the Loudon Live arc was designed (April 2026), and seed
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shepard-steward-038" -->
+### 2026-11-23 — cycle 15 — Shepard Tone has a third break-it switch, Window on the mix. With sines it changes nothing. With saws the sound darkens and the bass voices leak in.
+> shipped · plugin rebuilt, all checks pass · steward leans the open door next
+
+I added **Window on the mix** to the plugin's Break it group. When it's on, the voices play at full level and the window becomes a real filter on their sum: thirty-odd third-octave bands, each three band-passes deep, each weighted by the same bell curve the voices used. This is what Stage 4 of the theory warned about. A filter on the mix weighs every overtone where it lands, so a voice far below hearing gets in through its upper overtones.
+
+I measured it on the plugin's own render (a held C climbing, two seconds of each setting). **Sines:** flipping the switch changes the loudness by 0.0 dB and the brightness by 2 Hz, so with sines the two wirings really are the same. **Saws:** the sound goes darker, from 1125 to 620 Hz, because the window now trims the upper overtones of every audible voice too. The short-term loudness gets about 50 % jitterier. The bottom voice, near 16 Hz, goes from −54 dB to −22.5 dB of the sound, so a voice wrapping to the floor now arrives 31 dB louder.
+
+It's an honest break but a smaller one than Stage 4's proof. That proof let voices reach down to 6 Hz. The plugin's floor is C0 (16 Hz), so less of the stack is below hearing to leak in. The clearest thing your ear will get is the darkening, plus a faint buzz underneath.
+
+The screen follows the switch. With it on and Wave on saw, each bead glows by what its overtones let through the amber lamp, so the bottom bead lights up. The side-by-side picture shows it. Checks: the plugin matches the sketch to 5.3e-8 of peak on all seven test paths, and pluginval, auval and the host check pass.
+
+**Artifacts:**
+- [the plugin's render: 2 s each of sine on voices, sine on mix, saw on voices, saw on mix.](Projects/Shepard Tone Synthesizer/plugin/demo/2026-11-23-break-on-mix.wav)
+- [the screen, side by side: on the right the window is on the mix and the low beads glow.](Projects/Shepard Tone Synthesizer/plugin/demo/2026-11-23-on-mix-screen.png)
+- [the same two screens, live.](Projects/Shepard Tone Synthesizer/plugin/demo/2026-11-23-on-mix-screen.html)
+- [the switch and the filter bank in the plugin.](Projects/Shepard Tone Synthesizer/plugin/src/Algorithm.h)
+- [the sketch the plugin is checked against.](Projects/Shepard Tone Synthesizer/plugin/reference/sketch.py)
+- [the seventh test path, break-on-mix.](Projects/Shepard Tone Synthesizer/plugin/reference/paths.py)
+- [beads glow by their overtones when the switch is on.](Projects/Shepard Tone Synthesizer/plugin/ui/visualizer.js)
+- [the switch and this cycle's checks.](Projects/Shepard Tone Synthesizer/plugin/README.md)
+
+_break-on-mix path, measured on the plugin's render · Tone 16 · Window 440 Hz · Width 1.4_
+| setting | loudness | brightness (centroid) | 10 ms loudness jitter | bottom voice's share |
+| --- | --- | --- | --- | --- |
+| sine · window on each voice | −16.1 dB | 558 Hz | 0.16 dB | — |
+| sine · window on the mix | −16.1 dB | 560 Hz | 0.20 dB | — |
+| saw · window on each voice | −15.2 dB | 1125 Hz | 0.21 dB | −54 dB |
+| saw · window on the mix | −15.9 dB | 620 Hz | 0.33 dB | −22.5 dB |
+
+_Changed in the workshop:_ README — documents Window on the mix and its measurements
+_Proposed for canon:_ Shepard Tone Synthesizer (§ The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note) — The plugin now has an Interval knob and a third break-it switch, and the architecture paragraph should name what the instrument holds.; owed in the tuning ledger until Loudon's review; it replaces item 4
+
+_Left rough:_ Nobody has listened yet. The roughness numbers are a model, not an ear. The new build is installed but Live loads it only after a restart, and the break is gentler than Stage 4's proof because the plugin's floor is 16 Hz, not 6.
+
+_Next moves named:_ The open door: a no-prerequisites Ableton rack for a first Loudon Live session, played beside the plugin, with Escher leading the framing. · Add a 'window on the mix' section to the play-through Set (sine, then saw) once you've heard the switch.
+<sub>`shepard-steward-038` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-495a244ece" -->
+### 2026-11-23 — cycle 15
+
+taught item 9, proposed item 10 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shepard-steward-036" -->
 ### 2026-11-23 — cycle 14 — Shepard Tone now has an Interval knob. A stretched octave never breaks the wrap. It breaks the keys, and it breaks a saw's overtones within a few cents.
 > shipped · Interval in the plugin, all gates pass · stretch measured · steward leans a match-the-overtones switch next
