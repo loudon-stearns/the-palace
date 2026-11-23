@@ -11,7 +11,8 @@
     "center=1200",
     "climb=6",
     "wave=sine",
-    "tone=16"
+    "tone=16",
+    "interval=1260"
   ],
   "ui": {
     "width": 980,

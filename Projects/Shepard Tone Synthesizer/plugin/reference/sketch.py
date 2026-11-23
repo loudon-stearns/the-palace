@@ -14,6 +14,11 @@ What the four proofs settled, in one loop (Theory § Stages 1–4 on the page):
   timbre      each voice is a sine or a band-limited saw, through its own two-pole
               low-pass whose cutoff is `tone` times THAT voice's frequency (Stage 4:
               the filter follows the voice), with `resonance`.
+  interval    the distance between neighbouring voices, in cents: 1200 is the
+              octave. Stretch it (a piano's octaves run a few cents wide) or swap
+              it for another cycle (702, the fifth; 1902, the twelfth). The stack
+              then repeats every `interval`, not every octave, and a voice wraps
+              by ten intervals (proofs/stage5_stretch_proof.py).
   amplifier   a linear attack, a release falling 99 % in its time, level in dB, then
               a soft clip. Mono, last note priority.
 
@@ -35,7 +40,6 @@ import numpy as np
 LN001 = -4.605170185988091   # log(0.01): the release covers 99 % in its time
 N = 10                       # voices, one per octave
 LO = 12.0                    # MIDI pitch of the stack's floor, C0
-SPAN = 12.0 * N              # the stack's height in semitones; a voice wraps by this
 SQRT2PI = 2.5066282746310002
 F_C4 = 261.6255653005986
 MAX_HELD = 16
@@ -106,8 +110,10 @@ def render(v, sr, inputs=None, notes=()):
             if env < 1e-5:
                 env, stage = 0.0, 0
 
+        ist = p["interval"][i] / 100.0
+        span = N * ist
         climb_pos += p["climb"][i] / sr
-        climb_pos -= SPAN * math.floor(climb_pos / SPAN)
+        climb_pos -= span * math.floor(climb_pos / span)
 
         glide, drift = p["glide"][i], p["drift"][i]
         log2c = math.log2(p["center"][i] / 440.0)
@@ -119,15 +125,15 @@ def render(v, sr, inputs=None, notes=()):
         nyq = 0.45 * sr
         if track_note:
             fold = pk[0] + climb_pos - 60.0
-            fold -= 12.0 * math.floor(fold / 12.0)
+            fold -= ist * math.floor(fold / ist)
             fc_note = tone * F_C4 * math.pow(2.0, fold / 12.0)
 
         acc = 0.0
         for k in range(N):
             tau = glide * (1.0 + drift * SPREAD[k])
             pk[k] += (target - pk[k]) * (1.0 - math.exp(-1.0 / (tau * sr)))
-            m = pk[k] + climb_pos - LO + 12.0 * k
-            m -= SPAN * math.floor(m / SPAN)
+            m = pk[k] + climb_pos - LO + ist * k
+            m -= span * math.floor(m / span)
             s = LO + m
             probes[f"s{k}"][i] = s
             f = min(440.0 * math.pow(2.0, (s - 69.0) / 12.0), nyq)

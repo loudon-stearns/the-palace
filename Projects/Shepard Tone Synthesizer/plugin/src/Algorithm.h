@@ -18,7 +18,7 @@ namespace algo
     enum Param
     {
         Center, Width, Glide, Climb, Wave, Tone, Resonance, Drift, TrackNote,
-        Attack, Release, Level,
+        Attack, Release, Level, Interval,
         kNumParams
     };
 
@@ -36,6 +36,7 @@ namespace algo
         { "attack",      "Attack",         "s",    0.001,  5.0,     0.02,    Taper::Log,     0.0,   "",          true,  "Output" },
         { "release",     "Release",        "s",    0.001,  10.0,    0.6,     Taper::Log,     0.0,   "",          true,  "Output" },
         { "level",       "Level",          "dB",   -60.0,  6.0,     -6.0,    Taper::Linear,  20.0,  "",          true,  "Output" },
+        { "interval",    "Interval",       "cents",700.0,  2000.0,  1200.0,  Taper::Linear,  20.0,  "",          true,  "Window" },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -49,7 +50,6 @@ namespace algo
     // ── 3. State and the per-sample update ─────────────────────────────────────
     inline constexpr double kLn001  = -4.605170185988091;   // = sketch.py LN001
     inline constexpr double kLo     = 12.0;                 // C0, the stack's floor
-    inline constexpr double kSpan   = 12.0 * N;
     inline constexpr double kSqrt2Pi = 2.5066282746310002;
     inline constexpr double kFC4    = 261.6255653005986;
     inline constexpr double kSpread[N] = { -1.0, 0.56, -0.33, 0.78, -0.78, 0.11, 1.0, -0.56, 0.33, -0.11 };
@@ -124,8 +124,10 @@ namespace algo
                 if (env < 1e-5) { env = 0.0; stage = 0; }
             }
 
+            const double ist = v[Interval] / 100.0;
+            const double span = N * ist;
             climbPos += v[Climb] / sr;
-            climbPos -= kSpan * std::floor (climbPos / kSpan);
+            climbPos -= span * std::floor (climbPos / span);
 
             const double glide = v[Glide], drift = v[Drift];
             const double log2c = std::log2 (v[Center] / 440.0);
@@ -139,7 +141,7 @@ namespace algo
             if (trackNote)
             {
                 double fold = pk[0] + climbPos - 60.0;
-                fold -= 12.0 * std::floor (fold / 12.0);
+                fold -= ist * std::floor (fold / ist);
                 fcNote = tone * kFC4 * std::pow (2.0, fold / 12.0);
             }
 
@@ -148,8 +150,8 @@ namespace algo
             {
                 const double tau = glide * (1.0 + drift * kSpread[k]);
                 pk[(size_t) k] += (target - pk[(size_t) k]) * (1.0 - std::exp (-1.0 / (tau * sr)));
-                double m = pk[(size_t) k] + climbPos - kLo + 12.0 * k;
-                m -= kSpan * std::floor (m / kSpan);
+                double m = pk[(size_t) k] + climbPos - kLo + ist * k;
+                m -= span * std::floor (m / span);
                 const double s = kLo + m;
                 probes[2 + k] = s;
                 const double f = std::min (440.0 * std::pow (2.0, (s - 69.0) / 12.0), nyq);

@@ -15,36 +15,37 @@ forward_vector: "I am Shepard Tone Synthesizer's scroll — the one page that al
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-04T14:53:08.963Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-23T17:06:01.305Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-11-04 (today)
-- **Plan:** agreed 2026-11-04 (today) · 2 made things since
-- **Waiting on you:** 1 open ask — one of them has the steward paused
+- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-11-23 (today)
+- **Plan:** agreed 2026-11-04 (19 days ago) · 3 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-04 (today) — Open the play-through Set and press play. Does Shepard Tone climb forever, and what should I fix first? (`shepard-steward-034`)
-- **Last commit touching this project:** 2026-11-03 `a027a3f7` — edit(Loudon Live Design System): the browser's furniture fan-out, batch 3 of 5: Projects, Q to Z (94 pages)
+- **Last shipped:** 2026-11-23 (today) — Shepard Tone now has an Interval knob. A stretched octave never breaks the wrap. It breaks the keys, and it breaks a saw's overtones within a few cents. (`shepard-steward-036`)
+- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-04 — cycle 13 · taught item 5
+- **Runs:** 5 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-11-23 — cycle 14 · taught item 6, proposed items 7, 8 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 13 — 2026-11-04 — [[Shepard Tone Synthesizer — tuning]]
+- **Proposed for canon:** 3 — items 4, 7, 8; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 8, from cycle 14 — 2026-11-23 — [[Shepard Tone Synthesizer — tuning]]
 
 ### Where this stands
 
-The Shepard Tone Synthesizer is the endless staircase in sound: one note played in every octave at once, with a loudness window that hides the top and bottom, so it climbs forever and never arrives. Four layers were proven one at a time: the still drone, the stepping climb, the glide where every octave moves as one, and the timbre where each voice's filter follows that voice. On 2026-11-03 all four became one plugin, Shepard Tone, installed in Live. Yesterday you adopted a new plan. You play it first, and I fix what you name. Then comes the stretched octave, then a third way to break it, then the Ableton rack for a first public session. This cycle made your part one click. Open the Set, pre…
+The Shepard Tone Synthesizer is the endless staircase in sound. One note plays in every octave at once, and a loudness window hides the top and bottom, so it climbs forever and never arrives. Four layers were proven one at a time and built into one plugin, Shepard Tone, which plays in Live. On 17 November you heard the play-through and said it climbs forever and both breaks read. The plan's next step was the stretched octave: make the distance between the voices adjustable, like a piano's slightly wide octaves or a stack of fifths, and find where the illusion stops working. This cycle did both. The plugin has an Interval knob, and a measurement shows where it breaks. It isn't where the page…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 10:** Nobody has listened yet. _(in 4 notes, the latest cycle 13)_
+- **rough since cycle 10:** Nobody has listened yet. _(in 5 notes, the latest cycle 14)_
 - **rough since cycle 10:** Nobody has opened the plugin in Live either, and its screen has only been seen in Chrome. _(in 3 notes, the latest cycle 13)_
+- **rough since cycle 11:** The roughness numbers are a model, not an ear. _(in 2 notes, the latest cycle 14)_
 
 ### Open asks
 
-- `shepard-steward-034` — play_through_verdict · **steward paused on this** · posted 2026-11-04 · options: SOUNDS-RIGHT · FIX · WONT-LOAD
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -52,12 +53,14 @@ _None._
 
 ### Decided
 
+- `shepard-steward-034` — play_through_verdict → GRANTED — option_id=SOUNDS-RIGHT (2026-11-17)
 - `shepard-steward-031` — the plan follows the plugin, not Max → GRANTED — option_id=adopt (2026-11-04)
 - `shepard-steward-024` — next_stage_direction → GRANTED — option_id=STAGE-3 (2026-06-25)
 - `shepard-steward-022` — stage2_seed_audition_gate → GRANTED — option_id=APPROVE (2026-06-25)
 
 ### Runs
 
+- 2026-11-23 — cycle 14 · taught item 6, proposed items 7, 8 for canon
 - 2026-11-04 — cycle 13 · taught item 5
 - 2026-11-03 — cycle 12 · taught item 3, proposed item 4 for canon
 - 2026-10-18 — cycle 11 · taught item 2
@@ -72,6 +75,8 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **4.** 2026-11-03 · [[Shepard Tone Synthesizer]] · § The Synthesizer Architecture, a new last paragraph after the Global Shepard Filter measurement note — The page's forward vector asks to become a staged teaching instrument, and now there is one to play. The architecture section should say where it lives and what it holds.
+- **7.** 2026-11-23 · [[Shepard Tone Synthesizer]] · § Theory — Octave Equivalence, a new subsection after Stage 4 and before 'Where the Theory Still Has an Edge' — The forward vector pairs every stage of the instrument with a theory section, and the Interval knob is the next stage. Its measurement also overturns a sentence in the current Edge list.
+- **8.** 2026-11-23 · [[Shepard Tone Synthesizer]] · § Where the Theory Still Has an Edge, the 'Inharmonic timbres' bullet, replacing it — Stage 5's measurement shows the bullet's guess, that the dropped voice misses its pitch class and the seam shows, is wrong for this stack.
 
 <!-- scroll:now:end -->
 
@@ -108,6 +113,81 @@ Decided with Loudon when the Loudon Live arc was designed (April 2026), and seed
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shepard-steward-036" -->
+### 2026-11-23 — cycle 14 — Shepard Tone now has an Interval knob. A stretched octave never breaks the wrap. It breaks the keys, and it breaks a saw's overtones within a few cents.
+> shipped · Interval in the plugin, all gates pass · stretch measured · steward leans a match-the-overtones switch next
+
+**Listen first:** [the plugin itself, Interval moving](Projects/Shepard Tone Synthesizer/plugin/demo/2026-11-23-stretch.wav). A climb runs while Interval opens from 1200 to 1260 cents, then closes to a fifth. Then [twelve keys at 1230](Projects/Shepard Tone Synthesizer/proofs/stage5/keys-1230-saw.wav) against [twelve keys at 1200](Projects/Shepard Tone Synthesizer/proofs/stage5/keys-1200-saw.wav).
+
+**The wrap never stops being free.** The page guessed that in a stretched tuning the voice that wraps would miss its pitch class, and the seam would show. It doesn't. At every interval from 700 to 1902 cents, the stack one interval higher is the same sound: spectra correlate at 1.000000, sine and saw alike. The wrapping voice drops ten intervals and lands exactly one interval below the bottom voice, so the stack keeps its shape.
+
+**What breaks is two other things.** First, **the keys**. The stack now repeats every interval, not every twelve keys, so twelve keys up leaves you 12 cents off at 1212, 30 off at 1230, and 204 off with fifths. C is no longer C. Second, **the fusion, but only with overtones**. Sine voices are equally smooth at every interval. Saw voices have a sharp notch at exactly 1200: roughness 0.053 there, already 0.10 at 1205 and 0.20 by 1230. Each voice's second overtone beats against the voice above it, at 6 Hz at the window for a piano-sized 12-cent stretch. Stretch the overtones to match the spacing and the notch is gone (0.049 at 1212). So the illusion doesn't need the octave. It needs the timbre and the spacing to agree, which is Sethares' point about tuning and timbre. Fifths are the exception: overtones stretched to fifths crowd together and are the roughest of all.
+
+**The plugin.** Interval is a new knob in the Window group, 700 to 2000 cents. It goes last in the parameter list, so the play-through Set's automation still finds every knob. A sixth test path rides it. The engine matches the sketch to 3.5e-8 of peak, and the plugin stays within 0.27 dB per quarter second. pluginval, auval and the host check pass, and the host check hears Interval move the sound. The screen needed no change: it draws each voice by its pitch, so with a stretch the beads stop lining up on one spoke and spiral when seen from above.
+
+**Artifacts:**
+- [start here: the plugin's own render, Interval opening to 1260 and closing to a fifth under a climb.](Projects/Shepard Tone Synthesizer/plugin/demo/2026-11-23-stretch.wav)
+- [left: roughness against interval, with the saw's notch at 1200; right: where twelve keys land in the stack's loop.](Projects/Shepard Tone Synthesizer/proofs/stage5/stretch.png)
+- [C up 24 keys, octave stack: the C's match.](Projects/Shepard Tone Synthesizer/proofs/stage5/keys-1200-saw.wav)
+- [C up 24 keys at 1230: the C's drift and the stack beats.](Projects/Shepard Tone Synthesizer/proofs/stage5/keys-1230-saw.wav)
+- [endless climb, piano-sized stretch, harmonic saw: beats.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1212-saw.wav)
+- [the same, overtones stretched to match: smooth again.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1212-saw-matched.wav)
+- [the same with sines: nothing to beat.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1212-sine.wav)
+- [reference: the octave stack, saw.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1200-saw.wav)
+- [reference: the octave stack, sine.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1200-sine.wav)
+- [1230, saw.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1230-saw.wav)
+- [1230, matched overtones.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1230-saw-matched.wav)
+- [1230, sine.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1230-sine.wav)
+- [1260, saw.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1260-saw.wav)
+- [1260, matched overtones.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1260-saw-matched.wav)
+- [1260, sine.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1260-sine.wav)
+- [1140, compressed, saw.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1140-saw.wav)
+- [1140, matched overtones.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1140-saw-matched.wav)
+- [1140, sine.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1140-sine.wav)
+- [a Shepard tone of fifths, sine: it repeats every seven keys.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-702-sine.wav)
+- [fifths, harmonic saw.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-702-saw.wav)
+- [fifths, overtones stretched to fifths: the roughest of all.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-702-saw-matched.wav)
+- [twelfths (3:1), sine.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1902-sine.wav)
+- [twelfths, harmonic saw.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1902-saw.wav)
+- [twelfths, matched overtones.](Projects/Shepard Tone Synthesizer/proofs/stage5/climb-1902-saw-matched.wav)
+- [what was measured, the table, and what it means.](Projects/Shepard Tone Synthesizer/proofs/stage5/README.md)
+- [every number.](Projects/Shepard Tone Synthesizer/proofs/stage5/report.json)
+- [the proof: loop check, roughness, beats, renders, figure.](Projects/Shepard Tone Synthesizer/proofs/stage5_stretch_proof.py)
+- [the engine with Interval.](Projects/Shepard Tone Synthesizer/plugin/src/Algorithm.h)
+- [the sketch with Interval.](Projects/Shepard Tone Synthesizer/plugin/reference/sketch.py)
+- [the sixth test path, stretch.](Projects/Shepard Tone Synthesizer/plugin/reference/paths.py)
+- [the host check now moves Interval too.](Projects/Shepard Tone Synthesizer/plugin/plugin.json)
+- [the Interval knob and this cycle's checks.](Projects/Shepard Tone Synthesizer/plugin/README.md)
+
+_The stretched stack, measured (roughness: Plomp–Levelt in Sethares' fit, per unit energy, one climb period averaged; a model, not an ear)_
+| interval | off after 12 keys | sine | saw | saw, matched overtones | beat at 440 Hz |
+| --- | --- | --- | --- | --- | --- |
+| 1200 octave | 0 ¢ | 0.0064 | 0.053 | 0.053 | 0 |
+| 1212 piano-like | 12 ¢ | 0.0062 | 0.145 | 0.049 | 6.1 Hz |
+| 1230 | 30 ¢ | 0.0059 | 0.197 | 0.044 | 15.4 Hz |
+| 1260 | 60 ¢ | 0.0054 | 0.204 | 0.036 | 31 Hz |
+| 1140 | 60 ¢ | 0.0076 | 0.225 | 0.077 | 30 Hz |
+| 702 fifth | 204 ¢ | 0.035 | 0.215 | 0.966 | 220 Hz |
+| 1902 twelfth | 702 ¢ | 0.0010 | 0.033 | 0.0015 | 440 Hz |
+
+_Changed in the workshop:_ README — documents the Interval knob and this cycle's checks
+_Changed in the workshop:_ README — new workshop folder: the stretched-octave measurement
+_Proposed for canon:_ Shepard Tone Synthesizer (§ Theory — Octave Equivalence, a new subsection after Stage 4 and before 'Where the Theory Still Has an Edge') — The forward vector pairs every stage of the instrument with a theory section, and the Interval knob is the next stage. Its measurement also overturns a sentence in the current Edge list.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Shepard Tone Synthesizer (§ Where the Theory Still Has an Edge, the 'Inharmonic timbres' bullet, replacing it) — Stage 5's measurement shows the bullet's guess, that the dropped voice misses its pitch class and the seam shows, is wrong for this stack.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet. The roughness numbers are a model, not an ear. The matched-overtones saw exists only in the Python proof, not in the plugin. Live was open when I installed the new build, so it loads only after Live restarts, and no one has seen the Interval knob or the spiral on the real screen.
+
+_Next moves named:_ Put the remedy in the plugin: a Match overtones switch that stretches each saw's overtones to the interval, so you can hear the notch close under your hand. That finishes the stretched-octave step. · Then the plan's next step, a third way to break it: a switch that puts the window on the mix as a filter, so the thump and flutter from the timbre stage can be heard and undone.
+<sub>`shepard-steward-036` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-62d36d6232" -->
+### 2026-11-23 — cycle 14
+
+taught item 6, proposed items 7, 8 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-shepard-steward-031" -->
 ### 2026-11-04 — Plan revised: Swap the plan's Max moves for the plugin: you play it first, then the stretched octave, then the third way to break it.
 
