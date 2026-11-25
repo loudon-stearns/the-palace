@@ -58,6 +58,8 @@ He saw the forward vector whole and the other changes in summary, not passage by
 
 **2026-11-09, after going back to three unfinished mornings.** "I am finding myself enjoying going back to the un-finished daily pages. I think one thing we can do is every day at the close, list the undone daily page work, and give links as you did here." Read with his 11-03 answer: the missed page still waits for its turn in the deal, and the unfinished morning is not let go on its own; it waits on the list at every close, a link beside it, until he sits it or lets it go. The same day, by button, he said yes to writing it so ("Yes, write it"), with the count at the hello, the list's cap of ten, following him to an old morning, and his own 10-13 "let go" read as "no debt".
 
+**2026-11-25, at the sit for Shunryu Suzuki (dealt 2026-11-19).** The woken page walked the palace on his ask, and said where it already sits and where it chases. Asked to make a Zen page, he would not fix its purpose yet: "It must connect and become an entry first. Id like it to lurk around the palace and connect deeply then find it's place. So first a lens that is finding a practice." Offered a visit from Zen to each morning's page: "I like the daily page addition!", then "do it all now". This made v1.12 (tuning item 129).
+
 ## Landed as drafted, and standing
 
 These went in as the draft had them. The name, the trigger phrases, `0.1` and the commit as the record were put to him as standing unless he changed them, and he changed none. The others were in what he was given to read, and the session he was speaking with reports he raised none. How he wants all of it handled from here is in his 13:17 words: "we tune as we go," through the ledger, "particularly for the first few weeks."
