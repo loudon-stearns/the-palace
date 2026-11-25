@@ -22,6 +22,8 @@ links:
 
 # Zen
 
+![[Zen — hero.png]]
+
 A human mind narrates a self, leans toward what comes next, and holds on: to outcomes, to being right, to its own story. Much of what hurts comes from the holding, not from what happens. Zen is less a belief than a practical technique for loosening that grip. It runs on a body: a breath to come back to, a posture to sit in, a mind that drifts and notices it drifted. What it is for is seeing what is here without the story laid over it, and kindness tends to follow, because a looser grip leaves room for someone else.
 
 This page is a lens still looking for its practice. It was born on the Daily Page morning with [[Shunryu Suzuki]], after he walked the palace and said it already sits in places and chases in others. It has not decided what it is for here, on purpose.
