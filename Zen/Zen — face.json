@@ -1,0 +1,12 @@
+{
+  "title": "Zen",
+  "idiom": "sumi-e ink wash on rice paper; a still sitter before a house of many rooms; icon an ens\u014d",
+  "hero_prompt": "Sumi-e ink wash painting on rice paper, hand-made, loose wet brushwork with visible paper fibre texture, flat and graphic, not a photograph, not a 3D render, no depth-of-field, wide panoramic composition: a woman of about fifty seen from behind, sitting very still and upright on a flat stone in a raked gravel garden, facing a long low wooden house of many rooms that stretches away into morning mist, its sliding doors open one after another down its length so each room shows a little of the next; one door straight ahead of her stands fully open onto an empty room. Most of the paper left blank, generous empty pale space above and around. Grey and black ink washes, one faint warm ochre wash on the stone, on cream paper. No seal, no red stamp, no calligraphy.",
+  "icon_prompt": "Bold sumi ink brush ens\u014d, a single thick black brushstroke circle left open at the upper right where the brush lifted, with a dry-brush tail, on a plain cream ground, flat, no shading or gradients, no seal, no red stamp, no calligraphy. Bold, high-contrast, no fine linework, reads clearly at 24 pixels.",
+  "seeds": {
+    "hero": 248342,
+    "icon": 317359
+  },
+  "rendered_at": "2026-11-25T22:30:28Z",
+  "history": []
+}
