@@ -167,3 +167,8 @@ A fold that rewrote a page from a Daily Page sit and its face's challenge, with 
 
 A fold across twelve pages from a draft deposit in [[The Shop]]'s bundle. Loudon approved the map; two rulings came after it (wikilinks stay, `.obsidian/` untouched) and one fact he gave (he edits by hand in STIGMERGY for clean commits), and the placer carried all three into the words.
 - run · 2026-11-15 · v2.9 · D-2026-11-15-OBSIDIAN-RETIRED · nothing new
+
+## From the tuning-the-partials mint — 2026-11-19 to 11-25
+
+A mint from the Daily Page's sit on [[Dispersion Table]]: [[Tuning the Partials]], the craft of moving an object's partials to a standard. Two cold reads by readers that did not write the page; Loudon read both files whole before "Read it, land it". The first read's own timpani fix was wrong, and the second read caught it and reverted it. A cold reader's fix is itself a rewrite and needs the re-read. Item 33 held again, now for a mint without figures; no spec change.
+- run · 2026-11-25 · v2.9 · D-2026-11-19-TUNEPARTIALS · bears on item 33
