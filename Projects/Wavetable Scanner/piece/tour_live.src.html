@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" class="skin-crt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wavetable Scanner · a scan through four tables · Loud’n Live</title>
+<!--
+  WAVETABLE SCANNER · THE DEMO'S PUBLIC FACE (Piece tier)
+
+  The 46-second tour (tour.wav) with its picture: each table as the scanner's landscape, the
+  mod wheel's sweep as the glowing cut through it, and the line in that cut is the frame the
+  synth was reading at that moment. One 1920 × 1080 stage, scaled to whatever holds it.
+
+  Dress: Loudon Live house style, CRT skin (scope / DSP / signal-watching). Anton eyebrows and
+  wordmark, Cormorant for the table's name, JetBrains Mono for the readouts. The Lissajous sigil
+  turns slowly beside the wordmark; that and the on-air dot are the only motion that isn't the
+  table itself. Footer: the wordmark alone.
+
+  THE DATA. This file is built: node build_live.cjs fills it from tour_live.src.html. For each
+  section the table is prepared exactly as render_tour.cjs prepared it for the sound (frames lined
+  up, in-betweens built from the spectrum, loudness matched). The ridges are that array's frames
+  at the source cycles' places; the cursor line is the same array read at the wheel's position,
+  two frames blended as the engine blends them. The wheel moves in the tour's own steps, a new
+  value every 0.1 s, as the synth heard it.
+
+  URL (all optional):
+    ?play=1     start the sound at once (OBS: tick "Control audio via OBS"; a browser needs a click)
+    ?loop=1     loop the tour
+    ?t=12.3     hold the picture at one moment, no sound (stills and the video render)
+    ?session=…  replaces the top-left eyebrow (default: WAVETABLE SCANNER · PIECE)
+  In code: window.__tour.at(t) draws the moment t seconds in and resolves when it is on screen.
+-->
+<meta name="theme-color" content="#000000">
+<meta name="piece:files" content="tour.wav">
+<meta name="piece:size" content="fill 16/9">
+<link rel="stylesheet" href="../../../_ops/loudon-live/design-system/colors_and_type.css" />
+<link rel="stylesheet" href="../../../_ops/loudon-live/design-system/controls.css">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--sans); color: var(--fg-2); }
+
+.frame { position: absolute; inset: 0; display: grid; place-items: center; }
+.stage { position: relative; width: 1920px; height: 1080px; background: var(--bg); overflow: hidden;
+  transform-origin: center center; flex: none; }
+
+#viz { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+
+/* top bar */
+.top { position: absolute; left: 96px; right: 96px; top: 48px; display: grid;
+  grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 2; }
+.mono { font-family: var(--mono); font-weight: 500; font-size: 18px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--fg-3); }
+.top .count { text-align: center; color: var(--accent); }
+.mark { justify-self: end; display: flex; align-items: center; gap: 16px; }
+.wordmark { font-family: var(--display); font-size: 40px; line-height: 1; letter-spacing: 0.005em;
+  text-transform: uppercase; color: var(--fg-1); white-space: nowrap; }
+.wordmark .live { color: var(--accent); text-shadow: 0 0 12px rgba(0,255,102,0.45), 0 0 24px rgba(0,255,102,0.2); }
+#sigil { width: 56px; height: 56px; display: block; }
+.onair::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--fg-4); margin-right: 12px; transform: translateY(1px); }
+.onair.on::before { background: #ff2a2a; box-shadow: 0 0 8px #ff2a2a; animation: pulse 2.4s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* the table's name and what plays, lower left */
+.lower { position: absolute; left: 96px; bottom: 132px; width: 1100px; z-index: 2; }
+.lower .eyebrow { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 36px; color: var(--accent); }
+.lower .name { font-family: var(--serif); font-weight: 300; font-size: 84px; line-height: 0.95;
+  letter-spacing: -0.01em; color: var(--fg-1); margin-top: 8px; }
+.lower .plays { margin-top: 22px; }
+/* no CSS transition on the words: each frame sets their fade itself, so a held t is exact */
+
+/* the wheel and the frame it reads, lower right */
+.readout { position: absolute; right: 96px; bottom: 132px; width: 560px; z-index: 2; }
+.readout .row { display: flex; justify-content: space-between; align-items: baseline; }
+.readout .big { font-family: var(--mono); font-size: 44px; color: var(--fg-1); letter-spacing: 0.02em; }
+.slot { position: relative; height: 12px; margin: 18px 0 14px; border: 1px solid var(--border); }
+.slot .cap { position: absolute; top: -1px; bottom: -1px; width: 4px; background: var(--accent);
+  box-shadow: 0 0 10px rgba(0,255,102,0.6); }
+
+/* bottom strip */
+.bottom { position: absolute; left: 96px; right: 96px; bottom: 56px; padding-top: 16px;
+  border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto 1fr; z-index: 2; }
+.bottom .c { text-align: center; color: var(--accent); }
+.bottom .r { text-align: right; font-family: var(--display); font-size: 22px; letter-spacing: 0.01em;
+  text-transform: none; color: var(--fg-2); }
+.bottom .r .live { font-family: var(--serif); font-style: italic; font-weight: 300; color: var(--accent); }
+
+/* start gate, for a browser that wants a click before sound */
+.gate { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; background: rgba(0,0,0,0.55); }
+.gate[hidden] { display: none; }
+.gate button { font-family: var(--mono); font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); background: var(--bg-elev-1); border: 1px solid var(--accent-line); border-radius: 2px;
+  padding: 20px 36px; cursor: pointer; box-shadow: 0 0 24px rgba(0,255,102,0.25); }
+.gate button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="stage" id="stage">
+  <canvas id="viz" width="1920" height="1080"></canvas>
+
+  <div class="top">
+    <span class="mono onair" id="eyebrow">Wavetable Scanner · Piece</span>
+    <span class="mono count" id="count">Table 01 / 04</span>
+    <span class="mark"><canvas id="sigil" width="112" height="112"></canvas><span class="wordmark">LOUD’N <span class="live">LIVE</span></span></span>
+  </div>
+
+  <div class="lower" id="lower">
+    <div class="eyebrow" id="about">—</div>
+    <div class="name" id="name">—</div>
+    <div class="mono plays" id="plays">—</div>
+  </div>
+
+  <div class="readout" id="readout">
+    <div class="row"><span class="mono">mod wheel → position</span><span class="big" id="wheel">0.00</span></div>
+    <div class="slot"><div class="cap" id="cap"></div></div>
+    <div class="row"><span class="mono" id="frame">frame 1 of 1</span><span class="mono" id="clock">0:00.0</span></div>
+  </div>
+
+  <div class="bottom mono">
+    <span>single-cycle morph laboratory</span>
+    <span class="c" id="where">▸ 0:00 / 0:46</span>
+    <span class="r">Loud’n <span class="live">Live</span></span>
+  </div>
+
+  <div class="gate" id="gate" hidden><button id="go">▸ Play the tour</button></div>
+</div></div>
+
+<audio id="snd" src="tour.wav" preload="auto"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script>
+const TOUR = /*__TOUR__*/null;
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+
+/* ---------- scale the 1920 × 1080 stage to its window ---------- */
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+/* ---------- tokens from the skin, so no hex lives in the script ---------- */
+const css = getComputedStyle(document.documentElement);
+const tok = n => css.getPropertyValue(n).trim();
+const T = { bg: tok('--bg'), fg1: tok('--fg-1'), fg2: tok('--fg-2'), fg3: tok('--fg-3'), fg4: tok('--fg-4'), accent: tok('--accent') };
+
+/* ---------- the data: int16 base64 → Float32 ---------- */
+const f32 = b64 => { const s = atob(b64), n = s.length >> 1, o = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let v = s.charCodeAt(2 * i) | (s.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; o[i] = v / 32767; } return o; };
+for (const s of TOUR.sections) { s.ridgeData = f32(s.ridges); s.curData = f32(s.cur); delete s.ridges; delete s.cur; }
+
+const NOTE = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const noteName = n => NOTE[n % 12] + (Math.floor(n / 12) - 1);
+const COPIES = ['', 'one copy', 'two copies', 'three copies', 'four copies', 'five copies', 'six copies', 'seven copies'];
+const mmss = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+
+/* the tour's wheel, as render_tour.cjs sent it: a new value every 0.1 s, up the table and back */
+function wheelAt(tau) {
+  const k = Math.max(0, Math.min(104, Math.floor(tau / 0.1 + 1e-9)));
+  return Math.round(127 * (0.5 - 0.5 * Math.cos(Math.PI * k / 52))) / 127;
+}
+
+/* ---------- the scene ---------- */
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({ canvas: $('viz'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(T.bg);
+scene.fog = new THREE.Fog(T.bg, 11, 26);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+const X0 = -3.2, X1 = 3.2, Z0 = -2.4, Z1 = 2.4;   // sample axis, frame axis (first frame at the back)
+
+const ridges = new THREE.Group(); scene.add(ridges);
+const axes = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([
+  new THREE.Vector3(X0, -1.08, Z0), new THREE.Vector3(X1, -1.08, Z0),
+  new THREE.Vector3(X0, -1.08, Z0), new THREE.Vector3(X0, -1.08, Z1)]),
+  new THREE.LineBasicMaterial({ color: T.fg4, transparent: true, opacity: 0.6 }));
+scene.add(axes);
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0 + 0.3, 2.3),
+  new THREE.MeshBasicMaterial({ color: T.accent, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false }));
+const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([
+  new THREE.Vector3(X0 - 0.15, -1.15, 0), new THREE.Vector3(X1 + 0.15, -1.15, 0), new THREE.Vector3(X1 + 0.15, 1.15, 0), new THREE.Vector3(X0 - 0.15, 1.15, 0)]),
+  new THREE.LineBasicMaterial({ color: T.accent, transparent: true, opacity: 0.4 }));
+plane.add(edge); scene.add(plane);
+const curGeom = new THREE.BufferGeometry();
+curGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array((TOUR.curPts + 1) * 3), 3));
+const curLine = new THREE.Line(curGeom, new THREE.LineBasicMaterial({ color: T.accent }));
+// a second, slightly larger copy reads as glow on a line WebGL draws one pixel wide
+scene.add(curLine);
+// WebGL draws a line one pixel wide; four faint copies a hair apart read as the line's glow
+for (const [dy, dz] of [[0.008, 0], [-0.008, 0], [0, 0.012], [0, -0.012]]) {
+  const g = new THREE.Line(curGeom, new THREE.LineBasicMaterial({ color: T.accent, transparent: true, opacity: 0.4 }));
+  g.position.set(0, dy, dz); scene.add(g);
+}
+
+let shown = -1;
+function showSection(i) {
+  if (i === shown) return; shown = i;
+  while (ridges.children.length) { const m = ridges.children.pop(); m.geometry.dispose(); m.material.dispose(); }
+  const s = TOUR.sections[i], P = TOUR.ridgePts, dim = new THREE.Color(T.fg4), bri = new THREE.Color(T.fg2);
+  for (let f = 0; f < s.source; f++) {
+    const z = s.source > 1 ? Z0 + (f / (s.source - 1)) * (Z1 - Z0) : 0, pos = new Float32Array((P + 1) * 3);
+    // P + 1 points: the last is the first again, at the far end, so the ridge closes its cycle
+    for (let j = 0; j <= P; j++) { pos[j * 3] = X0 + (j / P) * (X1 - X0); pos[j * 3 + 1] = s.ridgeData[f * P + (j % P)]; pos[j * 3 + 2] = z; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const op = s.source > 60 ? 0.45 : 0.75;
+    ridges.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: dim.clone().lerp(bri, s.source > 1 ? f / (s.source - 1) : 1), transparent: true, opacity: op })));
+  }
+  $('count').textContent = `Table ${String(i + 1).padStart(2, '0')} / ${String(TOUR.sections.length).padStart(2, '0')}`;
+  $('name').textContent = s.title; $('about').textContent = s.about;
+}
+
+/* ---------- the sigil: a 3:2 Lissajous in its sphere, turning slowly ---------- */
+const sg = $('sigil').getContext('2d');
+function drawSigil(t) {
+  const S = 112, c = S / 2, r = 44; sg.clearRect(0, 0, S, S);
+  sg.strokeStyle = T.fg4; sg.lineWidth = 1.5; sg.beginPath(); sg.arc(c, c, r + 6, 0, 2 * Math.PI); sg.stroke();
+  const rot = t * 0.25; sg.strokeStyle = T.accent; sg.lineWidth = 2; sg.beginPath();
+  for (let k = 0; k <= 400; k++) { const u = k / 400 * 2 * Math.PI;
+    const x = Math.sin(3 * u + rot), y = Math.sin(2 * u), z = Math.cos(3 * u + rot);
+    const px = c + r * x * 0.98, py = c + r * y * 0.98; k ? sg.lineTo(px, py) : sg.moveTo(px, py); void z; }
+  sg.stroke();
+}
+
+/* ---------- one moment ---------- */
+function draw(t) {
+  t = Math.max(0, Math.min(TOUR.seconds - 1e-6, t));
+  const i = Math.min(TOUR.sections.length - 1, Math.floor(t / TOUR.sec)), s = TOUR.sections[i], tau = t - s.start;
+  showSection(i);
+  const w = wheelAt(tau), fp = w * (s.frames - 1), fa = Math.floor(fp), fb = Math.min(s.frames - 1, fa + 1), ff = fp - fa;
+  const P = TOUR.curPts, a = s.curData, pos = curGeom.attributes.position.array, z = Z0 + w * (Z1 - Z0);
+  for (let j = 0; j <= P; j++) {
+    const ya = a[fa * P + (j % P)], yb = a[fb * P + (j % P)];
+    pos[j * 3] = X0 + (j / P) * (X1 - X0); pos[j * 3 + 1] = ya + (yb - ya) * ff; pos[j * 3 + 2] = z;
+  }
+  curGeom.attributes.position.needsUpdate = true; plane.position.z = z;
+
+  // camera: a slow drift across each section, the same at every render of the same t
+  const u = tau / TOUR.sec, ang = 0.58 - 0.2 * u, dist = 13.6 - 1.0 * u;
+  camera.position.set(Math.sin(ang) * dist, 4.6 - 0.5 * u, Math.cos(ang) * dist);
+  camera.lookAt(0, -1.25, 0);
+
+  // the words fade at each change of table
+  const edgeFade = Math.min(1, tau / 0.45, (TOUR.sec - tau) / 0.45);
+  $('lower').style.opacity = $('readout').style.opacity = edgeFade.toFixed(3);
+
+  const held = s.chords.filter(([st, len]) => tau >= st && tau < st + len).flatMap(c => c[2]);
+  $('plays').textContent = (held.length ? held.map(noteName).join(' · ') : 'release') + ' · ' + COPIES[s.unison] + ' a note';
+  $('wheel').textContent = w.toFixed(2);
+  $('cap').style.left = `calc(${(w * 100).toFixed(2)}% - 2px)`;
+  $('frame').textContent = `frame ${Math.round(fp) + 1} of ${s.frames}`;
+  $('clock').textContent = mmss(tau);
+  $('where').textContent = `▸ ${mmss(t).replace(/\.\d$/, '')} / ${mmss(TOUR.seconds).replace(/\.\d$/, '')}`;
+  drawSigil(t);
+  renderer.render(scene, camera);
+}
+
+/* ---------- clocks: held, played, or the idle first frame ---------- */
+if (q.get('session')) $('eyebrow').textContent = q.get('session');
+const snd = $('snd'); snd.loop = q.get('loop') === '1';
+window.__tour = { data: TOUR, at: t => new Promise(r => { draw(t); requestAnimationFrame(() => r(t)); }) };
+
+if (q.has('t')) draw(parseFloat(q.get('t')) || 0);
+else {
+  draw(0);
+  const start = () => snd.play().then(() => { $('gate').hidden = true; $('eyebrow').classList.add('on'); }).catch(() => { $('gate').hidden = false; });
+  $('go').addEventListener('click', start);
+  snd.addEventListener('pause', () => $('eyebrow').classList.remove('on'));
+  snd.addEventListener('play', () => $('eyebrow').classList.add('on'));
+  if (q.get('play') === '1') start(); else $('gate').hidden = false;
+  (function loop() { draw(snd.currentTime); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>

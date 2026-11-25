@@ -1,6 +1,6 @@
 # Wavetable Scanner — the Piece tier, first pass (2026-11-04)
 
-The finishing stage asks for a rendered demo scan, a CPU and draw budget for each table, and Loudon Live chrome. This folder has the first two. The chrome hasn't been started.
+The finishing stage asks for a rendered demo scan, a CPU and draw budget for each table, and Loudon Live chrome. This folder has all three: the chrome is the demo's public face, below.
 
 ## The demo: `tour.wav`
 
@@ -14,6 +14,18 @@ The finishing stage asks for a rendered demo scan, a CPU and draw budget for eac
 | 0:34.5 | the 122-cycle AKWF FM family chain | one five-note chord held, seven copies, spread wide |
 
 The engine is `synth/wt-synth.js`, the class the browser synth runs, and each table is prepared the way the synth page prepares it: phases lined up, the in-between frames built from the spectrum, loudness matched, band-limited per octave. Each section ends in a 50 ms fade, and the release tails are down at least 40 dB before it. Rebuild with `node render_tour.cjs`, then `python3 spectrogram.py`.
+
+## The demo's public face: `tour_live.html` and `tour_live.mp4` (2026-11-25)
+
+The tour with its picture, dressed in the Loud'n Live house style, CRT skin: a 1920 × 1080 stage with the wordmark and a turning Lissajous sigil top right, the table's name lower left with the notes held and how many copies each, and the mod wheel's position and the frame it reads lower right. The landscape is each table, and the bright line in the cut is the frame the synth was reading at that moment.
+
+The picture can't drift from the sound. `build_live.cjs` prepares each table exactly as `render_tour.cjs` did for the audio and embeds that one array twice: the ridges are its frames at the source cycles' places, and the cursor line reads it at the wheel's position, two frames blended as the engine blends them. The wheel moves in the tour's own steps, a new value every 0.1 s. `render_live.mjs video` draws every frame at its own moment, n / 30 s, pipes them to ffmpeg and lays `tour.wav` under them unchanged.
+
+- `tour_live.html` — built, 2.5 MB, self-contained but for the design system's CSS and Three.js r128 (pinned). `?play=1` starts the sound (in OBS, tick *Control audio via OBS*), `?loop=1` loops, `?t=12.3` holds one moment, `?session=…` replaces the top-left eyebrow. A browser without `?play=1` shows a *Play the tour* button.
+- `tour_live.mp4` — 46 s, 1920 × 1080 at 30 fps, H.264 CRF 16 with the tour as AAC 320k. 43 MB, so it stays on this Mac.
+- `shot-live-*.png`, `tour-live-sheet.png` — four stills and eight frames from the video; `live_check.json` — what each still showed, and the click-to-play check.
+
+Rebuild: `node build_live.cjs`, then `node render_live.mjs stills` and `node render_live.mjs video` (about two minutes on the M1 Max).
 
 ## What it costs
 
@@ -51,6 +63,9 @@ The table makes no difference: every table is read the same way, two frames and 
 Each frame is one line, a draw call apiece, plus the cursor plane and the playing frame. Even at 256 frames a render takes a third of a 60 Hz frame. The readback that makes the timing honest also stalls the pipeline, so the medians cluster at 1–3 ms whatever the table. The test is whether the view stays under 16.7 ms, and every table does. Two runs of the 122-frame row gave 1.9 and 3.4 ms, so read the small differences as noise.
 
 ## Not measured
+
+- The public face in OBS itself. It is drawn and checked in Chrome; OBS's browser source is a different Chromium.
+- Whether the four tables' names and the notes read well at phone size, or on a stream at 720p.
 
 - The plugin's own window. Its landscape is drawn at 128 points a frame, a lighter load than this page's 1024, but nobody has timed it in a host.
 - Any machine but this one, and any phone.

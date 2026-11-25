@@ -149,7 +149,7 @@ What Wavetable Scanner's steward cycles taught the page, and the changes to the 
 ## From cycle 10 — 2026-11-03
 
 23. Time the plugin through the harness's plugin mode, but read the result as a ceiling: the harness pushes every parameter into the processor every block, which costs more than the synth itself does with one copy a note. *(offered by the steward, cycle 10)*
-24. **Proposed for canon** · 2026-11-03 · [[Wavetable Scanner]] · § Tiers, under 'Piece', before its earned-by list · canon change owed *(proposed by the steward, cycle 10)*
+24. **Proposed for canon** · 2026-11-03 · [[Wavetable Scanner]] · § Tiers, under 'Piece', before its earned-by list · superseded by item 26 *(proposed by the steward, cycle 10)*
     Why: two of the Piece tier's earned-by items now exist, measured; the page should say so
     Path: `Projects/Wavetable Scanner.md`
     > #### Piece round 1 — the demo and the cost (2026-11-04)
@@ -157,3 +157,15 @@ What Wavetable Scanner's steward cycles taught the page, and the changes to the 
     > `piece/tour.wav` is a 46-second demo of four tables (the classics, the cello, the organ chain and the FM chain), with the mod wheel scanning each one up and back. `piece/README.md` has the cost on an M1 Max. The plugin takes 3.5 % of a core or less for eight notes of seven copies each, and that is a ceiling from the harness. It starts up in 0.43 s. The browser engine needs 10 to 20 MB a table. The 3D view draws one line per frame, 260 draw calls at 256 frames, in 3.4 ms or less. The Loudon Live chrome is still to do, and nobody has heard the demo.
 
 - run · 2026-11-03 · cycle 10 · taught item 23, proposed item 24 for canon
+
+## From cycle 11 — 2026-11-25
+
+25. Never let CSS ease anything a held-time render depends on: a 550 ms opacity transition left the words half-faded in every still taken right after setting t, so each frame must set its own look. *(offered by the steward, cycle 11)*
+26. **Proposed for canon** · 2026-11-25 · [[Wavetable Scanner]] · § Tiers, under 'Piece', before its earned-by list · canon change owed *(proposed by the steward, cycle 11)*
+    Why: the Piece tier's third earned-by item now exists, so item 24's 'the chrome is still to do' is no longer true
+    Path: `Projects/Wavetable Scanner.md`
+    > #### Piece round 1 — the demo, the cost and its public face (2026-11-04 to 11-25)
+    >
+    > `piece/tour.wav` is a 46-second demo of four tables (the classics, the cello, the organ chain and the FM chain), with the mod wheel scanning each one up and back. `piece/README.md` has the cost on an M1 Max. The plugin takes 3.5 % of a core or less for eight notes of seven copies each, and that is a ceiling from the harness. It starts up in 0.43 s. The browser engine needs 10 to 20 MB a table. The 3D view draws one line per frame, 260 draw calls at 256 frames, in 3.4 ms or less. The demo's public face is `piece/tour_live.html`, in the Loud'n Live house style (CRT skin), and `piece/tour_live.mp4` renders it frame by frame with the tour under it. Its landscape and bright line read the same prepared table the sound was rendered from, so they can't drift. It also runs as an OBS browser source. Nobody has watched or heard it yet.
+
+- run · 2026-11-25 · cycle 11 · taught item 25, proposed item 26 for canon

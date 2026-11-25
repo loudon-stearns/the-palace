@@ -15,37 +15,38 @@ forward_vector: "I am Wavetable Scanner's scroll — the one page that always op
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-04T04:23:29.866Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-25T12:26:38.202Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-11-04 (today)
-- **Plan:** agreed 2026-11-04 (today) · 4 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-25 (today)
+- **Plan:** agreed 2026-11-04 (21 days ago) · 5 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-04 (today) — Nothing has been heard yet. Will you listen to the 46-second demo, or should I build on without your ears? (`wavetable-scanner-steward-023`)
-- **Last commit touching this project:** 2026-11-03 `d447beb6` — steward(Wavetable Scanner): cycle 9 — SPINNING UP. HOME: [Wavetable Scanner](obsidian://open?vault=The%20Pala…
+- **Last shipped:** 2026-11-25 (today) — The demo has its public face: a 46-second Loud'n Live video where the landscape shows each table and the bright line is the frame being played. (`wavetable-scanner-steward-025`)
+- **Last commit touching this project:** 2026-11-19 `5cfdd8d3` — handoff(Wavetable Scanner): Close the Wavetable Scanner's two level gaps (the Crossfade option, tables of 257 frames or more) and make its exports level-true
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 10 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-03 — cycle 10 · taught item 23, proposed item 24 for canon
+- **Runs:** 11 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-25 — cycle 11 · taught item 25, proposed item 26 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 11 — items 3, 5, 7, 11, 12, 14, 15, 18, 20, 22, 24; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 24, from cycle 10 — 2026-11-03 — [[Wavetable Scanner — tuning]]
+- **Proposed for canon:** 11 — items 3, 5, 7, 11, 12, 14, 15, 18, 20, 22, 26; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 26, from cycle 11 — 2026-11-25 — [[Wavetable Scanner — tuning]]
 
 ### Where this stands
 
-Wavetable Scanner draws a wavetable as a 3D landscape. It packs its own tables from a folder of single cycles, plays them as a browser synth, saves them for Serum, Vital, Surge and Ableton, and runs as a VST3/AU plugin with the landscape in the middle of its window. Every step of the plan before the finishing stage is built, apart from two things only you can do: hear it, and open it in Live. This cycle began that last stage, which asks for a demo of the scan, a measure of what each table costs to run and to draw, and Loudon Live chrome. The demo and the cost are done; the chrome isn't started.
+Wavetable Scanner draws a wavetable as a 3D landscape. It packs its own tables from a folder of single cycles, plays them as a browser synth, saves them for Serum, Vital, Surge and Ableton, and runs as a VST3/AU plugin with the landscape in the middle of its window. The last stage of the plan has three parts. Two were done on 4 November: a 46-second demo of four tables, and a measure of what each table costs to run and draw. You picked the third, the Loudon Live chrome, on 10 November so the demo would have a public face. This cycle built it: a page and a video in the Loud'n Live house style. The level fix you left on 19 November (the Crossfade option, tables of 257 or more frames, exports)…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard these: the demo, the exports in Serum, Vital, Surge or Live, and the plugin from a keyboard. _(in 10 notes, the latest cycle 10)_
+- **rough since cycle 1:** Nobody has heard these: the demo, the exports in Serum, Vital, Surge or Live, and the plugin from a keyboard. _(in 11 notes, the latest cycle 11)_
 - **rough since cycle 1:** Also not done: the Loudon Live chrome, any timing of the plugin's own window, the draw times in Firefox, WebKit and Safari.app. _(in 5 notes, the latest cycle 10)_
+- **rough since cycle 4:** One request on load comes back 'not found', which I didn't trace (probably the tab icon). _(in 2 notes, the latest cycle 11)_
 - **rough since cycle 5:** And the study page cuts a single table file of more than 256 frames to its first 256, where the exports and the plugin thin it evenly. _(in 2 notes, the latest cycle 10)_
 
 ### Open asks
 
-- `wavetable-scanner-steward-023` — directional_decision · posted 2026-11-04 · options: LISTENED · GROWL · CHROME · LIVE-SESSION
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -53,12 +54,14 @@ _None._
 
 ### Decided
 
+- `wavetable-scanner-steward-023` — directional_decision → GRANTED — option_id=CHROME (2026-11-10)
 - `wavetable-scanner-steward-014` — the scanner's plan, made official, with your notes folded in → GRANTED — option_id=adopt (2026-11-04)
 - `wavetable-scanner-steward-009` — the scanner's plan, with your synth, plugin and preset-library steps → GRANTED — (no option_id); notes: "I am suggesting that you work with synth templates, as there will surely be wavetable presets there so your oscillator will be useful and we can use much of the same synthesizer code. I am also interested for your 3D view here to show up at the center of a custom VST! I think a better/more refined smoothing between waveforms algo would be good, the "blur" I can't really hear. Your plan is a good one." (2026-11-04)
 - `wavetable-scanner-steward-002` — a first plan for the scanner → GRANTED — (no option_id); notes: "This is a good plan, but before step 4 add in an online MIDI synthesizer and build a synthesizer using the VST template, and make sure the work we do here can also be plugged into the Preset library project currently in progress. " (2026-11-04)
 
 ### Runs
 
+- 2026-11-25 — cycle 11 · taught item 25, proposed item 26 for canon
 - 2026-11-03 — cycle 10 · taught item 23, proposed item 24 for canon
 - 2026-11-03 — cycle 9 · taught item 21, proposed item 22 for canon
 - 2026-11-03 — cycle 8 · taught item 19, proposed item 20 for canon
@@ -66,8 +69,7 @@ _None._
 - 2026-11-03 — cycle 6 · taught item 13, proposed items 14, 15 for canon
 - 2026-11-03 — cycle 5 · taught item 10, proposed items 11, 12 for canon
 - 2026-11-03 — cycle 4 · taught item 8, proposed item 9 for canon
-- 2026-11-03 — cycle 3 · taught item 6, proposed item 7 for canon
-- _…and 2 more in the trail below._
+- _…and 3 more in the trail below._
 
 ### Owed
 
@@ -87,7 +89,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **18.** 2026-11-03 · [[VST Template]] · Processor::handleMidi, after the note branches — every instrument made from the template drops the mod wheel, pitch bend and sustain; the Wavetable Scanner plugin needs CC1 on Position, and the fix belongs in the shared machinery, not one plugin
 - **20.** 2026-11-03 · [[Wavetable Scanner]] · § Tiers, a new subsection after 'Study round 3 — the plugin' — the export step of the plan is built and checked; the page should say the scanner's tables now reach Serum, Vital, Surge and Live
 - **22.** 2026-11-03 · [[Wavetable Scanner]] · § Tiers, a new subsection after 'Study round 2 — the synth' — the plugin now loads your own tables, so the earlier proposal's 'loading your own table is still to come' is no longer true
-- **24.** 2026-11-03 · [[Wavetable Scanner]] · § Tiers, under 'Piece', before its earned-by list — two of the Piece tier's earned-by items now exist, measured; the page should say so
+- **26.** 2026-11-25 · [[Wavetable Scanner]] · § Tiers, under 'Piece', before its earned-by list — the Piece tier's third earned-by item now exists, so item 24's 'the chrome is still to do' is no longer true
 
 <!-- scroll:now:end -->
 
@@ -115,6 +117,49 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="wavetable-scanner-steward-025" -->
+### 2026-11-25 — cycle 11 — The demo has its public face: a 46-second Loud'n Live video where the landscape shows each table and the bright line is the frame being played.
+> shipped · page and video in sync by construction · steward leans the level baton next
+
+**What it is.** [tour_live.html](Projects/Wavetable Scanner/piece/tour_live.html) is a 1920 × 1080 stage in the CRT skin. The `LOUD’N LIVE` wordmark and a slowly turning Lissajous sigil sit top right. The table's name sits lower left, with the notes held and how many copies each. The mod wheel's position and the frame it reads sit lower right. Behind them is the landscape. Its ridges are the table, and the bright line in the cut is the frame the synth was reading at that moment. [tour_live.mp4](open:Projects/Wavetable Scanner/piece/tour_live.mp4) is the same page rendered frame by frame with `tour.wav` under it.
+
+**Why the picture can't drift from the sound.** `build_live.cjs` prepares each table exactly as `render_tour.cjs` did for the audio: frames lined up, the in-between frames built from the spectrum, loudness matched. It embeds that one array twice. The ridges are its frames where the source cycles sit, and the cursor line reads it at the wheel's position, blending two frames the way the engine does. The wheel moves in the tour's own steps, a new value every 0.1 s. The video draws each frame at its own moment, frame number ÷ 30 seconds, so render speed can't shift it. The table changes land on 11.5 s and 34.5 s, where the tour's sections change.
+
+**For OBS.** `?play=1` starts the sound (tick *Control audio via OBS*), `?loop=1` loops and `?session=…` replaces the top-left line. In a browser without `?play=1`, a *Play the tour* button appears. Clicking it started the clock in the check.
+
+**Passed over.** Restyling the study and synth pages: they still wear the old `LOUDON / LIVE` wordmark and the retired 'Autodidact Polymaths' footer. The design system says shipped pages keep their old footer, and those pages are the tools themselves, which by its own table belong to the Drafting Table dress. I also passed over an OBS card with a static generator. The moving landscape says more than a stock graphic would.
+
+**Artifacts:**
+- [start here: the 46-second tour with its picture, 1920 × 1080, sound under it (stays on this Mac).](Projects/Wavetable Scanner/piece/tour_live.mp4)
+- [the page itself: click Play, or add ?play=1 in OBS.](Projects/Wavetable Scanner/piece/tour_live.html)
+- [the FM chain at wheel 0.65: frame 314 of 485, five notes, seven copies.](Projects/Wavetable Scanner/piece/shot-live-fm.png)
+- [the organ family chain at wheel 0.73.](Projects/Wavetable Scanner/piece/shot-live-organ.png)
+- [the cello at wheel 0.85.](Projects/Wavetable Scanner/piece/shot-live-cello.png)
+- [the five classics at wheel 0.32, between triangle and saw.](Projects/Wavetable Scanner/piece/shot-live-classics.png)
+- [the page at 1280 × 720 after Play was clicked.](Projects/Wavetable Scanner/piece/shot-live-1280-playing.png)
+- [eight frames from the video, including both table changes fading in.](Projects/Wavetable Scanner/piece/tour-live-sheet.png)
+- [the page before its data goes in.](Projects/Wavetable Scanner/piece/tour_live.src.html)
+- [prepares the four tables as the tour did and fills the page.](Projects/Wavetable Scanner/piece/build_live.cjs)
+- [stills, the click-to-play check, and the frame-by-frame video render.](Projects/Wavetable Scanner/piece/render_live.mjs)
+- [what each still showed, and that Play starts the clock.](Projects/Wavetable Scanner/piece/live_check.json)
+- [the Piece folder, now with the public face and how to rebuild it.](Projects/Wavetable Scanner/piece/README.md)
+
+_Changed in the workshop:_ README — the finishing stage's third part now exists: what the public face is, why it can't drift from the sound, how to rebuild it, and what wasn't checked
+_Proposed for canon:_ Wavetable Scanner (§ Tiers, under 'Piece', before its earned-by list) — the Piece tier's third earned-by item now exists, so item 24's 'the chrome is still to do' is no longer true; owed in the tuning ledger until Loudon's review; it replaces item 24
+
+_Left rough:_ Nobody has heard these: the demo, the exports in Serum, Vital, Surge or Live, and the plugin from a keyboard. Nobody has watched the video either, and it hasn't run inside OBS, only in Chrome. One request on load comes back 'not found', which I didn't trace (probably the tab icon).
+
+_Next moves named:_ Next cycle: the level baton from 19 November. Give the Crossfade option the exact gain, decide the case of 257 or more frames, and make the exports default to the spectral morph, measuring before and after. · Whenever you have a minute and speakers: watch tour_live.mp4. It's the first thing in this project made to be seen by someone else.
+<sub>`wavetable-scanner-steward-025` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-797189ef83" -->
+### 2026-11-25 — cycle 11
+
+taught item 25, proposed item 26 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="wavetable-scanner-steward-023" -->
 ### 2026-11-04 — cycle 10 — Nothing has been heard yet. Will you listen to the 46-second demo, or should I build on without your ears?
 > still working · demo and cost measured · steward leans growl card next

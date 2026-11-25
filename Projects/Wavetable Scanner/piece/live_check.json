@@ -1,0 +1,37 @@
+{
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "moments": [
+  {
+   "count": "Table 01 / 04",
+   "name": "Five classics",
+   "plays": "A2 · E3 · A3 · C♯4 · five copies a note",
+   "wheel": "0.32",
+   "frame": "frame 85 of 261"
+  },
+  {
+   "count": "Table 02 / 04",
+   "name": "Cello",
+   "plays": "C2 · G2 · E3 · three copies a note",
+   "wheel": "0.85",
+   "frame": "frame 430 of 505"
+  },
+  {
+   "count": "Table 03 / 04",
+   "name": "Organ",
+   "plays": "E4 · G4 · B4 · two copies a note",
+   "wheel": "0.73",
+   "frame": "frame 337 of 460"
+  },
+  {
+   "count": "Table 04 / 04",
+   "name": "FM",
+   "plays": "A1 · A2 · E3 · A3 · E4 · seven copies a note",
+   "wheel": "0.65",
+   "frame": "frame 314 of 485"
+  }
+ ],
+ "gate_shown_without_play": true,
+ "clock_after_click_s": 1.43
+}
