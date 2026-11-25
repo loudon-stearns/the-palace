@@ -169,3 +169,19 @@ What Wavetable Scanner's steward cycles taught the page, and the changes to the 
     > `piece/tour.wav` is a 46-second demo of four tables (the classics, the cello, the organ chain and the FM chain), with the mod wheel scanning each one up and back. `piece/README.md` has the cost on an M1 Max. The plugin takes 3.5 % of a core or less for eight notes of seven copies each, and that is a ceiling from the harness. It starts up in 0.43 s. The browser engine needs 10 to 20 MB a table. The 3D view draws one line per frame, 260 draw calls at 256 frames, in 3.4 ms or less. The demo's public face is `piece/tour_live.html`, in the Loud'n Live house style (CRT skin), and `piece/tour_live.mp4` renders it frame by frame with the tour under it. Its landscape and bright line read the same prepared table the sound was rendered from, so they can't drift. It also runs as an OBS browser source. Nobody has watched or heard it yet.
 
 - run · 2026-11-25 · cycle 11 · taught item 25, proposed item 26 for canon
+
+## From cycle 12 — 2026-11-25
+
+27. Measure a fix to blend level on the engine's frames held still between two neighbours, not on a rendered sweep. A sweep's level wobble is mostly frames that really are louder or quieter than their neighbours, so an exact fix barely shows there (0.63 to 0.49 dB). *(offered by the steward, cycle 12)*
+28. **Proposed for canon** · 2026-11-25 · [[Wavetable Scanner]] · § Tiers, a new subsection after 'Study round 4 — out to the synths' · canon change owed *(proposed by the steward, cycle 12)*
+    Why: the baton's move landed; the page should say the blend now holds its level on every path, and where it still can't (a host's crossfade)
+    Path: `Projects/Wavetable Scanner.md`
+    > #### Study round 5 — level through the blend (2026-11-25)
+    >
+    > The engine (`synth/wt-synth.js`, ported into `plugin/src/Algorithm.h`) multiplies each blend between two frames by the gain that keeps their power on the straight line between them, `g(t) = √(((1−t)·Pa + t·Pb) / ((1−t)²·Pa + 2t(1−t)·C + t²·Pb))`. It is worked out per band-limited level when a table loads. The Crossfade option (−2.19 dB worst on the FM chain) and tables of 257 frames or more (−2.64 dB on 276), where the morph has no room for in-betweens, now hold their level to 0.00 dB. The study page's player carries the same gain and thins long tables evenly. Its exports pack with the locked morph, so a host's plain crossfade dips 0.57 dB at 256 frames instead of 2.19. Level here is power, not loudness. It does not cure a crossfade's thinner middle; only the Spectral morph does. Measured in `level/`. Nobody has heard it yet.
+29. **Proposed for canon** · 2026-11-25 · [[Wavetable Scanner]] · § Active Baton — remove the section, once the level baton is closed · canon change owed *(proposed by the steward, cycle 12)*
+    Why: the level baton's move landed this cycle; the pointer should come out when the baton is closed and its file deleted
+    Path: `Projects/Wavetable Scanner.md`
+    > (remove the '## Active Baton' heading and its one line)
+
+- run · 2026-11-25 · cycle 12 · taught item 27, proposed items 28, 29 for canon

@@ -120,12 +120,15 @@ async function handleFiles(fileList){
     try {
       const r = WTFormats.readTable(recs[0].buffer);
       if (r){
-        const F = Math.min(256, r.frames);
-        const names = Array.from({ length: F }, (_, i) => `frame${(i + 1).toString().padStart(2, '0')}`);
+        // Up to 512 frames, the spectral morph's own size; a longer table is thinned
+        // evenly, ends kept, as the exports and the plugin thin it.
+        const keep = WTFormats.thinIndex(r.frames, 512), F = keep.length, samples = new Float32Array(F * FRAME_LEN);
+        keep.forEach((k, i) => samples.set(r.samples.subarray(k * FRAME_LEN, (k + 1) * FRAME_LEN), i * FRAME_LEN));
+        const names = keep.map(k => `frame${(k + 1).toString().padStart(2, '0')}`);
         tableData.push({ label: `Table — ${recs[0].name}`, frames: F, frameNames: names,
-          samples: r.samples.slice(0, F * FRAME_LEN), data: null, order: 'as-authored', fileName: recs[0].name });
+          samples, data: null, order: 'as-authored', fileName: recs[0].name });
         fillTableSelect(); selectTable(tableData.length - 1);
-        $('vFile').textContent = `${recs[0].name} — read as a ${F}-frame table (${r.source}${r.frames > F ? `, first ${F} of ${r.frames}` : ''})`;
+        $('vFile').textContent = `${recs[0].name} — read as a ${F}-frame table (${r.source}${r.frames > F ? `, ${F} of ${r.frames} kept, evenly` : ''})`;
         return;
       }
     } catch (e) { $('vFile').textContent = `${recs[0].name} — ${e.message}`; return; }
@@ -137,7 +140,7 @@ async function handleFiles(fileList){
 function repack(){
   if (!packState.files) return;
   let t;
-  try { t = WTPacker.packCycles(packState.files, { frameLen: FRAME_LEN, order: packState.order, smooth: packState.smooth }); }
+  try { t = WTPacker.packCycles(packState.files, { frameLen: FRAME_LEN, order: packState.order, smooth: packState.smooth, morph: 'locked' }); }
   catch (e){ $('vFile').textContent = `— ${e.message}`; return; }
   const entry = { label: `Packed — ${packState.folder}, ${ORDER_WORDS[t.order]}${t.smooth ? `, blurred ${t.smooth}` : ''}`,
     frames: t.frames, frameNames: t.frameNames, centroids: t.centroids, order: t.order, families: t.families,
@@ -269,6 +272,29 @@ function initCursorDrag(){
 
 function onResize(){""")
 rep("Play a note and scan the cursor across the ridges", "Play a note and drag the glowing cursor across the ridges")
+
+# Level through the blend (2026-11-25): the player's crossfade holds each pair's power on
+# the straight line between its ends — the synth engine's gain (synth/wt-synth.js setTable).
+rep("      if (d.type === 'load')   { this.table = new Float32Array(d.buf); this.frames = d.frames; }",
+"""      if (d.type === 'load')   { this.table = new Float32Array(d.buf); this.frames = d.frames; this.power(); }""")
+rep("  process(_inputs, outputs){",
+"""  // each frame's power and each pair's product, so the crossfade can hold its level
+  power(){
+    const F = this.frames, L = this.FRAME, t = this.table; this.pw = new Float64Array(F); this.cr = new Float64Array(F);
+    for (let f = 0; f < F; f++){ const a = f * L, b = f + 1 < F ? a + L : a; let p = 0, c = 0;
+      for (let i = 0; i < L; i++){ p += t[a + i] * t[a + i]; c += t[a + i] * t[b + i]; }
+      this.pw[f] = p / L; this.cr[f] = c / L; }
+  }
+  // √(((1−t)·Pa + t·Pb) / power of the mix), at most ×4
+  pairGain(f, t){
+    if (f + 1 >= this.frames || t <= 0) return 1;
+    const pa = this.pw[f], pb = this.pw[f + 1], c = this.cr[f];
+    const q = (1 - t) * (1 - t) * pa + 2 * t * (1 - t) * c + t * t * pb, lin = pa + (pb - pa) * t;
+    return q > lin * 0.0625 ? Math.sqrt(lin / q) : lin > 0 ? 4 : 1;
+  }
+  process(_inputs, outputs){""")
+rep("    const gainSlew = 0.0015;", "    const pg = this.pairGain(f0, fFr);\n    const gainSlew = 0.0015;")
+rep("      const v = (a + fFr * (b - a)) * this.gain * this.gate;", "      const v = (a + fFr * (b - a)) * pg * this.gain * this.gate;")
 
 (BUNDLE / "wavetable_scanner_study.html").write_text(src)
 print("wrote", BUNDLE / "wavetable_scanner_study.html", len(src), "bytes")

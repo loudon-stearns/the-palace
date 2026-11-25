@@ -1,7 +1,7 @@
 // Drives the study page's export buttons in Chrome, Firefox and WebKit: pack the
 // 122 AKWF_fmsynth files, click Serum / Vital, Surge .wt and Ableton, compare each
 // download with the node export of the same pack (formats_check.cjs), then drop
-// the Serum and Surge files back on the page and check they read as 122 frames.
+// the Serum and Surge files back on the page and check they read back whole (256 and 485 frames since the locked morph, 2026-11-25).
 // usage: node formats_browser_check.mjs   (after node formats_check.cjs)
 import { chromium, firefox, webkit } from '../../../_ops/stigmergy/app/node_modules/playwright/index.mjs';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';

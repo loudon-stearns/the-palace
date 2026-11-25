@@ -3,18 +3,18 @@
   "errors": [],
   "sampleRate": 44100,
   "silence_rms": 0,
-  "page_key_rms": 0.2054,
+  "page_key_rms": 0.2052,
   "computer_keys_sounding": [
    60,
    64,
    67
   ],
-  "computer_keys_rms": 0.3265,
+  "computer_keys_rms": 0.3254,
   "pos_wheel_0": 0,
   "pos_wheel_127": 1,
   "pos_wheel_64": 0.504,
   "cc74_cutoff_hz": 176,
-  "midi_rms": 0.0606,
+  "midi_rms": 0.0618,
   "after_release_sounding": 0,
   "fm_table_rms": 0.1034,
   "morph": {
@@ -23,13 +23,13 @@
     "stride": 4,
     "morph": "locked",
     "hud": "position 0.504 · frame 62 (61.98/122 · spectral)",
-    "rms": 0.0797
+    "rms": 0.0802
    },
    "crossfade": {
     "frames": 122,
     "stride": 1,
     "morph": "crossfade",
-    "rms": 0.0806,
+    "rms": 0.0805,
     "hud": "position 0.504 · frame 62 (62/122)"
    },
    "switch_back_ms": 176,
@@ -46,7 +46,7 @@
     "want_table": "cello",
     "patch_matches": true,
     "frames": 505,
-    "rms": 0.0832
+    "rms": 0.0828
    },
    "wavetable-position-sweep": {
     "id": "wavetable-position-sweep",
@@ -54,7 +54,7 @@
     "want_table": "sweep4",
     "patch_matches": true,
     "frames": 196,
-    "rms": 0.1233
+    "rms": 0.1223
    },
    "wavetable-chip": {
     "id": "wavetable-chip",
@@ -70,11 +70,11 @@
     "want_table": "fm",
     "patch_matches": true,
     "frames": 485,
-    "rms": 0.1526
+    "rms": 0.071
    }
   },
   "packed_label": "Packed — 40 cycles, family chain",
-  "packed_rms": 0.0226
+  "packed_rms": 0.0165
  },
  "firefox": {
   "errors": [],
@@ -91,22 +91,22 @@
   "pos_wheel_127": 1,
   "pos_wheel_64": 0.504,
   "cc74_cutoff_hz": 176,
-  "midi_rms": 0.0618,
+  "midi_rms": 0.0606,
   "after_release_sounding": 0,
-  "fm_table_rms": 0.1032,
+  "fm_table_rms": 0.1028,
   "morph": {
    "spectral": {
     "frames": 485,
     "stride": 4,
     "morph": "locked",
     "hud": "position 0.504 · frame 62 (61.98/122 · spectral)",
-    "rms": 0.0807
+    "rms": 0.0803
    },
    "crossfade": {
     "frames": 122,
     "stride": 1,
     "morph": "crossfade",
-    "rms": 0.0804,
+    "rms": 0.08,
     "hud": "position 0.504 · frame 62 (62/122)"
    },
    "switch_back_ms": 199,
@@ -123,7 +123,7 @@
     "want_table": "cello",
     "patch_matches": true,
     "frames": 505,
-    "rms": 0.0831
+    "rms": 0.0833
    },
    "wavetable-position-sweep": {
     "id": "wavetable-position-sweep",
@@ -131,7 +131,7 @@
     "want_table": "sweep4",
     "patch_matches": true,
     "frames": 196,
-    "rms": 0.1238
+    "rms": 0.1234
    },
    "wavetable-chip": {
     "id": "wavetable-chip",
@@ -147,46 +147,46 @@
     "want_table": "fm",
     "patch_matches": true,
     "frames": 485,
-    "rms": 0.1455
+    "rms": 0.1529
    }
   },
   "packed_label": "Packed — 40 cycles, family chain",
-  "packed_rms": 0.0256
+  "packed_rms": 0.0221
  },
  "webkit": {
   "errors": [],
   "sampleRate": 44100,
   "silence_rms": 0,
-  "page_key_rms": 0.2033,
+  "page_key_rms": 0.204,
   "computer_keys_sounding": [
    60,
    64,
    67
   ],
-  "computer_keys_rms": 0.329,
+  "computer_keys_rms": 0.3418,
   "pos_wheel_0": 0,
   "pos_wheel_127": 1,
   "pos_wheel_64": 0.504,
   "cc74_cutoff_hz": 176,
-  "midi_rms": 0.0619,
+  "midi_rms": 0.0607,
   "after_release_sounding": 0,
-  "fm_table_rms": 0.1034,
+  "fm_table_rms": 0.1028,
   "morph": {
    "spectral": {
     "frames": 485,
     "stride": 4,
     "morph": "locked",
     "hud": "position 0.504 · frame 62 (61.98/122 · spectral)",
-    "rms": 0.0798
+    "rms": 0.0801
    },
    "crossfade": {
     "frames": 122,
     "stride": 1,
     "morph": "crossfade",
-    "rms": 0.0799,
+    "rms": 0.0802,
     "hud": "position 0.504 · frame 62 (62/122)"
    },
-   "switch_back_ms": 156,
+   "switch_back_ms": 152,
    "back": {
     "frames": 485,
     "stride": 4,
@@ -200,7 +200,7 @@
     "want_table": "cello",
     "patch_matches": true,
     "frames": 505,
-    "rms": 0.083
+    "rms": 0.0819
    },
    "wavetable-position-sweep": {
     "id": "wavetable-position-sweep",
@@ -208,7 +208,7 @@
     "want_table": "sweep4",
     "patch_matches": true,
     "frames": 196,
-    "rms": 0.12
+    "rms": 0.1198
    },
    "wavetable-chip": {
     "id": "wavetable-chip",
@@ -216,7 +216,7 @@
     "want_table": "chip",
     "patch_matches": true,
     "frames": 66,
-    "rms": 0.2043
+    "rms": 0.204
    },
    "evolving-pad": {
     "id": "evolving-pad",
@@ -224,10 +224,10 @@
     "want_table": "fm",
     "patch_matches": true,
     "frames": 485,
-    "rms": 0.0595
+    "rms": 0.0635
    }
   },
   "packed_label": "Packed — 40 cycles, family chain",
-  "packed_rms": 0.0148
+  "packed_rms": 0.029
  }
 }

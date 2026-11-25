@@ -16,16 +16,16 @@
    "pass": true,
    "what": "AKWF_fmsynth → Serum / Vital → back",
    "file": "akwf_fmsynth_family_chain_serum.wav",
-   "frames": 122,
-   "thinned": 0,
+   "frames": 256,
+   "thinned": 229,
    "frame": 2048,
-   "error_dB": -177.9
+   "error_dB": -177.3
   },
   {
    "pass": true,
    "what": "AKWF_fmsynth → Surge XT → back",
    "file": "akwf_fmsynth_family_chain.wt",
-   "frames": 122,
+   "frames": 485,
    "thinned": 0,
    "frame": 1024,
    "error_dB": -300
@@ -34,25 +34,25 @@
    "pass": true,
    "what": "AKWF_fmsynth → Ableton → back",
    "file": "akwf_fmsynth_family_chain_ableton.wav",
-   "frames": 122,
-   "thinned": 0,
+   "frames": 256,
+   "thinned": 229,
    "frame": 1024,
-   "error_dB": -88.9
+   "error_dB": -85.9
   },
   {
    "pass": true,
    "what": "AKWF_eorgan → Serum / Vital → back",
    "file": "akwf_eorgan_family_chain_serum.wav",
-   "frames": 154,
-   "thinned": 0,
+   "frames": 256,
+   "thinned": 204,
    "frame": 2048,
-   "error_dB": -181.7
+   "error_dB": -180.2
   },
   {
    "pass": true,
    "what": "AKWF_eorgan → Surge XT → back",
    "file": "akwf_eorgan_family_chain.wt",
-   "frames": 154,
+   "frames": 460,
    "thinned": 0,
    "frame": 1024,
    "error_dB": -300
@@ -61,10 +61,10 @@
    "pass": true,
    "what": "AKWF_eorgan → Ableton → back",
    "file": "akwf_eorgan_family_chain_ableton.wav",
-   "frames": 154,
-   "thinned": 0,
+   "frames": 256,
+   "thinned": 204,
    "frame": 1024,
-   "error_dB": -89
+   "error_dB": -88.1
   },
   {
    "pass": true,

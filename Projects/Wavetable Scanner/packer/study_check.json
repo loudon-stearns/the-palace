@@ -1,14 +1,14 @@
 {
  "chrome": {
-  "version": "156.0.8078.80",
+  "version": "158.0.8127.37",
   "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
   "audio": {
    "state": "running",
    "worklet": true,
    "rate": 44100
   },
-  "pack_ms_wall": 256,
-  "packed": "122 files — 122 cycles packed · 3 families: warm-full 62, bright-full 44, glassy-full 16",
+  "pack_ms_wall": 329,
+  "packed": "122 files — 485 cycles packed · 3 families: warm-full 246, bright-full 176, glassy-full 63",
   "export_matches_node": true,
   "hover_cursor": "grab",
   "pos_after_drag_to_0.8": 0.8,
@@ -29,8 +29,8 @@
    "worklet": true,
    "rate": 44100
   },
-  "pack_ms_wall": 234,
-  "packed": "122 files — 122 cycles packed · 3 families: warm-full 62, bright-full 44, glassy-full 16",
+  "pack_ms_wall": 277,
+  "packed": "122 files — 485 cycles packed · 3 families: warm-full 246, bright-full 176, glassy-full 63",
   "export_matches_node": true,
   "hover_cursor": "grab",
   "pos_after_drag_to_0.8": 0.802,
@@ -51,8 +51,8 @@
    "worklet": true,
    "rate": 44100
   },
-  "pack_ms_wall": 248,
-  "packed": "122 files — 122 cycles packed · 3 families: warm-full 62, bright-full 44, glassy-full 16",
+  "pack_ms_wall": 297,
+  "packed": "122 files — 485 cycles packed · 3 families: warm-full 246, bright-full 176, glassy-full 63",
   "export_matches_node": true,
   "hover_cursor": "grab",
   "pos_after_drag_to_0.8": 0.801,
@@ -61,7 +61,7 @@
   "camera_still_during_drag": true,
   "orbit_moves_camera": true,
   "orbit_leaves_position": true,
-  "pos_after_drag_from_new_angle_to_0_9": 0.892,
+  "pos_after_drag_from_new_angle_to_0_9": 0.895,
   "drop_walker_files": 254,
   "page_errors": []
  }

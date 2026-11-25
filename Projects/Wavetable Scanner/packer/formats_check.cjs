@@ -22,7 +22,7 @@ const AK = path.join(os.homedir(), 'Desktop/AKWF');
 for (const folder of ['AKWF_fmsynth', 'AKWF_eorgan']) {
   const dir = path.join(AK, folder);
   const files = fs.readdirSync(dir).filter(n => /\.wav$/i.test(n)).map(n => ({ name: n, buffer: ab(fs.readFileSync(path.join(dir, n))) }));
-  const t = P.packCycles(files, { order: 'chain' });
+  const t = P.packCycles(files, { order: 'chain', morph: 'locked' });   // as the study page packs (2026-11-25)
   const stem = folder.toLowerCase() + '_family_chain';
   for (const kind of ['serum', 'surge', 'ableton']) {
     const x = W.exportTable(t.samples, kind, stem);

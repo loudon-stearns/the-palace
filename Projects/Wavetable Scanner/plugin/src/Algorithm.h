@@ -217,7 +217,24 @@ namespace algo
         return out;
     }
 
-    struct WTable { std::vector<float> mips; int frames = 0; };
+    // wt-synth.js setTable: each frame's power and each pair's product, per level, so the
+    // blend can hold its level (see read). Power, not loudness as the ear weighs it.
+    struct WTable { std::vector<float> mips; int frames = 0; std::vector<double> pw, cr; };
+
+    inline WTable withPower (std::vector<float> mips, int frames)
+    {
+        WTable t { std::move (mips), frames, std::vector<double> ((size_t) kLevels * frames), std::vector<double> ((size_t) kLevels * frames) };
+        const float* m = t.mips.data();
+        for (int L = 0; L < kLevels; L++)
+            for (int f = 0; f < frames; f++)
+            {
+                const size_t a = ((size_t) L * frames + f) * kFrame, b = f + 1 < frames ? a + kFrame : a;
+                double p = 0, c = 0;
+                for (int i = 0; i < kFrame; i++) { p += (double) m[a + i] * m[a + i]; c += (double) m[a + i] * m[b + i]; }
+                t.pw[(size_t) L * frames + f] = p / kFrame; t.cr[(size_t) L * frames + f] = c / kFrame;
+            }
+        return t;
+    }
 
     // synth/page.html morphed(): remove each frame's DC, align, morph to ≤ 512 frames,
     // then match the raw table's loudness (not its peak)
@@ -241,7 +258,7 @@ namespace algo
         double e0 = 0; for (int i = 0; i < F * L; i++) e0 += (double) raw.data[i] * raw.data[i];
         e0 /= (double) (F * L);
         if (e > 0) { const double k = std::sqrt (e0 / e); for (auto& v : samples) v = (float) (v * k); }
-        return { buildMips (samples, (int) out.size()), (int) out.size() };
+        return withPower (buildMips (samples, (int) out.size()), (int) out.size());
     }
 
     inline const std::array<WTable, wtdata::kNumTables>& tables()
@@ -416,8 +433,17 @@ namespace algo
                          a1 = ((size_t) L1 * F + fa) * kFrame, b1 = ((size_t) L1 * F + fb) * kFrame;
             const double s0a = m[a0 + i0] + ((double) m[a0 + i1] - m[a0 + i0]) * xf, s0b = m[b0 + i0] + ((double) m[b0 + i1] - m[b0 + i0]) * xf;
             const double s1a = m[a1 + i0] + ((double) m[a1 + i1] - m[a1 + i0]) * xf, s1b = m[b1 + i0] + ((double) m[b1 + i1] - m[b1 + i0]) * xf;
-            const double s0 = s0a + (s0b - s0a) * ff, s1 = s1a + (s1b - s1a) * ff;
+            const double s0 = (s0a + (s0b - s0a) * ff) * gain (L0, fa, ff), s1 = (s1a + (s1b - s1a) * ff) * gain (L1, fa, ff);
             return s0 + (s1 - s0) * w;
+        }
+
+        // wt-synth.js gain: hold the pair's power on the straight line between its ends, at most ×4
+        double gain (int L, int f, double t) const
+        {
+            const int F = tab->frames; if (f + 1 >= F || t <= 0) return 1;
+            const size_t j = (size_t) L * F + f; const double pa = tab->pw[j], pb = tab->pw[j + 1], c = tab->cr[j];
+            const double q = (1 - t) * (1 - t) * pa + 2 * t * (1 - t) * c + t * t * pb, lin = pa + (pb - pa) * t;
+            return q > lin * 0.0625 ? std::sqrt (lin / q) : lin > 0 ? 4 : 1;
         }
 
         static double svf (double* st, double x, double a1, double a2, double a3)

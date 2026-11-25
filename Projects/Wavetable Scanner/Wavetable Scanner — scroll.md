@@ -15,31 +15,31 @@ forward_vector: "I am Wavetable Scanner's scroll — the one page that always op
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-25T12:26:38.202Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-25T12:35:30.670Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-25 (today)
-- **Plan:** agreed 2026-11-04 (21 days ago) · 5 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-25 (today)
+- **Plan:** agreed 2026-11-04 (21 days ago) · 6 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-25 (today) — The demo has its public face: a 46-second Loud'n Live video where the landscape shows each table and the bright line is the frame being played. (`wavetable-scanner-steward-025`)
-- **Last commit touching this project:** 2026-11-19 `5cfdd8d3` — handoff(Wavetable Scanner): Close the Wavetable Scanner's two level gaps (the Crossfade option, tables of 257 frames or more) and make its exports level-true
+- **Last shipped:** 2026-11-25 (today) — The Crossfade option and tables of 257+ frames now hold their level exactly, in the browser synth, the study page and the plugin. (`wavetable-scanner-steward-027`)
+- **Last commit touching this project:** 2026-11-25 `d1a7909d` — steward(Wavetable Scanner): cycle 11 — SPINNING UP. HOME: [Wavetable Scanner](?deck=STATE&entry=Projects/Wavet…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 11 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-25 — cycle 11 · taught item 25, proposed item 26 for canon
+- **Runs:** 12 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-25 — cycle 12 · taught item 27, proposed items 28, 29 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 11 — items 3, 5, 7, 11, 12, 14, 15, 18, 20, 22, 26; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 26, from cycle 11 — 2026-11-25 — [[Wavetable Scanner — tuning]]
+- **Proposed for canon:** 13 — items 3, 5, 7, 11, 12, 14, 15, 18, 20, 22, 26, 28, 29; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 29, from cycle 12 — 2026-11-25 — [[Wavetable Scanner — tuning]]
 
 ### Where this stands
 
-Wavetable Scanner draws a wavetable as a 3D landscape. It packs its own tables from a folder of single cycles, plays them as a browser synth, saves them for Serum, Vital, Surge and Ableton, and runs as a VST3/AU plugin with the landscape in the middle of its window. The last stage of the plan has three parts. Two were done on 4 November: a 46-second demo of four tables, and a measure of what each table costs to run and draw. You picked the third, the Loudon Live chrome, on 10 November so the demo would have a public face. This cycle built it: a page and a video in the Loud'n Live house style. The level fix you left on 19 November (the Crossfade option, tables of 257 or more frames, exports)…
+Wavetable Scanner draws a wavetable as a 3D landscape. It packs its own tables from a folder of single cycles, plays them as a browser synth, saves them for Serum, Vital, Surge and Ableton, and runs as a VST3/AU plugin with the landscape in its window. On 19 November you heard 'level through the blend' and left a baton: two paths in this project still lost level when they blended frames. The first was the synth's Crossfade option. The second was any table of 257 frames or more, where the spectral morph has no room for in-between frames. The exports were a third gap. This cycle closed all three. The engine now multiplies each blend by the exact gain that keeps a pair's power on the straight…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard these: the demo, the exports in Serum, Vital, Surge or Live, and the plugin from a keyboard. _(in 11 notes, the latest cycle 11)_
+- **rough since cycle 1:** Nobody has heard these: the demo, the exports in Serum, Vital, Surge or Live, and the plugin from a keyboard. _(in 12 notes, the latest cycle 12)_
 - **rough since cycle 1:** Also not done: the Loudon Live chrome, any timing of the plugin's own window, the draw times in Firefox, WebKit and Safari.app. _(in 5 notes, the latest cycle 10)_
 - **rough since cycle 4:** One request on load comes back 'not found', which I didn't trace (probably the tab icon). _(in 2 notes, the latest cycle 11)_
 - **rough since cycle 5:** And the study page cuts a single table file of more than 256 frames to its first 256, where the exports and the plugin thin it evenly. _(in 2 notes, the latest cycle 10)_
@@ -61,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-11-25 — cycle 12 · taught item 27, proposed items 28, 29 for canon
 - 2026-11-25 — cycle 11 · taught item 25, proposed item 26 for canon
 - 2026-11-03 — cycle 10 · taught item 23, proposed item 24 for canon
 - 2026-11-03 — cycle 9 · taught item 21, proposed item 22 for canon
@@ -68,8 +69,7 @@ _None._
 - 2026-11-03 — cycle 7 · taught item 16, proposed items 17, 18 for canon
 - 2026-11-03 — cycle 6 · taught item 13, proposed items 14, 15 for canon
 - 2026-11-03 — cycle 5 · taught item 10, proposed items 11, 12 for canon
-- 2026-11-03 — cycle 4 · taught item 8, proposed item 9 for canon
-- _…and 3 more in the trail below._
+- _…and 4 more in the trail below._
 
 ### Owed
 
@@ -90,6 +90,8 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **20.** 2026-11-03 · [[Wavetable Scanner]] · § Tiers, a new subsection after 'Study round 3 — the plugin' — the export step of the plan is built and checked; the page should say the scanner's tables now reach Serum, Vital, Surge and Live
 - **22.** 2026-11-03 · [[Wavetable Scanner]] · § Tiers, a new subsection after 'Study round 2 — the synth' — the plugin now loads your own tables, so the earlier proposal's 'loading your own table is still to come' is no longer true
 - **26.** 2026-11-25 · [[Wavetable Scanner]] · § Tiers, under 'Piece', before its earned-by list — the Piece tier's third earned-by item now exists, so item 24's 'the chrome is still to do' is no longer true
+- **28.** 2026-11-25 · [[Wavetable Scanner]] · § Tiers, a new subsection after 'Study round 4 — out to the synths' — the baton's move landed; the page should say the blend now holds its level on every path, and where it still can't (a host's crossfade)
+- **29.** 2026-11-25 · [[Wavetable Scanner]] · § Active Baton — remove the section, once the level baton is closed — the level baton's move landed this cycle; the pointer should come out when the baton is closed and its file deleted
 
 <!-- scroll:now:end -->
 
@@ -117,6 +119,86 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="wavetable-scanner-steward-027" -->
+### 2026-11-25 — cycle 12 — The Crossfade option and tables of 257+ frames now hold their level exactly, in the browser synth, the study page and the plugin.
+> shipped · level baton's move done · steward leans: close the baton
+
+Since 19 November there has been a known way to blend two frames without losing level. The power of a sample-by-sample mix is a parabola in Position, so a gain worked out from three numbers per pair holds it on the straight line between the ends. I put that gain in the synth's engine (`synth/wt-synth.js`). Each frame's power and each pair's product are worked out per band-limited level when a table loads, and the gain is capped at ×4. Then I ported it line for line into `plugin/src/Algorithm.h`. One gain covers every path: Crossfade, 257+ frames, and the small dip left between the morph's own in-betweens.
+
+For 257+ frames I applied the gain rather than lifting the 512-frame cap. Lifting the cap would double a table's memory (already 20 MB) to fix what three numbers per pair fix exactly.
+
+The study page's own player carries the same gain. A single table file longer than 512 frames is now thinned evenly, the same way the exports and the plugin thin it, instead of being cut to its first 256. That was a rough note on my trail since cycle 5, and it is closed now. The study page also packs with the locked spectral morph by default, so the exports carry in-between frames. `packCycles` keeps plain crossfade as its own default, because that is the setting that matches `pack_wavetable.py`.
+
+Level here means power, not loudness as the ear weighs it. The table below is what `level/level_check.cjs` measures and checks against fixed limits. The plugin still matches the browser engine: four passages bit for bit and the fifth to 3.6e-8, as before. It passes pluginval at strictness 5, auval and the host check, rebuilt and installed. The synth, study and export checks pass in Chrome, Firefox and WebKit, and the exports still match the node export byte for byte.
+
+One honest finding. In a rendered sweep the change is small. On the FM chain the level's wobble goes from 0.63 to 0.49 dB, because most of a sweep's wobble comes from frames that really are louder or quieter than their neighbours. The fix is plain on a note held still between two frames: there it is worth up to 2.2 dB on the FM chain and 2.6 dB on the 276-frame table.
+
+The scroll line 'no level dips' that the baton wanted corrected is now true as written, so I'm not proposing a change to it.
+
+**Artifacts:**
+- [what changed, why the gain over lifting the cap, the numbers, and what the sweeps show and don't.](Projects/Wavetable Scanner/level/README.md)
+- [measures before and after on every path and checks each 'after' number against its limit.](Projects/Wavetable Scanner/level/level_check.cjs)
+- [the measured numbers.](Projects/Wavetable Scanner/level/level_check.json)
+- [the engine as it was, kept so the 'before' column can be re-run.](Projects/Wavetable Scanner/level/wt-synth.before.js)
+- [12 s, held A2, Position swept across the FM chain with Crossfade, before.](Projects/Wavetable Scanner/level/fm-crossfade-before.wav)
+- [the same sweep with the gain.](Projects/Wavetable Scanner/level/fm-crossfade-after.wav)
+- [16 s across the 276-frame table (organ and FM chains end to end), before.](Projects/Wavetable Scanner/level/organ-fm-276-before.wav)
+- [the same with the gain.](Projects/Wavetable Scanner/level/organ-fm-276-after.wav)
+- [the engine: setTable works out each frame's power and each pair's product; read applies the gain.](Projects/Wavetable Scanner/synth/wt-synth.js)
+- [the same gain in the plugin, ported line for line.](Projects/Wavetable Scanner/plugin/src/Algorithm.h)
+- [the synth page, rebuilt with the new engine.](Projects/Wavetable Scanner/wavetable_synth.html)
+- [the study page, rebuilt: gain in its player, locked morph when it packs, even thinning past 512 frames.](Projects/Wavetable Scanner/wavetable_scanner_study.html)
+- [the study page's build, with those three changes.](Projects/Wavetable Scanner/packer/build_page.py)
+- [packs as the study page now packs (locked morph).](Projects/Wavetable Scanner/packer/formats_check.cjs)
+- [compares against a locked-morph node pack.](Projects/Wavetable Scanner/packer/study_check.mjs)
+- [header updated: exports read back whole at 256 and 485 frames.](Projects/Wavetable Scanner/packer/formats_browser_check.mjs)
+- [all export round trips pass.](Projects/Wavetable Scanner/packer/formats_check.json)
+- [the downloads match node in all three browsers; the 485-frame Surge file reads back whole.](Projects/Wavetable Scanner/packer/formats_browser_check.json)
+- [the study page passes in Chrome, Firefox and WebKit.](Projects/Wavetable Scanner/packer/study_check.json)
+- [rebuilt with the study page.](Projects/Wavetable Scanner/packer/demo_cello.json)
+- [the FM chain for Surge, now 485 frames with the in-betweens.](Projects/Wavetable Scanner/packer/exports/akwf_fmsynth_family_chain.wt)
+- [the organ chain for Surge, now 460 frames.](Projects/Wavetable Scanner/packer/exports/akwf_eorgan_family_chain.wt)
+- [the study page with the FM chain packed at 485 frames, mid-drag.](Projects/Wavetable Scanner/packer/shot-drag-chrome.png)
+- [the same in Firefox.](Projects/Wavetable Scanner/packer/shot-drag-firefox.png)
+- [the same in WebKit.](Projects/Wavetable Scanner/packer/shot-drag-webkit.png)
+- [the export row after a save: thinned 229 to fit 256.](Projects/Wavetable Scanner/packer/shot-export-buttons.png)
+- [the Serum file read back on the page.](Projects/Wavetable Scanner/packer/shot-serum-read-back.png)
+- [the synth passes in Chrome, Firefox and WebKit; the Crossfade and Spectral levels still agree within 0.1 dB.](Projects/Wavetable Scanner/synth/synth_check.json)
+- [the synth in Chrome, rebuilt.](Projects/Wavetable Scanner/synth/shot-synth-chrome.png)
+- [in Firefox.](Projects/Wavetable Scanner/synth/shot-synth-firefox.png)
+- [in WebKit.](Projects/Wavetable Scanner/synth/shot-synth-webkit.png)
+- [the card menu, Chrome.](Projects/Wavetable Scanner/synth/shot-card-chrome.png)
+- [Firefox.](Projects/Wavetable Scanner/synth/shot-card-firefox.png)
+- [WebKit.](Projects/Wavetable Scanner/synth/shot-card-webkit.png)
+- [the Morph paragraph now says Crossfade holds its level.](Projects/Wavetable Scanner/synth/README.md)
+
+_Worst power dip of a blended frame against the straight line between its ends (level/level_check.json)_
+| path | before | after |
+| --- | --- | --- |
+| FM chain, Crossfade option (122 frames) | −2.19 dB · 57 of 121 pairs over 1 dB | 0.00 dB |
+| FM chain, Spectral (485 frames) | −0.27 dB | 0.00 dB |
+| organ + FM end to end, 276 frames, Spectral | −2.64 dB · 29 of 275 pairs over 1 dB | 0.00 dB |
+| FM export at 256 frames, a host's plain crossfade | −2.19 dB | −0.57 dB · no pair over 1 dB |
+| FM export at 512 frames (Surge), a host's plain crossfade | −2.19 dB | −0.27 dB |
+
+_Changed in the workshop:_ README — new: the level fix, its numbers, and what the sweeps do and don't show
+_Changed in the workshop:_ README — the Morph paragraph said Crossfade plays frames 'the way it used to'; it now holds its level
+_Proposed for canon:_ Wavetable Scanner (§ Tiers, a new subsection after 'Study round 4 — out to the synths') — the baton's move landed; the page should say the blend now holds its level on every path, and where it still can't (a host's crossfade); owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Wavetable Scanner (§ Active Baton — remove the section, once the level baton is closed) — the level baton's move landed this cycle; the pointer should come out when the baton is closed and its file deleted; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard these: the demo, the exports in Serum, Vital, Surge or Live, and the plugin from a keyboard. Add the level before-and-after sweeps to that list. Only you can do the listening. The baton isn't closed: a steward doesn't close batons, so the close, the baton file and the entry's Active Baton line wait for you or an elder. The '404 on load' request is still untraced.
+
+_Next moves named:_ Close the level baton with close-handoff.mjs, citing this cycle's commit, then delete the baton file. That's yours or an elder's job; I've proposed removing the entry's Active Baton line. · The plan's last open question: does a 2D scanner grow here or as its own project? I lean toward its own project; the 2D gain (with the four corners' Gram matrix) is already written in the baton's standard. · Copy the new 485-frame exports into ~/Music/Wavetable Scanner/Tables so the plugin's folder slots carry the in-betweens too.
+<sub>`wavetable-scanner-steward-027` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-dfcac59fbb" -->
+### 2026-11-25 — cycle 12
+
+taught item 27, proposed items 28, 29 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="wavetable-scanner-steward-025" -->
 ### 2026-11-25 — cycle 11 — The demo has its public face: a 46-second Loud'n Live video where the landscape shows each table and the bright line is the frame being played.
 > shipped · page and video in sync by construction · steward leans the level baton next

@@ -14,7 +14,7 @@
   mod wheel to Position. The engine is wt-synth.js, the same class the Node
   proofs run (prove_synth.cjs).
 -->
-<link rel="icon" href="Wavetable%20Scanner%20%E2%80%94%20icon.png">
+<link rel="icon" href="../Wavetable%20Scanner%20%E2%80%94%20icon.png">
 <link rel="stylesheet" href="../../_ops/loudon-live/design-system/colors_and_type.css" />
 <link rel="stylesheet" href="../../_ops/loudon-live/design-system/controls.css">
 <meta name="theme-color" content="#0a0a0f">
@@ -734,7 +734,32 @@ h1 { font-family: var(--display, sans-serif); font-weight: 400; letter-spacing: 
         this.stack = []; this.clock = 0; this.seed = 1; this.lastPos = 0;
       }
       rand() { this.seed = (this.seed * 1664525 + 1013904223) >>> 0; return this.seed / 4294967296; }
-      setTable(mips, frames) { this.mips = mips; this.frames = frames; }
+      /* Level through the blend (2026-11-25). Mixing frames a and b sample by
+         sample at t has power (1−t)²·Pa + 2t(1−t)·C + t²·Pb, where C is the two
+         frames multiplied and averaged; it dips wherever they disagree. A gain
+         of √(((1−t)·Pa + t·Pb) / that) holds the power on the straight line
+         between the ends. Pa and C are worked out here, per band-limited level,
+         once a table loads. Power, not loudness as the ear weighs it. */
+      setTable(mips, frames) {
+        this.mips = mips; this.frames = frames;
+        const n = LEVELS * frames, pw = new Float64Array(n), cr = new Float64Array(n);
+        for (let L = 0; L < LEVELS; L++)
+          for (let f = 0; f < frames; f++) {
+            const a = (L * frames + f) * FRAME, b = f + 1 < frames ? a + FRAME : a;
+            let p = 0, c = 0;
+            for (let i = 0; i < FRAME; i++) { p += mips[a + i] * mips[a + i]; c += mips[a + i] * mips[b + i]; }
+            pw[L * frames + f] = p / FRAME; cr[L * frames + f] = c / FRAME;
+          }
+        this.pw = pw; this.cr = cr;
+      }
+      /* the gain for level L's pair (f, f+1) at t; at most 4 (+12 dB), so two
+         frames that all but cancel are not blown up */
+      gain(L, f, t) {
+        const F = this.frames; if (f + 1 >= F || t <= 0) return 1;
+        const j = L * F + f, pa = this.pw[j], pb = this.pw[j + 1], c = this.cr[j];
+        const q = (1 - t) * (1 - t) * pa + 2 * t * (1 - t) * c + t * t * pb, lin = pa + (pb - pa) * t;
+        return q > lin * 0.0625 ? Math.sqrt(lin / q) : lin > 0 ? 4 : 1;
+      }
       set(name, v) { if (name in this.p) this.p[name] = v; }
       setAll(o) { for (const k in o) this.set(k, o[k]); }
 
@@ -790,7 +815,7 @@ h1 { font-family: var(--display, sans-serif); font-weight: 400; letter-spacing: 
         const a0 = (L0 * F + fa) * FRAME, b0 = (L0 * F + fb) * FRAME, a1 = (L1 * F + fa) * FRAME, b1 = (L1 * F + fb) * FRAME;
         const s0a = m[a0 + i0] + (m[a0 + i1] - m[a0 + i0]) * xf, s0b = m[b0 + i0] + (m[b0 + i1] - m[b0 + i0]) * xf;
         const s1a = m[a1 + i0] + (m[a1 + i1] - m[a1 + i0]) * xf, s1b = m[b1 + i0] + (m[b1 + i1] - m[b1 + i0]) * xf;
-        const s0 = s0a + (s0b - s0a) * ff, s1 = s1a + (s1b - s1a) * ff;
+        const s0 = (s0a + (s0b - s0a) * ff) * this.gain(L0, fa, ff), s1 = (s1a + (s1b - s1a) * ff) * this.gain(L1, fa, ff);
         return s0 + (s1 - s0) * w;
       }
 

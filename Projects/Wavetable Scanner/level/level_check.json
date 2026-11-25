@@ -1,0 +1,81 @@
+{
+ "note": "power of the engine's blended frame against the straight line between its two ends, t = 0.05..0.95, level 0; power, not loudness",
+ "between": {
+  "FM chain · Spectral (default)": 3,
+  "organ + FM end to end, 276 frames · Spectral": 0
+ },
+ "results": {
+  "FM chain · Crossfade option": {
+   "before": {
+    "frames": 122,
+    "worst_dip_db": -2.19,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "57 of 121"
+   },
+   "after": {
+    "frames": 122,
+    "worst_dip_db": 0,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "0 of 121"
+   }
+  },
+  "FM chain · Spectral (default)": {
+   "before": {
+    "frames": 485,
+    "worst_dip_db": -0.27,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "0 of 484"
+   },
+   "after": {
+    "frames": 485,
+    "worst_dip_db": 0,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "0 of 484"
+   }
+  },
+  "organ + FM end to end, 276 frames · Spectral": {
+   "before": {
+    "frames": 276,
+    "worst_dip_db": -2.64,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "29 of 275"
+   },
+   "after": {
+    "frames": 276,
+    "worst_dip_db": 0,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "0 of 275"
+   }
+  },
+  "FM chain export · Serum / Vital and Ableton (256 frames), played by a host's plain crossfade": {
+   "before": {
+    "frames": 122,
+    "worst_dip_db": -2.19,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "57 of 121"
+   },
+   "after": {
+    "frames": 256,
+    "worst_dip_db": -0.57,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "0 of 255"
+   }
+  },
+  "FM chain export · Surge XT (512 frames), played by a host's plain crossfade": {
+   "before": {
+    "frames": 122,
+    "worst_dip_db": -2.19,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "57 of 121"
+   },
+   "after": {
+    "frames": 485,
+    "worst_dip_db": -0.27,
+    "worst_rise_db": 0,
+    "pairs_dipping_over_1db": "0 of 484"
+   }
+  }
+ },
+ "passed": true,
+ "fails": []
+}

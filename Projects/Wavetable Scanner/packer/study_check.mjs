@@ -19,7 +19,7 @@ const srv = http.createServer((q, r) => {
 const AK = path.join(os.homedir(), 'Desktop/AKWF/AKWF_fmsynth');
 const files = fs.readdirSync(AK).filter(n => n.endsWith('.wav')).map(n => path.join(AK, n));
 const ref = path.join(os.tmpdir(), 'study_check_ref.wav');
-execFileSync('node', [path.join(HERE, 'pack_folder.cjs'), AK, ref, 'chain', '0']);
+execFileSync('node', [path.join(HERE, 'pack_folder.cjs'), AK, ref, 'chain', '0', 'locked']);   // as the page packs (2026-11-25)
 const refBytes = fs.readFileSync(ref);
 
 // Screen point of a world point, in page pixels.

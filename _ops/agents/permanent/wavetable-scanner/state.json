@@ -1,7 +1,7 @@
 {
-  "iteration": 11,
-  "last_active": "2026-11-25T12:26:38.202Z",
-  "last_read_cursor": "wavetable-scanner-steward-025",
+  "iteration": 12,
+  "last_active": "2026-11-25T12:35:30.670Z",
+  "last_read_cursor": "wavetable-scanner-steward-027",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,
