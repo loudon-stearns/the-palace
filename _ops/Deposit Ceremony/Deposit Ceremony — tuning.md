@@ -172,3 +172,4 @@ A fold across twelve pages from a draft deposit in [[The Shop]]'s bundle. Loudon
 
 A mint from the Daily Page's sit on [[Dispersion Table]]: [[Tuning the Partials]], the craft of moving an object's partials to a standard. Two cold reads by readers that did not write the page; Loudon read both files whole before "Read it, land it". The first read's own timpani fix was wrong, and the second read caught it and reverted it. A cold reader's fix is itself a rewrite and needs the re-read. Item 33 held again, now for a mint without figures; no spec change.
 - run · 2026-11-25 · v2.9 · D-2026-11-19-TUNEPARTIALS · bears on item 33
+- run · 2026-11-25 · v2.9 · D-2026-11-25-ZEN · nothing new

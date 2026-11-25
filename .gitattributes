@@ -23,5 +23,9 @@
 # §6): two branches that each add a line keep both.
 "* — hunt.md" merge=union
 
+# Visits ledgers are append-only, one line per visit (SCHEMA — Reference §6, kind
+# `visits`; Zen's first): two branches that each add a visit keep both.
+"* — visits.md" merge=union
+
 # The Weave's health ledger (SCHEMA — Reference §6, kind `health`): one row per weave, both branches' rows kept.
 "* — health.md" merge=union
