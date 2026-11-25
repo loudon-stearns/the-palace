@@ -1,7 +1,7 @@
 {
-  "iteration": 5,
-  "last_active": "2026-11-04T13:40:52.731Z",
-  "last_read_cursor": "gad-steward-013",
+  "iteration": 6,
+  "last_active": "2026-11-25T12:43:42.271Z",
+  "last_read_cursor": "gad-steward-016",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

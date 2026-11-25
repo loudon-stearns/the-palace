@@ -1,0 +1,25 @@
+{
+  "about": "Proposed region bounds for the filter's cutoff knob, from the promise test of 2026-11-25. VCF FREQ is Rack's knob: cutoff = 261.6 Hz \u00b7 2^(10\u00b7knob \u2212 5), so 0.35 \u2248 100 Hz, 0.6 \u2248 520 Hz, 0.8 \u2248 2.1 kHz. The filter does not follow the keyboard, so these are tuned for notes around C3. Not in the vocabulary: a candidate until Loudon hears the A/B.",
+  "regions": {
+    "VCF": {
+      "FREQ": {
+        "closed": [
+          0,
+          0.35
+        ],
+        "dark": [
+          0.35,
+          0.6
+        ],
+        "open": [
+          0.6,
+          0.8
+        ],
+        "bright": [
+          0.8,
+          1
+        ]
+      }
+    }
+  }
+}

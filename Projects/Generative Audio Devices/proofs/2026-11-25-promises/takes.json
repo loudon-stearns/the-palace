@@ -1,0 +1,278 @@
+{
+ "made": "2026-11-25T12:52:35.006Z",
+ "audition": "audition — eight archetypes, now and with the shifted cutoff words.wav",
+ "marks": [
+  {
+   "at_s": 0,
+   "take": "kick — now"
+  },
+  {
+   "at_s": 5.5,
+   "take": "sub_bass — now"
+  },
+  {
+   "at_s": 11.1,
+   "take": "sub_bass — shifted"
+  },
+  {
+   "at_s": 16.6,
+   "take": "pluck — now"
+  },
+  {
+   "at_s": 22.1,
+   "take": "pluck — shifted"
+  },
+  {
+   "at_s": 27.7,
+   "take": "stab — now"
+  },
+  {
+   "at_s": 33.2,
+   "take": "stab — shifted"
+  },
+  {
+   "at_s": 38.7,
+   "take": "bright_lead — now"
+  },
+  {
+   "at_s": 44.3,
+   "take": "bright_lead — shifted"
+  },
+  {
+   "at_s": 49.8,
+   "take": "acid_lead — now"
+  },
+  {
+   "at_s": 55.4,
+   "take": "acid_lead — shifted"
+  },
+  {
+   "at_s": 60.9,
+   "take": "warm_pad — now"
+  },
+  {
+   "at_s": 70.4,
+   "take": "warm_pad — shifted"
+  },
+  {
+   "at_s": 79.9,
+   "take": "drone — now"
+  },
+  {
+   "at_s": 85.4,
+   "take": "drone — shifted"
+  }
+ ],
+ "takes": [
+  {
+   "archetype": "kick",
+   "cutoff_word": null,
+   "now": {
+    "wav": "kick — now.wav",
+    "name": "kick — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.4985,
+    "rms": 0.0338,
+    "nonfinite": 0,
+    "first_note_hz": 979.59
+   }
+  },
+  {
+   "archetype": "sub_bass",
+   "cutoff_word": "dark",
+   "now": {
+    "wav": "sub_bass — now.wav",
+    "name": "sub_bass — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.0443,
+    "rms": 0.0033,
+    "nonfinite": 0,
+    "first_note_hz": 65.45
+   },
+   "knob_now": 0.1662,
+   "knob_shifted": 0.3662,
+   "cutoff_hz_now": 26,
+   "cutoff_hz_shifted": 103,
+   "shifted": {
+    "wav": "sub_bass — shifted.wav",
+    "name": "sub_bass — shifted",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.1891,
+    "rms": 0.0564,
+    "nonfinite": 0,
+    "first_note_hz": 65.4
+   }
+  },
+  {
+   "archetype": "pluck",
+   "cutoff_word": "dark",
+   "now": {
+    "wav": "pluck — now.wav",
+    "name": "pluck — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.2155,
+    "rms": 0.0431,
+    "nonfinite": 0,
+    "first_note_hz": 131.16
+   },
+   "knob_now": 0.2506,
+   "knob_shifted": 0.4506,
+   "cutoff_hz_now": 46,
+   "cutoff_hz_shifted": 186,
+   "shifted": {
+    "wav": "pluck — shifted.wav",
+    "name": "pluck — shifted",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.2559,
+    "rms": 0.0419,
+    "nonfinite": 0,
+    "first_note_hz": 130.98
+   }
+  },
+  {
+   "archetype": "stab",
+   "cutoff_word": "open",
+   "now": {
+    "wav": "stab — now.wav",
+    "name": "stab — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.1547,
+    "rms": 0.043,
+    "nonfinite": 0,
+    "first_note_hz": 130.8
+   },
+   "knob_now": 0.4441,
+   "knob_shifted": 0.6252,
+   "cutoff_hz_now": 178,
+   "cutoff_hz_shifted": 623,
+   "shifted": {
+    "wav": "stab — shifted.wav",
+    "name": "stab — shifted",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.2586,
+    "rms": 0.0819,
+    "nonfinite": 0,
+    "first_note_hz": 130.77
+   }
+  },
+  {
+   "archetype": "bright_lead",
+   "cutoff_word": "bright",
+   "now": {
+    "wav": "bright_lead — now.wav",
+    "name": "bright_lead — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.3193,
+    "rms": 0.1004,
+    "nonfinite": 0,
+    "first_note_hz": 130.81
+   },
+   "knob_now": 0.9723,
+   "knob_shifted": 0.9778,
+   "cutoff_hz_now": 6908,
+   "cutoff_hz_shifted": 7178,
+   "shifted": {
+    "wav": "bright_lead — shifted.wav",
+    "name": "bright_lead — shifted",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.321,
+    "rms": 0.1004,
+    "nonfinite": 0,
+    "first_note_hz": 130.81
+   }
+  },
+  {
+   "archetype": "acid_lead",
+   "cutoff_word": "dark",
+   "now": {
+    "wav": "acid_lead — now.wav",
+    "name": "acid_lead — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.219,
+    "rms": 0.0132,
+    "nonfinite": 0,
+    "first_note_hz": 979.59
+   },
+   "knob_now": 0.1993,
+   "knob_shifted": 0.3993,
+   "cutoff_hz_now": 33,
+   "cutoff_hz_shifted": 130,
+   "shifted": {
+    "wav": "acid_lead — shifted.wav",
+    "name": "acid_lead — shifted",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.2988,
+    "rms": 0.0174,
+    "nonfinite": 0,
+    "first_note_hz": 979.59
+   }
+  },
+  {
+   "archetype": "warm_pad",
+   "cutoff_word": "open",
+   "now": {
+    "wav": "warm_pad — now.wav",
+    "name": "warm_pad — now",
+    "voices": 6,
+    "seconds": 8.5,
+    "peak": 0.2308,
+    "rms": 0.0393,
+    "nonfinite": 0,
+    "first_note_hz": 65.47
+   },
+   "knob_now": 0.545,
+   "knob_shifted": 0.6828,
+   "cutoff_hz_now": 357,
+   "cutoff_hz_shifted": 929,
+   "shifted": {
+    "wav": "warm_pad — shifted.wav",
+    "name": "warm_pad — shifted",
+    "voices": 6,
+    "seconds": 8.5,
+    "peak": 0.2862,
+    "rms": 0.0549,
+    "nonfinite": 0,
+    "first_note_hz": 32.86
+   }
+  },
+  {
+   "archetype": "drone",
+   "cutoff_word": "open",
+   "now": {
+    "wav": "drone — now.wav",
+    "name": "drone — now",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.3437,
+    "rms": 0.2104,
+    "nonfinite": 0,
+    "first_note_hz": 69.46
+   },
+   "knob_now": 0.6319,
+   "knob_shifted": 0.7325,
+   "cutoff_hz_now": 653,
+   "cutoff_hz_shifted": 1311,
+   "shifted": {
+    "wav": "drone — shifted.wav",
+    "name": "drone — shifted",
+    "voices": 1,
+    "seconds": 4.54,
+    "peak": 0.3538,
+    "rms": 0.2239,
+    "nonfinite": 0,
+    "first_note_hz": 69.47
+   }
+  }
+ ]
+}

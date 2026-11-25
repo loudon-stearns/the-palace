@@ -1,0 +1,16 @@
+// sub_bass — archetype audition (seed 1), written 2026-11-25 for the eight-archetype render.
+// Saw an octave down through a dark, clean filter; held while the key is down.
+@OSC     = VCO
+@FILT    = VCF
+@AMP_ENV = ADSR
+@AMP     = VCA
+
+KEYBOARD -> OSC
+KEYBOARD:GATE -> AMP_ENV:GATE
+OSC:SAW -> FILT:IN
+FILT:LPF -> AMP:IN
+AMP_ENV -> AMP:CV
+AMP:OUT -> OUT:IN1
+AMP:OUT -> OUT:IN2
+
+# archetype: sub_bass #seed=1

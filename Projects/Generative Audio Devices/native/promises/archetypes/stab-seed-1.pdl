@@ -1,0 +1,16 @@
+// stab — archetype audition (seed 1), written 2026-11-25 for the eight-archetype render.
+// Short decay to a held level, open filter: a chord-stab voice played one note at a time.
+@OSC     = VCO
+@FILT    = VCF
+@AMP_ENV = ADSR
+@AMP     = VCA
+
+KEYBOARD -> OSC
+KEYBOARD:GATE -> AMP_ENV:GATE
+OSC:SAW -> FILT:IN
+FILT:LPF -> AMP:IN
+AMP_ENV -> AMP:CV
+AMP:OUT -> OUT:IN1
+AMP:OUT -> OUT:IN2
+
+# archetype: stab #seed=1

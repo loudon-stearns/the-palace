@@ -87,6 +87,10 @@ function emitNative(pdlText, { name = "PDL patch", source = "" } = {}) {
   L.push(`constexpr const char* NAME = ${JSON.stringify(name)};`, `constexpr int VOICES = ${voices};`);
   L.push(`struct Voice {`);
   for (const id of kb) L.push(`  gad::KEYBOARD ${ident(id)};`);
+  // The hosts reach the keyboard as Voice's first member (host_common.h), so a
+  // patch nothing plays still carries one; without it the host's key presses
+  // land in the first module's knobs (found 2026-11-25: an LFO-only patch ran at 0.5 Hz whatever its knob).
+  if (!kb.length) L.push(`  gad::KEYBOARD unplayed_;`);
   for (const id of order) L.push(`  gad::${NATIVE.modules[types[id]].struct} ${ident(id)};`);
   L.push(`  Voice() {`);
   for (const id of order) {

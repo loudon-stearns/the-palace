@@ -1,0 +1,625 @@
+{
+ "run": "2026-11-25T12:51:24.100Z",
+ "regions": "the vocabulary (vcv_fundamental_registry.json)",
+ "engine": "native target (gad_kit.h, Fundamental curves)",
+ "kept": 31,
+ "total": 34,
+ "results": [
+  {
+   "module": "ADSR",
+   "param": "A",
+   "region": "instant",
+   "knob": 0.05,
+   "promise": "no audible rise; a click is fine",
+   "measure": "rise, 10% to 90%",
+   "unit": "ms",
+   "bounds": [
+    0,
+    5
+   ],
+   "value": 4,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-A-instant/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "A",
+   "region": "pluck",
+   "knob": 0.2,
+   "promise": "a rise you feel, not hear",
+   "measure": "rise, 10% to 90%",
+   "unit": "ms",
+   "bounds": [
+    5,
+    30
+   ],
+   "value": 11,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-A-pluck/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "A",
+   "region": "soft",
+   "knob": 0.45,
+   "promise": "a rise you hear",
+   "measure": "rise, 10% to 90%",
+   "unit": "ms",
+   "bounds": [
+    30,
+    300
+   ],
+   "value": 79,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-A-soft/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "A",
+   "region": "pad",
+   "knob": 0.8,
+   "promise": "a swell",
+   "measure": "rise, 10% to 90%",
+   "unit": "ms",
+   "bounds": [
+    300,
+    1000000000
+   ],
+   "value": 2072,
+   "level_db": -19.1,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-A-pad/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "D",
+   "region": "snappy",
+   "knob": 0.1,
+   "promise": "gone almost at once",
+   "measure": "fall to −20 dB, sustain at zero",
+   "unit": "ms",
+   "bounds": [
+    0,
+    30
+   ],
+   "value": 5,
+   "level_db": -240,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-D-snappy/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "D",
+   "region": "short",
+   "knob": 0.325,
+   "promise": "a blip",
+   "measure": "fall to −20 dB, sustain at zero",
+   "unit": "ms",
+   "bounds": [
+    30,
+    150
+   ],
+   "value": 41,
+   "level_db": -162.5,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-D-short/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "D",
+   "region": "medium",
+   "knob": 0.575,
+   "promise": "a note that speaks, then goes",
+   "measure": "fall to −20 dB, sustain at zero",
+   "unit": "ms",
+   "bounds": [
+    150,
+    600
+   ],
+   "value": 355,
+   "level_db": -35.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-D-medium/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "D",
+   "region": "long",
+   "knob": 0.85,
+   "promise": "rings on",
+   "measure": "fall to −20 dB, sustain at zero",
+   "unit": "ms",
+   "bounds": [
+    600,
+    1000000000
+   ],
+   "value": 4384,
+   "level_db": -15.3,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-D-long/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "S",
+   "region": "plucked",
+   "knob": 0.075,
+   "promise": "nothing held",
+   "measure": "held level against sustain at full",
+   "unit": "dB",
+   "bounds": [
+    -1000000000,
+    -20
+   ],
+   "value": -22.5,
+   "level_db": -22.5,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-S-plucked/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "S",
+   "region": "low",
+   "knob": 0.275,
+   "promise": "a held shadow",
+   "measure": "held level against sustain at full",
+   "unit": "dB",
+   "bounds": [
+    -20,
+    -8
+   ],
+   "value": -11.2,
+   "level_db": -11.2,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-S-low/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "S",
+   "region": "held",
+   "knob": 0.575,
+   "promise": "held, under the attack",
+   "measure": "held level against sustain at full",
+   "unit": "dB",
+   "bounds": [
+    -8,
+    -2.5
+   ],
+   "value": -4.8,
+   "level_db": -4.8,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-S-held/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "S",
+   "region": "full",
+   "knob": 0.875,
+   "promise": "held at full",
+   "measure": "held level against sustain at full",
+   "unit": "dB",
+   "bounds": [
+    -2.5,
+    1
+   ],
+   "value": -1.2,
+   "level_db": -1.2,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-S-full/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "R",
+   "region": "gated",
+   "knob": 0.05,
+   "promise": "stops with the key",
+   "measure": "after key-up, fall to −40 dB",
+   "unit": "ms",
+   "bounds": [
+    0,
+    30
+   ],
+   "value": 8,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-R-gated/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "R",
+   "region": "short",
+   "knob": 0.225,
+   "promise": "a short tail",
+   "measure": "after key-up, fall to −40 dB",
+   "unit": "ms",
+   "bounds": [
+    30,
+    300
+   ],
+   "value": 33,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-R-short/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "R",
+   "region": "medium",
+   "knob": 0.5,
+   "promise": "a tail you hear",
+   "measure": "after key-up, fall to −40 dB",
+   "unit": "ms",
+   "bounds": [
+    300,
+    1500
+   ],
+   "value": 408,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-R-medium/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "R",
+   "region": "long",
+   "knob": 0.775,
+   "promise": "a long tail",
+   "measure": "after key-up, fall to −40 dB",
+   "unit": "ms",
+   "bounds": [
+    1500,
+    6000
+   ],
+   "value": 5109,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-R-long/probe.wav"
+  },
+  {
+   "module": "ADSR",
+   "param": "R",
+   "region": "ambient",
+   "knob": 0.95,
+   "promise": "hangs in the air",
+   "measure": "after key-up, fall to −40 dB",
+   "unit": "ms",
+   "bounds": [
+    6000,
+    1000000000
+   ],
+   "value": 25581,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/ADSR-R-ambient/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "FREQ",
+   "region": "closed",
+   "knob": 0.075,
+   "promise": "barely anything through",
+   "measure": "brightness of a held C3 saw against the unfiltered saw",
+   "unit": "% of the raw saw",
+   "bounds": [
+    0,
+    1000000000
+   ],
+   "value": 4,
+   "level_db": -88.2,
+   "level_vs_raw_db": -75.6,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCF-FREQ-closed/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "FREQ",
+   "region": "dark",
+   "knob": 0.275,
+   "promise": "dark, but you hear the note",
+   "measure": "brightness of a held C3 saw against the unfiltered saw",
+   "unit": "% of the raw saw",
+   "bounds": [
+    0,
+    15
+   ],
+   "value": 9,
+   "level_db": -46.9,
+   "level_vs_raw_db": -34.3,
+   "kept": false,
+   "note": "level -34.3 dB",
+   "wav": "build/promises/VCF-FREQ-dark/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "FREQ",
+   "region": "open",
+   "knob": 0.575,
+   "promise": "the note, rounded",
+   "measure": "brightness of a held C3 saw against the unfiltered saw",
+   "unit": "% of the raw saw",
+   "bounds": [
+    15,
+    45
+   ],
+   "value": 14,
+   "level_db": -15.2,
+   "level_vs_raw_db": -2.6,
+   "kept": false,
+   "note": "",
+   "wav": "build/promises/VCF-FREQ-open/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "FREQ",
+   "region": "bright",
+   "knob": 0.875,
+   "promise": "bright",
+   "measure": "brightness of a held C3 saw against the unfiltered saw",
+   "unit": "% of the raw saw",
+   "bounds": [
+    45,
+    1000000000
+   ],
+   "value": 53,
+   "level_db": -12.8,
+   "level_vs_raw_db": -0.2,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCF-FREQ-bright/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "RES",
+   "region": "clean",
+   "knob": 0.1,
+   "promise": "no peak",
+   "measure": "most any harmonic rises over the same filter with no resonance",
+   "unit": "dB",
+   "bounds": [
+    -1000000000,
+    3
+   ],
+   "value": 0.2,
+   "level_db": -14.9,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCF-RES-clean/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "RES",
+   "region": "present",
+   "knob": 0.35,
+   "promise": "a little edge at the cutoff",
+   "measure": "most any harmonic rises over the same filter with no resonance",
+   "unit": "dB",
+   "bounds": [
+    3,
+    9
+   ],
+   "value": 3.5,
+   "level_db": -18.2,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCF-RES-present/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "RES",
+   "region": "vocal",
+   "knob": 0.65,
+   "promise": "a vowel",
+   "measure": "most any harmonic rises over the same filter with no resonance",
+   "unit": "dB",
+   "bounds": [
+    9,
+    20
+   ],
+   "value": 15.5,
+   "level_db": -21.4,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCF-RES-vocal/probe.wav"
+  },
+  {
+   "module": "VCF",
+   "param": "RES",
+   "region": "screaming",
+   "knob": 0.9,
+   "promise": "whistles",
+   "measure": "most any harmonic rises over the same filter with no resonance",
+   "unit": "dB",
+   "bounds": [
+    20,
+    1000000000
+   ],
+   "value": 19.2,
+   "level_db": -19.6,
+   "kept": false,
+   "note": "",
+   "wav": "build/promises/VCF-RES-screaming/probe.wav"
+  },
+  {
+   "module": "VCO",
+   "param": "FREQ",
+   "region": "sub",
+   "knob": -36,
+   "promise": "below the bass, felt more than heard",
+   "measure": "pitch, playing C3",
+   "unit": "Hz",
+   "bounds": [
+    0,
+    41
+   ],
+   "value": 16.35,
+   "level_db": -12.6,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCO-FREQ-sub/probe.wav"
+  },
+  {
+   "module": "VCO",
+   "param": "FREQ",
+   "region": "low",
+   "knob": -18,
+   "promise": "bass",
+   "measure": "pitch, playing C3",
+   "unit": "Hz",
+   "bounds": [
+    41,
+    125
+   ],
+   "value": 46.25,
+   "level_db": -12.6,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCO-FREQ-low/probe.wav"
+  },
+  {
+   "module": "VCO",
+   "param": "FREQ",
+   "region": "mid",
+   "knob": 0,
+   "promise": "the middle of the keyboard",
+   "measure": "pitch, playing C3",
+   "unit": "Hz",
+   "bounds": [
+    125,
+    500
+   ],
+   "value": 130.82,
+   "level_db": -12.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCO-FREQ-mid/probe.wav"
+  },
+  {
+   "module": "VCO",
+   "param": "FREQ",
+   "region": "high",
+   "knob": 24,
+   "promise": "above the treble staff",
+   "measure": "pitch, playing C3",
+   "unit": "Hz",
+   "bounds": [
+    500,
+    2000
+   ],
+   "value": 523.28,
+   "level_db": -13.5,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCO-FREQ-high/probe.wav"
+  },
+  {
+   "module": "VCO",
+   "param": "FREQ",
+   "region": "piercing",
+   "knob": 48,
+   "promise": "piercing",
+   "measure": "pitch, playing C3",
+   "unit": "Hz",
+   "bounds": [
+    2000,
+    1000000000
+   ],
+   "value": 2093.02,
+   "level_db": -17.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/VCO-FREQ-piercing/probe.wav"
+  },
+  {
+   "module": "LFO",
+   "param": "FREQ",
+   "region": "imperceptible",
+   "knob": -6,
+   "promise": "slower than one cycle in 16 s",
+   "measure": "cycles per second, LFO straight out",
+   "unit": "Hz",
+   "bounds": [
+    0,
+    0.0625
+   ],
+   "value": 0.015,
+   "level_db": -53.7,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/LFO-FREQ-imperceptible/probe.wav"
+  },
+  {
+   "module": "LFO",
+   "param": "FREQ",
+   "region": "subtle",
+   "knob": -2,
+   "promise": "a slow drift",
+   "measure": "cycles per second, LFO straight out",
+   "unit": "Hz",
+   "bounds": [
+    0.0625,
+    1
+   ],
+   "value": 0.2496,
+   "level_db": -7.6,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/LFO-FREQ-subtle/probe.wav"
+  },
+  {
+   "module": "LFO",
+   "param": "FREQ",
+   "region": "obvious",
+   "knob": 2,
+   "promise": "a wobble you can count",
+   "measure": "cycles per second, LFO straight out",
+   "unit": "Hz",
+   "bounds": [
+    1,
+    16
+   ],
+   "value": 3.9998,
+   "level_db": -4.3,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/LFO-FREQ-obvious/probe.wav"
+  },
+  {
+   "module": "LFO",
+   "param": "FREQ",
+   "region": "audio-rate",
+   "knob": 7,
+   "promise": "heard as a tone",
+   "measure": "cycles per second, LFO straight out",
+   "unit": "Hz",
+   "bounds": [
+    20,
+    1000000000
+   ],
+   "value": 127.9995,
+   "level_db": -4.3,
+   "kept": true,
+   "note": "",
+   "wav": "build/promises/LFO-FREQ-audio-rate/probe.wav"
+  }
+ ]
+}

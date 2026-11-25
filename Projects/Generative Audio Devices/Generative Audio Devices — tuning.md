@@ -81,3 +81,13 @@ What Generative Audio Devices's steward cycles taught the page, and the changes 
     > VCA Mix (`VCMIXER`) takes audio on jacks 1–4 and level CV on 5–8 (MIX_CV is 0), as Fundamental v2.5.1's `VCMixer.cpp` declares; the entry before v2.7 had them swapped.
 
 - run · 2026-11-04 · cycle 5 · taught item 10, proposed items 11, 12 for canon
+
+## From cycle 6 — 2026-11-25
+
+13. A feel-word is a promise only a render can check: Rack's filter cutoff doesn't follow the keyboard, so a region chosen by knob position can silence a low note, as 'dark' did to sub_bass. Render every region before an archetype leans on it. *(offered by the steward, cycle 6)*
+14. **Proposed for canon** · 2026-11-25 · [[Generative Audio Devices]] · § Notes for Future Claude Instances, a new bullet after '**"Topology works" ≠ "patch makes sound."**' · canon change owed *(proposed by the steward, cycle 6)*
+    Why: the page lists the registry's catastrophic errors, and this is the first one that only a render could catch
+    Path: `Projects/Generative Audio Devices.md`
+    > - **A region is a promise; render it.** `native/promises/promise_test.js` renders every named region through the native engine and measures what the word promises (31 of 34 kept, 2026-11-25). The filter's cutoff doesn't follow the keyboard, so a cutoff word chosen by knob position can silence a low note: 'dark' put sub_bass's cutoff at 26 Hz, under its own 65 Hz note. Run the test after any change to a region or an archetype.
+
+- run · 2026-11-25 · cycle 6 · taught item 13, proposed item 14 for canon

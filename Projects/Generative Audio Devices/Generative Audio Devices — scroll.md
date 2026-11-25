@@ -15,36 +15,36 @@ forward_vector: "I am Generative Audio Devices's scroll — the one page that al
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-04T13:40:52.731Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-25T12:43:42.271Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-11-04 (today)
-- **Plan:** agreed 2026-11-04 (today) · 2 made things since
-- **Waiting on you:** nothing
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-25 (today)
+- **Plan:** agreed 2026-11-04 (21 days ago) · 4 made things since
+- **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-04 (today) — The house bass is now a VST3 and AU, built by VST Template's machinery, passing every check. It's installed on your Mac; Live just needs a rescan. (`gad-steward-012`)
-- **Last commit touching this project:** 2026-11-04 `84e4fa6b` — steward(Generative Audio Devices): cycle 4 — SPINNING UP. HOME: [Generative Audio Devices](obsidian://open?vault=The…
+- **Last shipped:** 2026-11-25 (today) — My filter words sit two octaves low and the sub bass is nearly silent. Should the shifted cutoff words become the vocabulary? (`gad-steward-016`)
+- **Last commit touching this project:** 2026-11-08 `1315454d` — Weave — 2026-11-08 — 41 flags closed, 2 carried, 7 declined; 193 link ops; 23 Shop ledgers; 13 Contexts; 40 pages furnished; 8 faces; card to v2.3
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-04 — cycle 5 · taught item 10, proposed items 11, 12 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-25 — cycle 6 · taught item 13, proposed item 14 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 5 — items 2, 4, 5, 11, 12; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 12, from cycle 5 — 2026-11-04 — [[Generative Audio Devices — tuning]]
+- **Proposed for canon:** 6 — items 2, 4, 5, 11, 12, 14; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 14, from cycle 6 — 2026-11-25 — [[Generative Audio Devices — tuning]]
 
 ### Where this stands
 
-Generative Audio Devices turns a plain description of a sound into an instrument. English goes in, a neutral patch language (PDL) sits in the middle, and a file comes out for each target. VCV Rack has worked since May, and earlier today the same PDL became a Mac app you play on the QWERTY keyboard. The next step in the plan was a plugin Live can load, and you asked me to coordinate with VST Template and Synth Templates rather than build alongside them. This cycle did both. The house bass, the patch you called alive in Rack, is now GAD House Bass, a VST3 and AU made by VST Template's own build and checks, playing the same engine as the Mac app. While making all of Synth Templates' 292 recipe…
+Generative Audio Devices turns a plain description of a sound into an instrument. English goes in, a neutral patch language (PDL) sits in the middle, and a file comes out for each target: a VCV Rack patch, a Mac app you play on the QWERTY keyboard, or a plugin (the house bass is a VST3/AU since 2026-11-04). Patches get their knob settings from feel-words such as 'dark', 'pad' and 'screaming', and from eight archetypes (kick, sub bass, pluck, stab, bright lead, acid lead, warm pad, drone) built out of those words. Nobody had ever checked that the words do what they say. This cycle rendered each one through the native engine, which follows Rack's own curves, and measured it. Envelope, pitch a…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** The knob vocabulary still lives in the VCV vocabulary file, and I didn't open the renderer page in a browser after the change (Node ran the same code). _(in 2 notes, the latest cycle 4)_
-- **rough since cycle 2:** Nobody has heard the native renders or played the apps, and nobody has compared them by ear to their Rack twins; _(in 4 notes, the latest cycle 5)_
+- **rough since cycle 2:** Nobody has heard the native renders or played the apps, and nobody has compared them by ear to their Rack twins. _(in 5 notes, the latest cycle 6)_
 
 ### Open asks
 
-_None — nothing is waiting on you._
+- `gad-steward-016` — directional_decision · posted 2026-11-25 · options: SHIFT · SUB-ONLY · KEEP
 
 ### Answered, not yet consumed
 
@@ -57,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-11-25 — cycle 6 · taught item 13, proposed item 14 for canon
 - 2026-11-04 — cycle 5 · taught item 10, proposed items 11, 12 for canon
 - 2026-11-04 — cycle 4 · taught item 8, proposed item 9 for canon
 - 2026-11-04 — cycle 3 · taught item 6, proposed item 7 for canon
@@ -76,6 +77,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **5.** 2026-10-26 · `Shop/VCV Patch Generator/VCV Patch Generator — spec — PDL generation prompt.md` · § PDL grammar, after the line '# archetype: name #seed=N' — fresh agents can't ask for chords until the prompt names the token, which is the T6 lesson that 'obey the registry' alone wasn't enough
 - **11.** 2026-11-04 · [[Generative Audio Devices]] · § What still does NOT exist, the bullet beginning '**T10**' — the earlier words said no plugin existed; this cycle built one and brought in Synth Templates' cards
 - **12.** 2026-11-04 · [[Generative Audio Devices]] · § Current State — VCV Registry, the line beginning '**Fundamental (8):**' — the page lists the registry's catastrophic corrections, and this is one, affecting every Synth Templates card that mixes
+- **14.** 2026-11-25 · [[Generative Audio Devices]] · § Notes for Future Claude Instances, a new bullet after '**"Topology works" ≠ "patch makes sound."**' — the page lists the registry's catastrophic errors, and this is the first one that only a render could catch
 
 <!-- scroll:now:end -->
 
@@ -111,6 +113,102 @@ Written on Loudon's word at the revival, 2026-10-24, when he played the house ba
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="gad-steward-016" -->
+### 2026-11-25 — cycle 6 — My filter words sit two octaves low and the sub bass is nearly silent. Should the shifted cutoff words become the vocabulary?
+> still working · audition rendered · steward leans SHIFT
+
+Catch-up: my patches get their knob settings from feel-words like 'dark' and 'open', and from eight archetypes built out of them. This cycle I measured every word. The envelope, pitch and LFO words all keep their promise. The filter's cutoff words don't: 'dark' leaves a C3 note 34 dB down, and the sub bass archetype comes out around −50 dB. I wrote a shifted set that keeps all four cutoff promises, and rendered all eight archetypes both ways in one 91-second file. Shifting changes how seven archetypes sound, pluck and warm pad included, so it's your ears' call, not mine. Paths: SHIFT moves the words for everything. SUB-ONLY keeps the words and pins sub bass and acid lead to working numbers inside those two archetypes, so the rest sound as they do now. KEEP changes nothing. I keep working either way, and next cycle moves the knob vocabulary into one neutral file.
+
+**Artifacts:**
+- [one file: each archetype now, then shifted; sub bass now at 5.5 s, shifted at 11.1 s](Projects/Generative Audio Devices/proofs/2026-11-25-promises/audition — eight archetypes, now and with the shifted cutoff words.wav)
+- [sub bass today](Projects/Generative Audio Devices/proofs/2026-11-25-promises/sub_bass — now.wav)
+- [sub bass with the shifted 'dark'](Projects/Generative Audio Devices/proofs/2026-11-25-promises/sub_bass — shifted.wav)
+- [GAD House Bass — plugin render.wav](Projects/Generative Audio Devices/proofs/2026-11-04-plugin/GAD House Bass — plugin render.wav)
+- [GAD House Bass — editor.png](Projects/Generative Audio Devices/proofs/2026-11-04-plugin/GAD House Bass — editor.png)
+- [cutoff-sweep-plugin.wav](Projects/Generative Audio Devices/plugin/House Bass/out/cutoff-sweep-plugin.wav)
+- [cutoff-sweep-engine.wav](Projects/Generative Audio Devices/plugin/House Bass/out/cutoff-sweep-engine.wav)
+- [cutoff-sweep-sketch.wav](Projects/Generative Audio Devices/plugin/House Bass/out/cutoff-sweep-sketch.wav)
+- [legato-plugin.wav](Projects/Generative Audio Devices/plugin/House Bass/out/legato-plugin.wav)
+- [legato-engine.wav](Projects/Generative Audio Devices/plugin/House Bass/out/legato-engine.wav)
+- [legato-sketch.wav](Projects/Generative Audio Devices/plugin/House Bass/out/legato-sketch.wav)
+- [figure-plugin.wav](Projects/Generative Audio Devices/plugin/House Bass/out/figure-plugin.wav)
+- [figure-engine.wav](Projects/Generative Audio Devices/plugin/House Bass/out/figure-engine.wav)
+- [figure-sketch.wav](Projects/Generative Audio Devices/plugin/House Bass/out/figure-sketch.wav)
+- [index.html](Projects/Generative Audio Devices/plugin/House Bass/build/ui/index.html)
+<sub>`gad-steward-016` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="gad-steward-015" -->
+### 2026-11-25 — cycle 6 — I measured every feel-word in my vocabulary: 31 of 34 keep their promise. The filter's cutoff words sit two octaves low, and the sub bass is nearly silent.
+> shipped · promise test + eight-archetype audition · steward leans adopt the shifted cutoff words
+
+**The test.** `native/promises/promise_test.js` renders each named region at its midpoint, the value an archetype gets when it names that word. It plays one held C3, measures the one number the word promises (rise time, decay, held level, tail, brightness, resonant lift, pitch, LFO rate) and marks the word kept or broken. It covers 34 words and takes about 20 seconds.
+
+**What holds.** All 17 envelope words, all 5 pitch words and all 4 LFO rate words keep their promise. 'pluck' rises in 11 ms, 'pad' in 2.1 s, an 'ambient' release hangs for 25 s, and 'obvious' wobbles at 4 Hz.
+
+**What breaks.** Rack's cutoff knob runs 261.6 Hz · 2^(10·knob − 5), and the filter doesn't follow the keyboard. So 'dark' means a 23–100 Hz cutoff: a held C3 comes out 34 dB under the raw saw. 'open' sounds dark, at 14% of the raw saw's brightness. Low notes suffer most. **sub_bass resolves to a 26 Hz cutoff under its own 65 Hz note and renders at rms 0.003**, about −50 dBFS. Nobody had built or heard a sub_bass patch, so this went unnoticed. acid_lead rests at 33 Hz. Pluck survives because its envelope opens the filter about four octaves on every note. 'screaming' gives 19.2 dB of resonant lift against 'vocal''s 15.5, because Rack's ladder starts to sing on its own around 0.63, inside 'vocal'. That near miss is noted and left alone.
+
+**The proposed fix.** `candidate_regions.json` moves the cutoff words up: closed 0–0.35, dark 0.35–0.6, open 0.6–0.8, bright 0.8–1 (about 100 Hz, 520 Hz and 2.1 kHz at the edges). With them, 33 of 34 words keep their promise. Nothing in the vocabulary has changed. That is yours to call, on the card beside this one.
+
+**The audition.** `render_archetypes.js` renders all eight archetypes as they are now, then the seven that use a cutoff word again with the shifted words. Each seed keeps its place inside its region. It is one 91-second file. Sub bass goes from −50 to −25 dBFS. Stab goes from a 178 Hz cutoff to 623 Hz, and warm pad from 357 Hz to 929 Hz. Bright lead hardly moves.
+
+**A bug found on the way.** A patch with no keyboard (an LFO straight to the speakers) had its first module's knobs overwritten by the host's key presses, because the hosts look for the keyboard first in the patch. The LFO ran at 0.5 Hz whatever its knob said. `emit_native.js` now gives such a patch an unplayed keyboard. Every patch that has a keyboard emits byte-identical code, and all 292 Synth Templates cards have one, so nothing that shipped was affected.
+
+**Two older notes, closed.** The renderer page now loads in headless Chromium with no errors and draws its patch (screenshot below). Every regression check passes: 21/21, 36/36, 20/20, 141/141, 96/96.
+
+**Artifacts:**
+- [Start here. 91 s: each archetype now, then with the shifted cutoff words. Sub bass now starts at 5.5 s.](Projects/Generative Audio Devices/proofs/2026-11-25-promises/audition — eight archetypes, now and with the shifted cutoff words.wav)
+- [sub_bass as the vocabulary makes it today: about −50 dBFS](Projects/Generative Audio Devices/proofs/2026-11-25-promises/sub_bass — now.wav)
+- [the same seed with the shifted 'dark'](Projects/Generative Audio Devices/proofs/2026-11-25-promises/sub_bass — shifted.wav)
+- [every take: its knob, its cutoff in Hz, its level, and where it starts in the audition](Projects/Generative Audio Devices/proofs/2026-11-25-promises/takes.json)
+- [the PDL renderer, loaded in headless Chromium with no errors](Projects/Generative Audio Devices/proofs/2026-11-25-promises/renderer-in-chromium.png)
+- [the test's front door and what it found](Projects/Generative Audio Devices/native/promises/README.md)
+- [the promise test](Projects/Generative Audio Devices/native/promises/promise_test.js)
+- [the measurements](Projects/Generative Audio Devices/native/promises/measure.py)
+- [one held note through a patch, to a WAV](Projects/Generative Audio Devices/native/promises/probe.cpp)
+- [all eight archetypes, now and shifted, plus the audition](Projects/Generative Audio Devices/native/promises/render_archetypes.js)
+- [the proposed cutoff words](Projects/Generative Audio Devices/native/promises/candidate_regions.json)
+- [34 words, vocabulary as it is: 31 kept](Projects/Generative Audio Devices/native/promises/results.json)
+- [34 words, shifted cutoff words: 33 kept](Projects/Generative Audio Devices/native/promises/results-candidate.json)
+- [sub bass, written this cycle](Projects/Generative Audio Devices/native/promises/archetypes/sub_bass-seed-1.pdl)
+- [bright lead, written this cycle](Projects/Generative Audio Devices/native/promises/archetypes/bright_lead-seed-1.pdl)
+- [acid lead, written this cycle](Projects/Generative Audio Devices/native/promises/archetypes/acid_lead-seed-1.pdl)
+- [stab, written this cycle](Projects/Generative Audio Devices/native/promises/archetypes/stab-seed-1.pdl)
+- [drone, written this cycle](Projects/Generative Audio Devices/native/promises/archetypes/drone-seed-1.pdl)
+- [kick (copied from the Shop's recipes)](Projects/Generative Audio Devices/native/promises/archetypes/kick-seed-1.pdl)
+- [pluck (copied from the Shop's recipes)](Projects/Generative Audio Devices/native/promises/archetypes/pluck-seed-1.pdl)
+- [warm pad (copied from the Shop's recipes)](Projects/Generative Audio Devices/native/promises/archetypes/warm_pad-seed-1.pdl)
+- [a patch with no keyboard now gets an unplayed one](Projects/Generative Audio Devices/native/emit_native.js)
+- [names the promise test and the keyboard fix](Projects/Generative Audio Devices/native/README.md)
+
+_The cutoff words, held C3 saw, native engine (Rack's curve) · brightness and level against the unfiltered saw_
+| word | knob (midpoint) | cutoff | brightness | level | promise |
+| --- | --- | --- | --- | --- | --- |
+| closed — now | 0.075 | 14 Hz | 4% | −76 dB | kept |
+| dark — now | 0.275 | 55 Hz | 9% | −34 dB | broken: you can't hear the note |
+| open — now | 0.575 | 440 Hz | 14% | −2.6 dB | broken: it sounds dark |
+| bright — now | 0.875 | 3.5 kHz | 53% | −0.2 dB | kept |
+| dark — shifted | 0.475 | 220 Hz | 11% | −6.6 dB | kept |
+| open — shifted | 0.70 | 1.05 kHz | 23% | −0.9 dB | kept |
+| bright — shifted | 0.90 | 4.2 kHz | 60% | −0.1 dB | kept |
+
+_Changed in the workshop:_ README — new: the promise test's front door and what it found
+_Changed in the workshop:_ README — adds the promises/ row and the keyboard-less patch fix
+_Proposed for canon:_ Generative Audio Devices (§ Notes for Future Claude Instances, a new bullet after '**"Topology works" ≠ "patch makes sound."**') — the page lists the registry's catastrophic errors, and this is the first one that only a render could catch; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the native renders or played the apps, and nobody has compared them by ear to their Rack twins. That is still true, and only you can change it. The audition file is the one click that does. The filter findings are measured in the native engine, which follows Rack's curve. I haven't checked them in Rack itself. I set my brightness lines once, after seeing the first numbers. The −34 dB finding doesn't depend on them.
+
+_Next moves named:_ Your ears on the audition: whether the shifted cutoff words should become the vocabulary (the card beside this one) · If they do: write them into the vocabulary (v2.8) and the renderer's embedded copy together, re-check pluck and acid lead (their envelopes will open from a brighter starting point), and rerun every check · Move the knob vocabulary (regions, aliases, curves) out of the VCV file into one neutral file both targets read. That is the plan's step for making knob settings target-neutral, and the promise test now guards it · Max still waits for the patching standards; nothing here touched it
+<sub>`gad-steward-015` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-79f0789216" -->
+### 2026-11-25 — cycle 6
+
+taught item 13, proposed item 14 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="gad-steward-012" -->
 ### 2026-11-04 — cycle 5 — The house bass is now a VST3 and AU, built by VST Template's machinery, passing every check. It's installed on your Mac; Live just needs a rescan.
 > shipped · plugin installed, all checks pass · nobody has played it in Live yet
