@@ -1,0 +1,159 @@
+{
+ "fs": 48000,
+ "taps": 512,
+ "taps_per_period": 64,
+ "periods_under_the_taps": 8,
+ "rows": 256,
+ "scan": "f_mod = f0/32, locked to the note",
+ "one_surface_per_target": {
+  "harmonic": {
+   "C2": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.73,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.77e-06
+   },
+   "G2": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.77e-06
+   },
+   "C3": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.03,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.79e-06
+   },
+   "G3": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.81e-06
+   },
+   "C4": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.03,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.78e-06
+   },
+   "G4": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.78e-06
+   },
+   "C5": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 0.0,
+    "power_off_designed_lines": 1.79e-06
+   }
+  },
+  "piano": {
+   "C2": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.73,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.05e-06
+   },
+   "G2": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.06e-06
+   },
+   "C3": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.06,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.08e-06
+   },
+   "G3": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.13e-06
+   },
+   "C4": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.03,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.08e-06
+   },
+   "G4": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.09e-06
+   },
+   "C5": {
+    "partials": 24,
+    "landed_off_design_cents_max": 0.02,
+    "design_rounding_cents_max": 5.52,
+    "power_off_designed_lines": 2.09e-06
+   }
+  },
+  "bar": {
+   "C2": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.73,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.5e-06
+   },
+   "G2": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.52e-06
+   },
+   "C3": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.11,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.52e-06
+   },
+   "G3": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.53e-06
+   },
+   "C4": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.04,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.52e-06
+   },
+   "G4": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.0,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.52e-06
+   },
+   "C5": {
+    "partials": 6,
+    "landed_off_design_cents_max": 0.01,
+    "design_rounding_cents_max": 4.5,
+    "power_off_designed_lines": 4.54e-06
+   }
+  }
+ },
+ "fixed_hz_surface_both_ways": {
+  "-200": 0.0718,
+  "-100": 0.0432,
+  "-50": 0.0137,
+  "0": 0.001,
+  "50": 0.0134,
+  "100": 0.0414,
+  "200": 0.0941
+ },
+ "G3_piano_prefilter_True": {
+  "power_off_designed_lines": 2.13e-06,
+  "landed_off_design_cents_max": 0.0
+ },
+ "G3_piano_prefilter_False": {
+  "power_off_designed_lines": 0.00856,
+  "landed_off_design_cents_max": 0.0
+ }
+}
