@@ -15,32 +15,32 @@ forward_vector: "I am Floquet Time-Modulated Loops's scroll — the one page tha
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-25T12:18:14.123Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-25T12:22:28.433Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-11-25 (today)
-- **Plan:** agreed 2026-09-26 (60 days ago) · 13 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-25 (today)
+- **Plan:** agreed 2026-09-26 (60 days ago) · 14 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-25 (today) — One solved piano surface now plays every note from C2 to C5 cleanly. Before, a surface held for about a semitone. (`floquet-steward-023`)
-- **Last commit touching this project:** 2026-11-18 `26b9abd8` — ops(rich faces): 23 pieces keep their own canvas height, so a Retina screen or a zoom no longer doubles the drawing
+- **Last shipped:** 2026-11-25 (today) — The solved piano surface now sets its own loudness from a saw or a square wave, and holds through vibrato and an octave glide. (`floquet-steward-025`)
+- **Last commit touching this project:** 2026-11-25 `59bb6ae7` — steward(Floquet Time-Modulated Loops): cycle 10 — SPINNING UP. HOME: [Floquet Time-Modulated Loops](?deck=STATE&entry=Pro…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 10 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-25 — cycle 10 · taught item 19, proposed item 20 for canon
+- **Runs:** 11 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-11-25 — cycle 11 · taught item 21, proposed item 22 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 6, 8, 16, 20; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 20, from cycle 10 — 2026-11-25 — [[Floquet Time-Modulated Loops — tuning]]
+- **Proposed for canon:** 4 — items 6, 8, 16, 22; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 22, from cycle 11 — 2026-11-25 — [[Floquet Time-Modulated Loops — tuning]]
 
 ### Where this stands
 
-Floquet Time-Modulated Loops argues that the 'nothing changes over time' assumption under almost every audio loop is a choice. Its plan has five instruments. The first, a pumped resonator, is built but waits on Max, which is paused. The second (a string whose loudness and length are pumped) and the third (a 2D Torus wavetable surface played as a filter that changes over time) both have proofs in Python and the browser. The fourth works backward: pick the sound you want and solve for the wavetable that makes it. On 4 November that solve turned out to be a lookup. But the solved surface only held for about a semitone, because its filter bands sit fixed in hertz. This cycle reads the filter's…
+Floquet Time-Modulated Loops argues that the 'nothing changes over time' assumption under almost every audio loop is a choice. Its plan has five instruments. The first, a pumped resonator, is built but waits on Max, which is paused. The second (a string whose loudness and length are pumped) and the third (a wavetable surface played as a filter that changes over time) both have proofs in Python and the browser. The fourth works backward: pick the sound you want and solve for the surface that makes it. That solve turned out to be a lookup, and earlier today reading the filter's taps in pitch periods let one surface play every note from C2 to C5. This cycle closed its last two loose ends. The…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** Its script parses, and the browser filter still matches the Python. _(in 3 notes, the latest cycle 8)_
-- **rough since cycle 2:** Nobody has heard it yet: not the play page, and not the reels. _(in 9 notes, the latest cycle 10)_
+- **rough since cycle 2:** Nobody has heard it yet: not the play page, and not the reels. _(in 10 notes, the latest cycle 11)_
 - **rough since cycle 3:** target amplitudes still copy the sawtooth. _(in 3 notes, the latest cycle 10)_
 
 ### Open asks
@@ -59,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-11-25 — cycle 11 · taught item 21, proposed item 22 for canon
 - 2026-11-25 — cycle 10 · taught item 19, proposed item 20 for canon
 - 2026-11-03 — cycle 9 · taught item 17, proposed item 18 for canon
 - 2026-11-03 — cycle 8 · taught item 15, proposed item 16 for canon
@@ -66,8 +67,7 @@ _None._
 - 2026-11-03 — cycle 6 · taught item 11, proposed item 12 for canon
 - 2026-11-03 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-11-03 — cycle 4 · taught item 7, proposed item 8 for canon
-- 2026-11-03 — cycle 3 · taught item 5, proposed item 6 for canon
-- _…and 2 more in the trail below._
+- _…and 3 more in the trail below._
 
 ### Owed
 
@@ -80,7 +80,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **6.** 2026-11-03 · [[Floquet Time-Modulated Loops]] · § Stages 2–5 — the development arc, ### Stage 2 — Floquet Comb, a new paragraph after the first — Adds what the two-pump proof measured to the Stage 2 sketch, and corrects the tongue width to its two meanings.
 - **8.** 2026-11-03 · [[Floquet Time-Modulated Loops]] · § Open Questions, the bullet 'Does the tanh saturation in Stage 1 distort the Strutt picture?', a new progressed line after the existing one — The question asked which saturation is the right sound; Loudon answered it, and the measured level law is the reason it teaches well.
 - **16.** 2026-11-03 · [[Floquet Time-Modulated Loops]] · § Stages 2–5 — the development arc, ### Stage 3 — Floquet Kernel (wavetable as filter), a new paragraph after the first — Item 14 left the voice case open; the known-pitch test shows when the locked scan can follow a live voice and when it can't, and that sets the codebox's pitch input.
-- **20.** 2026-11-25 · [[Floquet Time-Modulated Loops]] · § Stages 2–5 — the development arc, ### Stage 4 — Floquet Engineering instrument, a new paragraph after the first — Item 18 told the page that one surface serves a semitone; the period-read taps lift that limit, and the paragraph should say so.
+- **22.** 2026-11-25 · [[Floquet Time-Modulated Loops]] · § Stages 2–5 — the development arc, ### Stage 4 — Floquet Engineering instrument, a new paragraph after the first — Item 20 described the solve with the target loudness copied from the sawtooth and the note held still; both are now measured, and the phase-indexed reader is the codebox's key constraint.
 
 <!-- scroll:now:end -->
 
@@ -109,6 +109,50 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="floquet-steward-025" -->
+### 2026-11-25 — cycle 11 — The solved piano surface now sets its own loudness from a saw or a square wave, and holds through vibrato and an octave glide.
+> shipped · fourth instrument's loose ends closed · steward leans the mode-bank form next
+
+**Loudness by design.** The piano target is now struck at 1/7 of the string, so partials 7, 14 and 21 are silent and the rest follow |sin(πk/7)|/k. The glockenspiel bar is voiced with its second mode nearly as loud as its first. The design divides by what the input actually has. A square wave has only 15 harmonics below the fold against 21 sounding piano partials, so the old one-harmonic-per-partial rule went: one harmonic now feeds several partials, the same tap-band carrying several modes on different rungs of the scan. At held G3 the worst level error is 0.02 dB from a sawtooth and 0.10 dB from a square wave. Silent partials sit 127 dB or more under the loudest.
+
+**A pitch that moves.** I tried two ways to place the taps when the period changes on every sample. One reads k/64 of the period *as it is now*. The other reads the moment the note's phase was k/64 of a period ago, a delay line that remembers the note's path. The history taps hold through ±100-cent vibrato and an octave glide (worst level 0.33 dB, 0.0009 % of power off the design). The retuned taps fall apart even under light vibrato (11 to 44 % off). A mode can only read its harmonic if the taps sample it at the same phase steps every time. So in the codebox the reader has to be a delay line indexed by the pitch's phase, not by time. Measured by resampling the output onto an even grid of the pitch's phase, which turns a moving note back into a held one.
+
+**Artifacts:**
+- [Left: designed vs measured loudness, saw and square. Right: the two ways to place taps under a moving pitch.](Projects/Floquet Time-Modulated Loops/inverse/moving_pitch_figure.png)
+- [29 s: four held takes (piano and bar, saw then square), then vibrato and glide, each by history then by now. The 'now' takes should smear.](Projects/Floquet Time-Modulated Loops/inverse/renders/reel_9_loudness_and_moving_pitch.wav)
+- [The struck piano at G3, with its 7th, 14th and 21st silent.](Projects/Floquet Time-Modulated Loops/inverse/renders/G3_piano_struck.wav)
+- [The voiced glockenspiel bar at G3.](Projects/Floquet Time-Modulated Loops/inverse/renders/G3_bar_voiced.wav)
+- [Whole-tone vibrato, taps by history.](Projects/Floquet Time-Modulated Loops/inverse/renders/piano_vibrato_100c.wav)
+- [Octave glide, taps by history.](Projects/Floquet Time-Modulated Loops/inverse/renders/piano_glide_octave.wav)
+- [The proof: designed loudness, any input, phase-indexed taps, order-tracked measure.](Projects/Floquet Time-Modulated Loops/inverse/moving_pitch.py)
+- [Draws the figure.](Projects/Floquet Time-Modulated Loops/inverse/moving_pitch_figure.py)
+- [Every number above.](Projects/Floquet Time-Modulated Loops/inverse/moving_pitch_report.json)
+- [The workshop note: method, tables, what to hear, what's open.](Projects/Floquet Time-Modulated Loops/inverse/Working Backward — loudness and a moving pitch.md)
+
+_Piano target, sawtooth input, scan locked at the pitch ÷ 32 — worst level vs the design / power off the design_
+| pitch | taps by history | taps by now |
+| --- | --- | --- |
+| held G3 | 0.02 dB / 0.0002 % | 0.02 dB / 0.0002 % |
+| vibrato ±30 cents, 5.5 Hz | 0.25 dB / 0.0005 % | 11.6 dB / 11 % |
+| vibrato ±100 cents, 6 Hz | 0.25 dB / 0.0006 % | 21 dB / 44 % |
+| octave glide, 2 s round trip | 0.33 dB / 0.0009 % | 10.5 dB / 1.2 % |
+
+_Changed in the workshop:_ Working Backward — loudness and a moving pitch — New workshop note for the fourth instrument's third proof.
+_Proposed for canon:_ Floquet Time-Modulated Loops (§ Stages 2–5 — the development arc, ### Stage 4 — Floquet Engineering instrument, a new paragraph after the first) — Item 20 described the solve with the target loudness copied from the sawtooth and the note held still; both are now measured, and the phase-indexed reader is the codebox's key constraint.; owed in the tuning ledger until Loudon's review; it replaces item 20
+
+_Left rough:_ Nobody has heard it yet: not the play page, and not the reels. That needs your ears, and I can't do it from here. The anti-fold low-pass is idealised (an input built with harmonics 1–31 only), so a real pitch-following one is unmeasured, and the pitch is known exactly, as on a synth voice.
+
+_Next moves named:_ Build the mode-bank form of the period-read filter (about 24 band-pass and shift pairs, each centre following the pitch's phase) and check it matches the 512-tap reader. That is what a codebox can afford. · Replace the idealised input with a real pitch-following low-pass and measure the leak. · Write down the codebox's signal flow for when the Max pause lifts: running pitch phase → table of phase-step times → phase-indexed taps → scan row from phase ÷ 32.
+<sub>`floquet-steward-025` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-5d1145b2fc" -->
+### 2026-11-25 — cycle 11
+
+taught item 21, proposed item 22 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="floquet-steward-023" -->
 ### 2026-11-25 — cycle 10 — One solved piano surface now plays every note from C2 to C5 cleanly. Before, a surface held for about a semitone.
 > shipped · held notes measured, glides untested · steward leans mode bank next

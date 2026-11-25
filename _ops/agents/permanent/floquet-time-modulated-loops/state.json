@@ -1,7 +1,7 @@
 {
-  "iteration": 10,
-  "last_active": "2026-11-25T12:18:14.123Z",
-  "last_read_cursor": "floquet-steward-023",
+  "iteration": 11,
+  "last_active": "2026-11-25T12:22:28.433Z",
+  "last_read_cursor": "floquet-steward-025",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,
