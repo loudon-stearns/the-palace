@@ -100,6 +100,11 @@ Seventeen seconds. Manim draws the mathematics: two waves a little apart in pitc
 - [ffmpeg's join](Shop/Manim CE/proofs/2026-11-15-beats-teaching-clip/join.sh)
 - [what the join measured](Shop/Manim CE/proofs/2026-11-15-beats-teaching-clip/join-report.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-25" at="2026-11-26T00:14:41.970Z" files="Shop%2FManim%20CE%2Fproofs%2F2026-11-15-beats-teaching-clip%2Fbeats-teaching-clip.mp4=188789a3ff1b;Shop%2FManim%20CE%2Fproofs%2F2026-11-15-4k60%2Fbeats-teaching-clip-2160p60.mp4=25dc63535069" -->
+**Heard and seen.** Loudon, 2026-11-25: "it works well as it is."
+- pick · `beats-teaching-clip.mp4`
+<!-- /scroll:answer -->
+
 <sub>Shop crossing, 2026-11-15 · Manim CE 0.20.1 (Study, 1080p30) · Kokoro af_heart, its card-check script copied with TEXT and VOICE changed, plus its word timings kept · ffmpeg 8.1 · made by the shop-tests-motion session; the same section stands on Manim CE's and ffmpeg's scrolls</sub>
 <!-- /scroll:entry -->
 
