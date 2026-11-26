@@ -212,6 +212,21 @@ The question: **of the seven versions of each sound, which is the least noisy an
 - [every number, every setting](Shop/Stable Audio Open/proofs/2026-11-15-noise-fault/report.json)
 - [the render script](Shop/Stable Audio Open/proofs/2026-11-15-noise-fault/render.py) · [the medium arm](Shop/Stable Audio Open/proofs/2026-11-15-noise-fault/medium.py) · [the measures](Shop/Stable Audio Open/proofs/2026-11-15-noise-fault/measure.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-25" at="2026-11-26T00:05:47.660Z" files="Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-a-default.m4a=66fde3669c58;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-b-steps32.m4a=2fae90526ae1;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-c-euler32.m4a=64a4b111588c;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-d-dpmpp32.m4a=aa401c10007b;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-e-cfg3.m4a=6631b04820a0;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-f-cleanup.m4a=12284d6934ff;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fstep-g-medium.m4a=ca849f3185cc;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-a-default.m4a=3f7239cc011e;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-b-steps32.m4a=16549d8802e9;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-c-euler32.m4a=c58c4a7068cb;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-d-dpmpp32.m4a=02e6fa52fe40;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-e-cfg3.m4a=fe9ab53ebe82;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-f-cleanup.m4a=3dae739f136c;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fhall-g-medium.m4a=4a98ea8133ea;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-a-default.m4a=d04de943e45b;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-b-steps32.m4a=2551632178fb;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-c-euler32.m4a=d5a0c6105034;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-d-dpmpp32.m4a=42ccad64a4c4;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-e-cfg3.m4a=8ffc42d5ca67;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-f-cleanup.m4a=1d2021944a7d;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fpad-g-medium.m4a=c58ff89e5edc;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fceiling-step-hand.m4a=77ed3a805e0c;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fceiling-step-through-same-small.m4a=90ecfe06c005;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fceiling-bed-hand.m4a=580795ad42ce;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-noise-fault%2Fceiling-bed-through-same-small.m4a=4aa981d7ad4d" -->
+**Heard.** Loudon, 2026-11-25: "I think the noise reduction is best on the material with transients and spaces, on the pads I am not sure if it helps at all."
+- note · `step-e-cfg3.m4a` — "a horrible noise happens in this one."
+- note · `step-a-default.m4a` — "this sounds quite natural but noisey."
+- pick · `step-f-cleanup.m4a`
+- pick · `hall-b-steps32.m4a`
+- note · `hall-g-medium.m4a` — "This is just a wall of noise"
+- note · `pad-c-euler32.m4a` — "This sounds like bad audio compression, like mp3 pushed too hard."
+- note · `pad-d-dpmpp32.m4a` — "again bad audio compression, maybe it is the original sound?"
+- note · `pad-e-cfg3.m4a` — "This is cool!"
+- note · `pad-f-cleanup.m4a` — "Sounds good"
+- note · `pad-g-medium.m4a` — "Nice and stereo"
+- pick · `step-b-steps32.m4a`
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · small-sfx and small-music through PyTorch on MPS; medium through `_tools/stable-audio-3/optimized/mlx` (DiT fp16, decoder fp32), its weights 5.2 GB from `stabilityai/stable-audio-3-optimized` · seeds 1703 (step, hall) and 7 (pad) · one seed per setting, so each line is a tendency on one sound, not a rule · the measures say where to listen, not what is heard</sub>
 <!-- /scroll:entry -->
 
