@@ -144,6 +144,10 @@ If yes, every narration writes it as `[RNBO](/ɹˈAnbˌO/)` from now on, so the 
 - [phonemes and loudness](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/report-rainbow.json)
 - [the script](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/rainbow.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:35:03.280Z" files="Shop%2FKokoro%2Fproofs%2F2026-11-15-rnbo-three-ways%2Frnbo-rainbow.m4a=8c3fa6fd2371" -->
+**Heard.** Loudon, 2026-11-26: "perfect."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-25 · kokoro in ~/.venvs/kokoro, af_bella, speed 1.0 · render 0.75 s for 5.08 s of speech · made by the session holding the Shop baton, straight after his answer</sub>
 <!-- /scroll:entry -->
 
