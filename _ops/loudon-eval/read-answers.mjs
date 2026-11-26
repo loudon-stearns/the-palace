@@ -11,7 +11,8 @@
 //
 // --open reads the notes the way the QUEUE does: the same fold (buildQueue in the app's
 // queue-model.js, as the companion's review-notes.js reads it), so a note is open here exactly
-// when its REVIEW NOTE card is open on the deck: not yet granted or denied. Both kinds come
+// when its REVIEW NOTE card is open on the deck: not yet granted or denied, and not taken up
+// by the session that acted on it (take-answer.mjs). Both kinds come
 // back: notes from a rich face's review dock, and answers from a rough sent through the
 // answers server. Work on a page begins by reading them ([[Review Layer]]).
 //
@@ -75,7 +76,7 @@ export function readAnswers(text, { page, task, since } = {}) {
 // The lines the review fold reads: the notes, the grants and denies that answer them, and
 // the RETRACTs that withdraw either, so a retracted answer reopens its card here as on the
 // deck (the same set as the app's review-notes.js; SCHEMA — Reference §9).
-const REVIEW_LINES = /"human_eval"|"RESOURCE_GRANT"|"RESOURCE_DENY"|"RETRACT"/;
+const REVIEW_LINES = /"human_eval"|"RESOURCE_GRANT"|"RESOURCE_DENY"|"RETRACT"|"answer_taken"/;
 
 export function reviewMessages(text) {
   const out = [];
@@ -135,7 +136,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (flag('json')) { console.log(JSON.stringify(open, null, 2)); process.exit(0); }
     if (!open.length) { console.log(`no open review notes${page ? ` on "${page}"` : ''} — board: ${board}`); process.exit(0); }
     console.log(open.map((r) => showOpen(r)).join('\n\n'));
-    console.log(`\n(open = not yet granted or denied on the QUEUE; the run that takes one up says so in its commit)`);
+    console.log(`\n(open = not yet granted or denied on the QUEUE, and not taken up. The session that acts on one closes it:\n node _ops/loudon-eval/take-answer.mjs --id <id> --commit <hash> --changed "<what it changed>")`);
     process.exit(0);
   }
   let found = readAnswers(readFileSync(board, 'utf8'), { page, task, since });

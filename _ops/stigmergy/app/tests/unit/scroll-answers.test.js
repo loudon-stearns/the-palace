@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
-import { findQuestion, saysUnheard, senseOf, parseAnswers, cleanMarks, formatAnswerBlock, insertAnswer, proofName, ledgerLine, sectionState, staleFiles, countStates, openQuestions } from '../../src/lib/scroll-answers.js';
-import { parseMakingSections } from '../../src/lib/scroll-view.js';
+import { findQuestion, saysUnheard, senseOf, parseAnswers, cleanMarks, formatAnswerBlock, insertAnswer, proofName, ledgerLine, sectionState, staleFiles, countStates, openQuestions, takeUpsForSection } from '../../src/lib/scroll-answers.js';
+import { parseMakingSections, cardSpec } from '../../src/lib/scroll-view.js';
 
 describe('findQuestion — the forms the palace writes', () => {
   test('The question: **…**', () => {
@@ -174,5 +174,21 @@ describe('sectionState and the count', () => {
   test('any section can be answered, asked or not, and then counts as answered', () => {
     const b = parseMakingSections(insertAnswer(SCROLL, 'run-b', BLOCK)).find((s) => s.id === 'run-b');
     expect(sectionState(b)).toBe('answered');
+  });
+});
+
+describe('a take-up shows beneath the answer it closed', () => {
+  const note = { id: 'n1', ts: '2026-11-17T10:00:00.000Z', type: 'BROADCAST', payload: { kind: 'human_eval', entry: 'X', scroll: { section: 'test-a' } } };
+  const take = { id: 't1', ts: '2026-11-18T09:00:00.000Z', type: 'REPLY', re: 'n1', from: 'Shop session', payload: { kind: 'answer_taken', by: 'Shop session', commit: 'abc1234', changed: 'the walk uses twenty steps' } };
+  test('matched by section and the instant the answer was sent', () => {
+    const m = takeUpsForSection('test-a', [note, take], new Map([['n1', take]]));
+    expect(m.get('2026-11-17T10:00:00.000Z')).toEqual({ by: 'Shop session', commit: 'abc1234', changed: 'the walk uses twenty steps', no_change: null, ts: '2026-11-18T09:00:00.000Z' });
+    expect(takeUpsForSection('other', [note, take], new Map([['n1', take]])).size).toBe(0);
+  });
+  test('cardSpec hangs it on the answer; a retracted take-up is gone', () => {
+    const sec = parseMakingSections(insertAnswer(SCROLL, 'test-a', BLOCK)).find((s) => s.id === 'test-a');
+    expect(cardSpec(sec, [note, take]).answers[0].taken).toMatchObject({ commit: 'abc1234' });
+    expect(cardSpec(sec, [note]).answers[0].taken).toBeUndefined();
+    expect(cardSpec(sec, [note, take, { id: 'r', type: 'RETRACT', re: 't1' }]).answers[0].taken).toBeUndefined();
   });
 });

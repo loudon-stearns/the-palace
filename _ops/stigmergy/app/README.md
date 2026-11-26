@@ -247,6 +247,10 @@ inside it.
   writes the same address into the URL.
 - **A file remade after an answer.** `files` holds the first 12 hex of each file's SHA-256 as it was. When
   one changes, the answer stays and reads "about an earlier file", and the section waits again.
+- **Closing it.** The session that acts on an answer closes its QUEUE card with
+  `node _ops/loudon-eval/take-answer.mjs --page "<Entry>" --section <id> --commit <hash> --changed "…"`
+  (or `--no-change "<why>"`); the scroll then shows `taken up …` beneath his words
+  (`_ops/loudon-eval/README.md` § Closing an answer you acted on).
 - His unsent words are kept in the browser (`localStorage`, `scrollreview:<Entry>:<section>`) until a send
   lands. The public read view shows none of this.
 
