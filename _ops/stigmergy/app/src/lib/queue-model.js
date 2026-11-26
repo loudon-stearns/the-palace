@@ -54,7 +54,7 @@
 
 import { tsCompare, tsToEpoch } from './format.js';
 import { normalizeApplyOp } from './weave-apply-op.js';
-import { retractedIds, isWithdrawn, liveAnswers, liveAnswerFor, askKey } from '../../../live-answers.mjs';
+import { retractedIds, isWithdrawn, liveAnswers, liveAnswerFor, askKey, liveTakeUps } from '../../../live-answers.mjs';
 
 // ── Build the open queue from board messages ─────────────────────────────────
 
@@ -372,7 +372,8 @@ export function buildQueue(messages) {
 
   // Loudon's rich-face notes, one card per page and round (buildReviewCards).
   // A retracted send leaves its round.
-  items.push(...buildReviewCards(messages.filter((m) => !(m && typeof m === 'object' && isRetracted(m))), responded));
+  // A note a session has taken up (a live `answer_taken`, live-answers.mjs) is closed too.
+  items.push(...buildReviewCards(messages.filter((m) => !(m && typeof m === 'object' && isRetracted(m))), responded, new Set(liveTakeUps(messages, { retracted }).keys())));
 
   return rankQueue(items);
 }
@@ -400,6 +401,9 @@ function answerOf(a) {
 //   - a RESOURCE_GRANT/DENY on any send answers it and every send of the round
 //     at or before it (by ts, board order on a tie) -- the card it was given on
 //     showed all of them;
+//   - a live `answer_taken` REPLY on a send (a session acted on it and cites its
+//     commit, or says why nothing changed) closes that one send; a RETRACT of the
+//     take-up reopens it;
 //   - the card gathers the notes of the sends after that, newest send winning
 //     a section, and leaves out any note whose section and words an answered
 //     send already carried;
@@ -408,7 +412,7 @@ function answerOf(a) {
 // A round whose new sends add nothing new raises no card. Pages match without
 // regard to case. A human_eval that names no page (a loudon-eval rating sheet,
 // read back by the session that asked for it) or carries no words stays off.
-function buildReviewCards(messages, responded) {
+function buildReviewCards(messages, responded, taken = new Set()) {
   const rounds = new Map();                    // page+round key -> [{ m, review, epoch, order }]
   messages.forEach((m, order) => {
     if (m?.payload?.kind !== 'human_eval') return;
@@ -430,7 +434,9 @@ function buildReviewCards(messages, responded) {
     sends.forEach((s, i) => { if (responded.has(s.m.id)) answeredUpTo = i; });
     const answered = new Set();
     for (const s of sends.slice(0, answeredUpTo + 1)) for (const n of s.review.notes) answered.add(noteKey(n));
-    const open = sends.slice(answeredUpTo + 1);
+    // A take-up closes the one send it names, and no other: a session acts on one
+    // answer at a time, where his grant on the card answered everything it showed.
+    const open = sends.slice(answeredUpTo + 1).filter((s) => !taken.has(s.m.id));
     if (open.length === 0) continue;
 
     const bySection = new Map();               // section (null = the page) -> note; first-seen order

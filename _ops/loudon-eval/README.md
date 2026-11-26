@@ -68,6 +68,37 @@ Chromium against a scratch STIGMERGY proved the REVIEW NOTE card, the 502 fallba
 `file://` copy block. The card for answers reads as a note on the page, "sent from" the rough,
 never "on the rich face of" (`queue-model.js` readReview `via`).
 
+## Closing an answer you acted on — `take-answer.mjs`
+
+Every answer Loudon sends raises a REVIEW NOTE card on the QUEUE. The session that acts on one closes
+it, so he is not asked for a second click (Loudon, 2026-11-26: "make sure you are closing/archiving
+discussions as we go"):
+
+```
+node _ops/loudon-eval/take-answer.mjs --page "<Entry>" --list
+node _ops/loudon-eval/take-answer.mjs --page "<Entry>" --section <section id> --commit <hash> --changed "<what it changed>"
+node _ops/loudon-eval/take-answer.mjs --id <note id> --no-change "<why nothing changed>"
+```
+
+- **It closes by evidence.** `--commit` with `--changed`, or `--no-change` with the reason; the commit is
+  checked to exist. With neither it refuses. It posts a REPLY whose `re` is the note and whose payload is
+  `kind: "answer_taken"` (`entry`, `section`, `note_id`, `by`, `commit`, `changed` or `no_change`), from
+  whoever took it up (`--by`, else the page). It is that session's report and never an answer in
+  TRICKSTER's name.
+- **What reads it.** The QUEUE and `read-answers.mjs --open` treat a note with a live take-up as closed
+  (`_ops/stigmergy/live-answers.mjs`, `liveTakeUps`). It closes the one note it names; his own grant or
+  deny still answers everything the card showed. A RETRACT naming the take-up reopens the note. On the
+  scroll, the answer shows `taken up · <date> · by <who> · <commit> — <what>` beneath his words.
+- **`--page … --section …`** closes every open note he sent from that scroll section; `--id` names one
+  note, of any kind (a rich face's dock note too), and repeats.
+- **The ledger.** For a scroll answer it appends `- taken up · <date> · \`<proof>\` · <commit> · <what> ·
+  by <who>` to the page's tuning ledger, in the checkout it is run from, and prints the paths to commit.
+  It never commits. His own line stays `owed a review`: taking an answer up is not the review of the card
+  (`Shop/Maker.md` § Testing and Improving a Specialist), which is an elder's, with him. `--no-ledger`
+  posts to the board only.
+- Tests: `node --test _ops/stigmergy/tests/take-answer.test.mjs`, and the app's
+  `tests/unit/queue-answer-taken.test.js`.
+
 ## The rating sheet
 
 ```bash

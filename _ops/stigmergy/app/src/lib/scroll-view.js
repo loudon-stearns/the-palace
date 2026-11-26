@@ -4,8 +4,8 @@
 // and lift each section's artifacts so ArtifactSlot can render them inline.
 
 import { SKIP_STAGES, pageEnded } from '../../../orchestrator/src/batch-due.js';
-import { liveAnswers, liveAnswerFor } from '../../../live-answers.mjs';
-import { parseAnswers, findQuestion } from './scroll-answers.js';
+import { liveAnswers, liveAnswerFor, liveTakeUps } from '../../../live-answers.mjs';
+import { parseAnswers, findQuestion, takeUpsForSection } from './scroll-answers.js';
 
 const ENTRY_RE = /<!--\s*scroll:entry id="([^"]+)"\s*-->([\s\S]*?)<!--\s*\/scroll:entry\s*-->/g;
 const MEDIA_EXT = /\.(png|jpe?g|gif|webp|svg|wav|mp3|ogg|m4a|flac|mp4|webm|mov|m4v|html?|pdf)$/i;
@@ -222,7 +222,10 @@ export function cardSpec(section, messages) {
   // Loudon's answers live in the section's own text as marked blocks
   // (scroll-answers.js). They are lifted out of the prose and shown by the
   // card's review foot, with the question the section asks.
-  const { body: prose, answers } = parseAnswers(section.body);
+  const { body: prose, answers: found } = parseAnswers(section.body);
+  // An answer a session has taken up says so beneath it (take-answer.mjs).
+  const taken = found.length ? takeUpsForSection(section.id, messages, liveTakeUps(messages)) : new Map();
+  const answers = taken.size ? found.map((a) => (a.at && taken.has(a.at) ? { ...a, taken: taken.get(a.at) } : a)) : found;
   const review = { question: findQuestion(prose), answers, sectionBody: section.body, ownPaths: (section.artifacts || []).map((a) => a.path) };
   if (!msg) {
     return { id: section.id, heading: section.heading, fromMessage: false, prose, artifacts: splitHeavy(section.artifacts), footer: section.footer, ...review };

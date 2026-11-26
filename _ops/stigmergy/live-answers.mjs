@@ -93,6 +93,36 @@ export function liveAnswers(messages, { retracted, pick = 'last' } = {}) {
   return out;
 }
 
+// ── Take-ups: an answer of Loudon's, acted on ───────────────────────────────
+//
+// A `human_eval` note is Loudon's word on a page: a review note from a rich
+// face, an answer sent from a scroll. Until 2026-11-26 only his own grant or
+// deny on its QUEUE card closed it, so every answer he gave cost him a second
+// click. A take-up closes it by evidence instead: a REPLY whose `re` names the
+// note and whose payload is `kind: "answer_taken"`, saying who took it up, the
+// commit that acted on it, and what it changed or why nothing did
+// (_ops/loudon-eval/take-answer.mjs posts it). It is the acting session's
+// report, never an answer in TRICKSTER's name. A RETRACT naming the take-up
+// withdraws it, and the note is open again.
+export const TAKE_KIND = 'answer_taken';
+
+/** A REPLY that takes up the note its `re` names. */
+export function isTakeUp(m) {
+  return !!m && m.type === 'REPLY' && !!m.payload && m.payload.kind === TAKE_KIND && nonEmpty(m.re) !== null;
+}
+
+/** Every live take-up, keyed by the note it took up: Map<note id, take-up message>; the last in board order wins. */
+export function liveTakeUps(messages, { retracted } = {}) {
+  const out = new Map();
+  if (!Array.isArray(messages)) return out;
+  const gone = retracted || retractedIds(messages);
+  for (const m of messages) {
+    if (!isTakeUp(m) || isWithdrawn(m, gone)) continue;
+    out.set(m.re, m);
+  }
+  return out;
+}
+
 /**
  * The live answer to one ask, or null: the answer keyed by its `request_id`,
  * else by its own `id` (see The key, above).

@@ -112,6 +112,9 @@ function PastAnswer({ answer, earlier }) {
       {answer.marks.map((k, i) => (
         <div key={i} style={{ ...dim, fontSize: 12, color: k.kind === 'flag' ? 'var(--warn)' : 'var(--phosphor)', marginTop: 1 }}>◆ {k.kind} · {k.file}{k.note ? ` — ${k.note}` : ''}</div>
       ))}
+      {answer.taken ? (
+        <div data-testid="section-answer-taken" style={{ ...dim, marginTop: 3 }}>taken up{answer.taken.ts ? ` · ${String(answer.taken.ts).slice(0, 10)}` : ''}{answer.taken.by ? ` · by ${answer.taken.by}` : ''}{answer.taken.commit ? ` · ${answer.taken.commit}` : ''} — {answer.taken.no_change ? `no change: ${answer.taken.no_change}` : answer.taken.changed}</div>
+      ) : null}
     </div>
   );
 }

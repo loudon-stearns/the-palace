@@ -243,3 +243,23 @@ export function openQuestions(sections, stale = {}) {
   }
   return out;
 }
+
+/**
+ * The take-ups that closed a section's answers, keyed by the answer's `at`
+ * stamp: Map<at, { by, commit, changed, no_change, ts }>. An answer's block and
+ * its board note carry the same instant (server/scroll-answer.js), which is how
+ * the two are matched. `takeUps` is live-answers.mjs liveTakeUps(messages).
+ */
+export function takeUpsForSection(sectionId, messages, takeUps) {
+  const out = new Map();
+  if (!sectionId || !Array.isArray(messages) || !takeUps || takeUps.size === 0) return out;
+  for (const m of messages) {
+    const p = m && m.payload;
+    if (!p || p.kind !== 'human_eval' || !p.scroll || p.scroll.section !== sectionId) continue;
+    const t = takeUps.get(m.id);
+    if (!t) continue;
+    const tp = t.payload || {};
+    out.set(m.ts, { by: tp.by || t.from || null, commit: tp.commit || null, changed: tp.changed || null, no_change: tp.no_change || null, ts: t.ts || null });
+  }
+  return out;
+}
