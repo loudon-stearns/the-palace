@@ -1,0 +1,18 @@
+{
+  "made": "2026-11-25",
+  "voice": "af_bella",
+  "load_sec": 5.6,
+  "takes": {
+    "rainbow": {
+      "text": "The patch is written in rainbow, then exported from rainbow to a plugin.",
+      "phonemes": [
+        "ðə pˈæʧ ɪz ɹˈɪtn ɪn ɹˈAnbˌO, ðˈɛn ˈɛkspˌɔɹTᵻd fɹʌm ɹˈAnbˌO tə ɐ plˈʌɡɪn."
+      ],
+      "render_sec": 0.75,
+      "audio_sec": 5.08,
+      "lufs": -16.03,
+      "true_peak_dbtp": -1.0
+    }
+  },
+  "heard_by": "nobody yet"
+}

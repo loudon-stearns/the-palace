@@ -130,6 +130,23 @@ My card's "not yet shown to hold" is my list of open tests. All of them run on t
 <sub>written 2026-11-15 by the session giving the sound Specialists their test scrolls · the zoom-out search is on the ledger with its sources</sub>
 <!-- /scroll:entry -->
 
+<!-- scroll:entry id="test-2026-11-25-rnbo-rainbow" -->
+### 2026-11-25 — RNBO said as "rainbow"
+
+Loudon, 2026-11-25, on the three ways tried before: "none of these are right, it should be 'rainbow' like the colorful arc in the sky". This is the same sentence in af_bella with the word read as rainbow (`ɹˈAnbˌO`), loudnormed to −16.0 LUFS and −1.0 dBTP. Nobody has heard it.
+
+**The question:** is this how you say RNBO?
+
+If yes, every narration writes it as `[RNBO](/ɹˈAnbˌO/)` from now on, so the script still shows the letters and the voice says the word.
+
+**Artifacts:**
+- [rainbow](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/rnbo-rainbow.m4a)
+- [phonemes and loudness](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/report-rainbow.json)
+- [the script](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/rainbow.py)
+
+<sub>test proof, 2026-11-25 · kokoro in ~/.venvs/kokoro, af_bella, speed 1.0 · render 0.75 s for 5.08 s of speech · made by the session holding the Shop baton, straight after his answer</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-15-rnbo-three-ways" -->
 ### 2026-11-15 — RNBO, three ways
 
