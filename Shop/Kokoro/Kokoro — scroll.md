@@ -146,6 +146,10 @@ The question: **which of the three is how you say RNBO, or is it none of them?**
 - [phonemes, loudness and the determinism check](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/report.json)
 - [the script](Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/rnbo.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-25" at="2026-11-26T00:15:19.808Z" files="Shop%2FKokoro%2Fproofs%2F2026-11-15-rnbo-three-ways%2Frnbo-letters.m4a=af3e2257f9f1;Shop%2FKokoro%2Fproofs%2F2026-11-15-rnbo-three-ways%2Frnbo-ren-bo.m4a=1e7349111754;Shop%2FKokoro%2Fproofs%2F2026-11-15-rnbo-three-ways%2Frnbo-rin-bo.m4a=88b711df798d" -->
+**Heard.** Loudon, 2026-11-25: "none of these are right, it should be 'rainbow' like the colorful arc in the sky"
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · kokoro in ~/.venvs/kokoro, af_bella, speed 1.0, Study tier · renders took 6 to 8.5 s each with other jobs running on the Mac, slower than the card's 1.6 s</sub>
 <!-- /scroll:entry -->
 

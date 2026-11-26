@@ -66,3 +66,4 @@ Written by the session giving the sound Specialists their test scrolls; owed a r
 - run · 2026-11-17 · the second light enrichment round (1 job: two-commas-remake; `Enrichment/light-round-2026-11-2/pieces/Kokoro/`), study · nothing new · by the bench
 - heard and seen by Loudon · 2026-11-25 · `Enrichment/light-round-2026-11-2/pieces/Kokoro/` · "note two-commas.m4a: In this audio file, the better way to say it is the second version, with more space." · owed a review
 - heard and seen by Loudon · 2026-11-25 · `test-2026-11-15-beats-teaching-clip` · "it works well as it is. · pick beats-teaching-clip.mp4" · owed a review
+- heard by Loudon · 2026-11-25 · `Shop/Kokoro/proofs/2026-11-15-rnbo-three-ways/` · "none of these are right, it should be 'rainbow' like the colorful arc in the sky" · owed a review
