@@ -54,7 +54,9 @@ export function findQuestion(body) {
   const lines = String(body || '').split('\n');
   for (const raw of lines) {
     const line = raw.trim();
-    let m = /(?:\bThe|\bA) question(?: for [^:.*\n]{1,40})?\s*[:.]\s*\**\s*(.+)$/i.exec(line);
+    // Capitalised and at the start of a sentence: "…which raises a question. And…" in a
+    // steward's prose is not the section asking him something.
+    let m = /(?:^|[.!?*]\s+|\*\*)(?:The|A) question(?: for [^:.*\n]{1,40})?\s*[:.]\s*\**\s*(.+)$/.exec(line);
     if (!m) m = /What only an? [^:\n]{1,30} can say:\s*(.+)$/i.exec(line);
     if (m && stripBold(m[1])) return stripBold(m[1]);
   }
@@ -186,8 +188,8 @@ export function ledgerLine({ by = 'Loudon', date, sense, proof, words, marks = [
 
 /**
  * Where a section stands, for the count and the card:
- *   null       — nothing here asks him anything
- *   'waiting'  — it asks, and he has not answered
+ *   null       — nothing here asks him anything: no question stated, or nothing to play or look at
+ *   'waiting'  — it shows him something and states a question, and he has not answered
  *   'earlier'  — he answered, and a file has been remade since
  *   'answered' — his newest answer is about the files as they are
  * `current` is { palacePath: sha12 } for the files as they are now; a path it
@@ -196,15 +198,16 @@ export function ledgerLine({ by = 'Loudon', date, sense, proof, words, marks = [
 export function sectionState({ id, body, artifacts = [] }, current = null) {
   if (!id) return null;
   const { body: prose, answers } = parseAnswers(body);
-  // Only a section that shows him something waits on him: a written list of
-  // open tests names questions without putting anything in front of him.
-  const unheard = saysUnheard(prose);
-  const asks = artifacts.length > 0 && (!!findQuestion(prose) || unheard);
+  // A section waits on him only when it shows him something AND states a
+  // question (2026-11-25). "Nobody has heard this" alone is a maker's honest
+  // note, not a question: stewards write it on most of what they ship, and it
+  // put 117 false waits on project scrolls. Such a section still takes an answer.
+  const asks = artifacts.length > 0 && !!findQuestion(prose);
   if (answers.length === 0) {
     if (!asks) return null;
     // A verdict already written into the prose, by the bench's `present` or by
     // hand, stands as an answer unless the section still says someone has not heard.
-    return saidInProse(prose) && !unheard ? 'answered' : 'waiting';
+    return saidInProse(prose) && !saysUnheard(prose) ? 'answered' : 'waiting';
   }
   const stale = staleFiles(answers[answers.length - 1], current);
   return stale.length ? 'earlier' : 'answered';
@@ -221,4 +224,22 @@ export function countStates(states) {
   let waiting = 0, answered = 0;
   for (const s of states) { if (s === 'waiting' || s === 'earlier') waiting++; else if (s === 'answered') answered++; }
   return { waiting, answered };
+}
+
+/**
+ * The open questions on a scroll, in trail order, for the strip at its top:
+ * [{ id, heading, question, state }]. `stale` is the server's map of section id
+ * to files remade since his newest answer (scroll-answer.js reviewOf), which
+ * sends an answered section back to waiting as 'earlier'.
+ */
+export function openQuestions(sections, stale = {}) {
+  const out = [];
+  for (const s of sections || []) {
+    if (!s || !s.id) continue;
+    let state = sectionState(s);
+    if (state === 'answered' && stale && stale[s.id] && stale[s.id].length) state = 'earlier';
+    if (state !== 'waiting' && state !== 'earlier') continue;
+    out.push({ id: s.id, heading: s.heading || null, question: findQuestion(parseAnswers(s.body).body) || s.heading || s.id, state });
+  }
+  return out;
 }

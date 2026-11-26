@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import FaceSwitch from '../FaceSwitch.jsx';
 import { orderFaces, nextFace, richHref } from '../../lib/faces.js';
 import { Box, Button } from '../primitives.jsx';
@@ -17,6 +17,8 @@ import MakingCard from './MakingCard.jsx';
 import WatchPane from './WatchPane.jsx';
 import RunCount, { defaultRunCount } from './RunCount.jsx';
 import { runEndedFeedback } from './steward-feedback.js';
+import { openQuestions } from '../../lib/scroll-answers.js';
+import { landOn, sectionFromSearch, searchWithSection } from '../../lib/land-on.js';
 
 // ScrollView — any page's scroll (a project's, a ceremony's, a page's),
 // rendered live in the terminal.
@@ -121,7 +123,38 @@ export default function ScrollView({ home, row, worker, messages = [], onConfirm
   const review = useMemo(() => (IS_PUBLIC || !scroll || !scroll.exists ? null : { home, stale: scroll.review?.stale || {}, onAnswered: (r) => setScroll(r) }), [home, scroll]);
   const waitingN = review ? (scroll.review?.waiting || 0) : 0;
   const answeredN = review ? (scroll.review?.answered || 0) : 0;
-  const toFirstWaiting = () => { const el = document.querySelector('[data-testid="section-review"][data-state="waiting"], [data-testid="section-review"][data-state="earlier"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  // The open questions themselves, for the strip at the top (2026-11-25;
+  // Loudon: "it can be hard to see where I must answer something, and I must
+  // scroll down pretty far to even find that I must answer something").
+  const questions = useMemo(() => (review ? openQuestions(sections, review.stale) : []), [review, sections]);
+  // Land on one section's answer box and hold it there while the players and
+  // frames above it load and push the page down (lib/land-on.js). The address
+  // goes in the URL as &section=<id>, so the place can be handed over as a link.
+  const letGo = useRef(null);
+  const landOnSection = useCallback((id, { address = true } = {}) => {
+    const card = document.querySelector(`[data-testid="scroll-entry-${CSS.escape(id)}"]`);
+    if (!card) return false;
+    const target = card.querySelector('[data-testid="section-review"]') || card;
+    if (letGo.current) letGo.current();
+    letGo.current = landOn(target);
+    // A brief rule round the box, so the eye finds where it landed.
+    target.style.outline = '1px solid var(--warn)'; target.style.outlineOffset = '6px';
+    setTimeout(() => { target.style.outline = ''; target.style.outlineOffset = ''; }, 3500);
+    if (address) { try { window.history.replaceState(window.history.state, '', window.location.pathname + searchWithSection(window.location.search, id) + window.location.hash); } catch { /* the address is a convenience */ } }
+    return true;
+  }, []);
+  useEffect(() => () => { if (letGo.current) letGo.current(); }, []);
+  // A link that names a section opens on it, once, when the trail is first drawn.
+  const openedOn = useRef(null);
+  useEffect(() => {
+    const want = sectionFromSearch(window.location.search);
+    if (!want || !scroll || openedOn.current === `${home}:${want}`) return;
+    if (!sections.some((s) => s.id === want)) return;
+    openedOn.current = `${home}:${want}`;
+    // After this paint, so the card is in the document.
+    requestAnimationFrame(() => landOnSection(want, { address: false }));
+  }, [scroll, sections, home, landOnSection]);
+  const toFirstWaiting = () => { if (questions.length) landOnSection(questions[0].id); };
   const index = palace?.index || new Map();
   const refIndex = palace?.refIndex || null;
   const onNavigate = palace?.openEntryInState || null;
@@ -272,6 +305,31 @@ export default function ScrollView({ home, row, worker, messages = [], onConfirm
 
       {scroll ? (
         <>
+          {/* What waits on him, first thing on the page. Not rendered when nothing does. */}
+          {questions.length ? (
+            <div data-testid="scroll-questions" style={{ border: '1px solid var(--warn)', borderLeft: '3px double var(--warn)', padding: '8px 12px', marginBottom: 10, background: 'var(--phosphor-deep)' }}>
+              <div style={{ fontFamily: 'var(--font-display)', color: 'var(--warn)', textShadow: 'var(--glow)', fontSize: 18, textTransform: 'uppercase', letterSpacing: '.04em' }}>{questions.length} question{questions.length === 1 ? '' : 's'} for you</div>
+              {questions.map((q) => (
+                <div
+                  key={q.id}
+                  data-testid="scroll-question-link"
+                  data-section={q.id}
+                  role="link" tabIndex={0}
+                  title={q.heading ? `${q.heading} — go to its answer box` : 'go to its answer box'}
+                  onClick={() => landOnSection(q.id)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); landOnSection(q.id); } }}
+                  style={{ cursor: 'pointer', marginTop: 6, maxWidth: '86ch', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--phosphor-white)', textShadow: 'none', display: 'flex', gap: 8, alignItems: 'baseline' }}
+                >
+                  <span style={{ color: 'var(--warn)', flex: 'none' }}>▸</span>
+                  <span>
+                    <span style={{ borderBottom: '1px dashed var(--phosphor-dim)' }}>{q.question}</span>
+                    {q.state === 'earlier' ? <span style={{ color: 'var(--warn)', fontSize: 11 }}> · remade since you answered</span> : null}
+                    {q.heading && q.heading !== q.question ? <span style={{ color: 'var(--phosphor-dim)', fontSize: 11 }}> · {q.heading}</span> : null}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : null}
           {/* The Now zone is written by the machine for the steward and the runs
               to read, so it sits folded (2026-10-18; Loudon: "looks important
               but not really needed for the human users"). What waits on him is

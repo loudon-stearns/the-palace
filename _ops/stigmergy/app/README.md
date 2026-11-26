@@ -229,9 +229,22 @@ inside it.
   for your eye: …`, `**A question for your eye and ear.** …`, the bench's `What only an ear can say: …`,
   or a paragraph that is all bold and ends in a question mark. To write one a reader will find, begin a
   line with `The question:`. A section with media and no question still takes an answer.
-- **What waits on him.** A section with media counts as waiting while it asks a question or says nobody
-  has heard or seen it, and he has not answered. A verdict already in the prose (`**Heard.** …`, "All 3
-  have been heard") counts as answered. The scroll's head and its PROJECTS row show `N waiting on you`.
+- **What waits on him.** A section counts as waiting when it shows him something (its text links a file
+  he can play or look at) **and** states a question the reader finds, and he has not answered. "Nobody has
+  heard this" alone does not count: stewards write it on most of what they ship, and it put 117 false waits
+  on project scrolls (2026-11-25). Nor does a question with nothing to play or look at, such as a written
+  list of open tests. Either still takes an answer. A verdict already in the prose (`**Heard.** …`, "All 3
+  have been heard") counts as answered. The reader takes `The question` or `A question` only capitalised at
+  the start of a sentence, so a steward's "…raises a question. And…" is not one.
+- **Where the questions are.** When any wait, the scroll opens with a strip above Now, `N questions for
+  you`, one line per waiting section in its own words; a click lands on that section's answer box. The
+  trail's head and the PROJECTS row show `N waiting on you`.
+- **A link that lands on a question.** Add `&section=<section id>` to a scroll's address:
+  `?entry=Shop%2FKokoro.md&scroll=Kokoro&section=test-2026-11-25-rnbo-rainbow`. The scroll opens on that
+  section's answer box, two fifths of the way down the window so its players show above it, and holds it
+  there while the players and frames above load and push the page (`src/lib/land-on.js`), until it has
+  stayed put four seconds or he scrolls. Any section id works, waiting or not. Clicking a line of the strip
+  writes the same address into the URL.
 - **A file remade after an answer.** `files` holds the first 12 hex of each file's SHA-256 as it was. When
   one changes, the answer stays and reads "about an earlier file", and the section waits again.
 - His unsent words are kept in the browser (`localStorage`, `scrollreview:<Entry>:<section>`) until a send

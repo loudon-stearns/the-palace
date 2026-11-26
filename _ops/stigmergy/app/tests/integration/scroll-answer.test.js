@@ -162,12 +162,15 @@ describe('answerScroll — one send, the answer and its three deliveries', () =>
   });
 
   test('a page with no tuning ledger keeps the answer and says no line was written', async () => {
+    expect(reviewOf(root, readFileSync(resolve(root, 'Loose Page/Loose Page — scroll.md'), 'utf8'))).toEqual({ waiting: 0, answered: 0, stale: {} });
     const r = await answerScroll({ palaceRoot: root, home: 'Loose Page', section: 'hand-1', words: 'fine', today: '2026-11-17' });
     expect(r.ok).toBe(true);
     expect(r.ledger).toBeNull();
     expect(r.notes).toEqual(['this page keeps no tuning ledger, so no ledger line was written']);
     expect(r.commit).toBeTruthy();
+    // It stated no question, so it never counted as waiting; answered, it counts as answered.
     expect(parseAnswers(sectionOf(root, 'Loose Page/Loose Page — scroll.md', 'hand-1').body).answers).toHaveLength(1);
+    expect(reviewOf(root, readFileSync(resolve(root, 'Loose Page/Loose Page — scroll.md'), 'utf8'))).toEqual({ waiting: 0, answered: 1, stale: {} });
   });
 
   test('refusals write nothing', async () => {

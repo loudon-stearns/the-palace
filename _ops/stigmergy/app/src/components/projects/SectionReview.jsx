@@ -155,7 +155,7 @@ export function SectionAnswer({ home, section, question, answers = [], state, st
         <div data-testid="section-question" style={{ maxWidth: '78ch', fontFamily: 'var(--font-mono)', fontSize: 13, color: waiting ? 'var(--phosphor-white)' : 'var(--phosphor-dim)', textShadow: waiting ? 'var(--glow)' : 'none' }}>
           <span style={{ ...dim, color: waiting ? 'var(--warn)' : 'var(--phosphor-dim)' }}>{waiting ? 'waiting on you · ' : 'the question · '}</span>{question}
         </div>
-      ) : waiting ? <div style={{ ...dim, color: 'var(--warn)' }}>waiting on you · nobody has heard or seen this yet</div> : null}
+      ) : null}
       {answers.map((a, i) => <PastAnswer key={i} answer={a} earlier={i === answers.length - 1 && state === 'earlier'} />)}
       {state === 'earlier' && stale.length ? <div style={{ ...dim, color: 'var(--warn)', marginTop: 4 }}>remade since you answered: {stale.map((p) => p.split('/').pop()).join(', ')}</div> : null}
       {showBox ? (
