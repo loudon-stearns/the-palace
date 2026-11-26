@@ -76,6 +76,10 @@ The question: **does the voice in the edit sound like the same speaker as the so
 - [the edit, "small" swapped for "large"](Shop/AuK/proofs/2026-11-14-card-check/word swap — small to large.m4a)
 - [what the call sent and what Whisper heard](Shop/AuK/proofs/2026-11-14-card-check/report.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:36:41.308Z" files="Shop%2FKokoro%2Fproofs%2F2026-11-14-card-check%2Faf_bella%20%E2%80%94%20study.m4a=5aa7cd3d469a;Shop%2FAuK%2Fproofs%2F2026-11-14-card-check%2Fword%20swap%20%E2%80%94%20small%20to%20large.m4a=ea8ae954501b" -->
+**Heard.** Loudon, 2026-11-26: "good edit, well done."
+<!-- /scroll:answer -->
+
 <sub>put on the scroll 2026-11-15 from the 2026-11-14 card check · tencent/AuK Space, AuK (Base), nfe 32, cfg 2.0, seed 42 · the call ran on Loudon's free ZeroGPU quota, nothing paid</sub>
 <!-- /scroll:entry -->
 
