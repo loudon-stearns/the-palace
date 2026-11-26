@@ -56,3 +56,4 @@ What each job taught the Web Audio Worklet page. Each item names what the job sh
 - run · 2026-11-15 · the voice ceiling: Murmuration's grain voice, 8 to 1024 voices offline in Chromium, Firefox and WebKit, and a page for the ear, probe · taught items 12–15
 - run · 2026-11-15 · zoom-out, the block size: renderSizeHint 128 against 256, 512, 1024 in headless Chromium, and a page for the ear, probe · taught item 16
 - seen by Loudon · 2026-11-26 · `Shop/Web Audio Worklet/proofs/2026-11-15-voice-ceiling/` · "it dropped out at 702" · owed a review
+- seen by Loudon · 2026-11-26 · `Shop/Web Audio Worklet/proofs/2026-11-15-render-quantum/` · "at 768, we got dropouts, 256 would work, and 512 would crackle, this is the first time I heard a crackle, 256 did have some dropouts." · owed a review

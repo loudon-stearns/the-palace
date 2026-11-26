@@ -100,6 +100,10 @@ Nobody has heard this.
 - [what was measured](Shop/Web Audio Worklet/proofs/2026-11-15-render-quantum/measured.json)
 - [the check that measured it](Shop/Web Audio Worklet/proofs/2026-11-15-render-quantum/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:48:14.677Z" files="Shop%2FWeb%20Audio%20Worklet%2Fproofs%2F2026-11-15-render-quantum%2Frender-quantum.html=4137f66b7259;Shop%2FWeb%20Audio%20Worklet%2Fproofs%2F2026-11-15-render-quantum%2Frender-quantum.png=3651b0af6dc3" -->
+**Seen.** Loudon, 2026-11-26: "at 768, we got dropouts, 256 would work, and 512 would crackle, this is the first time I heard a crackle, 256 did have some dropouts."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · headless Chromium 147 (playwright 1.59.1), with and without --enable-blink-features=WebAudioConfigurableRenderQuantum · web-smoke ok, conform --browser 0 errors 0 warnings · the Mac shared with other sessions while it ran</sub>
 <!-- /scroll:entry -->
 
