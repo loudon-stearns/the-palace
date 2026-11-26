@@ -247,6 +247,11 @@ The question: **does the walk of twenty different steps sound more like a person
 - [every take, the kept seeds, the placements](Shop/Stable Audio Open/proofs/2026-11-15-twenty-steps/report.json)
 - [the script](Shop/Stable Audio Open/proofs/2026-11-15-twenty-steps/walk.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-25" at="2026-11-26T00:08:16.819Z" files="Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-twenty-steps%2Fwalk-twenty-steps.m4a=0f252e2f5a77;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-twenty-steps%2Fwalk-one-step-repeated.m4a=e95f5186cbd0" -->
+**Heard.** Loudon, 2026-11-25: "no contest! the one I picked is FAR better, not perfect, but FAR FAR better."
+- pick · `walk-twenty-steps.m4a`
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · small-sfx, mono, 24 seeds (2001 to 2024), steps 8, cfg 1.0, pingpong · cut and placed by [[Sound from Code]] · each step is mono, panned by hand</sub>
 <!-- /scroll:entry -->
 
