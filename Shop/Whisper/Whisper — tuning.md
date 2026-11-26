@@ -52,3 +52,4 @@ Written by the session giving the sound Specialists their test scrolls; owed a r
 - run · 2026-11-17 · Can a loop hold a bell, second cut (1 job: readback; `Enrichment/shop-round-2026-11/pieces/wavetable/`), study · nothing new · by the bench
 - heard by Loudon · 2026-11-26 · `Shop/Whisper/proofs/2026-11-15-rare-words/` · "it says 'Kurimoto'" · owed a review
 - read · 2026-11-26 · Loudon on the rare-words proof: "it says 'Kurimoto'". So large-v3-turbo heard Kokoro correctly and the fault was the voice's, not the reader's: turbo is the better check on a name, and `base` let a wrong name pass. Proposed for the card: read back names with turbo. · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-26 · `Shop/Whisper/proofs/2026-11-15-rare-words/` · 850ff692 · ledger: he hears Kurimoto, so the voice was wrong and Whisper turbo heard it right · by the session holding the Shop baton

@@ -38,3 +38,4 @@ Written by the session giving the sound Specialists their test scrolls; owed a r
 - test · 2026-11-15 · the 2026-11-14 source and edit put on the scroll as a pair, for the ear's verdict on whether the speaker survives · no new call · unheard
 - heard by Loudon · 2026-11-26 · `test-2026-11-15-same-speaker` · "good edit, well done." · owed a review
 - read · 2026-11-26 · Loudon on the 2026-11-14 word swap, source beside result: "good edit, well done." The first of my edits he has heard, and it held. Proposed for the card: "a single word changed in an existing line" moves from not yet shown to best used for, on one edit in one voice. · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-26 · `test-2026-11-15-same-speaker` · ad9b5aae · ledger: the word swap held to his ear · by the session holding the Shop baton
