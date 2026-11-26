@@ -45,3 +45,7 @@ What each job taught the Tone.js page. Each item names what the job showed and w
 
 - run · 2026-11-15 · a two-bar phrase on the Transport through a PolySynth, delay, reverb and limiter (`proofs/2026-11-15-polysynth-transport/`): web-smoke, conform --browser clean, check.mjs 14 of 14, probe · taught item 4, owed a review
 - run · 2026-11-15 · tone 15.0.4 against 15.1.22 and 15.5.72, one patch, switchable (`proofs/2026-11-15-version-switch/`): web-smoke, conform --browser 2 off-shelf errors expected, check.mjs 11 of 11, probe · taught items 5 and 6, owed a review
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: voice-probe; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- heard and seen by Loudon · 2026-11-26 · `Shop/Tone.js/proofs/2026-11-15-version-switch/` · "yes, it is very sharp." · owed a review

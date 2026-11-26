@@ -101,6 +101,10 @@ Nobody has heard this.
 - [what was measured](Shop/Tone.js/proofs/2026-11-15-version-switch/measured.json)
 - [the check](Shop/Tone.js/proofs/2026-11-15-version-switch/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:38:32.545Z" files="Shop%2FTone.js%2Fproofs%2F2026-11-15-version-switch%2Fversion-switch.html=71643c834d75;Shop%2FTone.js%2Fproofs%2F2026-11-15-version-switch%2Ftone-15-0-4-first-44k.m4a=74e798eb0eaf;Shop%2FTone.js%2Fproofs%2F2026-11-15-version-switch%2Ftone-15-0-4-second-48k.m4a=8f0cf62f3e51;Shop%2FTone.js%2Fproofs%2F2026-11-15-version-switch%2Ftone-15-5-72-first-44k.m4a=84bc9f5bdb26;Shop%2FTone.js%2Fproofs%2F2026-11-15-version-switch%2Ftone-15-5-72-second-48k.m4a=9047042e807d;Shop%2FTone.js%2Fproofs%2F2026-11-15-version-switch%2Fversion-switch.png=02c491697d4c" -->
+**Heard and seen.** Loudon, 2026-11-26: "yes, it is very sharp."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · tone 15.0.4, 15.1.22 and 15.5.72 from jsdelivr, Tone.Offline in headless Chromium · check.mjs 11 of 11; conform --browser flags the two new versions as off the shelf, expected · ledger items 5 and 6, owed a review</sub>
 <!-- /scroll:entry -->
 
