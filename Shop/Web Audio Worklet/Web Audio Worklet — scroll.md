@@ -122,6 +122,10 @@ Nobody has heard this.
 - [what was measured](Shop/Web Audio Worklet/proofs/2026-11-15-voice-ceiling/measured.json)
 - [the check that measured it](Shop/Web Audio Worklet/proofs/2026-11-15-voice-ceiling/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:46:35.489Z" files="Shop%2FWeb%20Audio%20Worklet%2Fproofs%2F2026-11-15-voice-ceiling%2Fvoice-ceiling.html=60553a292688;Shop%2FWeb%20Audio%20Worklet%2Fproofs%2F2026-11-15-voice-ceiling%2Fvoice-ceiling.png=3202bd94442c" -->
+**Seen.** Loudon, 2026-11-26: "it dropped out at 702"
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · offline renders of 8 to 1024 voices, 2 s at 48 kHz, best of 3, in headless Chromium 147, Firefox 148 and WebKit 26.4 (playwright 1.59.1) · web-smoke ok, conform --browser 0 errors 0 warnings · the Mac shared with other sessions (load average 40 to 125)</sub>
 <!-- /scroll:entry -->
 
