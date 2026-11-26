@@ -68,6 +68,11 @@ The whole round, with what each piece claims and who has heard or seen it, is on
 - [two-commas-remake: two-commas-picture-2.png](Enrichment/light-round-2026-11-2/pieces/Kokoro/two-commas-picture-2.png)
 - [two-commas-remake: report-2.json](Enrichment/light-round-2026-11-2/pieces/Kokoro/report-2.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-25" at="2026-11-26T00:12:03.553Z" files="Enrichment%2Flight-round-2026-11-2%2Fpieces%2FKokoro%2Ftwo-commas.m4a=d2b150126b90;Enrichment%2Flight-round-2026-11-2%2Fpieces%2FKokoro%2Ftwo-commas-picture.svg=3ceb8fee2120;Enrichment%2Flight-round-2026-11-2%2Fpieces%2FKokoro%2Ftwo-commas-picture.png=2faf685325e5;Enrichment%2Flight-round-2026-11-2%2Fpieces%2FKokoro%2Ftwo-commas-picture-2.svg=b9f6c61b8b40;Enrichment%2Flight-round-2026-11-2%2Fpieces%2FKokoro%2Ftwo-commas-picture-2.png=9943bea12755" -->
+**Heard and seen.** Loudon, 2026-11-25, marks only
+- note · `two-commas.m4a` — "In this audio file, the better way to say it is the second version, with more space."
+<!-- /scroll:answer -->
+
 <sub>a link from the Shop · 2 pieces for Kokoro · folder Enrichment/light-round-2026-11-2/pieces/Kokoro/ · presented 2026-11-17 by the bench (Shop/shop.mjs present)</sub>
 <!-- /scroll:entry -->
 
