@@ -273,6 +273,11 @@ It is also offered to [[Pauline Oliveros]]'s rich face, beside the hand's room a
 - [what was measured](Shop/Stable Audio Open/proofs/2026-11-15-oliveros-hum-lowered/report.json)
 - [the script, third.py with the hum lowered](Shop/Stable Audio Open/proofs/2026-11-15-oliveros-hum-lowered/third-hum-lowered.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-25" at="2026-11-26T00:08:55.841Z" files="Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-oliveros-hum-lowered%2Fthird-hum-lowered.m4a=1861f96d4edf;Shop%2FMaker%2Fcomparisons%2F2026-11-14-oliveros-room%2Fthird%20%E2%80%94%20one%20point%2C%20then%20the%20whole%20sphere.m4a=54c77e481277;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-oliveros-hum-lowered%2Fthird-hum-lowered-picture.svg=528ed940e02d" -->
+**Heard and seen.** Loudon, 2026-11-25, marks only
+- pick · `third-hum-lowered.m4a`
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · small-sfx, four seeds a sound (1932 to 1935), rain also seed 41 · cut, placed and mixed by [[Sound from Code]] · on MPS a re-render can differ slightly from the first; the chosen seeds did not change</sub>
 <!-- /scroll:entry -->
 
