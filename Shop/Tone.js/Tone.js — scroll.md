@@ -125,6 +125,11 @@ Nobody has heard this.
 - [what was measured](Shop/Tone.js/proofs/2026-11-15-polysynth-transport/measured.json)
 - [the check](Shop/Tone.js/proofs/2026-11-15-polysynth-transport/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:43:47.181Z" files="Shop%2FTone.js%2Fproofs%2F2026-11-15-polysynth-transport%2Fpolysynth-transport.html=5c24b6cc628e;Shop%2FTone.js%2Fproofs%2F2026-11-15-polysynth-transport%2Fphrase.m4a=155faf362b67" -->
+**Heard and seen.** Loudon, 2026-11-26: "it all sounds good, I do thing a bit more character in the delay would help differentiate the delayed signal from the dry... filter in the delay line, making left and right delay slightly different, lo-fi in the delay etc..."
+- flag · `phrase.m4a`
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · tone 15.0.4 from the shelf, Tone.Offline and the live clock in headless Chromium · web-smoke ok, conform --browser 0 errors 0 warnings, check.mjs 14 of 14 · ledger item 4, owed a review</sub>
 <!-- /scroll:entry -->
 
