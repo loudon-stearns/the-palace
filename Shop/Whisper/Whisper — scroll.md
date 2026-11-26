@@ -87,6 +87,10 @@ The question: **when Kokoro says it unaided, do you hear "Kuramoto" or "Kurimoto
 - [the read-back script](Shop/Whisper/proofs/2026-11-15-rare-words/read-back.py)
 - [the script that spoke it](Shop/Whisper/proofs/2026-11-15-rare-words/speak.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-26" at="2026-11-26T14:32:14.021Z" files="Shop%2FWhisper%2Fproofs%2F2026-11-15-rare-words%2Frare-words.m4a=514441494237" -->
+**Heard.** Loudon, 2026-11-26: "it says 'Kurimoto'"
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · openai-whisper `base` (Homebrew) and mlx-whisper with `mlx-community/whisper-large-v3-turbo` in ~/.venvs/mlx-whisper, English, on the M1 Max · one sentence, one take: a tendency, not a ranking</sub>
 <!-- /scroll:entry -->
 
