@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { findQuestion, saysUnheard, senseOf, parseAnswers, cleanMarks, formatAnswerBlock, insertAnswer, proofName, ledgerLine, sectionState, staleFiles, countStates } from '../../src/lib/scroll-answers.js';
+import { findQuestion, saysUnheard, senseOf, parseAnswers, cleanMarks, formatAnswerBlock, insertAnswer, proofName, ledgerLine, sectionState, staleFiles, countStates, openQuestions } from '../../src/lib/scroll-answers.js';
 import { parseMakingSections } from '../../src/lib/scroll-view.js';
 
 describe('findQuestion — the forms the palace writes', () => {
@@ -153,6 +153,23 @@ describe('sectionState and the count', () => {
     expect(sectionState(a, remade)).toBe('earlier');
     expect(staleFiles(parseAnswers(a.body).answers[0], remade)).toEqual(['Shop/X/proofs/p/one.m4a']);
     expect(countStates(['waiting', 'earlier', 'answered', null])).toEqual({ waiting: 2, answered: 1 });
+  });
+  test('only a stated question over something to play or see waits on him', () => {
+    const media = [{ path: 'a/b.m4a' }];
+    // "Nobody has heard" alone is a maker's note, not a question.
+    expect(sectionState({ id: 's1', body: 'Rendered twelve drones. Nobody has heard these.', artifacts: media })).toBeNull();
+    // A question with nothing to play or look at (a written list of open tests) does not wait.
+    expect(sectionState({ id: 's2', body: 'The question: **does it hold?**', artifacts: [] })).toBeNull();
+    expect(sectionState({ id: 's3', body: 'Nobody has heard it.\n\nThe question: **does it hold?**', artifacts: media })).toBe('waiting');
+    // A verdict the bench wrote into the prose stands as an answer.
+    expect(sectionState({ id: 's4', body: 'What only an ear can say: is the seam heard?\n\nAll 3 have been heard: Loudon, 2026-11-14.', artifacts: media })).toBe('answered');
+  });
+  test('openQuestions lists what waits, in trail order, each in its own words', () => {
+    const answered = parseMakingSections(insertAnswer(SCROLL, 'test-a', BLOCK));
+    expect(openQuestions(parseMakingSections(SCROLL))).toEqual([{ id: 'test-a', heading: '2026-11-15 — Twenty steps', question: 'does it sound like walking?', state: 'waiting' }]);
+    expect(openQuestions(answered)).toEqual([]);
+    expect(openQuestions(answered, { 'test-a': ['Shop/X/proofs/p/one.m4a'] })).toEqual([{ id: 'test-a', heading: '2026-11-15 — Twenty steps', question: 'does it sound like walking?', state: 'earlier' }]);
+    expect(openQuestions(null)).toEqual([]);
   });
   test('any section can be answered, asked or not, and then counts as answered', () => {
     const b = parseMakingSections(insertAnswer(SCROLL, 'run-b', BLOCK)).find((s) => s.id === 'run-b');
