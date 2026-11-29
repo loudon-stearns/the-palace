@@ -171,6 +171,10 @@ Manim 0.21.0 (2026-08-10) added Typst math, which needs no TeX at all, and claim
 - [the times](Shop/Manim CE/proofs/2026-11-15-old-against-new/times.json)
 - [three uncached runs each, alternated](Shop/Manim CE/proofs/2026-11-15-old-against-new/nocache-alternating.tsv)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:16:50.670Z" files="Shop%2FManim%20CE%2Fproofs%2F2026-11-15-old-against-new%2Ftypeset-both.png=4ee90b65fec4;Shop%2FManim%20CE%2Fproofs%2F2026-11-15-old-against-new%2Fbeats-new.mp4=025058412f31;Shop%2FManim%20CE%2Fproofs%2F2026-11-15-beats-teaching-clip%2Fbeats-silent-1080p30.mp4=24c8e82f4430" -->
+**Heard and seen.** Loudon, 2026-11-29: "the LaTeX ones seem more natural in their presentation, but both are acceptable."
+<!-- /scroll:answer -->
+
 <sub>Manim CE zoom-out, 2026-11-15 · 0.20.1 (pipx, Python 3.13.2) against 0.22.1 (venv, Python 3.13, `manim[typst]`) · the first cold pair (115 s against 180 s) was taken at load near 100 and is not a fair comparison · by the shop-tests-motion session</sub>
 <!-- /scroll:entry -->
 
