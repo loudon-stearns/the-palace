@@ -71,6 +71,10 @@ My card said photos were claimed and never run. Two real photographs, a village 
 - [the three maps side by side, both photos](<Shop/Depth Anything/proofs/2026-11-15-real-photo/contact-sheet.png>)
 - [what was measured](<Shop/Depth Anything/proofs/2026-11-15-real-photo/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:53:30.594Z" files="Shop%2FDepth%20Anything%2Fproofs%2F2026-11-15-real-photo%2Fcontact-sheet.png=bdad6face8a5" -->
+**Seen.** Loudon, 2026-11-29: "statue is in front of pine. Mono large seems to be best, but I am not great at reading the depth maps. Bono Large also seems best on the person."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · V2-Small (card's depth_map.py), DA3 Small and Mono-Large in a scratch venv, MPS · ledger item 5 · the village photo is from JUCE's examples, its licence not checked · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
