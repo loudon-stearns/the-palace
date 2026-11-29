@@ -71,3 +71,17 @@ What Neural Granular Synthesis's steward cycles taught the page. The orchestrato
     > **Where it stands (November 2026)**: Phase 3 is playable as **Neural Granular**, a VST3/AU instrument made from [[VST Template]] (`plugin/` in this bundle). Up to four crowds of 32 to 256 phase neurons, one per held note, with Kuramoto coupling, played by MIDI; one voice is the mono instrument. Tightness and Life are the two big knobs. **Chord pull** lets crowds hear each other, and it follows the harmonic series: a note that is a whole multiple of another held note is pulled into agreement with it, so open voicings lock well under the line while thirds and tritones stay hiss. Its screen draws the raster plot as a tunnel the crowd falls down, one tunnel per crowd, nested. Its engine matches the numpy sketch sample for sample, and four crowds of 128 cost about 8 % of one core, 16 % with the pull on. It was built in C++ through the template, not in Faust.
 
 - run · 2026-11-29 · cycle 20 · taught item 9, proposed item 10 for canon
+
+## From cycle 21 — 2026-11-29
+
+11. The harness writes every probe after the audio, about 40 MB for each second rendered, so on a nearly full disk a long render fails as a reshape error. Check free space first, or measure in short engine cells and take long renders as audio alone. *(offered by the steward, cycle 21)*
+12. **Proposed for canon** · 2026-11-29 · [[Neural Granular Synthesis]] · § Open Questions, under 'Does coupling strength correlate with a dimension of timbre space?' · canon change owed *(proposed by the steward, cycle 21)*
+    Why: The open question has a measured answer, and it tells the forward vector which knobs are its control surface.
+    Path: `Projects/Neural Granular Synthesis.md`
+    >   — progressed on [[Neural Granular Synthesis — scroll]] (2026-11-29): measured on the plugin's own engine. Coupling is the tone axis. It takes the crowd from hiss to a harmonic tone, and the lock also darkens the sound, so brightness dips just where agreement arrives. Brightness has a knob of its own: the spike's width changes how bright it is and leaves the crowd's agreement exactly as it was. Nobody has listened yet.
+13. **Proposed for canon** · 2026-11-29 · [[Neural Granular Synthesis]] · § Open Questions, under 'Can we tune threshold variance to target specific regions of timbre space?' · canon change owed *(proposed by the steward, cycle 21)*
+    Why: The measurement answers this question differently from how the page frames it, and the difference is the useful part.
+    Path: `Projects/Neural Granular Synthesis.md`
+    >   — progressed on [[Neural Granular Synthesis — scroll]] (2026-11-29): partly. In the plugin, spread doesn't move the lock, because tightness is measured against it. Spread roughens the locked tone instead: a wide crowd's tone gets less pure as you tighten past the lock. It aims at roughness, not at where the tone appears.
+
+- run · 2026-11-29 · cycle 21 · taught item 11, proposed items 12, 13 for canon

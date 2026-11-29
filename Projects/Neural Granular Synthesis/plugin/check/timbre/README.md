@@ -1,0 +1,17 @@
+# Timbre map — which knob moves which part of the sound (cycle 21, 2026-11-29)
+
+The plan's last move is to make the crowd's agreement the thing you steer, and the page asks whether coupling lines up with a dimension of timbre space. This measures that on Neural Granular 0.3.0's own engine. It holds A2 on one crowd of 128, with Even level off so loudness is the crowd's own, and sweeps Tightness from 0.2 to 2.5 against each of the other crowd knobs in turn.
+
+- `measure.py` makes the grid: 12 Tightness values against Life (0 to 0.6), Spread (0.05 to 0.4), Lumpiness (0, 0.5, 1) and Spike width (0.5 to 3), 180 cells of 4 s, each measured over its last 2 s. Output: `timbre-map.json`.
+- `plot.py` draws it as `../../proofs/timbre-map.png`: tone share and brightness against Tightness, one panel per knob.
+- `walk.py` renders `../../proofs/timbre-walk.wav`, 24 s through the real plugin with Even level on, as you would play it. It takes the two axes one at a time, then the roughness. Brightness over time is in `walk.json`.
+
+**What it found.**
+
+- **Tightness is the tone axis.** Below the lock, tone share sits near 0.43 (hiss). Through the lock it climbs to 0.98, and the crowd gets 10 to 12 dB louder on its own. Brightness is not monotonic: the lock *darkens* the sound, from about 760 Hz to 345 Hz, then climbs back slowly as Tightness rises past it (417 Hz at 2.5), as the crowd's pulse sharpens.
+- **Spike width is the brightness axis, and it leaves agreement exactly alone.** The agreement trace is identical, number for number, at widths 0.5, 1, 2 and 3. It only shapes what each spike sounds like. Width 0.5 is bright (about 1500 Hz as hiss, 740 locked); width 3 is dark (about 200 Hz either way). The lock still darkens the sound within each width, less so at wide widths. So the two big axes, hiss-to-tone and dark-to-bright, are two knobs that don't fight.
+- **Life sets how far the lock can go.** It moves the lock to the right, as the page says, and it also caps it. At life 0.4 the locked crowd reaches agreement 0.58 and tone share 0.92. At 0.6 it never really locks inside the knob's range.
+- **Spread does not move the lock**, because Tightness is measured against the spread. It roughens the locked tone instead: at Spread 0.4 the tone share peaks at 0.90 near Tightness 1.4 and *falls* to 0.74 as Tightness climbs to 2.5. The pitch stays at 110 Hz (checked). My guess is the pacemakers, which ignore the pull and sit across the wide spread, but I haven't checked it. The page's question, whether threshold spread can aim at a region of timbre, gets a partial answer: spread aims at roughness, not at the lock.
+- **Lumpiness sets how hard the lock hits, not where the sound ends up.** An even crowd (0) switches between Tightness 1.2 and 1.4; a lumpy one arrives earlier. Locked, all three sound the same. An even crowd also wanders more as hiss (agreement swinging 0.14 at Tightness 0.2, against 0.05 for a lumpy one): evenly spaced pitches come back into step on a schedule, so the hiss pulses.
+
+**Not done.** Nobody has listened. The walk's agreement wasn't traced: the harness writes every probe after the audio, about 1 GB for 24 s, and this Mac's disk had less free than that on 2026-11-29 (129 MB when the cycle started). Density, how many spikes per second you hear, isn't separated from loudness here. And these are one note's numbers; the lock darkening may land differently on a high note, where the spike is a bigger share of the period.

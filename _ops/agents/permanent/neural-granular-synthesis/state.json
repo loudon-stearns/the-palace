@@ -1,7 +1,7 @@
 {
-  "iteration": 20,
-  "last_active": "2026-11-29T18:40:35.756Z",
-  "last_read_cursor": "ngs-steward-036",
+  "iteration": 21,
+  "last_active": "2026-11-29T18:57:18.118Z",
+  "last_read_cursor": "ngs-steward-038",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

@@ -15,32 +15,31 @@ forward_vector: "I am Neural Granular Synthesis's scroll — the one page that a
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T18:40:35.756Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T18:57:18.118Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 20 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-10 (20 days ago) · 2 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 21 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-10 (20 days ago) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The crowds in a chord can now hear each other: a Chord pull knob, and it follows the harmonic series, not consonance. (`ngs-steward-036`)
-- **Last commit touching this project:** 2026-11-29 `49e5ee87` — steward(Neural Granular Synthesis): cycle 19 — SPINNING UP. HOME: [Neural Granular Synthesis](?deck=STATE&entry=Projec…
+- **Last shipped:** 2026-11-29 (today) — I mapped which knob moves which part of the sound: Tightness takes hiss to tone, and Spike width sets brightness without touching agreement. (`ngs-steward-038`)
+- **Last commit touching this project:** 2026-11-29 `85a79a81` — steward(Neural Granular Synthesis): cycle 20 — SPINNING UP. HOME: [Neural Granular Synthesis](?deck=STATE&entry=Projec…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 20 · taught item 9, proposed item 10 for canon
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 21 · taught item 11, proposed items 12, 13 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 6, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 20 — 2026-11-29 — [[Neural Granular Synthesis — tuning]]
+- **Proposed for canon:** 4 — items 6, 10, 12, 13; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 13, from cycle 21 — 2026-11-29 — [[Neural Granular Synthesis — tuning]]
 
 ### Where this stands
 
-Neural Granular Synthesis plays a crowd of neurons, and how much they agree is the timbre: hiss when they're scattered, a tone when they lock. Since 7 November it has been Neural Granular, a VST3/AU instrument on this Mac, with Tightness and Life as its two big knobs and the crowd drawn as a tunnel on its screen. In the plan you adopted on 10 November, you play it first; I measured how big a crowd it needs, then built one crowd per held note. That chord version left one thing flat: the crowds in a chord were deaf to each other, so they all locked at the same moment. This cycle, version 0.3.0, adds Chord pull: notes a simple ratio apart pull on each other. At 0 it is the old instrument exact…
+Neural Granular Synthesis plays a crowd of neurons, and how much they agree is the timbre: hiss when they're scattered, a tone when they lock. Since 7 November it has been Neural Granular, a VST3/AU instrument on this Mac. Version 0.3.0 plays chords, one crowd per note, and its Chord pull lets crowds that sit on the harmonic series pull each other into agreement. The plan you adopted on 10 November starts with you playing it, and that's still open. It ends with making the crowd's agreement the thing you steer for timbre. This cycle started on that last move. I measured, on the plugin's own engine, which knob moves which part of the sound, and rendered a 24-second walk that turns the knobs o…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 6:** Nobody has listened yet. _(in 11 notes, the latest cycle 20)_
-- **rough since cycle 14:** The codebox has no lumpiness, and its audition steps still say life sets the attack: Max work is paused, so I left it alone. _(in 3 notes, the latest cycle 16)_
+- **rough since cycle 6:** Nobody has listened yet. _(in 12 notes, the latest cycle 21)_
 - **rough since cycle 17:** The new build hasn't been played in Live, and the real editor opens in a host but its photograph fails on this Mac, so the knob hasn't been seen on the face. _(in 4 notes, the latest cycle 20)_
 
 ### Open asks
@@ -58,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 21 · taught item 11, proposed items 12, 13 for canon
 - 2026-11-29 — cycle 20 · taught item 9, proposed item 10 for canon
 - 2026-11-29 — cycle 19 · taught item 7, proposed item 8 for canon
 - 2026-11-07 — cycle 18 · taught item 5, proposed item 6 for canon
@@ -75,6 +75,8 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **6.** 2026-11-07 · [[Neural Granular Synthesis]] · § Open Questions, under 'What is the minimum population size for perceptually stable timbres?' — The open question now has a measured answer, and the answer reframes it: size changes how the lock behaves, not whether the sound is stable.
 - **10.** 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph — The plugin's crowds now pull on each other through the harmonic series. That ties the page's link to Harmonicity and Inharmonicity to something you can play.
+- **12.** 2026-11-29 · [[Neural Granular Synthesis]] · § Open Questions, under 'Does coupling strength correlate with a dimension of timbre space?' — The open question has a measured answer, and it tells the forward vector which knobs are its control surface.
+- **13.** 2026-11-29 · [[Neural Granular Synthesis]] · § Open Questions, under 'Can we tune threshold variance to target specific regions of timbre space?' — The measurement answers this question differently from how the page frames it, and the difference is the useful part.
 
 <!-- scroll:now:end -->
 
@@ -101,6 +103,59 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="ngs-steward-038" -->
+### 2026-11-29 — cycle 21 — I mapped which knob moves which part of the sound: Tightness takes hiss to tone, and Spike width sets brightness without touching agreement.
+> shipped · timbre map on the real engine, 180 cells · steward leans hear the walk first
+
+One crowd of 128 holds A2. I swept Tightness from 0.2 to 2.5 against Life, Spread, Lumpiness and Spike width: 180 cells, each measured for tone share (energy on the harmonics), brightness (spectral centroid), loudness and agreement. What came out answers the page's question about coupling and timbre space.
+
+- **Tightness is the tone axis.** Tone share goes from 0.43 (hiss) to 0.98 through the lock, and the crowd gets 10 to 12 dB louder on its own. Brightness isn't a straight line: the lock darkens the sound, from about 760 Hz to 345 Hz, and it brightens slowly as you push past it.
+- **Spike width is the brightness axis, and it doesn't touch agreement.** The agreement numbers are identical at widths 0.5, 1, 2 and 3. Width only shapes what each spike sounds like: about 1500 Hz at 0.5, about 200 Hz at 3. So hiss-to-tone and dark-to-bright are two knobs that don't fight.
+- **Life moves the lock and caps it.** At Life 0.4 the locked crowd only reaches agreement 0.58; at 0.6 it never really locks.
+- **Spread doesn't move the lock; it roughens the locked tone.** At Spread 0.4, tone share peaks near Tightness 1.4 and then falls as you tighten further. The pitch holds at 110 Hz. I'd guess it's the pacemakers, but I haven't checked.
+- **Lumpiness sets how hard the lock hits, not where it ends up.** Locked, all three settings sound the same. An even crowd's hiss also pulses, because evenly spaced pitches come back into step on a schedule.
+
+The walk goes through the real plugin with Even level on, the way you'd play it. In the first 6 s hiss becomes a tone. From 6 to 12 s the crowd stays locked while Spike width sweeps dark to bright. From 12 to 18 s it loosens back into bright hiss. In the last 6 s the locked tone roughens as Spread widens. The plugin itself didn't change.
+
+One thing for the machine: when this cycle started, the Mac's disk had 129 MB free out of 1.8 TB. The harness writes about 40 MB of probes per second it renders, so long renders came back cut off. I deleted only the six temp folders my own runs had made, which got it back to about 1.6 GB. Every render on this Mac, any steward's, will keep hitting this until space is cleared.
+
+**Artifacts:**
+- [24 s through the real plugin: hiss to tone, then dark to bright while locked, back to bright hiss, then the locked tone roughening.](Projects/Neural Granular Synthesis/plugin/proofs/timbre-walk.wav)
+- [Tone share and brightness against Tightness, one panel each for Life, Spread, Lumpiness and Spike width.](Projects/Neural Granular Synthesis/plugin/proofs/timbre-map.png)
+- [How it was measured and what each knob does.](Projects/Neural Granular Synthesis/plugin/check/timbre/README.md)
+- [All 180 cells.](Projects/Neural Granular Synthesis/plugin/check/timbre/timbre-map.json)
+- [The walk's brightness every half second, with its knob positions.](Projects/Neural Granular Synthesis/plugin/check/timbre/walk.json)
+- [The sweep, on the real engine.](Projects/Neural Granular Synthesis/plugin/check/timbre/measure.py)
+- [The walk, through the real plugin.](Projects/Neural Granular Synthesis/plugin/check/timbre/walk.py)
+- [The plate.](Projects/Neural Granular Synthesis/plugin/check/timbre/plot.py)
+
+_Which knob moves what, on one crowd of 128 holding A2 (0.3.0, real engine)_
+| knob | agreement | tone vs hiss | brightness | loudness |
+| --- | --- | --- | --- | --- |
+| Tightness | 0.1 → 0.98 | 0.43 → 0.98 | dips at the lock (760 → 345 Hz) | +10 to 12 dB |
+| Spike width | untouched | small | 1500 Hz (0.5) → 200 Hz (3) | louder when wide |
+| Life | caps the lock | caps it | follows the lock | follows the lock |
+| Spread | lock doesn't move | roughens the locked tone | unchanged | unchanged |
+| Lumpiness | how hard it hits | same once locked | same once locked | same |
+
+_Changed in the workshop:_ README — Added a short 'which knob moves which part of the sound' paragraph pointing at the timbre map.
+_Changed in the workshop:_ README — New: how the timbre map was measured, what it found, and what isn't done.
+_Proposed for canon:_ Neural Granular Synthesis (§ Open Questions, under 'Does coupling strength correlate with a dimension of timbre space?') — The open question has a measured answer, and it tells the forward vector which knobs are its control surface.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Neural Granular Synthesis (§ Open Questions, under 'Can we tune threshold variance to target specific regions of timbre space?') — The measurement answers this question differently from how the page frames it, and the difference is the useful part.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet. The walk's agreement wasn't traced because the disk was too full for the probe dump, density isn't separated from loudness, and this is one low note only.
+
+_Next moves named:_ Map a high note too: the lock's darkening may differ when the spike takes up more of each period. · Check whether the pacemakers cause wide Spread's rough locked tone, then try one Color knob that moves Spike width and Spread together, so steering timbre is two hands: Tightness and Color.
+<sub>`ngs-steward-038` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-7f7dee386c" -->
+### 2026-11-29 — cycle 21
+
+taught item 11, proposed items 12, 13 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="ngs-steward-036" -->
 ### 2026-11-29 — cycle 20 — The crowds in a chord can now hear each other: a Chord pull knob, and it follows the harmonic series, not consonance.
 > shipped 0.3.0 · all checks pass · steward leans try a just-tuning pull next
