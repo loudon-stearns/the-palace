@@ -110,6 +110,11 @@ def parse_args():
     p.add_argument("--muscle", type=float, default=0.5)
     p.add_argument("--weight", type=float, default=0.5)
     p.add_argument("--height", type=float, default=0.55)
+    # 2026-11-29: the depth plate's range. "fit" spans the posed figure's own nearest and
+    # farthest point from the camera; "fixed" is the old 2.0 to 5.5 m, kept for comparison.
+    p.add_argument("--depth-range", choices=("fit", "fixed"), default="fit")
+    p.add_argument("--depth-floor", type=float, default=0.12,
+                   help="grey the figure's farthest point gets under fit (0 = black); above 0 keeps it off the background")
     return p.parse_args(argv)
 
 
@@ -202,13 +207,40 @@ def toon_mat():
     nt.links.new(em.outputs['Emission'], o.inputs['Surface'])
     return m
 
-def depth_mat():
+def figure_depth_span(cam, body):
+    """Nearest and farthest distance of the posed body from the camera plane, in metres
+    (the same quantity the Camera Data node calls View Z Depth)."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = body.evaluated_get(dg)
+    inv = cam.matrix_world.inverted()
+    zs = [-(inv @ (body.matrix_world @ v.co)).z for v in me.data.vertices]
+    return min(zs), max(zs)
+
+def visible_depth_span(path, near, black_at):
+    """Read a figure-only raw depth render back and return the nearest and farthest depth
+    the camera actually sees on the figure (metres). Rim pixels, which antialiasing mixes
+    with the black behind, are eroded away first."""
+    import numpy as np
+    img = bpy.data.images.load(path, check_existing=False)
+    w, h = img.size
+    g = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, 0]
+    bpy.data.images.remove(img)
+    m = g > 0.02
+    for _ in range(3):
+        m = m & np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)
+    v = g[m]
+    z = near + (1.0 - v) * (black_at - near)      # undo the linear map
+    lo, hi = np.percentile(z, [0.2, 99.8])
+    return float(lo), float(hi), int(v.size)
+
+def depth_mat(near=2.0, far=5.5, floor=0.0):
     m = bpy.data.materials.new("depth"); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
     cd = nt.nodes.new('ShaderNodeCameraData')
     mr = nt.nodes.new('ShaderNodeMapRange')
-    mr.inputs['From Min'].default_value = 2.0; mr.inputs['From Max'].default_value = 5.5
-    mr.inputs['To Min'].default_value  = 1.0; mr.inputs['To Max'].default_value  = 0.0
+    mr.inputs['From Min'].default_value = near; mr.inputs['From Max'].default_value = far
+    mr.inputs['To Min'].default_value  = 1.0; mr.inputs['To Max'].default_value  = floor
     mr.clamp = True
     em = nt.nodes.new('ShaderNodeEmission')
     o  = nt.nodes.new('ShaderNodeOutputMaterial')
@@ -280,10 +312,13 @@ def configure_freestyle():
         cm.orientation = math.radians(38); cm.thickness_min = 0.8; cm.thickness_max = 7.0
     except Exception: pass
 
-def render_to(path, freestyle, worldval):
+def render_to(path, freestyle, worldval, raw=False):
     sc = bpy.context.scene; sc.render.engine = eevee()
     try:
-        sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+        # raw=True (2026-11-29, the fitted depth plate): no display curve, so a pixel's grey is
+        # the mapped depth itself. 'Standard' bends it (0.5 comes out 0.73), which crowds a
+        # figure's depth toward white.
+        sc.view_settings.view_transform = 'Raw' if raw else 'Standard'; sc.view_settings.look = 'None'
     except Exception: pass
     sc.render.use_freestyle = freestyle; set_world(worldval)
     sc.render.resolution_x, sc.render.resolution_y = RES
@@ -368,11 +403,45 @@ def main():
 
     render_to(os.path.join(out, "ink_plate.png"), True, 1.0)
 
-    md = depth_mat()
+    near, far = figure_depth_span(cam, body)
+    old = lambda z: max(0.0, min(1.0, 1.0 - (z - 2.0) / 3.5))
+    span = {"near_m": round(near, 4), "far_m": round(far, 4), "depth_range": a.depth_range,
+            "fixed_grey_near": round(old(near), 4), "fixed_grey_far": round(old(far), 4)}
+    def set_all(mat):
+        for o in bpy.data.objects:
+            if o.type == 'MESH':
+                o.data.materials.clear(); o.data.materials.append(mat)
+    if a.depth_range == "fit":
+        # Pass 1: fit to every vertex, render the figure alone, and read back what the camera
+        # sees. The body's far vertices are on its hidden back, so fitting to them spends
+        # most of the grey scale on surface nobody sees.
+        ground = [o for o in bpy.data.objects if o.type == 'MESH' and o is not body]
+        set_all(depth_mat(near, far, 0.0))
+        for o in ground: o.hide_render = True
+        probe = os.path.join(out, "_depth_probe.png")
+        render_to(probe, False, 0.0, raw=True)
+        vnear, vfar, npx = visible_depth_span(probe, near, far)
+        os.remove(probe)
+        for o in ground: o.hide_render = False
+        # Pass 2: the nearest visible point is white, the farthest visible point lands on
+        # --depth-floor, and what lies behind runs on down to black over the same slope, so
+        # the ground keeps a gradient and the figure never sinks into the background.
+        slope = (1.0 - a.depth_floor) / (vfar - vnear)
+        md = depth_mat(vnear, vnear + 1.0 / slope, 0.0)
+        span.update(visible_near_m=round(vnear, 4), visible_far_m=round(vfar, 4), probe_pixels=npx,
+                    fit_grey_near=1.0, fit_grey_far=round(a.depth_floor, 4),
+                    black_at_m=round(vnear + 1.0 / slope, 4))
+    else:
+        md = depth_mat()
+    json.dump(span, open(os.path.join(out, "depth_span.json"), "w"), indent=1)
+    print("  depth span:", span)
+    set_all(md)
+    fit = a.depth_range == "fit"
+    render_to(os.path.join(out, "depth_plate.png"), False, 0.0, raw=fit)
+    # the figure alone on black, so a script can measure how much of the grey scale it uses
     for o in bpy.data.objects:
-        if o.type == 'MESH':
-            o.data.materials.clear(); o.data.materials.append(md)
-    render_to(os.path.join(out, "depth_plate.png"), False, 0.0)
+        if o.type == 'MESH' and o is not body: o.hide_render = True
+    render_to(os.path.join(out, "depth_figure_only.png"), False, 0.0, raw=fit)
 
     kpts = openpose_keypoints(arm, cam, head_frame)
     json.dump({"res": RES, "keypoints": kpts},

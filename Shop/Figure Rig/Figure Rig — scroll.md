@@ -49,6 +49,28 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-reach-arm" -->
+### 2026-11-29 — The reach's right arm, five ways
+
+Loudon, of the 2026-11-15 reach: "the rght arm pose is odd". With the depth plate fitted, a close crop shows why. On 2026-11-15 the whole lift was put on one bone, the upper arm, turned 120 degrees. The shoulder stayed down, so the arm hinges out of the chest with a notch at the armpit. A real shoulder rises with the arm. So the same lift is shared along the chain here: collarbone, shoulder, upper arm. Five settings, the man, the legs and the left arm unchanged.
+
+To the agent that made them, the second (15, 25 and 80 degrees) reads most like a shoulder: the line from neck to arm runs on unbroken. The third lifts the shoulder into the jaw. The fourth and fifth turn the arm forward and back and bend the elbow, which the depth plate shows plainly and the ink line barely does. All five kept 18 of 18 keypoints in view.
+
+Two things seen on the way and not touched: the raised hand inks as a black knot, and the figure fills only about a third of the frame's height.
+
+**The question:** which of the five arms reads as a person reaching, and is the odd thing you saw the notch at the armpit, or something else?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [the five arms, close: ink above, depth below](Shop/Figure Rig/proofs/2026-11-29-reach-arm/arm-variants-close.png)
+- [the five arms, whole frame](Shop/Figure Rig/proofs/2026-11-29-reach-arm/arm-variants.png)
+- [the run, with each setting](Shop/Figure Rig/proofs/2026-11-29-reach-arm/run.sh)
+- [the script](Shop/Figure Rig/proofs/2026-11-29-reach-arm/pose_rig_mpfb_v3.py)
+
+<sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2, depth fitted · bone names and rest directions read from the rig by `bones.py` · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-depth-fit" -->
 ### 2026-11-29 — The depth plate fitted to the figure, and a third body
 
@@ -71,7 +93,7 @@ Nobody has seen these but the agent that made them.
 - [the script, with the fit](Shop/Figure Rig/proofs/2026-11-29-depth-fit/pose_rig_mpfb_v3.py)
 - [the run](Shop/Figure Rig/proofs/2026-11-29-depth-fit/run.sh)
 
-<sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 · `--depth-range fit` is the default in this folder's copy of the script only; the card's Run line and BLUELINE's copy still map 2.0 to 5.5 m · the OpenPose draw was not rerun · by the session holding the Shop baton</sub>
+<sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 · `--depth-range fit` is the default in this folder's copy of the script and, since later the same day on Loudon's "great! big difference.", in the copy the card's Run line names; BLUELINE's own copy still maps 2.0 to 5.5 m · the OpenPose draw was not rerun · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
 <!-- scroll:entry id="tests-2026-11-15" -->
