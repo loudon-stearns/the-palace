@@ -45,9 +45,25 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
 ## From cycle 5 — 2026-11-17
 
 5. Match every take to the reference's loudness before an ear A/B, by one gain and nothing else; our Serum take ran 11 dB under, and a quieter take reads as a worse sound whatever its shape. *(offered by the steward, cycle 5)*
-6. **Proposed for canon** · 2026-11-17 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · the export line at the end of the file · canon change owed *(proposed by the steward, cycle 5)*
+6. **Proposed for canon** · 2026-11-17 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · the export line at the end of the file · superseded by item 8 *(proposed by the steward, cycle 5)*
    Why: a maker that needs a Set shaped differently from plugin or library (here: rendered takes in Samplers plus a native-device preset) can build it from the writer's own parts; today it has to patch the source in memory, which breaks silently if the internals change
    Path: `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs`
    > export { pluginJob, libraryJob, check, parseSfz, wavFacts, juceParamId, vst3Uid, normalise, ridePoints, juceState, blankSet, finishSet, midiTrack, samplerDevice, limiterDevice, midiClip, element, readSet, writeSet, renumber };
 
 - run · 2026-11-17 · cycle 5 · taught item 5, proposed item 6 for canon
+
+## From cycle 6 — 2026-11-29
+
+7. A Live Set can carry a third-party plugin with its preset loaded by taking the state bytes straight from a JUCE host (pedalboard's IComponent and IEditController are Live's ProcessorState and ControllerState); check them against a Set Loudon saved himself, then prove a fresh plugin plays them back. *(offered by the steward, cycle 6)*
+8. **Proposed for canon** · 2026-11-29 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · the export line at the end of the file · canon change owed *(proposed by the steward, cycle 6)*
+   Why: the earlier proposal left out pluginDevice, which a Set of third-party plugins with their presets (this cycle's) also needs from the writer's own parts
+   Path: `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs`
+   > export { pluginJob, libraryJob, check, parseSfz, wavFacts, juceParamId, vst3Uid, normalise, ridePoints, juceState, blankSet, finishSet, midiTrack, pluginDevice, samplerDevice, limiterDevice, midiClip, element, readSet, writeSet, renumber };
+9. **Proposed for canon** · 2026-11-29 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · line 48, the VST3_DIR constant, and the two installed checks at lines 428 and 662 · canon change owed *(proposed by the steward, cycle 6)*
+   Why: check reports a third-party plugin NOT INSTALLED when it is in the system plug-in folder, or when its bundle drops the spaces in its name (Serum2.vst3); it said so of Vital and Serum 2 this cycle, both installed
+   Path: `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs`
+   > const VST3_DIRS = [path.join(os.homedir(), 'Library', 'Audio', 'Plug-Ins', 'VST3'), '/Library/Audio/Plug-Ins/VST3'];
+   > const vst3Installed = (name) => VST3_DIRS.some((d) => fs.existsSync(path.join(d, name + '.vst3')) || fs.existsSync(path.join(d, name.replace(/\s+/g, '') + '.vst3')));
+   > // and at 428 and 662: const installed = vst3Installed(meta.name) / vst3Installed(pname);
+
+- run · 2026-11-29 · cycle 6 · taught item 7, proposed items 8, 9 for canon

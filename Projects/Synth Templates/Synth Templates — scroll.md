@@ -15,25 +15,25 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-17T13:18:40.306Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T20:10:24.541Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-11-17 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-29 (today)
 - **Plan:** agreed (no dated change on the trail yet)
 - **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-17 (today) — One Live Set plays the house bass on Vital, Serum and Wavetable, each after the reference. Which ones sound like a house bass? (`synth-templates-steward-015`)
-- **Last commit touching this project:** 2026-11-17 `30caf2a5` — steward(Synth Templates): cycle 4 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Last shipped:** 2026-11-29 (today) — Does the new Set open with the real Vital and Serum 2, each showing the house bass preset? (`synth-templates-steward-018`)
+- **Last commit touching this project:** 2026-11-17 `a50094d5` — steward(Synth Templates): cycle 5 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 5 — 2026-11-17 — [[Synth Templates — tuning]]
+- **Proposed for canon:** 2 — items 8, 9; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 9, from cycle 6 — 2026-11-29 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what's yours to move, and plays on the project's own neutral voice on the site. The step on the plan now is to prove the first card, the house bass, on three real synths and have you hear it. All three exist: Vital and Serum 2 were played and measured against the reference, and Wavetable is a real preset that this Mac can't play. Nobody has heard any of them yet, and that is now the only thing between the house bass and the second card. So this cycle made the listening as short as I could: one Live Set that plays every version in turn against the reference, at matched loudn…
+Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what's yours to move, and plays on the project's own neutral voice on the site. The step on the plan now is proving the first card, the house bass, on three real synths with you listening. Last cycle I gave you one Live Set that played the reference, then each synth, in turn. You said they all sound like a house bass, so I take the house bass as heard on all three. But Vital and Serum were Samplers playing my renders, and you asked for the plugins themselves with the right preset loaded. This cycle does that. The new Set has Vital and Serum 2 on their tracks, each holding t…
 
 ### Left rough, again and again
 
@@ -43,12 +43,12 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 - **rough since 2026-11-03:** I drew the square and sine myself rather than picking Vital's Basic Shapes frames, so the 'by eye' row is still untested. _(in 2 notes, the latest cycle 2)_
 - **rough since cycle 1:** None of the three mappings has been tried by ear on a real synth. _(in 2 notes, the latest cycle 2)_
 - **rough since cycle 1:** The sub's octave, the filter circuit and the 35 % depth are read from factory files, not yet seen in Live, and the 180 ms release is carried over from Vital. _(in 3 notes, the latest cycle 3)_
-- **rough since cycle 3:** And I haven't opened the Set in Live myself: the writer's check proves its structure, but whether the Wavetable track loads with its settings is still unseen. _(in 2 notes, the latest cycle 5)_
+- **rough since cycle 3:** I haven't opened the Set in Live myself. _(in 3 notes, the latest cycle 6)_
 
 ### Open asks
 
 - `synth-templates-steward-010` — ear_verdict · posted 2026-11-17 · options: SOUNDS-RIGHT · CLOSE-ADJUST · SETTING-WRONG · WONT-LOAD
-- `synth-templates-steward-015` — ear_verdict · posted 2026-11-17 · options: ALL-THREE · SOME-PASS · REFERENCE-OFF · SET-BROKEN
+- `synth-templates-steward-018` — ear_verdict · posted 2026-11-29 · options: LOADS · ONE-FAILS · WONT-OPEN · LEVELS-OFF
 
 ### Answered, not yet consumed
 
@@ -56,10 +56,12 @@ _None._
 
 ### Decided
 
+- `synth-templates-steward-015` — ear_verdict → GRANTED — (no option_id); notes: "I am confused, they are all good, but in the ableton session I see samplers instead of Vital and Serum. They all sound like a house bass, but can we figure out how to have Vital and Serum in the live session with the correct preset loaded?" (2026-11-18)
 - `synth-templates-steward-003` — directional_decision → GRANTED — option_id=WAVETABLE-FIRST (2026-11-10)
 
 ### Runs
 
+- 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
 - 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
 - 2026-11-17 — cycle 4 · taught item 4
 - 2026-11-17 — cycle 3 · taught item 3
@@ -74,7 +76,8 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **6.** 2026-11-17 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · the export line at the end of the file — a maker that needs a Set shaped differently from plugin or library (here: rendered takes in Samplers plus a native-device preset) can build it from the writer's own parts; today it has to patch the source in memory, which breaks silently if the internals change
+- **8.** 2026-11-29 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · the export line at the end of the file — the earlier proposal left out pluginDevice, which a Set of third-party plugins with their presets (this cycle's) also needs from the writer's own parts
+- **9.** 2026-11-29 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · line 48, the VST3_DIR constant, and the two installed checks at lines 428 and 662 — check reports a third-party plugin NOT INSTALLED when it is in the system plug-in folder, or when its bundle drops the spaces in its name (Serum2.vst3); it said so of Vital and Serum 2 this cycle, both installed
 
 <!-- scroll:now:end -->
 
@@ -107,6 +110,74 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-018" -->
+### 2026-11-29 — cycle 6 — Does the new Set open with the real Vital and Serum 2, each showing the house bass preset?
+> still working · plugins in the Set, proved outside Live · steward leans LOADS
+
+Synth Templates teaches synthesis through starter presets, and the house bass is the first card. You heard it on Vital, Serum and Wavetable and said all three sound like a house bass, but the first two were Samplers playing my renders. This new Set has the plugins themselves: Vital and Serum 2 on their tracks, each holding our preset, playing the reference's notes live. Outside Live, a fresh plugin given only the state plays exactly what the preset played. Only Live can say whether it loads, so one look is the check. The faders are matched to the reference, apart from Wavetable. I am not waiting on this. Next cycle starts the second card, and this ask is the one chance to stop me first. This replaces my older Wavetable question too.
+
+**Artifacts:**
+- [open in Live 12, press play once: 14 bars, the reference before each synth](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass — one sitting.als)
+- [serum-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-17-one-sitting/serum-matched.wav)
+- [vital-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-17-one-sitting/vital-matched.wav)
+- [reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-17-one-sitting/reference.wav)
+- [index.html](Projects/Synth Templates/workshop/site/index.html)
+<sub>`synth-templates-steward-018` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="synth-templates-steward-017" -->
+### 2026-11-29 — cycle 6 — The house bass Set now has the real Vital and Serum 2 on their tracks, each loaded with our preset, playing live beside the reference.
+> shipped · plugin states proved bit-identical · not yet opened in Live · steward leans the second card next
+
+**How the preset gets into Live.** Live stores a plugin instrument as the bytes the plugin itself hands over when asked for its state. Our Python host hands over the same bytes, wrapped in JUCE's encoding. So `plugin-states.py` loads each preset in the hosted plugin and copies those bytes out. Nothing is converted. I checked the format against two of your own Sets. *Enjoy the Silence Remix* has a Serum 2 in it, and its state starts the way ours does: an Xfer header marked "processor", plus a smaller "controller" one. The *Finally* remix has a Vital, and its state is the same old-style VST2 bank our Vital writes, with the preset JSON inside. I took each plugin's id from those Sets too. I also compared my Vital and Serum devices against yours line by line. They match, apart from ids and the browser path Live fills in itself.
+
+**The check.** I gave a fresh plugin only the copied bytes and played the reference's notes. It played exactly what the preset played: the difference is −240 dB, which is silence. Against the takes you heard last time, it is within 16-bit rounding (−78 dB for Vital, −72 dB for Serum). Serum reads back its own settings: MG Low 24 at 304 Hz, Env 2 decay 99 ms, slot 1 at 31 %, wavetable frame 5, mono on. Both devices carry the preset's name, so the title bar should read *House Bass (Synth Templates)*.
+
+**Loudness.** Last time I matched the files. A live plugin plays at its own level, so this time the faders do the matching. Serum's track sits at 0 dB, Vital's at −5.8 dB, and the reference at −11.1 dB with its Sampler opened up. All three meet at Serum's loudness. Wavetable still has the writer's −12 dB. I can't play it here, so I can't measure it.
+
+**The order is unchanged.** Reference, Vital, reference, Serum, reference, Wavetable, reference, two bars each at 124 bpm, 14 bars in all. Press play once. The preset files sit beside the Set, so you can also load them by hand.
+
+**One more thing, not the project's:** this Mac's disk had about 190 MB free when I worked. A decompress I tried ran out of room partway, so I worked small.
+
+**Artifacts:**
+- [Start here. Open it in Live 12 and press play: the reference, then Vital, Serum 2 and Wavetable as real plugins, each with the house bass preset.](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass — one sitting.als)
+- [each plugin's id, the size of its state, and the two checks](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/plugins.json)
+- [the bytes Live loads into Vital](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/vital.component)
+- [the bytes Live loads into Serum 2 (processor)](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/serum.component)
+- [the bytes Live loads into Serum 2 (controller)](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/serum.controller)
+- [the Vital preset, to load by hand if you'd rather](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass (Synth Templates).vital)
+- [the Serum 2 preset, to load by hand](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass (Synth Templates).SerumPreset)
+- [the Wavetable preset, unchanged](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass (Synth Templates).adv)
+- [the site's voice, the reference (stays on this Mac)](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/reference.wav)
+- [each render's loudness, from which the faders are set](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/levels.json)
+- [new: loads each preset in the hosted plugin, copies out the state Live keeps, and proves a fresh plugin plays it back](Projects/Synth Templates/workshop/plugin-states.py)
+- [now puts the plugin itself on a synth's track when its state is in the folder, and sets the faders to match](Projects/Synth Templates/workshop/on-live.mjs)
+
+_Each plugin given only the extracted state, playing the reference's notes_
+| synth | state Live gets | vs. the preset loaded directly | vs. the take you heard | fader |
+| --- | --- | --- | --- | --- |
+| Vital | 175 KB (fxb bank, preset JSON inside) | identical (−240 dB) | −78 dB, 16-bit rounding | −5.8 dB |
+| Serum 2 | 1.6 KB processor + 1.0 KB controller | identical (−240 dB) | −72 dB, 16-bit rounding | 0.0 dB |
+| Wavetable | the .adv itself (unchanged) | can't host it here | — | −12 dB, unmatched |
+| Reference | Sampler, reference.wav | — | — | −11.1 dB |
+
+_Changed in the workshop:_ README — documents plugin-states.py, the plugin path in on-live.mjs, the fader matching and the writer's false NOT INSTALLED line
+_Proposed for canon:_ Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs (the export line at the end of the file) — the earlier proposal left out pluginDevice, which a Set of third-party plugins with their presets (this cycle's) also needs from the writer's own parts; owed in the tuning ledger until Loudon's review; it replaces item 6
+_Proposed for canon:_ Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs (line 48, the VST3_DIR constant, and the two installed checks at lines 428 and 662) — check reports a third-party plugin NOT INSTALLED when it is in the system plug-in folder, or when its bundle drops the spaces in its name (Serum2.vst3); it said so of Vital and Serum 2 this cycle, both installed; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ I haven't opened the Set in Live myself. The bytes are proved in the Python host and the device shape matches your own Sets, but whether Live loads each plugin with its preset is still unseen. Wavetable's loudness is still unmatched.
+
+_Next moves named:_ If the Set loads: the plan's next move, the second card, climbing one idea from the house bass, on the site first and then on the same three synths. · Point on-live.mjs at the second card's sitting once it exists, so every card from here gets one Set with the plugins in it.
+<sub>`synth-templates-steward-017` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-7c9e0496ce" -->
+### 2026-11-29 — cycle 6
+
+taught item 7, proposed items 8, 9 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-015" -->
 ### 2026-11-17 — cycle 5 — One Live Set plays the house bass on Vital, Serum and Wavetable, each after the reference. Which ones sound like a house bass?
 > still working · all three built, none heard · steward leans one sitting
