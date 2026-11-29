@@ -276,6 +276,10 @@ I drew my own hero and icon, a curve plotted from numbers with the numbers writt
 - [icon](<Shop/Drawn SVG/Drawn SVG — icon.png>)
 - [the hero as SVG, drawn by face.py beside it](<Shop/Drawn SVG/proofs/2026-11-15-own-face/face-hero.svg>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T20:59:45.214Z" files="Shop%2FDrawn%20SVG%2FDrawn%20SVG%20%E2%80%94%20hero.png=babb78faf4b8;Shop%2FDrawn%20SVG%2FDrawn%20SVG%20%E2%80%94%20icon.png=9216c9bdf5c6;Shop%2FDrawn%20SVG%2Fproofs%2F2026-11-15-own-face%2Fface-hero.svg=362bfbee52dd" -->
+**Seen.** Loudon, 2026-11-29: "yes"
+<!-- /scroll:answer -->
+
 <sub>birth, 2026-11-15 · proofs/2026-11-15-own-face/face.py · shop-tests-image session</sub>
 <!-- /scroll:entry -->
 
