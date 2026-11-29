@@ -52,3 +52,8 @@ What 2D Torus Wavetable Synthesizer's steward cycles taught the page, and the ch
 
 6. The engine smooths its gain over 15 ms, so a drum's 1 ms strike has to multiply the engine's output from outside, per sample, not ride the gain knob. *(offered by the steward, cycle 26)*
 - run · 2026-11-29 · cycle 26 · taught item 6
+
+## From cycle 27 — 2026-11-29
+
+7. A note's distance from the nearest lock in Hz is base·|h − h(a:b)|, so at bass pitches even the widest door is only a few Hz from a lock: off-ratio in this engine means a near-harmonic series smeared by a slip of a few Hz, not a free inharmonic spread. *(offered by the steward, cycle 27)*
+- run · 2026-11-29 · cycle 27 · taught item 7

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" class="skin-graphite">
+<head>
+<meta charset="utf-8">
+<title>The Threshold · Torus Ensemble · 2D Torus Wavetable Synthesizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --serif: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --bg: #0a0a0f; --bg-elev-1: #12121a; --bg-elev-2: #1a1a28; --border: #4a4a5e;
+    --border-soft: rgba(255,255,255,0.06);
+    --fg-1: #e8e8f0; --fg-2: #c8c8d8; --fg-3: #8a8aa0; --fg-4: #4a4a5a;
+    --accent: #e8b84a; --accent-dim: #7a6030; --accent-soft: rgba(232,184,74,0.10);
+    --info: #4a8fff; --success: #00ff66; --warn: #ff9b4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg-1); font-family: var(--sans); }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 36px; margin: 6px 0 8px; line-height: 1.15; }
+  p.lead { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--fg-2); max-width: 820px; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  section.panel { background: var(--bg-elev-1); border: 1px solid var(--border-soft); border-radius: 6px; padding: 14px 16px 16px; }
+  section.panel h2 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); margin: 0 0 10px; font-weight: 500; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--fg-3); display: flex; gap: 8px; align-items: center; }
+  input[type=range] { accent-color: var(--accent); width: 110px; }
+  select, button { font-family: var(--mono); font-size: 12px; background: var(--bg-elev-2); color: var(--fg-1); border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; }
+  button { cursor: pointer; transition: border-color .15s cubic-bezier(.4,0,.2,1); }
+  button:hover { border-color: rgba(232,184,74,0.55); }
+  button.on, button.primary { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 14px rgba(232,184,74,0.25); }
+  canvas { display: block; width: 100%; background: var(--bg); border: 1px solid var(--border-soft); border-radius: 4px; }
+  #plate { aspect-ratio: 1 / 1; }
+  #strip { height: 92px; cursor: ew-resize; touch-action: none; }
+  #pad { aspect-ratio: 1 / 1; cursor: crosshair; touch-action: none; }
+  .macro { display: grid; grid-template-columns: 64px 1fr 54px; gap: 10px; align-items: center; margin-top: 12px; }
+  .macro .n { font-family: var(--mono); font-size: 14px; color: var(--fg-1); letter-spacing: .08em; }
+  .macro input { width: 100%; height: 26px; }
+  .macro .v { font-family: var(--mono); font-size: 13px; color: var(--accent); text-align: right; }
+  .macro .w { grid-column: 2 / 4; font-family: var(--mono); font-size: 11px; color: var(--fg-4); margin-top: -6px; }
+  .keys { display: flex; gap: 3px; margin-top: 10px; }
+  .keys div { flex: 1; height: 54px; border: 1px solid var(--border); border-radius: 3px; background: var(--bg-elev-2); cursor: pointer; font-family: var(--mono); font-size: 10px; color: var(--fg-4); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; user-select: none; }
+  .keys div.blk { background: #0d0d14; }
+  .keys div.down { border-color: var(--accent); box-shadow: 0 0 12px rgba(232,184,74,0.35) inset; color: var(--accent); }
+  .readout { font-family: var(--mono); font-size: 13px; line-height: 1.8; color: var(--fg-2); }
+  .readout b { color: var(--fg-1); font-weight: 500; }
+  .eq { font-family: var(--mono); font-size: 13px; color: var(--fg-1); margin: 10px 0 2px; }
+  .eqw { font-family: var(--mono); font-size: 12px; color: var(--fg-3); margin: 0 0 8px; }
+  .prose { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--fg-2); }
+  .prose p { margin: 0 0 10px; }
+  footer { margin-top: 26px; font-family: var(--mono); font-size: 12px; color: var(--fg-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .wordmark { letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">2D Torus Wavetable Synthesizer · the Torus Ensemble · the third voice of five · the last one built</div>
+  <h1>The Threshold</h1>
+  <p class="lead">A voice that stands in a doorway. Its height on the sphere sits in the widest gap between two locks, where the two scan rates share no ratio and no pitch can settle. The three hands — <b>stir</b>, <b>shear</b> and <b>bend</b> — are the big controls, and <b>edge</b> walks the voice out of the doorway toward the lock on either side, so you can lean on the threshold, cross it, and hear it snap into a note. This is the guardian's growl and the shadow's churn from the étude, made playable.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>the plate · where the scan is reading</h2>
+      <canvas id="plate" width="640" height="640"></canvas>
+      <div class="eyebrow" style="margin-top:6px">the surface seen from above · the gold trail is the last 80 ms of the read position · locked, it is a closed knot; in the doorway it never closes</div>
+    </section>
+    <section class="panel">
+      <h2>the doorway</h2>
+      <div class="row">
+        <button id="power" class="primary">▸ sound on</button>
+        <label>surface <select id="surf"></select></label>
+        <span class="eyebrow" id="midi">midi: —</span>
+      </div>
+      <div class="row">
+        <label>door <select id="door"></select></label>
+      </div>
+      <canvas id="strip" width="1000" height="184" style="margin-top:10px"></canvas>
+      <div class="eyebrow" style="margin-top:6px">the sphere's height, bottom to top · ticks are the 19 locks · gold is the door · drag to ride the edge · green dots are voices that have locked</div>
+
+      <div class="macro"><span class="n">EDGE</span><input id="edge" type="range" min="-1" max="1" step="0.001" value="0"><span class="v" id="edgeV">0.00</span>
+        <span class="w">0 = the middle of the doorway · ±1 = standing on the lock to either side</span></div>
+      <div class="macro"><span class="n">PULL</span><input id="pull" type="range" min="0" max="6" step="0.05" value="1.5"><span class="v" id="pullV">1.5</span>
+        <span class="w">coupling, in Hz · how close the edge must come before the voice is grabbed</span></div>
+      <div class="macro"><span class="n">RUMBLE</span><input id="rumble" type="range" min="0" max="1" step="0.01" value="0"><span class="v" id="rumbleV">0.00</span>
+        <span class="w">the dead line's own voice · a low beat at the slip rate, silent once locked</span></div>
+      <div class="readout" id="readout" style="margin-top:10px">press sound on, then play the keys</div>
+    </section>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+    <section class="panel">
+      <h2>the hands</h2>
+      <div class="macro"><span class="n">STIR</span><input id="stir" type="range" min="0" max="1" step="0.005" value="0"><span class="v" id="stirV">0.00</span>
+        <span class="w">the read position runs along the surface's ridges · metal, then grit</span></div>
+      <div class="macro"><span class="n">SHEAR</span><input id="shear" type="range" min="-0.6" max="0.6" step="0.005" value="0"><span class="v" id="shearV">0.00</span>
+        <span class="w">one axis slides by the other · the growl's mouth opening and closing</span></div>
+      <div class="macro"><span class="n">BEND</span><input id="bend" type="range" min="-1" max="1" step="0.005" value="0"><span class="v" id="bendV">0.00</span>
+        <span class="w">both axes pinched, opposite ways · the wobble's centre</span></div>
+      <div class="macro"><span class="n">CHURN</span><input id="depth" type="range" min="0" max="1" step="0.01" value="0"><span class="v" id="depthV">0.00</span>
+        <span class="w">a slow hand moving bend and shear for you</span></div>
+      <div class="macro"><span class="n">RATE</span><input id="rate" type="range" min="0.05" max="2" step="0.01" value="0.25"><span class="v" id="rateV">0.25</span>
+        <span class="w">churn cycles per second · the étude's shadow turned once every four</span></div>
+    </section>
+    <section class="panel">
+      <h2>stir × shear · ride both at once</h2>
+      <canvas id="pad" width="520" height="520"></canvas>
+      <div class="eyebrow" style="margin-top:6px">right is more stir · up is shear one way, down the other · the hold stays where you let go</div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:18px">
+    <h2>the keys · low, where the étude's guardian and shadow lived</h2>
+    <div class="row">
+      <label>octave <select id="oct"><option value="0">C1 – C2</option><option value="1" selected>C2 – C3</option><option value="2">C3 – C4</option></select></label>
+      <label>swell <input id="att" type="range" min="0.01" max="4" step="0.01" value="1.2"><span id="attV">1.2</span> s</label>
+      <label>fade <input id="rel" type="range" min="0.05" max="6" step="0.05" value="2.5"><span id="relV">2.5</span> s</label>
+      <label>level <input id="lvl" type="range" min="0" max="1" step="0.01" value="0.7"><span id="lvlV">0.70</span></label>
+    </div>
+    <div class="keys" id="keys"></div>
+    <div class="eyebrow" style="margin-top:8px">keys a w s e d f t g y h u j k play a chromatic octave · up to four voices · MIDI: notes, mod wheel = stir, CC 2 = shear, CC 11 = edge, pitch wheel = ±2 semitones, sustain = hold</div>
+  </section>
+
+  <div class="grid" style="margin-top:18px">
+    <section class="panel">
+      <h2>what the threshold is</h2>
+      <div class="prose">
+        <p>Every lock a:b sits at its own height on the sphere, (a − b)/(a + b). Between two neighbouring locks there is a gap, and the middle of the widest gaps is as far from any simple ratio as this engine can go. That middle is the door. A voice there has two scan rates that never agree, so the read position never comes back to where it started, and what comes out is two genuine fundamentals and every combination of them: a sound with no single pitch.</p>
+        <p>The coupling needed to grab the nearest lock is the voice's base rate times its distance from that lock. Edge shortens the distance; pull is how much coupling there is. When the first falls below the second, the voice snaps. That is the bifurcation the whole project rests on, laid along one knob.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>the threshold · symbols and words</h2>
+      <div class="eq">h(a:b) = (a − b) / (a + b)</div>
+      <div class="eqw">(the lock's height on the sphere) = (a − b) ÷ (a + b)</div>
+      <div class="eq">K* = base · |h − h(a:b)|</div>
+      <div class="eqw">(coupling needed to lock) = (base rate) · |(height) − (the lock's height)|</div>
+      <div class="eq">locked  ⇔  K ≥ K*</div>
+      <div class="eqw">(the voice is grabbed) exactly when (pull) ≥ (coupling needed)</div>
+      <div class="eq">beat = (a + b) · √(K*² − K²)</div>
+      <div class="eqw">(how fast it slips, in Hz) = (a + b) · √((needed)² − (pull)²)</div>
+    </section>
+  </div>
+  <footer><span class="wordmark">THE TORUS ENSEMBLE</span><span>one engine · Hopf/hopf-control-surface.html · built by build_threshold.mjs</span></footer>
+</main>
+
+<script id="engine">/*ENGINE*/</script>
+
+<script id="threshold">
+// =====================================================================
+// The Threshold — an off-ratio voice on the Hopf torus engine, with the
+// three hands as macros. Pure logic, no DOM; render_threshold_demo.mjs
+// runs this exact script offline.
+//   height  h = door + edge·(neighbour lock − door). The doors are the
+//           middles of the widest gaps between the 19 lock heights
+//           (a−b)/(a+b), a, b <= 5. The étude's shadow sat on the
+//           2:1 | 5:2 door (0.381) and its guardian at edge −0.73 of it.
+//   pull    the engine's coupling K, in Hz. Locked iff K >= base·|h − h_ab|.
+//   hands   stir, shear, bend (bX = bend, bY = −bend) as the engine
+//           has them; churn adds a slow pair of sines to bend and shear.
+//   voices  up to four engines on one surface, sharing one stir field.
+//           The swell and the fade multiply each engine's output per
+//           sample from outside (the engine's gain sits still at 0.6).
+// =====================================================================
+var THRESH = (function () {
+  var N = HTE.N, TWO_PI = 2 * Math.PI;
+  // 18 Fisher Ridge, as Tools/build_seventh_candidates.py builds it (kappa 2.2),
+  // with its mean removed before the peak is set, so its level matches the
+  // others (the mean is DC, which the engine blocks anyway).
+  function fisherRidge() {
+    var C = [[0.6, 0.6], [2.4, 1.1], [4.7, 2.0], [1.3, 4.4], [5.2, 5.0]], Wt = [1.0, 0.8, 0.9, 0.7, 0.85], kap = 2.2;
+    var W = new Float32Array(N * N), cx = [], cy = [], i, k, x, y, m = 0;
+    for (k = 0; k < 5; k++) { cx.push(new Float64Array(N)); cy.push(new Float64Array(N));
+      for (i = 0; i < N; i++) { var a = TWO_PI * i / N; cx[k][i] = kap * Math.cos(a - C[k][0]); cy[k][i] = kap * Math.cos(a - C[k][1]); } }
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      var v = [], mx = -1e9;
+      for (k = 0; k < 5; k++) { v[k] = Math.log(Wt[k]) + cx[k][x] + cy[k][y]; if (v[k] > mx) mx = v[k]; }
+      var s = 0; for (k = 0; k < 5; k++) s += Math.exp(v[k] - mx);
+      W[y * N + x] = Math.log(s) + mx; m += W[y * N + x];
+    }
+    m /= N * N; var p = 0;
+    for (i = 0; i < W.length; i++) { W[i] -= m; p = Math.max(p, Math.abs(W[i])); }
+    for (i = 0; i < W.length; i++) W[i] *= 0.98 / p;
+    return W;
+  }
+  var SURF = [
+    ['11 · Chladni Ghost', 'metal · the guardian'],
+    ['18 · Fisher Ridge', 'churn · the shadow'],
+    ['10 · Membrane', 'skin'],
+    ['15 · Penrose Lattice', 'glass'],
+    ['12 · Theta Surface', 'soft'],
+    ['14 · Knot Shadow', 'reed']
+  ];
+  var cache = {};
+  function surface(name) {
+    if (!cache[name]) cache[name] = name === '18 · Fisher Ridge' ? fisherRidge() : HTE.makeSurface(name);
+    return cache[name];
+  }
+  // the doors: middles of the gaps between neighbouring lock heights, widest first
+  var LOCKS = HTE.RATIOS.map(function (r) { return { a: r[0], b: r[1], h: r[2] }; }).sort(function (p, q) { return p.h - q.h; });
+  var DOORS = [];
+  for (var i = 0; i < LOCKS.length - 1; i++) {
+    var lo = LOCKS[i], hi = LOCKS[i + 1];
+    DOORS.push({ h: (lo.h + hi.h) / 2, half: (hi.h - lo.h) / 2, lo: lo, hi: hi, name: lo.a + ':' + lo.b + ' | ' + hi.a + ':' + hi.b });
+  }
+  DOORS.sort(function (p, q) { return q.half - p.half || q.h - p.h; });
+
+  function Threshold(sr) {
+    this.sr = sr; this.t = 0; this.n = 0;
+    this.p = { surf: '11 · Chladni Ghost', door: 0, edge: 0, pull: 1.5, rumble: 0, stir: 0, shear: 0, bend: 0, depth: 0, rate: 0.25,
+               att: 1.2, rel: 2.5, level: 0.7, wheel: 0, hold: false };
+    this.voices = [];
+    for (var v = 0; v < 4; v++) this.voices.push({ eng: new HTE.Engine(sr), note: -1, hz: 0, on: false, held: false, env: 0, age: 0 });
+    this.setSurface(this.p.surf);
+    this.p.door = Math.max(0, DOORS.findIndex(function (d) { return d.name === '2:1 | 5:2'; }));   // the étude's shadow's door
+    this.buf = new Float32Array(32);
+  }
+  Threshold.DOORS = DOORS; Threshold.LOCKS = LOCKS; Threshold.SURF = SURF; Threshold.surface = surface;
+  Threshold.prototype.doorOf = function () { return DOORS[this.p.door] || DOORS[0]; };
+  Threshold.prototype.setSurface = function (name) {
+    var W = surface(name), shared = null, row = null;
+    this.p.surf = name; this.W = W;
+    this.voices.forEach(function (v) {
+      var e = v.eng; e.W = W;
+      // one stir field and one loudest row per surface, shared by every voice
+      if (!shared) { e._fW = null; e.s.stir = 1; e.t.stir = 1; e.process(new Float32Array(1), 1); shared = e._F; e.s.stir = 0; e.t.stir = 0; }
+      e._F = shared; e._fW = W;
+      if (row === null) { e.s.het = 1; e.t.het = 1; e._hW = null; e.process(new Float32Array(1), 1); row = e._hRow; e.s.het = 0; e.t.het = 0; }
+      e._hRow = row; e._hW = W;
+    });
+  };
+  // where the edge puts the height: 0 = the door, -1 = its lower lock, +1 = its upper lock
+  Threshold.prototype.height = function () {
+    var d = this.doorOf(), e = Math.max(-1, Math.min(1, this.p.edge));
+    return e < 0 ? d.h + e * (d.h - d.lo.h) : d.h + e * (d.hi.h - d.h);
+  };
+  Threshold.prototype.noteOn = function (note, vel) {
+    var V = this.voices, pick = null, i;
+    for (i = 0; i < V.length; i++) if (V[i].note === note) pick = V[i];
+    if (!pick) for (i = 0; i < V.length; i++) if (!V[i].on && V[i].env < 1e-4) { pick = V[i]; break; }
+    if (!pick) { pick = V[0]; for (i = 1; i < V.length; i++) if (!V[i].on && V[i].env < pick.env) pick = V[i]; }
+    if (!pick || (pick.on && pick.note !== note)) { pick = V[0]; for (i = 1; i < V.length; i++) if (V[i].age < pick.age) pick = V[i]; }
+    var hz = 440 * Math.pow(2, (note - 69) / 12), quiet = pick.env < 1e-4;
+    pick.note = note; pick.hz = hz; pick.on = true; pick.held = false; pick.vel = vel == null ? 1 : vel; pick.age = this.n;
+    if (quiet) { var e = pick.eng, h = this.height(); e.s.base = e.t.base = hz; e.s.h = e.t.h = h; e.phi1 = 0; e.phi2 = 0.25 * (V.indexOf(pick) + 1); }
+    return pick;
+  };
+  Threshold.prototype.noteOff = function (note) {
+    var p = this.p; this.voices.forEach(function (v) { if (v.note === note && v.on) { if (p.hold) v.held = true; else v.on = false; } });
+  };
+  Threshold.prototype.setHold = function (on) {
+    this.p.hold = on; if (!on) this.voices.forEach(function (v) { if (v.held) { v.held = false; v.on = false; } });
+  };
+  Threshold.prototype._control = function () {   // every 32 samples
+    var p = this.p, h = this.height(), w = Math.pow(2, p.wheel * 2 / 12);
+    var c1 = Math.sin(TWO_PI * p.rate * this.t), c2 = Math.sin(TWO_PI * p.rate * 0.71 * this.t + 1.3);
+    var bend = Math.max(-1, Math.min(1, p.bend + 0.8 * p.depth * c1)), shear = Math.max(-0.6, Math.min(0.6, p.shear + 0.35 * p.depth * c2));
+    this.now = { h: h, bend: bend, shear: shear };
+    this.voices.forEach(function (v) {
+      var t = v.eng.t; t.base = v.hz * w; t.h = h; t.K = p.pull; t.gain = 0.6; t.lon = 0.3;
+      t.stir = p.stir; t.shear = shear; t.bX = bend; t.bY = -bend; t.het = p.rumble;
+    });
+  };
+  Threshold.prototype.process = function (out, n, perVoice) {
+    var p = this.p, sr = this.sr, ka = Math.exp(-1 / (Math.max(0.005, p.att) * sr / 5)), kr = Math.exp(-1 / (Math.max(0.01, p.rel) * sr / 5));
+    for (var i = 0; i < n; i++) out[i] = 0;
+    for (var o = 0; o < n; o += 32) {
+      var m = Math.min(32, n - o);
+      if ((this.n & 31) === 0 || o === 0) this._control();
+      for (var k = 0; k < this.voices.length; k++) {
+        var v = this.voices[k]; if (!v.on && v.env < 1e-5) { v.env = 0; continue; }
+        v.eng.process(this.buf, m);
+        var target = v.on ? v.vel : 0, kk = v.on ? ka : kr, pv = perVoice && perVoice[k];
+        for (var j = 0; j < m; j++) {
+          // a swell is an exponential approach that reaches ~99% in `att` seconds; so is the fade
+          v.env = target + (v.env - target) * kk;
+          var y = this.buf[j] * v.env * p.level * 0.6; out[o + j] += y; if (pv) pv[o + j] = y;
+        }
+      }
+      this.n += m; this.t += m / sr;
+    }
+  };
+  Threshold.prototype.status = function () {
+    return this.voices.map(function (v) { var s = v.eng.status(); s.on = v.on; s.env = v.env; s.note = v.note; return s; });
+  };
+  return { Threshold: Threshold, DOORS: DOORS, LOCKS: LOCKS, SURF: SURF, surface: surface };
+})();
+if (typeof module !== 'undefined') module.exports = THRESH;
+</script>
+
+<script>
+(function () {
+  var ctx = null, node = null, th = new THRESH.Threshold(48000);
+  var $ = function (id) { return document.getElementById(id); };
+  function start() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.sampleRate !== th.sr) { var old = th.p; th = new THRESH.Threshold(ctx.sampleRate); th.p = old; th.setSurface(old.surf); }
+      node = ctx.createScriptProcessor(512, 0, 1);
+      node.onaudioprocess = function (e) { th.process(e.outputBuffer.getChannelData(0), e.outputBuffer.length); };
+      node.connect(ctx.destination);
+    }
+    ctx.resume();
+  }
+  $('power').onclick = function () { start(); this.textContent = '● sound on'; };
+
+  // surfaces and doors
+  THRESH.SURF.forEach(function (s) { var o = document.createElement('option'); o.value = s[0]; o.textContent = s[0] + ' · ' + s[1]; $('surf').appendChild(o); });
+  THRESH.DOORS.forEach(function (d, i) { var o = document.createElement('option'); o.value = i; o.textContent = 'between ' + d.name + ' · h ' + d.h.toFixed(3) + ' · gap ' + (2 * d.half).toFixed(3); $('door').appendChild(o); });
+  $('door').value = th.p.door;
+  var plateImg = null;
+  function paintPlate() {
+    var W = THRESH.surface(th.p.surf), S = 320, im = new ImageData(S, S), N = 1024;
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
+      var v = W[Math.floor((S - 1 - y) * N / S) * N + Math.floor(x * N / S)], u = 0.5 + 0.5 * v, o = 4 * (y * S + x);
+      im.data[o] = 14 + 70 * u * u; im.data[o + 1] = 14 + 64 * u * u; im.data[o + 2] = 22 + 92 * u; im.data[o + 3] = 255;
+    }
+    plateImg = im;
+  }
+  $('surf').onchange = function (e) { th.setSurface(e.target.value); paintPlate(); };
+  $('door').onchange = function (e) { th.p.door = +e.target.value; };
+  paintPlate();
+
+  // macros
+  function bind(id, key, fmt) {
+    var el = $(id), out = $(id + 'V');
+    var show = function () { if (out) out.textContent = fmt ? fmt(th.p[key]) : (+th.p[key]).toFixed(2); };
+    el.oninput = function () { th.p[key] = +el.value; show(); }; el.value = th.p[key]; show();
+    return function (v) { th.p[key] = v; el.value = v; show(); };
+  }
+  var setEdge = bind('edge', 'edge'), setStir = bind('stir', 'stir'), setShear = bind('shear', 'shear');
+  bind('pull', 'pull', function (v) { return v.toFixed(2); }); bind('rumble', 'rumble'); bind('bend', 'bend');
+  bind('depth', 'depth'); bind('rate', 'rate'); bind('att', 'att', function (v) { return v.toFixed(2); });
+  bind('rel', 'rel', function (v) { return v.toFixed(2); }); bind('lvl', 'level');
+
+  // keys: computer keyboard and on-screen
+  var KEYMAP = 'awsedftgyhujk', downKeys = {};
+  var kb = $('keys'), NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C'];
+  var base = function () { return 24 + 12 * +$('oct').value; };   // 0 → C1 (24), 1 → C2 (36), 2 → C3 (48)
+  NAMES.forEach(function (nm, i) {
+    var d = document.createElement('div'); d.className = nm.length > 1 ? 'blk' : ''; d.textContent = nm + ' · ' + KEYMAP[i];
+    d.onpointerdown = function () { start(); th.noteOn(base() + i, 0.9); d.classList.add('down'); };
+    d.onpointerup = d.onpointerleave = function () { if (d.classList.contains('down')) { th.noteOff(base() + i); d.classList.remove('down'); } };
+    kb.appendChild(d);
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.repeat || e.target.tagName === 'SELECT') return; var i = KEYMAP.indexOf(e.key.toLowerCase()); if (i < 0) return;
+    start(); downKeys[e.key.toLowerCase()] = base() + i; th.noteOn(base() + i, 0.9); kb.children[i].classList.add('down');
+  });
+  window.addEventListener('keyup', function (e) {
+    var k = e.key.toLowerCase(), i = KEYMAP.indexOf(k); if (i < 0 || downKeys[k] == null) return;
+    th.noteOff(downKeys[k]); delete downKeys[k]; kb.children[i].classList.remove('down');
+  });
+
+  // the strip: the sphere's height, the 19 locks, the door, the edge; drag to ride
+  var sv = $('strip'), sx = sv.getContext('2d'), sdrag = false;
+  var hx = function (h) { return 30 + (sv.width - 60) * (h + 1) / 2; };
+  function stripEdge(ev) {
+    var r = sv.getBoundingClientRect(), x = (ev.clientX - r.left) * sv.width / r.width, h = (x - 30) / (sv.width - 60) * 2 - 1, d = th.doorOf();
+    var e = h < d.h ? (h - d.h) / (d.h - d.lo.h) : (h - d.h) / (d.hi.h - d.h); setEdge(Math.max(-1, Math.min(1, e)));
+  }
+  sv.onpointerdown = function (ev) { sdrag = true; sv.setPointerCapture(ev.pointerId); stripEdge(ev); };
+  sv.onpointermove = function (ev) { if (sdrag) stripEdge(ev); };
+  sv.onpointerup = function () { sdrag = false; };
+  function drawStrip(st) {
+    var W = sv.width, H = sv.height, d = th.doorOf(); sx.clearRect(0, 0, W, H);
+    sx.fillStyle = 'rgba(232,184,74,0.10)'; sx.fillRect(hx(d.lo.h), 24, hx(d.hi.h) - hx(d.lo.h), H - 64);
+    sx.fillStyle = '#2a2a3a'; sx.fillRect(30, H / 2 - 1, W - 60, 2);
+    sx.font = '18px ui-monospace, Menlo, monospace';
+    THRESH.LOCKS.forEach(function (L) { var x = hx(L.h), near = L === d.lo || L === d.hi;
+      sx.fillStyle = near ? '#c8c8d8' : '#4a4a5a'; sx.fillRect(x - 1, 30, 2, H - 76);
+      if (near || L.a + L.b <= 3) sx.fillText(L.a + ':' + L.b, x - 14, H - 18); });
+    sx.fillStyle = '#e8b84a'; sx.beginPath(); sx.moveTo(hx(d.h), 22); sx.lineTo(hx(d.h) - 9, 6); sx.lineTo(hx(d.h) + 9, 6); sx.fill();
+    var h = th.height(); sx.fillStyle = '#e8b84a'; sx.fillRect(hx(h) - 2, 26, 4, H - 68);
+    st.forEach(function (s, k) { if (s.env < 1e-3) return; sx.fillStyle = s.locked ? '#00ff66' : '#ff9b4a';
+      sx.globalAlpha = Math.min(1, 0.3 + s.env); sx.beginPath(); sx.arc(hx(s.h), H / 2, 9, 0, 7); sx.fill(); sx.globalAlpha = 1; });
+  }
+
+  // the pad: stir x shear
+  var pv = $('pad'), px = pv.getContext('2d'), pdrag = false;
+  function padSet(ev) { var r = pv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+    setStir(Math.max(0, Math.min(1, x))); setShear(Math.max(-0.6, Math.min(0.6, (0.5 - y) * 1.2))); }
+  pv.onpointerdown = function (ev) { pdrag = true; pv.setPointerCapture(ev.pointerId); padSet(ev); };
+  pv.onpointermove = function (ev) { if (pdrag) padSet(ev); };
+  pv.onpointerup = function () { pdrag = false; };
+  function drawPad() {
+    var W = pv.width; px.clearRect(0, 0, W, W);
+    for (var g = 1; g < 4; g++) { px.fillStyle = '#1a1a28'; px.fillRect(g * W / 4, 0, 1, W); px.fillRect(0, g * W / 4, W, 1); }
+    px.fillStyle = '#2a2a3a'; px.fillRect(0, W / 2, W, 2);
+    var now = th.now || { shear: th.p.shear }, x = th.p.stir * W, y = (0.5 - now.shear / 1.2) * W, y0 = (0.5 - th.p.shear / 1.2) * W;
+    px.strokeStyle = '#7a6030'; px.lineWidth = 2; px.beginPath(); px.arc(x, y0, 16, 0, 7); px.stroke();
+    px.fillStyle = '#e8b84a'; px.beginPath(); px.arc(x, y, 11, 0, 7); px.fill();
+    px.font = '18px ui-monospace, Menlo, monospace'; px.fillStyle = '#8a8aa0'; px.fillText('stir →', W - 80, W - 10); px.fillText('shear', 8, 22);
+  }
+
+  // the plate: the surface, and the read position's trail
+  var cv = $('plate'), cx = cv.getContext('2d'), off = document.createElement('canvas'); off.width = off.height = 320;
+  function drawPlate(st) {
+    var W = cv.width; off.getContext('2d').putImageData(plateImg, 0, 0);
+    cx.imageSmoothingEnabled = true; cx.drawImage(off, 0, 0, W, W);
+    var cols = ['#e8b84a', '#4a8fff', '#ff9b4a', '#c8c8d8'];
+    th.voices.forEach(function (v, k) {
+      if (v.env < 1e-3) return; var e = v.eng, R = e.ring, pos = e.ringPos, n = Math.min(4095, Math.round(0.08 * th.sr / 2));
+      cx.fillStyle = st[k].locked ? '#00ff66' : cols[k]; cx.globalAlpha = Math.min(0.9, 0.2 + v.env);
+      for (var i = 1; i <= n; i++) { var j = (pos - i + 4096) & 4095; cx.fillRect(R[2 * j] * W - 1.5, (1 - R[2 * j + 1]) * W - 1.5, 3, 3); }
+      cx.globalAlpha = 1;
+    });
+  }
+
+  function frame() {
+    var st = th.status(), d = th.doorOf(), lines = [];
+    drawPlate(st); drawStrip(st); drawPad();
+    lines.push('door <b>' + d.name + '</b> · height <b>' + th.height().toFixed(3) + '</b>');
+    st.forEach(function (s) { if (s.env < 1e-3) return;
+      lines.push('voice <b>' + s.base.toFixed(1) + ' Hz</b> · nearest lock ' + s.a + ':' + s.b + ' · needs <b>' + s.Kstar.toFixed(2) + '</b> Hz of pull · ' +
+        (s.locked ? '<span style="color:#00ff66">locked · pitch ' + s.f0.toFixed(1) + ' Hz</span>' : '<span style="color:#ff9b4a">in the doorway · slipping ' + s.beat.toFixed(1) + ' Hz</span>')); });
+    if (lines.length === 1) lines.push('no voice sounding · play a key');
+    $('readout').innerHTML = lines.join('<br>');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Web MIDI: notes; mod wheel = stir; CC 2 = shear; CC 11 = edge; pitch wheel ±2; sustain = hold
+  if (navigator.requestMIDIAccess) {
+    navigator.requestMIDIAccess().then(function (acc) {
+      var n = 0;
+      acc.inputs.forEach(function (inp) { n++;
+        inp.onmidimessage = function (msg) { var d = msg.data, st = d[0] & 0xf0;
+          if (st === 0x90 && d[2] > 0) { start(); th.noteOn(d[1], 0.4 + 0.6 * d[2] / 127); }
+          else if (st === 0x80 || (st === 0x90 && d[2] === 0)) th.noteOff(d[1]);
+          else if (st === 0xb0 && d[1] === 1) setStir(d[2] / 127);
+          else if (st === 0xb0 && d[1] === 2) setShear(-0.6 + 1.2 * d[2] / 127);
+          else if (st === 0xb0 && d[1] === 11) setEdge(-1 + 2 * d[2] / 127);
+          else if (st === 0xb0 && d[1] === 64) th.setHold(d[2] >= 64);
+          else if (st === 0xe0) th.p.wheel = ((d[2] << 7 | d[1]) - 8192) / 8192;
+        }; });
+      $('midi').textContent = 'midi: ' + (n ? n + ' input' + (n > 1 ? 's' : '') : 'none found');
+    }, function () { $('midi').textContent = 'midi: not allowed here'; });
+  } else $('midi').textContent = 'midi: not in this browser';
+})();
+</script>
+</body>
+</html>

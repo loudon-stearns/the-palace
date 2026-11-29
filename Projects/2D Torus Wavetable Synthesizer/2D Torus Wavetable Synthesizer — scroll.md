@@ -15,34 +15,34 @@ forward_vector: "I am 2D Torus Wavetable Synthesizer's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T17:25:25.309Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T17:33:52.052Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 26 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 27 · last ran 2026-11-29 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The Hands and the Conductor: four drums grown from surfaces, on a tempo curve you draw, keeping the étude's time to a hundredth of a millisecond. (`torus-steward-063`)
-- **Last commit touching this project:** 2026-11-29 `7d3fae52` — steward(2D Torus Wavetable Synthesizer): cycle 25 — SPINNING UP. HOME: [[2D Torus Wavetable Synthesizer]]. Neighborhood loa…
+- **Last shipped:** 2026-11-29 (today) — The Threshold: a note that stands in the gap between two locks, the three hands on big controls, and one knob that walks it across into a pitch. (`torus-steward-065`)
+- **Last commit touching this project:** 2026-11-29 `95420872` — steward(2D Torus Wavetable Synthesizer): cycle 26 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 26 · taught item 6
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 27 · taught item 7
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 26 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
+- **Latest lesson:** item 7, from cycle 27 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
 
 ### Where this stands
 
-This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read it, and their ratio decides whether it sounds harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is, and asked for instruments that could make songs like it. On November 10 you said: build the five instruments as web instruments one at a time, then as five VSTs, then as one VST that changes modes, with no Max or RNBO. The Singer (melody) and the Atlas (a grid of lock pads) are built. This cycle built the next step the plan names, two instruments in one page: the Hands, four drums each made from the same engine, and the Conductor, the tempo curve they follow, with the étu…
+This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read the surface, and their ratio decides whether the sound is harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is, and you asked for instruments that could make songs like it. On November 10 you set the order: first the five instruments as web pages, one at a time, then five VSTs, then one VST that changes modes, with no Max or RNBO. The Singer (melody), the Atlas (lock pads), and the Hands and the Conductor (drums and tempo) were already built. This cycle built the Threshold, the voice for the étude's weird sounds: the guardian's growl and the shadow's churn. All five now…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has played the Singer, the Atlas or the Hands in a real browser or heard the demos; _(in 4 notes, the latest cycle 26)_
+- **rough since cycle 7:** Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. _(in 5 notes, the latest cycle 27)_
 - **rough since cycle 7:** The Torus Singer VST from cycle 24 built but has never been validated or opened in Live. _(in 18 notes, the latest cycle 25)_
 - **rough since cycle 8:** the lane levels were set by measured loudness (RMS), not by ear, and nobody has checked whether four engines running at once glitch on this Mac. _(in 2 notes, the latest cycle 26)_
-- **rough since cycle 15:** I've seen the page render in headless Chrome, and MIDI there said 'not allowed', so the keyboard and MIDI paths haven't been tested. _(in 3 notes, the latest cycle 23)_
+- **rough since cycle 15:** The keys and MIDI paths are untested, because headless Chrome says MIDI is 'not allowed'. _(in 4 notes, the latest cycle 27)_
 
 ### Open asks
 
@@ -62,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 27 · taught item 7
 - 2026-11-29 — cycle 26 · taught item 6
 - 2026-11-29 — cycle 25 · taught item 5
 - 2026-11-07 — cycle 24, posted nothing · nothing new
@@ -98,6 +99,55 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="torus-steward-065" -->
+### 2026-11-29 — cycle 27 — The Threshold: a note that stands in the gap between two locks, the three hands on big controls, and one knob that walks it across into a pitch.
+> shipped · all five web instruments now exist · steward leans the VSTs next, per your order
+
+Every lock a:b sits at a height on the sphere, (a−b)/(a+b). The Threshold puts its notes in the middle of the gap between two neighbouring locks. I call that spot the door. Each door sits as far from a simple ratio as its gap allows, so no pitch settles there. The étude's shadow was sitting exactly on one of them (2:1 | 5:2, height 0.381), and its guardian was sitting partway across the same gap. The big controls are stir, shear and bend. Churn is a slow hand that keeps bend and shear moving, the way the shadow wobbled once every four seconds. Edge walks a note from the door toward the lock on either side, and pull sets how much coupling is waiting there. When the note gets close enough, it snaps onto the lock. Because the coupling a note needs grows with its pitch, a chord crosses one note at a time, lowest first. You can hear that in the third section of the demo. On the page you can watch the read position on the plate: it never closes in the doorway, and it closes into a knot when the note locks. Up to four voices. It plays from the computer keys or MIDI: the mod wheel is stir, CC 2 is shear, CC 11 is edge.
+
+The demo is 53 seconds in three parts, ridden the way a hand would ride the knobs. The guardian is on Chladni Ghost, the shadow on Fisher Ridge, and in the crossing A1 and E2 walk onto 1:1 and back. The checks are in the table. Off the lock, very little of the sound sits on any one harmonic series. Once locked, all of it does. Each note snapped within 20 ms of when the formula said it would.
+
+**Artifacts:**
+- [the Threshold — play it: sound on, then keys a–k; drag the strip to ride the edge](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.html)
+- [the demo, 53 s: the guardian, the shadow, the crossing (A1 grabbed first, then E2)](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo.m4a)
+- [the same demo, float WAV, for Live](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo.wav)
+- [spectrogram 0–2 kHz with stir (gold) and edge (green) drawn over it — the crossing's lines go clean at the lock](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo.png)
+- [the page as headless Chrome drew it](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_page.png)
+- [every check, in numbers](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo_checks.json)
+- [the source the page is built from](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.template.html)
+- [inlines the one Hopf engine into the page](Projects/2D Torus Wavetable Synthesizer/Instruments/build_threshold.mjs)
+- [the offline render and its checks, running the page's own script](Projects/2D Torus Wavetable Synthesizer/Instruments/render_threshold_demo.mjs)
+- [draws the spectrogram](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_picture.py)
+- [section times for the picture](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo_sections.json)
+- [the stir and edge rides, for the picture](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo_rides.json)
+
+_Threshold demo checks (offline, the page's own script)_
+| check | result |
+| --- | --- |
+| guardian + shadow: blocks sounding / locked | 2480 / 0 — slipping 1–23 Hz |
+| on one harmonic series, guardian | 20% (chance 7%) |
+| on one harmonic series, shadow churning | 9% (chance 7%) |
+| on one series, crossing in the doorway | 14% A1, 4% E2 (chance 5%, 4%) |
+| on one series, crossing locked | 99.8% both |
+| A1 grabbed / predicted | 37.78 s / 37.76 s |
+| E2 grabbed / predicted | 39.52 s / 39.51 s |
+| energy above 12 kHz, stir low → stir 1 | 0.014% → 0.05% (no aliasing) |
+
+_Changed in the workshop:_ Instrument Plan — draft — Added the Threshold's build notes: the doors, edge as the snap, the checks, and what its VST will need.
+
+_Left rough:_ Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. Only you can do that, and with all five built, now is a good time. The guardian at full stir jumps up to 0.26 between samples, which may be Chladni's sharp ridges or may be grit nobody wants. The keys and MIDI paths are untested, because headless Chrome says MIDI is 'not allowed'.
+
+_Next moves named:_ All five web instruments exist, so your order's next step is the collection of VSTs on the VST Template. The plan revision I proposed earlier, setting out that order, is still waiting on you. · Answer the open level question the baton asks: the gain baked per row and per pair.
+<sub>`torus-steward-065` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-bcd328aabf" -->
+### 2026-11-29 — cycle 27
+
+taught item 7
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="torus-steward-063" -->
 ### 2026-11-29 — cycle 26 — The Hands and the Conductor: four drums grown from surfaces, on a tempo curve you draw, keeping the étude's time to a hundredth of a millisecond.
 > shipped · instruments 3 and 4 of 5 built in the browser · steward leans the Threshold next

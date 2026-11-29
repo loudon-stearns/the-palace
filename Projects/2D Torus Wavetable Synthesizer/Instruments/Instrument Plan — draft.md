@@ -151,3 +151,23 @@ Built together, as the plan's order says, in one page: `Instruments/hands.html` 
 **Not known yet.** Nobody has heard it. The lane levels are set by RMS, not by ear. Four engines in a ScriptProcessor may glitch on a slow machine; not measured. Humanising only delays (a live clock can't play early), so a 3 ms humanise also moves the groove 1.5 ms late on average.
 
 **What the VSTs will need.** Conductor: the tempo curve as breakpoints (or the host's tempo, with the curve as an offset), feel, ride, let go as a broadcast parameter. Hands: per lane level, mute, and the voice knobs (kick strike and length, bell high and low, shaker pitch and stir, drone base and duck); the patterns as state, not parameters; the Sine Cycle Sweep and Chladni tables beside the engine; control at 32 samples, envelopes per sample.
+
+## The Threshold — first build (2026-11-29, cycle 27)
+
+Built in the browser: `Instruments/threshold.html` (made from `threshold.template.html` by `build_threshold.mjs`, which inlines the Hopf engine). `render_threshold_demo.mjs` runs the same script offline, ridden as a player would ride it, and writes `threshold_demo_checks.json`. With it, all five instruments of the ensemble exist as web pages.
+
+**The doorway is a real place on the sphere.** Every lock a:b sits at height (a−b)/(a+b). The doors are the middles of the gaps between neighbouring locks, widest first: 1:1 | 5:4 and its mirror (gap 0.111), then 3:1 | 4:1, then 2:1 | 5:2 at 0.381, which is exactly where the étude's shadow sat. The guardian sat at edge −0.73 of that same door. So the plan's "near golden-ratio points" became "the middle of a gap", which can be computed and listed.
+
+**Edge is the bifurcation on one knob.** The coupling needed to lock is K* = base·|h − h(a:b)|, and the voice locks exactly when the pull K ≥ K*. Edge walks h from the door (0) to the lock on either side (±1). Because K* scales with base, a chord crosses the threshold one note at a time, lowest first. Offline: A1 was grabbed at 37.78 s against 37.76 predicted, E2 at 39.52 against 39.51; both let go within 20 ms of prediction on the way back (the engine's 15 ms smoothing and one block).
+
+**What the checks showed.** Through the guardian and the shadow, 2480 blocks sounding, not one locked; slipping 1–23 Hz. Energy on the nearest lock's harmonic series: 20% for the guardian, 9% for the churning shadow, 4–14% in the crossing's doorway, against 4–7% by chance (3.6% for the E2); 99.8% once locked. Stir at 1 raises the energy above 12 kHz from 0.014% to 0.05%, so it does not alias.
+
+**What the doors taught.** At bass pitches the doors are narrow in Hz: a 61 Hz voice in the widest door needs only 3.4 Hz of pull to lock. Off-ratio in this engine means a near-harmonic series smeared by a slip of a few Hz (a growl, a beating), not a free inharmonic spread. A wider spread would need either higher base, or locks limited to a, b ≤ 3 so the gaps open up. That is a choice for the VST, not made here.
+
+**What the VST will need:**
+- params: note (MIDI, up to four voices), surface, door, edge, pull, rumble, stir, shear, bend, churn depth, churn rate, swell, fade, level, pitch wheel (±2), hold;
+- the door table (19 lock heights sorted, the gap middles) computed once at load; h = door + edge·(neighbour − door);
+- control at block rate (32 samples): churn adds 0.8·depth·sin(2π·rate·t) to bend and 0.35·depth·sin(2π·0.71·rate·t + 1.3) to shear; bX = bend, bY = −bend;
+- one stir field and one loudest row per surface, shared by every voice; swell and fade multiply each engine's output per sample from outside, as the Hands do.
+
+**Not known yet.** Nobody has played it. The guardian at stir 1 has steps up to 0.26 between samples, which reads as Chladni's sharp ridges but might sound like grit nobody wants. Fisher Ridge is built here from its formula with its mean removed; the browser engine still lacks it, and so does Stiff String.

@@ -1,0 +1,120 @@
+{
+ "off_every_ratio": {
+  "blocks": 2480,
+  "locked": 0,
+  "beat_min_hz": 0.98,
+  "beat_max_hz": 23.09
+ },
+ "on_one_series": [
+  {
+   "window": "guardian, stir rising",
+   "t": 2,
+   "voices": [
+    {
+     "voice": "61.7 Hz",
+     "lock": "2:1",
+     "f0": 41.16,
+     "locked": false,
+     "on": 0.203,
+     "chance": 0.073
+    }
+   ]
+  },
+  {
+   "window": "guardian, stir 1, sheared",
+   "t": 4.6,
+   "voices": [
+    {
+     "voice": "61.7 Hz",
+     "lock": "2:1",
+     "f0": 41.16,
+     "locked": false,
+     "on": 0.209,
+     "chance": 0.073
+    }
+   ]
+  },
+  {
+   "window": "shadow, churning",
+   "t": 22,
+   "voices": [
+    {
+     "voice": "64.6 Hz",
+     "lock": "2:1",
+     "f0": 43.07,
+     "locked": false,
+     "on": 0.093,
+     "chance": 0.069
+    }
+   ]
+  },
+  {
+   "window": "crossing, in the doorway",
+   "t": 35,
+   "voices": [
+    {
+     "voice": "55.0 Hz",
+     "lock": "1:1",
+     "f0": 55,
+     "locked": false,
+     "on": 0.139,
+     "chance": 0.054
+    },
+    {
+     "voice": "82.4 Hz",
+     "lock": "1:1",
+     "f0": 82.41,
+     "locked": false,
+     "on": 0.044,
+     "chance": 0.036
+    }
+   ]
+  },
+  {
+   "window": "crossing, both locked",
+   "t": 44,
+   "voices": [
+    {
+     "voice": "55.0 Hz",
+     "lock": "1:1",
+     "f0": 55,
+     "locked": true,
+     "on": 0.998,
+     "chance": 0.054
+    },
+    {
+     "voice": "82.4 Hz",
+     "lock": "1:1",
+     "f0": 82.41,
+     "locked": true,
+     "on": 0.998,
+     "chance": 0.036
+    }
+   ]
+  }
+ ],
+ "snaps": [
+  {
+   "voice": "55.0 Hz",
+   "edge_predicted": -0.345,
+   "grabbed_at": 37.781,
+   "predicted": 37.764,
+   "let_go_at": 47.637,
+   "predicted_let_go": 47.618
+  },
+  {
+   "voice": "82.4 Hz",
+   "edge_predicted": -0.563,
+   "grabbed_at": 39.52,
+   "predicted": 39.505,
+   "let_go_at": 46.763,
+   "predicted_let_go": 46.747
+  }
+ ],
+ "above_12k": {
+  "stir_low": 0.000143,
+  "stir_1": 0.000503
+ },
+ "peak_before_gain": 0.4182918667793274,
+ "gain": 2.1277009444449115
+}
