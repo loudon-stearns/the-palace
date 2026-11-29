@@ -52,3 +52,4 @@ These three are ComfyUI recipes the Design System learned while making its paper
 10. **What is new, 2026-11-15.** ComfyUI is at v0.45.0 (2026-11-10, GitHub releases); this install is 0.22.0 from May. Not upgraded: that writes to the main checkout's `_tools` and its venv, and the Z-Image and FLUX.3 Klein templates want a newer ComfyUI. Changed: nothing.
 - run · 2026-11-15 · determinism, fresh and warm on MPS, with and without --deterministic, and on the CPU, probe · taught items 9, 10
 - seen by Loudon · 2026-11-29 · `Shop/ComfyUI/proofs/2026-11-15-determinism/` · "same to the eye is enough. and they look alike enough." · owed a review
+- read · 2026-11-29 · determinism · 'same to the eye is enough', and the fresh and warm renders look alike enough. So a byte-exact rerun is not a requirement of his; the card can stop treating it as a fault · by the session holding the Shop baton · owed a review

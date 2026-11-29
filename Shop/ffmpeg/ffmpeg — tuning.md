@@ -51,3 +51,4 @@ What each job taught the ffmpeg page. Each item names what the job showed and wh
 - read · 2026-11-29 · new encoders · no difference to his eye between the four on the hardest picture the house makes, so libx264 stays on its measured merits: smallest file, same bytes twice · by the session holding the Shop baton · owed a review
 - taken up · 2026-11-29 · `Shop/ffmpeg/proofs/2026-11-15-new-encoders/` · 2fb17ab7 · ledger: no difference by eye; libx264 stays · by the session holding the Shop baton
 - heard and seen by Loudon · 2026-11-29 · `test-2026-11-15-study-timed` · "nothing lost" · owed a review
+- read · 2026-11-29 · the Study re-encode · 'nothing lost' by eye or ear against the original, so the Study settings hold on this clip · by the session holding the Shop baton · owed a review
