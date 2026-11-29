@@ -49,3 +49,4 @@ The first three were anticipated while the page was a stub; this build confirmed
 - run · 2026-11-15 · a lost context and a broken shader on r128, headless (proofs/2026-11-15-context-loss-and-glsl), probe · taught items 6–7, owed a review
 - run · 2026-11-15 · zoom out: r128 against r187, WebGLRenderer and WebGPURenderer, headless (proofs/2026-11-15-r128-against-r187), probe · taught items 8–9, owed a review
 - seen by Loudon · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-context-loss-and-glsl/` · "yes, it is working well." · owed a review
+- seen by Loudon · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-r128-against-r187/` · "they look the same after the box is ticked." · owed a review

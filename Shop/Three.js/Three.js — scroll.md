@@ -99,6 +99,10 @@ What had to change: the loading only (no classic script since r161; an import ma
 - [what was measured](Shop/Three.js/proofs/2026-11-15-r128-against-r187/measured.json)
 - [the script that measured it](Shop/Three.js/proofs/2026-11-15-r128-against-r187/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:12:28.498Z" files="Shop%2FThree.js%2Fproofs%2F2026-11-15-r128-against-r187%2Fr128-against-r187.html=6d6df8455003;Shop%2FThree.js%2Fproofs%2F2026-11-15-r128-against-r187%2Fpage-1-r187-own-light.png=9e95f11645f4;Shop%2FThree.js%2Fproofs%2F2026-11-15-r128-against-r187%2Fpage-2-r187-matched-to-r128.png=47fe7196309b" -->
+**Seen.** Loudon, 2026-11-29: "they look the same after the box is ticked."
+<!-- /scroll:answer -->
+
 <sub>Test proof, 2026-11-15 · three r128 (cdnjs, the shelf) and r187 (jsDelivr, import map with integrity) · check.mjs in headless Chromium, 7 of 7 rules pass · conform --browser: browser pass clean, 3 errors, all cdn-off-shelf for the r187 URLs until they go on the shelf · web-smoke fails the import map, read as JavaScript · ledger items 8 and 9</sub>
 <!-- /scroll:entry -->
 
