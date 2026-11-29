@@ -33,8 +33,13 @@ namespace algo
 
     inline constexpr int kInputs  = 2;
     inline constexpr int kOutputs = 2;
-    inline constexpr const char* kProbes[] = { "g_lo", "g_hi" };
-    inline constexpr int kNumProbes = 2;
+    // g_lo, g_hi: the lowest and highest band's feedback gain. Then, for the face,
+    // the light entering each band (i0..i15) and leaving it through its lenses
+    // (o0..o15), as peak followers that fall 60 dB in 0.6 s. Nothing reads them back.
+    inline constexpr const char* kProbes[] = { "g_lo", "g_hi",
+        "i0", "i1", "i2", "i3", "i4", "i5", "i6", "i7", "i8", "i9", "i10", "i11", "i12", "i13", "i14", "i15",
+        "o0", "o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "o9", "o10", "o11", "o12", "o13", "o14", "o15" };
+    inline constexpr int kNumProbes = 34;
 
     inline constexpr int    NB = 16, NL = 256;
     inline constexpr double F_LO = 80.0, F_HI = 11000.0, Q = 2.2;
@@ -52,6 +57,7 @@ namespace algo
 
         double W = 0.0; int ND = 0; std::vector<double> dbuf; int wd = 0; double dp = 0.0;
         int N = 0; std::vector<double> bbuf; int w = 0;
+        double envIn[NB] {}, envOut[NB] {}, envRel = 0.0;
 
         void prepare (double sampleRate)
         {
@@ -70,6 +76,7 @@ namespace algo
             dbuf.assign ((size_t) ND, 0.0);
             N = (int) ((MAX_SPREAD_MS / 1000.0 + MAX_DRIFT_S) * sr) + 8;
             bbuf.assign ((size_t) NB * (size_t) N, 0.0);
+            envRel = std::pow (10.0, -3.0 / (0.6 * sr));
         }
 
         void reset (const double* /*v*/)
@@ -83,7 +90,7 @@ namespace algo
                 pr[k] = std::sin (0.5 * M_PI * lens_pan[k]);
                 ph[k] = lens_phase[k];
             }
-            for (int b = 0; b < NB; ++b) { ic1[b] = 0.0; ic2[b] = 0.0; fb[b] = 0.0; }
+            for (int b = 0; b < NB; ++b) { ic1[b] = 0.0; ic2[b] = 0.0; fb[b] = 0.0; envIn[b] = 0.0; envOut[b] = 0.0; }
             std::fill (dbuf.begin(), dbuf.end(), 0.0);
             std::fill (bbuf.begin(), bbuf.end(), 0.0);
             wd = 0; dp = 0.0; w = 0;
@@ -134,6 +141,7 @@ namespace algo
                 ic1[b] = 2.0 * v1 - ic1[b];
                 ic2[b] = 2.0 * v2 - ic2[b];
                 bbuf[(size_t) b * (size_t) N + (size_t) w] = std::sqrt (1.0 - gfb * gfb) * (kq * v1) + gfb * fb[b];
+                envIn[b] = std::max (std::fabs (kq * v1), envIn[b] * envRel);
                 if (b == 0) g0 = gfb;
                 if (b == NB - 1) g15 = gfb;
             }
@@ -162,13 +170,14 @@ namespace algo
                 fbs[band[k]] += o;
             }
             const int per = n / NB;
-            for (int b = 0; b < NB; ++b) fb[b] = fbs[b] / per;
+            for (int b = 0; b < NB; ++b) { fb[b] = fbs[b] / per; envOut[b] = std::max (std::fabs (fb[b]), envOut[b] * envRel); }
             const double norm = 4.0 / std::sqrt ((double) n);
             const double m = v[Mix] / 100.0;
             out[0] = (float) ((1.0 - m) * inl + m * norm * wl);
             out[1] = (float) ((1.0 - m) * inr + m * norm * wr);
             w = (w + 1) % N;
             probes[0] = g0; probes[1] = g15;
+            for (int b = 0; b < NB; ++b) { probes[2 + b] = envIn[b]; probes[2 + NB + b] = envOut[b]; }
         }
     };
 }

@@ -18,10 +18,17 @@ The input jumps once at the door (a two-tap pitch shifter; 0 st is no jump), spl
 
 Every range spanning decades is log, so it goes very far and still resolves very small amounts: Spread moves as finely between 1 and 2 ms as between 4 and 8 s.
 
+## The face
+
+The screen between the two big knobs is `ui/visualizer.js` (added 2026-11-29). On the left the input comes in as a white beam, jumps at the door if Interval is set, and splits in the prism into sixteen rays, red the lowest band to violet the highest. On the right each band is a lane, and across is *when* its light leaves, on a log clock from 1 ms to 10 s. Every lens is a glint at its own delay, from the same random draw as the engine, breathing with Drift and lit by the light leaving its band now. Each band's tail runs on behind it to where it has fallen 60 dB. Drag the cloud across for Spread and up and down for Bend; shift is fine.
+
+It is fed by 32 probes added to `Algorithm.h` for it: the light entering each band (`i0`–`i15`) and leaving through its lenses (`o0`–`o15`), peak followers falling 60 dB in 0.6 s. They change nothing in the sound, and verify still holds the engine to the sketch sample for sample. The sketch doesn't compute them; nothing compares them.
+
+To see it without Live: [the face page](../proofs/2026-11-29-face.html) replays an eight-second phrase's probes, and you can drag on it.
+
 ## Not in this build
 
 - **The swell** (the cloud arriving before the sound). It needs lookahead, reported to Live as latency so Live delays everything else to match. The template's shared machinery doesn't report latency yet; that's a change in `VST Template/machinery`, not here.
-- **The face.** The editor is the template's own knobs. The screen drawing light through a prism is the plan's next step.
 - **Max/RNBO** waits for the patching standards.
 
 ## Checks

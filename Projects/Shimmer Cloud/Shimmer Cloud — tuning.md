@@ -49,9 +49,19 @@ What Shimmer Cloud's steward cycles taught the page, and the changes to the hous
 ## From cycle 6 — 2026-11-29
 
 5. In the comb regime (spreads of a few ms) a moving spread makes the plugin's smoothed delays part from the sketch's by a few dB, which is smoothing, not a port error: test short spreads held still, and scale each band's input by sqrt(1 − g²) so a long tail over a tiny spread can't ring into clipping. *(offered by the steward, cycle 6)*
-6. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · canon change owed *(proposed by the steward, cycle 6)*
+6. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · superseded by item 8 *(proposed by the steward, cycle 6)*
    Why: The page still describes the October state. A cold reader should know the cloud is now a plugin they can play.
    Path: `Projects/Shimmer Cloud.md`
    > Three lens models live in the bundle: a feedback lens, a droplet cloud and a dispersion cloud. Loudon's ear chose the dispersion cloud as the start. Since then the prism has been pushed to hundreds of milliseconds, the feedback lens rebuilt as one interval jump at the door, and a swell and long tails built offline. In November he chose the prism alone, sorted, with both directions of the light on one knob, and asked for a VST. Shimmer Cloud is now a VST3 and AU effect (`plugin/` in the bundle): 16 bands, up to 256 lenses, and a Bend knob from lows-last through unsorted to highs-last. The swell and a face that draws the prism are next. What was made, how he met it, and the plan ahead are on the scroll.
 
 - run · 2026-11-29 · cycle 6 · taught item 5, proposed item 6 for canon
+
+## From cycle 7 — 2026-11-29
+
+7. From a steward cycle, `plugin.sh editor` returned NO PICTURE for every size, but `ui.py shot --feed` drew the face correctly; use the shot to see the face, and leave the editor's own photograph for a session in the room. *(offered by the steward, cycle 7)*
+8. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · canon change owed *(proposed by the steward, cycle 7)*
+   Why: The face now exists; the earlier proposal still calls it next.
+   Path: `Projects/Shimmer Cloud.md`
+   > Three lens models live in the bundle: a feedback lens, a droplet cloud and a dispersion cloud. Loudon's ear chose the dispersion cloud as the start. Since then the prism has been pushed to hundreds of milliseconds, the feedback lens rebuilt as one interval jump at the door, and a swell and long tails built offline. In November he chose the prism alone, sorted, with both directions of the light on one knob, and asked for a VST. Shimmer Cloud is now a VST3 and AU effect (`plugin/` in the bundle): 16 bands, up to 256 lenses, and a Bend knob from lows-last through unsorted to highs-last. Its screen draws the prism: a beam splits into sixteen colours, each lens a glint at the moment its light leaves, and dragging the cloud moves Spread and Bend. The swell and pushing it until it stops being a reverb are next. What was made, how he met it, and the plan ahead are on the scroll.
+
+- run · 2026-11-29 · cycle 7 · taught item 7, proposed item 8 for canon
