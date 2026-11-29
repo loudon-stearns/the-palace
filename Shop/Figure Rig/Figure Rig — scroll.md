@@ -49,6 +49,30 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-redraw-on-fitted-depth" -->
+### 2026-11-29 — Does the generator draw better from the fitted depth?
+
+The test that says whether the fitted plate is worth having. One ink plate, one OpenPose plate, one seed, BLUELINE's redraw recipe unchanged; only the depth plate differs. Three depths: the old fixed range; fitted, where floor nearer than the figure clips to white; and fitted with a little of the grey scale kept back, so that floor keeps a gradient.
+
+What a look shows, one frame each: the pose held on all three, so on this pose the old plate was not losing it. What changed is the drawing. From the old plate the generator drew an outline and little else. From the fitted plates it drew the body's form inside the line, a face, and more marks on the ground. The clipped floor gave it a hard second ground line; keeping the gradient softened that. The fitted frames also put a chest on the man that the old one did not.
+
+Each frame took about two and a half minutes on this Mac (178, 147 and 142 s). My card says 25 minutes.
+
+**The question:** which of the three redraws would you keep, and is the form drawn inside the figure a gain or a distraction?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [three depths, each beside the redraw made from it](Shop/Figure Rig/proofs/2026-11-29-depth-fit/redraw-three-depths.png)
+- [redraw on the old depth, full size](Shop/Figure Rig/proofs/2026-11-29-depth-fit/renders/mpfb-v3/pose_reach_male_fit/redraw_D2_depth_fixed.png)
+- [redraw on the fitted depth, floor clipped, full size](Shop/Figure Rig/proofs/2026-11-29-depth-fit/renders/mpfb-v3/pose_reach_male_fit/redraw_D2_depth_fit.png)
+- [redraw on the fitted depth, floor kept, full size](Shop/Figure Rig/proofs/2026-11-29-depth-fit/renders/mpfb-v3/pose_reach_male_fit/redraw_D2_depth_fit_headroom.png)
+- [the redraw script](Shop/Figure Rig/proofs/2026-11-29-depth-fit/redraw_test.py)
+- [the run](Shop/Figure Rig/proofs/2026-11-29-depth-fit/redraw.sh)
+
+<sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, SDXL base with the canny, depth and openpose ControlNets, seed 4242, 26 steps · one seed, one pose, one body: a look, not a measure · the third frame was run by hand after `redraw.sh`, same script · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-reach-arm" -->
 ### 2026-11-29 — The reach's right arm, five ways
 

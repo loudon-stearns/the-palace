@@ -113,6 +113,8 @@ def parse_args():
     # 2026-11-29: the depth plate's range. "fit" spans the posed figure's own nearest and
     # farthest point from the camera; "fixed" is the old 2.0 to 5.5 m, kept for comparison.
     p.add_argument("--depth-range", choices=("fit", "fixed"), default="fit")
+    p.add_argument("--depth-headroom", type=float, default=0.15,
+                   help="share of the grey scale, at the white end, kept for ground nearer than the figure (0 = none: such ground clips to white)")
     p.add_argument("--depth-floor", type=float, default=0.12,
                    help="grey the figure's farthest point gets under fit (0 = black); above 0 keeps it off the background")
     return p.parse_args(argv)
@@ -233,6 +235,26 @@ def visible_depth_span(path, near, black_at):
     z = near + (1.0 - v) * (black_at - near)      # undo the linear map
     lo, hi = np.percentile(z, [0.2, 99.8])
     return float(lo), float(hi), int(v.size)
+
+def depth_mat_headroom(gnear, vnear, black_at, top):
+    """Fitted depth with headroom: the figure's nearest visible point sits at `top`, not white,
+    and ground nearer than the figure climbs from `top` to white at `gnear`, so it keeps a
+    gradient instead of clipping. Two clamped ramps, added."""
+    m = bpy.data.materials.new("depth_headroom"); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    cd = nt.nodes.new('ShaderNodeCameraData')
+    def ramp(a, b, to_a, to_b):
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.clamp = True
+        mr.inputs['From Min'].default_value = a; mr.inputs['From Max'].default_value = b
+        mr.inputs['To Min'].default_value = to_a; mr.inputs['To Max'].default_value = to_b
+        nt.links.new(cd.outputs['View Z Depth'], mr.inputs['Value']); return mr
+    fig = ramp(vnear, black_at, top, 0.0)
+    gnd = ramp(gnear, vnear, 1.0 - top, 0.0)
+    add = nt.nodes.new('ShaderNodeMath'); add.operation = 'ADD'
+    nt.links.new(fig.outputs['Result'], add.inputs[0]); nt.links.new(gnd.outputs['Result'], add.inputs[1])
+    em = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(add.outputs[0], em.inputs['Color']); nt.links.new(em.outputs['Emission'], o.inputs['Surface'])
+    return m
 
 def depth_mat(near=2.0, far=5.5, floor=0.0):
     m = bpy.data.materials.new("depth"); m.use_nodes = True
@@ -426,11 +448,24 @@ def main():
         # Pass 2: the nearest visible point is white, the farthest visible point lands on
         # --depth-floor, and what lies behind runs on down to black over the same slope, so
         # the ground keeps a gradient and the figure never sinks into the background.
-        slope = (1.0 - a.depth_floor) / (vfar - vnear)
-        md = depth_mat(vnear, vnear + 1.0 / slope, 0.0)
+        top = 1.0 - a.depth_headroom
+        slope = (top - a.depth_floor) / (vfar - vnear)
+        black_at = vnear + top / slope
+        if a.depth_headroom > 0:
+            # nearest ground the camera sees: the whole scene once more, on a wide ramp
+            wide_near = 0.2
+            set_all(depth_mat(wide_near, far, 0.0))
+            render_to(probe, False, 0.0, raw=True)
+            gnear, _, _ = visible_depth_span(probe, wide_near, far)
+            os.remove(probe)
+            gnear = min(gnear, vnear - 1e-3)
+            md = depth_mat_headroom(gnear, vnear, black_at, top)
+            span.update(ground_near_m=round(gnear, 4))
+        else:
+            md = depth_mat(vnear, black_at, 0.0)
         span.update(visible_near_m=round(vnear, 4), visible_far_m=round(vfar, 4), probe_pixels=npx,
-                    fit_grey_near=1.0, fit_grey_far=round(a.depth_floor, 4),
-                    black_at_m=round(vnear + 1.0 / slope, 4))
+                    fit_grey_near=round(top, 4), fit_grey_far=round(a.depth_floor, 4),
+                    headroom=a.depth_headroom, black_at_m=round(black_at, 4))
     else:
         md = depth_mat()
     json.dump(span, open(os.path.join(out, "depth_span.json"), "w"), indent=1)
