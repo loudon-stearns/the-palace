@@ -14,7 +14,7 @@ Mono, last note priority, with glide. The crowd keeps running between notes, sil
 - **Pitch anchor**: a locked crowd plays its fastest member's pitch; at 1 the spread is shifted so the lock lands on the note.
 - **Leak spread, Threshold spread**: more ways for the neurons to differ.
 - **Membrane**: Leak tau, the RC time constant, so the curve of the charge.
-- **Spike**: Length, Na rise share (how much of the spike is the sodium rise), Peak.
+- **Spike**: Length, Na rise share (how much of the spike is the sodium rise), Peak, and **Gating**: how gradually the channels open. At 0 the spike is Stage 4's straight lines and their corners fizz above 2 kHz; at 1 it eases in and out the way the squid's does (`../hodgkin-huxley/gating/README.md`). Only the sound changes, never the timing or the lock. Since 0.2.0, 2026-11-29; default 0.
 - **Recovery**: Undershoot (afterhyperpolarization depth), Recovery damping (low rings: the refractory growl), Refractory (minimum time before the next charge, the ceiling on pitch).
 - **Voice / Output**: Glide, Attack, Release, Velocity, Even level (holds loudness through the lock; off, the lock is also a swell), Level.
 
@@ -28,6 +28,10 @@ The crowd drawn as one nerve fibre in 3D. Each ring is a neuron, slowest at the 
 - The real plugin, with automation landing once per 64-sample block: loudness within 0.18 dB on three paths. On `swell-32` it is 1.53 dB, at the moment the crowd crosses the lock with even level off, so that path allows 2 dB (the reason is in `reference/paths.py`).
 - Strict signature check on both installed bundles, pluginval at strictness 5, auval, and the host check: Coupling, Rate spread, Recovery damping and Spike length all change the sound.
 - `ui.py fit`: the editor fits at 980×660, 1100×720 and 1800×1100.
+
+## What was checked for 0.2.0 (2026-11-29, Gating)
+
+- A fifth path, `gating`, sweeps the new knob. All five paths: engine against sketch within 5.1e-8 of peak, the real plugin's loudness within 0.63 dB (0.002 dB on `gating`). pluginval at strictness 5, auval and the host check pass, and Gating moves the sound (centroid 777 to 586 Hz at defaults). Installed.
 
 ## Not checked
 

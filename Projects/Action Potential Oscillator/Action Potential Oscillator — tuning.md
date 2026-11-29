@@ -75,9 +75,19 @@ What Action Potential Oscillator's steward cycles taught the page, and the chang
 ## From cycle 14 — 2026-11-29
 
 11. Before asking whether a detailed model sounds different from a simple one, fit the simple one's knobs to the detailed one's cycle, then compare band by band and up high. Here the difference lived only above 2 kHz, in the simple model's corners, and a locked crowd blurred them away. *(offered by the steward, cycle 14)*
-12. **Proposed for canon** · 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line · canon change owed *(proposed by the steward, cycle 14)*
+12. **Proposed for canon** · 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line · superseded by item 14 *(proposed by the steward, cycle 14)*
     Why: This is the page's oldest open question. It now has a measured answer, and the answer corrects the Population Dynamics hypothesis: a crowd averages away only the spike's fine detail.
     Path: `Projects/Action Potential Oscillator.md`
     >   — progressed (2026-11-29): 32 Hodgkin-Huxley squid neurons, played beside 32 Stage-4 neurons with knobs fitted to the squid's spike (`hodgkin-huxley/` in this bundle), match within 6–9 dB below 1.5 kHz alone, scattered and locked. Above 2 kHz Stage 4's corners ring about 50 dB louder than the squid's smooth spike, and a locked crowd blurs them until the gap is 5 dB. So a crowd averages away the spike's fine detail, its corners, and keeps its broad shape, which sets the colour. The two lock curves have the same shape. The squid also has a lowest note, 55 Hz at 6.3 °C, and warming it transposes its range up. Nobody has heard the comparison yet.
 
 - run · 2026-11-29 · cycle 14 · taught item 11, proposed item 12 for canon
+
+## From cycle 15 — 2026-11-29
+
+13. To smooth a sampled waveform's corners, match more than its value: a curve that matches only the slope at each joint still rings through its curvature, and a joint snapped to whole samples rings as timing jitter. Quintic joins drawn from the fractional crossing time were what cut the fizz. *(offered by the steward, cycle 15)*
+14. **Proposed for canon** · 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line · canon change owed *(proposed by the steward, cycle 15)*
+    Why: The page's oldest open question now has a playable answer: the one place the biology's detail matters became a knob.
+    Path: `Projects/Action Potential Oscillator.md`
+    >   — progressed (2026-11-29): 32 Hodgkin-Huxley squid neurons, played beside 32 Stage-4 neurons with knobs fitted to the squid's spike (`hodgkin-huxley/` in this bundle), match within 6–9 dB below 1.5 kHz alone, scattered and locked. Above 2 kHz Stage 4's corners ring about 50 dB louder than the squid's smooth spike, and a locked crowd blurs them until the gap is 5 dB. So a crowd averages away the spike's fine detail, its corners, and keeps its broad shape, which sets the colour. The two lock curves have the same shape. The squid also has a lowest note, 55 Hz at 6.3 °C, and warming it transposes its range up. The plugin now has the squid's smoothness as a knob, **Gating**: the spike eases in and out as gradual channel gates make it do. At 1 a lone neuron loses about 25 dB of that fizz and matches the squid's brightness, while the spike's timing and the crowd's lock are unchanged (`hodgkin-huxley/gating/`). Nobody has heard the comparison yet.
+
+- run · 2026-11-29 · cycle 15 · taught item 13, proposed item 14 for canon

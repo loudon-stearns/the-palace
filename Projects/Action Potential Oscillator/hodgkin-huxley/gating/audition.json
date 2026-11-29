@@ -1,0 +1,57 @@
+{
+ "file": "squid-stage4-gated.wav",
+ "seconds": 28.2,
+ "lufs": -16.1,
+ "true_peak_dbtp": -4.5,
+ "sections": [
+  {
+   "start_s": 0.0,
+   "what": "one neuron: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 2.35,
+   "what": "one neuron: Stage 4, Gating 0"
+  },
+  {
+   "start_s": 4.7,
+   "what": "one neuron: Stage 4, Gating 1"
+  },
+  {
+   "start_s": 7.05,
+   "what": "scattered crowd: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 9.4,
+   "what": "scattered crowd: Stage 4, Gating 0"
+  },
+  {
+   "start_s": 11.75,
+   "what": "scattered crowd: Stage 4, Gating 1"
+  },
+  {
+   "start_s": 14.1,
+   "what": "locked crowd: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 16.45,
+   "what": "locked crowd: Stage 4, Gating 0"
+  },
+  {
+   "start_s": 18.8,
+   "what": "locked crowd: Stage 4, Gating 1"
+  },
+  {
+   "start_s": 21.15,
+   "what": "one neuron, only what lies above 2 kHz, raised 18 dB: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 23.5,
+   "what": "one neuron, only what lies above 2 kHz, raised 18 dB: Stage 4, Gating 0"
+  },
+  {
+   "start_s": 25.85,
+   "what": "one neuron, only what lies above 2 kHz, raised 18 dB: Stage 4, Gating 1"
+  }
+ ],
+ "heard_by": "nobody yet"
+}

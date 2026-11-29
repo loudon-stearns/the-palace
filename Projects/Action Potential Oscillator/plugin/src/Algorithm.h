@@ -17,7 +17,7 @@ namespace algo
     // ── 1. Parameters ──────────────────────────────────────────────────────────
     enum Param { Couple, Spread, Size, Anchor, LeakSpread, ThrSpread,
                  Leak, Spike, Rise, Peak, Hyp, Damp, Refr,
-                 Glide, Attack, Release, Velocity, Even, Level, kNumParams };
+                 Glide, Attack, Release, Velocity, Even, Level, Gating, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id            name               unit   min     max     default taper          smooth choices         auto   group       hero
@@ -40,6 +40,7 @@ namespace algo
         { "velocity",   "Velocity",        "",    0.0,    1.0,    0.5,    Taper::Linear, 20.0, "",            true,  "Output" },
         { "even",       "Even level",      "",    0.0,    1.0,    1.0,    Taper::Toggle, 0.0,  "",            true,  "Output" },
         { "level",      "Level",           "dB",  -60.0,  6.0,    -6.0,   Taper::Linear, 20.0, "",            true,  "Output" },
+        { "gating",     "Gating",          "",    0.0,    1.0,    0.0,    Taper::Linear, 20.0, "",            true,  "Spike" },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -88,6 +89,7 @@ namespace algo
         int sizeIdx = 3, n = 32, d = 32;
         std::array<double, kMax> jr {}, jt {}, jh {}, V {}, vel {}, v0 {}, cyc {};
         std::array<double, kMax> ca {}, cm {}, cc {};   // pow (a, m) cached per neuron (bench/README.md)
+        std::array<double, kMax> sIn {}, off {}, dprev {}, dlt {}, W {};   // the gated spike (sketch.py, gating)
         std::array<int, kMax> ph {}, t {}, el {};
         std::array<int, kShow> shown {};
         double top = 0.0, mf = 0.0;
@@ -127,6 +129,7 @@ namespace algo
             {
                 const size_t u = (size_t) i;
                 V[u] = 0.0; ph[u] = 0; t[u] = 0; vel[u] = 0.0; v0[u] = 0.0; cyc[u] = 0.0;
+                sIn[u] = 0.0; off[u] = 0.0; dprev[u] = 0.0; dlt[u] = 0.0; W[u] = 0.0;
                 el[u] = (int) std::floor (fract (0.5 + i * kA1) * sr / 110.0);
             }
             mf = 0.0;
@@ -207,6 +210,8 @@ namespace algo
             const double K = std::min (kKMax, kLockScale * ratio (v[Couple]) * lockK);
             const double kick = K * ksr * mf;
             const double span = peak - hyp;
+            const double gating = v[Gating];
+            const double easeS = std::max (2.0, std::min (riseS, 0.5 * m0));
             const bool tick = mcount + 1 >= kMeter;
 
             double s = 0.0, cx = 0.0, cy = 0.0;
@@ -231,7 +236,15 @@ namespace algo
                     const double c = cc[u];
                     const double drive = (thr - v0[u] * c) / (leakTau * (1.0 - c)) + kick;
                     const double cv = Vi * a + drive;
-                    if (cv >= thr) { nV = thr; nph = 1; } else { nV = cv; nph = 0; }
+                    if (cv >= thr)
+                    {
+                        nV = thr; nph = 1;
+                        // where between samples the charge crossed, and the slope it arrived with
+                        const double dv = cv - Vi;
+                        off[u] = dv > 1e-12 ? std::min (1.0, std::max (0.0, (cv - thr) / dv)) : 0.0;
+                        sIn[u] = peak - thr > 1e-9 ? std::min (3.0, std::max (0.0, dv * riseS / (peak - thr))) : 1.0;
+                    }
+                    else { nV = cv; nph = 0; }
                 }
                 else if (p == 1)
                 {
@@ -258,7 +271,38 @@ namespace algo
                 if (p == 3 && nph == 0) v0[u] = nV;
                 V[u] = nV;
                 ph[u] = nph;
-                const double x = (nV - hyp) / span;
+                // Gating: only the sound is shaped; the phases, their timing and the coupling are untouched
+                double w = nV;
+                if (gating > 0.0 && p == 0 && nph == 0)
+                {
+                    if (ti == 0) dlt[u] = (nV - Vi) - dprev[u];
+                    const double kk = ti + 1.0;
+                    if (kk < easeS)
+                    {
+                        const double e = 1.0 - kk / easeS;
+                        w = nV - gating * dlt[u] * kk * e * e * e;
+                    }
+                }
+                else if (gating > 0.0 && nph != 0 && nph != 3)
+                {
+                    const double tau = el[u] + off[u];
+                    double ws;
+                    if (tau < riseS)
+                    {
+                        const double q = tau / riseS, q2 = q * q, q3 = q2 * q;
+                        ws = thr + (peak - thr) * (q3 * (10.0 - 15.0 * q + 6.0 * q2) + sIn[u] * (q - 6.0 * q3 + 8.0 * q3 * q - 3.0 * q3 * q2));
+                    }
+                    else if (tau < riseS + fallS)
+                    {
+                        const double q = (tau - riseS) / fallS, q2 = q * q, q3 = q2 * q;
+                        ws = peak - span * (q3 * (10.0 - 15.0 * q + 6.0 * q2));
+                    }
+                    else ws = hyp;
+                    w = nV + gating * (ws - nV);
+                }
+                dprev[u] = nV - Vi;
+                W[u] = w;
+                const double x = (w - hyp) / span;
                 s += x * 2.0 - 1.0;
                 if (nph == 1) ++spk;
                 cyc[u] = el[u] / period;

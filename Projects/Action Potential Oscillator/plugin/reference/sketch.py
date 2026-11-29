@@ -25,6 +25,14 @@ sample at a time so src/Algorithm.h can follow it operation for operation.
                time and spreads, so 0.5 is the edge of the lock everywhere on the
                keyboard (taper/README.md). Scaled by 44100 / sr so the total kick a
                spike gives is the same at any sample rate.
+  gating       how gradually the channels open and close. At 0 the spike is
+               Stage 4's straight lines, which meet at corners, and corners ring
+               on above 2 kHz (the fizz the Hodgkin-Huxley comparison heard). At 1
+               the rise eases out of the charge at the slope it arrived with and
+               into the peak, and the fall eases out of the peak and into the
+               undershoot, as first-order gates do in the squid. Only the sound
+               is shaped: the phases, their timing and the coupling are the same
+               at any setting (hodgkin-huxley/gating/README.md).
   pitch anchor a locked crowd plays its fastest member's pitch, so anchor 1
                shifts the spread down until that member sits on the note.
   the voice    mono, last note priority, glide; the crowd runs between notes,
@@ -107,6 +115,11 @@ class Crowd:
         self.el = [int(math.floor(fract(0.5 + i * A1) * self.sr / 110.0)) for i in range(n)]
         self.v0 = [0.0] * n
         self.cyc = [0.0] * n
+        self.sin = [0.0] * n
+        self.off = [0.0] * n
+        self.dprev = [0.0] * n
+        self.dlt = [0.0] * n
+        self.W = [0.0] * n
         self.mf = 0.0
 
     def reset(self, v0):
@@ -180,9 +193,12 @@ class Crowd:
         K = min(K_MAX, LOCK_SCALE * ratio(v["couple"][k]) * lock_k)
         kick = K * self.ksr * self.mf
         span = peak - hyp
+        gating = v["gating"][k]
         tick = self.mcount + 1 >= METER
 
         V, ph, t, vel, el, v0, cyc = self.V, self.ph, self.t, self.vel, self.el, self.v0, self.cyc
+        sin_, off_, W, dprev, dlt = self.sin, self.off, self.W, self.dprev, self.dlt
+        ease_s = max(2.0, min(rise_s, 0.5 * m0))
         jr, jt, jh = self.jr, self.jt, self.jh
         s = 0.0
         spk = 0
@@ -203,6 +219,11 @@ class Crowd:
                 cv = Vi * a + drive
                 if cv >= thr:
                     nV, nph = thr, 1
+                    # where between samples the charge crossed, and the slope it arrived with
+                    # as a share of the straight rise's: the gated spike starts from both
+                    dv = cv - Vi
+                    off_[i] = min(1.0, max(0.0, (cv - thr) / dv)) if dv > 1e-12 else 0.0
+                    sin_[i] = min(3.0, max(0.0, dv * rise_s / (peak - thr))) if peak - thr > 1e-9 else 1.0
                 else:
                     nV, nph = cv, 0
             elif p == 1:
@@ -226,7 +247,38 @@ class Crowd:
                 v0[i] = nV
             V[i] = nV
             ph[i] = nph
-            x = (nV - hyp) / span
+            w = nV
+            if gating > 0.0 and p == 0 and nph == 0:
+                # the charge sets off faster than the recovery was moving: ease into it,
+                # starting at the recovery's slope, and be gone well before threshold
+                if ti == 0:
+                    dlt[i] = (nV - Vi) - dprev[i]
+                kk = ti + 1.0
+                if kk < ease_s:
+                    u = 1.0 - kk / ease_s
+                    w = nV - gating * dlt[i] * kk * u * u * u
+            elif gating > 0.0 and nph != 0 and nph != 3:
+                # the gated spike, drawn against time since the crossing, which fell
+                # between samples: the rise eases out of the charge's slope and into the
+                # peak, the fall out of the peak and into the undershoot, each a quintic
+                # whose slope and curvature match at both ends, so no corner is left
+                tau = el[i] + off_[i]
+                if tau < rise_s:
+                    q = tau / rise_s
+                    q2 = q * q
+                    q3 = q2 * q
+                    ws = thr + (peak - thr) * (q3 * (10.0 - 15.0 * q + 6.0 * q2) + sin_[i] * (q - 6.0 * q3 + 8.0 * q3 * q - 3.0 * q3 * q2))
+                elif tau < rise_s + fall_s:
+                    q = (tau - rise_s) / fall_s
+                    q2 = q * q
+                    q3 = q2 * q
+                    ws = peak - span * (q3 * (10.0 - 15.0 * q + 6.0 * q2))
+                else:
+                    ws = hyp
+                w = nV + gating * (ws - nV)
+            dprev[i] = nV - Vi
+            W[i] = w
+            x = (w - hyp) / span
             s += x * 2.0 - 1.0
             if nph == 1:
                 spk += 1

@@ -38,4 +38,10 @@ PATHS = [
                      leakspread=lambda t: 0.1 * t, thrspread=lambda t: 0.05 * t),
          notes=[(0.0, 1.9, 50, 127)],
          gate=dict(exact_until=None, plugin_rms_db=2.0)),
+    # Gating swept from Stage 4's straight spike to the eased one, on a crowd of eight at the
+    # edge of the lock, with a long spike so the shape is heard: only the sound changes
+    dict(name="gating", secs=2.0,
+         values=dict(size="8", couple=0.55, spike=2.5, gating=lambda t: 0.5 * t),
+         notes=[(0.0, 1.9, 45, 110)],
+         gate=dict(exact_until=None, plugin_rms_db=0.5)),
 ]

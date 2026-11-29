@@ -14,7 +14,7 @@ var ActionPotentialEngine = (function () {
   // Parameter order is Algorithm.h's enum; values are natural units (a menu's index).
   const PARAMS = ["couple", "spread", "size", "anchor", "leakspread", "thrspread",
     "leak", "spike", "rise", "peak", "hyp", "damp", "refr",
-    "glide", "attack", "release", "velocity", "even", "level"];
+    "glide", "attack", "release", "velocity", "even", "level", "gating"];
   const P = {}; PARAMS.forEach((id, i) => { P[id] = i; });
   const KMAX = 64, SIZES = [1, 8, 16, 32, 64], SHOW = 32, METER = 32;
   const A1 = 0.8191725133961645, LN001 = -4.605170185988091, TWO_PI = 2 * Math.PI;
@@ -37,6 +37,7 @@ var ActionPotentialEngine = (function () {
       jr: new Float64Array(KMAX), jt: new Float64Array(KMAX), jh: new Float64Array(KMAX),
       V: new Float64Array(KMAX), vel: new Float64Array(KMAX), v0: new Float64Array(KMAX), cyc: new Float64Array(KMAX),
       ca: new Float64Array(KMAX), cm: new Float64Array(KMAX), cc: new Float64Array(KMAX),
+      sIn: new Float64Array(KMAX), off: new Float64Array(KMAX), dprev: new Float64Array(KMAX), dlt: new Float64Array(KMAX),
       ph: new Int32Array(KMAX), t: new Int32Array(KMAX), el: new Int32Array(KMAX), shown: new Int32Array(SHOW),
       f0: 110, f0s: 110, velIn: 0, env: 0, envStage: 0, held: [], current: -1,
       lvl: 1e-4, gain: 1, dcx: 0, dcy: 0, sync: 0, mcount: 0,
@@ -59,6 +60,7 @@ var ActionPotentialEngine = (function () {
       for (let k = 0; k < s.d; ++k) s.shown[k] = order[Math.floor((k * n) / s.d)];
       for (let i = 0; i < n; ++i) {
         s.V[i] = 0; s.ph[i] = 0; s.t[i] = 0; s.vel[i] = 0; s.v0[i] = 0; s.cyc[i] = 0;
+        s.sIn[i] = 0; s.off[i] = 0; s.dprev[i] = 0; s.dlt[i] = 0;
         s.el[i] = Math.floor(fract(0.5 + i * A1) * s.sr / 110);
       }
       s.mf = 0;
@@ -114,6 +116,8 @@ var ActionPotentialEngine = (function () {
       const K = Math.min(K_MAX, LOCK_SCALE * ratio(v[P.couple]) * lockK);
       const kick = K * ksr * s.mf;
       const span = peak - hyp;
+      const gating = v[P.gating];
+      const easeS = Math.max(2, Math.min(riseS, 0.5 * m0));
       const tick = s.mcount + 1 >= METER;
       const n = s.n, V = s.V, ph = s.ph, t = s.t, el = s.el, vel = s.vel, v0 = s.v0, cyc = s.cyc;
 
@@ -133,7 +137,12 @@ var ActionPotentialEngine = (function () {
           const c = s.cc[i];
           const drive = (thr - v0[i] * c) / (leakTau * (1 - c)) + kick;
           const cv = Vi * a + drive;
-          if (cv >= thr) { nV = thr; nph = 1; } else { nV = cv; nph = 0; }
+          if (cv >= thr) {
+            nV = thr; nph = 1;
+            const dv = cv - Vi;
+            s.off[i] = dv > 1e-12 ? Math.min(1, Math.max(0, (cv - thr) / dv)) : 0;
+            s.sIn[i] = peak - thr > 1e-9 ? Math.min(3, Math.max(0, dv * riseS / (peak - thr))) : 1;
+          } else { nV = cv; nph = 0; }
         } else if (p === 1) {
           nV = Math.min(peak, Vi + (peak - thr) / riseS);
           nph = (ti + 1 >= riseS) ? 2 : 1;
@@ -154,7 +163,26 @@ var ActionPotentialEngine = (function () {
         if (p === 3 && nph === 0) v0[i] = nV;
         V[i] = nV;
         ph[i] = nph;
-        const x = (nV - hyp) / span;
+        // Gating: only the sound is shaped (Algorithm.h)
+        let w = nV;
+        if (gating > 0 && p === 0 && nph === 0) {
+          if (ti === 0) s.dlt[i] = (nV - Vi) - s.dprev[i];
+          const kk = ti + 1;
+          if (kk < easeS) { const e = 1 - kk / easeS; w = nV - gating * s.dlt[i] * kk * e * e * e; }
+        } else if (gating > 0 && nph !== 0 && nph !== 3) {
+          const tau = el[i] + s.off[i];
+          let ws;
+          if (tau < riseS) {
+            const q = tau / riseS, q2 = q * q, q3 = q2 * q;
+            ws = thr + (peak - thr) * (q3 * (10 - 15 * q + 6 * q2) + s.sIn[i] * (q - 6 * q3 + 8 * q3 * q - 3 * q3 * q2));
+          } else if (tau < riseS + fallS) {
+            const q = (tau - riseS) / fallS, q2 = q * q, q3 = q2 * q;
+            ws = peak - span * (q3 * (10 - 15 * q + 6 * q2));
+          } else ws = hyp;
+          w = nV + gating * (ws - nV);
+        }
+        s.dprev[i] = nV - Vi;
+        const x = (w - hyp) / span;
         sum += x * 2 - 1;
         if (nph === 1) ++spk;
         cyc[i] = el[i] / period;

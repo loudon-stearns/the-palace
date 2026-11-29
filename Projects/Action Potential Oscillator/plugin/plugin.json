@@ -6,12 +6,13 @@
   "manufacturer_code": "Loud",
   "plugin_code": "Apot",
   "kind": "instrument",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "hostcheck": [
     "couple=0.8",
     "spread=0.3",
     "damp=0.05",
-    "spike=3"
+    "spike=3",
+    "gating=1"
   ],
   "ui": {
     "width": 1100,
