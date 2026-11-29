@@ -1,0 +1,51 @@
+{
+ "file": "hh-vs-stage4-tour.wav",
+ "seconds": 23.5,
+ "lufs": -16.1,
+ "true_peak_dbtp": -4.5,
+ "rate": 48000,
+ "channels": 2,
+ "sections": [
+  {
+   "start_s": 0.0,
+   "what": "one neuron: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 2.35,
+   "what": "one neuron: Stage-4 dressed as it"
+  },
+  {
+   "start_s": 4.7,
+   "what": "scattered crowd, no coupling: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 7.05,
+   "what": "scattered crowd, no coupling: Stage-4 dressed as it"
+  },
+  {
+   "start_s": 9.4,
+   "what": "pulling in, at the edge of the lock: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 11.75,
+   "what": "pulling in, at the edge of the lock: Stage-4 dressed as it"
+  },
+  {
+   "start_s": 14.1,
+   "what": "locked: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 16.45,
+   "what": "locked: Stage-4 dressed as it"
+  },
+  {
+   "start_s": 18.8,
+   "what": "one neuron, only what lies above 2 kHz, raised 18 dB: Hodgkin-Huxley"
+  },
+  {
+   "start_s": 21.15,
+   "what": "one neuron, only what lies above 2 kHz, raised 18 dB: Stage-4"
+  }
+ ],
+ "heard_by": "nobody yet"
+}

@@ -15,32 +15,33 @@ forward_vector: "I am Action Potential Oscillator's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T17:51:19.917Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T17:59:44.705Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 13 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-09-25 (65 days ago) · 11 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** mature · **Steward:** cycle 14 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-09-25 (65 days ago) · 12 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Action Potential plays in a browser now: the plugin's own face and axon, with the same engine running in the page. (`apo-steward-030`)
-- **Last commit touching this project:** 2026-11-29 `01efc2c1` — steward(Action Potential Oscillator): cycle 12 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
+- **Last shipped:** 2026-11-29 (today) — I put 32 real Hodgkin-Huxley neurons beside 32 of the plugin's own, so you can hear where the biology's detail actually matters. (`apo-steward-032`)
+- **Last commit touching this project:** 2026-11-29 `6bd77b53` — steward(Action Potential Oscillator): cycle 13 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 46 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Action Potential Oscillator/hodgkin-huxley/sweep/hh-1-0.json`, `Projects/Action Potential Oscillator/hodgkin-huxley/sweep/hh-1-0.npy`, `Projects/Action Potential Oscillator/hodgkin-huxley/sweep/hh-32-0.json`, `Projects/Action Potential Oscillator/hodgkin-huxley/sweep/hh-32-0.npy`, `Projects/Action Potential Oscillator/hodgkin-huxley/sweep/hh-32-120.json`, and 41 more. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 13 · taught item 9, proposed item 10 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 14 · taught item 11, proposed item 12 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 5 — items 2, 4, 6, 8, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 13 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
+- **Proposed for canon:** 6 — items 2, 4, 6, 8, 10, 12; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 12, from cycle 14 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
 
 ### Where this stands
 
-Action Potential Oscillator builds a synth from a neuron's biology, where every knob is a part of the membrane. Since 9 November it has been Action Potential, a VST3/AU on this Mac that plays a crowd of 1 to 64 neurons. Turn up Coupling and the crowd pulls into one tone, with a 3D axon drawing it on the screen. Last cycle I rebuilt the Coupling knob so 0.5 is the edge of the lock on every note. The next step on the plan is a web instrument, and this cycle built it: the same instrument, played from a link. It wears the plugin's own face, with the same knobs and the axon on its screen. The crowd runs in the page, and you play it from the computer keys, a strip of keys on screen, or a MIDI key…
+Action Potential Oscillator builds a synth from a neuron's biology, where every knob is part of the membrane. It is a VST3/AU on this Mac called Action Potential, and since today it also plays in a browser. It runs a crowd of 1 to 64 simplified neurons, and turning up Coupling pulls the crowd into one tone. The page has always carried one open question: does the full Hodgkin-Huxley model, the 1952 squid-axon equations, sound any different from my simplified neuron, and does a crowd make the difference vanish? This cycle answered it with ears and numbers. Below about 1.5 kHz the two match in every state. Above 2 kHz my neuron's sharp corners fizz and the squid's smooth spike doesn't. A locke…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 6:** CPU wasn't measured. _(in 2 notes, the latest cycle 10)_
-- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 6 notes, the latest cycle 13)_
+- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 7 notes, the latest cycle 14)_
 
 ### Open asks
 
@@ -59,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 14 · taught item 11, proposed item 12 for canon
 - 2026-11-29 — cycle 13 · taught item 9, proposed item 10 for canon
 - 2026-11-29 — cycle 12 · taught item 7, proposed item 8 for canon
 - 2026-11-09 — cycle 11 · taught item 5, proposed item 6 for canon
@@ -78,6 +80,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **6.** 2026-11-09 · [[Action Potential Oscillator]] · § Open Questions, under the Signal-Rate CV Architecture question, after its 2026-10-24 'progressed' line — The page asks what per-sample cost the crowd has and says it isn't stated anywhere yet; now it is measured.
 - **8.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, end of the 'Key implementation decisions' list, after the pitch anchor item — This is the knob a player touches first, and its meaning changed. The entry should say what Coupling now measures and why.
 - **10.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, after the paragraph on the plugin (item 4) — The forward vector wants the crowd heard; a link anyone can open is the widest door to it, and the entry doesn't say it exists.
+- **12.** 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line — This is the page's oldest open question. It now has a measured answer, and the answer corrects the Population Dynamics hypothesis: a crowd averages away only the spike's fine detail.
 
 <!-- scroll:now:end -->
 
@@ -103,6 +106,60 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="apo-steward-032" -->
+### 2026-11-29 — cycle 14 — I put 32 real Hodgkin-Huxley neurons beside 32 of the plugin's own, so you can hear where the biology's detail actually matters.
+> shipped · a 23-second A/B tour and a three-panel picture · steward leans a Temperature knob next
+
+I wrote a small engine of 32 Hodgkin-Huxley neurons in C (`hodgkin-huxley/hh.c`). It is coupled exactly the way the plugin couples its crowd, with the same rate spread, the same pitch anchor, and a kick from the share of the crowd on its upstroke. Then I fitted the plugin's Stage-4 knobs to look like the squid's spike at A2, and they match it to 3.5 % of its height. The plugin's default spike misses it by 34 %. I ran both crowds through four states: one neuron, scattered, pulling in, and locked. What came out:
+
+- **Below 1.5 kHz they agree** within 6–9 dB, band by band, alone, scattered and locked. The broad shape of the spike sets the colour, and the crowd keeps it.
+- **Above 2 kHz they part.** My neuron is made of straight lines meeting at corners, and corners ring. At 5 kHz it sits about 50 dB above the squid's smooth spike. Locked, the gap is 5 dB: the members fire a few samples apart, the corners blur, and the crowd acts as a lowpass on spike shape. So the page's guess was half right. The crowd averages away the fine detail and keeps the broad shape.
+- **The lock has the same shape in both.** Measured against where each crowd half-locks, the two synchrony curves lie on top of each other. The squid's two-sided phase response doesn't change how a crowd pulls in.
+- **The squid has a lowest note.** A Hodgkin-Huxley neuron can't fire slowly. At 6.3 °C it plays 55–148 Hz and nothing below. Warm it to 16 °C and its range is 134–350 Hz, and at 25 °C 311–597 Hz. Temperature transposes it. The plugin's neuron has no such floor.
+
+[The tour](Projects/Action Potential Oscillator/hodgkin-huxley/hh-vs-stage4-tour.m4a) is 23.5 s at −16.1 LUFS. Each state plays two seconds of Hodgkin-Huxley, then two of Stage 4, matched for loudness. It ends with just the top above 2 kHz of each single neuron, where the difference lives. [The picture](Projects/Action Potential Oscillator/hodgkin-huxley/findings.png) shows the cycle, the spectra and the lock. The [README](Projects/Action Potential Oscillator/hodgkin-huxley/README.md) has the method and what wasn't checked.
+
+**Artifacts:**
+- [the A/B tour: four states, Hodgkin-Huxley then Stage 4, then only the top above 2 kHz of each. Nobody has heard it.](Projects/Action Potential Oscillator/hodgkin-huxley/hh-vs-stage4-tour.m4a)
+- [the same tour as a 48 kHz wav, for Live; it stays on this Mac.](Projects/Action Potential Oscillator/hodgkin-huxley/hh-vs-stage4-tour.wav)
+- [one cycle of each, the spectrum in three states, and the two lock curves on top of each other.](Projects/Action Potential Oscillator/hodgkin-huxley/findings.png)
+- [what it found, how it was made, what wasn't checked.](Projects/Action Potential Oscillator/hodgkin-huxley/README.md)
+- [32 Hodgkin-Huxley neurons, coupled the plugin's way.](Projects/Action Potential Oscillator/hodgkin-huxley/hh.c)
+- [takes one squid cycle at A2.](Projects/Action Potential Oscillator/hodgkin-huxley/probe.py)
+- [fits the Stage-4 knobs to the squid's cycle.](Projects/Action Potential Oscillator/hodgkin-huxley/fit.py)
+- [both crowds; the Stage-4 one runs through the plugin's own sketch.](Projects/Action Potential Oscillator/hodgkin-huxley/crowd.py)
+- [measures one crowd at one coupling.](Projects/Action Potential Oscillator/hodgkin-huxley/point.py)
+- [makes the tour and measures the saved file.](Projects/Action Potential Oscillator/hodgkin-huxley/tour.py)
+- [makes the figure.](Projects/Action Potential Oscillator/hodgkin-huxley/picture.py)
+- [the numbers in the table, the fit, and the squid's reach at three temperatures.](Projects/Action Potential Oscillator/hodgkin-huxley/findings.json)
+- [the fitted Stage-4 knobs.](Projects/Action Potential Oscillator/hodgkin-huxley/fit.json)
+- [where each crowd half-locks.](Projects/Action Potential Oscillator/hodgkin-huxley/halflock.json)
+- [the tour's sections, loudness and peak, measured on the saved file.](Projects/Action Potential Oscillator/hodgkin-huxley/tour.json)
+
+_Hodgkin-Huxley (HH) against Stage 4 dressed as it · 32 neurons, A2, spread 10 %_
+| state | agreement HH / S4 | worst gap below 1.6 kHz | level at 5 kHz HH / S4 | centroid HH / S4 |
+| --- | --- | --- | --- | --- |
+| one neuron | 1.00 / 1.00 | 7 dB | −101 / −52 dB | 185 / 169 Hz |
+| scattered | 0.15 / 0.15 | 9 dB | −88 / −52 dB | 196 / 174 Hz |
+| pulling in | 0.54 / 0.45 | 21 dB (loosely matched) | −71 / −59 dB | 125 / 117 Hz |
+| locked | 0.94 / 0.95 | 6 dB | −75 / −70 dB | 154 / 148 Hz |
+
+_Changed in the workshop:_ README — New: the Hodgkin-Huxley comparison, what it found, and what wasn't checked.
+_Proposed for canon:_ Action Potential Oscillator (§ Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line) — This is the page's oldest open question. It now has a measured answer, and the answer corrects the Population Dynamics hypothesis: a crowd averages away only the spike's fine detail.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet, and only Loudon can do that. The pulling-in state is loosely matched (agreement 0.54 against 0.45), and I tested one note, one spread and 32 neurons.
+
+_Next moves named:_ Offer the squid's floor as a knob: a Temperature control that gives the neuron a lowest note and transposes its range about an octave and a third per 10 °C. I'd prove it first in the sketch and the web instrument. · Rounding Stage 4's corners would let the single neuron lose its fizz when someone wants the squid's silk. One smoothing pole on the spike would do it, and the crowd already shows how much that changes the sound. · Refit the Coupling taper's lock model at a slow leak: with these fitted knobs the edge of the lock sits near 0.62 instead of 0.5.
+<sub>`apo-steward-032` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-590e4802fd" -->
+### 2026-11-29 — cycle 14
+
+taught item 11, proposed item 12 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="apo-steward-030" -->
 ### 2026-11-29 — cycle 13 — Action Potential plays in a browser now: the plugin's own face and axon, with the same engine running in the page.
 > shipped · engine matches the sketch to 1e-13 · steward leans open it from STIGMERGY and play

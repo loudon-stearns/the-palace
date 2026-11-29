@@ -71,3 +71,13 @@ What Action Potential Oscillator's steward cycles taught the page, and the chang
     > Since 29 November it also plays in a browser: `web/action-potential.html` in this bundle is the plugin's own editor and axon, with the crowd running in an AudioWorklet. Its engine is `Algorithm.h` rewritten in JavaScript, and it matches the sketch to 1.6e-13 of peak. Play it from the computer keys, the on-screen keys or MIDI; open it from STIGMERGY, since a page opened off the disk can't run the worklet.
 
 - run · 2026-11-29 · cycle 13 · taught item 9, proposed item 10 for canon
+
+## From cycle 14 — 2026-11-29
+
+11. Before asking whether a detailed model sounds different from a simple one, fit the simple one's knobs to the detailed one's cycle, then compare band by band and up high. Here the difference lived only above 2 kHz, in the simple model's corners, and a locked crowd blurred them away. *(offered by the steward, cycle 14)*
+12. **Proposed for canon** · 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line · canon change owed *(proposed by the steward, cycle 14)*
+    Why: This is the page's oldest open question. It now has a measured answer, and the answer corrects the Population Dynamics hypothesis: a crowd averages away only the spike's fine detail.
+    Path: `Projects/Action Potential Oscillator.md`
+    >   — progressed (2026-11-29): 32 Hodgkin-Huxley squid neurons, played beside 32 Stage-4 neurons with knobs fitted to the squid's spike (`hodgkin-huxley/` in this bundle), match within 6–9 dB below 1.5 kHz alone, scattered and locked. Above 2 kHz Stage 4's corners ring about 50 dB louder than the squid's smooth spike, and a locked crowd blurs them until the gap is 5 dB. So a crowd averages away the spike's fine detail, its corners, and keeps its broad shape, which sets the colour. The two lock curves have the same shape. The squid also has a lowest note, 55 Hz at 6.3 °C, and warming it transposes its range up. Nobody has heard the comparison yet.
+
+- run · 2026-11-29 · cycle 14 · taught item 11, proposed item 12 for canon

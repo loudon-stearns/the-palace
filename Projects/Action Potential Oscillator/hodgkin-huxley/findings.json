@@ -1,0 +1,76 @@
+{
+ "fit": {
+  "fit": {
+   "leak": 50,
+   "spike": 2.808591721131148,
+   "rise": 0.27005590307614996,
+   "peak": 3,
+   "hyp": -0.01,
+   "damp": 0.3488250216176093,
+   "refr": 0.43742029815918315
+  },
+  "fit_rms": 0.034721332766407646,
+  "default_rms": 0.3351670418293786
+ },
+ "halflock": {
+  "hh_half_lock_K": 29.197317136383738,
+  "s4_half_lock_ratio": 1.2493199088167677
+ },
+ "states": [
+  {
+   "state": "one neuron",
+   "R_hh": 1.0,
+   "R_s4": 1.0,
+   "worst_gap_below_1600_db": 7.4,
+   "at_5k_hh": -101,
+   "at_5k_s4": -52,
+   "centroid_hh": 185,
+   "centroid_s4": 169
+  },
+  {
+   "state": "scattered",
+   "R_hh": 0.15,
+   "R_s4": 0.15,
+   "worst_gap_below_1600_db": 8.5,
+   "at_5k_hh": -88,
+   "at_5k_s4": -52,
+   "centroid_hh": 196,
+   "centroid_s4": 174
+  },
+  {
+   "state": "pulling in",
+   "R_hh": 0.54,
+   "R_s4": 0.45,
+   "worst_gap_below_1600_db": 21.4,
+   "at_5k_hh": -71,
+   "at_5k_s4": -59,
+   "centroid_hh": 125,
+   "centroid_s4": 117
+  },
+  {
+   "state": "locked",
+   "R_hh": 0.94,
+   "R_s4": 0.95,
+   "worst_gap_below_1600_db": 6.4,
+   "at_5k_hh": -75,
+   "at_5k_s4": -70,
+   "centroid_hh": 154,
+   "centroid_s4": 148
+  }
+ ],
+ "hh_reach_hz": {
+  "note": "lowest and highest steady firing rate for 0 to 200 uA/cm2",
+  "6.3C": [
+   55.1,
+   147.6
+  ],
+  "16C": [
+   133.9,
+   350.4
+  ],
+  "25C": [
+   311.0,
+   596.6
+  ]
+ }
+}
