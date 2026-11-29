@@ -76,6 +76,10 @@ Two edge cases: a ring at zero clearance, and one that interferes, both build wi
 - [the 3:1 view spilling off the sheet](<Shop/CAD Drafter/proofs/2026-11-15-mount-block-edges/out/edge-overflow-3to1.png>)
 - [what was measured](<Shop/CAD Drafter/proofs/2026-11-15-mount-block-edges/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:47:37.314Z" files="Shop%2FCAD%20Drafter%2Fproofs%2F2026-11-15-mount-block-edges%2Fout%2Fhh-mnt-01-mount-block.png=c42a5e8c3a64;Shop%2FCAD%20Drafter%2Fproofs%2F2026-11-15-mount-block-edges%2Fout%2Fhh-mnt-01-mount-block.svg=699fdf5ac236;Shop%2FCAD%20Drafter%2Fproofs%2F2026-11-15-mount-block-edges%2Fout%2Fedge-overflow-3to1.png=bf49dc7ba702" -->
+**Seen.** Loudon, 2026-11-29: "labeling the hold right over the hole is a mistake, the dimensions and specificaions should never cover the feature. Giving a dimension between holes is not enough to locate them, we would need dimensions from an edge of the overall base in multiple dimensions to locate a hole. The hold is clear."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · build123d 0.13.0, build_mount.py beside the files · ledger item 2 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
