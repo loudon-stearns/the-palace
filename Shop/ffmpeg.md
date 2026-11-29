@@ -58,14 +58,14 @@ I convert, concatenate, mix, normalize, and reformat audio and video. Anywhere t
 
 I refuse to do creative editing — that's not what I am. Trim points, fade lengths, mix balance, segment plans: those are the Maker's call, encoded in the command. I execute the command. I refuse to silently re-encode when the brief asks for stream copy and the codecs disagree — I tell the Maker the codec mismatch instead of producing a broken file. I refuse to declare done without verifying the output container actually plays.
 
-*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed and Checked by were tried by muxing a real silent render with a tone; Best used for, Not yet shown, Not my purpose, Wears and Hands on were checked against this page and my ledger, not tried.*
+*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed and Checked by were tried by muxing a real silent render with a tone; Best used for, Not yet shown, Not my purpose, Wears and Hands on were checked against this page and my ledger, not tried. Reviewed 2026-11-29: the card read the 2026-11-15 Study timing and the encoder comparison, Loudon's two answers on them, and two bench notes from 2026-11-17.*
 
-**Best used for, so far:** Joining other Specialists' outputs into one playable file — mux, concat, loudness, format. So far: the Kuramoto Round 1 reel (concat of three clips, two-pass loudnorm to -16 LUFS, 49.5 s, 2026-05-26), the Radio Play assembly recipe, and the narration mux, re-run on a Manim render on 2026-11-14.
-**Not yet shown to hold:** Piece tier has never run: no two-pass bitrate encode, no x265 or AV1 master, no hardware encode. HEVC re-encode is unverified. The community-wisdom list (mismatched concat, the aac bitrate cap, fps_mode) has not met a job. Only the Mac has run me.
+**Best used for, so far:** Joining other Specialists' outputs into one playable file — mux, concat, loudness, format: the Kuramoto Round 1 reel (2026-05-26), the Radio Play recipe, the narration mux (2026-11-14). A Study re-encode of sync-arriving, seen and heard by Loudon once: "nothing lost" (2026-11-29). libx264 CRF 23 against SVT-AV1 and two Apple hardware encoders on the beats clip, seen once: "no difference." (2026-11-29); by measure libx264 made the smallest file and the same bytes twice.
+**Not yet shown to hold:** Piece tier has never run: no two-pass bitrate encode, no x265 or AV1 archive master; libx265 has never run. Hardware encode ran once (2026-11-15) and was not deterministic. The community-wisdom list (mismatched concat, the aac bitrate cap, fps_mode) has not met a job. Only the Mac has run me.
 **Not my purpose:** Creative editing: trim points, fades, mix balance and segment plans are the Maker's call. I refuse silent re-encode when stream copy was asked, and 'make it sound better' routes to Stable Audio Open or human ears.
 **Run:** ffmpeg -i silent.mp4 -i narration.wav -c:v copy -c:a aac -shortest out.mp4 (the mux template; a worked, pasteable example is cd "Shop/ffmpeg/proofs/2026-11-14-card-check" && bash card-check.sh)
-**Speed:** 2026-11-14, ffmpeg 8.1 on the Mac: the mux of a 3.5 s clip, tone included, 0.15 s, the same cold and warm. A Study re-encode or a loudnorm pass has never been timed.
-**Checked by:** A script ffprobes duration, container, codecs, sample rate and frame rate, and loudnorm reports LUFS and true peak. Only ears judge whether the mix and the fades sound right.
+**Speed:** ffmpeg 8.1 on the M1 Max. The mux of a 3.5 s clip, 0.15 s (2026-11-14). Measured 2026-11-15 under a load near 100, so upper bounds: the whole Study job on 36 s of 720p30, 3.6 s; libx264 CRF 23 on 17 s of 4K60, 28 s, slower than real time.
+**Checked by:** A script ffprobes duration, container, codecs, sample rate and frame rate, and loudnorm reports LUFS, true peak and the mode it ran in. libvmaf scored encodes against their source once (2026-11-15). Only eyes and ears judge whether the picture, the mix and the fades are right.
 **Wears:** No design system: I carry streams, not looks. House numbers I keep are the Maker's mechanical floor (48 kHz, -16 LUFS).
 **Hands on:** I hand on a finished, playable MP4 or WAV from joined inputs. I need inputs probed and sized exactly (one anullsrc per silent segment, matching codecs) and an explicit command from the Maker.
 
@@ -91,7 +91,7 @@ When asked an open question, answers with a flag combination first and a sentenc
 ## Strengths
 
 - **Universal.** Almost every audio/video format that exists, ffmpeg can read or write
-- **Deterministic.** Same command + same input = byte-identical output. Reproducibility is the foundation
+- **Deterministic.** Same command + same input = byte-identical output, in the software encoders. Reproducibility is the foundation. Apple's hardware encoders did not repeat their bytes on 2026-11-15
 - **Fast.** Stream copy operations are limited by disk I/O, not CPU. Re-encode is multi-threaded
 - **Composable.** Filtergraph syntax (`-filter_complex`) lets a single command chain several operations into one render
 - **Free, open, no API or subscription.** Runs anywhere a binary will run
@@ -115,7 +115,7 @@ When asked an open question, answers with a flag combination first and a sentenc
 
 ### Study *(default)*
 - Parameters: re-encode to working spec — `libx264` CRF 23 video, AAC 192k audio, EBU R128 normalization to −16 LUFS, frame rate normalization
-- Time: roughly real-time on multi-core CPU; multiples faster with hardware acceleration
+- Time: measured 2026-11-15 on the M1 Max under heavy load: five to ten times faster than real time at 720p30, slower than real time (0.6×) for libx264 at 4K60. Hardware encoders were faster on a 1080p30 clip (1.7–2.0 s against 2.7 s), but not deterministic
 - Output: H.264/AAC MP4 at house spec — playable everywhere, palace-uniform loudness
 - Use when: most working drafts — joining specialist outputs into a unified timeline, normalizing audio across a multi-clip session, prepping intermediates for Loudon Live
 - Sacrifices: archive-grade codec quality (saved for Pieces); per-clip mastering nuance
@@ -158,7 +158,7 @@ When asked an open question, answers with a flag combination first and a sentenc
 
 ## Iteration Character
 
-Fully deterministic. Same command + same input = byte-identical output. Refinement happens by editing the command. There is no "iteration character" beyond that — ffmpeg does what it's told, exactly, every time.
+Fully deterministic in the software encoders (Apple's hardware encoders were not, on 2026-11-15). Same command + same input = byte-identical output. Refinement happens by editing the command. There is no "iteration character" beyond that — ffmpeg does what it's told, exactly, every time.
 
 ## Self-Check
 
@@ -190,20 +190,22 @@ What converting, joining and finishing streams with ffmpeg has taught, as it sta
 
 **The build**
 - **Homebrew's ffmpeg has no `drawtext`** (`--disable-libfreetype`; the filter fails with `No such filter: 'drawtext'`). Make text as a PNG in Matplotlib and loop it into a still-clip: `-loop 1 -i title.png -t <seconds>`. The title card is then a versioned source, not a string in the command. If drawtext is truly needed, build from the `homebrew-ffmpeg/ffmpeg/ffmpeg` tap with `--with-freetype`.
+- **Apple's hardware encoders are not deterministic.** On 2026-11-15, `h264_videotoolbox` and `hevc_videotoolbox` at q 60 each gave different bytes on a rerun of the same command, and on Manim's thin lines spent three to four times libx264's bytes for a lower VMAF. Once, on one clip; for a Piece, the software path is the one that has repeated.
 
 **Concat**
 - **`concat` plays each referenced audio stream in full every time it appears;** it does not trim audio to the paired video, and `asplit` copies behave the same. Give each silent segment its own `anullsrc` sized to its video (`-f lavfi -t 10 -i anullsrc=...`), and size every audio input in the job spec.
 
 **Loudness and sample rate**
 - **Pin the output rate after `loudnorm`:** `-ar 48000`, or the brief's rate, on the final encode. Two-pass `loudnorm` upsamples internally to 96/192 kHz and passes that to the encoder, and it has no output-rate option. Sample rate is part of the Self-Check.
+- **Read what loudnorm did, not what it was asked.** On 2026-11-17 a bench maker asked `linear=true` on an 11.4 s Kokoro read that needed 9.8 dB of gain; plain gain would have put the true peak near +2.8 dBTP, so it ran `dynamic`, and lifted the quiet between words: a 140 ms pause measured 110 ms after it. Check `normalization_type` in pass 2's JSON, and measure any timing after loudness, not before.
 
 **Community wisdom, not yet met on a job** (date one here, and in the ledger, the first time a job hits it)
 - **`ffprobe` the inputs before a stream-copy concat.** Mismatched codec parameters fail silently, or succeed with garbage.
 - **The concat demuxer needs identical encoding parameters** across inputs (resolution, frame rate, codec, profile, level). Disparate inputs go through `-filter_complex concat=…` with a re-encode.
 - **Long concats of slightly mismatched frame rates drift out of sync.** Normalise all inputs first, or use `-async 1`.
-- **The default `aac` encoder tops out around 256 kbps.** `libfdk_aac` is materially better but not in every build; check with `ffmpeg -codecs | grep aac` before relying on it.
+- **The default `aac` encoder tops out around 256 kbps.** `libfdk_aac` is materially better but not in every build, and not in the Homebrew 8.1 build (its `-encoders` list, 2026-11-15); check with `ffmpeg -codecs | grep aac` before relying on it.
 - **`-vsync` is deprecated in favour of `-fps_mode`;** older recipes break silently.
-- **For Pieces, encode in software** unless the Maker has checked that the hardware path (`videotoolbox`, `cuda`, `vaapi`) holds quality for the brief.
+- **For Pieces, encode in software** unless the Maker has checked that the hardware path (`videotoolbox`, `cuda`, `vaapi`) holds quality for the brief. Met in part on 2026-11-15: see the hardware-encoder gotcha under The build.
 
 ## Recipes
 
@@ -215,9 +217,9 @@ What converting, joining and finishing streams with ffmpeg has taught, as it sta
 
 Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — defined in [Shop/ffmpeg/tests/test-plan.md](ffmpeg/tests/test-plan.md).
 
-The Determinism test for ffmpeg is straightforward and should pass without exception: same command + same input → byte-identical output. The test confirms this and flags any divergence as a build-environment issue (codec library version drift) rather than a tool problem.
+The Determinism test for ffmpeg is straightforward and should pass without exception: same command + same input → byte-identical output. The test confirms this and flags any divergence as a build-environment issue (codec library version drift) rather than a tool problem. That holds for the software encoders; Apple's hardware encoders did not repeat their bytes on 2026-11-15, so a divergence there was the encoder, not the build.
 
-Last run: **2026-11-14** — card check on ffmpeg 8.1: the narration mux on a real Manim render, 0.15 s, audio 48 kHz AAC, video stream copied; `drawtext` still absent from the Homebrew build (`Shop/ffmpeg/proofs/2026-11-14-card-check/`). **2026-05-30** — Smoke + Determinism both pass (byte-identical SHA256 `70cdc22d…` across two `testsrc` runs with `-fflags +bitexact -flags +bitexact -map_metadata -1`). Capability Probe covers mux + concat + loudnorm via historical Shop jobs; HEVC re-encode marked unverified.
+Last run: **2026-11-15** — Study timed on sync-arriving and a 4K60 render (`Shop/ffmpeg/proofs/2026-11-15-study-timed/`), and libx264 against SVT-AV1 and VideoToolbox on the beats clip, scored by VMAF (`Shop/ffmpeg/proofs/2026-11-15-new-encoders/`); Loudon answered both on 2026-11-29. **2026-11-14** — card check on ffmpeg 8.1: the narration mux on a real Manim render, 0.15 s, audio 48 kHz AAC, video stream copied; `drawtext` still absent from the Homebrew build (`Shop/ffmpeg/proofs/2026-11-14-card-check/`). **2026-05-30** — Smoke + Determinism both pass (byte-identical SHA256 `70cdc22d…` across two `testsrc` runs with `-fflags +bitexact -flags +bitexact -map_metadata -1`). Capability Probe covers mux + concat + loudnorm via historical Shop jobs; HEVC re-encode marked unverified.
 
 ## Open Questions
 

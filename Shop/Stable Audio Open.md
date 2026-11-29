@@ -39,18 +39,18 @@ tags: [specialist, shop, sound, generative, music, sfx]
 
 ## Charter
 
-I make sound locally with Stable Audio 3's two small models: beds, textures, transitions, stingers, foley, music. They run on the Mac with no GPU and no network call once the weights are down, up to 120 s a render. The Maker hands me a prompt, a duration, a model and a tier, and I hand back a WAV with the seed and prompt that made it.
+I make sound locally with Stable Audio 3's two small models: beds, textures, transitions, stingers, foley, music. They run on the Mac with no GPU and no network call once the weights are down, up to 120 s a render. The medium model has run here too, through Stability's own MLX port, on one probe (2026-11-15). The Maker hands me a prompt, a duration, a model and a tier, and I hand back a WAV with the seed and prompt that made it.
 
-**Best used for, so far:** sound beds; sounds made to run filters or effects on; single sounds that would otherwise be sampled. My pads and drones hold (a 60 s small-music pad changed harmony on its own, 2026-11-14), and a drip, a bird call and a far bell, each made one at a time and then cut and placed by hand, built the Oliveros room Loudon called the best of its group.
-**Not yet shown to hold:** an arc, a rate or a count asked for in words (2026-11-14, a few seeds each); a melody that resolves; vocals; stereo from small-sfx, which has come back mono every time, even asked for width; inpainting, continuation and the medium model; monetized use, whose licence I have not settled.
+**Best used for, so far:** sound beds; sounds made to run filters or effects on; single sounds that would otherwise be sampled, made one at a time and cut and placed by hand. A drip, a bird call and a far bell built the Oliveros room Loudon called the best of its group (2026-11-14), and twenty footsteps from twenty seeds made a walk he heard as "FAR FAR better" than one step repeated (2026-11-25, once). My pads and drones hold (a 60 s small-music pad changed harmony on its own, 2026-11-14).
+**Not yet shown to hold:** an arc, a rate or a count asked for in words (2026-11-14, a few seeds each); a melody that resolves; vocals; stereo from small-sfx, mono every time, even asked for width; clean, full-fidelity sound, since Loudon hears my outputs as "noisey and a little lo fidelity" (2026-11-15); inpainting and continuation; the medium model as the cure for that noise; monetized use, whose licence I have not settled.
 **Not my purpose:** I am not for a precise scientific or technical rendering of a sound, where what you hear must be exactly what the idea says.
 **Run:** From the palace's main checkout, `_tools/stable-audio-3/.venv/bin/python "Shop/Stable Audio Open/proofs/2026-11-14-card-check/card-check.py"` renders four 10 s clips and measures their stereo; copy it and change `JOBS` for your own. Cutting and placing by hand: `Shop/Maker/comparisons/2026-11-14-oliveros-room/third.py`.
-**Speed:** Each model loads in 8 to 9 s; warm, I render 10 s in 0.9 to 2.2 s and 60 s in 3.1 s, on the M-series Mac (2026-11-14). One morning's first render took 334 s; it has not happened again.
-**Checked by:** A script can check the file, sample rate, duration within 0.1 s, clipping, silent gaps, left/right correlation, and the loudness envelope across the clip. Only an ear can judge mood, whether an arc is heard, drum quality, or a take's ring.
+**Speed:** Each model loads in 8 to 9 s; warm, I render 10 s in 0.9 to 2.2 s and 60 s in 3.1 s, on the M-series Mac (2026-11-14). The medium model through MLX took 3.5 to 7.1 s a render, load included (2026-11-15). One morning's first render took 334 s; it has not happened again.
+**Checked by:** A script can check the file, sample rate, duration within 0.1 s, clipping, silent gaps, left/right correlation, and the loudness envelope across the clip. Only an ear can judge mood, whether an arc is heard, drum quality, a take's ring, or noise: the hiss a script measured did not match what Loudon heard (2026-11-25).
 **Wears:** I am not yet wired to a design system.
-**Hands on:** I hand back a 44.1 kHz two-channel WAV with its seed and prompt, stereo from small-music and the same signal in both channels from small-sfx; I need a prompt, a model chosen by shape, and a duration. Arcs, loops, loudness, width and placement come after, from ffmpeg or a hand script; vocals come from Kokoro.
+**Hands on:** I hand back a 44.1 kHz two-channel WAV with its seed and prompt, stereo from small-music and the same signal in both channels from small-sfx; I need a prompt, a model chosen by shape, and a duration. Arcs, loops, loudness, width, placement and hiss clean-up come after, from ffmpeg or a hand script; vocals come from Kokoro.
 
-*Card tried 2026-11-14: Run and Speed by running them, Not yet shown and Hands on against that run's stereo check; Best used for, Not my purpose, Checked by and Wears stand on the page and my ledger, not tried this pass.*
+*Card tried 2026-11-14: Run and Speed by running them, Not yet shown and Hands on against that run's stereo check. Reviewed 2026-11-29 against my ledger, nothing re-run: Loudon's 2026-11-15 word on the SUBSTRATE sounds, his 2026-11-25 answers on the noise, twenty-steps and hum-lowered proofs, the 2026-11-15 zoom-out, and the 2026-11-17 drip re-render. Not my purpose and Wears were not touched.*
 
 Vocals are not yet shown: intelligible singing or speech goes to [[Kokoro]] or a person, until a render here proves otherwise. A production-grade arrangement is not yet shown either; say so before taking one on. I tell the Maker before a job asks past 120 s. When a brief wants a shape over time (a build, a swell, a steady hold), I say which model can give it and what has to be built around me (§ Gotchas, Choosing a model).
 
@@ -61,6 +61,7 @@ The Shop's sound-painter, at home in spectral and temporal language. Says when a
 ## Capabilities
 
 - Local generation on CPU or MPS; no GPU required for the small models
+- The medium model (1.4B, SAME-Large decoder) through Stability's own MLX port, stereo out; run once, on the 2026-11-15 noise probe (§ Gotchas, Choosing a model)
 - Prompt plus duration, up to 120 s per render
 - `steps` (default 8) and `cfg_scale` (default 1.0) trade adherence against variation; `seed` pins a render
 - WAV at 44.1 kHz, two channels: stereo from small-music, mono (left equals right) from small-sfx, even when the prompt asks for width
@@ -69,7 +70,7 @@ The Shop's sound-painter, at home in spectral and temporal language. Says when a
 ## Strengths
 
 - Pads, drones and ambient beds are genuinely good; a 60 s small-music pad held together and changed harmony on its own (2026-11-14). Foley and one-shot SFX work reasonably well.
-- Sounds that would otherwise be sampled: one event per short render, cut out and placed by hand, rings truer to Loudon than the same sound synthesized (§ Recipes, 2026-11-14).
+- Sounds that would otherwise be sampled: one event per short render, cut out and placed by hand, rings truer to Loudon than the same sound synthesized (§ Recipes, 2026-11-14). Four SUBSTRATE cues made this way, a step, glass, a thud and sand, each read to Loudon as what it was named, the glass "OK, not perfect, but OK"; of the bed made the same way he said only "I didn't hear a crossfade in either" (2026-11-15).
 - Local, free and fast once warm: 1–3 s for a 20 s clip, about 3 s for 60 s, on M-series MPS
 - Reproducible by prompt + seed + checkpoint; open weights allow finetuning if a project earns it
 
@@ -80,6 +81,7 @@ The Shop's sound-painter, at home in spectral and temporal language. Says when a
 - Melody across a whole render has not been reliable; atmosphere and texture have worked better
 - A rate or a count asked for in words is not held, any more than an arc (§ Gotchas)
 - small-sfx gives mono; small-music's width follows the prompt somewhat. Pan or widen small-sfx output by hand
+- To Loudon's ear, "All the stable audio outputs are noisey and a little lo fidelity" (2026-11-15); part of that noise is in the small models' decoder (§ Gotchas, Noise)
 
 ## Tiers
 
@@ -113,7 +115,7 @@ Output exists, sample rate matches, duration matches ±0.1 s, no clipping, no la
 ## Resource Footprint
 
 - Runs on CPU or MPS; no GPU needed for the small models
-- Disk: about 3 GB for the checkout and weights, about 1 MB per second of output
+- Disk: about 3 GB for the checkout and weights, about 1 MB per second of output; the MLX port's medium weights add about 5.2 GB
 - Memory: the SA3 README gives a peak of about 2.4 GB at 120 s, measured on an H200; not measured here
 - Network: only for the first download (gated; see § Licence)
 - API keys: a Hugging Face login for the gated weights
@@ -141,18 +143,27 @@ What generating sound with Stable Audio has taught, as it stands today. Which jo
 - **Plain words hold a steady bed better than full ones.** "Steady rain at a constant even intensity" stayed within 0.3 to 3.5 dB across quarters over five seeds; "soft steady rain heard through an open window, constant level, no thunder, no change" varied 7 to 17 dB over four. One comparison, so a tendency.
 - **Steadiness is a seed away; measure, don't hope.** Four seeds of one room tone varied 1.2 to 9.0 dB across their quarters. Render four and keep the flattest; each costs a couple of seconds.
 - **small-sfx gives mono.** Every small-sfx take so far has had left equal to right, including one asked for "wide stereo field, drops on the far left and far right"; small-music gave stereo, and wider when asked (left/right correlation 0.78 plain, 0.26 asked for width; one seed each, 2026-11-14). Pan small-sfx events by hand, or widen after.
-- **`medium` is musically the strongest and CUDA-only;** out of scope on the Mac until Stability ships a CoreML variant.
+- **`medium` is CUDA-only through PyTorch, but runs on the Mac through Stability's own MLX port.** `_tools/stable-audio-3/optimized/mlx` with its own `.venv`, weights from `stabilityai/stable-audio-3-optimized`; `scripts/sa3_mlx.py --prompt … --dit medium --decoder same-l --seconds N --seed S --out x.wav`. On the 2026-11-15 probe it measured the least hiss on the step and the hall and came back 7 to 17 dB quieter at the peak; Loudon heard its hall as "This is just a wall of noise" and its pad as "Nice and stereo" (2026-11-25, once each, the files not level-matched).
+
+**Noise**
+- **Part of the hiss is in the small models' decoder.** The hand's clean SUBSTRATE step and bed, sent through SAME-Small and back with no generation, came back at 20 to 23 dB signal-to-noise, with 8 dB more energy above 8 kHz on the step and 5 dB on the bed (measured 2026-11-15). No sampler or step count reaches it.
+- **On a struck sound and a quiet room, Loudon picked 32 steps or a light clean-up over the defaults; on pads he was unsure.** 2026-11-25, one seed each: for the footstep he picked 32 steps and the default render through ffmpeg's `afftdn=nr=18:nf=-60:tn=1`, the default itself "quite natural but noisey"; for the hall, 32 steps. His word: "I think the noise reduction is best on the material with transients and spaces, on the pads I am not sure if it helps at all." The two together were not tried. The model card says more steps "rarely" help these distilled checkpoints; on the hall they lowered the quiet-part hiss 15 dB.
+- **On a pad, the default sampler held where others did not.** Euler and dpmpp at 32 steps made the pad brighter and hissier, and Loudon heard them as "like bad audio compression, like mp3 pushed too hard" (2026-11-25, once).
+- **Guidance at 3 is a pad colour, not a fix for a struck sound.** On the step it went bright to 19.7 kHz and to 0 dBFS, and "a horrible noise happens in this one"; on the pad, "This is cool!" (2026-11-25, once each).
+- **A hiss number says where to listen, not what is heard.** The quietest-measuring take, medium on the hall, was the one Loudon called a wall of noise.
 
 **Licence**
 - **There are two licence layers:** the Stability AI Community License, and the Gemma Terms of Use (§3.2 use restrictions included) on the T5Gemma text encoder (`google/t5gemma-b-b-ul2`), accepted at the gated download. Commercial use points to https://stability.ai/license. Whether monetized Loudon Live use is allowed is unanswered; settle it before such a use ships.
 
 **Untested routes**
 - **Inpainting and continuation are in SA3 itself, untested here:** `generate(inpaint_audio=..., inpaint_mask_start_seconds=..., inpaint_mask_end_seconds=...)`, and continuation by starting the mask at the source's end with a longer `duration`; the CLI takes `--inpaint-audio`, `--inpaint-start`, `--inpaint-end`. Prove it on a job before promising it.
-- **Lighter routes exist and none has run here:** `stabilityai/stable-audio-3-optimized`, the MLX ports (`mlx-community/stable-audio-3-small-music`, `-small-sfx`), `Comfy-Org/stable-audio-3` for ComfyUI, and the community ONNX build `lsb/stable-audio-3-small-music-onnx`.
+- **Lighter routes exist; of them only Stability's own MLX port has run here, for medium (2026-11-15):** `stabilityai/stable-audio-3-optimized`, the MLX ports (`mlx-community/stable-audio-3-small-music`, `-small-sfx`), `Comfy-Org/stable-audio-3` for ComfyUI, and the community ONNX build `lsb/stable-audio-3-small-music-onnx`.
 
 ## Recipes
 
-**2026-11-14 — Generate one event, cut it, place it by hand (the third Oliveros room).** For a sound that would otherwise be sampled. Ask small-sfx for one thing in a short clip ("a single drop of water falling into a full sink, one drop, close microphone, then silence", 4 to 8 s), over four seeds; cut the loudest event back to its onset and forward until it dies; keep the cut whose onset stands furthest above what precedes it, but choose a ringing thing (a bell, a string) by its ring, since that rule picked a 0.06 s click for the bell. Then place, pan and level each event at your own times. Nine drips landed 1.27 s apart where asking for "one drop every second" gave 40 to 69 onsets. Loudon heard it as the best of its group; his line on the pair before it: Stable Audio "rings truer" for sounds that would be sampled, and the hand is for what is plainly synthesized. Whether one take can give varied repeats of a sound is not yet tried. Script: `Shop/Maker/comparisons/2026-11-14-oliveros-room/third.py`.
+**2026-11-15 — A repeated sound as a set of variations (twenty steps for a walk).** small-sfx made "a single footstep on a stone floor, close, then silence", 3 s at the defaults, over 24 seeds; 22 cut to between 0.08 and 0.6 s, and the twenty that stood cleanest above what came before were placed about 0.54 s apart, each nudged in time, level and pan. Their spectra correlate 0.63 to 0.98, median 0.90. Against the same walk with one step in all twenty places, Loudon, 2026-11-25: "no contest! the one I picked is FAR better, not perfect, but FAR FAR better." Once, on one sound. Script: `Shop/Stable Audio Open/proofs/2026-11-15-twenty-steps/walk.py`.
+
+**2026-11-14 — Generate one event, cut it, place it by hand (the third Oliveros room).** For a sound that would otherwise be sampled. Ask small-sfx for one thing in a short clip ("a single drop of water falling into a full sink, one drop, close microphone, then silence", 4 to 8 s), over four seeds; cut the loudest event back to its onset and forward until it dies; keep the cut whose onset stands furthest above what precedes it, but choose a ringing thing (a bell, a string) by its ring, since that rule picked a 0.06 s click for the bell. Then place, pan and level each event at your own times. Nine drips landed 1.27 s apart where asking for "one drop every second" gave 40 to 69 onsets. Loudon heard it as the best of its group; his line on the pair before it: Stable Audio "rings truer" for sounds that would be sampled, and the hand is for what is plainly synthesized. Re-rendered from the same seeds with the hand's hum 12 dB lower, the same takes were chosen, and that room was Loudon's pick, without words (2026-11-25). Varied repeats from many seeds held once (the recipe above); whether one take can give them is not yet tried. Script: `Shop/Maker/comparisons/2026-11-14-oliveros-room/third.py`.
 
 **2026-06-19 — Comedic register: laugh track + stingers (from [[Radio Play]]).** Alongside the existing foley/texture strengths: small-sfx renders a studio-audience **laugh track** and **rimshot / whoosh / ding** stingers; small-music renders title **stings** and short **swells**. The comedic register is short, punchy, transient-forward — generate a few variants and pick by feel.
 

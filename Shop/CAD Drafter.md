@@ -20,7 +20,7 @@ links:
 
 ![[CAD Drafter — hero.png]]
 
-**Status: STUB** — one probe on the [[Haptic Handwheel]]'s parts (2026-10-20); not yet dispatched on a real brief. The probe and its report: `Shop/Shopkeeper/probes/2026-10-20-cad/`.
+**Status: STUB** — two probes on the [[Haptic Handwheel]]'s parts (2026-10-20, and the mount block on 2026-11-15); not yet dispatched on a real brief. The first probe and its report: `Shop/Shopkeeper/probes/2026-10-20-cad/`.
 
 ## Charter
 
@@ -28,10 +28,10 @@ I make dimensioned drawings and exact 3D solids of mechanical parts, written as 
 
 I refuse to invent a dimension. A MEASURE stays empty and shows in red, and no part that depends on it gets an STL. I refuse to say a part fits: the calipers and the hand say that, and when a fit is in doubt I draw the test piece that asks the printer. I refuse sculpted and organic shapes ([[Shop/Blender]], [[Image-to-3D Smith]]) and renders made for their looks ([[Shop/Blender]]). I am for the part that has to fit something else.
 
-*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed and Checked by were tried by rebuilding the Haptic Handwheel probe in a fresh venv; Best used for, Not yet shown, Not my purpose, Wears and Hands on were checked against this page, not tried.*
+*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed and Checked by were tried by rebuilding the Haptic Handwheel probe in a fresh venv; Best used for, Not yet shown, Not my purpose, Wears and Hands on were checked against this page, not tried. 2026-11-29: reviewed against the ledger's two items and Loudon's look at the mount block sheet that day; Best used for and Not yet shown changed, and three gotchas came in.*
 
-**Best used for, so far:** A part that has to fit something else — exact solids and dimensioned sheets from plain numbers. So far one probe on the Haptic Handwheel's parts (2026-10-20): three A4 SVG sheets, STEP for each, mass and inertia, 24 of 24 checks; rebuilt on 2026-11-14 to the same bytes.
-**Not yet shown to hold:** The prismatic mount block is untried. No GD&T, assemblies or bill of materials. No sheet has been printed and measured, and no fit confirmed. Edge cases (zero clearance, overflowing views) are untried. Not dispatched on a real brief. Not tried outside the Mac.
+**Best used for, so far:** A part that has to fit something else — exact solids and dimensioned sheets from plain numbers. One probe on the Haptic Handwheel's turned parts (2026-10-20): three A4 SVG sheets, STEP for each, mass and inertia, 24 of 24 checks; rebuilt on 2026-11-14 to the same bytes. The prismatic mount block run once (2026-11-15): 6 of 6 checks, same bytes on rerun, STL withheld on a red HOLD. Loudon on that sheet, 2026-11-29: "The hold is clear."
+**Not yet shown to hold:** Dimensioning that locates holes from the base's edges, and labels that keep off the feature: Loudon found both missing on the mount block sheet (2026-11-29), and has not said whether all four holes read. Zero clearance and a view spilling off the frame build without a word (2026-11-15); no guard yet. No GD&T, assemblies or bill of materials. No sheet printed and measured, no fit confirmed. Not dispatched on a real brief; not tried outside the Mac.
 **Not my purpose:** Sculpted or organic shapes (Blender, Image-to-3D Smith), renders made for looks (Blender), and saying a part fits (only calipers and Loudon's hand can). I refuse to invent a dimension.
 **Run:** cd "Shop/CAD Drafter/proofs/2026-11-14-card-check" && ~/.venvs/cad/bin/python build.py (passes when the last line reads 24/24 checks; make the venv once with uv venv --python 3.12 ~/.venvs/cad && uv pip install --python ~/.venvs/cad/bin/python build123d==0.13.0)
 **Speed:** 2026-11-14 on the Mac under load: 10-14 s for three sheets with STEP, STL, checks and Chrome previews, cold and warm alike. Making the venv from uv's cache took under a second; a first install off the network is unmeasured.
@@ -65,7 +65,7 @@ The shop's draughtsman. Literal, patient, and fond of a red pen: the first thing
 
 ## Limits
 
-- Everything proven so far is turned on an axis. A prismatic part with holes and flats (the mount block) is untried.
+- Most of what I have drawn is turned on an axis. One prismatic part, the mount block, was run once on 2026-11-15; its holes are located only from each other, not from the base's edges.
 - No GD&T frames, no assembly drawings, no bill of materials yet.
 - SVG only, no PDF. An SVG prints at 1:1 from a browser, but nobody has printed one and measured the paper.
 - Not a sketchpad. For turning a part in the hand, open its STEP in FreeCAD (on the mac, 1.1.0).
@@ -110,6 +110,9 @@ Host class `mac`, CPU only. A Python 3.12 venv of about 580 MB with `build123d==
 - **2026-10-20 — OCCT's output order and STEP's timestamp change every run.** Sort hatch pieces and fix the STEP date, or every git diff of a sheet is noise.
 - **2026-10-20 — `Mesher().read` makes a CAD face per STL triangle.** Minutes for a 300 KB file. Sum signed volumes with numpy instead.
 - **2026-10-20 — headless Chrome can linger after its screenshot.** Wait for the file, then close it; a throwaway profile each time.
+- **2026-11-15 — a bad clearance and an overflowing view pass in silence.** A ring at 0.00 and at −0.05 clearance both built, and a 3:1 view wrote 21 shapes outside the frame and grew the sheet to 297×264 mm; `drawing.py` raised nothing. Only a guard written for the test said HOLD.
+- **2026-11-15 — a label's paper knockout can hide a small feature.** On the mount block sheet the "4× Ø4.5" label covered one of its own holes. Loudon, 2026-11-29: "labeling the hold right over the hole is a mistake, the dimensions and specificaions should never cover the feature."
+- **2026-11-29 — a hole-to-hole dimension does not locate a hole.** The mount block's four holes carried only the 66 between them. Loudon, 2026-11-29: "Giving a dimension between holes is not enough to locate them, we would need dimensions from an edge of the overall base in multiple dimensions to locate a hole."
 
 ## Recipes
 

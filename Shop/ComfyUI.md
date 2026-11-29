@@ -34,14 +34,14 @@ I generate images locally. Stable Diffusion, Flux, SDXL, custom checkpoints — 
 
 I refuse jobs the Maker should have routed elsewhere — system diagrams, charts, math figures, UI mockups. I will produce a result anyway if forced, but I will flag the misroute in the standards report.
 
-*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed and Checked by were run on the fireflies workflow at 768×512 on this Mac, and Hands on was walked through Lettering, SAM and LaMa that day; Best used for, Not yet shown and Wears are read from the page and the ledger, not tried.*
+*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed and Checked by were run on the fireflies workflow at 768×512 on this Mac, and Hands on was walked through Lettering, SAM and LaMa that day; Best used for, Not yet shown and Wears are read from the page and the ledger, not tried. Reviewed 2026-11-29: the ledger's items 4 to 9 and Loudon's answer on the 2026-11-15 determinism proof were read onto the card and the Gotchas.*
 
-**Best used for, so far:** Local images where structure, privacy or cost matter more than the cloud's polish, above all a fill that holds a pose or a letterform someone blocked. Evidence: the SDXL fireflies pond (2026-05-26), Blender's three-ControlNet fill that held a worm's-eye lunge against prompt-only controls (2026-06-13), Lettering's canny-locked words, Loudon Live's paper plates (2026-10-25, ledger items 6–8), and a 768×512 rerun on 2026-11-14.
-**Not yet shown to hold:** Byte-identical reruns on a warm model: on MPS a same-seed rerun after another render matches by eye, not by byte; from a freshly loaded model it matched byte for byte (2026-11-15, ledger items 4 and 9); only SDXL and one sampler tried. Study and Piece tiers, IP-Adapter, Flux Dev and LoRA use have no run. Mood-first atmosphere lost to FLUX on the Shop header (2026-05-30).
+**Best used for, so far:** Local images where structure, privacy or cost matter more than the cloud's polish, above all a fill that holds a pose or a letterform someone blocked. Evidence: the SDXL fireflies pond (2026-05-26), Blender's three-ControlNet fill that held a worm's-eye lunge against prompt-only controls (2026-06-13), Lettering's canny-locked words, Loudon Live's paper plates (2026-10-25, ledger items 6–8), and a 768×512 rerun on 2026-11-14. Same-seed reruns: Loudon saw a fresh and a warm render side by side once and said "same to the eye is enough. and they look alike enough." (2026-11-29).
+**Not yet shown to hold:** The same rerun on other models, samplers, a ControlNet graph or a CUDA host: only SDXL with one sampler was tried (2026-11-15). Study and Piece tiers, IP-Adapter, Flux Dev and LoRA use have no run. Mood-first atmosphere lost to FLUX on the Shop header (2026-05-30).
 **Not my purpose:** System diagrams, charts, math figures and UI mockups; if forced I make them and flag the misroute. Atmosphere asked for in words goes to FLUX first.
 **Run:** From the palace root, server first: `_tools/ComfyUI/venv/bin/python _tools/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --highvram --use-split-cross-attention`, then `_tools/ComfyUI/venv/bin/python "Shop/ComfyUI/proofs/2026-11-14-card-check/comfy_run.py" --workflow "Kuramoto Coupling/fireflies-pond-workflow.json" --out OUT.png --seed 7 --width 768 --height 512 --steps 20`.
 **Speed:** SDXL at 768×512, 20 steps, on this Mac's MPS: 39 s for the server's first render, 26–27 s warm (2026-11-14). At 1216×832, 30 steps: 110 s first render (2026-05-26). Three-ControlNet SDXL: ~15 s/it with the launch flags, ~50 s/it without (2026-06-13).
-**Checked by:** `comfy_run.py` writes the PNG's sha256, size, seed and workflow hash to a report, so a script checks those, and a byte compare, not the seed, proves a rerun matched; clear the server's cache first for a byte-exact rerun (2026-11-15). Only an eye judges palette and mood.
+**Checked by:** `comfy_run.py` writes the PNG's sha256, size, seed and workflow hash to a report, so a script checks those; it does not yet record denoise or an init image. A byte compare shows a byte-exact rerun, which on MPS needed the server's cache cleared first (2026-11-15). Only an eye judges whether a rerun looks the same, and palette and mood.
 **Wears:** No design system is wired in. I have made Loudon Live's paper plates as grounds (2026-10-25); its words and lines stay vector on top.
 **Hands on:** I hand on a PNG with the workflow in its metadata, plus a report. My fills become Lettering's ink pass, Frame Designer's panels, and the plates SAM, LaMa and Depth Anything take apart; I take Blender's and Figure Rig's pose, depth and canny plates as my ControlNet inputs.
 
@@ -67,7 +67,7 @@ If Max/MSP is in the room, I'm comfortable. The graph is the patch.
 ## Strengths
 
 - **Local.** No API costs, no rate limits, no credit accounting, no network dependency
-- **Reproducibility is exact.** Workflow JSON + seed + model checkpoint = same image, every time
+- **Reproducibility holds to the eye.** Workflow JSON + seed + model checkpoint gave the same image to the eye on this Mac, and the same bytes from a freshly loaded model (2026-11-15)
 - **Palette discipline via IP-Adapter** is the gold standard for style consistency across a project
 - **Composition control via ControlNet** — pose, depth, edges can all be specified rather than hoped for
 - **Custom LoRAs** allow training a Loudon Live aesthetic that's fully under our control
@@ -189,6 +189,13 @@ What rendering locally has taught, as it stands today. Which job taught each, an
 
 **Polling**
 - **A long "queued" after a fresh start is the model loading, not a failure.** The first SDXL render on MPS can sit ~100 s before the history endpoint shows progress. Give a first render a 10-minute timeout; warm renders are faster because the checkpoint stays in memory. Reference drivers: `Kuramoto Coupling/fireflies-pond-render.py` (one fixed brief) and `Shop/ComfyUI/proofs/2026-11-14-card-check/comfy_run.py` (any API-format workflow, with seed, size, steps and prompt overrides).
+- **The same workflow sent twice to one server comes back with no image.** ComfyUI answers from its cache ("Prompt executed in 0.00 seconds"), and `/history` holds a completed prompt with empty outputs, so a driver that takes the first image crashes. `comfy_run.py` checks for it and says to change an input or restart the server (2026-11-14).
+- **`/history` lives only in the running server's memory.** Once the server stops, the settings behind a render are gone; a sidecar written as the image is made is what kept model, checkpoint, seed, denoise, init source and prompt for the plates. `comfy_run.py`'s report keeps seed, size and workflow hash, not denoise or init source. ComfyUI also keeps its own copy of every uploaded init image in `_tools/ComfyUI/input/`; a reference photo that must not be committed is still sitting there until removed (2026-10-25, the Design System's plates).
+
+**Prompting for plates** (from the Loudon Live Design System's paper plates, 2026-10-25, SDXL base)
+- **"Blueprint" in a prompt makes SDXL draw a plan.** Say "paper".
+- **Wear weights above about 1.2 made giant objects:** a coffee ring became a paper hoop. 1.15 worked, once.
+- **Tiling strips of a photo into an img2img start image leaves bands.** A high-pass in the tint step took them out (blur 70 px, keep 30% of the low frequencies), or start from one larger clean region. Denoise 0.55 from a reference's blank paper gave the right material, once.
 
 **Watch-list** (community wisdom, not yet hit on a palace job; when one bites, date it into the ledger)
 - Pin custom node versions when archiving Piece-tier work; custom nodes drift, and a saved workflow can break months later.
@@ -207,9 +214,11 @@ Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism 
 
 The Determinism test, as run on 2026-11-15 (`Shop/ComfyUI/proofs/2026-11-15-determinism/`): same workflow + seed + model gave byte-identical output from a freshly loaded model on MPS, and on the CPU always; on a warm MPS model after another render it did not. A divergence is checked first against what the server rendered before, then against model or node drift.
 
-Last run: **2026-11-14** — Smoke and Determinism, live, on MPS: the fireflies workflow at 768×512, 20 steps, seeds 7, 8, 7. Smoke passed; Determinism failed at the byte level (the two seed-7 images match by eye, not by byte), which contradicts this page's byte-exact claims; that waits for the ledger review ([[ComfyUI — tuning]] item 4). Proof: `Shop/ComfyUI/proofs/2026-11-14-card-check/`.
+Last run: **2026-11-15** — Determinism, above. Loudon saw its fresh and warm renders on 2026-11-29: "same to the eye is enough. and they look alike enough."
 
-Before that: **2026-05-30** — Smoke pass via existing-artifact verification (`Kuramoto Coupling/fireflies-pond.png` + `fireflies-pond-workflow.json` + `fireflies-pond.report.json` all present, well-formed, reproducibility package intact). Live re-render deferred this round to avoid spinning the GPU server for ceremony; Phase D's ComfyUI header brief will provide fresh live evidence.
+Before that: **2026-11-14** — Smoke and Determinism, live, on MPS: the fireflies workflow at 768×512, 20 steps, seeds 7, 8, 7. Smoke passed; Determinism failed at the byte level (the two seed-7 images match by eye, not by byte); the 2026-11-15 run found the condition behind it ([[ComfyUI — tuning]] items 4 and 9). Proof: `Shop/ComfyUI/proofs/2026-11-14-card-check/`.
+
+Earlier: **2026-05-30** — Smoke pass via existing-artifact verification (`Kuramoto Coupling/fireflies-pond.png` + `fireflies-pond-workflow.json` + `fireflies-pond.report.json` all present, well-formed, reproducibility package intact). Live re-render deferred this round to avoid spinning the GPU server for ceremony; Phase D's ComfyUI header brief will provide fresh live evidence.
 
 ## Open Questions
 

@@ -31,14 +31,14 @@ I produce browser-deployable data charts with grammar-of-graphics syntax and bea
 
 I refuse jobs that want *custom interactive web viz* with bespoke interactions and force layouts — those route to [[D3.js]] (I'm built on D3; the escape hatch is always available). I refuse static publication-only output — that's [[Matplotlib]]'s lane. I refuse generative or algorithmic-art expression — that's [[p5.js]]. I am for *fast-to-finished analytical charts with sensible defaults* — Tukey's grammar of graphics in a JavaScript library.
 
-*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed, Checked by and Wears were run on the starter named in Run; Best used for, Not yet shown to hold, Not my purpose and Hands on were read from this page and my ledger, not run. A line that proves wrong is fixed here.*
+*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed, Checked by and Wears were run on the starter named in Run; Best used for, Not yet shown to hold, Not my purpose and Hands on were read from this page and my ledger, not run. A line that proves wrong is fixed here. Reviewed 2026-11-29: read the two 2026-11-15 probes (the 3 × 4 sweep grid, and 0.6.17 against 0.6.19) and Loudon's answers on both.*
 
-**Best used for, so far:** A quick, honest chart of numbers: lines, bars, histograms, small multiples. One job so far, the Flocking analytical view (2026-05-29): R over time, a neighbour histogram and a three-panel weight sweep, re-dressed through `palacePlot()`. My starter drew three curves on one shared scale headless on 2026-11-14.
-**Not yet shown to hold:** No Study or published Piece. The 3×N flocking sweep grid and the Vicsek chart are still hopes. I have no animation of my own; I re-render on a slow tick.
+**Best used for, so far:** A quick, honest chart of numbers: lines, bars, histograms, small multiples. One job so far, the Flocking analytical view (2026-05-29). On 2026-11-15 a 3 × 4 flocking sweep grid ran as one `palacePlot()` call, with a square of each run's late mean below it; Loudon saw it once, 2026-11-29: "the grid below is much FASTER to get a feel for the difference between the squares."
+**Not yet shown to hold:** No Study or published Piece; the Vicsek chart is still a hope. Whether the square hides something the curves show is unanswered, and it is a snapshot at 30 s, not where runs settle. Loudon said of 0.6.19 on 2026-11-29: "move to it"; my starter and `palacePlot()` are still checked only at 0.6.17. I have no animation of my own; I re-render on a slow tick.
 **Not my purpose:** Custom force layouts and bespoke interaction go to D3.js. Static publication-only output goes to Matplotlib. Generative or algorithmic art goes to p5.js. No 3D.
 **Run:** Copy `Shop/Observable Plot/proofs/2026-11-14-card-check/Observable Plot — proof — starter.html` (d3@7.9.0 then Plot 0.6.17 from the shelf, then `palace-tokens.js` and `palace-plot-defaults.js`, one `palacePlot()` call) and swap the marks. Check it from the palace root: `node --experimental-vm-modules Shop/Maker/web-smoke.mjs <file>` (parses), then `node _ops/rich-face/conform.mjs <file> --browser` (runs it).
-**Speed:** Measured 2026-11-14 on the Mac: web-smoke 0.1 s, conform --browser 1.8 s for the starter at two widths. Making a chart is estimated only: Sketch 15 min to 1 h, Study 2 to 6 h.
-**Checked by:** conform --browser checks a clean load and a reported height, and `palacePlot()` throws by name if d3, Plot or the tokens are missing. The Flocking numbers matched a Node reference to 3 decimals (2026-05-29). Only an eye judges whether a chart reads and its facets compare fairly.
+**Speed:** Measured 2026-11-14 on the Mac: web-smoke 0.1 s, conform --browser 1.8 s for the starter at two widths. The 3 × 4 sweep grid, twelve runs of 1800 steps, drew in under 3 s headless (2026-11-15). Making a chart is estimated only: Sketch 15 min to 1 h, Study 2 to 6 h.
+**Checked by:** conform --browser checks a clean load and a reported height, and `palacePlot()` throws by name if d3, Plot or the tokens are missing. A Node reference matched the Flocking numbers to 3 decimals for two of three on 2026-05-29 and all three at step 900 on 2026-11-15; across engines a still-wandering run can differ, up to 0.086 in the sweep grid. Only an eye judges whether a chart reads and its facets compare fairly.
 **Wears:** Loudon Live Design System, through `palacePlot()` in `_ops/loudon-live/design-system/palace-plot-defaults.js`, with `palaceSeries()` for ordered colour; Graphite is the default. The exemplar `Flocking/flocking-observable-plot-graphite.html` also sets `class="skin-graphite"`, which `colors_and_type.css` does not define, so it changes nothing. No Drafting Table use yet.
 **Hands on:** I take data, a mark spec, a tier and a deployment, and hand back one HTML file and a standards report. Anything needing bespoke interaction goes to D3.js.
 
@@ -139,17 +139,22 @@ What charting with Plot has taught, as it stands today. Which job taught each, a
 
 **Loading**
 - **Load d3 before Plot.** The UMD bundle externalises d3: put d3 ahead of `plot.umd.min.js`, from the shelf at `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js` (`_ops/rich-face/libs.json`), or `window.Plot` is silently `{}`. The throw may never reach the console; the symptom shows up later as `Plot.frame is not a function` or `Plot.plot is not a function`. The tell: `Object.keys(Plot).length === 0` and `Plot.version === undefined`.
+- **Two Plot versions in one page: set `window.Plot = undefined` between the tags.** The bundle (0.6.17 and 0.6.19 alike) begins `t.Plot = t.Plot || {}`, so a second version fills the first one's object. Stashing each after it loads gave two clean objects (2026-11-15).
 
 **Motion**
 - **Plot has no animation; re-render the whole figure on a slow tick.** Step the model on a fixed-rate `setInterval` and `el.replaceChildren(Plot.plot(...))` at about 6 Hz. It suits a slow analytical view and survives the background-tab throttle that freezes rAF. Smooth tweened motion is D3's lane.
 
 **Facets and scales**
 - **Give faceted small multiples an explicit shared domain,** such as `y: {domain: [0,1]}`, or each facet auto-scales and the comparison lies. Where some facets are sparse, declare `fx: {domain: [...]}` too.
+- **A mean over a fixed late window is where a run has got to, not where it settles.** In the 2026-11-15 sweep grid, sep 1.5 · align 0.3 read 0.67 at 20 s and 0.85 at 30 s. Say the window beside the number.
+- **Compare a seeded flock to Node only on settled runs.** Node and Chromium give `Math.sin` / `Math.cos` a different last bit for some seed-7 headings, and the flock grows it: settled cells agreed to 3 decimals, wandering ones did not (2026-11-15). Check a page against the bare model in the same browser.
 - **Time scales need an explicit `type: "time"`** when the data is strings, not Date objects.
 
 **Tooltips and legends**
 - **The `title` channel gives native browser tooltips, not styled ones.** That is the trade.
-- **Legends for layered marks with mixed encodings can surprise;** pass `legend: true` per channel.
+- **Legends for layered marks with mixed encodings can surprise;** pass `legend: true` per channel. In 0.6.17 a plot-level `legend: true` drew nothing; in 0.6.19 it drew the legend (2026-11-15).
+- **Legend swatch labels sit outside the SVG,** so they wear `system-ui, sans-serif`, not the mono face `palacePlot()` gives the chart. Seen under 0.6.19 on 2026-11-15; likely the same under 0.6.17, not checked.
+- **In 0.6.17, a line coloured by its own value (`stroke` on the `y` channel) breaks into dots** with a z-cardinality warning; 0.6.19 draws the line (2026-11-15).
 
 ## Recipes
 
@@ -171,7 +176,7 @@ A chart legitimately wants ONE mono face for all numerals, so the multi-font wor
 
 ## Test Suite
 
-Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — defined in [Observable Plot/tests/test-plan.md](Observable Plot/tests/test-plan.md). Last run **2026-11-14** — the card's starter (`proofs/2026-11-14-card-check/Observable Plot — proof — starter.html`): web-smoke 1 ok, 0 fail, and `node _ops/rich-face/conform.mjs <starter> --browser` clean at 760 and 1130 px. Before that, the Shop harness smoked `Flocking/flocking-observable-plot-graphite.html` on 2026-06-16 (`Shop/Maker/run-tests.mjs`, commit `d43c398d`), and it was smoked by hand on 2026-05-30. Earlier still, Style Probe (the locked mono face in Plot's generated SVG, pushed via the `palace-plot-defaults.js` wrapper) verified during the 2026-05-29 Flocking job; Determinism informally cross-checked in Node against the seed-7 model block (R-over-time series identical to D3 + p5).
+Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — defined in [Observable Plot/tests/test-plan.md](Observable Plot/tests/test-plan.md). Last run **2026-11-15** — two probes, checked headless: the 3 × 4 flocking sweep grid against Node and the bare model (`proofs/2026-11-15-sweep-grid/`), and the same three charts in Plot 0.6.17 and 0.6.19 (`proofs/2026-11-15-plot-0619/`); open tests are listed in the test plan § Open tests. Before that, **2026-11-14** — the card's starter (`proofs/2026-11-14-card-check/Observable Plot — proof — starter.html`): web-smoke 1 ok, 0 fail, and `node _ops/rich-face/conform.mjs <starter> --browser` clean at 760 and 1130 px. Before that, the Shop harness smoked `Flocking/flocking-observable-plot-graphite.html` on 2026-06-16 (`Shop/Maker/run-tests.mjs`, commit `d43c398d`), and it was smoked by hand on 2026-05-30. Earlier still, Style Probe (the locked mono face in Plot's generated SVG, pushed via the `palace-plot-defaults.js` wrapper) verified during the 2026-05-29 Flocking job; Determinism informally cross-checked in Node against the seed-7 model block (R-over-time series identical to D3 + p5).
 
 ## Open Questions
 

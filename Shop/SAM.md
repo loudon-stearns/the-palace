@@ -24,10 +24,10 @@ tags: [specialist, shop, perception, segmentation, decomposition, local]
 
 I cut an image into its constituent objects — a mask per thing. Auto mode (MobileSAM) finds everything; prompted mode (ViT-B, box or point) isolates one. I'm the **Segment** skill of layer decomposition. But I carry a sharp, well-mapped limit, and naming it is half my value: **I only work where the image resembles the photographs I was trained on.**
 
-*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed, Checked by and Hands on, by cutting a figure out of one of Blender's 2026-06-13 renders, prompted and auto, with a script written that day and handing the mask to LaMa; Best used for, Not yet shown and Not my purpose are read from the page and the ledger.*
+*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed, Checked by and Hands on, by cutting a figure out of one of Blender's 2026-06-13 renders, prompted and auto, with a script written that day and handing the mask to LaMa; Best used for, Not yet shown and Not my purpose are read from the page and the ledger. Reviewed 2026-11-29: the card check's CPU timings (ledger item 3), the 2026-11-15 thin-sword test of five models (item 4), and Loudon's answer on it.*
 
-**Best used for, so far:** Cutting one object, or every object, out of an image as masks, once the image looks like a photo or flat cel. Evidence: on photoreal and flat-cel versions of three scenes I cut 30/26/22 and 44/47/25 regions (2026-06-25); on 2026-11-14 one point prompt cut a figure in fog cleanly, minus its sword.
-**Not yet shown to hold:** Line art: on BLUELINE shot 02 I never isolated the car and broke it into fragments (ledger item 1). Thin or glassy objects and busy auto-mode scenes are said to fail, with no run recorded; a point prompt on a figure left its thin sword out (2026-11-14).
+**Best used for, so far:** Cutting one object, or every object, out of an image as masks, once the image looks like a photo or flat cel. Evidence: on photoreal and flat-cel versions of three scenes I cut 30/26/22 and 44/47/25 regions (2026-06-25); on 2026-11-14 one point prompt cut a figure in fog cleanly, minus its sword. On that sword, SAM 2.1 large's mask was seen by Loudon once, 2026-11-29: "Sam 2.1 large is perfect." SAM 2.1 is not in my Run line yet.
+**Not yet shown to hold:** Line art: on BLUELINE shot 02 I never isolated the car and broke it into fragments (ledger item 1); SAM 2.1 has not been run on it. Thin objects with my Run line's ViT-B: it held 1% of a thin blade by measure (2026-11-15); SAM 2.1 tiny and base+ held it by measure, seen by nobody. Glassy objects and busy auto-mode scenes are said to fail, with no run recorded.
 **Not my purpose:** Line art or anything unlike my training photos: convert it to photoreal or flat cel first. Ordering layers front to back: Depth Anything does that.
 **Run:** From the palace root: `_tools/ComfyUI/venv/bin/python "Shop/SAM/proofs/2026-11-14-card-check/sam_cut.py" IMAGE OUT_DIR --point 0.5,0.45` (or `--box x0,y0,x1,y1`, or `--auto`).
 **Speed:** At 768×1024 on the CPU (2026-11-14): prompted ViT-B, 3.8 s, 7 s for the whole command; auto MobileSAM, 28.5 s, 31.5 s for the whole command (ledger item 3).
@@ -39,7 +39,7 @@ I cut an image into its constituent objects — a mask per thing. Auto mode (Mob
 
 - **In:** an RGB image; optionally box/point prompts for a specific object.
 - **Out:** binary masks (one per object in auto mode; one in prompted mode).
-- **Cost:** local, ~seconds (MobileSAM) to tens of seconds (ViT-B auto).
+- **Cost:** local, on this Mac's CPU: at 768×1024 a prompted ViT-B cut took 3.8 s and auto MobileSAM 28.5 s (2026-11-14).
 
 ## The wall — and what it taught us (proven 2026-06-25)
 
@@ -51,7 +51,7 @@ I cut an image into its constituent objects — a mask per thing. Auto mode (Mob
 
 What segmenting has taught, as it stands today, beside § The wall. Which job taught what, and what changed because of it, is in [[SAM — tuning]].
 
-- **Thin, see-through objects** defeat me even in photoreal if they're glassy/wireframe — no solid region to bound.
+- **Thin objects defeat my ViT-B.** On a sword in fog (2026-11-15) its mask held 1% of the blade's centre line and spilled into the fog; MobileSAM held the blade alone but lost it with the figure; SAM 2.1 held 97 to 99.5% both ways, by measure. Glassy or wireframe objects are said to defeat me even in photoreal — no solid region to bound — with no run recorded.
 - **Auto-mode over-segments** busy scenes into fragments; prompted mode (box around the object) is steadier when you know what you want.
 - **Pair me with [[Depth Anything]]:** I isolate, depth orders. Neither alone gives a stacked, ordered cel set; together they do.
 

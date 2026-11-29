@@ -46,14 +46,14 @@ I make real-time 3D for the browser. Interactive scenes, geometry that responds 
 
 I refuse jobs that are really 2D dressed up in perspective — route those to p5.js or D3.js, where the authoring is faster and the result honester. I refuse offline photoreal rendering — that's a Blender job, not mine; I am real-time or nothing. I refuse to ship a Piece that hasn't been checked on the GPU tier it claims to support — WebGL performance is a cliff, not a slope, and the cliff edge is device-specific.
 
-*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed, Checked by and Wears were run on the starter named in Run; Best used for, Not yet shown to hold, Not my purpose and Hands on were read from this page and my ledger, not run. A line that proves wrong is fixed here.*
+*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed, Checked by and Wears were run on the starter named in Run; Best used for, Not yet shown to hold, Not my purpose and Hands on were read from this page and my ledger, not run. Reviewed 2026-11-29: read ledger items 5 to 9 (the starter's token probe, and the 2026-11-15 probes of a lost context, a broken shader and r128 against r187) and Loudon's two answers on those proofs. A line that proves wrong is fixed here.*
 
-**Best used for, so far:** A 3D scene in the browser you can orbit, where the geometry is the data. One Sketch so far, the Wavetable Scanner (2026-05-31): each wavetable frame a `BufferGeometry` line, and a cursor that runs the worklet's own blend math. My starter drew an orbitable line headless on 2026-11-14.
-**Not yet shown to hold:** R3F, the Study and Piece tiers, and any GPU or phone check are unrun. No job has met a lost WebGL context or a silent GLSL failure. The Waveguide interface is designed, not built.
+**Best used for, so far:** A 3D scene in the browser you can orbit, where the geometry is the data. One Sketch so far, the Wavetable Scanner (2026-05-31): each wavetable frame a `BufferGeometry` line, and a cursor that runs the worklet's own blend math. A broken shader caught from three's own diagnostics and shown in a box that names the line: seen by Loudon once, 2026-11-29, "yes, it is working well." One scene carried from r128 to r187 with four light settings: seen by Loudon once, 2026-11-29, "they look the same after the box is ticked."
+**Not yet shown to hold:** R3F, the Study and Piece tiers, and any GPU or phone check are unrun. A lost context and a broken shader were met only on a forced probe in headless Chromium (2026-11-15), never on a job or a phone backgrounding a tab; the restored frame was measured, not judged by eye. r187's WebGPURenderer is recorded only on its WebGL 2 fallback, and the shelf is still r128. The Waveguide interface is designed, not built.
 **Not my purpose:** Flat work dressed in perspective goes to p5.js or D3.js. Offline photoreal rendering is Blender's job. I won't ship a Piece unchecked on the GPU tier it claims.
 **Run:** Copy `Shop/Three.js/proofs/2026-11-14-card-check/Three.js — proof — starter.html` (three r128 and its OrbitControls from the shelf at the same version, one line rewritten each frame with `needsUpdate`) and bind the line to your state. Check it from the palace root: `node --experimental-vm-modules Shop/Maker/web-smoke.mjs <file>` (parses), then `node _ops/rich-face/conform.mjs <file> --browser` (runs it).
 **Speed:** Measured 2026-11-14 on the Mac: web-smoke 0.1 s, conform --browser 2.4 s for the starter at two widths. Making a piece is estimated only: Sketch 1 to 3 h, Study half a day to two days.
-**Checked by:** conform --browser checks a clean load and a reported height. Headless Chromium draws WebGL, so `window.__scene.step(t)` and a screenshot show the frame (2026-11-14). Only an eye on the target GPU judges frame rate and whether the geometry reads.
+**Checked by:** conform --browser checks a clean load and a reported height. Headless Chromium draws WebGL, so `window.__scene.step(t)` and a screenshot show the frame (2026-11-14). Headless also forced a lost context and read three's shader diagnostics, comparing frames by pixel (2026-11-15). Only an eye on the target GPU judges frame rate and whether the geometry reads.
 **Wears:** Loudon Live Design System. The exemplar `Projects/Wavetable Scanner/wavetable_scanner.html` sets `skin-crt` on `<html>`, links `colors_and_type.css` and `controls.css`, and reads tokens through its own inline copy of `palaceTokens()`; the starter loads `palace-tokens.js`. No Drafting Table use yet.
 **Hands on:** I read the same state buffer an audio Specialist plays, so a Worklet or Tone.js scene stays in sync. I need the binding (what drives the geometry), a tier and an out_path.
 
@@ -84,7 +84,7 @@ The shop's spatial builder. Thinks in scene graphs, meshes, materials, and the r
 
 - WebGL performance is device-specific and falls off a cliff at the wrong vertex/draw-call count — a Piece must be checked on its target tier, not assumed from desktop
 - More boilerplate than p5.js for anything simple; the floor is higher
-- Custom GLSL is powerful and unforgiving — shader bugs are silent black screens, not stack traces
+- Custom GLSL is powerful and unforgiving — a shader bug is a missing mesh on screen, not a thrown error; the compiler's log is only in the console (seen on r128, 2026-11-15)
 - r128 (the claude.ai-artifact CDN version) is old: `CapsuleGeometry` and many later helpers are absent; build against the named version, not the docs' latest
 - R3F needs a bundler — it is not a single-file path; the Sketch tier is raw Three.js by necessity
 - Mobile WebGL contexts are lost on backgrounding and must be restored; touch-orbit needs explicit handling
@@ -149,15 +149,23 @@ What building scenes with Three.js has taught, as it stands today. Which job tau
 - **claude.ai artifacts ship r128; build against it, not the docs' latest.** `CapsuleGeometry` (r142+) and many later helpers don't exist there; use Cylinder, Sphere or custom geometry.
 - **Load `three.min.js` and `OrbitControls.js` at the same version,** or `new THREE.OrbitControls(...)` throws "is not a constructor". The working single-file pair: `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js` + `https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js`. Not `examples/jsm/controls/OrbitControls.js`: that is the module path, and it expects an importmap the single-file Sketch doesn't have.
 
+**Moving past r128**
+- **r187 lights an r128 scene at less than half the brightness.** Colour management is on by default from r152 and legacy lights off from r155, so the same knot measured mean luma 33 against r128's 71 of 255. Four settings brought it within 0.4: `ColorManagement.enabled = false`, `outputColorSpace = LinearSRGBColorSpace`, light intensities times pi, and `decay = 0`. Loudon saw the three panes match with them once (2026-11-29).
+- **There is no classic single-file script after r160.** The classic `OrbitControls` in `examples/js` ends at r147 and `build/three.min.js` at r160 (migration guide, read 2026-11-15). Past that, three loads as ES modules through an import map, with an `integrity` hash per file; Chromium enforced the hash on a file imported in turn.
+- **The checks misread a module piece.** `web-smoke.mjs` reads a `<script type="importmap">` as classic JavaScript and fails it. `conform.mjs` takes a bare `import ... from 'three'` for a missing file beside the piece; writing in each `import` the full URL the map names clears it (2026-11-15). Those are the Maker's and rich-face's tools; a Three.js piece meets them first.
+
+**Tokens**
+- **THREE.Color drops the alpha of an `rgba()` colour, so a translucent token draws opaque.** Graphite's `borderSoft` is `rgba(255,255,255,0.06)`; handed to `GridHelper`, the grid drew pure white in a headless screenshot of the starter (2026-11-14). Hand three solid tokens, such as `border` or `fg4`.
+
 **Geometry**
 - **After writing into a position array in place, set `geometry.attributes.position.needsUpdate = true`.** Without it the GPU never re-uploads the buffer and nothing errors: everything moves except the thing you just changed.
 
 **Lines**
 - **`LineBasicMaterial.linewidth` draws 1px on most platforms, whatever you declare.** Carry contrast with colour at Sketch tier. Where a foreground line must be thick, use `LineMaterial` + `LineGeometry` + `Line2` from `examples/jsm/lines/` (needs a bundler, so Study or Piece), or render it as an extruded ribbon.
 
-**Anticipated, not yet met on a job**
-- **A backgrounded tab loses its WebGL context.** A long-lived interface handles `webglcontextlost` and `webglcontextrestored`.
-- **A GLSL compile failure is a black screen with no thrown error.** On a blank scene with a custom `ShaderMaterial`, read `gl.getShaderInfoLog` first.
+**Lost contexts and broken shaders — met on a forced probe in headless Chromium, 2026-11-15, not yet on a job or a phone**
+- **r128 brings back a lost context's textures, geometry and shaders by itself, but not its clear colour.** Restored, the background drew black (`[10,10,15]` before, `[0,0,0]` after). Setting `renderer.setClearColor(...)` again in a `webglcontextrestored` handler matched the frame before to the pixel. A phone backgrounding a tab is still unseen; a long-lived interface handles `webglcontextlost` and `webglcontextrestored`.
+- **A GLSL failure is quiet on the screen, not in the console.** A misspelt uniform made the mesh vanish and threw nothing; three logged `THREE.WebGLProgram: shader error` with the compiler's log. After `renderer.compile(scene, camera)`, `renderer.properties.get(material).currentProgram.diagnostics` holds `runnable` and the log. The compiler's line number minus three's prefix lines (one more for `#version` on WebGL 2) is the line in the piece's own source, so a page can name it and draw the mesh plainly broken instead of missing.
 
 ## Recipes
 
@@ -167,7 +175,7 @@ What building scenes with Three.js has taught, as it stands today. Which job tau
 
 ## Test Suite
 
-Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — to be defined at `Shop/Three.js/tests/test-plan.md` from `Shop/Maker/_TEMPLATE/test-plan.md`; the first job (Wavetable Scanner, 2026-05-31) ran without one, and none is written yet. Note for that plan: Determinism here is *not* byte-identical (float GPU rasterization varies) — the reproducibility artifact is the scene-construction code + a fixed camera/seed, and the Style Probe's aesthetic half is eye-judged. Last run **2026-11-14** — the card's starter (`proofs/2026-11-14-card-check/Three.js — proof — starter.html`): web-smoke 1 ok, 0 fail, and `node _ops/rich-face/conform.mjs <starter> --browser` clean at 760 and 1130 px; `window.__scene.step(t)` and a screenshot showed the line and grid in headless Chromium's WebGL. The first job, 2026-05-31, was checked by its maker, not by a harness; the Shop harness has no Three.js smoke.
+Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — defined at `Shop/Three.js/tests/test-plan.md` from `Shop/Maker/_TEMPLATE/test-plan.md`, written 2026-11-15; the first job (Wavetable Scanner, 2026-05-31) ran without one. Note for that plan: Determinism here is *not* byte-identical (float GPU rasterization varies) — the reproducibility artifact is the scene-construction code + a fixed camera/seed, and the Style Probe's aesthetic half is eye-judged. Last run **2026-11-14** — the card's starter (`proofs/2026-11-14-card-check/Three.js — proof — starter.html`): web-smoke 1 ok, 0 fail, and `node _ops/rich-face/conform.mjs <starter> --browser` clean at 760 and 1130 px; `window.__scene.step(t)` and a screenshot showed the line and grid in headless Chromium's WebGL. Since then, **2026-11-15**: two probes checked headless by their own `check.mjs` — a lost context and a broken shader on r128 (13 of 13 rules pass), and r128 against r187 (7 of 7). The first job, 2026-05-31, was checked by its maker, not by a harness; the Shop harness has no Three.js smoke.
 
 ## Open Questions
 

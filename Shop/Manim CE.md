@@ -38,16 +38,16 @@ I animate mathematics. Equations, geometric constructions, transforms, oscillato
 
 I refuse to render UI mockups, kitchen-sink illustrations, or anything where the math is decoration rather than subject — those route to Remotion, ComfyUI, or hand-coded SVG. I will refuse rather than do them poorly.
 
-*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed, Checked by and Wears were tried on a 3.5 s scene with one MathTex; Best used for, Not yet shown, Not my purpose and Hands on were checked against this page and my ledger, not tried.*
+*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed, Checked by and Wears were tried on a 3.5 s scene with one MathTex; Best used for, Not yet shown, Not my purpose and Hands on were checked against this page and my ledger, not tried. 2026-11-29: reviewed against my ledger's items 12–16, the 2026-11-17 bench note and Loudon's answers on the beats clip, the 4K60 clip and the LaTeX-against-Typst still.*
 
-**Best used for, so far:** Math that has to move — phasors, sine traces, oscillators coupling, with typeset labels. So far on the Mac: the two-phasor scene at Sketch, Study and Piece (2026-05-30), sync-arriving at 720p30 under Kokoro narration (2026-05-26), and a 3.5 s card check with a MathTex (2026-11-14).
-**Not yet shown to hold:** manim-voiceover was never used; narration was muxed instead (item 7). 4K and 60 fps were never rendered; every Piece so far is 1080p30. Untested: 3D scenes, Transform artifacts, Whisper drift past 3 minutes. I do not install in a no-sudo Linux sandbox; there, Matplotlib stands in.
+**Best used for, so far:** Math that has to move — phasors, sine traces, oscillators coupling, with typeset labels. So far on the Mac: the two-phasor scene at Sketch, Study and Piece (2026-05-30), sync-arriving at 720p30 under Kokoro narration (2026-05-26), and a 3.5 s card check with a MathTex (2026-11-14). The 17 s beats clip at 1080p30, cued from Kokoro's own word timings (2026-11-15), was heard and seen by Loudon once, 2026-11-25: "it works well as it is."
+**Not yet shown to hold:** manim-voiceover ran once, on a 2026-11-17 bench film with a Kokoro speech service, judged by nobody; its Whisper sync was never used. 4K60 was rendered once (2026-11-15); Loudon, 2026-11-29: "1080p is fine." — read as 4K60 not being worth ten times the render, with whether it looks better left unanswered. Untested: 3D scenes, Transform artifacts, Whisper drift past 3 minutes, Typst carrying a whole clip. I do not install in a no-sudo Linux sandbox; there, Matplotlib stands in.
 **Not my purpose:** UI mockups, kitchen-sink illustration, or work where the math is decoration. Those route to Remotion, ComfyUI or hand-coded SVG. I refuse rather than do them poorly.
-**Run:** cd "Shop/Manim CE/proofs/2026-11-14-card-check" && ../../../Maker/tex-env.sh manim -ql card-check.py CardCheck (tex-env.sh is needed only when a scene has MathTex or Tex; -qm for Study, -qh for 1080p)
-**Speed:** 2026-11-14, -ql, 3.5 s scene with one MathTex: 1.2-1.3 s with its TeX cache, 8.5-14.5 s from a clean media folder (machine under load). 2026-05-30, 10 s scene: Sketch 5.4 s, Study 11.2 s, Piece 15.9 s warm and 75-90 s on a first-ever Piece.
+**Run:** cd "Shop/Manim CE/proofs/2026-11-14-card-check" && ../../../Maker/tex-env.sh manim -ql card-check.py CardCheck (tex-env.sh is needed only when a scene has MathTex or Tex; -qm for 720p30 Study; -qh is 1080p at 60 fps, so add --frame_rate 30 for 1080p30)
+**Speed:** 2026-11-14, -ql, 3.5 s scene with one MathTex: 1.2-1.3 s with its TeX cache, 8.5-14.5 s from a clean media folder (machine under load). 2026-05-30, 10 s scene: Sketch 5.4 s, Study 11.2 s, Piece 15.9 s warm and 75-90 s on a first-ever Piece. 2026-11-15, 17 s beats clip, TeX warm, load near 100: 21 s at 1080p30, 217 s at 4K60.
 **Checked by:** A script checks the file, resolution, frame rate, frame count and byte identity on a rerun. Only an eye judges annotation collisions and typesetting; render a frame at the busiest moment for that.
 **Wears:** Loudon Live Design System, Graphite skin: the 2026-05-30 Study and Piece and the 2026-11-14 card check take its hex tokens as named constants. The Piece names the locked type stack; Pango falls back where a face is not installed.
-**Hands on:** I hand on a silent MP4 with its .py source beside it; ffmpeg muxes narration. I need a scene class and a tier, and for sync, the narration WAV and its Whisper JSON.
+**Hands on:** I hand on a silent MP4 with its .py source beside it; ffmpeg muxes narration. I need a scene class and a tier, and for sync, the narration WAV and its word timings: Kokoro's own when Kokoro made the voice (2026-11-15), a Whisper JSON otherwise.
 
 ## Voice
 
@@ -95,15 +95,15 @@ Times are measured on the Mac, not estimated; where a tier has never been render
 - Sacrifices: typography quality (LaTeX renders coarsely at low resolution), frame rate smoothness
 
 ### Study *(default)*
-- Parameters: `-qm` (720p, 30 fps) or `-qh` (1080p, 30 fps); narration muxed after with [[ffmpeg]] (see § Gotchas, Narration)
+- Parameters: `-qm` (720p, 30 fps) or `-qh --frame_rate 30` (1080p, 30 fps; bare `-qh` renders 60 fps); narration muxed after with [[ffmpeg]] (see § Gotchas, Narration)
 - Time: 11.2 s for the 10 s two-phasor scene at 1080p30; about 50 s for the 36.5 s sync-arriving scene at 720p30 — roughly 1–1.5 s of render per second of video on this Mac
 - Output: 720p or 1080p MP4, 30 fps
 - Use when: most working drafts, internal Loudon Live previews, embedded media in palace project entries (e.g., Floquet build manifest items)
 - Sacrifices: print/published resolution; minor antialiasing artifacts on thin strokes
 
 ### Piece
-- Parameters: full LaTeX, the locked type stack, a frame checked at the busiest moment, a review pass with the Maker for colour and timing. Rendered so far only at `-qh` 1080p30; `-qk` (4K) and 60 fps are unrendered
-- Time: 15.9 s warm for the 10 s two-phasor Piece at 1080p30, 75–90 s on a host's first-ever Piece while TeX generates its fonts (2026-05-30). 4K has no measured time
+- Parameters: full LaTeX, the locked type stack, a frame checked at the busiest moment, a review pass with the Maker for colour and timing. Rendered as a Piece so far only at 1080p30 (`-qh`, with `config.frame_rate = 30` in the source). `-qk` (4K60) was rendered once, on the beats clip, not as a Piece (2026-11-15); seen by Loudon, 2026-11-29: "1080p is fine."
+- Time: 15.9 s warm for the 10 s two-phasor Piece at 1080p30, 75–90 s on a host's first-ever Piece while TeX generates its fonts (2026-05-30). 4K60: 217 s for the 17 s beats clip, TeX warm, against 21 s at 1080p30 (2026-11-15, load near 100, so upper bounds)
 - Output: MP4, mastered to spec
 - Use when: published Loudon Live videos, demo reel, work that goes out under the Loudon Live name
 - Sacrifices: render time and disk space; iteration cost goes up with each annotation reworked
@@ -200,11 +200,15 @@ What rendering with Manim has taught, as it stands today. Which job taught each,
 - **Use Georgia (`font="Georgia"`) for large titles and Manim's default font below font_size ≈ 22.** The default Pango font gaps letters (`iv`, `ri`) above size 36; Georgia at small sizes drops the spaces between words.
 - **`MathTex`, `Tex` and `DecimalNumber` shell out to `latex`.** With no TeX installed the crash is a `FileNotFoundError: 'latex'` deep in `subprocess`, not at the mobject. For a live number, use `always_redraw(lambda: Text(f"K = {value:.2f}"))`; install TeX only when on-screen math needs real typesetting.
 - **Run on-screen LaTeX through `Shop/Maker/tex-env.sh`** — `Shop/Maker/tex-env.sh manim -ql scene.py Scene`. Homebrew's standalone `dvisvgm` can't find TeX Live's PostScript headers, even with full TeX Live, so bare, a `MathTex` render dies at `convert_to_svg` with *"Your installation does not support converting .dvi files to SVG"* (the advice to update `dvisvgm` misleads). The shim's `TEXPSHEADERS` bridge fixes it; `TEXMFCNF` does not. Same cause as [[LaTeX]]'s SVG path. The PDF path is unaffected.
+- **Manim 0.21 and later can set math with Typst, no TeX at all.** Tried once, 2026-11-15, on 0.22.1 beside the pinned 0.20.1, which has no Typst: `MathTypst` set the beats equations cold in 3.0 s with TeX off PATH, against 57.8 s for `MathTex` through the bridge. Seen by Loudon, 2026-11-29: "the LaTeX ones seem more natural in their presentation, but both are acceptable." The changelog's 2.2× faster Cairo did not show on that scene (medians 5.2 s and 4.9 s), and the two versions' renders differ in bytes.
 
 **Narration**
 - **When the narration WAV and Whisper timings already exist, render silent and mux.** Skip `manim-voiceover`: render at the narration's exact length (`self.wait(DURATION)`), let the Whisper JSON drive timing in the source, then `ffmpeg -i silent.mp4 -i narration.wav -c:v copy -c:a aac -shortest out.mp4`. Drift measured 25 ms at 36 s.
+- **When Kokoro made the voice, its own word timings can cue the drawing; no Whisper pass.** `KPipeline` results carry `.tokens` with `start_ts`/`end_ts`; keep them and cue each animation from them, and a new sentence re-times the drawing. On the 2026-11-15 beats clip the voice started at 1.51 s, against a planned 1.2 s lead plus Kokoro's 0.313 s lead-in.
+- **`Scene.add_sound` is silently dropped after any animation served from the cache.** Noted once by a bench maker, 2026-11-17: `renderer.skip_animations` stays True, and a cached rerun advances the scene clock by asked time, not frames. For narrated scenes that call `add_sound`, that maker rendered with `--disable_caching` and reset `skip_animations` before the call.
 
 **Tier budgets and layout**
+- **`-qh` renders 1080p at 60 fps, not 30.** Bare `-qh` gave 1920×1080 at 60/1 on the 2026-11-15 beats clip; the 2026-05-30 Study and Piece read 30 only because their sources set `config.frame_rate = 30`. For 1080p30, pass `--frame_rate 30` or set it in the source.
 - **Quote Piece cost honestly on a fresh host.** On this Mac: Sketch ~5 s, Study ~11 s, Piece ~16 s warm for the 10 s two-phasor scene; a cold first Piece spends 60–80 s generating Metafont fonts. The gap between tiers is the LaTeX pipeline and annotation rework, not pixel count.
 - **Before promoting Study to Piece, render a frame at the busiest moment** and check every annotation's placement. On a dark, tight layout, collisions show only in the rendered frame; frame extraction is part of the Piece self-check.
 
@@ -241,7 +245,7 @@ Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism 
 
 The Determinism test for Manim is the strongest of any specialist's: same `.py` + same Manim version → byte-identical output. The test confirms this and flags any divergence as a build-environment issue rather than a tool problem.
 
-Last run: **2026-11-14** — card check, `-ql`, a 3.5 s scene with one `MathTex` through the TeX bridge: 1.2–1.3 s warm, 8.5–14.5 s from a clean `media/` folder (`Shop/Manim CE/proofs/2026-11-14-card-check/`). **2026-05-30** — Smoke pass (12 KB MP4 at 480p15 in 1.45 s); **Determinism pass — byte-identical SHA256 `3715c0c5…` across two runs of the same trivial scene** (strong-determinism claim confirmed). Capability Probe covers all five claims (ValueTracker, always_redraw factories, MathTex+LaTeX, manim-voiceover, eased FadeIns) via Phase A + Kuramoto Round 1 artifacts. Tier costs in § Gotchas and [[Manim CE — tuning]] item 9 (Sketch 5.4 s · Study 11.2 s · Piece 15.9 s warm). **2026-06-09 — MathTex+LaTeX re-confirmed** on full TeX Live 2026 via the `TEXPSHEADERS` bridge (see Gotchas); the as-is render fails, the bridged render renders.
+Last run: **2026-11-15** — the beats clip at 1080p30 and 4K60, and 0.20.1 against 0.22.1 (`Shop/Manim CE/proofs/2026-11-15-*/`). **2026-11-14** — card check, `-ql`, a 3.5 s scene with one `MathTex` through the TeX bridge: 1.2–1.3 s warm, 8.5–14.5 s from a clean `media/` folder (`Shop/Manim CE/proofs/2026-11-14-card-check/`). **2026-05-30** — Smoke pass (12 KB MP4 at 480p15 in 1.45 s); **Determinism pass — byte-identical SHA256 `3715c0c5…` across two runs of the same trivial scene** (strong-determinism claim confirmed). Capability Probe covers all five claims (ValueTracker, always_redraw factories, MathTex+LaTeX, manim-voiceover, eased FadeIns) via Phase A + Kuramoto Round 1 artifacts. Tier costs in § Gotchas and [[Manim CE — tuning]] item 9 (Sketch 5.4 s · Study 11.2 s · Piece 15.9 s warm). **2026-06-09 — MathTex+LaTeX re-confirmed** on full TeX Live 2026 via the `TEXPSHEADERS` bridge (see Gotchas); the as-is render fails, the bridged render renders.
 
 ## Open Questions
 
