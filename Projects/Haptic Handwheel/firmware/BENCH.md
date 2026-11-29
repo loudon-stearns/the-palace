@@ -30,8 +30,15 @@ sweep of other inductances). See `bench/selftest.txt` and `bench/selftest.png`.
 Arduino Nano ESP32 (an ESP32-S3; the core already on this laptop) against
 SimpleFOC **2.3.3**. SimpleFOC 2.3.4 and 2.4.0 refuse to build on that core:
 they need arduino-esp32 3.x. So either pin SimpleFOC to 2.3.3, or update the
-ESP32 core to 3.x first. Not yet compiled for the classic ESP32-DevKitC in the
-parts order (its core isn't installed), and never run on a board.
+ESP32 core to 3.x first. Not yet compiled for the classic ESP32-DevKitC, and
+never run on a board. On 2026-11-29 I tried to install Espressif's core
+(esp32:esp32 2.0.17, which suits SimpleFOC 2.3.3) into a scratch folder, and
+it stopped with "no space left on device": the laptop's disk had about 1.4 GB
+free, and the core's toolchains want more than that. I deleted what I had
+downloaded. So before box day, free a few GB, then in the Arduino IDE add
+Espressif's board URL, install "esp32 by Espressif" 2.0.17, and pick "ESP32
+Dev Module". The board you use is one of your two ESP32s: read its metal can
+(order/PARTS.md § From your shelf) to know which branch of `pins.h` it takes.
 
 **Pins** (2026-10-20) live in `handwheel/pins.h`, one set per board. The first
 compile wrote GPIO 25/26/27/14 for every board; on the Nano ESP32, which numbers

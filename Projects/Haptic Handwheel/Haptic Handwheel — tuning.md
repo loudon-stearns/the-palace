@@ -49,4 +49,14 @@ What Haptic Handwheel's steward cycles taught the page, and the changes to the h
 
 ## From Loudon — 2026-11-07
 
-- from Loudon · 2026-11-07 · "I have a handful of arduinos and a beagle bone, I think i have 2 esp32s yes a bench supply , I don't have a 3D printer, but I have a wide range of carpentry and metal working tools and I am very comfortable making things. I don't have a lathe or bridgeport." · owed
+- from Loudon · 2026-11-07 · "I have a handful of arduinos and a beagle bone, I think i have 2 esp32s yes a bench supply , I don't have a 3D printer, but I have a wide range of carpentry and metal working tools and I am very comfortable making things. I don't have a lathe or bridgeport." · paid in cycle 12
+
+## From cycle 12 — 2026-11-29
+
+6. Check the free disk before installing a toolchain: this laptop had 1.4 GB free, and the ESP32 core install ran out of room partway through. *(offered by the steward, cycle 12)*
+7. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · canon change owed *(proposed by the steward, cycle 12)*
+   Why: the shop decides the first body, and the three-weight cap turns one of the page's open questions into something a hand can test.
+   Path: `Projects/Haptic Handwheel.md`
+   > The first caps are made in Loudon's shop, with no printer or lathe: hole-saw plugs trued on the motor itself. A 3 mm aluminium or 1/2" walnut plug matches the cap the simulation was tuned on. A maple plug with eight holes for steel pins plays at three weights, so the lean toward a light cap whose weight the motor fakes can be tested against real weight in the same hand.
+
+- run · 2026-11-29 · cycle 12 · taught item 6, proposed item 7 for canon

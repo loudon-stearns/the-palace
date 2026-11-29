@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Georgia, serif">
+<rect width="1100" height="720" fill="#f4efe6"/>
+<text x="40" y="46" font-size="22" fill="#2b2620">Haptic Handwheel — first body, made in Loudon's shop</text>
+<text x="40" y="70" font-size="13" fill="#8a7f72" font-style="italic">no printer, no lathe · hole saw, drill press, file, hand tools · drawn 2026-11-29, nothing built</text>
+<text x="60" y="120" font-size="15" fill="#2b2620">1 · the stack, in section</text>
+<rect x="100" y="150" width="240" height="26" fill="#d9c8a9" stroke="#2b2620"/>
+<rect x="120" y="150" width="20" height="26" fill="#6f6a66" stroke="#2b2620"/>
+<rect x="300" y="150" width="20" height="26" fill="#6f6a66" stroke="#2b2620"/>
+<text x="360" y="168" font-size="13" fill="#2b2620">cap: 1/2" maple plug, Ø80, steel pins in through-holes</text>
+<rect x="158" y="176" width="124" height="44" fill="#9aa3a8" stroke="#2b2620"/>
+<rect x="212" y="176" width="16" height="70" fill="#f4efe6" stroke="#2b2620" stroke-dasharray="3 2"/>
+<text x="360" y="202" font-size="13" fill="#2b2620">GM5208-12, Ø63; top bolts into the cap (measure the pattern)</text>
+<text x="360" y="220" font-size="13" fill="#8a7f72">hollow shaft: the cap needs a Ø12 relief, nothing more</text>
+<rect x="178" y="220" width="84" height="10" fill="#5d8a5a" stroke="#2b2620"/>
+<text x="400" y="248" font-size="13" fill="#2b2620">AS5048A board under the motor — keep steel and wires away from it</text>
+<rect x="60" y="230" width="320" height="70" fill="#c9a77c" stroke="#2b2620"/>
+<rect x="170" y="230" width="100" height="30" fill="#f4efe6" stroke="#2b2620" stroke-dasharray="4 3"/>
+<rect x="210" y="260" width="20" height="40" fill="#f4efe6" stroke="#2b2620" stroke-dasharray="4 3"/>
+<text x="400" y="270" font-size="13" fill="#2b2620">mount: hardwood block ~ 150 × 100 × 45, clamped to the bench</text>
+<text x="400" y="288" font-size="13" fill="#8a7f72">Ø50 forstner pocket 15 deep for the encoder, a Ø16 hole down for its lead</text>
+<path d="M50 300 h340" stroke="#2b2620" stroke-width="3"/>
+<text x="60" y="320" font-size="12" fill="#8a7f72">bench top · two C-clamps · the base must not move when the knob pushes back</text>
+<text x="60" y="362" font-size="15" fill="#2b2620">2 · the cap, from above (1.5 × scale)</text>
+<circle cx="210" cy="505" r="120" fill="#d9c8a9" stroke="#2b2620" stroke-width="1.5"/>
+<circle cx="210" cy="505" r="9" fill="#f4efe6" stroke="#2b2620"/>
+<circle cx="258.0" cy="505.0" r="7.1" fill="#6f6a66" stroke="#2b2620"/>
+<circle cx="243.9" cy="538.9" r="7.1" fill="#f4efe6" stroke="#2b2620"/>
+<circle cx="210.0" cy="553.0" r="7.1" fill="#6f6a66" stroke="#2b2620"/>
+<circle cx="176.1" cy="538.9" r="7.1" fill="#f4efe6" stroke="#2b2620"/>
+<circle cx="162.0" cy="505.0" r="7.1" fill="#6f6a66" stroke="#2b2620"/>
+<circle cx="176.1" cy="471.1" r="7.1" fill="#f4efe6" stroke="#2b2620"/>
+<circle cx="210.0" cy="457.0" r="7.1" fill="#6f6a66" stroke="#2b2620"/>
+<circle cx="243.9" cy="471.1" r="7.1" fill="#f4efe6" stroke="#2b2620"/>
+<path d="M90 643 h240" stroke="#8a7f72"/>
+<text x="210" y="659" font-size="12" fill="#8a7f72" text-anchor="middle">Ø80 · hole-saw plug, trued on the motor</text>
+<text x="346" y="465" font-size="12" fill="#2b2620">eight 3/8" through-holes at r 32</text>
+<text x="346" y="481" font-size="12" fill="#2b2620">fill 0, 4 (shown) or 8 with</text>
+<text x="346" y="497" font-size="12" fill="#2b2620">3/8" × 1/2" steel dowel pins</text>
+<text x="346" y="521" font-size="12" fill="#b5651d">one cap, three weights:</text>
+<text x="346" y="537" font-size="12" fill="#b5651d">real mass against mass</text>
+<text x="346" y="553" font-size="12" fill="#b5651d">the motor pretends</text>
+<text x="540" y="362" font-size="15" fill="#2b2620">3 · what each cap does to the feels the lab tuned</text>
+<text x="540" y="392" font-size="12" fill="#8a7f72">cap</text>
+<text x="830" y="392" font-size="12" fill="#8a7f72">g</text>
+<text x="870" y="392" font-size="12" fill="#8a7f72">weight</text>
+<text x="935" y="392" font-size="12" fill="#8a7f72">struck Hz</text>
+<text x="1005" y="392" font-size="12" fill="#8a7f72">delay room</text>
+<text x="540" y="416" font-size="12" fill="#8a7f72">the feel lab's cap (printed)</text>
+<text x="830" y="416" font-size="12" fill="#8a7f72">40</text>
+<text x="870" y="416" font-size="12" fill="#8a7f72">×1.00</text>
+<text x="935" y="416" font-size="12" fill="#8a7f72">5.9</text>
+<text x="1005" y="416" font-size="12" fill="#8a7f72">×1.00</text>
+<text x="540" y="440" font-size="12" fill="#2b2620">3 mm aluminium plate, 80 mm plug</text>
+<text x="830" y="440" font-size="12" fill="#2b2620">41</text>
+<text x="870" y="440" font-size="12" fill="#2b2620">×1.01</text>
+<text x="935" y="440" font-size="12" fill="#2b2620">5.9</text>
+<text x="1005" y="440" font-size="12" fill="#2b2620">×1.00</text>
+<text x="540" y="464" font-size="12" fill="#2b2620">1/2" black walnut, 80 mm plug</text>
+<text x="830" y="464" font-size="12" fill="#2b2620">41</text>
+<text x="870" y="464" font-size="12" fill="#2b2620">×1.01</text>
+<text x="935" y="464" font-size="12" fill="#2b2620">5.9</text>
+<text x="1005" y="464" font-size="12" fill="#2b2620">×1.01</text>
+<text x="540" y="488" font-size="12" fill="#2b2620">1/2" hard maple, 80 mm plug</text>
+<text x="830" y="488" font-size="12" fill="#2b2620">45</text>
+<text x="870" y="488" font-size="12" fill="#2b2620">×1.06</text>
+<text x="935" y="488" font-size="12" fill="#2b2620">5.7</text>
+<text x="1005" y="488" font-size="12" fill="#2b2620">×1.03</text>
+<text x="540" y="512" font-size="12" fill="#2b2620">1/4" aluminium plate, 80 mm plug</text>
+<text x="830" y="512" font-size="12" fill="#2b2620">86</text>
+<text x="870" y="512" font-size="12" fill="#2b2620">×1.60</text>
+<text x="935" y="512" font-size="12" fill="#2b2620">4.7</text>
+<text x="1005" y="512" font-size="12" fill="#2b2620">×1.26</text>
+<text x="540" y="536" font-size="12" fill="#b5651d">1/2" maple plug + 4 steel pins</text>
+<text x="830" y="536" font-size="12" fill="#b5651d">71</text>
+<text x="870" y="536" font-size="12" fill="#b5651d">×1.49</text>
+<text x="935" y="536" font-size="12" fill="#b5651d">4.8</text>
+<text x="1005" y="536" font-size="12" fill="#b5651d">×1.22</text>
+<text x="540" y="560" font-size="12" fill="#2b2620">1/2" maple plug + 8 steel pins</text>
+<text x="830" y="560" font-size="12" fill="#2b2620">97</text>
+<text x="870" y="560" font-size="12" fill="#2b2620">×1.92</text>
+<text x="935" y="560" font-size="12" fill="#2b2620">4.3</text>
+<text x="1005" y="560" font-size="12" fill="#2b2620">×1.39</text>
+<text x="540" y="598" font-size="11" fill="#8a7f72" font-style="italic">weight = cap + rotor against the lab's; rotor inertia is a guess until box day.</text>
+<text x="540" y="614" font-size="11" fill="#8a7f72" font-style="italic">delay room: how much slower a cable a stiff feel survives, ≈ √weight.</text>
+</svg>

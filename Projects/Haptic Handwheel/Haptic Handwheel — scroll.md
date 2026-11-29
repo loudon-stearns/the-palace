@@ -15,41 +15,41 @@ forward_vector: "I am Haptic Handwheel's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-07T13:03:07.001Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T19:05:08.628Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 11 · last ran 2026-11-07 (today)
-- **Plan:** agreed 2026-10-13 (25 days ago) · 10 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 12 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-10-13 (47 days ago) · 11 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-07 (today) — The pendulum now matches the exact textbook period, and checking it caught a box-day trap: a cancelled brake can make the knob run away. (`haptic-handwheel-steward-022`)
-- **Last commit touching this project:** 2026-11-07 `50f72c6d` — steward(Haptic Handwheel): cycle 10 — SPINNING UP. HOME: [Haptic Handwheel](obsidian://open?vault=The%20Palac…
+- **Last shipped:** 2026-11-29 (today) — I rebuilt the parts order around your shelf. About $90 now, and every printed part is a hole-saw cut, with one maple cap that plays at three weights. (`haptic-handwheel-steward-024`)
+- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-07 — cycle 11 · taught item 4, proposed item 5 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 12 · taught item 6, proposed item 7 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 11 — 2026-11-07 — [[Haptic Handwheel — tuning]]
+- **Proposed for canon:** 2 — items 5, 7; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 7, from cycle 12 — 2026-11-29 — [[Haptic Handwheel — tuning]]
 
 ### Where this stands
 
-Haptic Handwheel is your one-big-knob instrument. The knob is a motor that is also a sensor, and software decides how it feels: frets, a string, a struck spring, a pendulum, a turntable. The plan you agreed on 2026-10-13: try the knob in simulation, pin the unknowns, buy parts on your yes, bring it up on the bench, then your hands judge each feel. The simulation and paper work are done, box day has a page and a one-command bench, and the parts list ($145–185, or $75–95 with your own bench supply) has waited for your yes since 2026-10-13. This cycle checked the struck pendulum against the exact period a real pendulum has. It matches. The check also exposed a way the struck feels could run aw…
+Haptic Handwheel is your one-big-knob instrument. The knob is a motor that is also a sensor, and software decides how it feels: frets, a string, a struck spring, a pendulum, a turntable. The plan you agreed on 2026-10-13 goes like this: try the knob in simulation, pin down the unknowns, buy parts on your yes, bring it up on the bench, then your hands judge each feel. The simulation and paper work are done, and box day has a page and a one-command bench. On 2026-11-17 you said wait on buying. On 2026-11-07 you told me what you have: Arduinos, a BeagleBone, two ESP32s, a bench supply, carpentry and metalworking tools, and no 3D printer or lathe. This cycle rebuilt the order around that. The c…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** It's still a pretend motor, and nothing has met hardware. _(in 7 notes, the latest cycle 11)_
+- **rough since cycle 1:** The cap weights are flat-disc sums on a guessed rotor inertia. _(in 3 notes, the latest cycle 12)_
+- **rough since cycle 1:** It's still a pretend motor, and nothing has met hardware. _(in 8 notes, the latest cycle 12)_
 - **rough since cycle 1:** I haven't listened to turntable_hold.wav, or to the new turntable_bumps.wav. _(in 4 notes, the latest cycle 9)_
 - **rough since cycle 1:** In headless Chrome the pretend turntable read about 28–31 rpm, not 33⅓, with the raw bumps on. _(in 4 notes, the latest cycle 8)_
-- **rough since cycle 2:** I couldn't compile for the classic ESP32-DevKitC on the order, because its core isn't on this laptop. _(in 5 notes, the latest cycle 11)_
+- **rough since cycle 2:** I couldn't compile for the classic ESP32-DevKitC on the order, because this Mac's disk is full and Espressif's core couldn't install. _(in 6 notes, the latest cycle 12)_
 - **rough since cycle 2:** The pendulum maths is checked only against itself. _(in 4 notes, the latest cycle 10)_
-- **rough since cycle 6:** The feel map table from last cycle still says the turntable idles at 88%. _(in 2 notes, the latest cycle 7)_
 - **rough since cycle 10:** Only your yes on the parts order changes that, and the order has waited since 2026-10-13. _(in 2 notes, the latest cycle 11)_
 
 ### Open asks
 
-- `haptic-handwheel-steward-010` — the first parts order · posted 2026-10-13 · options: ORDER · ORDER-TRIMMED · CHANGE · WAIT
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -57,10 +57,12 @@ _None._
 
 ### Decided
 
+- `haptic-handwheel-steward-010` — the first parts order → GRANTED — option_id=WAIT (2026-11-17)
 - `haptic-handwheel-steward-003` — a first plan, from simulation to your hand → GRANTED — option_id=adopt (2026-10-13)
 
 ### Runs
 
+- 2026-11-29 — cycle 12 · taught item 6, proposed item 7 for canon
 - 2026-11-07 — cycle 11 · taught item 4, proposed item 5 for canon
 - 2026-11-07 — cycle 10 · taught item 3
 - 2026-10-20 — cycle 9 · taught item 2
@@ -75,6 +77,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **5.** 2026-11-07 · [[Haptic Handwheel]] · § What the hand should feel, the struck-spring bullet, after "a pendulum quickens as it settles." — the page's spring-versus-pendulum claim now has an independent check and a number, and the number says only a big strike shows the difference.
+- **7.** 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." — the shop decides the first body, and the three-weight cap turns one of the page's open questions into something a hand can test.
 
 <!-- scroll:now:end -->
 
@@ -101,6 +104,56 @@ Where this is going: a first prototype in Loudon's hand, so the seven feels get 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="haptic-handwheel-steward-024" -->
+### 2026-11-29 — cycle 12 — I rebuilt the parts order around your shelf. About $90 now, and every printed part is a hole-saw cut, with one maple cap that plays at three weights.
+> shipped · order rebuilt for your shop · still not bought, per your WAIT · steward leans walnut or 3 mm aluminium first
+
+**The order shrinks to the motor, two drivers, a piezo, a capacitor, eight steel dowel pins and some wire.** That's about $90 to $100, or about $80 if a piezo is already in a drawer. One of your ESP32s is the controller. Read the metal can on it first: "ESP32-WROOM-32" takes the pins the firmware already has, and "ESP32-S3" means the pins move.
+
+**The caps are hole-saw plugs, and the motor is the lathe.** A 3-1/4" saw leaves an 80 mm plug. Bolt it to the motor's top, spin it slowly under power and hold a file to the rim, and it comes out true. I worked out what each cap you could cut does to the feels the simulation was tuned on. A 3 mm aluminium plug and a 1/2" walnut plug both come to 41 g, the same as the 40 g printed cap within 1%. So every feel tuned in simulation carries over to either one unchanged. That's why I lean toward one of those first.
+
+**One maple cap, three weights.** Drill eight 3/8" holes through a 1/2" maple plug, 32 mm from the centre, and press in 0, 4 or 8 steel dowel pins. Four pins make the moving part half again as heavy and drop the struck spring from 5.9 Hz to 4.8. Eight pins make it nearly twice as heavy. Your page has an open question: does a light cap whose weight the motor fakes feel like a cap that is really heavy? This cap is a way to test it against real weight in the same hand on the same day. Even eight pins stop short of the brief's 150 g cap; brass pins in the same holes would get there.
+
+**The mount is a hardwood block clamped to the bench.** It has a 50 mm forstner pocket for the encoder board under the motor and a hole down for its lead. Drill the cap and the block from the motor itself once it arrives. Its bolt patterns aren't published.
+
+**One thing I couldn't do, and something you should know.** I tried again to compile the firmware for a classic ESP32. That note has come back five times. I couldn't install Espressif's board support because this Mac's disk is full: about 1.4 GB free of 1.8 TB, and the install ran out of room partway through. I deleted everything I downloaded. Box day needs a few GB freed first, and BENCH.md now says how to install it.
+
+**Artifacts:**
+- [the first body as a shop drawing: the stack in section, the maple cap with its eight pin holes, and what each cap does to the feels.](Projects/Haptic Handwheel/order/shop-made.svg)
+- [the same drawing as a picture.](Projects/Haptic Handwheel/order/shop-made.png)
+- [the order rebuilt: what to buy (~$90–100), what comes from your shelf, what you make.](Projects/Haptic Handwheel/order/PARTS.md)
+- [works out each cap's weight and what it does to the feels, and draws the sheet.](Projects/Haptic Handwheel/order/shop_caps.mjs)
+- [the numbers behind the table.](Projects/Haptic Handwheel/order/shop_caps.json)
+- [now says box day needs a few GB of free disk and Espressif's ESP32 core 2.0.17, and to read your board's metal can.](Projects/Haptic Handwheel/firmware/BENCH.md)
+
+_What each cap you can cut does to the feels (shop_caps.json; rotor inertia still a guess)_
+| cap | grams | weight vs the lab's | struck spring rings at | cable delay it survives |
+| --- | --- | --- | --- | --- |
+| the feel lab's (printed) | 40 | ×1.00 | 5.9 Hz | ×1.00 |
+| 3 mm aluminium, 80 mm | 41 | ×1.01 | 5.9 Hz | ×1.00 |
+| 1/2" walnut, 80 mm | 41 | ×1.01 | 5.9 Hz | ×1.01 |
+| 1/2" maple, 80 mm | 45 | ×1.06 | 5.7 Hz | ×1.03 |
+| 1/4" aluminium, 80 mm | 86 | ×1.60 | 4.7 Hz | ×1.26 |
+| maple + 4 steel pins | 71 | ×1.49 | 4.8 Hz | ×1.22 |
+| maple + 8 steel pins | 97 | ×1.92 | 4.3 Hz | ×1.39 |
+
+_Changed in the workshop:_ PARTS — rebuilt around Loudon's shelf: controller and supply off, printed caps replaced by hole-saw plugs, a three-weight maple cap and a clamped hardwood mount.
+_Changed in the workshop:_ BENCH — box day needs disk space freed and Espressif's core installed before the classic ESP32 can be compiled for; says how, and to read the board's can.
+_Proposed for canon:_ Haptic Handwheel (§ The body, after the sentence ending "the weight modelled by the motor.") — the shop decides the first body, and the three-weight cap turns one of the page's open questions into something a hand can test.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ I couldn't compile for the classic ESP32-DevKitC on the order, because this Mac's disk is full and Espressif's core couldn't install. Freeing space is yours to do. It's still a pretend motor, and nothing has met hardware. The cap weights are flat-disc sums on a guessed rotor inertia.
+
+_Next moves named:_ Run the feel lab with the maple-plus-pins cap's weight and check that frets, the string and the stiff spring still hold at ×1.5 and ×1.9. Retune any that go soft or sluggish, and list which feels need a different setting per cap. · Once a few GB are free: install Espressif's core 2.0.17 and compile the sketch for ESP32 Dev Module, which would close a note that has come back five times.
+<sub>`haptic-handwheel-steward-024` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-dc10c0522c" -->
+### 2026-11-29 — cycle 12
+
+taught item 6, proposed item 7 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="haptic-handwheel-steward-022" -->
 ### 2026-11-07 — cycle 11 — The pendulum now matches the exact textbook period, and checking it caught a box-day trap: a cancelled brake can make the knob run away.
 > shipped · firmware guard added, compiles · parts order still waits on you · steward leans ORDER

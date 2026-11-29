@@ -4,24 +4,89 @@ Everything needed to put the bench tests and the first feels in a hand. It
 replaces the starter brief's list where the simulation argued with it. Prices
 were read on 2026-10-13; the ones marked *search* came from search summaries,
 not the shop page. Nothing here has been ordered, and the order waits on your
-yes.
+yes (you said WAIT on 2026-11-17; it still waits).
 
-## The order
+**Rebuilt around your shelf** (2026-11-29). You told me on 2026-11-07 that you
+have a handful of Arduinos, a BeagleBone, two ESP32s, a bench supply, a wide
+range of carpentry and metalworking tools, and no 3D printer, lathe or
+Bridgeport. So the controller and the supply come off the order, and every
+printed part becomes something cut in your shop: see
+[`shop-made.svg`](shop-made.svg) and [`shop_caps.mjs`](shop_caps.mjs).
+
+## What to buy
 
 | # | Part | Pick | Price | Why this one |
 |---|---|---|---|---|
 | 1 | Motor + encoder | [iFlight GM5208-12 with AS5048A](https://shop.iflight.com/ipower-motor-gm5208-12-brushless-gimbal-motor-with-as5048a-encoder-pro248) | $61.99, in stock (read on page) | Unchanged from the brief. 15.2 Ω across two leads, 456–504 rpm no-load at 20 V, 209 g, Ø63 mm, hollow shaft 15 mm outside / 12 mm inside. |
 | 2 | Driver ×2 | [SimpleFOC Mini v1 (DRV8313)](https://www.tindie.com/products/adz1122/simplefocminiv10-bldc-driver-drv8313-module/) | ~$8.80 each, *search* | **Changed from the brief's SimpleFOCShield.** The motor's own brake only exists when the driver sets volts and doesn't measure current. The Mini v1 does exactly that, costs a third as much, and the second one is a spare for the first wiring mistake. 8–35 V, about 2.5 A. |
-| 3 | Controller | [ESP32-DevKitC-32E](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32E/12091810) | ~$10, *search* | **Changed from the brief's STM32 Nucleo.** The firmware is already written for a classic ESP32 and its pins. The ESP32-S3-DevKitC-1 ($15, *search*) would also work, with a native USB port, but every pin in the sketch would move. **Check the drawer first:** this laptop has the Arduino Nano ESP32 core installed, and the sketch compiles for that board (2026-10-13). If you own one, it can stand in, with the pins moved. |
-| 4 | Bench supply | any 0–30 V / 0–5 A supply with a current knob (several on Amazon) | ~$40–70, *not read* | **The volts matter more than the brief said** — see below. Start every new firmware at 12 V with the current knob at 0.5 A. |
-| 5 | Contact mic | a piezo pickup with a ¼″ jack | ~$9–15, *search* | Taped to the cap, into your interface. It is the only real test of whether you can feel a G: at 196 Hz the cap moves about 2 µm, which the encoder can't see. |
-| 6 | Capacitor | 470 µF, 35 V electrolytic, across the driver's power input | ~$1 | When your hand spins the motor it becomes a generator and pushes current back. A bench supply can't swallow it; the capacitor can. |
-| 7 | Caps (printed) | a light cap (~40 g, 80 mm) and a disc of known mass; later a 150 g cap with pockets for steel | a few dollars of filament | The light cap is what the simulation favours; the disc is what the inertia test needs, and since 2026-11-07 its inertia is measured by hanging it from two threads (`firmware/bench/disc_inertia.py`), so any solid print will do. **Measure the motor's top bolt pattern before printing** — the shop page doesn't give it. |
-| 8 | Mount + wiring | a hardwood or aluminium block clamped to the desk; dupont jumpers (the motor uses 2.5 mm dupont); a short encoder lead | ~$10 | The base must not move when the knob pushes back. Keep the encoder lead short and away from the motor wires; encoder noise is this motor's known weak spot. |
-| 9 | Multimeter | the one you have | — | For the first bench test: ohms across each pair of motor leads. |
+| 3 | Contact mic | a piezo pickup with a ¼″ jack (skip it if one is already in a drawer) | ~$9–15, *search* | Taped to the cap, into your interface. It is the only real test of whether you can feel a G: at 196 Hz the cap moves about 2 µm, which the encoder can't see. |
+| 4 | Capacitor | 470 µF, 35 V electrolytic, across the driver's power input | ~$1 | When your hand spins the motor it becomes a generator and pushes current back. A bench supply can't swallow it; the capacitor can. |
+| 5 | Steel dowel pins | eight 3/8″ × 1/2″ | ~$5 for a pack | The weights for the maple cap below: press them in or punch them out, and the same cap plays at three weights. |
+| 6 | Wiring | dupont jumpers (the motor uses 2.5 mm dupont); a short encoder lead | ~$5 | Keep the encoder lead short and away from the motor wires; encoder noise is this motor's known weak spot. |
 
-**About $145–185 with two drivers and the supply, or about $75–95 if you
-already have a bench supply.** The brief guessed $170–230.
+**About $90–100, or about $80 with a piezo you already own.** The October
+list was $145–185 with a supply, or $75–95 without one. The controller and
+the printed caps have now come off it too, and the dowel pins have gone on.
+
+## From your shelf
+
+| Part | What you have | What it needs |
+|---|---|---|
+| Controller | one of your two ESP32s | **Read the metal can on the board first.** "ESP32-WROOM-32" or "-WROVER" is a classic ESP32 and takes the DevKitC pins in `firmware/handwheel/pins.h` as written (GPIO 25/26/27/14, chip-select 5). "ESP32-S3" means the pins move, as they did for the Nano ESP32. Either way, this laptop has to install Espressif's ESP32 core before it can compile for the board, and that needs a few GB of free disk (see the note in [BENCH.md](../firmware/BENCH.md)). |
+| Bench supply | yours | start every new firmware at 12 V with the current knob at 0.5 A; see the volts section below for when to go up. |
+| Multimeter | yours | For the first bench test: ohms across each pair of motor leads. |
+| The Arduinos and the BeagleBone | yours | Not needed for the first build. A BeagleBone's two PRUs could run a feel loop of their own one day; that is a later question, not this order's. |
+
+## Made in your shop (no printer, no lathe)
+
+Drawn in [`shop-made.svg`](shop-made.svg). Each part is a hole-saw cut, a drill
+press, a file and a clamp.
+
+- **The light cap: a 3 mm aluminium plug, or a 1/2″ walnut one, 80 mm.**
+  A 3-1/4″ hole saw leaves a plug of about 80 mm. Bolt it to the motor's top,
+  spin the motor slowly under power and hold a file to the rim, and the motor
+  turns the cap true: the motor is the lathe. From `shop_caps.mjs`, either
+  plug weighs 41 g and carries the same inertia as the 40 g printed cap the
+  feel lab was tuned on, within 1 %. **So every feel tuned in simulation
+  carries to it unchanged.** Maple of the same size is 45 g and 6 % heavier.
+- **The weighted cap: the 1/2″ maple plug with eight 3/8″ through-holes at
+  32 mm from the centre**, holding 0, 4 or 8 steel dowel pins. Four pins make
+  it 71 g and half again as heavy as the lab's cap; eight make it 97 g and
+  nearly twice as heavy. The brief's 150 g cap, as a plain 80 mm disc, would
+  be 2.4 times the lab's, so even eight pins stop short of it; 1/4″ brass
+  plugs in the same holes would reach it, if the steel ones leave you wanting
+  more. One cap, three weights: the first real test of the
+  page's open question, whether a light cap with weight modelled by the motor
+  feels like a cap that is really heavy.
+- **The inertia disc for the bench is the light cap itself.** Since 2026-11-07
+  the bench measures a disc by hanging it from two threads and timing its
+  twists (`firmware/bench/disc_inertia.py`), so the cut plug serves; nothing
+  rests on its shape.
+- **The mount: a hardwood block, about 150 × 100 × 45 mm, clamped to the bench
+  with two C-clamps.** A Ø50 forstner pocket 15 mm deep takes the encoder board
+  under the motor, and a Ø16 hole down takes its lead. The base must not move
+  when the knob pushes back.
+- **Measure the motor's two bolt patterns when it arrives**, top and bottom;
+  the shop page doesn't give them. Drill the cap and the block from the motor,
+  not from a drawing. The cap needs a Ø12 relief over the hollow shaft and
+  nothing more.
+
+What the cap does to the feels (`shop_caps.json`; the rotor's own inertia is
+still the lab's guess of 3×10⁻⁵ kg·m², so these numbers will move on box day):
+
+| cap | grams | weight against the lab's | struck spring rings at | a stiff feel survives a cable this much slower |
+|---|---|---|---|---|
+| the feel lab's (printed) | 40 | ×1.00 | 5.9 Hz | ×1.00 |
+| 3 mm aluminium, 80 mm | 41 | ×1.01 | 5.9 Hz | ×1.00 |
+| 1/2″ walnut, 80 mm | 41 | ×1.01 | 5.9 Hz | ×1.01 |
+| 1/2″ maple, 80 mm | 45 | ×1.06 | 5.7 Hz | ×1.03 |
+| 1/4″ aluminium, 80 mm | 86 | ×1.60 | 4.7 Hz | ×1.26 |
+| maple + 4 pins | 71 | ×1.49 | 4.8 Hz | ×1.22 |
+| maple + 8 pins | 97 | ×1.92 | 4.3 Hz | ×1.39 |
+
+A heavier cap rings lower and survives a slower cable, and it takes a harder
+hand to flick. Steel pins sit above the motor, away from the encoder's magnet
+underneath; aluminium, wood and brass don't disturb it at all.
 
 ## Why 24 volts, not 12
 
