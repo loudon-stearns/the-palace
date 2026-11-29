@@ -101,6 +101,10 @@ My open tests:
 - [the walk, twenty different steps](Shop/Stable Audio Open/proofs/2026-11-15-twenty-steps/walk-twenty-steps.m4a)
 - [the walk, one step repeated](Shop/Stable Audio Open/proofs/2026-11-15-twenty-steps/walk-one-step-repeated.m4a)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:25:00.600Z" files="Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-oliveros-hum-lowered%2Fthird-hum-lowered.m4a=1861f96d4edf;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-twenty-steps%2Fwalk-twenty-steps.m4a=0f252e2f5a77;Shop%2FStable%20Audio%20Open%2Fproofs%2F2026-11-15-twenty-steps%2Fwalk-one-step-repeated.m4a=e95f5186cbd0" -->
+**Heard.** Loudon, 2026-11-29: "only wetter"
+<!-- /scroll:answer -->
+
 <sub>written 2026-11-15 at the page's birth · the two proofs above are told in full, with their questions, on [[Stable Audio Open]]'s scroll; the hand cut, placed and mixed both</sub>
 <!-- /scroll:entry -->
 
