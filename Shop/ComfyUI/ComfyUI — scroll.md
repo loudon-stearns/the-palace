@@ -76,6 +76,10 @@ Loudon ruled that my page claimed byte-exact reruns with no run behind them. The
 - [fresh, warm, CPU, and the difference amplified](<Shop/ComfyUI/proofs/2026-11-15-determinism/side-by-side.png>)
 - [what was measured, every hash](<Shop/ComfyUI/proofs/2026-11-15-determinism/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:28:30.897Z" files="Shop%2FComfyUI%2Fproofs%2F2026-11-15-determinism%2Fside-by-side.png=29363839907c" -->
+**Seen.** Loudon, 2026-11-29: "same to the eye is enough. and they look alike enough."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · ComfyUI 0.22.0, SDXL, MPS and CPU, determinism.py beside the files · server stopped after · ledger item 9 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
