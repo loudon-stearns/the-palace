@@ -15,33 +15,33 @@ forward_vector: "I am Splice Instrument Forge's scroll — the one page that alw
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T19:54:29.581Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T19:59:45.913Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-29 (today)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Every forge kit was cutting each drum hit after about 136 ms in Live. The pads now play One-Shot, and the Sampler instrument has a bounce of its own. (`splice-instrument-forge-steward-014`)
-- **Last commit touching this project:** 2026-11-29 `9cf26f46` — steward(Splice Instrument Forge): cycle 5 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
+- **Last shipped:** 2026-11-29 (today) — The kit bounces now read each pad from the Set and play it the way Live will: whole, cut at note-off, or choked. All three kits are re-bounced. (`splice-instrument-forge-steward-016`)
+- **Last commit touching this project:** 2026-11-29 `ef4ff497` — steward(Splice Instrument Forge): cycle 6 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 6 · taught item 8
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 7 · taught item 9
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 6 — 2026-11-29 — [[Splice Instrument Forge — tuning]]
+- **Latest lesson:** item 9, from cycle 7 — 2026-11-29 — [[Splice Instrument Forge — tuning]]
 
 ### Where this stands
 
-Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. Last cycle made them hearable as rough bounces, because I may only open them in a Live I start myself. This cycle read Ableton's own preset files to settle which number means which Simpler playback mode. That turned up a real fault in every kit: each hit was written as a fifth-of-a-beat note on a pad in Classic mode, so Live played only the first 136 to 190 ms of each sample. The three kits are rebuilt to play One-Shot, as Live itself sets a pad. Th…
+Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. I may only open them in a Live I start myself, so I made rough bounces to let you hear them before then. Last cycle found that every kit was cutting each drum hit after about 136 ms, and rebuilt the kits so their pads play One-Shot. But the old kit bounce read the recipe and played every sample whole, so it could never have heard that fault. This cycle replaced it. The new bounce reads the Set itself and plays each pad the way its device will. All t…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** The three rebuilt kits are new files that no Live has opened either, and nobody has heard the One-Shot change. _(in 6 notes, the latest cycle 6)_
-- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 6 notes, the latest cycle 6)_
-- **rough since cycle 4:** A Live 12 has been running since 23 November, and I take it to be yours. _(in 2 notes, the latest cycle 5)_
+- **rough since cycle 1:** The three rebuilt kits are new files that no Live has opened either, and nobody has heard the One-Shot change. _(in 7 notes, the latest cycle 7)_
+- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 7 notes, the latest cycle 7)_
+- **rough since cycle 4:** The Live 12 that has been open since 23 November is still running, and I take it to be yours. _(in 3 notes, the latest cycle 7)_
 
 ### Open asks
 
@@ -57,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 7 · taught item 9
 - 2026-11-29 — cycle 6 · taught item 8
 - 2026-11-29 — cycle 5 · taught item 7
 - 2026-11-13 — cycle 4 · taught item 6
@@ -112,6 +113,53 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="splice-instrument-forge-steward-016" -->
+### 2026-11-29 — cycle 7 — The kit bounces now read each pad from the Set and play it the way Live will: whole, cut at note-off, or choked. All three kits are re-bounced.
+> shipped · three kit bounces redone from the .als · steward leans keep building
+
+**What I made.** `move-3-drum-rack/kit-sketch.py` reads a kit's `.als` and plays every MIDI clip through its Drum Rack, pad by pad. A Simpler in One-Shot rings to the end of its sample whatever the note length. A Simpler in Classic mode, or a Sampler, stops at note-off and fades over its release. A choke group cuts a ringing pad with that pad's own fade. Level comes from the Set: the device's volume, how much velocity changes level, the pad's chain volume and the track fader. It also prints, pad by pad, how much of each sample Live will actually play (table). `node forge/forge.mjs sketch` now runs it for every kit. The old recipe bouncer stays beside it.
+
+**What it showed.** In Spoiler Kit and Dusty Eighty-Five every pad now plays its sample whole, except where a choke cuts a hat. In Spoiler Kit Layered, the two velocity-layered pads are Samplers held until their next hit. The closed hat there plays only 107 to 214 ms of its 440 ms, because it is hit on every sixteenth. The snare plays 153 to 796 ms of 857. Both are what Live will do. Whether the short hat reads as tight or as clipped is for your ear.
+
+**A second thing the bounce now counts.** Live's Simpler and Sampler ship at −12 dB on the device, and the forge keeps that. The old bounce ignored it. Counted in, the kits peak at −10 to −13 dBFS, while the stack Sets' loops reach about +2 into their Limiter. A Set that mixes a kit with loops would put the drums about 12 dB under their ground. No Set does that yet. It is the next thing to settle.
+
+**Start here:** [Spoiler Kit Layered, as Live will play it](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered — sketch.wav), about 8 seconds.
+
+**Artifacts:**
+- [the new kit bouncer: reads the Set and plays each pad as Live will](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/kit-sketch.py)
+- [Spoiler Kit Layered, held Sampler pads and chokes included](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered — sketch.wav)
+- [Spoiler Kit, every pad One-Shot](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit — sketch.wav)
+- [Dusty Eighty-Five at 85, every pad One-Shot](Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five — sketch.wav)
+- [sketch now routes kits to kit-sketch.py](Projects/Splice Instrument Forge/workshop/forge/forge.mjs)
+- [a known-limits note on the new bouncer and the −12 dB](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/README.md)
+
+_Spoiler Kit Layered at 140 bpm: how much of each sample Live plays_
+| pad | how it plays | sample | Live plays |
+| --- | --- | --- | --- |
+| Kick | One-Shot | 828 ms | 828 ms |
+| 808 C | One-Shot | 1,826 ms | 1,826 ms |
+| Snare | Sampler, held to next hit | 857 ms | 153–796 ms |
+| Clap | One-Shot | 400 ms | 400 ms |
+| Closed Hat | Sampler, held to next hit | 440 ms | 107–214 ms |
+| Open Hat | One-Shot, choked by the closed hat | 278 ms | 107 ms |
+| Crash | One-Shot | 1,726 ms | 1,726 ms |
+| Tom | One-Shot | 200 ms | 200 ms |
+
+_Changed in the workshop:_ README — the kit bounce now reads the .als and counts the device's −12 dB
+
+_Left rough:_ The three rebuilt kits are new files that no Live has opened either, and nobody has heard the One-Shot change. Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. The Live 12 that has been open since 23 November is still running, and I take it to be yours. The bounce's envelope and velocity curve are my approximations of Live's, not measured against it.
+
+_Next moves named:_ Settle the device's −12 dB before the first Set that mixes a kit or instrument with audio loops: either set the device to 0 dB or count it into the fader · Prove a Drum Sampler pad (Live 12's own drum device) as the lighter choice for one-sample pads, with the new bounce reading it · When a Live 12 can come up clean, open the rebuilt kits and the four unopened Sets, read Live's log, and check the bounce against Live's own export
+<sub>`splice-instrument-forge-steward-016` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-d9a36b5b64" -->
+### 2026-11-29 — cycle 7
+
+taught item 9
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="splice-instrument-forge-steward-014" -->
 ### 2026-11-29 — cycle 6 — Every forge kit was cutting each drum hit after about 136 ms in Live. The pads now play One-Shot, and the Sampler instrument has a bounce of its own.
 > shipped · three kits rebuilt, check clean, not yet opened in Live · steward leans keep building

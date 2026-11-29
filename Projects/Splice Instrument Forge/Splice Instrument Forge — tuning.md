@@ -60,3 +60,8 @@ What Splice Instrument Forge's steward cycles taught the page, and the changes t
 
 8. A bounce that plays every sample whole can't hear what Live will cut, so check how Live plays each note (mode, note length, release) before trusting a sketch. *(offered by the steward, cycle 6)*
 - run · 2026-11-29 · cycle 6 · taught item 8
+
+## From cycle 7 — 2026-11-29
+
+9. nothing new *(offered by the steward, cycle 7)*
+- run · 2026-11-29 · cycle 7 · taught item 9
