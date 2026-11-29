@@ -379,3 +379,5 @@ What each morning taught the practice. Each item names what the morning showed a
 131. **Bearing on item 107: from a page opened as a file, an AudioWorklet module loads from a data: URL but not from a Blob URL.** In headless Chromium the Blob URL gave an AbortError and the data: URL loaded. The live loop then ran as a worklet in Chrome. The rough was still not heard in the pane before the hello, so 107 stays owed.
 132. **The sit crossed many days and held a full deposit mid-sit.** Dealt 11-16, closed 11-29. D-2026-11-19-TUNEPARTIALS ran under the Deposit's own rite and landed (`f08b2573`). The four face sections at proposal and the five open offers were not reached, and they stay at proposal. Nothing forced.
 - run · 2026-11-16 · v1.11 · Dispersion Table, keep · taught items 130–132
+
+- from Loudon · 2026-11-29 · "in the daily pages, we can absolutely remove the discussions that were archived, the important results from there are already in the palace." — and, asked whether to delete the archived conversations: "No, keep archived" · paid in v1.13: § The close, letting a finished morning go
