@@ -1,0 +1,262 @@
+{
+ "note": "flat discs + point-mass pins; rotor J bracketed, not measured; JND 0.28 from search summaries",
+ "bell_parts_sum": {
+  "grams": 89,
+  "J": 0.000069
+ },
+ "JND": 0.28,
+ "rows": [
+  {
+   "rotor": "the lab's guess",
+   "Jrotor": 0.00003,
+   "caps": [
+    {
+     "cap": "the lab's 40 g printed cap",
+     "grams": 40,
+     "total_vs_bare_rotor": 2.07,
+     "struck_hz": 5.9
+    },
+    {
+     "cap": "3 mm aluminium, 80 mm",
+     "grams": 41,
+     "total_vs_bare_rotor": 2.09,
+     "struck_hz": 5.9
+    },
+    {
+     "cap": "maple 80 mm, no pins",
+     "grams": 45,
+     "total_vs_bare_rotor": 2.2,
+     "struck_hz": 5.7
+    },
+    {
+     "cap": "maple 80 mm + 4 pins at 32 mm",
+     "grams": 71,
+     "total_vs_bare_rotor": 3.08,
+     "struck_hz": 4.8
+    },
+    {
+     "cap": "maple 80 mm + 8 pins at 32 mm",
+     "grams": 97,
+     "total_vs_bare_rotor": 3.97,
+     "struck_hz": 4.3
+    },
+    {
+     "cap": "maple 98 mm, no pins",
+     "grams": 68,
+     "total_vs_bare_rotor": 3.7,
+     "struck_hz": 4.4
+    },
+    {
+     "cap": "maple 98 mm + 4 pins at 42 mm",
+     "grams": 93,
+     "total_vs_bare_rotor": 5.22,
+     "struck_hz": 3.7
+    },
+    {
+     "cap": "maple 98 mm + 8 pins at 42 mm",
+     "grams": 119,
+     "total_vs_bare_rotor": 6.74,
+     "struck_hz": 3.3
+    }
+   ],
+   "steps_80mm": [
+    40,
+    29
+   ],
+   "steps_98mm": [
+    41,
+    29
+   ],
+   "jump_80mm_0_to_8": 80
+  },
+  {
+   "rotor": "shape bracket, low",
+   "Jrotor": 0.000031,
+   "caps": [
+    {
+     "cap": "the lab's 40 g printed cap",
+     "grams": 40,
+     "total_vs_bare_rotor": 2.03,
+     "struck_hz": 5.8
+    },
+    {
+     "cap": "3 mm aluminium, 80 mm",
+     "grams": 41,
+     "total_vs_bare_rotor": 2.05,
+     "struck_hz": 5.8
+    },
+    {
+     "cap": "maple 80 mm, no pins",
+     "grams": 45,
+     "total_vs_bare_rotor": 2.16,
+     "struck_hz": 5.7
+    },
+    {
+     "cap": "maple 80 mm + 4 pins at 32 mm",
+     "grams": 71,
+     "total_vs_bare_rotor": 3.02,
+     "struck_hz": 4.8
+    },
+    {
+     "cap": "maple 80 mm + 8 pins at 32 mm",
+     "grams": 97,
+     "total_vs_bare_rotor": 3.87,
+     "struck_hz": 4.2
+    },
+    {
+     "cap": "maple 98 mm, no pins",
+     "grams": 68,
+     "total_vs_bare_rotor": 3.62,
+     "struck_hz": 4.4
+    },
+    {
+     "cap": "maple 98 mm + 4 pins at 42 mm",
+     "grams": 93,
+     "total_vs_bare_rotor": 5.09,
+     "struck_hz": 3.7
+    },
+    {
+     "cap": "maple 98 mm + 8 pins at 42 mm",
+     "grams": 119,
+     "total_vs_bare_rotor": 6.56,
+     "struck_hz": 3.3
+    }
+   ],
+   "steps_80mm": [
+    40,
+    28
+   ],
+   "steps_98mm": [
+    41,
+    29
+   ],
+   "jump_80mm_0_to_8": 79
+  },
+  {
+   "rotor": "parts sum",
+   "Jrotor": 0.000069,
+   "caps": [
+    {
+     "cap": "the lab's 40 g printed cap",
+     "grams": 40,
+     "total_vs_bare_rotor": 1.46,
+     "struck_hz": 4.6
+    },
+    {
+     "cap": "3 mm aluminium, 80 mm",
+     "grams": 41,
+     "total_vs_bare_rotor": 1.47,
+     "struck_hz": 4.6
+    },
+    {
+     "cap": "maple 80 mm, no pins",
+     "grams": 45,
+     "total_vs_bare_rotor": 1.52,
+     "struck_hz": 4.5
+    },
+    {
+     "cap": "maple 80 mm + 4 pins at 32 mm",
+     "grams": 71,
+     "total_vs_bare_rotor": 1.91,
+     "struck_hz": 4
+    },
+    {
+     "cap": "maple 80 mm + 8 pins at 32 mm",
+     "grams": 97,
+     "total_vs_bare_rotor": 2.29,
+     "struck_hz": 3.7
+    },
+    {
+     "cap": "maple 98 mm, no pins",
+     "grams": 68,
+     "total_vs_bare_rotor": 2.18,
+     "struck_hz": 3.8
+    },
+    {
+     "cap": "maple 98 mm + 4 pins at 42 mm",
+     "grams": 93,
+     "total_vs_bare_rotor": 2.84,
+     "struck_hz": 3.3
+    },
+    {
+     "cap": "maple 98 mm + 8 pins at 42 mm",
+     "grams": 119,
+     "total_vs_bare_rotor": 3.5,
+     "struck_hz": 3
+    }
+   ],
+   "steps_80mm": [
+    25,
+    20
+   ],
+   "steps_98mm": [
+    30,
+    23
+   ],
+   "jump_80mm_0_to_8": 50
+  },
+  {
+   "rotor": "shape bracket, high",
+   "Jrotor": 0.0000923,
+   "caps": [
+    {
+     "cap": "the lab's 40 g printed cap",
+     "grams": 40,
+     "total_vs_bare_rotor": 1.35,
+     "struck_hz": 4.2
+    },
+    {
+     "cap": "3 mm aluminium, 80 mm",
+     "grams": 41,
+     "total_vs_bare_rotor": 1.35,
+     "struck_hz": 4.2
+    },
+    {
+     "cap": "maple 80 mm, no pins",
+     "grams": 45,
+     "total_vs_bare_rotor": 1.39,
+     "struck_hz": 4.1
+    },
+    {
+     "cap": "maple 80 mm + 4 pins at 32 mm",
+     "grams": 71,
+     "total_vs_bare_rotor": 1.68,
+     "struck_hz": 3.7
+    },
+    {
+     "cap": "maple 80 mm + 8 pins at 32 mm",
+     "grams": 97,
+     "total_vs_bare_rotor": 1.96,
+     "struck_hz": 3.4
+    },
+    {
+     "cap": "maple 98 mm, no pins",
+     "grams": 68,
+     "total_vs_bare_rotor": 1.88,
+     "struck_hz": 3.5
+    },
+    {
+     "cap": "maple 98 mm + 4 pins at 42 mm",
+     "grams": 93,
+     "total_vs_bare_rotor": 2.37,
+     "struck_hz": 3.1
+    },
+    {
+     "cap": "maple 98 mm + 8 pins at 42 mm",
+     "grams": 119,
+     "total_vs_bare_rotor": 2.87,
+     "struck_hz": 2.9
+    }
+   ],
+   "steps_80mm": [
+    21,
+    17
+   ],
+   "steps_98mm": [
+    26,
+    21
+   ],
+   "jump_80mm_0_to_8": 41
+  }
+ ]
+}

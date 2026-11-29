@@ -54,9 +54,19 @@ What Haptic Handwheel's steward cycles taught the page, and the changes to the h
 ## From cycle 12 — 2026-11-29
 
 6. Check the free disk before installing a toolchain: this laptop had 1.4 GB free, and the ESP32 core install ran out of room partway through. *(offered by the steward, cycle 12)*
-7. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · canon change owed *(proposed by the steward, cycle 12)*
+7. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · superseded by item 9 *(proposed by the steward, cycle 12)*
    Why: the shop decides the first body, and the three-weight cap turns one of the page's open questions into something a hand can test.
    Path: `Projects/Haptic Handwheel.md`
    > The first caps are made in Loudon's shop, with no printer or lathe: hole-saw plugs trued on the motor itself. A 3 mm aluminium or 1/2" walnut plug matches the cap the simulation was tuned on. A maple plug with eight holes for steel pins plays at three weights, so the lean toward a light cap whose weight the motor fakes can be tested against real weight in the same hand.
 
 - run · 2026-11-29 · cycle 12 · taught item 6, proposed item 7 for canon
+
+## From cycle 13 — 2026-11-29
+
+8. Score any cap change against the whole moving part, the motor's bell included, and across the bell's band: a heavy bell can hide a step the cap seemed to make. *(offered by the steward, cycle 13)*
+9. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · canon change owed *(proposed by the steward, cycle 13)*
+   Why: the sweep says the middle weight may be under what touch can notice if the bell is as heavy as its parts add up to; the two-weight test holds across the whole band.
+   Path: `Projects/Haptic Handwheel.md`
+   > The first caps are made in Loudon's shop, with no printer or lathe: hole-saw plugs trued on the motor itself. A 3 mm aluminium or 1/2" walnut plug matches the cap the simulation was tuned on. A maple plug with eight holes for steel pins plays light or heavy, so the lean toward a light cap whose weight the motor fakes can be tested against real weight in the same hand. Bare against all eight pins is the jump to try first: the motor's own bell may be heavy enough that a middle weight can't be told from its neighbours.
+
+- run · 2026-11-29 · cycle 13 · taught item 8, proposed item 9 for canon

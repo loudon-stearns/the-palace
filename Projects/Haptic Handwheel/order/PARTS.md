@@ -58,6 +58,17 @@ press, a file and a clamp.
   more. One cap, three weights: the first real test of the
   page's open question, whether a light cap with weight modelled by the motor
   feels like a cap that is really heavy.
+  **But play it bare against all eight pins first** (2026-11-29,
+  [`cap_sweep.mjs`](cap_sweep.mjs), [`cap-sweep.png`](cap-sweep.png)). The
+  numbers above use the lab's light rotor. If the motor's bell is as heavy as
+  its parts add up to (about 89 g, 6.9×10⁻⁵ kg·m²), its own flywheel shrinks
+  every cap's share of the moving part: bare to four pins is then only 25 %
+  heavier and four to eight 20 %, both under the roughly 28 % touch needs
+  (a figure from search summaries, unchecked). Bare to eight in one jump is
+  50 %, and still 41 % at the heaviest rotor the shape allows. A bigger
+  98 mm plug (a 4″ saw) barely helps the middle step, so it isn't worth the
+  saw. The middle weight is worth trying only once box day has measured the
+  rotor and found it light.
 - **The inertia disc for the bench is the light cap itself.** Since 2026-11-07
   the bench measures a disc by hanging it from two threads and timing its
   twists (`firmware/bench/disc_inertia.py`), so the cut plug serves; nothing
