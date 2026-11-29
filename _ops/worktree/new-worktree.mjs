@@ -25,7 +25,10 @@
 //                   Closing Well guard — see Closing Well.md).
 //   --force-delete  discard the branch even if unmerged (`git branch -D`). Deliberate loss only.
 //   --dry-run       preview the teardown, change nothing: the links it would unlink, whether the
-//                   tree is clean, whether the branch is merged and what -d / -D would do with it.
+//                   tree is clean, what git ignores in the folder (it is deleted with the folder,
+//                   without a word), whether the branch is merged and what -d / -D would do with it.
+//   The real run names the same ignored paths before it removes. It does not stop for them:
+//   nearly every worktree holds some, so a flag to pass them would be typed by reflex.
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -115,6 +118,9 @@ if (flag("--remove")) {
   if (dryRun) { previewTeardown(borrowed); memNote(); console.log("  --dry-run: nothing changed.\n"); process.exit(0); }
 
   console.log(`\n  Removing worktree: ${dir}`);
+  const going = ignoredIn(borrowed);
+  if (going === null) console.log(`  ! could not list what git ignores here; whatever it is goes with the folder`);
+  else if (going.length) for (const l of ignoredLines(going, `  ! ${going.length} ignored path(s) go with the folder, which git removes without asking`)) console.log(l);
   let unlinked = 0;
   for (const p of borrowed) { try { fs.unlinkSync(p); unlinked++; console.log(`  ✓ unlinked ${path.relative(dir, p)}`); } catch { /* ignore */ } }
   console.log(`  ✓ ${unlinked} owner-pointing symlink(s) unlinked`);
@@ -132,6 +138,43 @@ if (flag("--remove")) {
   }
   memNote();
   process.exit(0);
+
+  // What git ignores in the worktree, less the borrowed links. `git worktree remove` deletes it
+  // without a word, and a clean tree says nothing about it: on 2026-11-29 a preview read "clean"
+  // over 53 Daily Page roughs that had no other copy. Read-only. `--directory` folds a fully
+  // ignored dir into one entry; each entry is sized with lstat, so a link is never followed.
+  // Largest first. null = the list could not be read.
+  function ignoredIn(links) {
+    let raw;
+    try {
+      raw = execFileSync("git", ["-C", dir, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "--no-empty-directory", "-z"],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024, env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } });
+    } catch { return null; }
+    const lent = new Set(links.map(p => path.resolve(p)));
+    const measure = (p) => {
+      if (lent.has(path.resolve(p))) return { files: 0, bytes: 0 };
+      let st; try { st = fs.lstatSync(p); } catch { return { files: 0, bytes: 0 }; }
+      if (!st.isDirectory()) return { files: 1, bytes: st.size };
+      const sum = { files: 0, bytes: 0 };
+      let entries; try { entries = fs.readdirSync(p); } catch { return sum; }
+      for (const e of entries) { const m = measure(path.join(p, e)); sum.files += m.files; sum.bytes += m.bytes; }
+      return sum;
+    };
+    const out = [];
+    for (const rel of raw.split("\0").filter(Boolean)) {
+      const m = measure(path.join(dir, rel.replace(/\/+$/, "")));
+      if (m.files) out.push({ path: rel, ...m });
+    }
+    return out.sort((a, b) => b.bytes - a.bytes || a.path.localeCompare(b.path));
+  }
+  function ignoredLines(list, lead) {
+    const size = (n) => n < 1024 ? `${n} B` : n < 1024 ** 2 ? `${(n / 1024).toFixed(1)} KB` : n < 1024 ** 3 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${(n / 1024 ** 3).toFixed(1)} GB`;
+    const files = list.reduce((s, x) => s + x.files, 0), bytes = list.reduce((s, x) => s + x.bytes, 0);
+    const out = [`${lead}: ${files} file(s), ${size(bytes)}`];
+    for (const x of list.slice(0, 15)) out.push(`      ↳ ${size(x.bytes)} in ${x.files} file(s)  ${x.path}`);
+    if (list.length > 15) out.push(`      ↳ … and ${list.length - 15} more`);
+    return out;
+  }
 
   // The teardown preview. Read-only git throughout (GIT_OPTIONAL_LOCKS=0, so even `status`
   // leaves the index alone). Each answer mirrors the check the real step makes.
@@ -164,13 +207,19 @@ if (flag("--remove")) {
         if (xy[0] === "R" || xy[0] === "C") i++; // a rename's next record is its old path
         if (!gone.has(p)) dirty.push(`${xy} ${p}`);
       }
-      if (!dirty.length) console.log(`  tree:      clean — \`git worktree remove\` would go ahead`);
+      if (!dirty.length) console.log(`  tree:      clean of tracked and untracked changes — \`git worktree remove\` would go ahead`);
       else {
         console.log(`  tree:      NOT clean — ${dirty.length} changed or untracked path(s); \`git worktree remove\` would refuse`);
         for (const d of dirty.slice(0, 10)) console.log(`      ↳ ${d}`);
         if (dirty.length > 10) console.log(`      ↳ … and ${dirty.length - 10} more`);
       }
     }
+
+    // Ignored files are outside that check: the removal deletes them and says nothing.
+    const ign = ignoredIn(links);
+    if (ign === null) console.log(`  ignored:   could not list what git ignores here — look before removing`);
+    else if (!ign.length) console.log(`  ignored:   nothing — no ignored file would be deleted with the folder`);
+    else for (const l of ignoredLines(ign, `  ignored:   ${ign.length} path(s) git ignores would be deleted with the folder`)) console.log(l);
 
     // Merged = what `git branch -d` checks: into the branch's upstream if it has one, else HEAD
     // of the checkout this runs from.

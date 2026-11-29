@@ -62,7 +62,7 @@ beforeEach(() => {
   g(owner, "config", "user.name", "Test Palace");
   g(owner, "config", "commit.gpgsign", "false");
   fs.writeFileSync(path.join(owner, "README.md"), "# owner\n");
-  fs.writeFileSync(path.join(owner, ".gitignore"), "_tools\n");
+  fs.writeFileSync(path.join(owner, ".gitignore"), "_tools\nroughs/\nbuild/\n");
   g(owner, "add", "-A");
   g(owner, "commit", "-q", "-m", "seed");
   fs.mkdirSync(path.join(owner, "_tools"));
@@ -78,7 +78,8 @@ test("--remove --delete-branch --dry-run changes nothing on a merged, clean work
   assert.match(r.stdout, /Teardown preview/);
   assert.match(r.stdout, /\(on feat\/merged\)/);
   assert.match(r.stdout, /2 owner-pointing symlink\(s\) would be unlinked/);
-  assert.match(r.stdout, /tree:\s+clean/);
+  assert.match(r.stdout, /tree:\s+clean of tracked and untracked changes/);
+  assert.match(r.stdout, /ignored:\s+nothing/, "the borrowed _tools link is ignored by git, and is not counted as a loss");
   assert.match(r.stdout, /merged into HEAD \(main\); `git branch -d` would delete it/);
   assert.match(r.stdout, /--dry-run: nothing changed/);
   assert.doesNotMatch(r.stdout, /✓ (unlinked|worktree removed|branch)/);
@@ -117,6 +118,50 @@ test("--remove --dry-run with no --delete-branch says the branch is kept", () =>
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /feat\/keep — merged into HEAD \(main\); kept \(no --delete-branch\)/);
   assert.ok(fs.existsSync(dir));
+});
+
+// Born 2026-11-29: a preview read "tree: clean" over 53 Daily Page roughs that existed nowhere
+// else. `git worktree remove` deletes what git ignores and says nothing, so the preview names it.
+function addIgnored(dir) {
+  fs.mkdirSync(path.join(dir, "roughs", "morning"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "roughs", "a rough.html"), "<p>play me</p>\n");
+  fs.writeFileSync(path.join(dir, "roughs", "morning", "clip.mp3"), "x".repeat(300));
+  fs.mkdirSync(path.join(dir, "build"));
+  fs.writeFileSync(path.join(dir, "build", "plugin.o"), "y".repeat(5000));
+  fs.symlinkSync(path.join(owner, "_tools"), path.join(dir, "build", "lent"), "dir"); // a borrowed link inside an ignored dir
+}
+
+test("--remove --dry-run names what git ignores, largest first, and deletes none of it", () => {
+  const dir = makeWorktree("feat/roughs", { merged: true });
+  addIgnored(dir);
+  const r = run("--name", "feat/roughs", "--dir", dir, "--remove", "--dry-run");
+  assert.equal(r.status, 0, r.stderr);
+
+  assert.match(r.stdout, /tree:\s+clean of tracked and untracked changes/, "ignored files do not make the tree dirty");
+  assert.match(r.stdout, /ignored:\s+2 path\(s\) git ignores would be deleted with the folder: 3 file\(s\), 5\.2 KB/);
+  const section = r.stdout.slice(r.stdout.indexOf("ignored:"), r.stdout.indexOf("branch:"));
+  assert.match(section, /4\.9 KB in 1 file\(s\)\s+build\//, "the borrowed link inside build/ is not counted");
+  assert.match(section, /in 2 file\(s\)\s+roughs\//);
+  assert.ok(section.indexOf("build/") < section.indexOf("roughs/"), "largest first");
+  assert.doesNotMatch(section, /_tools/, "a borrowed link is not a loss");
+
+  assert.ok(fs.existsSync(path.join(dir, "roughs", "a rough.html")), "rough still there");
+  assert.ok(fs.existsSync(path.join(dir, "roughs", "morning", "clip.mp3")), "nested rough still there");
+  assert.ok(fs.existsSync(path.join(dir, "build", "plugin.o")), "build output still there");
+  assert.ok(listed(dir), "git still knows the worktree");
+});
+
+test("control: the real teardown names the ignored paths, then removes them with the folder", () => {
+  const dir = makeWorktree("feat/roughs", { merged: true });
+  addIgnored(dir);
+  const r = run("--name", "feat/roughs", "--dir", dir, "--remove");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /! 2 ignored path\(s\) go with the folder, which git removes without asking: 3 file\(s\)/);
+  assert.match(r.stdout, /roughs\//);
+  assert.ok(r.stdout.indexOf("ignored path(s) go") < r.stdout.indexOf("✓ worktree removed"), "named before the removal");
+  assert.ok(!fs.existsSync(dir), "worktree dir gone, ignored files with it");
+  assert.ok(hasBranch("feat/roughs"), "branch kept");
+  assert.ok(fs.existsSync(path.join(owner, "_tools", "weights.bin")), "owner's _tools untouched");
 });
 
 test("control: the same teardown without --dry-run really removes, and spares the owner", () => {
