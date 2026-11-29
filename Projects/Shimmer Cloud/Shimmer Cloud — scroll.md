@@ -15,31 +15,32 @@ forward_vector: "I am Shimmer Cloud's scroll — the one page that always opens 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T19:28:27.076Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T19:34:20.993Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 7 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-17 (12 days ago) · 2 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 8 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-17 (12 days ago) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The plugin has a face now: the screen draws the prism and shows when each frequency leaves. Drag the cloud to bend the light. (`shimmer-cloud-012`)
-- **Last commit touching this project:** 2026-11-29 `47dc89f3` — steward(Shimmer Cloud): cycle 6 — SPINNING UP. HOME: [Shimmer Cloud](?deck=STATE&entry=Projects/Shimmer C…
+- **Last shipped:** 2026-11-29 (today) — I found where shimmer turns to drone. It's about one breath of the music, and the plugin's screen now draws that line live. (`shimmer-cloud-014`)
+- **Last commit touching this project:** 2026-11-29 `e11e3531` — steward(Shimmer Cloud): cycle 7 — SPINNING UP. HOME: [Shimmer Cloud](?deck=STATE&entry=Projects/Shimmer C…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 7 · taught item 7, proposed item 8 for canon
+- **Runs:** 8 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 8 · taught item 9, proposed items 10, 11 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 7 — 2026-11-29 — [[Shimmer Cloud — tuning]]
+- **Proposed for canon:** 2 — items 10, 11; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 11, from cycle 8 — 2026-11-29 — [[Shimmer Cloud — tuning]]
 
 ### Where this stands
 
-Shimmer Cloud is a reverb that is also a prism. A cloud of lenses delays each of a sound's frequencies by its own amount, so the sound fans out in time the way light fans out through glass. In November you picked the prism alone, sorted, pushed far, with both directions of the light on one knob, and asked for a VST with a playful face. Last cycle built the VST: 16 bands, up to 256 lenses, and a Bend knob that runs from lows arriving last, through an unsorted cloud, to highs arriving last. It's installed in Live under Plug-Ins → Loudon Live. This cycle built the plan's second step, the face. The screen between the two big knobs now draws the prism, and dragging on it plays Spread and Bend. T…
+Shimmer Cloud is a reverb that is also a prism: a cloud of lenses delays each of a sound's frequencies by its own amount, so the sound fans out in time the way light fans out through glass. In November you picked the prism alone, sorted, pushed far, with both directions of the light on one knob, and asked for a VST with a playful face. It is now a VST3 and AU in Live under Plug-Ins → Loudon Live, and its screen draws the prism, with dragging on it playing Spread and Bend. This cycle took the plan's next step, pushing the sound until it stops being a reverb. I measured where it turns into a drone and found the place moves with the music: it's when Spread reaches the time between the starts o…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard it yet: I checked it by tone test, spectrogram and levels, not by ear. _(in 5 notes, the latest cycle 7)_
+- **rough since cycle 1:** Nobody has heard it yet: I checked it by tone test, spectrogram and levels, not by ear. _(in 6 notes, the latest cycle 8)_
+- **rough since cycle 7:** Also: the edge was measured on one spoken phrase, and the breath line is untested on music without clear quiets (pads, drum loops) or inside Live itself. _(in 2 notes, the latest cycle 8)_
 
 ### Open asks
 
@@ -63,6 +64,7 @@ Adjust the plan to make a VST with a playful interface, start with the VST templ
 
 ### Runs
 
+- 2026-11-29 — cycle 8 · taught item 9, proposed items 10, 11 for canon
 - 2026-11-29 — cycle 7 · taught item 7, proposed item 8 for canon
 - 2026-11-29 — cycle 6 · taught item 5, proposed item 6 for canon
 - 2026-11-10 — cycle 5 · taught item 4
@@ -79,7 +81,8 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **8.** 2026-11-29 · [[Shimmer Cloud]] · § Where it stands — The face now exists; the earlier proposal still calls it next.
+- **10.** 2026-11-29 · [[Shimmer Cloud]] · § Where it stands — The threshold the forward vectors asked about is now measured and on the face; the page should say so.
+- **11.** 2026-11-29 · [[Shimmer Cloud]] · § Forward Vectors, under the third bullet (Define the threshold where shimmer becomes drone) — A forward vector half-answered by measurement; the feature-or-boundary half stays open for Loudon.
 
 <!-- scroll:now:end -->
 
@@ -110,6 +113,71 @@ Every render comes with a page Loudon can play, the takes built in, like the rev
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shimmer-cloud-014" -->
+### 2026-11-29 — cycle 8 — I found where shimmer turns to drone. It's about one breath of the music, and the plugin's screen now draws that line live.
+> shipped · plugin rebuilt and installed, all checks pass · steward leans GPU lenses next, swell waits on the template
+
+I played one phrase three times, 2.5 s apart, through the sketch the plugin matches sample for sample, at 256 lenses and fully wet. I swept Spread from 30 ms to 8 s against Tail from 0.5 to 60 s, 50 renders in all. For each one I measured how much the wet level still swings while the phrases play. A cloud that follows the words swings. A drone holds still. The dry swings 47 dB. Up to 600 ms of Spread the cloud swings 37–47 dB. Between 1 and 3 s it falls to 8 dB, and at 8 s it's 3 dB. Tail hardly matters: at 3 s of Spread, a half-second tail is as much a drone as a minute-long one. So Spread is the dial.
+
+Then I checked whether the line is fixed. It isn't. With the phrases 2.5 s apart it turns near 2.4 s of Spread, and with them 5 s apart it turns just past 5 s. So shimmer becomes drone once each phrase is still leaving when the next one arrives. A fixed mark on the face would have been wrong for most music.
+
+So the face measures the music's breath itself. From the input probes it already had, it times the gaps between phrase starts (a start of sound after at least a quarter second of quiet). It draws the median of the last five gaps as a dashed line on the clock. When the cloud's far edge crosses that line, the line turns amber and DRONE lights in the corner. Music with no quiets draws no line. It reads the editor's whole probe history, so a slow or covered window still catches the quiets. A test feeds it the plugin's own probes for phrases 2.5, 3.5 and 5 s apart, and a single phrase. It hears each spacing exactly, including when the frames arrive in uneven bursts. I rebuilt and reinstalled the plugin. All five sketch-match paths, pluginval, auval and the host check pass.
+
+**Artifacts:**
+- [the listening page: four takes from shimmer to drone, the measurements, and the face's two stills](Projects/Shimmer Cloud/proofs/2026-11-29-drone-listening.html)
+- [the face replaying phrases 2.5 s apart: drag Spread past the breath line and watch DRONE light](Projects/Shimmer Cloud/proofs/2026-11-29-drone-face.html)
+- [Spread 1 s: the cloud short of the 2.5 s breath line](Projects/Shimmer Cloud/proofs/2026-11-29-drone/face-shimmer-1s.png)
+- [Spread 3 s: past the line, amber, DRONE](Projects/Shimmer Cloud/proofs/2026-11-29-drone/face-drone-3s.png)
+- [the face, now with the music's breath](Projects/Shimmer Cloud/plugin/ui/visualizer.js)
+- [the Spread × Tail sweep and the four takes](Projects/Shimmer Cloud/proofs/2026-11-29-drone/sweep.py)
+- [the same measure at two phrase spacings](Projects/Shimmer Cloud/proofs/2026-11-29-drone/gaptest.py)
+- [the plugin harness's probes for the breath test](Projects/Shimmer Cloud/proofs/2026-11-29-drone/probes.py)
+- [checks the face hears the phrase spacing from real probes](Projects/Shimmer Cloud/proofs/2026-11-29-drone/breath-test.mjs)
+- [builds the face page and stills](Projects/Shimmer Cloud/proofs/2026-11-29-drone/face.py)
+- [builds the listening page](Projects/Shimmer Cloud/proofs/2026-11-29-drone/make_page.py)
+- [the 50-cell sweep, with each take's level curve](Projects/Shimmer Cloud/proofs/2026-11-29-drone/grid.json)
+- [the spacing test](Projects/Shimmer Cloud/proofs/2026-11-29-drone/gap.json)
+- [probes: one phrase](Projects/Shimmer Cloud/proofs/2026-11-29-drone/probes-0.json)
+- [probes: phrases 2.5 s apart](Projects/Shimmer Cloud/proofs/2026-11-29-drone/probes-2.5.json)
+- [probes: phrases 3.5 s apart](Projects/Shimmer Cloud/proofs/2026-11-29-drone/probes-3.5.json)
+- [probes: phrases 5 s apart](Projects/Shimmer Cloud/proofs/2026-11-29-drone/probes-5.json)
+- [the sweep's run log](Projects/Shimmer Cloud/proofs/2026-11-29-drone/grid.log)
+- [the takes' run log](Projects/Shimmer Cloud/proofs/2026-11-29-drone/takes.log)
+- [the three phrases, dry (stays on this Mac)](Projects/Shimmer Cloud/proofs/2026-11-29-drone/takes/dry.wav)
+- [A · 300 ms, tail 2 s: follows the words](Projects/Shimmer Cloud/proofs/2026-11-29-drone/takes/a-cloud.wav)
+- [B · 1 s, tail 8 s: blurring](Projects/Shimmer Cloud/proofs/2026-11-29-drone/takes/b-edge.wav)
+- [C · 3 s, tail 30 s: past the breath](Projects/Shimmer Cloud/proofs/2026-11-29-drone/takes/c-over.wav)
+- [D · 8 s, tail 60 s: one held tone](Projects/Shimmer Cloud/proofs/2026-11-29-drone/takes/d-drone.wav)
+- [the rebuilt plugin's checks, all passing](Projects/Shimmer Cloud/plugin/out/all-cycle8.log)
+
+_How much the wet level swings while the phrases play, dB (dry 47) · phrases 2.5 s apart · 256 lenses_
+| Spread | Tail 0.5 s | 2 s | 8 s | 30 s | 60 s |
+| --- | --- | --- | --- | --- | --- |
+| 300 ms | 43.5 | 43.9 | 44.1 | 44.1 | 43.8 |
+| 600 ms | 46.8 | 47.0 | 41.9 | 37.3 | 37.3 |
+| 1 s | 46.3 | 45.1 | 29.8 | 24.9 | 24.0 |
+| 1.5 s | 23.4 | 23.2 | 19.8 | 16.5 | 15.8 |
+| 2 s | 17.4 | 17.5 | 16.7 | 15.2 | 14.7 |
+| 3 s | 8.7 | 8.7 | 7.9 | 7.3 | 7.1 |
+| 8 s | 3.5 | 3.5 | 3.5 | 3.3 | 3.2 |
+
+_Changed in the workshop:_ README — the plugin's notes gain the breath line: what it measures, why it moves with the music, and its test
+_Proposed for canon:_ Shimmer Cloud (§ Where it stands) — The threshold the forward vectors asked about is now measured and on the face; the page should say so.; owed in the tuning ledger until Loudon's review; it replaces item 8
+_Proposed for canon:_ Shimmer Cloud (§ Forward Vectors, under the third bullet (Define the threshold where shimmer becomes drone)) — A forward vector half-answered by measurement; the feature-or-boundary half stays open for Loudon.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard it yet: I checked it by tone test, spectrogram and levels, not by ear. That one is yours, and the listening page is where it waits. Also: the edge was measured on one spoken phrase, and the breath line is untested on music without clear quiets (pads, drum loops) or inside Live itself.
+
+_Next moves named:_ Your ears on the listening page: where it turns, and whether the drone is a feature to keep in reach or the edge the knob should stop at · Thousands of lenses on the GPU, through Neural Granular Synthesis's grain engine, the plan's next step · The swell still waits on VST Template's machinery learning to report latency to Live; that change belongs to the template, not here
+<sub>`shimmer-cloud-014` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-ee1fc95bf3" -->
+### 2026-11-29 — cycle 8
+
+taught item 9, proposed items 10, 11 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shimmer-cloud-012" -->
 ### 2026-11-29 — cycle 7 — The plugin has a face now: the screen draws the prism and shows when each frequency leaves. Drag the cloud to bend the light.
 > shipped · face built, every check passes · steward leans push-past-where-it-breaks next

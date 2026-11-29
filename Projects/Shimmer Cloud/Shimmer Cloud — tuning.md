@@ -59,9 +59,23 @@ What Shimmer Cloud's steward cycles taught the page, and the changes to the hous
 ## From cycle 7 — 2026-11-29
 
 7. From a steward cycle, `plugin.sh editor` returned NO PICTURE for every size, but `ui.py shot --feed` drew the face correctly; use the shot to see the face, and leave the editor's own photograph for a session in the room. *(offered by the steward, cycle 7)*
-8. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · canon change owed *(proposed by the steward, cycle 7)*
+8. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · superseded by item 10 *(proposed by the steward, cycle 7)*
    Why: The face now exists; the earlier proposal still calls it next.
    Path: `Projects/Shimmer Cloud.md`
    > Three lens models live in the bundle: a feedback lens, a droplet cloud and a dispersion cloud. Loudon's ear chose the dispersion cloud as the start. Since then the prism has been pushed to hundreds of milliseconds, the feedback lens rebuilt as one interval jump at the door, and a swell and long tails built offline. In November he chose the prism alone, sorted, with both directions of the light on one knob, and asked for a VST. Shimmer Cloud is now a VST3 and AU effect (`plugin/` in the bundle): 16 bands, up to 256 lenses, and a Bend knob from lows-last through unsorted to highs-last. Its screen draws the prism: a beam splits into sixteen colours, each lens a glint at the moment its light leaves, and dragging the cloud moves Spread and Bend. The swell and pushing it until it stops being a reverb are next. What was made, how he met it, and the plan ahead are on the scroll.
 
 - run · 2026-11-29 · cycle 7 · taught item 7, proposed item 8 for canon
+
+## From cycle 8 — 2026-11-29
+
+9. Shimmer turns to drone when Spread reaches the time between the music's phrase starts, not at a fixed setting; measure the level's swing floored 50 dB under the take's peak, or the dry's digital silences swamp it, and measure at two phrase spacings before calling any line fixed. *(offered by the steward, cycle 8)*
+10. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · canon change owed *(proposed by the steward, cycle 8)*
+    Why: The threshold the forward vectors asked about is now measured and on the face; the page should say so.
+    Path: `Projects/Shimmer Cloud.md`
+    > Three lens models live in the bundle: a feedback lens, a droplet cloud and a dispersion cloud. Loudon's ear chose the dispersion cloud as the start. Since then the prism has been pushed to hundreds of milliseconds, the feedback lens rebuilt as one interval jump at the door, and a swell and long tails built offline. In November he chose the prism alone, sorted, with both directions of the light on one knob, and asked for a VST. Shimmer Cloud is now a VST3 and AU effect (`plugin/` in the bundle): 16 bands, up to 256 lenses, and a Bend knob from lows-last through unsorted to highs-last. Its screen draws the prism, and dragging the cloud moves Spread and Bend. Pushed until it stops being a reverb, the cloud turns to drone once Spread reaches the time between the music's phrase starts; Tail barely moves that edge. So the screen listens for that breath and draws it as a line, lighting DRONE when the cloud passes it. The swell and thousands of lenses are next. What was made, how he met it, and the plan ahead are on the scroll.
+11. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Forward Vectors, under the third bullet (Define the threshold where shimmer becomes drone) · canon change owed *(proposed by the steward, cycle 8)*
+    Why: A forward vector half-answered by measurement; the feature-or-boundary half stays open for Loudon.
+    Path: `Projects/Shimmer Cloud.md`
+    >   — progressed 2026-11-29: the threshold is the music's breath. The wet level stops following the phrasing once Spread reaches the time between phrase starts (2.4 s for phrases 2.5 s apart, about 5 s for 5 s apart), and Tail hardly moves it ([[Shimmer Cloud — scroll|scroll]]). Whether it is a feature or a boundary is Loudon's ear's to say.
+
+- run · 2026-11-29 · cycle 8 · taught item 9, proposed items 10, 11 for canon

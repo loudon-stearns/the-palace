@@ -15,6 +15,12 @@
 //    sit where Algorithm.h puts them, from the same random draw (src/Constants.h).
 //  - Behind each band's lenses its tail runs on, faint, to where it has fallen
 //    60 dB: Tail, drawn on the same clock.
+//  - The music's breath: the face times the gaps between the input's phrases (a start of
+//    sound after a quiet, from probes i0..i15) and draws that time on the clock as a dashed
+//    line. Once the cloud's far edge passes it, each phrase is still leaving when the next
+//    arrives, and the cloud stops following the music: shimmer has turned to drone. Measured
+//    on 2026-11-29 (proofs/2026-11-29-drone): with phrases 2.5 s apart the level stops moving
+//    between 2 and 3 s of Spread; 5 s apart, just past 5 s. Tail barely moves the line.
 //  - Drag on the cloud: across moves Spread, up and down moves Bend, both as the
 //    knobs, with automation and undo. Hold shift for fine moves.
 //
@@ -31,6 +37,27 @@ const ShimmerScope = (() => {
   const lvIn = new Float32Array(NB), lvOut = new Float32Array(NB);
   let P = { spread: 300, bend: 0.7, lenses: 3, drift: 3, interval: 0, tail: 3, mix: 50 };
   let drag = null;
+
+  // the music's breath: the median of the last five times between phrase starts, in s
+  const BR = { t: 0, pk: -120, quiet: 0, armed: false, last: -1, gaps: [] };
+  let heard = null;
+  function hear(db, dt) {
+    BR.t += dt;
+    BR.pk = Math.max(db, BR.pk - 6 * dt);                     // a peak that falls 6 dB a second
+    BR.quiet = (db < BR.pk - 30 || db < -60) ? BR.quiet + dt : 0;
+    if (BR.quiet >= 0.25) BR.armed = true;                    // a real quiet, not a word's gap
+    if (BR.armed && db > BR.pk - 18 && db > -50) {            // sound starts again
+      BR.armed = false;
+      if (BR.last >= 0) { BR.gaps.push(BR.t - BR.last); if (BR.gaps.length > 5) BR.gaps.shift(); }
+      BR.last = BR.t;
+    }
+    if (BR.last >= 0 && BR.t - BR.last > 20) { BR.gaps.length = 0; BR.last = -1; }   // the music stopped
+  }
+  const breath = () => {
+    if (!BR.gaps.length) return 0;
+    const g = [...BR.gaps].sort((a, b) => a - b);
+    return g[g.length >> 1];
+  };
 
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   const hue = b => `hsla(${(b / (NB - 1)) * 275},100%,62%,`;
@@ -98,6 +125,12 @@ const ShimmerScope = (() => {
     if (probes && probes.length >= 2 + 2 * NB)
       for (let b = 0; b < NB; ++b) { lvIn[b] = lvl(probes[2 + b]); lvOut[b] = lvl(probes[2 + NB + b]); }
     const d = dt || 1 / 60;
+    // the breath hears every frame since the last event (the editor's h, ~480 a second), so a
+    // slow or covered window still times the quiets; without h, the latest probes and dt
+    const E = typeof window !== "undefined" ? window.editorProbes : null;
+    const loud = f => { let m = 1e-9; for (let b = 0; b < NB; ++b) m = Math.max(m, Math.abs(f[2 + b])); return 20 * Math.log10(m); };
+    if (E && E.h && E.h.length && E.rate && E.h !== heard) { heard = E.h; for (const f of E.h) hear(loud(f), 1 / E.rate); }
+    else if (probes && probes.length >= 2 + NB && !(E && E.rate)) hear(loud(probes), d);
     for (let k = 0; k < ph.length; ++k) { ph[k] += LENS.rate[k] * d; ph[k] -= Math.floor(ph[k]); }
     draw();
   }
@@ -176,11 +209,27 @@ const ShimmerScope = (() => {
     }
     g.globalCompositeOperation = "source-over";
 
+    // the music's breath, and past it the drone
+    const br = 1000 * breath(), edge = 1 + P.spread, drone = br > 0 && edge >= br;
+    if (br > 0) {
+      const xb = xOf(G, br), xh = xOf(G, br / 2);
+      g.fillStyle = rgba(PHOS, 0.035); g.fillRect(xh, G.ty - H * 0.02, xb - xh, G.by - G.ty + H * 0.04);
+      if (xb < G.fx1) { g.fillStyle = drone ? "rgba(255,190,90,0.07)" : rgba(PHOS, 0.02); g.fillRect(xb, G.ty - H * 0.02, G.fx1 - xb, G.by - G.ty + H * 0.04); }
+      g.setLineDash([4, 4]); g.lineWidth = 1.2;
+      g.strokeStyle = drone ? "rgba(255,190,90,0.85)" : rgba(PHOS, 0.6);
+      g.beginPath(); g.moveTo(xb, G.ty - H * 0.03); g.lineTo(xb, G.by + H * 0.08); g.stroke(); g.setLineDash([]);
+      g.font = font(H * 0.026); g.fillStyle = drone ? "rgba(255,190,90,0.9)" : rgba(PHOS, 0.6);
+      const lab = `breath ${(br / 1000).toFixed(1)} s · drone past here`;
+      g.textAlign = xb > G.fx1 - W * 0.22 ? "right" : "left";
+      g.fillText(lab, xb + (g.textAlign === "left" ? 4 : -4), G.by + H * 0.105); g.textAlign = "left";
+    }
+
     // the readout, and what this build doesn't do
     const sp = P.spread >= 1000 ? (P.spread / 1000).toFixed(2) + " s" : P.spread.toFixed(P.spread < 10 ? 1 : 0) + " ms";
     const bendName = ab < 0.05 ? "no sort, a scattered cloud" : be > 0 ? "highs arrive last" : "lows arrive last";
     g.fillStyle = rgba(PHOS, 0.9); g.font = font(H * 0.036);
     g.fillText(`SPREAD ${sp}   BEND ${be >= 0 ? "+" : "−"}${ab.toFixed(2)} · ${bendName}`, G.m, H * 0.075);
+    if (drone) { g.fillStyle = "rgba(255,190,90,0.95)"; g.textAlign = "right"; g.fillText("DRONE", G.fx1, H * 0.075); g.textAlign = "left"; }
     g.fillStyle = rgba(PHOS, 0.5); g.font = font(H * 0.028);
     g.fillText(`${n} lenses · drift ${(P.drift || 0).toFixed((P.drift || 0) < 1 ? 2 : 1)} ct · tail ${(P.tail || 0).toFixed(1)} s`, G.m, H * 0.13);
     g.fillStyle = rgba(PHOS, drag ? 0.8 : 0.5); g.textAlign = "right";
@@ -189,5 +238,5 @@ const ShimmerScope = (() => {
     g.fillText("no swell yet: a cloud that arrives before the sound needs lookahead", G.m, H * 0.955);
   }
 
-  return { mount, frame };
+  return { mount, frame, breath };
 })();
