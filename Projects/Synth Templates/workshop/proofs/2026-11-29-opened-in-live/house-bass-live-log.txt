@@ -1,0 +1,18 @@
+2026-11-29T17:43:46.612957: info: Loading document "/Users/loudonstearns/Documents/The Palace/Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass — one sitting.als"
+2026-11-29T17:43:46.652678: info: VST3: Going to restore: Vital
+2026-11-29T17:43:47.002836: info: VST3: plugin processor successfully loaded: Vital Audio 'Vital' v1.5.5 (cid: {56535456-6974-6176-6974-616C00000000})
+2026-11-29T17:43:47.014938: info: VST3: plugin supports the IInfoListener interface
+2026-11-29T17:43:47.018367: info: Vst3: couldn't initialize controller with processor state of Vital: not implemented
+2026-11-29T17:43:47.018380: info: VST3: parameter count is 2855
+2026-11-29T17:43:47.018857: info: VST3: Plugin Vital exposes no program change parameters
+2026-11-29T17:43:47.025009: info: VST3: couldn't hand processor state of Vital to controller: not implemented
+2026-11-29T17:43:47.026751: info: VST3: Restored: Vital
+2026-11-29T17:43:47.026854: info: VST3: Going to restore: Serum 2
+2026-11-29T17:43:47.360656: info: VST3: plugin processor successfully loaded: Xfer Records 'Serum 2' v2.1.5 (cid: {56534558-6673-5073-6572-756D20320000})
+2026-11-29T17:43:47.389953: info: VST3: parameter count is 2623
+2026-11-29T17:43:47.391328: info: VST3: Found 1 program change parameters for plugin Serum 2
+2026-11-29T17:43:47.406611: info: VST3: Restored: Serum 2
+2026-11-29T17:43:47.407886: info: Loaded document was created by Ableton Live 12.4.6
+2026-11-29T17:43:47.682504: info: Default App: Loading command-line document: done.
+2026-11-29T17:43:54.199809: info: VST3: plugin supports the IInfoListener interface
+2026-11-29T17:43:54.200927: info: VST3: parameter count is 2081

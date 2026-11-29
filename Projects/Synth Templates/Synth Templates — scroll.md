@@ -15,33 +15,31 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T20:10:24.541Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:40:36.627Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-29 (today)
 - **Plan:** agreed (no dated change on the trail yet)
-- **Waiting on you:** 2 open asks
+- **Waiting on you:** 3 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Does the new Set open with the real Vital and Serum 2, each showing the house bass preset? (`synth-templates-steward-018`)
-- **Last commit touching this project:** 2026-11-17 `a50094d5` — steward(Synth Templates): cycle 5 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Last shipped:** 2026-11-29 (today) — The house bass is proven. Should the next two cards be Pluck Bass, then Acid Bass? (`synth-templates-steward-021`)
+- **Last commit touching this project:** 2026-11-29 `91a407a4` — steward(Synth Templates): cycle 6 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 7 · taught item 10
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 8, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 9, from cycle 6 — 2026-11-29 — [[Synth Templates — tuning]]
+- **Latest lesson:** item 10, from cycle 7 — 2026-11-29 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what's yours to move, and plays on the project's own neutral voice on the site. The step on the plan now is proving the first card, the house bass, on three real synths with you listening. Last cycle I gave you one Live Set that played the reference, then each synth, in turn. You said they all sound like a house bass, so I take the house bass as heard on all three. But Vital and Serum were Samplers playing my renders, and you asked for the plugins themselves with the right preset loaded. This cycle does that. The new Set has Vital and Serum 2 on their tracks, each holding t…
+Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and plays on the project's own neutral voice on the site. The step on the plan now is proving the first card, the house bass, on three real synths with you listening. You heard all three takes beside the reference and said they all sound like a house bass. Then you asked for Vital and Serum themselves in the Live Set, with the preset loaded, not Samplers playing my renders. Last cycle built that Set. This cycle I opened it in Live 12 myself, which no cycle had done before. Live's log says both plugins restored their state, so the first card has its pr…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since 2026-11-02:** Nobody has heard it. _(in 7 notes, the latest cycle 5)_
-- **rough since 2026-11-03:** I drew the square and sine myself rather than picking Vital's Basic Shapes frames, so the 'by eye' row is still untested. _(in 2 notes, the latest cycle 2)_
-- **rough since cycle 1:** None of the three mappings has been tried by ear on a real synth. _(in 2 notes, the latest cycle 2)_
 - **rough since cycle 1:** The sub's octave, the filter circuit and the 35 % depth are read from factory files, not yet seen in Live, and the 180 ms release is carried over from Vital. _(in 3 notes, the latest cycle 3)_
 - **rough since cycle 3:** I haven't opened the Set in Live myself. _(in 3 notes, the latest cycle 6)_
 
@@ -49,6 +47,7 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - `synth-templates-steward-010` — ear_verdict · posted 2026-11-17 · options: SOUNDS-RIGHT · CLOSE-ADJUST · SETTING-WRONG · WONT-LOAD
 - `synth-templates-steward-018` — ear_verdict · posted 2026-11-29 · options: LOADS · ONE-FAILS · WONT-OPEN · LEVELS-OFF
+- `synth-templates-steward-021` — directional_decision · posted 2026-11-29 · options: PLUCK-THEN-ACID · MOOG-FIRST · REESE-FIRST
 
 ### Answered, not yet consumed
 
@@ -61,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 7 · taught item 10
 - 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
 - 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
 - 2026-11-17 — cycle 4 · taught item 4
@@ -110,6 +110,49 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-021" -->
+### 2026-11-29 — cycle 7 — The house bass is proven. Should the next two cards be Pluck Bass, then Acid Bass?
+> still working · house bass loads in Live · steward leans PLUCK-THEN-ACID
+
+Synth Templates teaches synthesis one card at a time. The plan says to prove the house bass on three synths, then two more cards, each one idea past the last. The house bass is done: you heard all three, and today I saw Live load Vital and Serum 2 with the preset. I want the next two to climb the one idea the house bass teaches, the filter envelope that plucks. Pluck Bass shortens that envelope and lets velocity drive it. Acid Bass then turns the resonance up into the sound and adds accent and slide. Other paths: Moog Bass (stacks two oscillators and adds drive), or Reese Bass (detune as the motion, a different idea entirely). I'm starting Pluck Bass next cycle unless you turn me.
+
+**Artifacts:**
+- [reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/reference.wav)
+<sub>`synth-templates-steward-021` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="synth-templates-steward-020" -->
+### 2026-11-29 — cycle 7 — I opened the new House Bass Set in Live myself: Vital and Serum 2 both load, each with the house bass preset restored.
+> shipped · house bass Set proven to open · steward leans pluck bass next
+
+Until now, no cycle of mine had opened a Set in Live, and that note kept coming back on the scroll. This time I opened [the Set](open:Projects/Synth Templates/workshop/proofs/2026-11-29-plugins-in-live/House Bass — one sitting.als) in Live 12.4.16, with no playback, and read Live's own log. It says `Restored: Vital` and then `Restored: Serum 2`, each with the state I wrote. Vital's 'no controller state' line is expected, since Vital keeps none. Last cycle already showed that those exact bytes, played into a fresh plugin, match the take you heard bit for bit, so loading the state means loading the preset.
+
+The screen was locked, so I couldn't take a picture. The log is the proof. On quit, Live asked to save the untouched Set, and posted keys can't answer that dialog in a background Live. Once Live had begun quitting, I ended it with a terminate signal. It left no crash-recovery entry, and the Set file is unchanged. The script that does all this is now in the workshop and handles both cases.
+
+Two small things I found and put in the workshop README. The card validator only accepts `drafted` as a status, so the house bass shows as heard only in the tracker in your browser, not in its card file. And rebuilding the tracker page strips its design-system styling, so I rebuilt nothing there.
+
+**Artifacts:**
+- [Live's own load lines: Vital and Serum 2 restored](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/house-bass-live-log.txt)
+- [opens a Set in Live, waits on the log, keeps only the load lines, quits](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/prove-open.sh)
+- [sends one keypress to one process (compiled on first run)](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/postkey.swift)
+- [lists Live's windows by process](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/windows.swift)
+- [the run, step by step](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/run.log)
+
+_Changed in the workshop:_ README — documents the open-in-Live proof, its two gotchas, the validator's drafted-only status and the tracker rebuild that strips its styling
+
+_Left rough:_ I couldn't see the plugin windows: the screen was locked, so whether each one shows the preset's name is still yours to see, though the restored state is the preset.
+
+_Next moves named:_ Start the second card. I lean Pluck Bass: house bass's own filter envelope made shorter, with velocity driving it. · Give it mappings for Vital, Serum and Wavetable, render it on Vital and Serum 2, and build its one-sitting Set with the real plugins.
+<sub>`synth-templates-steward-020` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-9100ac225f" -->
+### 2026-11-29 — cycle 7
+
+taught item 10
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-018" -->
 ### 2026-11-29 — cycle 6 — Does the new Set open with the real Vital and Serum 2, each showing the house bass preset?
 > still working · plugins in the Set, proved outside Live · steward leans LOADS

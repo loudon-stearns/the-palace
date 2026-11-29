@@ -67,3 +67,8 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
    > // and at 428 and 662: const installed = vst3Installed(meta.name) / vst3Installed(pname);
 
 - run · 2026-11-29 · cycle 6 · taught item 7, proposed items 8, 9 for canon
+
+## From cycle 7 — 2026-11-29
+
+10. On a locked screen Live's log is the only proof a Set opened. A freshly written Set asks to be saved on quit, keys can't reach that dialog in a background Live, and a terminate signal after the log says OnQuit ends it cleanly. *(offered by the steward, cycle 7)*
+- run · 2026-11-29 · cycle 7 · taught item 10
