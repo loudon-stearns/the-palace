@@ -29,6 +29,11 @@ The crowd drawn as one nerve fibre in 3D. Each ring is a neuron, slowest at the 
 - Strict signature check on both installed bundles, pluginval at strictness 5, auval, and the host check: Coupling, Rate spread, Recovery damping and Spike length all change the sound.
 - `ui.py fit`: the editor fits at 980×660, 1100×720 and 1800×1100.
 
+## What was checked for 0.2.1 (2026-11-29, Coupling and the spike's shape)
+
+- Coupling's lock point now allows for Na rise share: the predicted lock is multiplied by (share / 0.3)^0.22, because a spike's kick grows more slowly than its rise length (`taper/shape/README.md`). At the default share of 0.3 the factor is exactly 1, so every default sound is unchanged. Across shares 0.05 to 0.95 on A1–A3 the crowd half-locks at a knob of 0.40 to 0.53, where it used to be anywhere from 0.27 to 0.65.
+- All five paths: engine against sketch within 5.1e-8 of peak, the real plugin's loudness within 0.7 dB. pluginval at strictness 5, auval and the host check pass. Installed.
+
 ## What was checked for 0.2.0 (2026-11-29, Gating)
 
 - A fifth path, `gating`, sweeps the new knob. All five paths: engine against sketch within 5.1e-8 of peak, the real plugin's loudness within 0.63 dB (0.002 dB on `gating`). pluginval at strictness 5, auval and the host check pass, and Gating moves the sound (centroid 777 to 586 Hz at defaults). Installed.

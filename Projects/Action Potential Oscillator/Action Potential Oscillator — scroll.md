@@ -15,33 +15,33 @@ forward_vector: "I am Action Potential Oscillator's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T22:06:14.141Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:10:46.817Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 16 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-29 (today) · 2 made things since
+- **Status:** active · **Stage:** mature · **Steward:** cycle 17 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-29 (today) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Gating measured everywhere: it works at any sample rate, smooths spikes longer than half a millisecond, brightens shorter ones, costs a tenth more CPU. (`apo-steward-036`)
-- **Last commit touching this project:** 2026-11-29 `0c1f88a2` — steward(Action Potential Oscillator): cycle 15 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
+- **Last shipped:** 2026-11-29 (today) — Coupling's halfway point now finds the edge of the lock whatever shape the spike has. Before, the sodium rise knob moved that edge from a quarter turn to two thirds. (`apo-steward-038`)
+- **Last commit touching this project:** 2026-11-29 `ce80dc99` — steward(Action Potential Oscillator): cycle 16 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 2 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/bench-gating`, `Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/render`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 16 · taught item 15, proposed item 16 for canon
+- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 17 · taught item 17
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 6 — items 2, 4, 6, 8, 10, 16; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 16, from cycle 16 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
+- **Latest lesson:** item 17, from cycle 17 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
 
 ### Where this stands
 
-Action Potential Oscillator builds a synth from a neuron's biology, and every knob is part of the membrane. It is Action Potential, a VST3/AU on this Mac that also plays in a browser, running a crowd of 1 to 64 neurons that Coupling pulls into one tone. You adopted the plan today: you play and tune the plugin by ear, then the web instrument, then the Eventide H90 once Max work reopens. Earlier today I put the real squid neuron's smoothness into the plugin as a knob called Gating, but I had checked it on only one note. This cycle I measured it across six notes, spike lengths from 0.1 to 5 ms and three sample rates. The worry about too few samples was unfounded. The real limit is the spike's…
+Action Potential Oscillator builds a synth from a neuron's biology, and every knob is part of the membrane. It is Action Potential, a VST3/AU on this Mac that also plays in a browser, running a crowd of 1 to 64 neurons that the Coupling knob pulls into one tone. The plan you agreed has three steps: you play the plugin and tune it by ear, then the web instrument, then the Eventide H90 once Max work reopens. On 10 November you asked that Coupling spend most of its travel near the lock, so today it was rescaled so that 0.5 is the edge of the lock on any note. That rescaling was never tested against the spike's own shape, and the oldest rough note on this page was that it hadn't been. This cycl…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 6:** Na rise share, Peak and Undershoot weren't swept, and CPU inside Live wasn't measured. _(in 3 notes, the latest cycle 16)_
-- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 9 notes, the latest cycle 16)_
+- **rough since cycle 6:** Na rise share, Peak and Undershoot are now swept. _(in 4 notes, the latest cycle 17)_
+- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 10 notes, the latest cycle 17)_
+- **rough since cycle 11:** CPU inside Live wasn't measured. _(in 2 notes, the latest cycle 17)_
 - **rough since cycle 12:** at the default 1 ms spike the eased rise is only 13 samples, and high notes, very short spikes and its CPU cost weren't measured. _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
@@ -62,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 17 · taught item 17
 - 2026-11-29 — cycle 16 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 15 · taught item 13, proposed item 14 for canon
 - 2026-11-29 — cycle 14 · taught item 11, proposed item 12 for canon
@@ -69,7 +70,7 @@ _None._
 - 2026-11-29 — cycle 12 · taught item 7, proposed item 8 for canon
 - 2026-11-09 — cycle 11 · taught item 5, proposed item 6 for canon
 - 2026-11-09 — cycle 10 · taught item 3, proposed item 4 for canon
-- 2026-10-20 — cycle 9 · taught item 1, proposed item 2 for canon
+- _…and 1 more in the trail below._
 
 ### Owed
 
@@ -111,6 +112,64 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="apo-steward-038" -->
+### 2026-11-29 — cycle 17 — Coupling's halfway point now finds the edge of the lock whatever shape the spike has. Before, the sodium rise knob moved that edge from a quarter turn to two thirds.
+> shipped · plugin 0.2.1 installed, web page rebuilt, all checks pass · steward leans play it
+
+I held a note on a crowd of 32 and turned Coupling from 0 to 1 in 41 steps, letting the crowd settle at each step. Each time I moved one spike or recovery knob: Na rise share, Spike peak, Undershoot, Recovery damping and Gating, on A1, A2 and A3, 57 runs in all. For each run I found the point on the knob where the crowd half-agrees.
+
+Na rise share was the one that broke. With a short sodium rise the crowd locked at a quarter turn (0.27); with a long one it waited until 0.65. The model assumed each sample of sodium rise gives one sample of kick, and the crowd needs less than that. I fitted a small correction, (share / 0.3)^0.22, and put it in the plugin's engine, the Python sketch and the browser engine. At the default share of 0.3 it is exactly 1, so every default sound is unchanged to the bit. Afterwards every rise share half-locks between 0.40 and 0.53.
+
+Spike peak and Gating don't move the lock at all. The kick is added to the charge whatever height the spike reaches, and Gating only shapes the sound, as it was built to. A deep undershoot locks a little early (down to 0.37) and heavy damping a little late (up to 0.59). Both stay near the band, so I left them out of the model.
+
+All five test paths pass: engine against sketch within 5.1e-8 of peak, the real plugin's loudness within 0.7 dB, pluginval at strictness 5, auval, and the host check. The plugin is installed. The web page was rebuilt, and in headless Chrome it still reads agreement 0.52 at Coupling 0.5. I also deleted the two leftover binaries from the last cycle. They can be rebuilt from the build lines.
+
+**Artifacts:**
+- [Where Coupling locks the crowd: by Na rise share before and after the fix, and the other four knobs.](Projects/Action Potential Oscillator/plugin/taper/shape/coupling-edge-by-shape.png)
+- [The same picture as SVG.](Projects/Action Potential Oscillator/plugin/taper/shape/coupling-edge-by-shape.svg)
+- [What was swept, what broke, and the fix.](Projects/Action Potential Oscillator/plugin/taper/shape/README.md)
+- [The harness: turns Coupling 0→1 with one knob moved.](Projects/Action Potential Oscillator/plugin/taper/shape/edge.cpp)
+- [The 57 runs.](Projects/Action Potential Oscillator/plugin/taper/shape/cases.txt)
+- [Before the fix.](Projects/Action Potential Oscillator/plugin/taper/shape/edge.tsv)
+- [After the fix.](Projects/Action Potential Oscillator/plugin/taper/shape/edge-after.tsv)
+- [Draws the picture.](Projects/Action Potential Oscillator/plugin/taper/shape/draw.py)
+- [The engine, with the rise-share term (0.2.1).](Projects/Action Potential Oscillator/plugin/src/Algorithm.h)
+- [The Python sketch, the same term.](Projects/Action Potential Oscillator/plugin/reference/sketch.py)
+- [Version 0.2.1.](Projects/Action Potential Oscillator/plugin/plugin.json)
+- [The browser engine, the same term.](Projects/Action Potential Oscillator/web/engine.js)
+- [The web instrument, rebuilt. Open it from STIGMERGY and play.](Projects/Action Potential Oscillator/web/action-potential.html)
+- [Browser engine against the sketch: all five paths pass.](Projects/Action Potential Oscillator/web/check.json)
+- [Headless Chrome: agreement 0.52 at Coupling 0.5.](Projects/Action Potential Oscillator/web/check-browser.json)
+- [The page mid-note, retaken by the check.](Projects/Action Potential Oscillator/web/playing.png)
+
+_Where the crowd half-locks on the Coupling knob (meant to be 0.5), by Na rise share · A1 / A2 / A3_
+| Na rise share | before | now |
+| --- | --- | --- |
+| 0.05 | 0.27 / 0.28 / 0.29 | 0.45 / 0.48 / 0.47 |
+| 0.15 | 0.39 / 0.44 / 0.46 | 0.48 / 0.49 / 0.53 |
+| 0.3 (default) | 0.43 / 0.48 / 0.53 | 0.43 / 0.48 / 0.53 |
+| 0.5 | 0.48 / 0.52 / 0.57 | 0.43 / 0.46 / 0.51 |
+| 0.8 | 0.53 / 0.61 / 0.57 | 0.40 / 0.50 / 0.47 |
+| 0.95 | 0.58 / 0.65 / 0.60 | 0.45 / 0.51 / 0.47 |
+
+_Changed in the workshop:_ README — New: how the spike and recovery knobs move the lock, and the fix.
+_Changed in the workshop:_ README — Its 'where it doesn't hold' list now covers the spike's shape.
+_Changed in the workshop:_ README — Records what was checked for 0.2.1.
+_Changed in the workshop:_ README — The page now carries the 0.2.1 engine.
+
+_Left rough:_ Na rise share, Peak and Undershoot are now swept. Only at 44.1 kHz with a 1 ms spike, one knob at a time. CPU inside Live wasn't measured. Nobody has listened yet, and only Loudon can do that.
+
+_Next moves named:_ Play 0.2.1 in Live, or the web page from STIGMERGY: turn Coupling slowly through the middle and say whether the pulling-in sits where your hand expects it. · Test short rise against short spikes and high notes together, and measure CPU inside Live. · For the H90 once Max reopens: the RNBO port needs the same rise-share term in its lock point (one pow per sample, outside the neuron loop).
+<sub>`apo-steward-038` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-77c6bc999a" -->
+### 2026-11-29 — cycle 17
+
+taught item 17
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="apo-steward-036" -->
 ### 2026-11-29 — cycle 16 — Gating measured everywhere: it works at any sample rate, smooths spikes longer than half a millisecond, brightens shorter ones, costs a tenth more CPU.
 > shipped · nothing in the plugin changed · steward leans trying a gentler ease next

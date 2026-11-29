@@ -8,7 +8,7 @@
       "worst_of_peak": 1.644340597060125e-13,
       "sync_worst": 5.4989346409684e-13,
       "ok": true,
-      "node_render_s": 0.19,
+      "node_render_s": 0.18,
       "sketch_render_s": 2.7
     },
     {
@@ -17,16 +17,16 @@
       "worst_of_peak": 1.8999566123174916e-16,
       "sync_worst": 1.1102230246251565e-16,
       "ok": true,
-      "node_render_s": 0.13,
+      "node_render_s": 0.12,
       "sketch_render_s": 0.5
     },
     {
       "path": "spike-shape",
       "seconds": 3.0,
-      "worst_of_peak": 1.5305222414070896e-16,
-      "sync_worst": 2.220446049250313e-16,
+      "worst_of_peak": 1.765013716590143e-16,
+      "sync_worst": 3.3306690738754696e-16,
       "ok": true,
-      "node_render_s": 0.14,
+      "node_render_s": 0.15,
       "sketch_render_s": 1.2
     },
     {
@@ -44,7 +44,7 @@
       "worst_of_peak": 2.223480478654006e-16,
       "sync_worst": 2.220446049250313e-16,
       "ok": true,
-      "node_render_s": 0.12,
+      "node_render_s": 0.13,
       "sketch_render_s": 0.9
     }
   ]

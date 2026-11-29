@@ -100,3 +100,11 @@
 {"event":"PAGE_EDIT","ts":"2026-11-29T22:06:14.141Z","cycle":16,"path":"Projects/Action Potential Oscillator/hodgkin-huxley/gating/README.md","why":"Its 'Not checked' list now points to reach/ for the two things this cycle measured."}
 {"event":"PROPOSED_FOR_CANON","ts":"2026-11-29T22:06:14.141Z","cycle":16,"page":"Action Potential Oscillator","path":"Projects/Action Potential Oscillator.md","place":"§ Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line","why":"Gating's reach is now measured, and the page should not promise a smoothing that short spikes don't get.","item":16,"ledger":"Projects/Action Potential Oscillator/Action Potential Oscillator — tuning.md"}
 {"event":"PROPOSAL_SUPERSEDED","ts":"2026-11-29T22:06:14.141Z","cycle":16,"item":"14","by":16}
+{"event":"CYCLE_17_SPAWN","ts":"2026-11-29T22:10:46.817Z","dispatched_by":"bbs-actuator","model":"claude-opus-5-5"}
+{"event":"TOOL_CALL","ts":"2026-11-29T22:10:46.817Z","tool":"write_blackboard","args":{"message_id":"apo-steward-037"},"result":"emitted+validated+appended"}
+{"event":"TOOL_CALL","ts":"2026-11-29T22:10:46.817Z","tool":"write_blackboard","args":{"message_id":"apo-steward-038"},"result":"emitted+validated+appended"}
+{"event":"CYCLE_COMPLETE","ts":"2026-11-29T22:10:46.817Z","iteration":17,"stop_reason":"end_turn","posted_messages":["apo-steward-037","apo-steward-038"],"pending_after":[]}
+{"event":"PAGE_EDIT","ts":"2026-11-29T22:10:46.817Z","cycle":17,"path":"Projects/Action Potential Oscillator/plugin/taper/shape/README.md","why":"New: how the spike and recovery knobs move the lock, and the fix."}
+{"event":"PAGE_EDIT","ts":"2026-11-29T22:10:46.817Z","cycle":17,"path":"Projects/Action Potential Oscillator/plugin/taper/README.md","why":"Its 'where it doesn't hold' list now covers the spike's shape."}
+{"event":"PAGE_EDIT","ts":"2026-11-29T22:10:46.817Z","cycle":17,"path":"Projects/Action Potential Oscillator/plugin/README.md","why":"Records what was checked for 0.2.1."}
+{"event":"PAGE_EDIT","ts":"2026-11-29T22:10:46.817Z","cycle":17,"path":"Projects/Action Potential Oscillator/web/README.md","why":"The page now carries the 0.2.1 engine."}

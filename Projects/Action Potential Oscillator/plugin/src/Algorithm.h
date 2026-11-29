@@ -71,6 +71,7 @@ namespace algo
     // pulling-in, where synchrony changes, and the top on the deepening lock.
     inline constexpr double kLockScale = 1.5;   // fitted: crowds half-lock at 1.5x the bare prediction
     inline constexpr double kRatioMax  = 16.0 / 3.0; // the knob's top: 8x the bare prediction
+    inline constexpr double kRiseExp   = 0.22;  // fitted: the lock moves with Na rise share less than riseS predicts
     inline constexpr double kKMax      = 0.5;   // never kick harder than this, near the refractory ceiling
 
     inline double ratio (double x)
@@ -206,7 +207,8 @@ namespace algo
             const double c0 = std::pow (1.0 - 1.0 / lt0, m0);
             const double slope0 = std::max (1.0 / (lt0 * (1.0 - c0)) - 1.0 / lt0, 0.012 / m0);
             const double spreadEff = std::sqrt (hf * hf + hthr * hthr + 0.09 * htau * htau);
-            const double lockK = spreadEff * per0 * slope0 / (riseS * ksr);
+            // a spike's kick grows slower than its rise share: (share/0.3)^0.22 more is needed (taper/shape/)
+            const double lockK = spreadEff * per0 * slope0 * std::pow (riseFr / 0.3, kRiseExp) / (riseS * ksr);
             const double K = std::min (kKMax, kLockScale * ratio (v[Couple]) * lockK);
             const double kick = K * ksr * mf;
             const double span = peak - hyp;

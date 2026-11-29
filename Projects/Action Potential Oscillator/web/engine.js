@@ -18,7 +18,7 @@ var ActionPotentialEngine = (function () {
   const P = {}; PARAMS.forEach((id, i) => { P[id] = i; });
   const KMAX = 64, SIZES = [1, 8, 16, 32, 64], SHOW = 32, METER = 32;
   const A1 = 0.8191725133961645, LN001 = -4.605170185988091, TWO_PI = 2 * Math.PI;
-  const LOCK_SCALE = 1.5, RATIO_MAX = 16 / 3, K_MAX = 0.5;
+  const RISE_EXP = 0.22, LOCK_SCALE = 1.5, RATIO_MAX = 16 / 3, K_MAX = 0.5;
 
   function ratio(x) {
     const x1 = 1 / (1 + 1 / (RATIO_MAX * RATIO_MAX));
@@ -112,7 +112,7 @@ var ActionPotentialEngine = (function () {
       const c0 = Math.pow(1 - 1 / lt0, m0);
       const slope0 = Math.max(1 / (lt0 * (1 - c0)) - 1 / lt0, 0.012 / m0);
       const spreadEff = Math.sqrt(hf * hf + hthr * hthr + 0.09 * htau * htau);
-      const lockK = spreadEff * per0 * slope0 / (riseS * ksr);
+      const lockK = spreadEff * per0 * slope0 * Math.pow(riseFr / 0.3, RISE_EXP) / (riseS * ksr);
       const K = Math.min(K_MAX, LOCK_SCALE * ratio(v[P.couple]) * lockK);
       const kick = K * ksr * s.mf;
       const span = peak - hyp;

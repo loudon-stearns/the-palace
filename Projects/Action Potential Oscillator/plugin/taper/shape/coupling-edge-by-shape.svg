@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="500" viewBox="0 0 1260 500" font-family="Helvetica, Arial, sans-serif">
+<rect width="1260" height="500" fill="#101418"/>
+<text x="30" y="40" fill="#ecebe4" font-size="21">Where Coupling locks the crowd, as the spike changes shape</text>
+<text x="30" y="66" fill="#9a9a92" font-size="14">The knob is meant to reach the edge of the lock at 0.5. The green band is 0.4 to 0.6.</text>
+<rect x="80" y="170.0" width="340" height="120.0" fill="#2a6a3a" opacity="0.35"/>
+<line x1="80" x2="420" y1="230.0" y2="230.0" stroke="#5c6" stroke-dasharray="4 4"/>
+<rect x="80" y="110" width="340" height="300" fill="none" stroke="#444"/>
+<text x="80" y="98" fill="#ecebe4" font-size="16">Na rise share, before</text>
+<text x="72" y="414.0" fill="#9a9a92" font-size="11" text-anchor="end">0.2</text>
+<text x="72" y="354.0" fill="#9a9a92" font-size="11" text-anchor="end">0.3</text>
+<text x="72" y="294.0" fill="#9a9a92" font-size="11" text-anchor="end">0.4</text>
+<text x="72" y="234.0" fill="#9a9a92" font-size="11" text-anchor="end">0.5</text>
+<text x="72" y="174.0" fill="#9a9a92" font-size="11" text-anchor="end">0.6</text>
+<text x="72" y="114.0" fill="#9a9a92" font-size="11" text-anchor="end">0.7</text>
+<polyline fill="none" stroke="#e0a040" stroke-width="2" points="97.0,370.4 131.0,294.2 182.0,274.4 250.0,242.0 352.0,209.6 403.0,182.6"/>
+<circle cx="97.0" cy="370.4" r="3.5" fill="#e0a040"/>
+<circle cx="131.0" cy="294.2" r="3.5" fill="#e0a040"/>
+<circle cx="182.0" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="250.0" cy="242.0" r="3.5" fill="#e0a040"/>
+<circle cx="352.0" cy="209.6" r="3.5" fill="#e0a040"/>
+<circle cx="403.0" cy="182.6" r="3.5" fill="#e0a040"/>
+<polyline fill="none" stroke="#e06a3a" stroke-width="2" points="97.0,365.0 131.0,269.0 182.0,242.0 250.0,216.2 352.0,163.4 403.0,139.4"/>
+<circle cx="97.0" cy="365.0" r="3.5" fill="#e06a3a"/>
+<circle cx="131.0" cy="269.0" r="3.5" fill="#e06a3a"/>
+<circle cx="182.0" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="250.0" cy="216.2" r="3.5" fill="#e06a3a"/>
+<circle cx="352.0" cy="163.4" r="3.5" fill="#e06a3a"/>
+<circle cx="403.0" cy="139.4" r="3.5" fill="#e06a3a"/>
+<polyline fill="none" stroke="#5a9be0" stroke-width="2" points="97.0,354.2 131.0,257.0 182.0,213.8 250.0,191.0 352.0,185.6 403.0,170.0"/>
+<circle cx="97.0" cy="354.2" r="3.5" fill="#5a9be0"/>
+<circle cx="131.0" cy="257.0" r="3.5" fill="#5a9be0"/>
+<circle cx="182.0" cy="213.8" r="3.5" fill="#5a9be0"/>
+<circle cx="250.0" cy="191.0" r="3.5" fill="#5a9be0"/>
+<circle cx="352.0" cy="185.6" r="3.5" fill="#5a9be0"/>
+<circle cx="403.0" cy="170.0" r="3.5" fill="#5a9be0"/>
+<text x="97.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.05</text>
+<text x="182.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.3</text>
+<text x="250.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.5</text>
+<text x="352.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.8</text>
+<text x="403.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.95</text>
+<rect x="490" y="170.0" width="340" height="120.0" fill="#2a6a3a" opacity="0.35"/>
+<line x1="490" x2="830" y1="230.0" y2="230.0" stroke="#5c6" stroke-dasharray="4 4"/>
+<rect x="490" y="110" width="340" height="300" fill="none" stroke="#444"/>
+<text x="490" y="98" fill="#ecebe4" font-size="16">Na rise share, now</text>
+<text x="482" y="414.0" fill="#9a9a92" font-size="11" text-anchor="end">0.2</text>
+<text x="482" y="354.0" fill="#9a9a92" font-size="11" text-anchor="end">0.3</text>
+<text x="482" y="294.0" fill="#9a9a92" font-size="11" text-anchor="end">0.4</text>
+<text x="482" y="234.0" fill="#9a9a92" font-size="11" text-anchor="end">0.5</text>
+<text x="482" y="174.0" fill="#9a9a92" font-size="11" text-anchor="end">0.6</text>
+<text x="482" y="114.0" fill="#9a9a92" font-size="11" text-anchor="end">0.7</text>
+<polyline fill="none" stroke="#e0a040" stroke-width="2" points="507.0,263.0 541.0,244.4 592.0,274.4 660.0,272.0 762.0,290.6 813.0,257.6"/>
+<circle cx="507.0" cy="263.0" r="3.5" fill="#e0a040"/>
+<circle cx="541.0" cy="244.4" r="3.5" fill="#e0a040"/>
+<circle cx="592.0" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="660.0" cy="272.0" r="3.5" fill="#e0a040"/>
+<circle cx="762.0" cy="290.6" r="3.5" fill="#e0a040"/>
+<circle cx="813.0" cy="257.6" r="3.5" fill="#e0a040"/>
+<polyline fill="none" stroke="#e06a3a" stroke-width="2" points="507.0,243.2 541.0,236.0 592.0,242.0 660.0,255.2 762.0,228.8 813.0,225.2"/>
+<circle cx="507.0" cy="243.2" r="3.5" fill="#e06a3a"/>
+<circle cx="541.0" cy="236.0" r="3.5" fill="#e06a3a"/>
+<circle cx="592.0" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="660.0" cy="255.2" r="3.5" fill="#e06a3a"/>
+<circle cx="762.0" cy="228.8" r="3.5" fill="#e06a3a"/>
+<circle cx="813.0" cy="225.2" r="3.5" fill="#e06a3a"/>
+<polyline fill="none" stroke="#5a9be0" stroke-width="2" points="507.0,246.8 541.0,213.2 592.0,213.8 660.0,224.0 762.0,249.8 813.0,246.2"/>
+<circle cx="507.0" cy="246.8" r="3.5" fill="#5a9be0"/>
+<circle cx="541.0" cy="213.2" r="3.5" fill="#5a9be0"/>
+<circle cx="592.0" cy="213.8" r="3.5" fill="#5a9be0"/>
+<circle cx="660.0" cy="224.0" r="3.5" fill="#5a9be0"/>
+<circle cx="762.0" cy="249.8" r="3.5" fill="#5a9be0"/>
+<circle cx="813.0" cy="246.2" r="3.5" fill="#5a9be0"/>
+<text x="507.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.05</text>
+<text x="592.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.3</text>
+<text x="660.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.5</text>
+<text x="762.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.8</text>
+<text x="813.0" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">0.95</text>
+<rect x="900" y="170.0" width="340" height="120.0" fill="#2a6a3a" opacity="0.35"/>
+<line x1="900" x2="1240" y1="230.0" y2="230.0" stroke="#5c6" stroke-dasharray="4 4"/>
+<rect x="900" y="110" width="340" height="300" fill="none" stroke="#444"/>
+<text x="900" y="98" fill="#ecebe4" font-size="16">the other four, now</text>
+<text x="892" y="414.0" fill="#9a9a92" font-size="11" text-anchor="end">0.2</text>
+<text x="892" y="354.0" fill="#9a9a92" font-size="11" text-anchor="end">0.3</text>
+<text x="892" y="294.0" fill="#9a9a92" font-size="11" text-anchor="end">0.4</text>
+<text x="892" y="234.0" fill="#9a9a92" font-size="11" text-anchor="end">0.5</text>
+<text x="892" y="174.0" fill="#9a9a92" font-size="11" text-anchor="end">0.6</text>
+<text x="892" y="114.0" fill="#9a9a92" font-size="11" text-anchor="end">0.7</text>
+<circle cx="930.5" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="930.5" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="930.5" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="930.5" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="942.5" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="942.5" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="942.5" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="942.5" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="954.5" cy="213.8" r="3.5" fill="#5a9be0"/>
+<circle cx="954.5" cy="213.8" r="3.5" fill="#5a9be0"/>
+<circle cx="954.5" cy="213.8" r="3.5" fill="#5a9be0"/>
+<circle cx="954.5" cy="213.8" r="3.5" fill="#5a9be0"/>
+<text x="942.5" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">Spike peak</text>
+<circle cx="1015.5" cy="274.4" r="3.5" fill="#e0a040"/>
+<circle cx="1027.5" cy="242.0" r="3.5" fill="#e06a3a"/>
+<circle cx="1039.5" cy="213.8" r="3.5" fill="#5a9be0"/>
+<text x="1027.5" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">Gating</text>
+<circle cx="1100.5" cy="305.6" r="3.5" fill="#e0a040"/>
+<circle cx="1100.5" cy="263.6" r="3.5" fill="#e0a040"/>
+<circle cx="1100.5" cy="258.8" r="3.5" fill="#e0a040"/>
+<circle cx="1100.5" cy="281.6" r="3.5" fill="#e0a040"/>
+<circle cx="1112.5" cy="272.0" r="3.5" fill="#e06a3a"/>
+<circle cx="1112.5" cy="257.6" r="3.5" fill="#e06a3a"/>
+<circle cx="1112.5" cy="247.4" r="3.5" fill="#e06a3a"/>
+<circle cx="1112.5" cy="239.6" r="3.5" fill="#e06a3a"/>
+<circle cx="1124.5" cy="243.8" r="3.5" fill="#5a9be0"/>
+<circle cx="1124.5" cy="229.4" r="3.5" fill="#5a9be0"/>
+<circle cx="1124.5" cy="219.2" r="3.5" fill="#5a9be0"/>
+<circle cx="1124.5" cy="217.4" r="3.5" fill="#5a9be0"/>
+<text x="1112.5" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">Undershoot</text>
+<circle cx="1185.5" cy="266.6" r="3.5" fill="#e0a040"/>
+<circle cx="1185.5" cy="260.0" r="3.5" fill="#e0a040"/>
+<circle cx="1185.5" cy="240.2" r="3.5" fill="#e0a040"/>
+<circle cx="1185.5" cy="257.6" r="3.5" fill="#e0a040"/>
+<circle cx="1197.5" cy="241.4" r="3.5" fill="#e06a3a"/>
+<circle cx="1197.5" cy="249.8" r="3.5" fill="#e06a3a"/>
+<circle cx="1197.5" cy="212.6" r="3.5" fill="#e06a3a"/>
+<circle cx="1197.5" cy="236.0" r="3.5" fill="#e06a3a"/>
+<circle cx="1209.5" cy="213.8" r="3.5" fill="#5a9be0"/>
+<circle cx="1209.5" cy="214.4" r="3.5" fill="#5a9be0"/>
+<circle cx="1209.5" cy="198.2" r="3.5" fill="#5a9be0"/>
+<circle cx="1209.5" cy="173.6" r="3.5" fill="#5a9be0"/>
+<text x="1197.5" y="428" fill="#9a9a92" font-size="11" text-anchor="middle">Recovery damping</text>
+<rect x="90" y="446" width="18" height="4" fill="#e0a040"/><text x="114" y="452" fill="#ddd" font-size="13">A1 · 55 Hz</text>
+<rect x="210" y="446" width="18" height="4" fill="#e06a3a"/><text x="234" y="452" fill="#ddd" font-size="13">A2 · 110 Hz</text>
+<rect x="330" y="446" width="18" height="4" fill="#5a9be0"/><text x="354" y="452" fill="#ddd" font-size="13">A3 · 220 Hz</text>
+<text x="30" y="480" fill="#9a9a92" font-size="13">Before, a short sodium rise locked the crowd at a quarter turn and a long one past two thirds. Now every shape crosses between 0.40 and 0.53.</text>
+</svg>

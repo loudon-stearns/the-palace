@@ -61,6 +61,7 @@ LN001 = -4.605170185988091
 TWO_PI = 2.0 * math.pi
 
 
+RISE_EXP = 0.22                   # fitted: the lock moves with Na rise share less than rise_s predicts (taper/shape/)
 LOCK_SCALE = 1.5                  # fitted: crowds half-lock at 1.5x the bare prediction (taper/README.md)
 RATIO_MAX = 16.0 / 3.0            # the knob's top: 8x the bare prediction
 K_MAX = 0.5                       # never kick harder than this, near the refractory ceiling
@@ -189,7 +190,8 @@ class Crowd:
         c0 = math.pow(1.0 - 1.0 / lt0, m0)
         slope0 = max(1.0 / (lt0 * (1.0 - c0)) - 1.0 / lt0, 0.012 / m0)
         spread_eff = math.sqrt(hf * hf + hthr * hthr + 0.09 * htau * htau)
-        lock_k = spread_eff * per0 * slope0 / (rise_s * self.ksr)
+        # a spike's kick grows slower than its rise share (taper/shape/)
+        lock_k = spread_eff * per0 * slope0 * math.pow(rise_fr / 0.3, RISE_EXP) / (rise_s * self.ksr)
         K = min(K_MAX, LOCK_SCALE * ratio(v["couple"][k]) * lock_k)
         kick = K * self.ksr * self.mf
         span = peak - hyp

@@ -18,7 +18,7 @@ Rebuild after any change to the plugin's knobs, editor or engine: `python3 make.
 - **`check-browser.mjs`:** the page in headless Chromium, served over http. It clicks wake, holds A2 from the H key, and reads the worklet's probes at three Coupling settings: agreement 0.18 at 0.1, 0.52 at 0.5 (the edge of the lock, as the knob promises), 0.97 at 0.9, the note at 110.0 Hz, 61 probe messages a second (the worklet keeps up in real time), silence after release, no page errors. `check-browser.json` holds the numbers and `playing.png` is the page mid-note at Coupling 0.62.
 - **CPU, `engine.js` in Node on the M1 Max** (`cpu.txt`): 32 neurons take 1.7% of a core at 44.1 kHz, 64 take 3.7%, and 8.0% at 96 kHz. About twice the plugin's C++, and far inside a browser's budget.
 
-Since 2026-11-29 the page carries the plugin's 0.2.0 knobs, Gating among them. `check.py` passes on all five paths (2.2e-16 on the new `gating` path) and `check-browser.mjs` still passes.
+Since 2026-11-29 the page carries the plugin's 0.2.1 engine: the 0.2.0 knobs, Gating among them, and Coupling's allowance for Na rise share. `check.py` passes on all five paths (1.6e-13 at worst) and `check-browser.mjs` still passes, agreement 0.52 at Coupling 0.5.
 
 ## Not checked
 

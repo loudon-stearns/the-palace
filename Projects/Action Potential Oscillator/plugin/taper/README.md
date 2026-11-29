@@ -23,6 +23,8 @@ Measured (`knob.tsv`, 25 settings: notes A1 to E4, spreads 0 to 0.3, leak 1 to 5
 - **Rate spread 0.** A nearly identical crowd snaps into lock instead of climbing, somewhere between 0.1 and 0.6.
 - **Wide spreads (0.3 and over)** climb early and level off below full agreement, because the crowd's outliers never join.
 
+- **Spike shape (checked 2026-11-29, `shape/`).** Na rise share moved the lock from 0.27 to 0.65 until the model allowed for it; now 0.40 to 0.53. Spike peak and Gating don't move it at all. A deep Undershoot (−0.8) locks a little early, at 0.37 to 0.48, and heavy Recovery damping (2) a little late, up to 0.59.
+
 ## Files
 
 - `sweep.cpp` — the measuring harness (build line at its top). `cases.txt`, `cases-knob.txt` and `lk.txt` are the settings it ran.

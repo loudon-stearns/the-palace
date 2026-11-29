@@ -6,7 +6,7 @@
   "manufacturer_code": "Loud",
   "plugin_code": "Apot",
   "kind": "instrument",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "hostcheck": [
     "couple=0.8",
     "spread=0.3",
