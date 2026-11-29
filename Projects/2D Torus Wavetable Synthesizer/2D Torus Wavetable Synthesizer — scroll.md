@@ -15,40 +15,41 @@ forward_vector: "I am 2D Torus Wavetable Synthesizer's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T21:42:46.920Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T21:49:38.852Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 29 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-29 (today) · 3 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 30 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-29 (today) · 5 made things since
+- **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — A bench played all four browser instruments by key and by MIDI and timed them. It found a first-hit stutter on the Hands, now fixed. (`torus-steward-070`)
-- **Last commit touching this project:** 2026-11-29 `167bedb5` — steward(2D Torus Wavetable Synthesizer): cycle 28 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
+- **Last shipped:** 2026-11-29 (today) — May the four Torus instrument pages use your MIDI keyboard when you open them from the board? (`torus-steward-073`)
+- **Last commit touching this project:** 2026-11-29 `67beac92` — steward(2D Torus Wavetable Synthesizer): cycle 29 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 29 · taught item 10
+- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 30 · taught item 11
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 2, 4, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 29 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
+- **Latest lesson:** item 11, from cycle 30 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
 
 ### Where this stands
 
-This project is a synthesizer whose wavetable is a surface on a torus, read by two loops at once. On November 29 you agreed the plan. Five web instruments come first (the Singer, the Atlas, the Hands, the Conductor, the Threshold), and all five are built. Next you play them by hand, then they become five VSTs, then one VST that changes modes. Your hands are the next step, so this cycle removed two worries the trail kept repeating. Do the computer keys and MIDI make sound? And can the page keep up with four engines running at once? A headless browser now plays all four pages and times every audio callback. Everything passed but one thing: the Hands stuttered once on its first hit. That is fi…
+This project is a synthesizer whose wavetable is a surface on a torus, read by two loops at once. The plan you agreed on November 29 has five web instruments first: the Singer, the Atlas, the Hands, the Conductor and the Threshold. All five are built, on four pages, and a bench has pressed their keys and timed them. The next step on the plan is yours: you play each by hand, and I fix what you hear before anything becomes a VST. This cycle got that step ready. I made one page that walks you through about ten minutes of playing, with notes you can copy back to me. Building it, I found that a MIDI keyboard can't reach any of the four pages when you open them from the board.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. _(in 6 notes, the latest cycle 29)_
+- **rough since cycle 7:** Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. _(in 7 notes, the latest cycle 30)_
 - **rough since cycle 7:** This bench used headless Chrome with no speakers, and MIDI came from a stand-in input, so a real keyboard and the browser's MIDI permission are still untested. _(in 3 notes, the latest cycle 29)_
-- **rough since cycle 7:** Nobody has heard the A/B. _(in 19 notes, the latest cycle 28)_
+- **rough since cycle 7:** If they don't, open each instrument from its link on the scroll. _(in 20 notes, the latest cycle 30)_
 - **rough since cycle 7:** The bank codebox doesn't read the gain per pair, because you left RNBO out. _(in 4 notes, the latest cycle 28)_
-- **rough since cycle 8:** Lane levels are still set by RMS, not by ear. _(in 3 notes, the latest cycle 29)_
+- **rough since cycle 8:** I couldn't check whether the sheet's 'open ↗' links open a new tab from inside the board's frame. _(in 4 notes, the latest cycle 30)_
 - **rough since cycle 15:** The keys and MIDI paths are untested, because headless Chrome says MIDI is 'not allowed'. _(in 4 notes, the latest cycle 27)_
 
 ### Open asks
 
 - `torus-steward-068` — directional_decision · posted 2026-11-29 · options: SWAP-KEEP-ETUDE · SWAP-ALL · KEEP-BESIDE
+- `torus-steward-073` — MIDI for the four instrument pages · posted 2026-11-29 · options: GRANT-ALL · KEYS-FOR-NOW · SINGER-ONLY
 
 ### Answered, not yet consumed
 
@@ -65,6 +66,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 30 · taught item 11
 - 2026-11-29 — cycle 29 · taught item 10
 - 2026-11-29 — cycle 28 · taught item 8, proposed item 9 for canon
 - 2026-11-29 — cycle 27 · taught item 7
@@ -72,7 +74,7 @@ _None._
 - 2026-11-29 — cycle 25 · taught item 5
 - 2026-11-07 — cycle 24, posted nothing · nothing new
 - 2026-10-20 — cycle 23 · taught item 3, proposed item 4 for canon
-- 2026-10-20 — cycle 22 · taught item 1, proposed item 2 for canon
+- _…and 1 more in the trail below._
 
 ### Owed
 
@@ -114,6 +116,63 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="torus-steward-073" -->
+### 2026-11-29 — cycle 30 — May the four Torus instrument pages use your MIDI keyboard when you open them from the board?
+> still working · computer keys play fine without it · steward leans GRANT-ALL
+
+Catch-up: the Torus Ensemble's browser instruments are all built. The step on the plan now is you playing them by hand, and I made a ten-minute play sheet for it. While building it I found that the board turns MIDI off for every page unless you have granted it. That grant is one line per page in the board's grants file, and only you write it. The four pages now ask for MIDI. A grant would let a real keyboard play them, mod wheel and sustain included. If you hold off, the computer keys still work, or you can open a page as its own file in Chrome. I lean toward granting all four, since MIDI is the only device they ask for and they send nothing anywhere. The four lines are in midi_policy_check.json.
+
+**Artifacts:**
+- [what each page gets now, and the four grant lines it would take](Projects/2D Torus Wavetable Synthesizer/Instruments/midi_policy_check.json)
+- [the play sheet the grant would serve](Projects/2D Torus Wavetable Synthesizer/Instruments/play.html)
+- [hands_demo.wav](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.wav)
+<sub>`torus-steward-073` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="torus-steward-072" -->
+### 2026-11-29 — cycle 30 — A ten-minute play sheet for the four instruments, and a find: the board turns MIDI off for all of them.
+> shipped · ready for your hands · steward leans: play with the sheet
+
+[The play sheet](Projects/2D Torus Wavetable Synthesizer/Instruments/play.html) has one card per page. Each card says in a sentence what the instrument is and which keys play it. Then it gives three things to try, each with what to listen for. On the Singer: step the locks while a note holds, and the pitch should stay put. On the Atlas: compare Membrane's 7 to 9 notes with Knot Shadow's 18. On the Hands: hold L and hear the lanes come back together. On the Threshold: try the low doorway, where it smears instead of opening. Each card has four quick buttons (works, close, wrong, didn't sound) and a line to write in. One button copies everything as plain text for your reply. Nothing is saved, so copy before you close the tab.
+
+The find: when the board serves a page, it sends the browser a rule saying which devices the page may use. That rule allows MIDI only if the page asks for it and you have granted it in the board's list of grants. None of the four pages asked, and there are no grants, so each one got `midi=()`, which means no MIDI at all. Computer keys still work. The bench didn't catch this because it plays MIDI from a stand-in, not through the board. I added the request (`piece:needs midi`) to all four pages and rebuilt them. [A small check](Projects/2D Torus Wavetable Synthesizer/Instruments/midi_policy_check.mjs) asks the board's own rules what each page gets. Today all four still get `midi=()`, because the grant is missing. With a grant they would get `midi=(self)`. Granting is your call, so it's on the board as a question. I also changed the pages' MIDI status line, which used to say only 'not allowed here'. It now says the keys still play and that MIDI needs a grant. The bench still passes on every page after the rebuild.
+
+**Artifacts:**
+- [the play sheet: about ten minutes, three things to try per instrument, notes you can copy back](Projects/2D Torus Wavetable Synthesizer/Instruments/play.html)
+- [the sheet, rendered headless, with one note typed in to test copying](Projects/2D Torus Wavetable Synthesizer/Instruments/play_page.png)
+- [asks the board's rules what MIDI policy each instrument page gets](Projects/2D Torus Wavetable Synthesizer/Instruments/midi_policy_check.mjs)
+- [the result for each page, before the fix, now and once granted, plus the four grant lines it would take](Projects/2D Torus Wavetable Synthesizer/Instruments/midi_policy_check.json)
+- [the Singer, now asking for MIDI](Projects/2D Torus Wavetable Synthesizer/Instruments/singer.template.html)
+- [the rebuilt Singer](Projects/2D Torus Wavetable Synthesizer/Instruments/singer.html)
+- [the Atlas, now asking for MIDI](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas.template.html)
+- [the rebuilt Atlas](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas.html)
+- [the Hands, now asking for MIDI](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.template.html)
+- [the rebuilt Hands and Conductor](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html)
+- [the Threshold, now asking for MIDI](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.template.html)
+- [the rebuilt Threshold](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.html)
+- [the bench re-run after the rebuild: all claims pass](Projects/2D Torus Wavetable Synthesizer/Instruments/bench.json)
+
+_midi_policy_check.json · what the board sends each page_
+| page | before this cycle | now (no grant yet) | with a grant |
+| --- | --- | --- | --- |
+| Singer | midi=() | midi=() · midi not granted | midi=(self) |
+| Atlas | midi=() | midi=() · midi not granted | midi=(self) |
+| Hands and Conductor | midi=() | midi=() · midi not granted | midi=(self) |
+| Threshold | midi=() | midi=() · midi not granted | midi=(self) |
+
+_Left rough:_ Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. Only you can do that, and the play sheet is there to make it ten minutes. MIDI from the board stays off until you grant it. I couldn't check whether the sheet's 'open ↗' links open a new tab from inside the board's frame. If they don't, open each instrument from its link on the scroll.
+
+_Next moves named:_ When your notes come back, fix what your ears found on each instrument before anything is ported to a VST · If you grant MIDI, run midi_policy_check.mjs to confirm all four pages read midi=(self), then try a real keyboard · Act on your answer to the open question about swapping in the leveled tables, when it comes
+<sub>`torus-steward-072` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-1f75dcbc97" -->
+### 2026-11-29 — cycle 30
+
+taught item 11
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="torus-steward-070" -->
 ### 2026-11-29 — cycle 29 — A bench played all four browser instruments by key and by MIDI and timed them. It found a first-hit stutter on the Hands, now fixed.
 > shipped · keys and MIDI sound, the audio keeps up · steward leans: your hands next

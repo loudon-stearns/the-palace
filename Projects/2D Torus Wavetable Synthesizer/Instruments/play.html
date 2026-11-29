@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="skin-graphite">
+<head>
+<meta charset="utf-8">
+<title>Ten minutes with the Torus Ensemble · 2D Torus Wavetable Synthesizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --serif: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --bg: #0a0a0f; --bg-elev-1: #12121a; --bg-elev-2: #1a1a28; --border: #4a4a5e;
+    --border-soft: rgba(255,255,255,0.06);
+    --fg-1: #e8e8f0; --fg-2: #c8c8d8; --fg-3: #8a8aa0; --fg-4: #4a4a5a;
+    --accent: #e8b84a; --accent-soft: rgba(232,184,74,0.10); --warn: #ff9b4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg-1); font-family: var(--sans); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 24px 40px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 36px; margin: 6px 0 8px; line-height: 1.15; }
+  p.lead { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--fg-2); margin: 0 0 18px; }
+  section.card { background: var(--bg-elev-1); border: 1px solid var(--border-soft); border-radius: 6px; padding: 16px 18px 18px; margin-top: 16px; }
+  section.card.done { border-color: rgba(232,184,74,0.45); }
+  .head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0; }
+  .mins { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  a.open { font-family: var(--mono); font-size: 12px; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: 4px; padding: 5px 10px; margin-left: auto; }
+  a.open:hover { box-shadow: 0 0 14px rgba(232,184,74,0.25); }
+  p.what { font-family: var(--serif); font-size: 17px; line-height: 1.55; color: var(--fg-2); margin: 8px 0 6px; }
+  .keys { font-family: var(--mono); font-size: 12px; color: var(--fg-3); margin: 4px 0 10px; }
+  .keys kbd { font-family: var(--mono); background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; color: var(--fg-1); }
+  ol { margin: 6px 0 10px; padding-left: 22px; }
+  ol li { margin: 8px 0; line-height: 1.5; }
+  ol li .do { color: var(--fg-1); }
+  ol li .ear { display: block; color: var(--fg-3); font-size: 14px; margin-top: 2px; }
+  ol li .ear::before { content: 'listen for · '; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  textarea { width: 100%; min-height: 64px; background: var(--bg-elev-2); color: var(--fg-1); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; font-family: var(--sans); font-size: 14px; line-height: 1.45; resize: vertical; }
+  textarea::placeholder { color: var(--fg-4); }
+  .feel { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+  .feel button, .bar button { font-family: var(--mono); font-size: 12px; background: var(--bg-elev-2); color: var(--fg-2); border: 1px solid var(--border); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+  .feel button.on { border-color: var(--accent); color: var(--accent); }
+  .bar { display: flex; gap: 10px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .bar button.primary { border-color: var(--accent); color: var(--accent); }
+  #out { display: none; margin-top: 10px; min-height: 200px; font-family: var(--mono); font-size: 12px; }
+  .note { font-family: var(--mono); font-size: 11px; color: var(--fg-3); line-height: 1.6; }
+  .note b { color: var(--warn); font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">2D Torus Wavetable Synthesizer · the Torus Ensemble · before anything becomes a VST</div>
+  <h1>Ten minutes with the Torus Ensemble</h1>
+  <p class="lead">Five instruments on one torus engine, in four pages; the Hands and the Conductor share one. Each was built to play part of Étude No. 2. A bench has pressed their keys and timed them, but nobody has played them yet. Here are three things to try on each, about two minutes apiece, with what to listen for. Write a line when something sounds wrong, or right. What you write here is the list I fix before anything is ported.</p>
+  <p class="note">Computer keys work everywhere. <b>A MIDI keyboard does not work yet when a page is opened from the board</b>: the board turns MIDI off for every page you haven't granted it to. That grant is waiting on the board as a question. Until then, use the computer keys, or open the page as its own file in Chrome.</p>
+
+  <section class="card" id="singer" data-name="The Singer">
+    <div class="head"><h2>The Singer</h2><span class="mins">≈ 2 min</span><a class="open" href="singer.html" target="_blank" rel="noopener">open the Singer ↗</a></div>
+    <p class="what">The lead voice: the étude's hero, mentor and reed. You play a note and it solves the engine for that note on whatever lock it is on, so changing the lock changes the colour and keeps the pitch.</p>
+    <div class="keys">press <kbd>start sound</kbd> · notes <kbd>a</kbd>–<kbd>k</kbd> · octave <kbd>z</kbd> <kbd>x</kbd> · locks <kbd>1</kbd>–<kbd>0</kbd> · let go <kbd>space</kbd> (hold)</div>
+    <ol>
+      <li><span class="do">Hold <kbd>g</kbd> and step the locks with <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd> while it sounds.</span><span class="ear">the pitch stays put and only the colour changes. If the note jumps on any lock, write down which number.</span></li>
+      <li><span class="do">Play a slow tune with the keys touching (legato), then the same tune detached.</span><span class="ear">a scoop into each new note, a glide on tied notes, vibrato that arrives late. Does it sing, or does it sound like a machine imitating singing?</span></li>
+      <li><span class="do">Hold a note, then hold <kbd>space</kbd> for two seconds and let it go.</span><span class="ear">the voice drifts off its ratio and shimmers, then snaps back onto the note. The snap is meant to feel like a reward.</span></li>
+    </ol>
+    <div class="feel"></div>
+    <textarea placeholder="what you heard on the Singer — one line is plenty"></textarea>
+  </section>
+
+  <section class="card" id="atlas" data-name="The Atlas">
+    <div class="head"><h2>The Atlas</h2><span class="mins">≈ 2 min</span><a class="open" href="atlas.html" target="_blank" rel="noopener">open the Atlas ↗</a></div>
+    <p class="what">A pad for every lock, laid out a by b, the way you clicked through the voicing atlas rhythmically in the étude. Two modes: one note in many faces, or each lock as its own note in a scale.</p>
+    <div class="keys">press <kbd>start sound</kbd> · pads <kbd>1</kbd>–<kbd>5</kbd> <kbd>q</kbd>–<kbd>t</kbd> <kbd>a</kbd>–<kbd>g</kbd> <kbd>z</kbd>–<kbd>b</kbd> <kbd>6</kbd>–<kbd>0</kbd> · the pole <kbd>`</kbd> · note <kbd>[</kbd> <kbd>]</kbd> · hold <kbd>space</kbd></div>
+    <ol>
+      <li><span class="do">In "same note, new face", tap pads in a rhythm, any row.</span><span class="ear">one pitch, a new timbre on every tap, with a short flicker between. The flicker is the engine sweeping through the locks in between, and it is meant to be part of the sound.</span></li>
+      <li><span class="do">Switch to "its own scale" and play across the pads on Membrane, then on Knot Shadow.</span><span class="ear">Membrane gives the same note for a:b and b:a, so its pads play only 7 to 9 different notes. Knot Shadow isn't symmetric, so it gives 18. Does either one sound like a scale you'd want to write in?</span></li>
+      <li><span class="do">Press "the trickster's five", then ▸ run.</span><span class="ear">the two-loop sequencer cycling five locks against the beat. Does it groove, or does it only sound clever?</span></li>
+    </ol>
+    <div class="feel"></div>
+    <textarea placeholder="what you heard on the Atlas"></textarea>
+  </section>
+
+  <section class="card" id="hands" data-name="The Hands and the Conductor">
+    <div class="head"><h2>The Hands and the Conductor</h2><span class="mins">≈ 3 min</span><a class="open" href="hands.html" target="_blank" rel="noopener">open the Hands ↗</a></div>
+    <p class="what">Drums grown from the surfaces: a kick from the plain 1D wavetable at the pole, and a bell and a shaker from Chladni, read off every ratio. A tempo curve above them that every lane follows.</p>
+    <div class="keys">start/stop <kbd>space</kbd> · strike kick, bell, shaker <kbd>z</kbd> <kbd>x</kbd> <kbd>c</kbd> · let go together <kbd>L</kbd> (hold)</div>
+    <ol>
+      <li><span class="do">With the feel on 12/8, press <kbd>space</kbd> and let two bars go round.</span><span class="ear">eighths that are stretched, not swung: the jembe feel from the étude. Is the kick sitting where your body expects it?</span></li>
+      <li><span class="do">Change the curve to "the cave", which runs at 80 and then slides down to 40.</span><span class="ear">the whole kit slowing together like the étude's first tempo slides. Does the groove survive at 40, or fall apart?</span></li>
+      <li><span class="do">While it runs, hold <kbd>L</kbd> for a bar, then let go.</span><span class="ear">the lanes drifting off each other's clock, then landing together again. How it lands is the point.</span></li>
+    </ol>
+    <div class="feel"></div>
+    <textarea placeholder="what you heard on the Hands and the Conductor"></textarea>
+  </section>
+
+  <section class="card" id="threshold" data-name="The Threshold">
+    <div class="head"><h2>The Threshold</h2><span class="mins">≈ 2 min</span><a class="open" href="threshold.html" target="_blank" rel="noopener">open the Threshold ↗</a></div>
+    <p class="what">A voice that stands in a doorway between two locks, where the two scan rates share no ratio and no pitch can settle. This was the étude's guardian growl and shadow churn. Stir, shear and bend are its big controls.</p>
+    <div class="keys">press <kbd>sound on</kbd> · notes <kbd>a</kbd>–<kbd>k</kbd> · drag the stir × shear pad · drag the doorway strip to ride the edge</div>
+    <ol>
+      <li><span class="do">Hold <kbd>a</kbd> and drag the doorway strip slowly from the middle out to one side.</span><span class="ear">no settled pitch in the middle, then a snap into a note at the edge. Where the snap lands is the instrument.</span></li>
+      <li><span class="do">Hold a low note and drag the stir × shear pad around in circles.</span><span class="ear">the growl and the churn. Does it feel like a hand on the sound, or like a filter sweep?</span></li>
+      <li><span class="do">Try the same thing in C1–C2 and then in C3–C4.</span><span class="ear">low down, the doorway is only a few hertz off a lock, so it smears instead of spreading. Higher up, it should open wide. Is the low one still worth having?</span></li>
+    </ol>
+    <div class="feel"></div>
+    <textarea placeholder="what you heard on the Threshold"></textarea>
+  </section>
+
+  <section class="card" id="all" data-name="All four">
+    <div class="head"><h2>And then</h2></div>
+    <p class="what">Which one would you reach for first to make the next song? And which one should become the first VST?</p>
+    <textarea placeholder="the one you'd reach for, and why"></textarea>
+  </section>
+
+  <div class="bar">
+    <button class="primary" id="copy">copy my notes</button>
+    <span class="note" id="said">paste them as your reply on the board, or anywhere I'll read them. Nothing here is saved: copy before you close the tab.</span>
+  </div>
+  <textarea id="out" readonly></textarea>
+</main>
+<script>
+(function () {
+  var FEELS = ['works', 'close', 'wrong', 'didn’t sound'];
+  document.querySelectorAll('section.card').forEach(function (card) {
+    var row = card.querySelector('.feel'); if (!row) return;
+    FEELS.forEach(function (f) {
+      var b = document.createElement('button'); b.textContent = f;
+      b.onclick = function () {
+        var on = !b.classList.contains('on');
+        row.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+        if (on) b.classList.add('on');
+        card.classList.toggle('done', on);
+      };
+      row.appendChild(b);
+    });
+  });
+  document.getElementById('copy').onclick = function () {
+    var lines = ['Torus Ensemble, played by hand, ' + new Date().toISOString().slice(0, 10)];
+    document.querySelectorAll('section.card').forEach(function (card) {
+      var feel = card.querySelector('.feel button.on'), text = card.querySelector('textarea').value.trim();
+      if (!feel && !text) return;
+      lines.push('', card.dataset.name + (feel ? ' — ' + feel.textContent : ''));
+      if (text) lines.push(text);
+    });
+    var all = lines.join('\n'), out = document.getElementById('out'), said = document.getElementById('said');
+    out.value = all; out.style.display = 'block';
+    var fallback = function () { out.focus(); out.select(); said.textContent = 'the browser kept the clipboard to itself here: your notes are selected below, so press ⌘C.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(all).then(function () { said.textContent = 'copied. Paste it as your reply on the board.'; }, fallback);
+    else fallback();
+  };
+})();
+</script>
+</body>
+</html>

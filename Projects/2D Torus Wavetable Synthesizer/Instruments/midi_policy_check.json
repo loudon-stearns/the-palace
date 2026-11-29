@@ -1,0 +1,111 @@
+{
+  "checked": "2026-11-29T21:51:30.408Z",
+  "pages": [
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/singer.html",
+      "before": {
+        "midi": "midi=()",
+        "chips": []
+      },
+      "now": {
+        "midi": "midi=()",
+        "chips": [
+          "midi · not granted"
+        ]
+      },
+      "granted": {
+        "midi": "midi=(self)",
+        "chips": [
+          "midi"
+        ]
+      }
+    },
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/atlas.html",
+      "before": {
+        "midi": "midi=()",
+        "chips": []
+      },
+      "now": {
+        "midi": "midi=()",
+        "chips": [
+          "midi · not granted"
+        ]
+      },
+      "granted": {
+        "midi": "midi=(self)",
+        "chips": [
+          "midi"
+        ]
+      }
+    },
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html",
+      "before": {
+        "midi": "midi=()",
+        "chips": []
+      },
+      "now": {
+        "midi": "midi=()",
+        "chips": [
+          "midi · not granted"
+        ]
+      },
+      "granted": {
+        "midi": "midi=(self)",
+        "chips": [
+          "midi"
+        ]
+      }
+    },
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.html",
+      "before": {
+        "midi": "midi=()",
+        "chips": []
+      },
+      "now": {
+        "midi": "midi=()",
+        "chips": [
+          "midi · not granted"
+        ]
+      },
+      "granted": {
+        "midi": "midi=(self)",
+        "chips": [
+          "midi"
+        ]
+      }
+    }
+  ],
+  "grant_lines_proposed": [
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/singer.html",
+      "allow": [
+        "midi"
+      ],
+      "yes": "Loudon, <date>"
+    },
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/atlas.html",
+      "allow": [
+        "midi"
+      ],
+      "yes": "Loudon, <date>"
+    },
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html",
+      "allow": [
+        "midi"
+      ],
+      "yes": "Loudon, <date>"
+    },
+    {
+      "piece": "Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.html",
+      "allow": [
+        "midi"
+      ],
+      "yes": "Loudon, <date>"
+    }
+  ]
+}

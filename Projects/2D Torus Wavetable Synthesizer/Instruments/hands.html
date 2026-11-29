@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>The Hands and the Conductor · Torus Ensemble · 2D Torus Wavetable Synthesizer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="midi">
 <style>
   :root {
     --serif: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
@@ -801,7 +802,7 @@ if (typeof module !== 'undefined') module.exports = HANDS;
           else if (st === 0xb0 && d[1] === 1) { cond.ride = Math.round(-30 + 60 * v); document.getElementById('ride').value = cond.ride; }
         }; });
       document.getElementById('midi').textContent = 'midi: ' + (n ? n + ' input' + (n > 1 ? 's' : '') : 'none found');
-    }, function () { document.getElementById('midi').textContent = 'midi: not allowed here'; });
+    }, function () { document.getElementById('midi').textContent = 'midi: refused here · the keys still play · in the board MIDI needs a grant'; });
   } else document.getElementById('midi').textContent = 'midi: not in this browser';
 
   function frame() {

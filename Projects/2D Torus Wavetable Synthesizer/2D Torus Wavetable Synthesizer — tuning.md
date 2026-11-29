@@ -72,3 +72,8 @@ What 2D Torus Wavetable Synthesizer's steward cycles taught the page, and the ch
 
 10. An engine that builds its tables on its first sample puts that cost in the first audio callback; build them when the instrument is made, and time the first callback apart from the rest, because an average hides it. *(offered by the steward, cycle 29)*
 - run · 2026-11-29 · cycle 29 · taught item 10
+
+## From cycle 30 — 2026-11-29
+
+11. The bench's stand-in MIDI tests a page's handling of note bytes, not whether the board lets MIDI in. The board serves pages with a device policy that allows MIDI only when the page declares piece:needs midi and grants.json has a line for it, so a device check has to read that policy too. *(offered by the steward, cycle 30)*
+- run · 2026-11-29 · cycle 30 · taught item 11
