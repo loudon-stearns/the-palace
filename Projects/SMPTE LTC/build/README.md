@@ -59,11 +59,38 @@ is the clock: amber while it waits for trust, green once trusted, dim when the s
 - `reader/out/editor-mock.png` — the editor as the machinery's mock draws it, with no signal.
   `plugin.sh editor` photographs nothing in a headless run.
 
+## The writer's law (`writer-core/`), 2026-11-29
+
+Loudon chose (2026-11-29) that VST Template adds the host playhead to its machinery for every plugin, and
+the writer plugin waits for it. The law the writer will follow needs no JUCE, so it is built and checked
+here first, in plain C++ against a stand-in host.
+
+- `writer.hpp` — `ltc::Writer`: an encoder that follows a `Playhead { seconds, playing }` handed to it
+  once a block. It never sets its count to the playhead: it compares the frame the playhead implies
+  with its own and **moves by** the difference through `nudgeEncoder`, in whole frames and bits, and
+  only when off by a frame or more. An error under a frame (a bit or more) is **chased**, not moved:
+  the encoder's speed leans toward the playhead by up to 0.1 %, which tears no frame. Stopped, it is
+  silent. Never `setEncoder`.
+- `writer-cli.cpp` — the writer under a stand-in host: segments of blocks, each playing or stopped
+  from some second at some clock speed, with optional playhead jitter; float32 out, one line a move.
+- `check-writer.mjs` — 18 claims, all holding on 2026-11-29. Steady play at 30, 25 and 29.97 drop, at
+  host blocks of 512, 64 and 1, is byte-equal to `ltc-cli encode` from the same frame, one move at play
+  start and none after. A stop is silence and the resume picks the playhead up (the careful reader
+  re-locks two frames later). A locate from 3 s to 60 s is one move of 1710 frames, one break in the
+  frames read, and costs the reader one torn frame and 100 ms. Play from 0.37 s moves by frames and
+  bits. Jitter under a bit moves nothing; jitter of two bits leans the speed, tears nothing. A host
+  clock 0.05 % fast: with the trim off, 71 single-bit moves tear 139 of 1800 frames; with it on, no
+  move, speed leaned to 1.0005 at most, 1798 of 1800 frames read, the writer ending 1.2 bits behind.
+  The locate is the same signal with the trim on or off.
+- `playhead-request.md` — the note asked for VST Template's ledger: the `Playhead` shape, the hook, what
+  the harness and host check need. Proposed, since it is another page's memory.
+- `out/locate-stop-resume.wav` — eight seconds at 30 fps: play from 01:00:00:00, a locate to 01:01:00:00
+  at 3 s, a stop at 5 s, a resume at 6 s. The moves are audible as a tick where the frame tears.
+
 Next here:
-- The writer plugin needs the host's playhead, and the VST Template machinery passes `step()` none
-  (`machinery/src/PluginProcessor.cpp`). That is a change to VST Template's machinery, for its own
-  project: a playhead (seconds, playing or not) handed to the algorithm once a block. Then the writer
-  moves by the difference between the playhead and its own count, never to it.
+- When VST Template's machinery carries the playhead, `writer/` from `new-plugin.py --into` wraps
+  `writer.hpp` as LTC Writer, with offset, rate, deadband and trim as parameters, and `check-writer.mjs`
+  runs again through the harness instead of `writer-cli`.
 - The reader in Live: on the TIMECODE track beside GoButton, reading what GoButton sends.
 - gen~ stays paused (Loudon, 2026-10-16); the Build stop's side-by-side can show JavaScript and C++ now
   and take the codebox when the patching standards exist.

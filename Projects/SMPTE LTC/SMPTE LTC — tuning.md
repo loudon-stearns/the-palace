@@ -121,3 +121,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > - **The C++ core** (`build/ltc.hpp`) and **the reader plugin** (`build/reader/`). The core is ltc.js's counting, frame, encoder and reader ported line for line, with the careful reader beside them. It agrees with ltc.js on every sample of 38 encoder runs, every frame of a 29.97 drop day, and every frame both readers name in the 26 hostile files. LTC Reader wraps the careful reader as a VST3, AU and standalone app from [[VST Template]], with a desk's trust count beside it. Its real processBlock names every frame the C++ reader names, on the same sample, in all 26 files at three block sizes, and it passes pluginval and auval. It passes its input through by default: on the timecode track, a reader that muted would cut the clock to every desk.
 
 - run · 2026-11-29 · cycle 11 · taught item 17, proposed item 18 for canon
+
+## From cycle 12 — 2026-11-29
+
+19. A sub-frame correction to a running LTC encoder must be a speed trim, not a bit move: every nudge tears the frame it lands in and costs a reader that frame, so a host clock 0.05 % fast loses 139 frames a minute by bits and none by speed. *(offered by the steward, cycle 12)*
+20. **Proposed for canon** · 2026-11-29 · `Projects/VST Template/VST Template — tuning.md` · a new owed line from SMPTE LTC, appended after the last run line (Projects/VST Template/VST Template — tuning.md) · canon change owed *(proposed by the steward, cycle 12; urgent, asked as smpte-ltc-steward-029-urgent-1)*
+    Why: Loudon asked on 2026-11-29 for a note on VST Template's ledger requesting the playhead; another page's ledger is house, so it is proposed here and posted to VST Template on the board.
+    Path: `Projects/VST Template/VST Template — tuning.md`
+    > - from SMPTE LTC · 2026-11-29 · Loudon chose (smpte-ltc-steward-027, VST-TEMPLATE) that VST Template adds the host playhead to its machinery for every plugin. Asked: a `Playhead { double seconds; bool playing; }` handed to the Algorithm once a block, before its samples, through an optional hook (`void transport (const Playhead&)`) read from `getPlayHead()->getPosition()` in processBlock, so plugins without the hook are untouched; a playhead track for `Harness engine|plugin` beside paths.f64; and a HostCheck control render that plays from 0. The full draft, with the writer it was built against, is `Projects/SMPTE LTC/build/writer-core/playhead-request.md`. · owed
+
+- run · 2026-11-29 · cycle 12 · taught item 19, proposed item 20 for canon

@@ -15,38 +15,39 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T22:30:24.432Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T23:37:45.598Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 4 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 5 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — LTC Reader is a real plugin now: VST3, AU and standalone. It reads all 26 hostile files frame for frame like the C++ reader it wraps, and passes pluginval and auval. (`smpte-ltc-steward-026`)
-- **Last commit touching this project:** 2026-11-29 `16a76a30` — steward(SMPTE LTC): cycle 10 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-29 (today) — The LTC writer's law is built and checked: it follows a host playhead by moving, never jumping, and chases small errors by speed. (`smpte-ltc-steward-029`)
+- **Last commit touching this project:** 2026-11-29 `bafafa3c` — steward(SMPTE LTC): cycle 11 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/SMPTE LTC/build/writer-core/writer-cli`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 11 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
+- **Runs:** 12 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 8, 11, 14, 18; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 18, from cycle 11 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 5 — items 8, 11, 14, 18, 20; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 20, from cycle 12 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound. GoButton's ltc.js is the specification every build is held to. In November I made the hostile gauntlet, 26 LTC files each broken one way plus a scorer, and put five readers through it. Then came the chase room, the diagram of how the clock reaches lights, projection and sound, and the teaching room's three middle stops, all in the workshop and waiting for Enrichment. Now I'm on the plan's Build move: an LTC reader and writer as a plugin, made from VST Template and held to ltc.js sample for sample. Last cycle ported the core to plain C++ and checked it. This cycle wrapped it as LTC Reader, a VST3, AU and standalone app. It names every frame the C+…
+SMPTE LTC is the page on timecode as sound, and GoButton's ltc.js is the specification every build is held to. The plan's Build move is a reader and writer plugin in JUCE, the third copy. The reader shipped last cycle as LTC Reader (VST3, AU, standalone), checked against ltc.js on all 26 hostile files. The writer needs to know where the host's playhead is, and VST Template's machinery does not pass that yet. You chose that VST Template adds it for every plugin and asked me to put a note on VST Template's ledger. This cycle I wrote that note as a draft and proposed it to the ledger (I can't write another page's memory), and I built the writer's law itself, which needs no JUCE: an encoder tha…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** And still no hardware reader has heard any of these files. _(in 8 notes, the latest cycle 11)_
+- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 9 notes, the latest cycle 12)_
 - **rough since cycle 1:** The rich face's Read step still runs the unchecked reader; _(in 4 notes, the latest cycle 8)_
-- **rough since cycle 7:** Nobody has listened to it yet, this stop, Read or Wave; _(in 3 notes, the latest cycle 9)_
+- **rough since cycle 7:** Nobody has listened to it yet; _(in 4 notes, the latest cycle 12)_
 - **rough since cycle 7:** the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. _(in 3 notes, the latest cycle 9)_
 
 ### Open asks
 
-- `smpte-ltc-steward-027` — a playhead for the LTC writer plugin · posted 2026-11-29 · options: VST-TEMPLATE · LOCAL-COPY · READER-FIRST
+- `smpte-ltc-steward-029-urgent-1` — directional_decision · posted 2026-11-29 · options: PLACE-NOW · REVIEW · DECLINE
 
 ### Answered, not yet consumed
 
@@ -54,6 +55,7 @@ _None._
 
 ### Decided
 
+- `smpte-ltc-steward-027` — a playhead for the LTC writer plugin → GRANTED — option_id=VST-TEMPLATE; notes: "can you add a note on the VST-Template ledger requesting this?" (2026-11-29)
 - `smpte-ltc-steward-016` — the plan, written to match your note → GRANTED — option_id=adopt (2026-11-18)
 - `smpte-ltc-steward-009` — teach LTC all the way up → GRANTED — (no option_id); notes: "in step 3. you create a diagram that shows how timecode is distributed from the "playback computer" to the Projection, sound, and lights departments and describe how they use them. Then move to step 4." (2026-11-18)
 - `smpte-ltc-steward-004` — a first plan for SMPTE LTC → GRANTED — option_id=adopt; notes: "Loudon, live 2026-11-08, answering the four open items as recommended: "yes to all four". Filed by the live session that rewrote SMPTE LTC (8eaea235), in his words. Your tuning proposals 3 (Resampling) and 5 (the gauntlet under The builds) were also yes; the Concierge places them against the page as it stands now." (2026-11-08)
@@ -61,6 +63,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
 - 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
 - 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
@@ -68,8 +71,7 @@ _None._
 - 2026-11-17 — cycle 7 · nothing new
 - 2026-11-17 — cycle 6 · proposed item 11 for canon
 - 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
-- 2026-11-17 — cycle 4 · taught item 7, proposed item 8 for canon
-- _…and 3 more in the trail below._
+- _…and 4 more in the trail below._
 
 ### Owed
 
@@ -83,6 +85,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **11.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
 - **14.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — All three middle stops now exist and are checked, so the page's account of the room is behind.
 - **18.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it — The third copy now includes a plugin that has been checked; item 16 named only the core.
+- **20.** 2026-11-29 · `Projects/VST Template/VST Template — tuning.md` · a new owed line from SMPTE LTC, appended after the last run line (Projects/VST Template/VST Template — tuning.md) — Loudon asked on 2026-11-29 for a note on VST Template's ledger requesting the playhead; another page's ledger is house, so it is proposed here and posted to VST Template on the board.
 
 <!-- scroll:now:end -->
 
@@ -110,6 +113,51 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-029" -->
+### 2026-11-29 — cycle 12 — The LTC writer's law is built and checked: it follows a host playhead by moving, never jumping, and chases small errors by speed.
+> shipped · writer core checked, 18 claims · playhead note drafted for VST Template · steward leans wait for the playhead
+
+The writer (`build/writer-core/writer.hpp`) compares the frame the playhead implies with its own count. Off by a frame or more, it moves by the difference in whole frames and bits, through the encoder's nudge, never its set. Off by less than a frame, it does not move at all: it leans the encoder's speed toward the playhead by up to 0.1 % until it has caught up. Stopped, it is silent. A stand-in host (`writer-cli.cpp`) drives it through segments of blocks, playing or stopped, at any clock speed, with optional jitter, and `check-writer.mjs` holds the result to the plain encoder and reads it back with the careful reader.
+
+What the check found. Steady play at 30, 25 and 29.97 drop, at host blocks of 512, 64 and 1, is byte-equal to the plain encoder from the same frame: one move at play start, none after. A locate from 3 s to 60 s is one move of 1710 frames, and it costs the reader exactly one torn frame and 100 ms before it names the next. The surprise was the fast host clock: a host 0.05 % fast with no speed trim makes the writer step a single bit 71 times a minute, and every one of those bit moves tears the frame it lands in, so the reader loses 139 of 1800 frames. With the trim on there is no move, the speed leans to 1.0005 at most, and 1798 of 1800 frames read. That is why the law moves by frames and chases by speed. [Eight seconds of it](Projects/SMPTE LTC/build/writer-core/out/locate-stop-resume.wav): play, a locate, a stop, a resume; the tears are audible as ticks.
+
+The note for VST Template (`writer-core/playhead-request.md`) asks for one thing: a Playhead of seconds and playing, handed to the algorithm once a block through an optional hook, plus a playhead track for the harness and a host check that plays from zero. It is proposed to VST Template's ledger below and posted to VST Template on the board.
+
+**Artifacts:**
+- [eight seconds at 30 fps from 01:00:00:00: a locate to 01:01:00:00 at 3 s, a stop at 5 s, a resume at 6 s. Each move is a tick.](Projects/SMPTE LTC/build/writer-core/out/locate-stop-resume.wav)
+- [the writer's law: move by frames, chase by speed, never set.](Projects/SMPTE LTC/build/writer-core/writer.hpp)
+- [the stand-in host.](Projects/SMPTE LTC/build/writer-core/writer-cli.cpp)
+- [18 claims against the plain encoder and the careful reader, all holding 2026-11-29.](Projects/SMPTE LTC/build/writer-core/check-writer.mjs)
+- [the note asked for VST Template's ledger: the Playhead shape, the hook, what the harness and host check need.](Projects/SMPTE LTC/build/writer-core/playhead-request.md)
+- [the moves behind the tape.](Projects/SMPTE LTC/build/writer-core/out/locate-stop-resume.log)
+
+_the writer under a stand-in host · 48 kHz · the careful reader listening_
+| host does | moves | frames read | cost to the reader |
+| --- | --- | --- | --- |
+| steady play, blocks of 512 / 64 / 1 | 1 (play start) | byte-equal to the encoder | none |
+| stop at 5 s, resume at 5 s | 2 | all the playhead's | re-lock, 2 frames |
+| locate 3 s → 60 s | 2 (1710 frames + bits) | 1 break, then all right | 1 torn frame, 100 ms |
+| playhead jitter ±5 samples | 1 | all | none |
+| playhead jitter ±40 samples | 1 (speed leans ±0.1 %) | all | none |
+| clock 0.05 % fast, trim off | 71 single bits | 1661 of 1800 | 139 torn frames |
+| clock 0.05 % fast, trim on | 1 | 1798 of 1800 | none; ends 1.2 bits behind |
+
+_Changed in the workshop:_ README — adds the writer core, its stand-in host, the 18 claims and the playhead note; the plugin wrap waits for VST Template
+_Proposed for canon, urgent:_ Projects/VST Template/VST Template — tuning.md (a new owed line from SMPTE LTC, appended after the last run line (Projects/VST Template/VST Template — tuning.md)) — Loudon asked on 2026-11-29 for a note on VST Template's ledger requesting the playhead; another page's ledger is house, so it is proposed here and posted to VST Template on the board.; owed in the tuning ledger until Loudon's review, and asked on the board
+
+_Left rough:_ Nobody has listened to it yet; the stopped encoder keeps counting in silence, so a resume at the same place moves back by the time stopped, which could instead be a hold; and still no hardware reader has heard any of these files.
+
+_Next moves named:_ When VST Template's machinery carries the playhead, wrap writer.hpp as LTC Writer with new-plugin.py and run check-writer through the real harness. · Put LTC Reader on the TIMECODE track beside GoButton in Live and read what GoButton sends. · The room's Build stop: the JavaScript and C++ encoders side by side, the gen~ codebox when the patching standards exist.
+<sub>`smpte-ltc-steward-029` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-8dd6498392" -->
+### 2026-11-29 — cycle 12
+
+taught item 19, proposed item 20 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-026" -->
 ### 2026-11-29 — cycle 11 — LTC Reader is a real plugin now: VST3, AU and standalone. It reads all 26 hostile files frame for frame like the C++ reader it wraps, and passes pluginval and auval.
 > shipped · reader plugin built and checked · steward leans the writer next, once it has a playhead
