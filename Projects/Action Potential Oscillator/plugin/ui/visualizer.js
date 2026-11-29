@@ -33,7 +33,7 @@ const ActionPotentialAxon = (() => {
   const NOTE = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
   let el = null, cv = null, g = null, W = 0, H = 0, dpr = 1, hooks = null;
   let t = 0, phi = 0, drag = null;
-  let now = { sync: 0, mf: 0, f0: 110, env: 0, d: 32, couple: 0.006, spread: 0.1 };
+  let now = { sync: 0, mf: 0, f0: 110, env: 0, d: 32, couple: 0.5, spread: 0.1 };
   let rel = new Float32Array(SHOW), lastPh = new Int8Array(SHOW).fill(-1);
   let tpl = { v: new Float32Array([0.5]), q: new Uint8Array([0]), rest: 0.2 }, tplKey = "";
   const sparks = [];
@@ -106,7 +106,7 @@ const ActionPotentialAxon = (() => {
     cv.addEventListener("pointermove", e => {
       if (!drag) return;
       const [x, y] = at(e);
-      hooks.set("couple", Math.max(0, Math.min(0.04, drag.couple + (x - drag.x) * 0.04)));
+      hooks.set("couple", Math.max(0, Math.min(1, drag.couple + (x - drag.x) * 1)));
       hooks.set("spread", Math.max(0, Math.min(0.5, drag.spread - (y - drag.y) * 0.5)));
     });
     const up = () => { if (!drag) return; drag = null; hooks.end("couple"); hooks.end("spread"); };
@@ -121,7 +121,7 @@ const ActionPotentialAxon = (() => {
     const n = SIZES[Math.round(params.size ?? 3)] || 32;
     now = {
       sync: probes[0] || 0, mf: probes[1] || 0, f0: probes[2] || 110, env: probes[3] || 0,
-      n, d: Math.min(n, SHOW), couple: params.couple ?? 0.006, spread: params.spread ?? 0.1,
+      n, d: Math.min(n, SHOW), couple: params.couple ?? 0.5, spread: params.spread ?? 0.1,
     };
     const P = {
       leak: params.leak ?? 5, spike: params.spike ?? 1, rise: params.rise ?? 0.3, peak: params.peak ?? 1.5,
@@ -253,7 +253,7 @@ const ActionPotentialAxon = (() => {
     g.fillStyle = rgba(now.sync > 0.85 || now.d === 1 ? INK : CHG, 0.85);
     g.fillText(state, W - fs * (state.length * 0.62 + 1.2), fs * 1.6);
     g.fillStyle = rgba(INK, 0.5);
-    g.fillText(`coupling ${now.couple.toFixed(4)}   spread ${now.spread.toFixed(2)}`, fs, H - fs * 2.4);
+    g.fillText(`coupling ${now.couple.toFixed(2)}  (lock edge 0.50)   spread ${now.spread.toFixed(2)}`, fs, H - fs * 2.4);
     let x = fs;
     for (const [c, s] of [[CHG, "charge "], [NA, "Na⁺ in "], [KC, "K⁺ out "], [HYP, "recovery"]]) {
       g.fillStyle = rgba(c, 0.8); g.fillText(s, x, H - fs); x += g.measureText(s + " ").width;

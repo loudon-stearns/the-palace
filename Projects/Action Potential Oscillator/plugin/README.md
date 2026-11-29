@@ -8,7 +8,7 @@ In Live: Settings → Plug-Ins → Rescan, then Plug-Ins → Loudon Live → Act
 
 Mono, last note priority, with glide. The crowd keeps running between notes, silent, so a note lands on a crowd already in motion.
 
-- **Coupling** (hero): how hard each spike kicks every charging neuron. Turn it up and the crowd pulls into one tone. At the default spread it locks at about 0.006; at spread 0.2, about 0.02.
+- **Coupling** (hero): how hard each spike kicks every charging neuron. Turn it up and the crowd pulls into one tone. It reads 0 to 1, scaled to where this crowd locks on this note with these knobs, so **0.5 is the edge of the lock** anywhere on the keyboard, and the middle of the knob is the pulling-in (`taper/README.md`). Since 2026-11-29; it used to be 0 to 0.04 in even steps, and locked within the first fifth.
 - **Rate spread** (hero): how far apart the neurons' own rates are.
 - **Crowd**: 1, 8, 16, 32 or 64 neurons. **1 is the single neuron**, the Stage-4 oscillator on its own.
 - **Pitch anchor**: a locked crowd plays its fastest member's pitch; at 1 the spread is shifted so the lock lands on the note.
@@ -22,9 +22,9 @@ Mono, last note priority, with glide. The crowd keeps running between notes, sil
 
 The crowd drawn as one nerve fibre in 3D. Each ring is a neuron, slowest at the far end. Its girth is its voltage and its colour is the ion moving: amber charge, orange Na⁺ rise, blue K⁺ fall, violet recovery. Sodium sparks rush in as a ring fires and potassium sparks fly out. The neurons fire far too fast to draw, so the plugin sends where each sits in its cycle against the crowd (`c00..c31`), and the screen plays that back in slow motion, using the real waveform simulated from the knobs. Locked, the fibre breathes as one, with the fastest neurons a hair ahead. Scattered, it shimmers. At Crowd = 1 the rings are moments instead of neurons, and the fibre is the action potential itself. Drag on the glass: sideways is Coupling, up and down is Rate spread.
 
-## What was checked (2026-11-09)
+## What was checked (2026-11-09, again 2026-11-29 after the new Coupling scale and the pow cache)
 
-- Engine against sketch, sample for sample, all four paths at full length: worst 5.1e-8 of peak (tolerance 1e-6).
+- Engine against sketch, sample for sample, all four paths at full length: worst 5.1e-8 of peak (tolerance 1e-6). On 2026-11-29 the real plugin came within 0.63 dB on the lock-crossing path, where it was 1.53 dB before.
 - The real plugin, with automation landing once per 64-sample block: loudness within 0.18 dB on three paths. On `swell-32` it is 1.53 dB, at the moment the crowd crosses the lock with even level off, so that path allows 2 dB (the reason is in `reference/paths.py`).
 - Strict signature check on both installed bundles, pluginval at strictness 5, auval, and the host check: Coupling, Rate spread, Recovery damping and Spike length all change the sound.
 - `ui.py fit`: the editor fits at 980×660, 1100×720 and 1800×1100.
@@ -33,4 +33,4 @@ The crowd drawn as one nerve fibre in 3D. Each ring is a neuron, slowest at the 
 
 - Nobody has played it or listened to it.
 - The real editor window wasn't photographed (`plugin.sh editor` returned no picture from a headless session); the pictures in `proofs/` are the browser mock replaying a harness phrase through the real processor.
-- CPU wasn't measured. Each neuron does one `pow` per charging sample; 64 neurons should be cheap, but no one has measured it.
+- CPU: measured outside Live in `bench/`. Since 2026-11-29 the cache is installed and 64 neurons take 1.8% of a core at 44.1 kHz. Not measured inside Live.

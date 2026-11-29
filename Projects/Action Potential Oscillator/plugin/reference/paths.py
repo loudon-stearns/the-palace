@@ -8,7 +8,7 @@ SR = 44100
 PATHS = [
     # one held A2 while coupling climbs through the lock: a scattered crowd pulling into one tone
     dict(name="lock-sweep", secs=4.0,
-         values=dict(size="16", spread=0.1, couple=lambda t: 0.005 * t),
+         values=dict(size="16", spread=0.1, couple=lambda t: 0.25 * t),
          notes=[(0.0, 3.8, 45, 110)],
          gate=dict(exact_until=None, plugin_rms_db=1.5)),
     # the single neuron (Crowd = 1): the recovery's damping swept from ringing to smooth,
@@ -21,7 +21,7 @@ PATHS = [
     # eight neurons, locked, while the spike itself changes: longer, a slower Na rise,
     # a higher peak, a longer refractory time
     dict(name="spike-shape", secs=3.0,
-         values=dict(size="8", couple=0.02, spike=lambda t: 0.4 * (8.0 ** (t / 3.0)),
+         values=dict(size="8", couple=0.75, spike=lambda t: 0.4 * (8.0 ** (t / 3.0)),
                      rise=lambda t: 0.15 + 0.2 * t, peak=lambda t: 1.2 + 0.4 * t,
                      refr=lambda t: 1.0 + 2.0 * t),
          notes=[(0.0, 2.9, 38, 100)],
@@ -34,7 +34,7 @@ PATHS = [
     # the default crowd of 32 with even level off, the leak and threshold spreads widening
     # as coupling rises: the lock is also a swell
     dict(name="swell-32", secs=2.0,
-         values=dict(even=0, spread=0.15, couple=lambda t: 0.004 + 0.008 * t,
+         values=dict(even=0, spread=0.15, couple=lambda t: 0.3 + 0.25 * t,
                      leakspread=lambda t: 0.1 * t, thrspread=lambda t: 0.05 * t),
          notes=[(0.0, 1.9, 50, 127)],
          gate=dict(exact_until=None, plugin_rms_db=2.0)),

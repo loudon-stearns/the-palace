@@ -32,11 +32,11 @@ int main ()
     const int sizes[5] = { 1, 8, 16, 32, 64 };
     struct Case { const char* name; double sr, couple, spread; int note; double spike; };
     const Case cases[] = {
-        { "default 44.1k A2 (locked)",   44100, 0.006, 0.1, 45, 1.0 },
+        { "default 44.1k A2 (locked)",   44100, 0.5, 0.1, 45, 1.0 },
         { "scattered 44.1k A2",          44100, 0.0,   0.3, 45, 1.0 },
-        { "default 48k A2",              48000, 0.006, 0.1, 45, 1.0 },
-        { "default 96k A2",              96000, 0.006, 0.1, 45, 1.0 },
-        { "high note 48k A5, short spike", 48000, 0.006, 0.1, 81, 0.3 },
+        { "default 48k A2",              48000, 0.5, 0.1, 45, 1.0 },
+        { "default 96k A2",              96000, 0.5, 0.1, 45, 1.0 },
+        { "high note 48k A5, short spike", 48000, 0.5, 0.1, 81, 0.3 },
     };
     std::printf ("case");
     for (int s : sizes) std::printf ("\tn=%d", s);

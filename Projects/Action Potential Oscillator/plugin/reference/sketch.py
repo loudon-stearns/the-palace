@@ -20,7 +20,10 @@ sample at a time so src/Algorithm.h can follow it operation for operation.
                the single neuron itself.
   coupling     every charging neuron gets K × (the share of the crowd in its
                rising phase one sample ago) added to its drive: pulse coupling
-               through the mean field. Scaled by 44100 / sr so the total kick a
+               through the mean field. The knob sets K as a multiple of where
+               this crowd locks, predicted from the note, spike, leak, refractory
+               time and spreads, so 0.5 is the edge of the lock everywhere on the
+               keyboard (taper/README.md). Scaled by 44100 / sr so the total kick a
                spike gives is the same at any sample rate.
   pitch anchor a locked crowd plays its fastest member's pitch, so anchor 1
                shifts the spread down until that member sits on the note.
@@ -48,6 +51,19 @@ METER = 32
 A1 = 0.8191725133961645           # golden-ratio step: where each neuron starts in its first period
 LN001 = -4.605170185988091
 TWO_PI = 2.0 * math.pi
+
+
+LOCK_SCALE = 1.5                  # fitted: crowds half-lock at 1.5x the bare prediction (taper/README.md)
+RATIO_MAX = 16.0 / 3.0            # the knob's top: 8x the bare prediction
+K_MAX = 0.5                       # never kick harder than this, near the refractory ceiling
+
+
+def ratio(x):
+    """The Coupling knob (0..1) as a multiple of the half-lock: 0.5 is the edge of
+    the lock; the middle half of the knob is the pulling-in, the top the deepening lock."""
+    x1 = 1.0 / (1.0 + 1.0 / (RATIO_MAX * RATIO_MAX))
+    xe = x if x <= 0.5 else 0.5 + (x - 0.5) * (2.0 * x1 - 1.0)
+    return math.sqrt(xe / (1.0 - xe))
 
 
 def fract(x):
@@ -151,7 +167,18 @@ class Crowd:
         rise_s = max(1.0, spike_s * rise_fr)
         fall_s = max(1.0, spike_s - rise_s)
         refr_s = max(1.0, refr_ms * 0.001 * sr)
-        kick = v["couple"][k] * self.ksr * self.mf
+        # coupling, measured against where this crowd locks: a slow neuron falls behind
+        # by (spread x period) samples of charge, a sample of charge at the top of the
+        # ramp is worth the slope there, and a spike gives rise_s samples of kick
+        lt0 = max(2.0, tau_ms * 0.001 * sr)
+        per0 = sr / max(1.0, self.f0s)
+        m0 = max(1.0, per0 - spike_s - refr_s)
+        c0 = math.pow(1.0 - 1.0 / lt0, m0)
+        slope0 = max(1.0 / (lt0 * (1.0 - c0)) - 1.0 / lt0, 0.012 / m0)
+        spread_eff = math.sqrt(hf * hf + hthr * hthr + 0.09 * htau * htau)
+        lock_k = spread_eff * per0 * slope0 / (rise_s * self.ksr)
+        K = min(K_MAX, LOCK_SCALE * ratio(v["couple"][k]) * lock_k)
+        kick = K * self.ksr * self.mf
         span = peak - hyp
         tick = self.mcount + 1 >= METER
 

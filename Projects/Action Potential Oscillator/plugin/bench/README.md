@@ -16,9 +16,9 @@ About 17 ns per neuron per sample. Locked or scattered costs the same: the coupl
 
 **Where it goes.** The `pow (a, m)` in the charging branch is about 60% of it: swapping it for a cheap stand-in (timing only, wrong sound) took 64 neurons from 5.2% to 2.0%. That is also why a high note is cheaper: the neurons spend less of each cycle charging.
 
-**The fix, proved but not installed** (`bench-2026-11-09-cached.tsv`). While a neuron charges, `a` and `m` don't change unless a knob or the glide moves them, so `pow` can be cached per neuron and recomputed only when its inputs change. `exact.cpp` renders 50 s through both engines (every crowd size, coupling swept, a second note gliding in) and the outputs are **bit-identical**. Cached, 64 neurons cost 2.0% at 44.1 kHz and 4.2% at 96 kHz, about 2.6× cheaper.
+**The fix, installed 2026-11-29** (`bench-2026-11-09-cached.tsv`, and `bench-2026-11-29.tsv` as built). While a neuron charges, `a` and `m` don't change unless a knob or the glide moves them, so `pow` can be cached per neuron and recomputed only when its inputs change. `exact.cpp` renders 50 s through both engines (every crowd size, coupling swept, a second note gliding in) and the outputs are **bit-identical**. Cached, 64 neurons cost 2.0% at 44.1 kHz and 4.2% at 96 kHz, about 2.6× cheaper.
 
-To land it: apply the change below to `src/Algorithm.h`, then run `./plugin.sh all` to rebuild, verify against the sketch and reinstall.
+It landed in `src/Algorithm.h` on 2026-11-29, along with the new Coupling scale, which adds one `pow` per sample for the whole crowd. As built, 64 neurons cost 1.82% at 44.1 kHz, 1.98% at 48 kHz and 3.86% at 96 kHz (`bench-2026-11-29.tsv`; Coupling is now the 0-to-1 knob, at 0.5). The change was:
 
 ```cpp
 // state:   std::array<double, kMax> ca {}, cm {}, cc {};

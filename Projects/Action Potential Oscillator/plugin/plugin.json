@@ -8,7 +8,7 @@
   "kind": "instrument",
   "version": "0.1.0",
   "hostcheck": [
-    "couple=0.03",
+    "couple=0.8",
     "spread=0.3",
     "damp=0.05",
     "spike=3"

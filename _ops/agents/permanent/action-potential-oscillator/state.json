@@ -1,7 +1,7 @@
 {
-  "iteration": 11,
-  "last_active": "2026-11-09T12:38:49.273Z",
-  "last_read_cursor": "apo-steward-025",
+  "iteration": 12,
+  "last_active": "2026-11-29T17:41:18.873Z",
+  "last_read_cursor": "apo-steward-028",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

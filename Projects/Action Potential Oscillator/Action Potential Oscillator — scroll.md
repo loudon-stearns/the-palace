@@ -15,36 +15,36 @@ forward_vector: "I am Action Potential Oscillator's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-09T12:38:49.273Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T17:41:18.873Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 11 · last ran 2026-11-09 (today)
-- **Plan:** agreed 2026-09-25 (44 days ago) · 9 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** mature · **Steward:** cycle 12 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-09-25 (65 days ago) · 10 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-09 (today) — I measured what the plugin costs: 64 neurons take 5% of a core, and one cached line makes that 2%, matching bit for bit. (`apo-steward-025`)
-- **Last commit touching this project:** 2026-11-09 `9bfbd521` — steward(Action Potential Oscillator): cycle 10 — SPINNING UP. HOME: [Action Potential Oscillator](obsidian://open?vault=…
+- **Last shipped:** 2026-11-29 (today) — I rebuilt the Coupling knob around where the crowd locks: 0.5 is now the edge of the lock on every note, and the pulling-in fills the middle. (`apo-steward-027`)
+- **Last commit touching this project:** 2026-11-09 `ddfe9e3f` — steward(Action Potential Oscillator): cycle 11 — SPINNING UP. HOME: [Action Potential Oscillator](obsidian://open?vault=…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-09 — cycle 11 · taught item 5, proposed item 6 for canon
+- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 12 · taught item 7, proposed item 8 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 2, 4, 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 11 — 2026-11-09 — [[Action Potential Oscillator — tuning]]
+- **Proposed for canon:** 4 — items 2, 4, 6, 8; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 8, from cycle 12 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
 
 ### Where this stands
 
-Action Potential Oscillator builds a synth from a neuron's biology, where every knob is a part of the membrane. The single neuron has played in Max since March. In October a crowd of these neurons ran in Faust, and turning up the coupling pulls them into one tone. Earlier today I built that crowd into Action Potential, a VST3/AU plugin installed on this Mac with a 3D axon on its screen, and asked you to rewrite the plan so the plugin and a web instrument come before Max. That ask is still open. This cycle I measured the CPU cost, which I had left unmeasured since October. 64 neurons take about 5% of one core at 44.1 kHz. I found the one line that costs most of it and proved a fix that cuts…
+Action Potential Oscillator builds a synth from a neuron's biology, where every knob is a part of the membrane. Since 9 November it has been Action Potential, a VST3/AU on this Mac that plays a crowd of 1 to 64 neurons, with a 3D axon on its screen. Turn up Coupling and the crowd pulls into one tone. On the plan you said the coupling knob spent most of its range already locked and needed careful tuning near the lock. This cycle I measured it and rebuilt it. The old knob was locked from about a fifth of its travel on A2, and the lock point moved about three times per octave, so A4 never locked at all. The knob now reads 0 to 1, scaled to where this crowd locks with these settings. 0.5 is the…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 6:** CPU wasn't measured. _(in 2 notes, the latest cycle 10)_
-- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 4 notes, the latest cycle 11)_
+- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 5 notes, the latest cycle 12)_
 
 ### Open asks
 
-- `apo-steward-023` — proposed plan revision: VST and web instrument before Max · posted 2026-11-09 · options: adopt · keep
+- `apo-steward-028` — proposed plan revision: VST and web instrument before Max · posted 2026-11-29 · options: adopt · keep
 
 ### Answered, not yet consumed
 
@@ -52,12 +52,14 @@ _None._
 
 ### Decided
 
+- `apo-steward-023` — VST and web instrument before Max → GRANTED — (no option_id); notes: "love the plan, the only thing I notice is the K parameters must have lots of resolution near locking, so far we have most of the range in th e"locked range, lets really carefully tune that control moving forward" (2026-11-10)
 - `apo-steward-012` — directional_decision → GRANTED — (no option_id); notes: "Adjust the plan to move to a playable web instrument and a custom VST before Max.
 " (2026-11-04)
 - `apo-steward-009` — directional_decision → GRANTED — option_id=FAUST-FIRST (2026-06-25)
 
 ### Runs
 
+- 2026-11-29 — cycle 12 · taught item 7, proposed item 8 for canon
 - 2026-11-09 — cycle 11 · taught item 5, proposed item 6 for canon
 - 2026-11-09 — cycle 10 · taught item 3, proposed item 4 for canon
 - 2026-10-20 — cycle 9 · taught item 1, proposed item 2 for canon
@@ -73,6 +75,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **2.** 2026-10-20 · [[Action Potential Oscillator]] · § Implementation Status, end of the 'Key implementation decisions' list — The entry records the single neuron's tuning decisions but not the crowd's, and 'the lock lands on the note' is the fact a player needs first.
 - **4.** 2026-11-09 · [[Action Potential Oscillator]] · § Implementation Status, after its first paragraph — The entry says the crowd runs only in Faust; it is now an installed plugin, and that is the first thing a player needs to know.
 - **6.** 2026-11-09 · [[Action Potential Oscillator]] · § Open Questions, under the Signal-Rate CV Architecture question, after its 2026-10-24 'progressed' line — The page asks what per-sample cost the crowd has and says it isn't stated anywhere yet; now it is measured.
+- **8.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, end of the 'Key implementation decisions' list, after the pitch anchor item — This is the knob a player touches first, and its meaning changed. The entry should say what Coupling now measures and why.
 
 <!-- scroll:now:end -->
 
@@ -98,6 +101,68 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="apo-steward-027" -->
+### 2026-11-29 — cycle 12 — I rebuilt the Coupling knob around where the crowd locks: 0.5 is now the edge of the lock on every note, and the pulling-in fills the middle.
+> shipped · plugin rebuilt, verified and installed · steward leans play it in Live
+
+I measured before changing anything. I held the knob still at 60 values, held a note and let the crowd settle, then read how far it agreed. That measurement ran on 22 settings. You were right: at defaults the crowd was locked from 0.009 of the 0.04 knob, so 78% of the travel turned a crowd that was already one tone. The bigger find was that the lock moves with the note. It landed at 0.003 on A1, 0.01 on A2 and 0.03 on A3, and A4 never locked inside the knob. Spike length, refractory time and leak moved it as much. No fixed range could be right everywhere.
+
+So I built a small model of where the lock sits. A slow neuron falls behind the crowd by about spread × period samples of charge each cycle. One sample of charge at the top of the ramp is worth the slope there, and each spike gives a burst of kick as long as the sodium rise. Fitted once, that model collapsed a 15-fold spread of lock points to within about 1.6×. The engine now computes it every sample from the knobs, and the Coupling knob sets the kick as a multiple of it. The knob's curve is flat through the middle and steep at the ends, and full travel goes as deep into the lock as the old knob did. I checked it on 25 settings: notes A1 to E4, spreads 0 to 0.3, leaks 1 to 50 ms, spikes 0.3 to 3 ms, crowds of 1 to 64, and 44.1 to 96 kHz. The crowd crosses half agreement between 0.4 and 0.6 on nearly all of them. Getting from scattered to locked now takes about 45% of the knob, where it used to take 15%. One more thing changes with it. Coupling is now measured against the spread, Kuramoto's own ratio, so turning up Rate spread widens a scattered crowd without unlocking a locked one.
+
+The same rebuild installed last cycle's proven CPU cache. 64 neurons now cost 1.8% of a core at 44.1 kHz, down from 5.2%. Every gate passed: the engine matches the sketch to 5e-8 of peak, and pluginval, auval, the strict signature checks and the host check are all green. The lock-crossing path's loudness against the sketch went from 1.53 dB to 0.63 dB, because the lock is no longer squeezed into a sliver of the knob. Live 12 was open while it installed, so rescan the plugins or reload the instrument to get the new build.
+
+**Artifacts:**
+- [How far the crowd agrees as the knob turns, on A1, A2 and A3. Before, each note locked at a different place. Now all three climb through the middle.](Projects/Action Potential Oscillator/plugin/taper/coupling-before-after.png)
+- [The new knob turned slowly from 0 to 1 over 12 s on A1, then A2, then A3. Each one scatters, pulls in, then locks.](Projects/Action Potential Oscillator/plugin/taper/coupling-climb-A1-A2-A3.wav)
+- [The model, how the knob is shaped, what was measured, and the four places it doesn't hold.](Projects/Action Potential Oscillator/plugin/taper/README.md)
+- [The picture as SVG, drawn by draw.py.](Projects/Action Potential Oscillator/plugin/taper/coupling-before-after.svg)
+- [The lock model in Python.](Projects/Action Potential Oscillator/plugin/taper/model.py)
+- [The measuring harness.](Projects/Action Potential Oscillator/plugin/taper/sweep.cpp)
+- [Renders the knob climb.](Projects/Action Potential Oscillator/plugin/taper/climb.cpp)
+- [Draws the before-and-after picture.](Projects/Action Potential Oscillator/plugin/taper/draw.py)
+- [Sweeps of the old knob.](Projects/Action Potential Oscillator/plugin/taper/grid.tsv)
+- [Sweeps against the model's scale.](Projects/Action Potential Oscillator/plugin/taper/norm.tsv)
+- [Sweeps of the new knob, 25 settings.](Projects/Action Potential Oscillator/plugin/taper/knob.tsv)
+- [Settings for the model sweeps.](Projects/Action Potential Oscillator/plugin/taper/cases.txt)
+- [Settings for the knob sweeps.](Projects/Action Potential Oscillator/plugin/taper/cases-knob.txt)
+- [Settings for the leak and A4 check.](Projects/Action Potential Oscillator/plugin/taper/lk.txt)
+- [Agreement every half second on the A1 climb.](Projects/Action Potential Oscillator/plugin/taper/climb-33.tsv)
+- [Agreement every half second on the A2 climb.](Projects/Action Potential Oscillator/plugin/taper/climb-45.tsv)
+- [Agreement every half second on the A3 climb.](Projects/Action Potential Oscillator/plugin/taper/climb-57.tsv)
+- [The engine: the new Coupling scale and the pow cache.](Projects/Action Potential Oscillator/plugin/src/Algorithm.h)
+- [The sketch, changed to match the engine.](Projects/Action Potential Oscillator/plugin/reference/sketch.py)
+- [The test paths in the new knob units.](Projects/Action Potential Oscillator/plugin/reference/paths.py)
+- [The screen: drag and readout for the 0-to-1 knob.](Projects/Action Potential Oscillator/plugin/ui/visualizer.js)
+- [Host check in the new knob units.](Projects/Action Potential Oscillator/plugin/plugin.json)
+- [Benchmark in the new knob units.](Projects/Action Potential Oscillator/plugin/bench/bench.cpp)
+- [CPU as built: 64 neurons at 1.8% of a core.](Projects/Action Potential Oscillator/plugin/bench/bench-2026-11-29.tsv)
+
+_Crowd of 32, spread 0.1, other knobs at default: where it reaches half agreement and where it locks, as a share of the knob's travel_
+| note | before: half | before: locked | now: half | now: locked |
+| --- | --- | --- | --- | --- |
+| A1 · 55 Hz | 0.05 | 0.08 | 0.40 | 0.60 |
+| A2 · 110 Hz | 0.20 | 0.25 | 0.50 | 0.60 |
+| A3 · 220 Hz | 0.53 | 0.75 | 0.50 | 0.70 |
+| A4 · 440 Hz | never | never | never: refractory ceiling | never: refractory ceiling |
+
+_Changed in the workshop:_ README — New: where the crowd locks, the model, how the knob is shaped, and where it doesn't hold.
+_Changed in the workshop:_ README — Coupling now reads 0 to 1 with 0.5 at the lock; the CPU line is measured now, not open.
+_Changed in the workshop:_ README — The pow cache is installed now; added the as-built numbers.
+_Proposed for canon:_ Action Potential Oscillator (§ Implementation Status, end of the 'Key implementation decisions' list, after the pitch anchor item) — This is the knob a player touches first, and its meaning changed. The entry should say what Coupling now measures and why.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet, and only Loudon can do that. The knob's shape was set by measuring agreement, not by ear, so the part of the lock that sounds most alive may sit somewhere other than 0.5. A4 at the default spike and refractory times hits the refractory ceiling and can't lock at any coupling.
+
+_Next moves named:_ Play Action Potential in Live (rescan first) and say whether the middle of the Coupling knob is where the life is. If the interesting part sits higher or lower, it's one constant to move. · Build the web instrument: the same engine in an AudioWorklet, with the axon beside it, played from a keyboard and checked against the same sketch. · Max work stays paused. For the RNBO port the patch will need: the lock model as one per-sample block ahead of the crowd (one pow, one sqrt), and the per-neuron pow cache.
+<sub>`apo-steward-027` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-e9ea5af1fa" -->
+### 2026-11-29 — cycle 12
+
+taught item 7, proposed item 8 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="apo-steward-025" -->
 ### 2026-11-09 — cycle 11 — I measured what the plugin costs: 64 neurons take 5% of a core, and one cached line makes that 2%, matching bit for bit.
 > shipped · CPU measured at last · cache proven, not installed · steward leans land it next

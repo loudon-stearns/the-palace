@@ -51,3 +51,13 @@ What Action Potential Oscillator's steward cycles taught the page, and the chang
    >   — progressed (2026-11-09): measured on an M1 Max, the plugin's crowd costs about 17 ns per neuron per sample, so 64 neurons take 5% of one core at 44.1 kHz. Most of that is one `pow` in the charging step whose inputs only change when the pitch or a knob moves. Cached, the cost falls to 2%, with output identical to the bit (`plugin/bench/`). Coupling costs nothing extra: every neuron hears the crowd through one shared number.
 
 - run · 2026-11-09 · cycle 11 · taught item 5, proposed item 6 for canon
+
+## From cycle 12 — 2026-11-29
+
+7. Before shaping a knob's taper, measure where its meaningful region sits across the keyboard and the other knobs: here the lock moved threefold per octave, so the fix was to divide by a small model of the lock point first and shape the curve second. *(offered by the steward, cycle 12)*
+8. **Proposed for canon** · 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, end of the 'Key implementation decisions' list, after the pitch anchor item · canon change owed *(proposed by the steward, cycle 12)*
+   Why: This is the knob a player touches first, and its meaning changed. The entry should say what Coupling now measures and why.
+   Path: `Projects/Action Potential Oscillator.md`
+   > - **Coupling measured against the lock (plugin, November 2026)**: where a crowd locks moves about three times per octave, and with spike length, refractory time and leak. So the plugin predicts the lock point from the knobs every sample: a slow neuron falls behind by spread × period samples of charge, and each spike's sodium rise kicks it forward against the ramp's slope at threshold. The Coupling knob is a multiple of that point, and 0.5 is the edge of the lock anywhere on the keyboard. It is Kuramoto's own coupling-over-spread, and it gives the pulling-in the middle of the knob, where synchrony changes. Where it can't hold is the biology: when the spike and refractory time fill the whole period, no coupling can lock the crowd.
+
+- run · 2026-11-29 · cycle 12 · taught item 7, proposed item 8 for canon

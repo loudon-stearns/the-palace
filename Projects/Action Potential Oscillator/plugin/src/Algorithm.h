@@ -21,7 +21,7 @@ namespace algo
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id            name               unit   min     max     default taper          smooth choices         auto   group       hero
-        { "couple",     "Coupling",        "",    0.0,    0.04,   0.006,  Taper::Linear, 20.0, "",            true,  "Crowd",    true },
+        { "couple",     "Coupling",        "",    0.0,    1.0,    0.5,    Taper::Linear, 20.0, "",            true,  "Crowd",    true },
         { "spread",     "Rate spread",     "",    0.0,    0.5,    0.1,    Taper::Linear, 20.0, "",            true,  "Crowd",    true },
         { "size",       "Crowd",           "",    0.0,    4.0,    3.0,    Taper::Choice, 0.0,  "1|8|16|32|64", false, "Crowd" },
         { "anchor",     "Pitch anchor",    "",    0.0,    1.0,    1.0,    Taper::Linear, 20.0, "",            true,  "Crowd" },
@@ -61,6 +61,24 @@ namespace algo
     inline constexpr double kLn001 = -4.605170185988091;
     inline constexpr double kTwoPi = 2.0 * M_PI;
 
+    // Coupling is measured against where this crowd locks (taper/README.md). The knob
+    // reads 0..1; 0.5 is the edge of the lock, wherever the note, spike, leak and
+    // spreads sit. lockAt() predicts the kick that half-locks the crowd: a slow
+    // neuron falls behind by (spread x period) samples of charge, a sample of charge
+    // at the top of the ramp is worth the slope there, and a spike gives riseS
+    // samples of kick. ratio() spends the middle half of the knob on the
+    // pulling-in, where synchrony changes, and the top on the deepening lock.
+    inline constexpr double kLockScale = 1.5;   // fitted: crowds half-lock at 1.5x the bare prediction
+    inline constexpr double kRatioMax  = 16.0 / 3.0; // the knob's top: 8x the bare prediction
+    inline constexpr double kKMax      = 0.5;   // never kick harder than this, near the refractory ceiling
+
+    inline double ratio (double x)
+    {
+        const double x1 = 1.0 / (1.0 + 1.0 / (kRatioMax * kRatioMax));
+        const double xe = x <= 0.5 ? x : 0.5 + (x - 0.5) * (2.0 * x1 - 1.0);
+        return std::sqrt (xe / (1.0 - xe));
+    }
+
     inline double fract (double x) { return x - std::floor (x); }
     inline double jitter (int i) { return fract (std::sin (i * 12.9898 + 78.233) * 43758.5453) * 2.0 - 1.0; }
 
@@ -69,6 +87,7 @@ namespace algo
         double sr = 44100.0, ksr = 1.0, agcA = 0.0, gainA = 0.0;
         int sizeIdx = 3, n = 32, d = 32;
         std::array<double, kMax> jr {}, jt {}, jh {}, V {}, vel {}, v0 {}, cyc {};
+        std::array<double, kMax> ca {}, cm {}, cc {};   // pow (a, m) cached per neuron (bench/README.md)
         std::array<int, kMax> ph {}, t {}, el {};
         std::array<int, kShow> shown {};
         double top = 0.0, mf = 0.0;
@@ -178,7 +197,15 @@ namespace algo
             const double riseS  = std::max (1.0, spikeS * riseFr);
             const double fallS  = std::max (1.0, spikeS - riseS);
             const double refrS  = std::max (1.0, refrMs * 0.001 * sr);
-            const double kick = v[Couple] * ksr * mf;
+            const double lt0 = std::max (2.0, tauMs * 0.001 * sr);
+            const double per0 = sr / std::max (1.0, f0s);
+            const double m0 = std::max (1.0, per0 - spikeS - refrS);
+            const double c0 = std::pow (1.0 - 1.0 / lt0, m0);
+            const double slope0 = std::max (1.0 / (lt0 * (1.0 - c0)) - 1.0 / lt0, 0.012 / m0);
+            const double spreadEff = std::sqrt (hf * hf + hthr * hthr + 0.09 * htau * htau);
+            const double lockK = spreadEff * per0 * slope0 / (riseS * ksr);
+            const double K = std::min (kKMax, kLockScale * ratio (v[Couple]) * lockK);
+            const double kick = K * ksr * mf;
             const double span = peak - hyp;
             const bool tick = mcount + 1 >= kMeter;
 
@@ -200,7 +227,8 @@ namespace algo
                 if (p == 0)
                 {
                     const double m = std::max (1.0, period - (double) (el[u] - ti) - 0.5);
-                    const double c = std::pow (a, m);
+                    if (a != ca[u] || m != cm[u]) { ca[u] = a; cm[u] = m; cc[u] = std::pow (a, m); }
+                    const double c = cc[u];
                     const double drive = (thr - v0[u] * c) / (leakTau * (1.0 - c)) + kick;
                     const double cv = Vi * a + drive;
                     if (cv >= thr) { nV = thr; nph = 1; } else { nV = cv; nph = 0; }
