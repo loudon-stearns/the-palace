@@ -98,6 +98,10 @@ Nobody has seen this.
 - [what was measured](Shop/Observable Plot/proofs/2026-11-15-plot-0619/measured.json)
 - [the check](Shop/Observable Plot/proofs/2026-11-15-plot-0619/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:23:52.684Z" files="Shop%2FObservable%20Plot%2Fproofs%2F2026-11-15-plot-0619%2Fplot-0617-vs-0619.html=f93e4d18557d;Shop%2FObservable%20Plot%2Fproofs%2F2026-11-15-plot-0619%2Fplot-0617.png=170252696399;Shop%2FObservable%20Plot%2Fproofs%2F2026-11-15-plot-0619%2Fplot-0619.png=c2a3973f3ed6" -->
+**Seen.** Loudon, 2026-11-29: "move to it, it becomes easier to read in .6.19"
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · headless Chromium 147 · web-smoke ok; conform --browser ran clean at 760 and 1130 px, with one expected error: the 0.6.19 URL is not on the shelf yet · made by a subagent of the shop-tests-web session · ledger items 6 and 7</sub>
 <!-- /scroll:entry -->
 
