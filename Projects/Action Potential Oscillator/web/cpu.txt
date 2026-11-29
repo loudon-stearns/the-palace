@@ -1,0 +1,4 @@
+crowd 32 @ 44.1 kHz: 1.7% of a core
+crowd 64 @ 44.1 kHz: 3.7% of a core
+crowd 64 @ 48 kHz: 4.1% of a core
+crowd 64 @ 96 kHz: 8.0% of a core

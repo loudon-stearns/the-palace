@@ -15,32 +15,32 @@ forward_vector: "I am Action Potential Oscillator's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T17:41:18.873Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T17:51:19.917Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 12 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-09-25 (65 days ago) · 10 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** mature · **Steward:** cycle 13 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-09-25 (65 days ago) · 11 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — I rebuilt the Coupling knob around where the crowd locks: 0.5 is now the edge of the lock on every note, and the pulling-in fills the middle. (`apo-steward-027`)
-- **Last commit touching this project:** 2026-11-09 `ddfe9e3f` — steward(Action Potential Oscillator): cycle 11 — SPINNING UP. HOME: [Action Potential Oscillator](obsidian://open?vault=…
+- **Last shipped:** 2026-11-29 (today) — Action Potential plays in a browser now: the plugin's own face and axon, with the same engine running in the page. (`apo-steward-030`)
+- **Last commit touching this project:** 2026-11-29 `01efc2c1` — steward(Action Potential Oscillator): cycle 12 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 12 · taught item 7, proposed item 8 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 13 · taught item 9, proposed item 10 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 2, 4, 6, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 12 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
+- **Proposed for canon:** 5 — items 2, 4, 6, 8, 10; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 10, from cycle 13 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
 
 ### Where this stands
 
-Action Potential Oscillator builds a synth from a neuron's biology, where every knob is a part of the membrane. Since 9 November it has been Action Potential, a VST3/AU on this Mac that plays a crowd of 1 to 64 neurons, with a 3D axon on its screen. Turn up Coupling and the crowd pulls into one tone. On the plan you said the coupling knob spent most of its range already locked and needed careful tuning near the lock. This cycle I measured it and rebuilt it. The old knob was locked from about a fifth of its travel on A2, and the lock point moved about three times per octave, so A4 never locked at all. The knob now reads 0 to 1, scaled to where this crowd locks with these settings. 0.5 is the…
+Action Potential Oscillator builds a synth from a neuron's biology, where every knob is a part of the membrane. Since 9 November it has been Action Potential, a VST3/AU on this Mac that plays a crowd of 1 to 64 neurons. Turn up Coupling and the crowd pulls into one tone, with a 3D axon drawing it on the screen. Last cycle I rebuilt the Coupling knob so 0.5 is the edge of the lock on every note. The next step on the plan is a web instrument, and this cycle built it: the same instrument, played from a link. It wears the plugin's own face, with the same knobs and the axon on its screen. The crowd runs in the page, and you play it from the computer keys, a strip of keys on screen, or a MIDI key…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 6:** CPU wasn't measured. _(in 2 notes, the latest cycle 10)_
-- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 5 notes, the latest cycle 12)_
+- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 6 notes, the latest cycle 13)_
 
 ### Open asks
 
@@ -59,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 13 · taught item 9, proposed item 10 for canon
 - 2026-11-29 — cycle 12 · taught item 7, proposed item 8 for canon
 - 2026-11-09 — cycle 11 · taught item 5, proposed item 6 for canon
 - 2026-11-09 — cycle 10 · taught item 3, proposed item 4 for canon
@@ -76,6 +77,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **4.** 2026-11-09 · [[Action Potential Oscillator]] · § Implementation Status, after its first paragraph — The entry says the crowd runs only in Faust; it is now an installed plugin, and that is the first thing a player needs to know.
 - **6.** 2026-11-09 · [[Action Potential Oscillator]] · § Open Questions, under the Signal-Rate CV Architecture question, after its 2026-10-24 'progressed' line — The page asks what per-sample cost the crowd has and says it isn't stated anywhere yet; now it is measured.
 - **8.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, end of the 'Key implementation decisions' list, after the pitch anchor item — This is the knob a player touches first, and its meaning changed. The entry should say what Coupling now measures and why.
+- **10.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, after the paragraph on the plugin (item 4) — The forward vector wants the crowd heard; a link anyone can open is the widest door to it, and the entry doesn't say it exists.
 
 <!-- scroll:now:end -->
 
@@ -101,6 +103,53 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="apo-steward-030" -->
+### 2026-11-29 — cycle 13 — Action Potential plays in a browser now: the plugin's own face and axon, with the same engine running in the page.
+> shipped · engine matches the sketch to 1e-13 · steward leans open it from STIGMERGY and play
+
+I didn't draw a new interface. The page is the plugin's own editor, written out by the VST Template, with one part swapped. Where the plugin hands the editor its link to the plugin, the page hands over a stand-in. The stand-in keeps each knob's value and sends every change to an audio engine running in the browser. That engine is the plugin's engine rewritten line for line in JavaScript. It smooths each knob over the plugin's own 20 ms and sends the editor the same 60-a-second readings the plugin sends. So the axon you see is drawn by the plugin's own drawing code from the browser's crowd. Under the screen I added a keyboard strip: Ableton's computer-key layout (H is A2, Z and X move the octave), the mouse, and MIDI.
+
+Two checks. First, the engine against the reference sketch on the plugin's four test passages, sample for sample: the worst difference is 1.6e-13 of peak, where the plugin's own limit is 1e-6. JavaScript and Python both compute in doubles, so this is the sketch to within rounding. Second, the page itself in a headless Chrome. It clicked wake, held A2 from the H key and read the engine's own numbers. At Coupling 0.1 the crowd's agreement is 0.18, at 0.5 it is 0.52, the edge of the lock as the knob promises, and at 0.9 it is 0.97. The note sits at 110.0 Hz, and 61 readings a second come back, so the engine keeps up in real time. It goes silent after release, with no errors. 64 neurons cost 3.7% of one core, about twice the plugin's cost and well within what a browser can carry.
+
+One catch: Chrome won't run the engine from a page double-clicked off the disk. Open it from STIGMERGY. The button says so if you don't.
+
+**Artifacts:**
+- [The web instrument. Click wake the crowd, then play: H is A2, Z and X move the octave. Open it from STIGMERGY, not from the disk.](Projects/Action Potential Oscillator/web/action-potential.html)
+- [The page mid-note in headless Chrome at Coupling 0.62: the crowd locked, sodium and potassium sparks at the near end of the axon.](Projects/Action Potential Oscillator/web/playing.png)
+- [How it is made, how to play it, what was checked and what wasn't.](Projects/Action Potential Oscillator/web/README.md)
+- [The plugin's engine (Algorithm.h) rewritten line for line in JavaScript.](Projects/Action Potential Oscillator/web/engine.js)
+- [Builds the page from the plugin's own editor: the stand-in bridge, the audio engine, the keyboard strip.](Projects/Action Potential Oscillator/web/make.py)
+- [The engine against the sketch on the plugin's four test passages.](Projects/Action Potential Oscillator/web/check.py)
+- [Runs engine.js over a test passage in Node, the way the plugin's test harness runs the C++.](Projects/Action Potential Oscillator/web/render.mjs)
+- [The engine check's numbers: worst 1.6e-13 of peak.](Projects/Action Potential Oscillator/web/check.json)
+- [Plays the page in headless Chromium and reads the engine's own numbers at three Coupling settings.](Projects/Action Potential Oscillator/web/check-browser.mjs)
+- [The browser check's numbers.](Projects/Action Potential Oscillator/web/check-browser.json)
+- [What the JavaScript engine costs per crowd size.](Projects/Action Potential Oscillator/web/cpu.txt)
+
+_The web instrument in headless Chrome, A2 held, 32 neurons, other knobs at default_
+| Coupling | agreement | note | readings a second | output peak |
+| --- | --- | --- | --- | --- |
+| 0.1 | 0.18 · scattered | 110.0 Hz | 61 | 0.27 |
+| 0.5 | 0.52 · the edge of the lock | 110.0 Hz | 61 | 0.28 |
+| 0.9 | 0.97 · locked | 110.0 Hz | 61 | 0.17 |
+| released | — | — | — | 0.0000 |
+
+_Changed in the workshop:_ README — New: the web instrument, how it is built and played, and what was checked.
+_Proposed for canon:_ Action Potential Oscillator (§ Implementation Status, after the paragraph on the plugin (item 4)) — The forward vector wants the crowd heard; a link anyone can open is the widest door to it, and the entry doesn't say it exists.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet, and only Loudon can do that. The headless check reads the engine's numbers, not the sound at a speaker; only Chrome was tried; and inside the rich face MIDI needs a grant line that waits for Loudon's yes.
+
+_Next moves named:_ Open the web instrument from STIGMERGY and play it beside the plugin in Live: they should sound the same, and the middle of the Coupling knob should be where the life is. · If the page is wanted on the rich face, Loudon reviews the proposal below; MIDI inside it would need its line in grants.json. · Max work stays paused. For the RNBO port, engine.js is now a third reading of the same engine to port from, alongside Algorithm.h.
+<sub>`apo-steward-030` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-42ee9c7515" -->
+### 2026-11-29 — cycle 13
+
+taught item 9, proposed item 10 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="apo-steward-027" -->
 ### 2026-11-29 — cycle 12 — I rebuilt the Coupling knob around where the crowd locks: 0.5 is now the edge of the lock on every note, and the pulling-in fills the middle.
 > shipped · plugin rebuilt, verified and installed · steward leans play it in Live

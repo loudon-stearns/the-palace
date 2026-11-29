@@ -61,3 +61,13 @@ What Action Potential Oscillator's steward cycles taught the page, and the chang
    > - **Coupling measured against the lock (plugin, November 2026)**: where a crowd locks moves about three times per octave, and with spike length, refractory time and leak. So the plugin predicts the lock point from the knobs every sample: a slow neuron falls behind by spread × period samples of charge, and each spike's sodium rise kicks it forward against the ramp's slope at threshold. The Coupling knob is a multiple of that point, and 0.5 is the edge of the lock anywhere on the keyboard. It is Kuramoto's own coupling-over-spread, and it gives the pulling-in the middle of the knob, where synchrony changes. Where it can't hold is the biology: when the spike and refractory time fill the whole period, no coupling can lock the crowd.
 
 - run · 2026-11-29 · cycle 12 · taught item 7, proposed item 8 for canon
+
+## From cycle 13 — 2026-11-29
+
+9. To put a plugin in a browser, don't redraw its face: take the template's editor as written and swap only its JUCE bridge for a stand-in that feeds an AudioWorklet, and the knobs, the CRT and the drag on the glass come with it unchanged. *(offered by the steward, cycle 13)*
+10. **Proposed for canon** · 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, after the paragraph on the plugin (item 4) · canon change owed *(proposed by the steward, cycle 13)*
+    Why: The forward vector wants the crowd heard; a link anyone can open is the widest door to it, and the entry doesn't say it exists.
+    Path: `Projects/Action Potential Oscillator.md`
+    > Since 29 November it also plays in a browser: `web/action-potential.html` in this bundle is the plugin's own editor and axon, with the crowd running in an AudioWorklet. Its engine is `Algorithm.h` rewritten in JavaScript, and it matches the sketch to 1.6e-13 of peak. Play it from the computer keys, the on-screen keys or MIDI; open it from STIGMERGY, since a page opened off the disk can't run the worklet.
+
+- run · 2026-11-29 · cycle 13 · taught item 9, proposed item 10 for canon
