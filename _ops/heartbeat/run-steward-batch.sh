@@ -21,6 +21,8 @@
 #            - INTERVAL_DAYS calendar days have passed since the last batch (calendar
 #              days, so a run that started late does not cost a day).
 #          A skipped check writes no log; .last-check records the latest decision.
+#          A batch that finds the steward lane busy stands down (batch.mjs exits 75):
+#          the cadence stamp is put back as it was, so the next tick tries again.
 #          Once a day, when awake (even while paused: it is read-only), it also runs
 #          the Sentry's guard watch: is GitHub still refusing a force push to main?
 #          If not, a notification; if GitHub has been unreadable for over two days,
@@ -127,6 +129,10 @@ echo "$(date -r "$NOW" '+%Y-%m-%d %H:%M') fired the steward batch" > "$LAST_CHEC
 
 {
   echo "=== palace steward batch — $(date) ==="
+  # Remember the cadence stamp as it stands, then stamp at once. A batch that stands
+  # down because the lane is busy gets the old stamp back, below.
+  had_stamp=0; prev_stamp=""
+  [ -f "$STAMP" ] && { had_stamp=1; prev_stamp="$(cat "$STAMP" 2>/dev/null || true)"; }
   date +%s > "$STAMP"
   # Keep the Mac from idle-sleeping while the batch runs (a closed lid still sleeps it).
   caffeinate -i -w $$ >/dev/null 2>&1 &
@@ -143,6 +149,14 @@ echo "$(date -r "$NOW" '+%Y-%m-%d %H:%M') fired the steward batch" > "$LAST_CHEC
   node "$PALACE/_ops/heartbeat/batch.mjs"
   agent_rc=$?
   echo "=== heartbeat batch exit $agent_rc — $(date) ==="
+
+  # Stood down, the lane busy (batch.mjs exits 75): no batch ran, so the slot is not
+  # spent. Put the cadence stamp back as it was; the next tick tries again.
+  if [ "$agent_rc" -eq 75 ]; then
+    if [ "$had_stamp" -eq 1 ]; then printf '%s\n' "$prev_stamp" > "$STAMP"; else rm -f "$STAMP"; fi
+    echo "$(date -r "$NOW" '+%Y-%m-%d %H:%M') stood down: the steward lane was busy; the cadence stamp is as it was, and the next tick tries again" > "$LAST_CHECK"
+    echo "stood down: the lane was busy; cadence stamp put back as it was"
+  fi
 
   # ── Scoped, lock-safe commit (wrapper-side, NOT the agent) ───────────────────
   # The agent ran SHADOW: it wrote bundle scroll.md + steward machinery + board

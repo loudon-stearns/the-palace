@@ -37,6 +37,9 @@ const DRY = argv.includes('--dry-run');
 const APP = process.env.STIGMERGY_URL || 'http://localhost:5173';
 const LANE_STATE = join(ROOT, '_ops/stigmergy/.actuator-steward');
 const LAST = join(here, 'last-batch.json');
+// Exit code for "stood down, the lane was busy" (EX_TEMPFAIL). run-steward-batch.sh
+// reads it and puts the cadence stamp back as it was, so the next tick tries again.
+const LANE_BUSY_EXIT = 75;
 
 const fmtTokens = (n) => (typeof n !== 'number' ? '?' : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
 const log = (line) => process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${line}\n`);
@@ -90,7 +93,7 @@ async function main() {
 
   log(`app: ${await ensureApp()}`);
   const before = await status();
-  if (before.running) { log(`the lane is busy (${before.current}) — not firing; try again next morning`); record.stopped_because = 'lane_busy'; record.ended = new Date().toISOString(); writeFileSync(LAST, JSON.stringify(record, null, 2) + '\n'); return; }
+  if (before.running) { log(`the lane is busy (${before.current}) — not firing; the cadence stamp stays as it was, so the next tick tries again`); record.stopped_because = 'lane_busy'; record.ended = new Date().toISOString(); writeFileSync(LAST, JSON.stringify(record, null, 2) + '\n'); process.exitCode = LANE_BUSY_EXIT; return; }
 
   const r = await fetch(`${APP}/api/stewards/advance-all`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ names, max_cycles: limits.max_cycles_per_steward, max_cycle_minutes: limits.max_cycle_minutes, max_minutes: limits.max_minutes, max_tokens: limits.max_tokens, source: 'heartbeat' }) });
   const fired = await r.json().catch(() => ({}));

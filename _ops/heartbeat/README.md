@@ -16,7 +16,7 @@ already uses to advance a steward from the board).
 | `run-steward-batch.sh` | Wrapper: gives every *due* steward a **run** (up to its manifest `max_iterations` cycles, stopping on a blocking ask, a session request, or a stall) via the orchestrator skill (batch mode), then makes one scoped, text-only commit (machinery + `[Entry] — scroll.md` + board). See **Posture** below. |
 | `launchd/com.loudon.palace.steward-batch.plist` | Timer: every 30 min; the wrapper decides whether a batch is due (see Cadence note). |
 | `logs/` | Per-run logs + launchd stdout/stderr. |
-| `.last-steward-batch` | Stamp of the last batch; the cadence guard counts calendar days from it. |
+| `.last-steward-batch` | Stamp of the last batch; the cadence guard counts calendar days from it. A batch that stood down because the lane was busy puts it back as it was. |
 | `.last-guard-watch`, `logs/guard-watch.log` | The Sentry's daily guard watch: the day it last ran, and each line it printed. |
 | `.last-check` | The wrapper's latest decision (overwritten each tick; a skip writes no log). |
 
@@ -51,7 +51,10 @@ the 06:00 fire, missed in sleep, runs once at the next wake (StartCalendarInterv
 wake lists no Graphics in `pmset -g systemstate`), at `START_HOUR` (06:00) or later,
 and `INTERVAL_DAYS` (2) **calendar** days after the last batch, so a run that started
 late does not cost a day; `caffeinate` keeps the Mac from idle-sleeping while it
-runs. Why: the old 06:00 timer met a sleeping Mac in a few-second dark wake, and its
+runs. A batch that finds the steward lane busy (a run started from the deck, say)
+stands down without spending the slot: `batch.mjs` exits 75, the wrapper puts the
+cadence stamp back as it was, `.last-check` says it stood down, and the next tick
+tries again. Why: the old 06:00 timer met a sleeping Mac in a few-second dark wake, and its
 guard counted whole 24-hour days, so one late start turned every other morning into
 every third. Once a day, when awake, it also runs the Sentry's guard watch
 (`_ops/sentry/guard-watch.mjs`), even while the heartbeat is paused, since it only
