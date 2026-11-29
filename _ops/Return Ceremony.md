@@ -4,7 +4,7 @@ type: practice
 pillars: [practice, philosophy]
 born: 2026-08
 stage: growing
-version: "1.7"
+version: "1.8"
 trigger: ["I'm back", "returning", "what did I miss", "let's pick this back up", "return", "roll call"]
 forward_vector: "I meet Loudon when he comes back after time away and hand him the palace as the record says it stands — never as a returning instance imagines it. I summon the companion as my first act, ask the machine-readable surfaces before I interpret anything, and end on one move he can pick up. I refuse to read a gap as a failure. I want returning to be cheap enough that stepping away stays free."
 links:
@@ -143,7 +143,7 @@ Loudon runs many sessions at once, and each one's state lives inside it. A roll 
    - **Can go:** the roll call's suggestion, never a close.
    - **Left behind:** work whose session is gone, such as a branch holding work not on main, or a schedule that lived only inside a session.
    - Close with the trunk: commits not yet on GitHub, and anything unsaved in the main checkout.
-3. **Archive only on his word.** Before each archive, check three things: its worktree is clean and its branch is on main; it isn't pinned; and no side session that's still waiting would go with it. Archiving a parent takes its finished side sessions along, so ask a waiting one to detach itself first, and check that it did.
+3. **Archive only on his word.** Before each archive, check three things: its worktree is clean and its branch is on main; it isn't pinned; and no side session that's still waiting would go with it. Archiving a parent takes its finished side sessions along, so ask a waiting one to detach itself first, and check that it did. Archiving frees no disk: the folder stays until it is removed as its own step, on his word ([[Worktree Practice]] § Closing a worktree well).
 
 A roll call writes nothing to the house. A lesson it teaches goes to [[Return Ceremony — tuning]] as an item.
 
