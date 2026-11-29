@@ -75,6 +75,10 @@ The question for your eye: is reading on the Mac good enough for a first pass, s
 - [what was measured](Shop/LightOnOCR-3/proofs/2026-11-15-local-mac/measured.json)
 - [the known text](Shop/LightOnOCR-3/proofs/2026-11-15-local-mac/page_truth.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:08:55.325Z" files="Shop%2FLightOnOCR-3%2Fproofs%2F2026-11-15-local-mac%2Fpage.png=27e073809c60" -->
+**Seen.** Loudon, 2026-11-29: "yes it is good enough."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · lightonai/LightOnOCR-3-0.8B, mlx-vlm 0.7.12 and transformers 5.23, M1 Max · run_local.py beside the files · $0, no pod · shop-tests-image session's research agent</sub>
 <!-- /scroll:entry -->
 
