@@ -101,3 +101,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > Count and Bits are built into the rich face. Wave, Read and Break it are built in the workshop (`room/`), each on GoButton's own ltc.js, Break it on the hostile gauntlet's own recipes and readers, and wait to join them through [[Enrichment]]. Build is still to make.
 
 - run · 2026-11-29 · cycle 9 · taught item 13, proposed item 14 for canon
+
+## From cycle 10 — 2026-11-29
+
+15. When porting ltc.js, its constants are part of the specification: TINY at 1e-12 instead of 1e-9 makes the 30 fps encoder miss a frame's end by 4e-11 of a bit and slip a whole frame within three seconds, so a port copies every constant exactly and the check breaks each one on purpose. *(offered by the steward, cycle 10)*
+16. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it · canon change owed *(proposed by the steward, cycle 10)*
+    Why: The third copy now exists in part and is checked; the page still lists it only as next.
+    Path: `Projects/SMPTE LTC.md`
+    > - **The C++ core** (`build/ltc.hpp`), the plugin's to be: ltc.js's counting, frame, encoder and reader ported line for line, and the careful reader beside them. It agrees with ltc.js on every sample of 38 encoder runs, every frame of a 29.97 drop day, and every frame both readers name in the 26 hostile files, and it scores the gauntlet exactly as they do.
+
+- run · 2026-11-29 · cycle 10 · taught item 15, proposed item 16 for canon

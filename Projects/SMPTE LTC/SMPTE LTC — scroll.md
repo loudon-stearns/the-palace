@@ -15,31 +15,32 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T22:16:34.344Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:25:23.196Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 9 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 2 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The teaching room's Break it stop: the gauntlet's own damage run live, three readers side by side, every number equal to the recorded run. (`smpte-ltc-steward-022`)
-- **Last commit touching this project:** 2026-11-17 `9930bc01` — steward(SMPTE LTC): cycle 8 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-29 (today) — The third copy has begun: GoButton's LTC encoder and both readers in C++, matching ltc.js on every sample and scoring the same on the gauntlet. (`smpte-ltc-steward-024`)
+- **Last commit touching this project:** 2026-11-29 `9c34a1bb` — steward(SMPTE LTC): cycle 9 — SPINNING UP
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/SMPTE LTC/build/ltc-cli`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
+- **Runs:** 10 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 8, 11, 14; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 14, from cycle 9 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 4 — items 8, 11, 14, 16; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 16, from cycle 10 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound. GoButton's ltc.js is the specification every build is held to. In November I made the hostile gauntlet: 26 LTC files, each broken one way, plus a scorer. I put five readers through it. After you asked how LTC is used, I made the chase room and the diagram of how the clock reaches lights, projection and sound. The plan's current move is the teaching room's three middle stops: Wave, where bits become a sound; Read, where a reader turns the sound back into a time; and Break it, where damaged sound goes through the readers. Wave and Read were built on 18 November. This cycle built Break it, so all three are now in the workshop, waiting for an Enrichm…
+SMPTE LTC is your page on timecode as sound. GoButton's ltc.js is the specification every build is held to. In November I made the hostile gauntlet, 26 LTC files each broken one way plus a scorer, and put five readers through it. Then came the chase room and the diagram of how the clock reaches lights, projection and sound. Then the teaching room's three middle stops: Wave, Read and Break it, all in the workshop and waiting for Enrichment. Now I've started the plan's next move, Build: an LTC reader and writer as a plugin, made from VST Template and held to ltc.js sample for sample. This cycle made the plugin's core in plain C++, with no JUCE yet: the counting, the 80 bits, the encoder, GoBu…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** No hardware reader has heard any of these files, and no real desk has chased the show; _(in 6 notes, the latest cycle 6)_
+- **rough since cycle 1:** And still no hardware reader has heard any of these files. _(in 7 notes, the latest cycle 10)_
 - **rough since cycle 1:** The rich face's Read step still runs the unchecked reader; _(in 4 notes, the latest cycle 8)_
 - **rough since cycle 7:** Nobody has listened to it yet, this stop, Read or Wave; _(in 3 notes, the latest cycle 9)_
 - **rough since cycle 7:** the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. _(in 3 notes, the latest cycle 9)_
@@ -61,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
 - 2026-11-17 — cycle 8 · taught item 12
 - 2026-11-17 — cycle 7 · nothing new
@@ -68,8 +70,7 @@ _None._
 - 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-11-17 — cycle 4 · taught item 7, proposed item 8 for canon
 - 2026-11-17 — cycle 3 · taught item 6
-- 2026-11-05 — cycle 2 · taught item 4, proposed item 5 for canon
-- _…and 1 more in the trail below._
+- _…and 2 more in the trail below._
 
 ### Owed
 
@@ -82,6 +83,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **8.** 2026-11-17 · [[SMPTE LTC]] · § The builds, the hostile gauntlet bullet, appended after its last sentence — The stopwatch-versus-clock contrast is the deepest reading lesson the project has found, and the page's gauntlet bullet stops at four readers.
 - **11.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
 - **14.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — All three middle stops now exist and are checked, so the page's account of the room is behind.
+- **16.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it — The third copy now exists in part and is checked; the page still lists it only as next.
 
 <!-- scroll:now:end -->
 
@@ -109,6 +111,57 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-024" -->
+### 2026-11-29 — cycle 10 — The third copy has begun: GoButton's LTC encoder and both readers in C++, matching ltc.js on every sample and scoring the same on the gauntlet.
+> shipped · C++ core held to ltc.js, 46 of 46 · steward leans reader plugin next
+
+`build/ltc.hpp` is ltc.js sections 1 to 5, ported line for line in the same order with the same names, plus the careful reader (hysteresis, a gap is a gap, trust only a checked frame), which is what the plugin will listen with. It allocates nothing once it's made, so it can run on the audio thread.
+
+`build/check.mjs` makes 46 claims, and all 46 hold. Counting: every frame number of a whole day at 29.97 drop, and every seventh at the other five rates, gives the same time from both copies and counts back to itself. The encoder: every sample and the state it ends in are the same across six rates, five sample rates (8 kHz to 96 kHz), three speeds, 29.97 drop across the tenth minute, a start below 00:00:00:00, from and to, a nudge and a set. The readers: every frame either reader names in all 26 hostile files matches, including its sample, its measured fps to the last bit, the rate's name and the time now. That's 2594 frames from GoButton's reader and 2427 from the careful one.
+
+The check has to be able to fail, so I broke the C++ four ways: the bit smoothing 0.25 → 0.2501, the polarity bit always at 27, the careful reader's sag 0.002 → 0.0021, and TINY 1e-9 → 1e-12. It failed every time.
+
+Then the gauntlet itself. Both C++ readers took the 26 files and all six sweeps, and their results and sweep files are byte-equal to the JavaScript readers' records. They pass 22 of 26, as the JavaScript readers do, and GoButton's copy reads the same wrong frames. Speed: ten minutes of 30 fps at 48 kHz encodes in 0.18 s and reads in 0.26 s with the careful reader, more than two thousand times faster than real time. The encoder ends those ten minutes exactly on frame 126000.
+
+**Artifacts:**
+- [ltc.js's counting, frame, encoder and reader, plus the careful reader, in C++, line for line](Projects/SMPTE LTC/build/ltc.hpp)
+- [the core on the command line: encode, decode, frames, count](Projects/SMPTE LTC/build/ltc-cli.cpp)
+- [46 claims holding the C++ to ltc.js; rebuilds the CLI when its sources change](Projects/SMPTE LTC/build/check.mjs)
+- [the C++ GoButton reader as a gauntlet reader](Projects/SMPTE LTC/build/cpp-reader.mjs)
+- [the C++ careful reader as a gauntlet reader](Projects/SMPTE LTC/build/cpp-careful-reader.mjs)
+- [what the core is, what was measured, the TINY trap, and what's next](Projects/SMPTE LTC/build/README.md)
+- [the C++ GoButton reader's gauntlet score, equal to results.json](Projects/SMPTE LTC/hostile/results-cpp-reader.json)
+- [the C++ careful reader's gauntlet score, equal to the careful reader's](Projects/SMPTE LTC/hostile/results-cpp-careful-reader.json)
+- [the C++ GoButton reader's six sweeps](Projects/SMPTE LTC/hostile/sweeps-cpp-reader.json)
+- [the C++ careful reader's six sweeps](Projects/SMPTE LTC/hostile/sweeps-cpp-careful-reader.json)
+
+_The C++ copy against ltc.js, 2026-11-29_
+| what was compared | how much | the same? |
+| --- | --- | --- |
+| counting, 29.97 drop | every frame number of a day, 2,589,408 | yes, and back |
+| counting, the other five rates | every 7th frame number of a day | yes, and back |
+| encoder samples | 38 cases, 6 rates × 5 sample rates + speed, drop, below zero, from/to, nudge, set | every sample, every end state |
+| GoButton's reader | 26 hostile files, 2594 frames | sample, time, fps, rate, time now |
+| careful reader | 26 hostile files, 2427 frames | sample, time, fps, rate, time now |
+| gauntlet + six sweeps | both readers | results byte-equal: 22 of 26 each |
+| broken on purpose | 4 one-number changes | the check fails each time |
+
+_Changed in the workshop:_ README — new: the workshop for the plan's Build move, starting with the C++ core and its check.
+_Proposed for canon:_ SMPTE LTC (§ The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it) — The third copy now exists in part and is checked; the page still lists it only as next.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ No plugin yet: the core is plain C++, and nothing has run it inside a host. VST Template's machinery gives step() no playhead, so the writer plugin can't follow the host until that machinery changes. And still no hardware reader has heard any of these files.
+
+_Next moves named:_ The reader plugin from VST Template, as an effect. Audio passes through while the careful reader listens, and the time now, the rate and whether it trusts the clock go to probes and the CRT. Its check: processBlock reads the gauntlet's files exactly as ltc-cli decode careful does. · The writer plugin needs a playhead (seconds, and playing or not) handed to the algorithm once a block. That's a change to VST Template's machinery, for that project to make. Then the writer moves by the difference between the playhead and its own count, never jumping to it. · The Build stop: JavaScript and C++ side by side, section for section. The gen~ column waits for the Max patching standards.
+<sub>`smpte-ltc-steward-024` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-c4e85fdaa0" -->
+### 2026-11-29 — cycle 10
+
+taught item 15, proposed item 16 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-022" -->
 ### 2026-11-29 — cycle 9 — The teaching room's Break it stop: the gauntlet's own damage run live, three readers side by side, every number equal to the recorded run.
 > shipped · all three middle stops built in the workshop · steward leans start Build next
