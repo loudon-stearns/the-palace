@@ -47,3 +47,8 @@ What Slime Mold Delay's steward cycles taught the page. The orchestrator grew th
    > **Isn't**: a finished instrument. There is a plugin (`plugin/`, a VST3 and AU made with [[VST Template]], 2026-11-07). Five bands of your sound are the food, the tubes are the delay lines, and a petri dish on its screen shows the roads as they grow. `plugin/bank.py` renders recordings through it offline and draws the roads each one grew. There is also a playable browser dish (`slime-mold-flow-dish.html`). The older renderers in `headless/` run the law from before October and are kept for the record. Nobody has played the plugin in Live yet. The plan on the [[Slime Mold Delay — scroll|scroll]] holds the path from here.
 
 - run · 2026-11-07 · cycle 14 · taught item 4, proposed item 5 for canon
+
+## From cycle 15 — 2026-11-29
+
+6. A road in this dish is many short tubes, so any bend drawn per tube turns a road into a zigzag; organic shape has to come from one field over the whole dish, which every tube samples. *(offered by the steward, cycle 15)*
+- run · 2026-11-29 · cycle 15 · taught item 6

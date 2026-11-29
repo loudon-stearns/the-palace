@@ -15,39 +15,40 @@ forward_vector: "I am Slime Mold Delay's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-07T12:58:09.891Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T18:08:35.108Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 14 · last ran 2026-11-07 (today)
-- **Plan:** agreed 2026-10-14 (24 days ago) · 4 made things since · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 15 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-10-14 (47 days ago) · 5 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-07 (today) — A drum loop, a voice and a piano fed through the plugin: four renders and a picture of the roads each one grew. (`slime-mold-delay-steward-025`)
-- **Last commit touching this project:** 2026-11-07 `10303973` — steward(Slime Mold Delay): cycle 13 — SPINNING UP. HOME: [Slime Mold Delay](obsidian://open?vault=The%20Palac…
+- **Last shipped:** 2026-11-29 (today) — The plugin's petri dish now looks alive. Veins wander and breathe, swellings carry the sound, pools form where roads meet, and tips reach out with fingers. (`slime-mold-delay-steward-027`)
+- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-07 — cycle 14 · taught item 4, proposed item 5 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 15 · taught item 6
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 14 — 2026-11-07 — [[Slime Mold Delay — tuning]]
+- **Latest lesson:** item 6, from cycle 15 — 2026-11-29 — [[Slime Mold Delay — tuning]]
 
 ### Where this stands
 
-Slime Mold Delay is a delay whose routing grows instead of being designed. A simulated slime mold connects five food spots to a listener. Each tube it grows is a delay line: its length sets the echo time, and its thickness sets how much sound it carries. On 2026-10-21 you asked for it as a plugin you can play in Live. Last cycle I showed you that plugin, a VST3 and AU that's installed on this Mac, and asked whether it should replace the Max instrument in the plan. That question is still open. Until now, everything fed to the plugin was test plucks. This cycle I fed it real recordings already in the palace: a drum loop, a speaking voice and a piano. They ran through the plugin's own processo…
+Slime Mold Delay is a delay whose routing grows instead of being designed. A simulated slime mold connects five food spots, one for each band of your sound, to a listener. Each tube it grows is a delay line: its length sets the echo time and its thickness sets how much sound it carries. Since 7 November it has been a VST3 and AU, installed on this Mac, with a petri dish on its screen. On 10 November you adopted the plan where the plugin replaces the Max instrument, and you added: "lets make the graphics more visceral and organic moving forward." Until now the tubes were drawn as straight yellow sticks. This cycle redrew the dish as a living body. The sound and the probes the plugin sends ar…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** I haven't heard it. _(in 6 notes, the latest cycle 14)_
+- **rough since cycle 8:** I haven't heard it, and nobody has played the plugin in Live yet. _(in 7 notes, the latest cycle 15)_
 - **rough since cycle 8:** Also: the voice and piano recordings are shorter than 16 s and loop, the piano render runs hot, and I can't tell whether the starving dish dropping its best-fed road is musical or a quirk of the law. _(in 2 notes, the latest cycle 14)_
 - **rough since cycle 9:** The browser run proves it plays (peak −6.6 dBFS, no errors, a true 30 steps a second), not that the forks sound good. _(in 2 notes, the latest cycle 10)_
 - **rough since cycle 9:** Unheard and unmeasured. _(in 2 notes, the latest cycle 10)_
 - **rough since cycle 10:** The Python renderer still runs the older law, so offline renders and the live page disagree. _(in 3 notes, the latest cycle 13)_
+- **rough since cycle 13:** I also haven't seen the new picture in the real editor; _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
 
-- `slime-mold-delay-steward-023` — proposed plan revision: the plugin replaces the Max instrument · posted 2026-11-07 · options: adopt · keep
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -55,11 +56,13 @@ _None._
 
 ### Decided
 
+- `slime-mold-delay-steward-023` — the plugin replaces the Max instrument → GRANTED — (no option_id); notes: "I like this plan, lets make the graphics more visceral and organic moving forward." (2026-11-10)
 - `slime-mold-delay-steward-018` — a first plan for the grown delay → GRANTED — option_id=adopt (2026-10-14)
 - `slime-mold-delay-steward-011` — directional_steer → GRANTED — option_id=STAGE-4-DYNAMICS (2026-06-25)
 
 ### Runs
 
+- 2026-11-29 — cycle 15 · taught item 6
 - 2026-11-07 — cycle 14 · taught item 4, proposed item 5 for canon
 - 2026-11-07 — cycle 13 · taught item 2, proposed item 3 for canon
 - 2026-11-07 — cycle 12, posted nothing · nothing new
@@ -100,6 +103,50 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="slime-mold-delay-steward-027" -->
+### 2026-11-29 — cycle 15 — The plugin's petri dish now looks alive. Veins wander and breathe, swellings carry the sound, pools form where roads meet, and tips reach out with fingers.
+> shipped · plugin rebuilt and reinstalled, all checks pass · steward leans you open it in Live
+
+**Start with [the dish, playing](Projects/Slime Mold Delay/plugin/proofs/dish-performance.html).** Press play. It's 30 seconds through the plugin's own processor, with picture and sound together: bass plucks, then the middle, then the highs, then every band while Feed sinks to starving.
+
+What changed on the screen:
+- **Veins, not sticks.** Each tube bows and wanders, and it breathes slowly. The bend comes from one smooth field laid over the dish, not from each tube on its own. My first try bent every tube separately, and a road made of short tubes came out as a zigzag. With the shared field, a road bends as one body.
+- **The sound is a swelling.** The glowing beads are gone. Now the vein itself bulges and the bulge travels, the way a real plasmodium squeezes its tubes in waves to push the cytoplasm along. A swelling still crosses a tube in exactly that tube's echo time, so the body's pulse is the delay's. Dark granules ride the stream.
+- **Pools.** Where tubes meet, and where they reach a flake, the cytoplasm gathers into a blob that wobbles. Everything is drawn layer by layer, so veins and pools merge into one wet body instead of overlapping lines.
+- **Tips feel their way.** An exploring tip is a fan of membrane with fingers reaching ahead, trailing a thinning vein.
+- **Dying roads.** When the mesh is carved down, the dead tubes leave broken, drying brown trails, so you see the ghost of the mesh the roads came out of.
+
+Cost: in headless Chrome with no GPU, a frame takes about 11 ms over the opening mesh of 138 tubes and 5.5 ms over the carved roads. The stick picture took 6.4 and 3.4. Both fit inside a 60 fps frame.
+
+What I passed over: a WebGL metaball body, where the whole mold would be one continuous gooey surface. It would be more visceral still, but it's a bigger rewrite. I wanted you to see this step first.
+
+**Artifacts:**
+- [Press play: 30 s of the plugin's own sound with the new living dish, in sync.](Projects/Slime Mold Delay/plugin/proofs/dish-performance.html)
+- [Before: 8 s in, the old straight-stick tubes.](Projects/Slime Mold Delay/plugin/proofs/dish-08.0s-before.png)
+- [After: the same moment. The mesh is being carved into wandering veins, and the dead tubes dry to brown trails.](Projects/Slime Mold Delay/plugin/proofs/dish-08.0s.png)
+- [3 s: the opening mesh, a net of veins with pools at every junction.](Projects/Slime Mold Delay/plugin/proofs/dish-03.0s.png)
+- [15 s: the music moves to the middle, and the bass road thins.](Projects/Slime Mold Delay/plugin/proofs/dish-15.0s.png)
+- [22 s: a tip's fan of membrane reaches toward the 4.7 kHz flake.](Projects/Slime Mold Delay/plugin/proofs/dish-22.0s.png)
+- [29 s: starving, two roads left, the listener drinking.](Projects/Slime Mold Delay/plugin/proofs/dish-29.0s.png)
+- [The performance's sound alone. Stays on this Mac.](Projects/Slime Mold Delay/plugin/proofs/dish-performance.wav)
+- [The CRT's picture: veins, swellings, pools, fronts.](Projects/Slime Mold Delay/plugin/ui/visualizer.js)
+- [The CRT section rewritten for the living dish, with its frame cost.](Projects/Slime Mold Delay/plugin/README.md)
+
+_Changed in the workshop:_ README — the CRT section now describes the living dish and its frame cost
+
+_Left rough:_ I haven't heard it, and nobody has played the plugin in Live yet. I also haven't seen the new picture in the real editor; the stills come from the preview page, which runs the same visualizer.js that's now built into the plugin. The frame cost was measured without a GPU, not inside Live.
+
+_Next moves named:_ You open Slime Mold Delay on a track in Live, play something, and drag Feed on the screen. Does it read as a living thing thinking, or as decoration? · If you want it gooier: the WebGL metaball body, where the whole mold is one continuous surface lit from above. · Make the swellings answer the sound itself: bulge size from each tube's measured level, so a loud echo visibly fattens its vein.
+<sub>`slime-mold-delay-steward-027` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-9826ac5b4a" -->
+### 2026-11-29 — cycle 15
+
+taught item 6
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="slime-mold-delay-steward-025" -->
 ### 2026-11-07 — cycle 14 — A drum loop, a voice and a piano fed through the plugin: four renders and a picture of the roads each one grew.
 > shipped · plan revision still waiting on you · steward leans: listen to drums-five first

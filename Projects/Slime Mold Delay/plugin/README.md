@@ -30,12 +30,17 @@ The law is the flow dish's 'compete' law (`../slime-mold-flow-dish.html`, cycle 
 
 ## The CRT: the petri dish
 
-`ui/visualizer.js`. The dish seen at a tilt. Every yellow filament is a tube, so a delay
-line, standing up off the agar as thick as it is in the flow law. Beads stream along each
-tube at the plugin's Flow speed, so a bead crosses a tube in exactly its echo time: you
-are watching the sound move through the network. Flakes swell as their band plays. Pale
-threads are the tips. A dead tube leaves a brown slime trail for a while, as a real
-plasmodium does. Drag up or down on the screen to feed or starve.
+`ui/visualizer.js`. The dish seen at a tilt, drawn as a living body (2026-11-29, on Loudon's
+"make the graphics more visceral and organic"). Every yellow vein is a tube, so a delay
+line, as thick as it is in the flow law. Veins bow and wander along a smooth field over the
+dish, breathe, and pool into wobbling blobs where they meet and where they reach a flake.
+The sound travels down each vein as swellings at the plugin's Flow speed, so a swelling
+crosses a tube in exactly its echo time; dark granules ride the stream. Flakes swell as
+their band plays. Tips are fans of membrane with fingers feeling ahead. A dead tube leaves
+a broken brown slime trail for a while, as a real plasmodium does. Drag up or down on the
+screen to feed or starve. In headless Chrome without a GPU it costs about 11 ms a frame
+over the 138-tube mesh and 5.5 ms over carved roads (the straight-stick picture before it:
+6.4 and 3.4).
 
 The plugin streams 38 probes: five band levels, three tips, tube count and road used,
 and four tube slots per group, cycling through all 288 slots about four times a second.
