@@ -71,6 +71,10 @@ A reach, right arm thrown up and left knee forward, on the default man and on an
 - [both bodies, ink, depth and pose](<Shop/Figure Rig/proofs/2026-11-15-reach-second-body/side-by-side.png>)
 - [what was measured](<Shop/Figure Rig/proofs/2026-11-15-reach-second-body/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:21:34.259Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-15-reach-second-body%2Fside-by-side.png=4ca10945515c" -->
+**Seen.** Loudon, 2026-11-29: "very slightly different, it did clearly move to female, I would like to see a more dramatic difference. more worrying though, the rght arm pose is odd, your depth shows the entire body at basically a single depth, refning the depth range around the figure would help resolve the pose properly and also troubleshoot any issue with the pose."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · Blender 5.1.2 and MPFB 2.0.17 headless, run_probe.sh beside the files · ledger item 2 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
