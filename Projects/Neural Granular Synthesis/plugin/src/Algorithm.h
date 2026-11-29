@@ -17,7 +17,7 @@ namespace algo
     using tpl::Taper;
 
     // ── 1. Parameters ──────────────────────────────────────────────────────────
-    enum Param { Tight, Life, Spread, Lump, Size, Voices, Width, Glide, Attack, Release, Velocity, Even, Level, kNumParams };
+    enum Param { Tight, Life, Spread, Lump, Size, Voices, Width, Glide, Attack, Release, Velocity, Even, Level, Chord, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id          name          unit   min     max     default taper          smooth choices              auto   group     hero
@@ -34,6 +34,7 @@ namespace algo
         { "velocity", "Velocity",   "",    0.0,    1.0,    0.5,    Taper::Linear, 20.0, "",                 true,  "Output" },
         { "even",     "Even level", "",    0.0,    1.0,    1.0,    Taper::Toggle, 0.0,  "",                 true,  "Output" },
         { "level",    "Level",      "dB",  -60.0,  6.0,    -6.0,   Taper::Linear, 20.0, "",                 true,  "Output" },
+        { "chord",    "Chord pull", "",    0.0,    1.0,    0.0,    Taper::Linear, 20.0, "",                 true,  "Crowd" },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -64,6 +65,12 @@ namespace algo
     inline constexpr double kTwoPi = 2.0 * M_PI;
     inline constexpr double kLn001 = -4.605170185988091;
     inline constexpr int kMeter = 32;
+
+    // the simple ratios a/b, simplest (smallest a·b) first, as the sketch sorts them
+    inline constexpr double kTol = 0.025;
+    struct Ratio { int h, a, b; };
+    inline constexpr Ratio kRatios[] = { { 1, 1, 1 }, { 2, 1, 2 }, { 2, 2, 1 }, { 3, 1, 3 }, { 3, 3, 1 }, { 4, 1, 4 }, { 4, 4, 1 }, { 5, 1, 5 }, { 5, 5, 1 }, { 6, 1, 6 }, { 6, 2, 3 }, { 6, 3, 2 }, { 6, 6, 1 }, { 10, 2, 5 }, { 10, 5, 2 }, { 12, 3, 4 }, { 12, 4, 3 }, { 15, 3, 5 }, { 15, 5, 3 }, { 20, 4, 5 }, { 20, 5, 4 }, { 30, 5, 6 }, { 30, 6, 5 } };
+    struct Pair { int a = 0, b = 0; double w = 0.0; };
 
     inline double fract (double x) { return x - std::floor (x); }
 
@@ -119,6 +126,7 @@ namespace algo
         double rCore = 0.0;
         int mcount = 0;
         std::array<double, kBins> histF {}, histP {};
+        std::array<std::array<Pair, kVoices>, kVoices> pairs {};
         double probes[kNumProbes] {};
 
         void prepare (double sampleRate)
@@ -175,6 +183,7 @@ namespace algo
             count = (int) v[Voices] + 1;
             numHeld = 0; focus = 0; stampN = 0;
             mcount = 0; rCore = 0.0; histF.fill (0.0); histP.fill (0.0);
+            for (auto& row : pairs) row.fill (Pair {});
         }
 
         static double noteHz (int note) { return 440.0 * std::pow (2.0, (note - 69.0) / 12.0); }
@@ -270,6 +279,25 @@ namespace algo
             }
         }
 
+        // for every pair of crowds, the simplest a/b within 30 cents of f_j / f_i, and its weight
+        void readRatios()
+        {
+            #pragma clang fp contract(off)
+            for (int k = 0; k < kVoices; ++k)
+                for (int j = 0; j < kVoices; ++j)
+                {
+                    Pair found {};
+                    if (j != k)
+                    {
+                        const double lr = std::log2 (vo[(size_t) j].f0s / vo[(size_t) k].f0s);
+                        for (const auto& q : kRatios)
+                            if (std::abs (lr - std::log2 ((double) q.a / q.b)) < kTol)
+                            { found = { q.a, q.b, 1.0 / std::sqrt ((double) q.h) }; break; }
+                    }
+                    pairs[(size_t) k][(size_t) j] = found;
+                }
+        }
+
         void meter (int listenM)
         {
             #pragma clang fp contract(off)
@@ -327,11 +355,35 @@ namespace algo
             const bool even = v[Even] > 0.5;
             const double level = std::pow (10.0, v[Level] / 20.0);
             const double velo = v[Velocity];
+            const double chord = v[Chord];
+            if (resync) readRatios();
+            std::array<double, kVoices> snx {}, sny {}, sne {};
+            if (chord > 0.0)
+                for (int j = 0; j < kVoices; ++j)
+                { snx[(size_t) j] = vo[(size_t) j].sx / n; sny[(size_t) j] = vo[(size_t) j].sy / n; sne[(size_t) j] = vo[(size_t) j].env; }
             double mix = 0.0;
             for (int k = 0; k < kVoices; ++k)
             {
                 Voice& x = vo[(size_t) k];
                 if (k >= count && x.envStage == 0) continue;
+                // the chord: each sounding partner a simple ratio away, as (a, b·ψ's sine, its cosine)
+                int nd = 0;
+                std::array<int, kVoices> da {};
+                std::array<double, kVoices> dsb {}, dcb {};
+                if (chord > 0.0)
+                    for (int j = 0; j < kVoices; ++j)
+                    {
+                        const Pair& q = pairs[(size_t) k][(size_t) j];
+                        const double px = snx[(size_t) j], py = sny[(size_t) j], pe = sne[(size_t) j];
+                        if (q.w > 0.0 && pe > 0.0)
+                        {
+                            const double rj = std::sqrt (px * px + py * py);
+                            const double psi = std::atan2 (py, px);
+                            const double amp = q.w * rj * pe / q.a;
+                            da[(size_t) nd] = q.a; dsb[(size_t) nd] = amp * std::sin (q.b * psi); dcb[(size_t) nd] = amp * std::cos (q.b * psi);
+                            ++nd;
+                        }
+                    }
                 if (x.envStage == 1)
                 {
                     x.env += 1.0 / (v[Attack] * sr);
@@ -346,6 +398,7 @@ namespace algo
                 x.f0s += (x.f0 - x.f0s) * glideA;
                 const double w0 = kTwoPi * x.f0s;
                 const double kabs = kk * w0;
+                const double kc = chord * 4.0 * sig / M_PI * w0;
                 const double zx = x.sx / n, zy = x.sy / n;
                 double nsx = 0.0, nsy = 0.0;
                 int fired = 0;
@@ -353,7 +406,23 @@ namespace algo
                 for (int i = 0; i < n; ++i)
                 {
                     const size_t u = (size_t) i;
-                    const double pull = paceRank[u] >= listenM ? kabs * (zy * x.c[u] - zx * x.s[u]) : 0.0;
+                    double pull = paceRank[u] >= listenM ? kabs * (zy * x.c[u] - zx * x.s[u]) : 0.0;
+                    if (nd > 0 && paceRank[u] >= listenM)
+                    {
+                        const double ci = x.c[u], si = x.s[u];
+                        double cr = 0.0;
+                        for (int m = 0; m < nd; ++m)
+                        {
+                            double ca = ci, sa = si;
+                            for (int e = 1; e < da[(size_t) m]; ++e)
+                            {
+                                const double nc = ca * ci - sa * si;
+                                sa = ca * si + sa * ci; ca = nc;
+                            }
+                            cr += dsb[(size_t) m] * ca - dcb[(size_t) m] * sa;
+                        }
+                        pull = pull + kc * cr;
+                    }
                     const double d = (w0 * (1.0 + sig * jit[u]) + pull) * dt;
                     double t = x.th[u] + d;
                     if (t >= kTwoPi)

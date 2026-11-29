@@ -55,9 +55,19 @@ What Neural Granular Synthesis's steward cycles taught the page. The orchestrato
 ## From cycle 19 — 2026-11-29
 
 7. Tightness is measured against each crowd's own pitch, so the lock line doesn't depend on the note: a polyphonic chord of same-size crowds locks as one, and making notes lock in their own time needs something that differs between the crowds. *(offered by the steward, cycle 19)*
-8. **Proposed for canon** · 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph · canon change owed *(proposed by the steward, cycle 19)*
+8. **Proposed for canon** · 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph · superseded by item 10 *(proposed by the steward, cycle 19)*
    Why: The plugin now plays chords; the earlier proposal describes one crowd only.
    Path: `Projects/Neural Granular Synthesis.md`
    > **Where it stands (November 2026)**: Phase 3 is playable as **Neural Granular**, a VST3/AU instrument made from [[VST Template]] (`plugin/` in this bundle). Up to four crowds of 32 to 256 phase neurons, one per held note, with Kuramoto coupling, played by MIDI; one voice is the mono instrument. Tightness and Life are the two big knobs. Its screen draws the raster plot as a tunnel the crowd falls down, one tunnel per crowd, nested. Its engine matches the numpy sketch sample for sample, and four crowds of 128 cost about 10 % of one core. It was built in C++ through the template, not in Faust.
 
 - run · 2026-11-29 · cycle 19 · taught item 7, proposed item 8 for canon
+
+## From cycle 20 — 2026-11-29
+
+9. A pull at ratio a:b with a above 1 splits a phase crowd into a clumps that cancel, so only a partner a whole-number fraction below (a = 1) raises a crowd's agreement: the harmonic series sets how a chord of crowds locks, not consonance. *(offered by the steward, cycle 20)*
+10. **Proposed for canon** · 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph · canon change owed *(proposed by the steward, cycle 20)*
+    Why: The plugin's crowds now pull on each other through the harmonic series. That ties the page's link to Harmonicity and Inharmonicity to something you can play.
+    Path: `Projects/Neural Granular Synthesis.md`
+    > **Where it stands (November 2026)**: Phase 3 is playable as **Neural Granular**, a VST3/AU instrument made from [[VST Template]] (`plugin/` in this bundle). Up to four crowds of 32 to 256 phase neurons, one per held note, with Kuramoto coupling, played by MIDI; one voice is the mono instrument. Tightness and Life are the two big knobs. **Chord pull** lets crowds hear each other, and it follows the harmonic series: a note that is a whole multiple of another held note is pulled into agreement with it, so open voicings lock well under the line while thirds and tritones stay hiss. Its screen draws the raster plot as a tunnel the crowd falls down, one tunnel per crowd, nested. Its engine matches the numpy sketch sample for sample, and four crowds of 128 cost about 8 % of one core, 16 % with the pull on. It was built in C++ through the template, not in Faust.
+
+- run · 2026-11-29 · cycle 20 · taught item 9, proposed item 10 for canon

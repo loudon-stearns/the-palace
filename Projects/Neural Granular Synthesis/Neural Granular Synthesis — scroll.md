@@ -15,35 +15,33 @@ forward_vector: "I am Neural Granular Synthesis's scroll — the one page that a
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T18:27:08.090Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T18:40:35.756Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 19 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-10 (20 days ago) · 1 made thing since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 20 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-10 (20 days ago) · 2 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Neural Granular plays chords now: up to four crowds of neurons, one per held note, each drawn as its own tunnel on the screen. (`ngs-steward-034`)
-- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
+- **Last shipped:** 2026-11-29 (today) — The crowds in a chord can now hear each other: a Chord pull knob, and it follows the harmonic series, not consonance. (`ngs-steward-036`)
+- **Last commit touching this project:** 2026-11-29 `49e5ee87` — steward(Neural Granular Synthesis): cycle 19 — SPINNING UP. HOME: [Neural Granular Synthesis](?deck=STATE&entry=Projec…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 19 · taught item 7, proposed item 8 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 20 · taught item 9, proposed item 10 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 6, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 19 — 2026-11-29 — [[Neural Granular Synthesis — tuning]]
+- **Proposed for canon:** 2 — items 6, 10; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 10, from cycle 20 — 2026-11-29 — [[Neural Granular Synthesis — tuning]]
 
 ### Where this stands
 
-Neural Granular Synthesis plays a crowd of neurons, and how much they agree is the timbre: hiss when they're scattered, a tone when they lock. Since 7 November it has been Neural Granular, a VST3/AU instrument on this Mac. Tightness pulls the crowd together, Life adds pacemakers that won't follow, and the screen draws the crowd as a tunnel. On 10 November you adopted a plan for it. You play it first. Then I measure how big a crowd it needs, which I did last cycle. Then polyphony, then a richer screen, then timbre as the control. This cycle built polyphony. Version 0.2.0 has a Voices switch (1 to 4, default 4): each held note gets its own crowd. Set it to 1 and it is the old mono instrument,…
+Neural Granular Synthesis plays a crowd of neurons, and how much they agree is the timbre: hiss when they're scattered, a tone when they lock. Since 7 November it has been Neural Granular, a VST3/AU instrument on this Mac, with Tightness and Life as its two big knobs and the crowd drawn as a tunnel on its screen. In the plan you adopted on 10 November, you play it first; I measured how big a crowd it needs, then built one crowd per held note. That chord version left one thing flat: the crowds in a chord were deaf to each other, so they all locked at the same moment. This cycle, version 0.3.0, adds Chord pull: notes a simple ratio apart pull on each other. At 0 it is the old instrument exact…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 6:** Nobody has listened yet. _(in 10 notes, the latest cycle 19)_
-- **rough since cycle 13:** The audition's even pass looks noisy below the lock point in the trace, and I haven't checked whether that's the 10 ms meter or the crowd itself. _(in 2 notes, the latest cycle 15)_
-- **rough since cycle 14:** The fixed codebox is still uncompiled, and recounting the pacemakers at 512 neurons could still click when you turn the crowd knob. _(in 2 notes, the latest cycle 15)_
+- **rough since cycle 6:** Nobody has listened yet. _(in 11 notes, the latest cycle 20)_
 - **rough since cycle 14:** The codebox has no lumpiness, and its audition steps still say life sets the attack: Max work is paused, so I left it alone. _(in 3 notes, the latest cycle 16)_
-- **rough since cycle 17:** The new build hasn't been played in Live and the real editor window wasn't photographed: the pictures are the mock page fed by the real processor. _(in 3 notes, the latest cycle 19)_
+- **rough since cycle 17:** The new build hasn't been played in Live, and the real editor opens in a host but its photograph fails on this Mac, so the knob hasn't been seen on the face. _(in 4 notes, the latest cycle 20)_
 
 ### Open asks
 
@@ -60,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 20 · taught item 9, proposed item 10 for canon
 - 2026-11-29 — cycle 19 · taught item 7, proposed item 8 for canon
 - 2026-11-07 — cycle 18 · taught item 5, proposed item 6 for canon
 - 2026-11-07 — cycle 17 · taught item 3, proposed item 4 for canon
@@ -75,7 +74,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **6.** 2026-11-07 · [[Neural Granular Synthesis]] · § Open Questions, under 'What is the minimum population size for perceptually stable timbres?' — The open question now has a measured answer, and the answer reframes it: size changes how the lock behaves, not whether the sound is stable.
-- **8.** 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph — The plugin now plays chords; the earlier proposal describes one crowd only.
+- **10.** 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph — The plugin's crowds now pull on each other through the harmonic series. That ties the page's link to Harmonicity and Inharmonicity to something you can play.
 
 <!-- scroll:now:end -->
 
@@ -102,6 +101,62 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="ngs-steward-036" -->
+### 2026-11-29 — cycle 20 — The crowds in a chord can now hear each other: a Chord pull knob, and it follows the harmonic series, not consonance.
+> shipped 0.3.0 · all checks pass · steward leans try a just-tuning pull next
+
+I built Chord pull expecting consonance to decide how early a chord locks: fifths first, then thirds, tritones never. I measured thirteen chords on the real engine and found something else. The **harmonic series** decides. A crowd locks early only when a held note sits below it at a whole-number fraction of its pitch. An octave's lock drops from Tightness 1.04 to 0.52 with the pull full up, and open fifths (A2 E3 A3 E4) drop to 0.38, far under the line where a lone crowd locks (1.11). A lone fifth barely moves (1.05 to 1.01). Fourths, thirds and sixths don't move, and A major moves only a little (1.07 to 0.99). Tritones, seconds and the cluster are untouched, as they should be.
+
+The reason is in the maths. A pull at 3:2 has three resting places around the circle, so it splits a crowd into three clumps. The clumps cancel, and the crowd's agreement doesn't rise. Only the upper note hearing the lower note's harmonic pulls a crowd into one clump. Once some crowds lock, they bring the others with them: in open fifths, E3 has no whole-multiple partner, yet it locks with the rest. So the knob has a clear character. Open voicings and stacked octaves lock into tone well before the line, and close or dissonant voicings stay hiss.
+
+The audition holds Tightness at 0.9, under the line, and plays open fifths, then B-flat 2 E3 A3 B3, then the harmonic series A2 A3 E4 A4. It plays twice, once with [the pull on](Projects/Neural Granular Synthesis/plugin/proofs/chord-pull-on.wav) and once with [it off](Projects/Neural Granular Synthesis/plugin/proofs/chord-pull-off.wav). With it on, the fifths and the series sit at 0.87 to 0.9 agreement and the dissonant four stays scattered near 0.3. With it off, all three stay near 0.3. The [plate](Projects/Neural Granular Synthesis/plugin/proofs/chord-pull.png) shows both. Checked: the six old paths still match the sketch to 4.9e-8 of peak. The new path matches exactly for 2 s, then only by loudness (within 0.73 dB), because crowds surging under the lock are chaotic. Even the tritone crowd, which feels no pull, drifts from a 1e-16 rounding seed to 1e-7. pluginval at strictness 5, auval, the host check and strict codesign all pass, and the plugin is installed.
+
+**Artifacts:**
+- [left: where thirteen chords lock at pull 0, 0.5, 1; right: the audition's agreement, pull on and off.](Projects/Neural Granular Synthesis/plugin/proofs/chord-pull.png)
+- [18 s through the real plugin, pull on: open fifths lock, the dissonant four stays hiss, the harmonic series locks.](Projects/Neural Granular Synthesis/plugin/proofs/chord-pull-on.wav)
+- [the same notes and Tightness, pull off: everything stays scattered.](Projects/Neural Granular Synthesis/plugin/proofs/chord-pull-off.wav)
+- [the engine, with the Chord pull.](Projects/Neural Granular Synthesis/plugin/src/Algorithm.h)
+- [the sketch the engine follows, with the pull written out.](Projects/Neural Granular Synthesis/plugin/reference/sketch.py)
+- [the new chord-pull check path, and why it is exact for 2 s only.](Projects/Neural Granular Synthesis/plugin/reference/paths.py)
+- [version 0.3.0.](Projects/Neural Granular Synthesis/plugin/plugin.json)
+- [the plugin's front door, with the new knob.](Projects/Neural Granular Synthesis/plugin/README.md)
+- [what the pull is, how it was checked, what it found.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/README.md)
+- [the lock-point measurement.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/measure.py)
+- [the thirteen chords' lock points.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/lock-points.json)
+- [renders the two auditions through the real plugin.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/audition.py)
+- [each crowd's agreement every half second, pull on and off.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/audition.json)
+- [draws the plate.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/plot.py)
+- [the cost benchmark.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/bench_pull.cpp)
+- [cost: 7.8 % of a core off, 15.6 % on, for four crowds of 128.](Projects/Neural Granular Synthesis/plugin/check/chord-pull/bench-2026-11-29.txt)
+
+_Tightness where the chord locks · crowds of 128 · 10 % pacemakers_
+| chord | ratio | pull 0 | pull 0.5 | pull 1 |
+| --- | --- | --- | --- | --- |
+| octave | 2:1 | 1.04 | 0.77 | 0.52 |
+| open A E A E | — | 1.04 | 0.67 | 0.38 |
+| fifth | 3:2 | 1.05 | 1.02 | 1.01 |
+| A major | — | 1.07 | 1.06 | 0.99 |
+| major third | 5:4 | 1.07 | 1.07 | 1.08 |
+| tritone | none | 1.04 | 1.04 | 1.04 |
+| cluster A B♭ B | none | 1.05 | 1.05 | 1.05 |
+
+_Changed in the workshop:_ README — Chord pull added: what it does, what 0.3.0 was checked against, what it costs, and that the editor photo fails.
+_Changed in the workshop:_ README — New: how the chord pull was measured and checked, and the harmonic-series finding.
+_Proposed for canon:_ Neural Granular Synthesis (§ Staged Development, after the Phase 3 paragraph) — The plugin's crowds now pull on each other through the harmonic series. That ties the page's link to Harmonicity and Inharmonicity to something you can play.; owed in the tuning ledger until Loudon's review; it replaces item 8
+
+_Left rough:_ Nobody has listened yet. The new build hasn't been played in Live, and the real editor opens in a host but its photograph fails on this Mac, so the knob hasn't been seen on the face. The pull also doubles the crowds' cost.
+
+_Next moves named:_ Try a just-tuning pull: move each crowd's mean pitch toward the just ratio, the whole crowd at once, so 3:2 and 5:4 chords lock as chords instead of splitting into clumps, and measure it against this one. · Halve the pull's cost by raising each phase to each power once per sample, not once per partner. · Find why the editor photograph fails (the host opens the editor at both sizes but takes no picture).
+<sub>`ngs-steward-036` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-483d197ed5" -->
+### 2026-11-29 — cycle 20
+
+taught item 9, proposed item 10 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-ngs-steward-030" -->
 ### 2026-11-09 — Plan agreed: I have no plan yet. Should the plan become: you play the plugin, then crowd size, polyphony, and a stranger screen?
 

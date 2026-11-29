@@ -1,7 +1,8 @@
 """paths.py — what Neural Granular must pass (the template's paths.py says what
 each gate key means). Most paths run a crowd of 64 so the Python sketch stays
 quick; one runs the default 128. The first four are mono (voices=0, one crowd) and
-must sound as the instrument did before it had voices; the last two play chords."""
+must sound as the instrument did before it had voices; the next two play chords;
+the last turns on the chord pull."""
 import numpy as np
 
 SR = 44100
@@ -46,4 +47,15 @@ PATHS = [
          notes=[(0.0, 1.2, 48, 100), (0.3, 0.6, 55, 90), (0.6, 0.8, 52, 80), (1.0, 0.5, 55, 120),
                 (1.5, 1.4, 59, 100), (2.4, 0.5, 50, 100)],
          gate=dict(exact_until=None, plugin_rms_db=1.5)),
+    # cycle 20: below the lock line, A2, E3 and A3 (an octave and a fifth) and a tritone
+    # E-flat 3 above the A, while the chord pull rises from 0 to 1: the consonant crowds
+    # pull each other into agreement, the tritone is left alone.
+    # Exact for 2 s, then loudness only: crowds surging just under the lock are chaotic. The
+    # engine and the sketch differ by 1e-16 in agreement on every path (rounding in sums);
+    # here that grows to 1e-7 by 2.5 s, in the tritone crowd too, which feels no chord pull
+    # (measured 2026-11-29, cycle 20). On the paths above it stays at 1e-15.
+    dict(name="chord-pull", secs=3.0,
+         values=dict(voices=3, size=0, life=0.1, tight=0.8, chord=lambda t: np.clip(t / 2.0, 0.0, 1.0)),
+         notes=[(0.0, 2.9, 45, 110), (0.1, 2.8, 52, 100), (0.2, 2.7, 57, 100), (0.3, 2.6, 51, 100)],
+         gate=dict(exact_until=2.0, plugin_rms_db=1.5)),
 ]

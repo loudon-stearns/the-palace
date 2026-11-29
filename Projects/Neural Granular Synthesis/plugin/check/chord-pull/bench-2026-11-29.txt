@@ -1,0 +1,4 @@
+crowds of 128 · chord pull 0 · 7.8 % of one core
+crowds of 128 · chord pull 1 · 15.6 % of one core
+crowds of 256 · chord pull 0 · 15.4 % of one core
+crowds of 256 · chord pull 1 · 29.7 % of one core

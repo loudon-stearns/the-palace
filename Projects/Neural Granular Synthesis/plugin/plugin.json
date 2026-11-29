@@ -6,7 +6,7 @@
   "manufacturer_code": "Loud",
   "plugin_code": "Ngrn",
   "kind": "instrument",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "hostcheck": [
     "tight=2",
     "life=0.5",

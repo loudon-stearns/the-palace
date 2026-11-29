@@ -29,6 +29,15 @@ time so src/Algorithm.h can follow it operation for operation.
                from its last pitch. Every crowd runs between notes,
                silent, so a note lands on a crowd already in motion. The voices
                are summed before the final tanh.
+  chord pull   C (cycle 20): crowds a simple ratio apart pull on each other.
+               For two sounding crowds whose pitches sit within 30 cents of a/b
+               (a, b from 1 to 6, the simplest ratio found first), every follower
+               of crowd i feels crowd j's mean field at that ratio: + C·(4σ/π)·ω₀ · w · r_j · env_j · sin(b·ψ_j − a·θ) / a,
+               with w = 1/√(a·b). So a fifth (3:2) pulls harder than a major
+               third (5:4), a tritone not at all, and a consonant chord locks
+               earlier than a dissonant one. C = 0 is the instrument as it was.
+               The ratios are re-read every 64 samples, from the glided pitches;
+               the partners' fields are the ones they had before this sample.
   even level   an automatic gain (300 ms) that holds loudness as the crowd
                locks; off, the lock is also a swell.
 
@@ -58,6 +67,8 @@ VOICES = 4
 VB = 12
 LN001 = -4.605170185988091
 TWO_PI = 2.0 * math.pi
+TOL = 0.025                       # 30 cents, in octaves
+RATIOS = sorted((a * b, a, b) for a in range(1, 7) for b in range(1, 7) if math.gcd(a, b) == 1)
 
 
 def constants():
@@ -151,6 +162,7 @@ class Crowd:
         self.stamp = 0
         self.mcount = 0
         self.r_core = 0.0
+        self.pairs = [[(0, 0, 0.0)] * VOICES for _ in range(VOICES)]
         self.hist_f = [0.0] * BINS
         self.hist_p = [0.0] * BINS
 
@@ -227,6 +239,19 @@ class Crowd:
                     if best >= 0:
                         self.focus = best
 
+    def read_ratios(self):
+        # for every pair of crowds, the simplest a/b within 30 cents of f_j / f_i, and its weight
+        for k in range(VOICES):
+            for j in range(VOICES):
+                found = (0, 0, 0.0)
+                if j != k:
+                    lr = math.log2(self.vo[j].f0s / self.vo[k].f0s)
+                    for h, a, b in RATIOS:
+                        if abs(lr - math.log2(a / b)) < TOL:
+                            found = (a, b, 1.0 / math.sqrt(h))
+                            break
+                self.pairs[k][j] = found
+
     def meter(self, listen_m):
         n, rank = self.n, self.pace_rank
         w = 1.0 / n
@@ -295,11 +320,27 @@ class Crowd:
         even = v["even"][i_] > 0.5
         level = math.pow(10.0, v["level"][i_] / 20.0)
         velo = v["velocity"][i_]
+        chord = v["chord"][i_]
+        if resync:
+            self.read_ratios()
+        if chord > 0.0:
+            snap = [(vo.sx / n, vo.sy / n, vo.env) for vo in self.vo]
         mix = 0.0
         for k in range(VOICES):
             vo = self.vo[k]
             if k >= self.count and vo.env_stage == 0:
                 continue
+            # the chord: each sounding partner a simple ratio away, as (a, b·ψ's sine, its cosine)
+            drive = []
+            if chord > 0.0:
+                for j in range(VOICES):
+                    a, b, w = self.pairs[k][j]
+                    px, py, pe = snap[j]
+                    if w > 0.0 and pe > 0.0:
+                        rj = math.sqrt(px * px + py * py)
+                        psi = math.atan2(py, px)
+                        amp = w * rj * pe / a
+                        drive.append((a, amp * math.sin(b * psi), amp * math.cos(b * psi)))
             # the amplifier: a straight attack, an exponential release
             if vo.env_stage == 1:
                 vo.env += 1.0 / (v["attack"][i_] * sr)
@@ -313,6 +354,7 @@ class Crowd:
             vo.f0s += (vo.f0 - vo.f0s) * glide_a
             w0 = TWO_PI * vo.f0s
             kabs = kk * w0
+            kc = chord * 4.0 * sig / math.pi * w0
             zx, zy = vo.sx / n, vo.sy / n
             th, c, s = vo.th, vo.c, vo.s
             acc, pos = vo.acc, vo.pos
@@ -320,6 +362,15 @@ class Crowd:
             fired = 0
             for i in range(n):
                 pull = kabs * (zy * c[i] - zx * s[i]) if rank[i] >= listen_m else 0.0
+                if drive and rank[i] >= listen_m:
+                    ci, si = c[i], s[i]
+                    cr = 0.0
+                    for a, sb, cb in drive:
+                        ca, sa = ci, si
+                        for _ in range(a - 1):
+                            ca, sa = ca * ci - sa * si, ca * si + sa * ci
+                        cr += sb * ca - cb * sa
+                    pull = pull + kc * cr
                 d = (w0 * (1.0 + sig * jit[i]) + pull) * dt
                 t = th[i] + d
                 if t >= TWO_PI:
