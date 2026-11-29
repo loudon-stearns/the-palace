@@ -47,3 +47,4 @@ Written by the session that birthed the page; owed a review.
 - run · 2026-11-17 · the second light enrichment round (1 job: two-commas-remake; `Enrichment/light-round-2026-11-2/pieces/Kokoro/`), study · nothing new · by the bench
 - heard by Loudon · 2026-11-29 · `test-list-2026-11-15` · "only wetter" · owed a review
 - read · 2026-11-29 · a hand cue given a recorded room · 'only wetter'. Convolving a synthesized cue with a generated room's impulse does not make it less fake: the fakeness is in the source, not in the dry space around it. Open test 4 stays open, and the next try has to change the sound itself (noise, irregularity, a sampled layer), not its room · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `test-list-2026-11-15` · dfb95fb7 · ledger: a recorded room makes a synthesized cue only wetter, not less fake; the next try changes the source · by the session holding the Shop baton

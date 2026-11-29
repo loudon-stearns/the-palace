@@ -53,3 +53,4 @@ These three are ComfyUI recipes the Design System learned while making its paper
 - run · 2026-11-15 · determinism, fresh and warm on MPS, with and without --deterministic, and on the CPU, probe · taught items 9, 10
 - seen by Loudon · 2026-11-29 · `Shop/ComfyUI/proofs/2026-11-15-determinism/` · "same to the eye is enough. and they look alike enough." · owed a review
 - read · 2026-11-29 · determinism · 'same to the eye is enough', and the fresh and warm renders look alike enough. So a byte-exact rerun is not a requirement of his; the card can stop treating it as a fault · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/ComfyUI/proofs/2026-11-15-determinism/` · dfb95fb7 · ledger: the same to the eye is enough; byte-exact reruns are not required · by the session holding the Shop baton

@@ -45,3 +45,4 @@ What each job taught the Remotion page. Each item names what the job showed and 
 - taken up · 2026-11-29 · `Shop/Remotion/proofs/2026-11-15-first-sound/` · 2fb17ab7 · ledger: the words light with the voice · by the session holding the Shop baton
 - heard and seen by Loudon · 2026-11-29 · `test-2026-11-15-media-audio` · "sounds good to me." · owed a review
 - read · 2026-11-29 · Html5Audio against @remotion/media · 'sounds good to me'; he named no difference beyond level, so the measured 3 dB is the whole of it by ear · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `test-2026-11-15-media-audio` · dfb95fb7 · ledger: no difference by ear beyond the measured 3 dB · by the session holding the Shop baton
