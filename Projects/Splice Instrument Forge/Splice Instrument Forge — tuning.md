@@ -50,3 +50,8 @@ What Splice Instrument Forge's steward cycles taught the page, and the changes t
 
 6. Live's default Sampler ignores velocity for level (Vol < Vel at 0) where Simpler uses 0.35, so a pad switched from Simpler to Sampler goes flat unless the builder sets it. *(offered by the steward, cycle 4)*
 - run · 2026-11-13 · cycle 4 · taught item 6
+
+## From cycle 5 — 2026-11-29
+
+7. Never run Live's own binary from a shell to ask its version: `Live --version` starts a whole second Live, and only an Info.plist read answers safely. *(offered by the steward, cycle 5)*
+- run · 2026-11-29 · cycle 5 · taught item 7

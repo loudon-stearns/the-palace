@@ -6,6 +6,7 @@
 //   node forge.mjs open   <set.als> [--anyway]    open it in a second Live 12 (never the one Loudon has up)
 //   node forge.mjs missing <recipe.json>          list the recipe's samples not on disk, each with its Splice id to download again
 //   node forge.mjs sweep  <folder>                check every Set under a folder, one line each
+//   node forge.mjs sketch <recipe.json>           a rough bounce beside the Set (<Name> — sketch.wav), to hear it before Live opens it
 //
 // recipe.json carries "kind": "kit" (a Drum Rack: forge-drum-rack.mjs's shape), "stack" (a Session Set: forge-session.mjs's
 // shape) or "instrument" (a Sampler: { name, release?, samples: "samples/" } -> detect-roots.py, build-sfz.py, the Session
@@ -26,7 +27,7 @@ const PY = ['python3', '/usr/local/bin/python3', '/opt/homebrew/bin/python3', '/
 const run = (cmd, args, cwd) => { const r = spawnSync(cmd, args, { cwd, stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status || 1); };
 
 const [verb, target, ...rest] = process.argv.slice(2);
-if (!verb || !target) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).join('\n')); process.exit(2); }
+if (!verb || !target) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 15).join('\n')); process.exit(2); }
 const file = path.resolve(target), dir = path.dirname(file);
 
 if (verb === 'fetch') {
@@ -92,6 +93,15 @@ if (verb === 'missing') {
   for (const s of gone) console.log('  missing ' + s.who + ': ' + path.basename(s.file) + '  ' + (s.uuid ? 'download_asset ' + s.uuid : 'NO ID: search Splice by this filename, then add its uuid to the recipe'));
   console.log(gone.length ? gone.length + ' of ' + all.length + ' missing; download them, fetch into ' + path.join(dir, 'samples') + ', then build --force' : 'all ' + all.length + ' samples on disk');
   process.exit(gone.length ? 1 : 0);
+}
+
+if (verb === 'sketch') {
+  // not Live's sound: a kit's pattern through its pads, or a stack's Arrangement through rubberband, at the forge's own levels
+  const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const tool = { kit: path.join(SHOP, 'move-3-drum-rack', 'sketch-render.py'), stack: path.join(HERE, 'stack-sketch.py') }[r.kind];
+  if (!tool) { console.log('no sketch for kind "' + r.kind + '" yet (kit and stack only)'); process.exit(2); }
+  run('python3', [tool, file, path.join(dir, r.name + ' — sketch.wav')], dir);
+  process.exit(0);
 }
 
 if (verb === 'sweep') {
