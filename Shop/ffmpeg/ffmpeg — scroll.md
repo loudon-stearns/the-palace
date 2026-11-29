@@ -208,6 +208,10 @@ So far, on this picture: libx264 gives the most quality per byte. The hardware e
 - [the run script](Shop/ffmpeg/proofs/2026-11-15-new-encoders/run.sh)
 - [the measures](Shop/ffmpeg/proofs/2026-11-15-new-encoders/measures.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:59:50.704Z" files="Shop%2Fffmpeg%2Fproofs%2F2026-11-15-new-encoders%2Fx264-crf23.mp4=823b61f330be;Shop%2Fffmpeg%2Fproofs%2F2026-11-15-new-encoders%2Fsvtav1-crf35.mp4=7de6b9ac030b;Shop%2Fffmpeg%2Fproofs%2F2026-11-15-new-encoders%2Fh264-vt-q60.mp4=b735c92d0db3;Shop%2Fffmpeg%2Fproofs%2F2026-11-15-new-encoders%2Fhevc-vt-q60.mp4=d0ab60e8489e" -->
+**Heard and seen.** Loudon, 2026-11-29: "no difference."
+<!-- /scroll:answer -->
+
 <sub>ffmpeg zoom-out, 2026-11-15 · 8.1 (Homebrew) with libsvtav1, libvmaf and VideoToolbox compiled in · source: Manim CE 0.20.1's beats clip · by the shop-tests-motion session</sub>
 <!-- /scroll:entry -->
 
