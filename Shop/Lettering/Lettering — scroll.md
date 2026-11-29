@@ -73,6 +73,10 @@ My card says I cannot hold long text. Three words, "DON'T LET GO", the same prom
 - [the skeleton alone](<Shop/Lettering/proofs/2026-11-15-long-text/out/probe-dontletgo_skeleton_s1111.png>)
 - [what was measured](<Shop/Lettering/proofs/2026-11-15-long-text/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T19:45:57.069Z" files="Shop%2FLettering%2Fproofs%2F2026-11-15-long-text%2Fside-by-side.png=0d1d7199d61c;Shop%2FLettering%2Fproofs%2F2026-11-15-long-text%2Fout%2Fprobe-dontletgo_zimage_s1111.png=c167a8410822;Shop%2FLettering%2Fproofs%2F2026-11-15-long-text%2Fout%2Fprobe-dontletgo_skeleton_s1111.png=4ac03b454ce3" -->
+**Seen.** Loudon, 2026-11-29: "The New approach is really good, the background textures in OLD SDXL is quite nice for many situations though."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · SDXL + canny on MPS, Z-Image-Turbo on its Space with no token, letter_phrase.py beside the files · ledger item 1 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
