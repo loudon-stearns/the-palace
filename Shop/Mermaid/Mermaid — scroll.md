@@ -81,6 +81,10 @@ What a script found: the house theme's notes stay yellow, a note's text ran out 
 - [state, paper, dagre](<Shop/Mermaid/proofs/2026-11-15-sequence-state-paper/state-paper-dagre.svg>)
 - [what was measured](<Shop/Mermaid/proofs/2026-11-15-sequence-state-paper/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:17:41.249Z" files="Shop%2FMermaid%2Fproofs%2F2026-11-15-sequence-state-paper%2Froutes-svg-inline.html=27ca0fd4cd6d;Shop%2FMermaid%2Fproofs%2F2026-11-15-sequence-state-paper%2Froutes-client-side.html=a38436f46a32;Shop%2FMermaid%2Fproofs%2F2026-11-15-sequence-state-paper%2Froutes-svg-inline-framed.png=04cd86047f68;Shop%2FMermaid%2Fproofs%2F2026-11-15-sequence-state-paper%2Fsequence-paper-notes.svg=155a1b9f15bc;Shop%2FMermaid%2Fproofs%2F2026-11-15-sequence-state-paper%2Fstate-paper.svg=26243696a001;Shop%2FMermaid%2Fproofs%2F2026-11-15-sequence-state-paper%2Fstate-paper-dagre.svg=3add89248fe2" -->
+**Seen.** Loudon, 2026-11-29: "paper, straight is better."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · mermaid-cli 12.2.0 with mermaid 12.3.0, make.py and measure.mjs beside the files · ledger items 5, 6 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
