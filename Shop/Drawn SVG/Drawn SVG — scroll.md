@@ -297,6 +297,11 @@ The question for your eye: over the photograph or over the drawing — which gro
 - [the drawn piece as SVG](<Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/drawn.svg>)
 - [the numbers every mark comes from](<Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/simulation.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:02:57.525Z" files="Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fcompare.jpg=37bddb56818d;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fsplit.png=1938e2700bbd;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fdrawn.png=c8a46e042094;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fdrawn.svg=0187a0ee3f54" -->
+**Seen.** Loudon, 2026-11-29: "The split version is the best aesthetically, but I would push to have the firefiles added by code so that they could be random on the left and coupled on the right. We don't need to try this, but it shows that creative ways of overlapping code and generation is best, also, we can go deeper with this by using code to create a structural reference and generating with the reference, then placing code based images on dop of that."
+- pick · `split.png`
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · split.py (numpy, headless Chrome for the PNGs), 6 s · shop-tests-image session</sub>
 <!-- /scroll:entry -->
 
