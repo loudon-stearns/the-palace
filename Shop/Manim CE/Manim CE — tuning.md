@@ -60,3 +60,7 @@ What each job taught the Manim CE page. Each item names what the job showed and 
 - run · 2026-11-15 · beats teaching clip with Kokoro and ffmpeg, study · taught items 13, 14
 - run · 2026-11-15 · beats clip at 4K60, probe · taught item 15
 - run · 2026-11-15 · 0.20.1 against 0.22.1, MathTex against MathTypst, probe · taught item 16
+- run · 2026-11-17 · Can a loop hold a bell (2 jobs: film-cue, film-vo; `Enrichment/shop-round-2026-11/pieces/wavetable/`), study · a lesson is noted on the next line, owed a review · by the bench
+- from the bench · 2026-11-17 · film-cue, film-vo · "Scene.add_sound is silently dropped after any animation served from the cache (renderer.skip_animations stays True), and a cached rerun advances the scene clock by asked time, not frames; render narrated scenes with --disable_caching and reset skip_animations before add_sound. manim-voiceover 0.4.0 held with a 40-line Kokoro speech service fed Kokoro's own word times; no Whisper needed for cues." · noted by wavetable maker · owed a review
+- run · 2026-11-17 · Can a loop hold a bell, second cut (1 job: film; `Enrichment/shop-round-2026-11/pieces/wavetable/`), study · nothing new · by the bench
+- heard and seen by Loudon · 2026-11-29 · `test-2026-11-15-4k60` · "1080p is fine." · owed a review

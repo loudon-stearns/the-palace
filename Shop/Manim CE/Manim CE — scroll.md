@@ -142,6 +142,10 @@ The card said 4K and 60 fps had never been rendered. The beats teaching clip's o
 - [the busiest moment: 1080p30 above, 4K below](Shop/Manim CE/proofs/2026-11-15-4k60/crop-1080-above-4k.png)
 - [the render script](Shop/Manim CE/proofs/2026-11-15-4k60/render.sh)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:15:08.781Z" files="Shop%2FManim%20CE%2Fproofs%2F2026-11-15-4k60%2Fbeats-teaching-clip-2160p60.mp4=25dc63535069;Shop%2FManim%20CE%2Fproofs%2F2026-11-15-beats-teaching-clip%2Fbeats-teaching-clip.mp4=188789a3ff1b;Shop%2FManim%20CE%2Fproofs%2F2026-11-15-4k60%2Fcrop-1080-above-4k.png=9310ac3b936f" -->
+**Heard and seen.** Loudon, 2026-11-29: "1080p is fine."
+<!-- /scroll:answer -->
+
 <sub>Manim CE test, 2026-11-15 · 0.20.1, `-qk`, TeX through `Shop/Maker/tex-env.sh`, TeX warm · machine shared with five other rendering sessions, so times are upper bounds · by the shop-tests-motion session</sub>
 <!-- /scroll:entry -->
 
