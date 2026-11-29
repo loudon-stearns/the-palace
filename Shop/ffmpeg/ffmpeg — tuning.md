@@ -49,3 +49,4 @@ What each job taught the ffmpeg page. Each item names what the job showed and wh
 - run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: takes-lossless; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
 - heard and seen by Loudon · 2026-11-29 · `Shop/ffmpeg/proofs/2026-11-15-new-encoders/` · "no difference." · owed a review
 - read · 2026-11-29 · new encoders · no difference to his eye between the four on the hardest picture the house makes, so libx264 stays on its measured merits: smallest file, same bytes twice · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/ffmpeg/proofs/2026-11-15-new-encoders/` · 2fb17ab7 · ledger: no difference by eye; libx264 stays · by the session holding the Shop baton

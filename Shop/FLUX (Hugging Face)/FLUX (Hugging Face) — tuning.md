@@ -39,3 +39,4 @@ What each job taught the FLUX page. Each item names what the job showed and what
 - run · 2026-11-15 · split-way fireflies test, two plates and two whole pieces, Krea-dev and FLUX.3 Klein through their Spaces, plus one 402 on the Inference API (`proofs/2026-11-15-split-way/`), probe · taught items 5, 6
 - seen by Loudon · 2026-11-29 · `Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/` · "helps · pick split.svg" · owed a review
 - read · 2026-11-29 · one piece three ways · the generated pond under the drawn diagram 'helps'; he picked the split. See Drawn SVG's ledger, same date, for his fuller words on overlapping code and generation · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/` · 2fb17ab7 · ledger: the generated pond helps the drawn diagram; the split is his pick · by the session holding the Shop baton

@@ -52,3 +52,5 @@ The first three were anticipated while the page was a stub; this build confirmed
 - seen by Loudon · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-r128-against-r187/` · "they look the same after the box is ticked." · owed a review
 - read · 2026-11-29 · r128 against r187 · with the box ticked the three panes look the same to him, so the four settings do carry a scene from r128 to r187 by eye · by the session holding the Shop baton · owed a review
 - read · 2026-11-29 · break the shader · the error box works well and tells him where to look · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-r128-against-r187/` · 2fb17ab7 · ledger: the three panes look the same with the box ticked · by the session holding the Shop baton
+- taken up · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-context-loss-and-glsl/` · 2fb17ab7 · ledger: the shader error box works well · by the session holding the Shop baton

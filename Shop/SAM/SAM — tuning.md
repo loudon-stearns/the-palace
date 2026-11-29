@@ -40,3 +40,4 @@ What each job taught the SAM page. Each item names what the job showed and what 
 - run · 2026-11-15 · thin sword, five models, two prompts, probe · taught item 4
 - seen by Loudon · 2026-11-29 · `Shop/SAM/proofs/2026-11-15-thin-sword/` · "Sam 2.1 large is perfect." · owed a review
 - read · 2026-11-29 · the thin sword · 'Sam 2.1 large is perfect': the large model's blade mask follows the edge · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/SAM/proofs/2026-11-15-thin-sword/` · 2fb17ab7 · ledger: SAM 2.1 large is perfect on the blade · by the session holding the Shop baton

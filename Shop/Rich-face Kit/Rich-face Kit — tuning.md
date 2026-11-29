@@ -42,3 +42,5 @@ What each run taught the Rich-face Kit page. Each item names what the run showed
 - heard and seen by Loudon · 2026-11-29 · `Shop/Rich-face Kit/proofs/2026-11-15-second-file/` · "they sound the same." · owed a review
 - read · 2026-11-29 · the second file · the file plays in his scroll and sounds the same as the one made in the page, so a declared second file works where he reads, not only headless · by the session holding the Shop baton · owed a review
 - read · 2026-11-29 · frame features · asked which feature a piece should try next, he said 'midi'. The next kit test is a piece that takes Web MIDI inside its frame; whether a scroll's frame is allowed MIDI at all has not been tried · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/Rich-face Kit/proofs/2026-11-15-second-file/` · 2fb17ab7 · ledger: a declared second file plays in his scroll and sounds the same · by the session holding the Shop baton
+- taken up · 2026-11-29 · `Shop/Rich-face Kit/proofs/2026-11-15-frame-features/` · 2fb17ab7 · ledger: MIDI is the feature to try next in a frame · by the session holding the Shop baton

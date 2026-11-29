@@ -41,3 +41,4 @@ What each job taught the Matplotlib page. Each item names what the job showed an
 - run · 2026-11-15 · Kuramoto multi-panel at 300 dpi, Graphite and paper, 3.10.9 against 3.11.2, probe · taught item 5
 - seen by Loudon · 2026-11-29 · `test-2026-11-15-kuramoto-multipanel` · "these all look good, but the arrow at the middle of the dials should have thinner lineweight." · owed a review
 - read · 2026-11-29 · the Kuramoto paper figure · all look good; the arrow at the middle of the dials wants a thinner line. He did not speak to the pale middle dots on paper · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `test-2026-11-15-kuramoto-multipanel` · 2fb17ab7 · ledger: all good; the dial arrows want a thinner line · by the session holding the Shop baton

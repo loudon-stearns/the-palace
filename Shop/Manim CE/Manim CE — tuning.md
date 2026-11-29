@@ -67,3 +67,5 @@ What each job taught the Manim CE page. Each item names what the job showed and 
 - heard and seen by Loudon · 2026-11-29 · `test-2026-11-15-old-against-new` · "the LaTeX ones seem more natural in their presentation, but both are acceptable." · owed a review
 - read · 2026-11-29 · 4K60 · '1080p is fine': 4K60 is not worth ten times the render for what he publishes · by the session holding the Shop baton · owed a review
 - read · 2026-11-29 · LaTeX against Typst · the LaTeX equations look more natural, both are acceptable. So Typst is allowed where its speed matters (3 s against 58 s cold) and LaTeX stays the choice when the look matters most · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `test-2026-11-15-4k60` · 2fb17ab7 · ledger: 1080p is fine; 4K60 not worth ten times the render · by the session holding the Shop baton
+- taken up · 2026-11-29 · `test-2026-11-15-old-against-new` · 2fb17ab7 · ledger: LaTeX looks more natural, Typst acceptable where speed matters · by the session holding the Shop baton

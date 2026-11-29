@@ -41,3 +41,4 @@ What each job taught the Mermaid page. Each item names what the job showed and w
 - run · 2026-11-15 · sequence and state on paper and Graphite, two routes framed in the sandbox, ELK against dagre, beautiful-mermaid tried, probe · taught items 5, 6
 - seen by Loudon · 2026-11-29 · `Shop/Mermaid/proofs/2026-11-15-sequence-state-paper/` · "paper, straight is better." · owed a review
 - read · 2026-11-29 · sequence and state on paper · paper over dark, and straight over curved, which I read as ELK's square elbows over dagre's curves · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/Mermaid/proofs/2026-11-15-sequence-state-paper/` · 2fb17ab7 · ledger: paper over dark, straight over curved · by the session holding the Shop baton

@@ -29,3 +29,4 @@ What each run taught the LightOnOCR-3 page. Newest last. Begun 2026-11-15 by the
 - run · 2026-11-15 · local Mac probe, one synthetic page, mlx-vlm and transformers, probe · taught items 1, 2
 - seen by Loudon · 2026-11-29 · `Shop/LightOnOCR-3/proofs/2026-11-15-local-mac/` · "yes it is good enough." · owed a review
 - read · 2026-11-29 · reading on the Mac · good enough for a first pass, so a pod is rented only for the 4B model or a batch. He did not name the next hard page · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/LightOnOCR-3/proofs/2026-11-15-local-mac/` · 2fb17ab7 · ledger: the Mac is good enough for a first pass · by the session holding the Shop baton
