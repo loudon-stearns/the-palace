@@ -44,3 +44,4 @@ What each job taught the Observable Plot page. Each item names what the job show
 - run · 2026-11-15 · the 3 × 4 flocking sweep grid against Node and the bare model, headless (proofs/2026-11-15-sweep-grid), probe · taught items 4–5, owed a review
 - run · 2026-11-15 · zoom out: the same three charts in Plot 0.6.17 and 0.6.19, headless (proofs/2026-11-15-plot-0619), probe · taught items 6–7, owed a review
 - seen by Loudon · 2026-11-29 · `Shop/Observable Plot/proofs/2026-11-15-plot-0619/` · "move to it, it becomes easier to read in .6.19" · owed a review
+- seen by Loudon · 2026-11-29 · `Shop/Observable Plot/proofs/2026-11-15-sweep-grid/` · "I can see, the grid below is much FASTER to get a feel for the difference between the squares. So if fast comprehension without detail is the goal, the grid below is the best option." · owed a review

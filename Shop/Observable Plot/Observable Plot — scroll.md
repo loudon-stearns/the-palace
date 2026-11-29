@@ -122,6 +122,10 @@ Nobody has seen this.
 - [what was measured, with Node's phase table for all three cohesions](Shop/Observable Plot/proofs/2026-11-15-sweep-grid/measured.json)
 - [the check](Shop/Observable Plot/proofs/2026-11-15-sweep-grid/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:04:33.820Z" files="Shop%2FObservable%20Plot%2Fproofs%2F2026-11-15-sweep-grid%2Fsweep-grid.html=dfbc73aa9c30;Shop%2FObservable%20Plot%2Fproofs%2F2026-11-15-sweep-grid%2Fgrid.png=64f390161722" -->
+**Seen.** Loudon, 2026-11-29: "I can see, the grid below is much FASTER to get a feel for the difference between the squares. So if fast comprehension without detail is the goal, the grid below is the best option."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · headless Chromium 147 and Node 25.9 · web-smoke ok; conform --browser 0 errors, 0 warnings at 760 and 1130 px · made by a subagent of the shop-tests-web session · ledger items 4 and 5</sub>
 <!-- /scroll:entry -->
 
