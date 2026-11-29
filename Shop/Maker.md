@@ -116,7 +116,8 @@ Loudon, 2026-11-14: "choose each tool for what it does best, then collect and ed
 - **Is it a word that must be an image?** → [[Lettering]]. *Run: BLUELINE's seven voices.*
 - **Does an existing picture need taking apart, or reading?** Its depth: [[Depth Anything]]. An object cut out: [[SAM]]. A hole filled: [[LaMa]]. *Run once each, on one BLUELINE shot.* The text on a page read back out: [[LightOnOCR-3]] (*run on one probe, on a rented pod*). One clean image made into an object in 3D: [[Image-to-3D Smith]] (*run on probes*).
 - **The editor:** the hand composes, in SVG or a page; Blender composites where depth matters.
-- *Guess, by Loudon's split for sound:* generate what would have been photographed, draw what is a diagram, and edit the two together. Nobody has tried a picture that way outside BLUELINE.
+- **Does it need both a painted ground and exact marks?** A diagram over a plate, true numbers over a mood. → generate what would have been photographed ([[Shop/FLUX (Hugging Face)|FLUX (Hugging Face)]]), draw what is a diagram from the numbers ([[Drawn SVG]]), and edit the two together. *Seen once: the fireflies piece made three ways, where Loudon picked the split, "The split version is the best aesthetically", and said the generated pond under the drawn diagram "helps" (2026-11-29).* Whether the split also reads more easily than the all-drawn one, nobody has said.
+- *Guess, in Loudon's words of the same day, tried by nobody:* "we can go deeper with this by using code to create a structural reference and generating with the reference, then placing code based images on dop of that." Three layers: code draws the structure, the generator paints against it, code draws the exact marks on top. Of the fireflies he added that he would have them "added by code so that they could be random on the left and coupled on the right", and "We don't need to try this".
 
 ### Something that moves
 

@@ -45,13 +45,13 @@ The [[The Shop|Shop]] citizen that renders **short, high-impact words as imagery
 
 Given a word and its emotional/source metadata, produce a letterform image — on black, in the locked house idiom — whose *substance* (font, material, treatment, negative space) means what the word means. Legible by construction, expressive by diffusion.
 
-*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed and Checked by, by rendering "NO" once at the Study tier on this Mac; Best used for, Not yet shown, Not my purpose, Wears and Hands on are read from the page and BLUELINE's bench, not tried.*
+*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Tried 2026-11-14: Run, Speed and Checked by, by rendering "NO" once at the Study tier on this Mac; Best used for, Not yet shown, Not my purpose, Wears and Hands on are read from the page and BLUELINE's bench, not tried. Reviewed 2026-11-29: read the three-word test of 2026-11-15 ("DON'T LET GO", my house route against Z-Image-Turbo) and Loudon's answer to it.*
 
-**Best used for, so far:** A short word that has to carry a feeling as an image: a shout, a whisper, a sound effect, a title. Evidence: BLUELINE's seven voices (2026-06-24, plates in my bundle, NO, too late and BURNING among them), and a legible canny-locked "NO" rendered again on 2026-11-14.
-**Not yet shown to hold:** Long legible text, named recipes a brief can call by tier, a vector letterer, a legibility judge, and placement beyond one mode (anchored in Blender, 2026-07-01). The full Piece chain, photoreal to ink to negative space, was not rerun on 2026-11-14.
+**Best used for, so far:** A short word that has to carry a feeling as an image: a shout, a whisper, a sound effect, a title. Evidence: BLUELINE's seven voices (2026-06-24, plates in my bundle, NO, too late and BURNING among them), and a legible canny-locked "NO" rendered again on 2026-11-14. The ground SDXL paints behind the word is worth keeping too: seen by Loudon once, 2026-11-29, "the background textures in OLD SDXL is quite nice for many situations though."
+**Not yet shown to hold:** Long legible text, named recipes a brief can call by tier, a vector letterer, a legibility judge, and placement beyond one mode (anchored in Blender, 2026-07-01). Z-Image-Turbo spelled three words right on a free Space once (2026-11-15), and Loudon called it "really good" (2026-11-29); a longer sentence, a local install, which version reads more like a plea, and whether it fits the house idiom are not yet shown. Neither is the pairing that answer is read as suggesting: its letters over an SDXL ground. The full Piece chain was not rerun on 2026-11-14.
 **Not my purpose:** Captions and narration, anything longer than a few words: SDXL cannot spell free-hand, so they wait for a vector letterer. Body text set in a font stays the page's own type.
 **Run:** With the ComfyUI server up (Shop/ComfyUI's Run line), from the palace root: `_tools/ComfyUI/venv/bin/python "Shop/Lettering/proofs/2026-11-14-card-check/letter_one.py" --only shout-no --seeds 1 --out OUT_DIR`; `--mode stylize` after that gives the ink pass and its negative-space variant. Voice ids are in `Projects/BLUELINE/proofs/text-layer/text-prompts.json`.
-**Speed:** One word, Study tier (skeleton + canny SDXL, 1216×832, 36 steps) on this Mac's MPS: 185 s on a warm server (2026-11-14). The skeleton itself is instant on the CPU.
+**Speed:** One word, Study tier (skeleton + canny SDXL, 1216×832, 36 steps) on this Mac's MPS: 185 s on a warm server (2026-11-14); three words took 262 s on a fresh server, model load included (2026-11-15). The skeleton itself is instant on the CPU.
 **Checked by:** A script checks the render finished and the image exists at 1216×832. Only an eye judges whether the word is legible and means what it says; the legibility judge is still a forward vector.
 **Wears:** No design system is wired in. I letter in BLUELINE's locked pen-flow ink idiom, on black.
 **Hands on:** I hand on a word as an image on black, in the house idiom, with an optional negative-space variant: Frame Designer places it in a panel or a balloon, and Blender anchors it to a mouth keypoint. I take a word with its type, source, emotion, addressee, diegesis and beat, and I lean on ComfyUI to render.
@@ -82,6 +82,7 @@ out: text image  (on black · locked idiom · optional negative-space variant)
 - **Mechanical fonts dominate** — use *hand-drawn* skeletons and a **loose** canny on the stylize pass (released ~45%) so the letters go organic, not a traced outline.
 - **Negative-space sings only on a light energy field**; on a dark field the black word vanishes.
 - **SDXL can't spell free-hand** — keep words short; generate-many-select; the skeleton is the legibility floor.
+- **The skeleton guards only its own letters** — on 2026-11-15 the canny-locked "DON'T LET GO" kept its three words but came back dark on a grey smudged slab, with a small misspelled script line added behind. Look at the whole frame, not just the word.
 
 ## Resource Footprint
 

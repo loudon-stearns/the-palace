@@ -24,7 +24,7 @@ What writing Sets taught the Ableton Session Writer page. Newest last. The ledge
 
 ## From the card check — 2026-11-14 — Tear and Heal rewritten, library
 
-Written by the session fixing the card; owed a review.
+Written by the session fixing the card; reviewed 2026-11-29 · no change: item 1's gotcha, Not yet shown, Speed, Known gaps, Test suite and First job were already on the page from 2026-11-14.
 
 1. **A library Set outlives only the renders it points at.** `check` on the probe's `out/Tear and Heal.als` found all 240 samples missing: their absolute paths name a `gsl-instruments` worktree that has since been removed. Rewritten against the main checkout's renders, the Set found every sample, in 0.35 s to write and 0.12 s to check; every track still opens at −12 dB (Volume 0.251), the 2026-10-24 gotcha, still not fixed in the writer. Not opened in Live. Changed: a gotcha, Known gaps, the Test suite, First job's next step, and the card (`proofs/2026-11-14-card-check/`).
 
@@ -32,6 +32,6 @@ Written by the session fixing the card; owed a review.
 
 ## From the test scroll — 2026-11-15
 
-Written by the session giving the sound Specialists their test scrolls; owed a review. Nothing was run: every open test needs Live, which is Loudon's to open. The tests are on the scroll.
+Written by the session giving the sound Specialists their test scrolls; reviewed 2026-11-29 · see the line below. Nothing was run: every open test needs Live, which is Loudon's to open. The tests are on the scroll.
 
-- from the zoom-out · 2026-11-15 · Live 12.4.16 (2026-10-30) is the newest stable release; its notes give no .als format change, but 12.4 renames Erosion to "Erosion Legacy" and 12.3 did the same to Auto Pan, and saving an older Set asks for a new name (https://www.ableton.com/en/release-notes/live-12/) · not tried · the Extensions SDK went to public beta 2026-06-02, JavaScript on Node, Suite only, editing an open Set (https://www.ableton.com/en/live/extensions/; https://www.thefader.com/2026/06/02/ableton-extensions-sdk); whether it can save a Set headless was not found · not tried · owed a review: a rival route for a plugin Set, tested on the scroll's list
+- from the zoom-out · 2026-11-15 · Live 12.4.16 (2026-10-30) is the newest stable release; its notes give no .als format change, but 12.4 renames Erosion to "Erosion Legacy" and 12.3 did the same to Auto Pan, and saving an older Set asks for a new name (https://www.ableton.com/en/release-notes/live-12/) · not tried · the Extensions SDK went to public beta 2026-06-02, JavaScript on Node, Suite only, editing an open Set (https://www.ableton.com/en/live/extensions/; https://www.thefader.com/2026/06/02/ableton-extensions-sdk); whether it can save a Set headless was not found · not tried · reviewed 2026-11-29 · a Live 12.4.16 open joined Not yet shown; the SDK stays a test, not on the card: a rival route for a plugin Set, tested on the scroll's list

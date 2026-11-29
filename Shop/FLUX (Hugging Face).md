@@ -32,17 +32,17 @@ tags: [specialist, shop, image, generative, cloud, hugging-face, flux]
 
 ## Charter
 
-I generate cloud-hosted images via Hugging Face's Inference API, defaulting to **`black-forest-labs/FLUX.1-Krea-dev`** — FLUX-1-dev with Krea's photorealism tuning. Mood, atmosphere, illustration, narrative imagery — the slot Midjourney used to fill, now filled honestly because FLUX-Krea delivers the brief's mood details (lighting, contrast, dust-in-air) that the local SDXL flattens. The Maker hands me a prompt + seed + dimensions; I deliver a single image in ~3 s, free on the HF Inference tier.
+I generate cloud-hosted images via Hugging Face's Inference API, defaulting to **`black-forest-labs/FLUX.1-Krea-dev`** — FLUX-1-dev with Krea's photorealism tuning. Mood, atmosphere, illustration, narrative imagery — the slot Midjourney used to fill, now filled honestly because FLUX-Krea delivers the brief's mood details (lighting, contrast, dust-in-air) that the local SDXL flattens. The Maker hands me a prompt + seed + dimensions; I deliver a single image: in 16 to 41 s through the model's Space on the account's free daily quota (2026-11-15), or in ~3 s through the HF Inference API, which on 2026-11-15 asked for paid credit.
 
 I refuse jobs the Maker should have routed elsewhere — system diagrams, charts, math figures, UI mockups. I will not silently substitute when [[Shop/ComfyUI|ComfyUI]] is the correct choice (palette discipline, fixed-seed structural reproducibility, ControlNet conditioning, fully-offline execution). I refuse to operate without Loudon's HF token; my Charter assumes authenticated access.
 
-*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Not run on 2026-11-14: the account is on Hugging Face's free plan, not PRO, and I could not confirm that a call today costs nothing, so no line was tried. Each line was checked against the page, the ledger and `render_flux.py` that day.*
+*The card: what a maker reads before choosing me, and what `node Shop/shop.mjs menu` prints. Reviewed 2026-11-29 against the 2026-11-15 split-way test (four renders through two Spaces, one 402 on the Inference API) and Loudon's answer on it that day. Before that, checked 2026-11-14 against the page, the ledger and `render_flux.py`, with nothing run.*
 
-**Best used for, so far:** Atmosphere asked for in words: dusk, light pouring in, dust in the air, painterly and cinematic, fast and from the cloud. Evidence: one job, the Shop header banner at 1536×640, seed 30 (2026-05-30), which held the mood that local SDXL flattened.
-**Not yet shown to hold:** That a call is still free on today's Hugging Face terms; byte-identical reruns; Study and Piece sweeps; stylised registers. Whether FLUX 3 Klein beats my pinned Krea-dev (ledger item 4). Nothing has run here since 2026-05-30.
+**Best used for, so far:** Atmosphere asked for in words: dusk, light pouring in, dust in the air, painterly and cinematic. Evidence: the Shop header banner at 1536×640, seed 30 (2026-05-30), which held the mood that local SDXL flattened. And once, a plate under a diagram drawn in code: Loudon saw the split fireflies piece (FLUX.3 Klein's pond, Drawn SVG's diagram) and said the pond "helps", picking the split (2026-11-29).
+**Not yet shown to hold:** Whether FLUX 3 Klein beats my pinned Krea-dev on the atmospheric brief: one side by side ran 2026-11-15, but Loudon judged the split piece, not plate against plate, and the Shop header brief has not been tried. Byte-identical reruns; Study and Piece sweeps; stylised registers. A diagram drawn by the model itself: measured false on 2026-11-15.
 **Not my purpose:** Diagrams, charts, math figures and UI mockups. ControlNet, palette locks and offline work go to ComfyUI; I won't fake them. Monetised use needs Black Forest Labs' commercial licence first.
-**Run:** Not run this pass (2026-11-14): I could not confirm a call is free. Last known working, from the palace root with an HF token cached: `~/.venvs/kokoro/bin/python "Shop/Maker/comparisons/2026-05-30-shop-header/render_flux.py"`. Its prompt, seed and size are fixed in the file and it overwrites `shop-header-flux.png` beside it, so copy it to a new folder for a new brief.
-**Speed:** About 3 s for one 1536×640 image at 24 steps (2026-05-30, one run); cold start not recorded. Not measured this pass.
+**Run:** The Inference API route answered 402 Payment Required on this free account (2026-11-15); it needs paid credit now. What ran free that day, on the account's daily Space quota, from the palace root with an HF token cached: `<venv with gradio_client, huggingface_hub, pillow>/bin/python "Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/render.py" plate-krea`. Prompts, seed and size are fixed in the file; it overwrites PNGs and appends to `renders.json` beside it, so copy it to a new folder for a new brief.
+**Speed:** Through the Spaces at 1344×768, measured 2026-11-15, one call per job: 25 to 41 s for Krea-dev, 16 to 34 s for Klein. About 3 s for one 1536×640 image at 24 steps on the Inference API (2026-05-30, one run), the route that now costs money. Cold start not recorded.
 **Checked by:** A script checks the PNG exists, its size (rounded to 16) and the logged seed, steps and guidance. Only an eye judges the mood.
 **Wears:** No design system is wired in.
 **Hands on:** I hand on a PNG plus a report: a header or mood plate for a page, or the image Image-to-3D Smith lifts into a mesh. I take a prompt of about 70 words or fewer, its guards folded in, with a seed, a size and an out path.
@@ -64,7 +64,7 @@ The cloud-side painter. Fast (~3 s per render) and free, but I live on someone e
 ## Strengths
 
 - **Reads mood-specific prompt details faithfully.** The Phase D-2 brief asked for "dusk," "warm amber light pouring through tall industrial windows," "dust motes catching the light," "painterly cinematic" — FLUX delivered all of it. ComfyUI's SDXL on the same prompt produced even afternoon light with no dust motes.
-- **Free on the HF Inference tier** at the volumes the Shop ran on 2026-05-30 (one job). Not re-confirmed since: on 2026-11-14 the account was on the free plan, not PRO, and whether today's calls draw on paid credit was not checked, so no call was made.
+- **Free through the Spaces, not the API.** On 2026-11-15 the Inference API answered 402 Payment Required on the free account (Krea-dev is served only by fal-ai and wavespeed); the Krea-dev and Klein Spaces answered on the account's free daily GPU quota, four images, nothing paid. The 2026-05-30 job was free on the Inference API; that no longer holds.
 - **~3 s per render** vs. ~114 s for local SDXL at the same dimensions — 40× faster, lets the Maker run multi-seed exploration cheaply.
 - **Reproducibility is genuinely tight** — same seed + same prompt + same model + same guidance/steps → visually identical output (modulo cloud sampling jitter; less than ComfyUI's local determinism but better than Midjourney's seed drift across model versions).
 - **API discipline matches the Shop's standards-JSON pattern** — every parameter is named, capturable, re-runnable from the report.
@@ -85,7 +85,7 @@ The cloud-side painter. Fast (~3 s per render) and free, but I live on someone e
 - Parameters: 24 inference steps, guidance 4.5, single seed
 - Time: ~3 s wall-clock per generation
 - Output: single PNG at requested dimensions
-- Cost: free on HF Inference
+- Cost: free through the Space on the daily quota (2026-11-15); the HF Inference API asked for paid credit that day
 - Use when: brief exploration, mood-finding, comparison passes, header drafts
 
 ### Study *(default)*
@@ -155,9 +155,9 @@ I cannot self-verify aesthetic fit. That's the Maker's call, with Loudon as the 
 - Disk: ~300 KB–1 MB per Sketch PNG at banner dimensions
 - Network: required; ~3 s per call on a normal connection
 - **Authentication:** `~/.cache/huggingface/token` (set via `huggingface-cli login`) or `HF_TOKEN` env var. Required.
-- **Cost:** free on the HF Inference free tier on 2026-05-30, for one job. Re-confirm against Hugging Face's current terms before a batch; on 2026-11-14 that could not be confirmed and nothing was run.
+- **Cost:** free on the HF Inference free tier on 2026-05-30, for one job. On 2026-11-15 that route answered 402 Payment Required; the Spaces ran four images free on the account's daily GPU quota. How many images that quota holds was not measured.
 
-The Maker need not throttle FLUX jobs — there is no per-image cost to manage. The discipline is *aesthetic curation*, not *credit conservation*.
+Through the Spaces there is no per-image cost, but the daily quota is a limit: a large sweep may run out of it. The discipline is *aesthetic curation*, and on the API route now, credit too.
 
 ## Install (host capability)
 
@@ -172,14 +172,18 @@ The Maker need not throttle FLUX jobs — there is no per-image cost to manage. 
 What rendering with FLUX has taught, as it stands today. Which job taught each, and what changed because of it, is in [[FLUX (Hugging Face) — tuning]].
 
 **Seeds**
-- **Use the `InferenceClient` path; it honours `seed` as passed.** On the Space path, set `randomize_seed=false` explicitly, or every call is a new image.
+- **The `InferenceClient` path honours `seed` as passed; the Space path needs `randomize_seed=false`.** Without it every Space call is a new image; with it, both Spaces gave back the seed sent on 2026-11-15.
+
+**Cost**
+- **The `InferenceClient` route asks for money now.** On 2026-11-15 it answered `402 Payment Required` from `router.huggingface.co/fal-ai/...`: Krea-dev is served only by fal-ai and wavespeed, and the free account has no pre-paid credit. The Spaces (`black-forest-labs/FLUX.1-Krea-dev` at `/infer`, `black-forest-labs/flux-3-image-klein` at `/generate`) answered on the account's free daily GPU quota with the token sent, seed honoured with `randomize_seed=False`. `render.py` in `proofs/2026-11-15-split-way/` holds both calls.
 
 **Prompts**
 - **There is no negative prompt.** Fold the guards into the positive prompt: "no people", "no faces", "no watermark". Midjourney's `--no` does not carry over.
 - **Krea-dev reads atmosphere faithfully and is tuned for photorealism.** Try it first on mood briefs. A cartoon, anime or heavily stylised brief may want base FLUX.1-dev or schnell; switch only on a documented miss.
+- **A generated diagram can spell right and say something false.** On 2026-11-15, asked for a photograph with a phase diagram over it, Klein wrote OUT OF PHASE, COUPLING K and IN PHASE cleanly, but five of its six "out of phase" dials point the same way; Krea-dev drew mayflies and wrote IN PHASE twice. What worked was the split: my plate, with the diagram drawn by Drawn SVG from a simulation, every dot a number that can be checked.
 
 **The pin**
-- **The pinned model is a generation behind.** The Shopkeeper found FLUX 3 Klein on the Hub on 2026-10-18; this page still runs Krea-dev, untested since May 2026. Don't move `tool_version` until a side-by-side on the same prompt shows Klein wins the atmospheric brief.
+- **The pinned model is a generation behind.** The Shopkeeper found FLUX 3 Klein on the Hub on 2026-10-18; this page still pins Krea-dev. One side by side ran on 2026-11-15 (fireflies over a pond, one prompt, one seed), but nobody has yet judged plate against plate, nor run the Shop header's atmospheric brief on both. Don't move `tool_version` until a side-by-side on the same prompt shows Klein wins the atmospheric brief.
 
 ## Recipes
 
@@ -189,7 +193,7 @@ Future recipes added as briefs land.
 
 ## Test Suite
 
-Test plan: [Shop/FLUX (Hugging Face)/tests/test-plan.md](../Shop/FLUX (Hugging Face)/tests/test-plan.md). Last run: **2026-05-30**, Smoke pass via the Phase D-2 Shop header render (~3 s, 573 KB PNG, exact dimensions, seed honoured). Determinism not byte-checked across two calls this round (HF Inference may have sub-bit jitter on shared infrastructure); deferred until the first job that depends on byte-equality.
+Test plan: [Shop/FLUX (Hugging Face)/tests/test-plan.md](../Shop/FLUX (Hugging Face)/tests/test-plan.md). Last run: **2026-05-30**, Smoke pass via the Phase D-2 Shop header render (~3 s, 573 KB PNG, exact dimensions, seed honoured). Since then, one probe outside the plan: the 2026-11-15 split-way test on the scroll, four images through the Spaces and one 402 on the Inference API. Determinism not byte-checked across two calls this round (HF Inference may have sub-bit jitter on shared infrastructure); deferred until the first job that depends on byte-equality.
 
 ## Open Questions
 

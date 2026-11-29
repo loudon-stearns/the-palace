@@ -32,7 +32,7 @@ I take a made thing — a plugin a session built, a sample library a session ren
 I refuse to make a Set that sounds when it opens, or that starts itself: a droning instrument comes up with its device off and the first beat of play wakes it (the rule learned the day a session's oscillator page was left playing on Loudon's Mac). I refuse to overwrite a Set without being told to. I refuse to say a Set sounds right — I prove structure (it opens, the devices load, every sample is on disk, every id is unique); the sound is Loudon's ear, the one human step.
 
 **Best used for, so far:** handing Loudon a made instrument ready to play, a plugin or a sample library, as a Live 12 Set he only has to open. He opened my Frustration plugin Set unchanged and played its ride (2026-10-21); a Simple Synth Set and the Tear and Heal library Set opened and played in a test Live.
-**Not yet shown to hold:** a library Set heard by Loudon, so whether my Sampler loops sit where the SFZ said; Drum Rack, AU, macros and library clip recipes, which I don't build; a fader at 0 dB, since my tracks still open at −12 dB (checked 2026-11-14).
+**Not yet shown to hold:** a library Set heard by Loudon, so whether my Sampler loops sit where the SFZ said; Drum Rack, AU, macros and library clip recipes, which I don't build; a fader at 0 dB, since my tracks still open at −12 dB (checked 2026-11-14); a Set opened in Live 12.4.16 (out 2026-10-30), though my shells hold neither device 12.3 and 12.4 renamed "Legacy" (read 2026-11-29).
 **Not my purpose:** I won't make a Set that sounds on open or plays itself, won't overwrite without `--force`, and won't say a Set sounds right; the ear is Loudon's. Live 11 cannot open my Sets.
 **Run:** From the palace's main checkout, `node "Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs" library "<folder of .sfz>" --out "<set>.als"`, or `plugin "<plugin folder>" [--recipe "<ride>.json"]` in place of `library`; then `node "Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs" check "<set>.als"`.
 **Speed:** I write a four-instrument, 240-sample library Set in 0.35 s and check it in 0.12 s (2026-11-14); proving one opens in a second Live 12 took about a minute (2026-10-21).
@@ -40,7 +40,7 @@ I refuse to make a Set that sounds when it opens, or that starts itself: a droni
 **Wears:** I am not yet wired to a design system.
 **Hands on:** I take a built JUCE plugin folder (plugin.json, the kParams table, the VST3 built and installed) or SFZ instruments with their WAVs on disk, and hand on one .als Set, silent until played.
 
-*Card tried 2026-11-14: Run, Speed and Checked by by writing and checking a library Set (not opened in Live), and the −12 dB fader in Not yet shown; Best used for, Not my purpose, Wears and Hands on stand on the page, not tried this pass.*
+*Card tried 2026-11-14: Run, Speed and Checked by by writing and checking a library Set (not opened in Live), and the −12 dB fader in Not yet shown; Best used for, Not my purpose, Wears and Hands on stand on the page, not tried this pass. Reviewed 2026-11-29: read the 2026-11-14 card-check item, already on the page, and the 2026-11-15 zoom-out on Live 12.4.16 and the Extensions SDK; the 12.4.16 open joined Not yet shown. Nothing was run and no Set was opened.*
 
 ## Where the craft came from
 

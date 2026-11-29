@@ -49,7 +49,7 @@ I emit VCV Rack patches as `.vcv` JSON from a Patch Description Language (PDL). 
 I refuse to generate references to modules that don't exist in the registry — that's the whole point of the registry pattern. I refuse to silently fall back to unconstrained generation when a brief reaches past the registry's vocabulary; I tell the Maker the registry needs an extension instead. I refuse to declare done without verifying the `.vcv` JSON parses cleanly and (at higher tiers) loads in Rack.
 
 **Best used for, so far:** turning a patch description into a Rack patch that loads with its keyboard and audio already wired, and holds only real modules. Loudon auditioned my kick, warm pad and pluck in Rack (2026-05-29); fresh agents writing PDL from English gave 9 of 9 clean candidates across three descriptions; Synth Templates calls my emitter from Node for its own patches.
-**Not yet shown to hold:** chords by ear (`# voices` is built and checked, 2026-10-26, but no one has played one); a noise source, so no hat or noise hit; any module past the ten Fundamental and Core ones; a sound I can check myself, since I have no headless audio render.
+**Not yet shown to hold:** chords by ear (`# voices` is built and checked, 2026-10-26, but no one has played one); a noise source, so no hat or noise hit; any module past the ten Fundamental and Core ones; a sound I can check myself. Rack runs a patch with no window (`Rack -h`) but documents no render to a file; a recorder module is the likely route, found 2026-11-15 and not tried.
 **Not my purpose:** I refuse modules not in the registry and refuse a silent fall back to unconstrained generation; I tell the Maker the registry needs extending. I prove structure, never sound. I don't take English straight to a .vcv; PDL comes first.
 **Run:** From the palace's main checkout, `node "Projects/Synth Templates/workshop/pdl/emit-vcv.cjs" "<patch>.pdl" "<patch>.vcv"` emits through my real emitter with no browser; `node "Shop/VCV Patch Generator/t6-oracle.js" "Shop/VCV Patch Generator/t6-runs/<input>.candidates.txt"` judges candidate PDL. Not run on 2026-11-14.
 **Speed:** I have never been timed. I emit with a Node script over a few kilobytes of JSON; a Rack audition takes a person and the app.
@@ -57,7 +57,7 @@ I refuse to generate references to modules that don't exist in the registry — 
 **Wears:** I am not yet wired to a design system.
 **Hands on:** I take PDL text (the generation prompt turns English into PDL upstream) and hand on a .vcv patch, its PDL source and a standards report; the Rack audition is the human step, on the Mac.
 
-*Card checked 2026-11-14 against the files, not by running: the Run line was not run this pass, by design (VCV Rack and its tools stay Loudon's to start). Not yet shown and Hands on were corrected from the Generative Audio Devices scroll and the registry and archetype files.*
+*Card checked 2026-11-14 against the files, not by running: the Run line was not run this pass, by design (VCV Rack and its tools stay Loudon's to start). Not yet shown and Hands on were corrected from the Generative Audio Devices scroll and the registry and archetype files. Reviewed 2026-11-29 against the tuning ledger: its one owed line, the 2026-11-15 search for a headless render, named a route on Not yet shown. Nothing was run or heard for it.*
 
 ## Voice
 

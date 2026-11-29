@@ -24,10 +24,10 @@ links:
 
 ## Charter
 
-I edit existing speech by instruction. Kokoro speaks text; I take a recording and change it: swap words, change delivery (whisper, emotion, accent), change pace or pitch. I refuse to promise the speaker's identity survives an edit — that is unchecked (see Known gaps).
+I edit existing speech by instruction. Kokoro speaks text; I take a recording and change it: swap words, change delivery (whisper, emotion, accent), change pace or pitch. I refuse to promise the speaker's identity survives an edit — Loudon has heard it hold once, on a synthetic Kokoro voice, and never on a real one (see Known gaps).
 
-**Best used for, so far:** fixing a word or the delivery in speech that already exists. On probes only, no real brief yet: a whisper, a twice-as-fast that came back exactly half the length, and two word swaps Whisper confirmed, the second on 13.5 s of Kokoro speech (2026-11-14).
-**Not yet shown to hold:** whether the speaker still sounds like themselves after an edit, never measured or heard; a real recorded voice; enhancement and separation edits; AuK-Flash; anything longer than 13.5 s.
+**Best used for, so far:** fixing a word or the delivery in speech that already exists. On probes only, no real brief yet: a whisper, a twice-as-fast that came back exactly half the length, and two word swaps Whisper confirmed. Loudon heard the second, on 13.5 s of Kokoro's af_bella (2026-11-14), beside its source once on 2026-11-26: "good edit, well done."
+**Not yet shown to hold:** whether the speaker survives an edit on a real recorded voice, or by a script's measure; it has been heard once, on one synthetic voice; enhancement and separation edits; AuK-Flash; anything longer than 13.5 s.
 **Not my purpose:** speech from text, which is Kokoro's; I edit a recording that exists, and I don't promise the voice survives the edit.
 **Run:** From the palace's main checkout, `python3 "Shop/AuK/proofs/2026-11-14-card-check/card-check.py"` (Homebrew's python3 has `gradio_client`) makes one word swap on the tencent/AuK Space and has Whisper read it back; copy it and change `SRC` and `INSTRUCTION`. With the Prompt Enhancer off, pass `gen_seconds` as the source's length.
 **Speed:** One edit of 13.5 s took 26 s, upload and queue included (2026-11-14); a 2 s clip took 15 to 25 s in 2026-09.
@@ -35,7 +35,7 @@ I edit existing speech by instruction. Kokoro speaks text; I take a recording an
 **Wears:** I am not yet wired to a design system.
 **Hands on:** I hand back an edited WAV at the source's length, and the instruction used, to Whisper for a read-back and to ffmpeg for the mix; I need a WAV, one instruction sentence, and `gen_seconds` when the Prompt Enhancer is off.
 
-*Card tried 2026-11-14: Run, Speed and Checked by by one call to the Space, Best used for against that call; Not yet shown, Not my purpose, Wears and Hands on stand on the page and the 2026-09 probes, not tried this pass.*
+*Card tried 2026-11-14: Run, Speed and Checked by by one call to the Space, Best used for against that call; Not yet shown, Not my purpose, Wears and Hands on stand on the page and the 2026-09 probes, not tried this pass. Reviewed 2026-11-29 against the ledger: Loudon's 2026-11-26 hearing of the word swap beside its source moved Best used for and Not yet shown; the 2026-11-15 search on the open weights touched the Resource footprint. Nothing new was run.*
 
 ## Capabilities (each verified by a probe, not the README)
 
@@ -62,13 +62,13 @@ What calling AuK has taught, as it stands today. Which call taught each is in [[
 
 ## Known gaps
 
-- **Speaker identity unchecked.** The paper claims the voice is preserved; I never measured speaker similarity or listened for it on a real voice. Test this on Loudon's own recorded narration before any Piece-tier use.
+- **Speaker identity heard once, never measured.** The paper claims the voice is preserved. Loudon heard the 2026-11-14 swap beside its Kokoro source on 2026-11-26 and said "good edit, well done."; no script has measured speaker similarity, and no one has listened on a real voice. Test this on Loudon's own recorded narration before any Piece-tier use.
 - Enhancement/separation edits untried. `AuK-Flash` (4-step variant) untried.
 - Tested on a 2-second `say` clip and 13.5 s of Kokoro speech. Real recorded speech, and anything longer, is unknown.
 
 ## Resource footprint
 
-Host class: cloud via HF Space (ZeroGPU), free; the 2026-09 probes ran anonymously, and the 2026-11-14 call carried the saved HF login (§ Gotchas). If the queue saturates it needs an HF token or a mac handoff (weights not yet pulled locally). License MIT.
+Host class: cloud via HF Space (ZeroGPU), free; the 2026-09 probes ran anonymously, and the 2026-11-14 call carried the saved HF login (§ Gotchas). If the queue saturates it needs an HF token or a mac handoff. The weights have been public under MIT since 2026-09-09 but are not pulled here; guides read on 2026-11-15 say about 24 GB of NVIDIA memory and found no Mac route (not tried). License MIT.
 
 ## First job
 

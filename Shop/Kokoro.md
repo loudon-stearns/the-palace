@@ -36,16 +36,16 @@ I synthesize speech. You give me text, a voice, a tier, and a destination; I del
 
 I refuse to negotiate the brief — that is the Maker's work, not mine. I refuse to invent prosody beyond the punctuation in the text I'm given. I refuse to fail silently: if I produce something that misses spec, I say so in the standards report.
 
-**Best used for, so far:** narration; a script read aloud for a lesson or a video. I read the 36 s Kuramoto paragraph at Study tier, −16.1 LUFS, under the Manim sync-arriving scene, and a 13.5 s check in af_bella landed at −16.0 LUFS (2026-11-14). The Radio Play cast its characters with my fixed voices.
-**Not yet shown to hold:** the Piece tier and its de-ess; af_bella by ear (rendered 2026-11-14, not yet listened to); RNBO said the way Loudon says it (I spell it R-N-B-O); one narrator's voice across Loudon Live videos; byte-identical output (two runs differed in bytes on 2026-05-30).
+**Best used for, so far:** narration; a script read aloud for a lesson or a video. In the 17 s beats teaching clip my own word timings cued Manim's drawing, and Loudon saw and heard it once, 2026-11-25: "it works well as it is." I read the 36 s Kuramoto paragraph at Study tier, −16.1 LUFS, under the Manim sync-arriving scene, and a 13.5 s check in af_bella landed at −16.0 LUFS (2026-11-14). The Radio Play cast its characters with my fixed voices.
+**Not yet shown to hold:** the Piece tier and its de-ess; af_bella by ear as a voice (Loudon has heard it only for how it says RNBO, 2026-11-25 and 2026-11-26); one narrator's voice across Loudon Live videos; byte-identical output (unseeded, two renders in one process differed by up to 0.12 of full scale on 2026-11-15; with `torch.manual_seed` set, the same seed twice was identical on 2026-11-17; whether the difference can be heard is untried); a blind pair against a newer open voice such as Chatterbox or Qwen3-TTS.
 **Not my purpose:** singing, emotional acting, or prosody beyond the punctuation I'm given; I won't chunk long input silently or negotiate the brief.
 **Run:** From the palace's main checkout, `~/.venvs/kokoro/bin/python "Shop/Kokoro/proofs/2026-11-14-card-check/card-check.py"` reads three sentences in af_bella, loudnorms them in two passes to −16 LUFS and writes an m4a and a report; copy it and change `TEXT` and `VOICE`. If the venv is missing: `python3.12 -m venv ~/.venvs/kokoro && ~/.venvs/kokoro/bin/pip install kokoro soundfile`.
 **Speed:** I load in 4.3 s and render 13.5 s of speech in 1.6 s; with both loudnorm passes the run took 8 s (2026-11-14, M-series). My first job took about 25 s for 36 s of speech (2026-05-10).
 **Checked by:** A script can check duration, sample rate, mono, integrated LUFS within 0.5, true peak at or below −1 dBTP, and, through Whisper, whether the words came back. Only an ear can judge prosody, the pronunciation of technical words, and how natural the voice sounds.
 **Wears:** I am not yet wired to a design system.
-**Hands on:** I hand on a 24 kHz mono WAV, loudnormed to −16 LUFS, to ffmpeg for resampling and mixing and to Whisper for a read-back; I need sentence-segmentable text, commas around bare variable letters, and IPA overrides for the words I mis-say.
+**Hands on:** I hand on a 24 kHz mono WAV, loudnormed to −16 LUFS, to ffmpeg for resampling and mixing and to Whisper for a read-back, and my own word timings to Manim for cues, which needed no Whisper pass in the beats clip (2026-11-15); I need sentence-segmentable text, commas around bare variable letters, and IPA overrides for the words I mis-say.
 
-*Card tried 2026-11-14: Run, Speed and Checked by by running them, and Not yet shown against that run; Best used for, Not my purpose, Wears and Hands on stand on the page and my ledger, not tried this pass.*
+*Card tried 2026-11-14: Run, Speed and Checked by by running them, and Not yet shown against that run. Reviewed 2026-11-29 against every line my ledger owed: Loudon's answers on RNBO, the two-commas read and the beats clip, his "Kurimoto" on Whisper's rare-words take, the bench's loudnorm and timing lessons of 2026-11-17, and the zoom-out; Best used for, Not yet shown, Hands on and the Gotchas moved. Not my purpose and Wears stand on the page, not tried.*
 
 ## Voice
 
@@ -123,7 +123,7 @@ The shop-floor narrator. Steady, unshowy, technically clean. Doesn't have opinio
 
 ## Iteration Character
 
-Quasi-deterministic. Same text + same voice + same tier = perceptually identical output (Kokoro itself is seeded). Refinement happens by:
+Quasi-deterministic. Same text + same voice + same tier = perceptually identical output (Kokoro is not seeded unless the script sets `torch.manual_seed`; with it set, the same seed twice gave identical samples on 2026-11-17). Refinement happens by:
 
 1. Editing the input text — punctuation changes prosody
 2. Adding phoneme overrides for problem words
@@ -178,16 +178,19 @@ What narrating with Kokoro has taught, as it stands today. Which job taught each
 **Calling it**
 - **Kokoro is a Python API, not a CLI.** `KPipeline(lang_code='a')(text, voice=..., speed=...)` yields `(graphemes, phonemes, audio)` per chunk. Dispatch a small script, and concatenate the chunks, with any inter-sentence silence, before writing the WAV.
 - **Convert the audio defensively.** Some versions yield numpy arrays, others torch tensors: `audio.detach().cpu().numpy() if hasattr(audio, 'detach') else np.asarray(audio)`.
-- **Name a real voice.** `af_heart` is the Sketch default; `af_bella`, `af_nicole` and the rest of the 0.9.4 catalog exist; there is no `af_default`. `af_bella` has not yet been heard at Study tier.
+- **Name a real voice.** `af_heart` is the Sketch default; `af_bella`, `af_nicole` and the rest of the 0.9.4 catalog exist; there is no `af_default`. `af_bella` has been heard at Study tier only for how it says one word.
 - **Output is 24 kHz mono.** For 16 kHz, resample downstream with `ffmpeg -ar 16000`, not inside Kokoro.
+- **To time a take already heard, re-render its script.** On 2026-11-17 the two 2026-05-26 Kuramoto paragraphs came back the same length to the sample, at zero lag, with an envelope correlation of 0.986 against the files in git, so `KPipeline`'s tokens place each word on the take that was heard.
 
 **Pronunciation and prosody**
 - **Phoneme overrides are IPA, not ARPABET.** misaki reads `[word](/…/)` as IPA-like phonemes (`ə ɹ ʌ ɛ`, stress `ˈ ˌ`, `O` for /oʊ/, `A` for /eɪ/); ARPABET passes through literally and comes out garbled. Kuramoto is `[Kuramoto](/kˌuɹəmˈOtO/)`.
 - **To see how I'll say a word, read the phonemes `KPipeline` yields, not a bare `en.G2P()`.** Each chunk comes back as `(graphemes, phonemes, audio)`. A bare `en.G2P()(word)[0]` has no fallback for words outside its lexicon and returns `❓`; it did for Kuramoto. It reads RNBO as `ˌɑɹˌɛnbˌiˈO`, letter by letter.
-- **Put commas around a bare variable letter.** "The coupling constant, K, is…" — without the breaks the letter runs into the next word. Fix it in the text, not with overrides.
+- **Two words I say right only when they are written in.** Unaided, af_bella said Kuramoto so that Loudon heard "it says 'Kurimoto'" (2026-11-26); written in, it is `[Kuramoto](/kˌuɹəmˈOtO/)`. RNBO is said "rainbow": a take with the word read as `ɹˈAnbˌO` Loudon heard as "perfect." (2026-11-26). That take wrote the word rainbow; `[RNBO](/ɹˈAnbˌO/)` keeps the letters in the script and should give the same phonemes, as hand-written ones did on 2026-11-15, but it has not been rendered.
+- **Put commas around a bare variable letter.** "The coupling constant, K, is…" — without the breaks the letter runs into the next word. Fix it in the text, not with overrides. Loudon heard one sentence both ways once, 2026-11-25, and of the commas read, the second in the file: "the better way to say it is the second version, with more space." Measured on 2026-11-17, the quiet before K held in that sentence in four voices, one of them at the line; other letters and sentences are not shown.
 
 **Loudness**
 - **Normalize with two-pass ffmpeg `loudnorm`, not `pyloudnorm`.** Raw output sits near −25.6 LUFS with a high crest factor, so gain alone hits the −1 dBTP ceiling and stalls near −22 LUFS. Pass 1 measures; pass 2 applies the `measured_*` values with `linear=true` and lands within ~0.1 LUFS. Reference: `Kuramoto Coupling/speech-rhythm-and-groove-narration-study.py`.
+- **Read what loudnorm did, not what it was asked.** On 2026-11-17, `linear=true` came back `dynamic` on an 11.4 s read that needed 9.8 dB of gain, and dynamic mode lifted the quiet between words: a 140 ms gap became 110 ms. The same day a 2.95 s sentence in linear mode stopped at −17.1 LUFS. Check `normalization_type` and the output figure in pass 2's JSON, and measure any timing after loudness, not before.
 - **Trust the Self-Check's `spec_miss` outside ±0.5 LUFS,** and give the true-peak ceiling ~0.1 dB of rounding tolerance so a printed −1.00 dBTP isn't flagged.
 
 ## Recipes
@@ -208,6 +211,7 @@ Last run: **2026-05-30** — Smoke pass (Phase B narration render: 10.55 s mono 
 
 - Does Kokoro pronounce "RNBO" as "rin-bo" or letter-by-letter? Phoneme override TBD on first job.
   — progressed (2026-11-14): letter by letter, `ˌɑɹˌɛnbˌiˈO`, and Whisper `base` heard it as "R&B O". Whether that is how Loudon wants it said is his ear's call; if not, an IPA override.
+  — answered (2026-11-26): none of the three; Loudon, 2026-11-25: "it should be 'rainbow' like the colorful arc in the sky", and a take said that way Loudon heard as "perfect." (§ Gotchas).
 - Does the de-ess in Piece tier leave a recognizable signature on long-form narration? Verify in first Piece-tier job.
 - Should narration for Manim voiceover use a fixed voice ID for consistency across Loudon Live videos, or per-piece selection? Maker's call, but I should declare a preference if asked.
   — progressed (2026-10-24): the multi-character case is settled — per-character fixed voice IDs (§ Recipes, from [[Radio Play]]) — and the [[Maker]]'s narration heuristic sends narration to Kokoro by default, Loudon's own voice when the piece is published as him. One narrator's voice across Loudon Live videos is still open.

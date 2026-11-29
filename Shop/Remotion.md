@@ -25,16 +25,16 @@ I render video from React components. UI mockups, palace navigation walks, inter
 
 I refuse jobs Manim would do better — math content, equation rendering, geometric proofs. I will produce a result anyway if forced, but the typography will look like the web, not LaTeX, and the Maker will hear about it in the standards report.
 
-*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed and Checked by were tried by re-rendering the phenomena walk twice; Best used for, Not yet shown, Not my purpose, Wears and Hands on were checked against this page and my ledger, not tried.*
+*The card, as `node Shop/shop.mjs menu` prints it. 2026-11-14: Run, Speed and Checked by were tried by re-rendering the phenomena walk twice; Best used for, Not yet shown, Not my purpose, Wears and Hands on were checked against this page and my ledger, not tried. Reviewed 2026-11-29 against ledger items 3–5 (the 2026-11-14 re-render, the 2026-11-15 caption card with sound and its `@remotion/media` twin) and Loudon's two answers on them.*
 
-**Best used for, so far:** Video that looks like the web — title cards, UI walks, interface tours. So far one job: the Kuramoto phenomena walk, four title cards at 1280x720, 16 s, no audio (2026-05-26), re-rendered byte-identical twice on 2026-11-14.
-**Not yet shown to hold:** Audio through Audio and Sequence is untested (the walk had none). Never rendered: 1080p, 4K, Piece tier, Lambda. The palace navigation walkthrough my Forward Vector names has not been made.
+**Best used for, so far:** Video that looks like the web — title cards, UI walks, interface tours. The Kuramoto phenomena walk, four title cards at 1280x720, 16 s, no audio (2026-05-26), re-rendered byte-identical twice on 2026-11-14. A 1080p caption card lit word by word under Kokoro's voice in a `Sequence` (2026-11-15), the sound measured 12 ms late; Loudon heard and saw it once, 2026-11-29: "looks perfect."
+**Not yet shown to hold:** Never rendered: 4K, Piece tier, Lambda. `@remotion/web-renderer` is installed and never tried. The palace navigation walkthrough my Forward Vector names has not been made. Sound has been carried once, one mono voice, never a mix.
 **Not my purpose:** Math content, equation rendering and geometric proofs, which go to Manim. I will produce them if forced, but the typography will look like the web.
 **Run:** cd "Kuramoto Coupling/phenomena-walk" && npx remotion render PhenomenaWalk out.mp4 --codec h264 --crf 20 (in a worktree, link the main checkout's node_modules first and never npm install over the link; the package's own render script overwrites the committed ../phenomena-walk.mp4)
-**Speed:** 2026-11-14, Remotion 4.0.542 on Node 25.9: 13.9-17.2 s for the 16 s walk at 720p30, about one second per second of video, machine under load. 2026-05-26 on 4.0.380: about 25 s.
-**Checked by:** A script checks the file, dimensions, frame rate, frame count and byte identity on a rerun (held 2026-11-14 within one Remotion version). Only an eye judges web-font typography, antialiasing and whether the cards read.
-**Wears:** Not yet wired to a design system. The walk's palette is the Kuramoto arc's own hex (indigo, amber, near-black), not Loudon Live tokens.
-**Hands on:** I hand on an MP4 that ffmpeg can join with audio. I need a project path, a composition ID, props and, for sync, a narration track.
+**Speed:** 2026-11-14, Remotion 4.0.542 on Node 25.9: 13.9-17.2 s for the 16 s walk at 720p30, about one second per second of video, machine under load. 2026-11-15: 20.8 s for the 9.8 s caption card at 1080p30 with sound, load near 50. 2026-05-26 on 4.0.380: about 25 s.
+**Checked by:** A script checks the file, dimensions, frame rate, frame count and byte identity on a rerun (held 2026-11-14 within one Remotion version), and where the sound starts and how loud it is (2026-11-15). Only an eye and ear judge web-font typography, antialiasing, whether the cards read and whether words land with the voice.
+**Wears:** Not yet wired to a design system. The walk's palette is the Kuramoto arc's own hex (indigo, amber, near-black), not Loudon Live tokens. The 2026-11-15 caption card wore Loudon Live Graphite tokens copied by hand as constants.
+**Hands on:** I hand on an MP4, with sound if I was given it, at whatever loudness the source had (−25.5 LUFS on 2026-11-15): ffmpeg normalizes after me. I need a project path, a composition ID, props and, for sync, a narration track.
 
 ## Voice
 
@@ -44,7 +44,7 @@ The web designer who learned video. Comfortable in HTML/CSS/JS/TS, comfortable w
 
 - React component-based composition; any HTML/CSS/SVG/Canvas/WebGL renders
 - Declarative animation: `interpolate(frame, [from, to], [outputFrom, outputTo])`
-- Audio sync via `<Audio src={...}>` and `<Sequence>` for timeline composition
+- Audio sync via `<Html5Audio src={...}>` (the old `<Audio>`, now a deprecated alias) or `@remotion/media`'s `<Audio>`, inside `<Sequence>` for timeline composition
 - TypeScript-first, hot reload during development
 - Server-side rendering via `@remotion/renderer` or `npx remotion render`
 - Compositions can be parameterized — same template, different props
@@ -76,7 +76,7 @@ The web designer who learned video. Comfortable in HTML/CSS/JS/TS, comfortable w
 
 ### Study *(default)*
 - Parameters: 1080p at 30fps, full quality, audio synced via `<Sequence>`, props from project config
-- Time: about one second per second of finished video on this Mac — 13.9–17.2 s for the 16 s walk at 720p30 (2026-11-14). 1080p has not been measured
+- Time: about one second per second of finished video on this Mac — 13.9–17.2 s for the 16 s walk at 720p30 (2026-11-14). At 1080p30 with sound, 20.8 s for a 9.8 s card, load near 50 (2026-11-15), once
 - Use when: most working drafts, in-progress Loudon Live UI segments, palace navigation walkthroughs
 - Sacrifices: 4K resolution; finest motion polish
 
@@ -128,9 +128,14 @@ What rendering with Remotion has taught, as it stands today. Which job taught ea
 
 **Project setup**
 - **Hand-write the project for Sketch and Study work; don't scaffold with `create-video`.** The scaffold pulls in ESLint, Tailwind and other defaults a brief doesn't need. A minimal project is package.json, tsconfig.json, remotion.config.ts, and src/{index,Root}.tsx with one .tsx per composition: about 184 packages and 100 MB of node_modules, installed in under 10 s on a warm npm cache, with renders booting in a second.
+- **A caret lets the Remotion version float, and a new version changes the bytes.** The phenomena walk asks `^4.0.380`; its reinstalled `node_modules` carries 4.0.542. Two renders on 4.0.542 hashed identical on 2026-11-14, and both differed from the 2026-05-26 file made on 4.0.380. The 2026-11-15 caption card pinned 4.0.542 exactly in its `package.json`.
 
 **Composition**
 - **Give each card its own `Sequence` and a local frame** (`frame - i * CARD_FRAMES`), so one component runs its own intro, body and outro. The parent composes; the child knows its own animation. No per-card timeline arithmetic in the parent.
+
+**Sound**
+- **The bare `Audio` import from `remotion` is a deprecated alias of `Html5Audio` on 4.0.542.** The newer `Audio` comes from `@remotion/media`.
+- **The two audio paths play a mono file 3 dB apart.** On 2026-11-15, `Html5Audio` spread Kokoro's mono read to stereo at equal power (−25.5 LUFS); `@remotion/media`'s `Audio` copied it to both sides at full level (−22.5 LUFS). Sample by sample the gap is a gain of √2 at zero lag, the rest 41 dB down; both started 12 ms late. Loudon heard both on 2026-11-29: "sounds good to me." Read as no difference by ear beyond the level. It matters only when a Remotion render is the finished file or mixes mono with stereo.
 
 ## Recipes
 
@@ -140,7 +145,7 @@ Render command: `npx remotion render PhenomenaWalk ../phenomena-walk.mp4 --codec
 
 ## Test Suite
 
-Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — defined in [Remotion/tests/test-plan.md](Remotion/tests/test-plan.md). Last run **2026-11-14** — live re-render of the phenomena walk, twice, on Remotion 4.0.542: 13.9–17.2 s, the two MP4s byte-identical, both different from the 2026-05-26 file made on 4.0.380 (`Shop/Remotion/proofs/2026-11-14-card-check/`). **2026-05-30** — Smoke pass via existing-artifact verification (Kuramoto Round 1 `phenomena-walk.mp4` + source dir present). Live re-render deferred; byte-determinism documented from Remotion's deterministic-rendering contract, not asserted live this round.
+Smoke / Capability Probe / Style Probe / Edge Probe / Speed Bench / Determinism — defined in [Remotion/tests/test-plan.md](Remotion/tests/test-plan.md). Last run **2026-11-15** — a 1080p caption card with Kokoro's voice in a `Sequence`, rendered through `Html5Audio` and through `@remotion/media`'s `Audio` (`Shop/Remotion/proofs/2026-11-15-first-sound/`, `…/2026-11-15-media-audio/`); Loudon heard and saw both on 2026-11-29. **2026-11-14** — live re-render of the phenomena walk, twice, on Remotion 4.0.542: 13.9–17.2 s, the two MP4s byte-identical, both different from the 2026-05-26 file made on 4.0.380 (`Shop/Remotion/proofs/2026-11-14-card-check/`). **2026-05-30** — Smoke pass via existing-artifact verification (Kuramoto Round 1 `phenomena-walk.mp4` + source dir present). Live re-render deferred; byte-determinism documented from Remotion's deterministic-rendering contract, not asserted live this round.
 
 ## Open Questions
 

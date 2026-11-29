@@ -24,6 +24,6 @@ What each job taught the RNBO codebox~ smith. No job has run yet: the page's `la
 
 ## From the test scroll — 2026-11-15
 
-Written by the session giving the sound Specialists their test scrolls; owed a review. Nothing was run: Max work is paused by Loudon's word of 2026-10-16, and Max is his to open. The tests are on the scroll.
+Written by the session giving the sound Specialists their test scrolls; reviewed 2026-11-29 · its one line moved Not yet shown to hold. Nothing was run: Max work is paused by Loudon's word of 2026-10-16, and Max is his to open. The tests are on the scroll.
 
-- from the zoom-out · 2026-11-15 · RNBO 1.4.6 is the newest listed, bug fixes only (JUCE double precision, Max-external buffer crashes, OSCQuery and runner fixes), recommending Max 9.2.1 or later (https://cycling74.com/releases/rnbo/1.4.6, date not shown); 1.4.5 was a security update to the bundled Axios with Max 9.1.5 (https://cycling74.com/forums/rnbo-145-released); no codebox~ changes, no new export targets and no command-line compile were found across 1.4.x · not tried · owed a review: which RNBO and Max this Mac has, at the first job
+- from the zoom-out · 2026-11-15 · RNBO 1.4.6 is the newest listed, bug fixes only (JUCE double precision, Max-external buffer crashes, OSCQuery and runner fixes), recommending Max 9.2.1 or later (https://cycling74.com/releases/rnbo/1.4.6, date not shown); 1.4.5 was a security update to the bundled Axios with Max 9.1.5 (https://cycling74.com/forums/rnbo-145-released); no codebox~ changes, no new export targets and no command-line compile were found across 1.4.x · not tried · reviewed 2026-11-29 · Not yet shown to hold: which RNBO and Max this Mac has, unchecked
