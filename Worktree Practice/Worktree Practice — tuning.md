@@ -38,4 +38,4 @@ Opened on Loudon's "Yes, open it" of 2026-11-11. Opus builders worked from open 
 
 ## From the disk cleanup — 2026-11-29
 
-5. **`git worktree remove` deletes what git ignores, and the preview called the tree clean.** By the session's account: seven of fifteen app worktrees held Daily Page roughs under the ignored `_ops/daily-page/roughs/`, 53 files with no other copy, found with `git status --porcelain --ignored` and copied out before removal. Archiving the fifteen had freed nothing. Forced: [[Worktree Practice]] § Closing a worktree well; `SKILL.md`, the steps. Owed: the preview naming ignored files.
+5. **`git worktree remove` deletes what git ignores, and the preview called the tree clean.** By the session's account: seven of fifteen app worktrees held Daily Page roughs under the ignored `_ops/daily-page/roughs/`, 53 files with no other copy, found with `git status --porcelain --ignored` and copied out before removal. Archiving the fifteen had freed nothing. Forced: [[Worktree Practice]] § Closing a worktree well; `SKILL.md`, the steps. Paid in `b469e49d` on 2026-11-29: the preview and the real run name ignored files.

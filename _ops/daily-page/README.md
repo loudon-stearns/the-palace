@@ -7,6 +7,7 @@ The practice itself is a page: **[[The Daily Page]]**, `_ops/The Daily Page.md`.
 ## Files
 
 - `deal.py` — the dealer. One page a day, by a shuffle made once; its header explains the deck, the lap and a missed day. The deck is the map's nodes, by [[Map Build Ceremony]]'s rule (`_ops/Map Build Ceremony.md:74`), read from the build the prep makes just before the deal; with no map the dealer stops and asks for one. It does not use entry-use's `_entries`, which has drifted from the map (no `_ops` clause) and let gitignored roughs into the deck on 2026-11-11.
+- `test_deal.py` — the dealer's count of a morning's roughs, proved on a throwaway repo: `python3 _ops/daily-page/test_deal.py`.
 - `check-links.py` — checks the dealer's link lookup against the links it once called forward ghosts, and counts ghosts over the newest map. Reads only.
 - `wake.mjs` — prints the prompt that wakes the day's page, built on the deck's own Enchant prompt; with `--out <file>` it writes the prompt there instead. It reads the page from the main checkout; `--root <palace>` reads it from another checkout, so a page made true on a branch wakes from that branch's text.
 - `lap.json`, `visits.jsonl` — the dealer's state. Written by `deal.py`, never by hand. Tracked.
@@ -31,7 +32,7 @@ node "/Users/loudonstearns/Documents/The Palace/_ops/daily-page/wake.mjs" "<Entr
 
 The verdicts are `keep`, `trim`, `tune`, `fold`, `compost`, `revive` and `open`. A fold needs `--into`, and the dealer refuses one without it. `revive` is for a page that is dormant or composting. If the main checkout is off `main`, a deal or a `--sat` refuses and says why; tell Loudon and stop.
 
-A deal posts the morning's start to the board's `SYSTEM` board and counts the undone mornings; `--closed` posts the close after the landing and refuses while the morning's branch or folder holds work; `--let-go` marks a morning let go on Loudon's word, and nothing is let go otherwise; `--undone` lists the mornings not yet done, each with a link to its session, read from the app's own session records; a morning never sat and holding nothing leaves the list when its session is archived, and comes back if it is unarchived. With `--state`, the board is used only when `--board FILE` names one.
+A deal posts the morning's start to the board's `SYSTEM` board and counts the undone mornings; `--closed` posts the close after the landing and refuses while the morning's branch or folder holds work; `--let-go` marks a morning let go on Loudon's word, and nothing is let go otherwise; `--undone` lists the mornings not yet done, each with a link to its session, read from the app's own session records, and marks one whose folder holds rough files with their count (read only while the folder is on the morning's branch, so an archived session's detached folder shows no mark; the app reuses folders, so a count may include an earlier morning's roughs); a morning never sat and holding nothing leaves the list when its session is archived, and comes back if it is unarchived. With `--state`, the board is used only when `--board FILE` names one.
 
 The dealer still accepts `--feel`, and the practice no longer passes it. `visits.jsonl` is tracked, and Loudon's own words stay in the page's diary, which is kept off git.
 

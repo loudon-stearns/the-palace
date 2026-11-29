@@ -111,9 +111,11 @@ node _ops/worktree/new-worktree.mjs --name feature/blueline --remove [--delete-b
 
 **Preview first.** `--dry-run` with `--remove` changes nothing: it names the worktree and the branch it
 is on, lists the borrowed links it would unlink, says whether the tree is clean enough for `git worktree
-remove`, and says whether the branch is merged and what `--delete-branch` (`-d`) or `--force-delete`
+remove`, names what git ignores in the folder, largest first with sizes, because the removal deletes it
+without a word, and says whether the branch is merged and what `--delete-branch` (`-d`) or `--force-delete`
 (`-D`) would do with it. Until 2026-10-15 it didn't — the remove ran before the dry-run check, and a
-Closing Well preview removed two worktrees for real.
+Closing Well preview removed two worktrees for real. The real run prints the same ignored list before it
+removes, and does not stop for it.
 
 `--remove` **unlinks the borrowed symlinks first**, then runs `git worktree remove`. This matters: a
 plain `rm -rf` / `git worktree remove --force` on a worktree containing a `_tools` symlink does *not*
@@ -140,7 +142,7 @@ session. The pile is a suggestion for Loudon to check, not a close.
 **Removing a desktop session's worktree.** Archiving leaves the folder on disk (2026-11-29: fifteen sessions archived, nothing freed). On Loudon's yes for the folders named to him:
 
 1. **Done?** `trunk-state.mjs --sessions` puts it in "can go", its branch is on main, no open session is working in that folder (the app reuses folders, so check the folder, not the name), and `deal.py --undone` does not list its morning.
-2. **List what git ignores:** `git -C "<folder>" status --porcelain --ignored`, the `!!` lines. The preview's "tree: clean" does not count them.
+2. **List what git ignores:** `git -C "<folder>" status --porcelain --ignored`, the `!!` lines. The preview in step 4 names them too, with sizes; its "tree:" line never counts them.
 3. **Rescue.** Copy what has no other copy to the same path in the main checkout (`rsync -a --ignore-existing`), then `cmp` each file. A file that differs from one already there is a second version: keep both, overwrite neither. Build trees, caches and installs are let go. A Daily Page morning whose close has landed skips this step.
 4. **Preview:** `node _ops/worktree/new-worktree.mjs --name pool-<folder> --dir .claude/worktrees/<folder> --remove --dry-run`. The name is only a label here. Never add `--delete-branch`.
 5. **Remove:** the same line without `--dry-run`.
