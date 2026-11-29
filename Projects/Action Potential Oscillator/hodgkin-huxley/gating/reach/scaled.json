@@ -1,0 +1,282 @@
+[
+ {
+  "sr": 44100,
+  "spike_ms": 0.222,
+  "cutoff_hz": 18018,
+  "cut_above": 11.0,
+  "cut_body": -3.7
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.271,
+  "cutoff_hz": 14760,
+  "cut_above": 6.7,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.331,
+  "cutoff_hz": 12085,
+  "cut_above": 6.3,
+  "cut_body": -4.3
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.405,
+  "cutoff_hz": 9877,
+  "cut_above": 6.2,
+  "cut_body": -4.3
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.494,
+  "cutoff_hz": 8097,
+  "cut_above": 7.0,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.603,
+  "cutoff_hz": 6633,
+  "cut_above": 7.9,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.737,
+  "cutoff_hz": 5427,
+  "cut_above": 7.4,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.9,
+  "cutoff_hz": 4444,
+  "cut_above": 7.3,
+  "cut_body": -4.0
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 1.099,
+  "cutoff_hz": 3640,
+  "cut_above": 7.4,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 1.341,
+  "cutoff_hz": 2983,
+  "cut_above": 7.4,
+  "cut_body": -3.7
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 1.638,
+  "cutoff_hz": 2442,
+  "cut_above": 7.2,
+  "cut_body": -3.4
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 2.0,
+  "cutoff_hz": 2000,
+  "cut_above": 7.6,
+  "cut_body": -3.1
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.222,
+  "cutoff_hz": 18018,
+  "cut_above": 3.4,
+  "cut_body": -4.6
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.271,
+  "cutoff_hz": 14760,
+  "cut_above": 9.1,
+  "cut_body": -4.0
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.331,
+  "cutoff_hz": 12085,
+  "cut_above": 8.3,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.405,
+  "cutoff_hz": 9877,
+  "cut_above": 7.7,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.494,
+  "cutoff_hz": 8097,
+  "cut_above": 6.1,
+  "cut_body": -4.3
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.603,
+  "cutoff_hz": 6633,
+  "cut_above": 7.2,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.737,
+  "cutoff_hz": 5427,
+  "cut_above": 7.1,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.9,
+  "cutoff_hz": 4444,
+  "cut_above": 7.3,
+  "cut_body": -4.0
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 1.099,
+  "cutoff_hz": 3640,
+  "cut_above": 7.6,
+  "cut_body": -4.0
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 1.341,
+  "cutoff_hz": 2983,
+  "cut_above": 7.4,
+  "cut_body": -3.8
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 1.638,
+  "cutoff_hz": 2442,
+  "cut_above": 7.3,
+  "cut_body": -3.4
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 2.0,
+  "cutoff_hz": 2000,
+  "cut_above": 7.5,
+  "cut_body": -3.1
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.1,
+  "cutoff_hz": 40000,
+  "cut_above": 7.4,
+  "cut_body": -3.9
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.122,
+  "cutoff_hz": 32787,
+  "cut_above": 6.2,
+  "cut_body": -4.3
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.149,
+  "cutoff_hz": 26846,
+  "cut_above": 7.1,
+  "cut_body": -4.4
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.182,
+  "cutoff_hz": 21978,
+  "cut_above": 6.2,
+  "cut_body": -4.4
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.222,
+  "cutoff_hz": 18018,
+  "cut_above": 6.9,
+  "cut_body": -4.3
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.271,
+  "cutoff_hz": 14760,
+  "cut_above": 7.4,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.331,
+  "cutoff_hz": 12085,
+  "cut_above": 6.7,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.405,
+  "cutoff_hz": 9877,
+  "cut_above": 6.8,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.494,
+  "cutoff_hz": 8097,
+  "cut_above": 6.6,
+  "cut_body": -4.2
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.603,
+  "cutoff_hz": 6633,
+  "cut_above": 6.7,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.737,
+  "cutoff_hz": 5427,
+  "cut_above": 6.8,
+  "cut_body": -4.1
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.9,
+  "cutoff_hz": 4444,
+  "cut_above": 6.9,
+  "cut_body": -3.9
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 1.099,
+  "cutoff_hz": 3640,
+  "cut_above": 7.3,
+  "cut_body": -3.9
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 1.341,
+  "cutoff_hz": 2983,
+  "cut_above": 7.4,
+  "cut_body": -3.2
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 1.638,
+  "cutoff_hz": 2442,
+  "cut_above": 7.3,
+  "cut_body": -2.8
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 2.0,
+  "cutoff_hz": 2000,
+  "cut_above": 7.4,
+  "cut_body": -2.6
+ }
+]

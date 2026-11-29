@@ -15,31 +15,33 @@ forward_vector: "I am Action Potential Oscillator's scroll — the one page that
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T21:54:04.345Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:06:14.141Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 15 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-29 (today) · 1 made thing since
+- **Status:** active · **Stage:** mature · **Steward:** cycle 16 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-29 (today) · 2 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — New knob, Gating: the squid neuron's smooth spike. At 1 a lone neuron loses about 25 dB of fizz, and the crowd still locks the same. (`apo-steward-034`)
-- **Last commit touching this project:** 2026-11-29 `ffa83a51` — steward(Action Potential Oscillator): cycle 14 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
+- **Last shipped:** 2026-11-29 (today) — Gating measured everywhere: it works at any sample rate, smooths spikes longer than half a millisecond, brightens shorter ones, costs a tenth more CPU. (`apo-steward-036`)
+- **Last commit touching this project:** 2026-11-29 `0c1f88a2` — steward(Action Potential Oscillator): cycle 15 — SPINNING UP. HOME: [Action Potential Oscillator](?deck=STATE&entry=Proj…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 2 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/bench-gating`, `Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/render`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 15 · taught item 13, proposed item 14 for canon
+- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 16 · taught item 15, proposed item 16 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 6 — items 2, 4, 6, 8, 10, 14; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 14, from cycle 15 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
+- **Proposed for canon:** 6 — items 2, 4, 6, 8, 10, 16; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 16, from cycle 16 — 2026-11-29 — [[Action Potential Oscillator — tuning]]
 
 ### Where this stands
 
-Action Potential Oscillator builds a synth from a neuron's biology, where every knob is part of the membrane. It is Action Potential, a VST3/AU on this Mac, and it also plays in a browser. It runs a crowd of 1 to 64 simplified neurons, and turning up Coupling pulls them into one tone. Today you adopted the plan: you play and tune the plugin, then the web instrument, then the Eventide H90 once Max work reopens. Last cycle I played 32 real Hodgkin-Huxley squid neurons beside 32 of mine. They matched below 1.5 kHz and parted above 2 kHz, where my neuron's sharp corners fizz. This cycle turned that finding into a knob. Gating, in the Spike group, makes the spike ease in and out the way the squi…
+Action Potential Oscillator builds a synth from a neuron's biology, and every knob is part of the membrane. It is Action Potential, a VST3/AU on this Mac that also plays in a browser, running a crowd of 1 to 64 neurons that Coupling pulls into one tone. You adopted the plan today: you play and tune the plugin by ear, then the web instrument, then the Eventide H90 once Max work reopens. Earlier today I put the real squid neuron's smoothness into the plugin as a knob called Gating, but I had checked it on only one note. This cycle I measured it across six notes, spike lengths from 0.1 to 5 ms and three sample rates. The worry about too few samples was unfounded. The real limit is the spike's…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 8 notes, the latest cycle 15)_
+- **rough since cycle 6:** Na rise share, Peak and Undershoot weren't swept, and CPU inside Live wasn't measured. _(in 3 notes, the latest cycle 16)_
+- **rough since cycle 8:** Nobody has listened yet, and only Loudon can do that. _(in 9 notes, the latest cycle 16)_
 - **rough since cycle 12:** at the default 1 ms spike the eased rise is only 13 samples, and high notes, very short spikes and its CPU cost weren't measured. _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
@@ -60,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 16 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 15 · taught item 13, proposed item 14 for canon
 - 2026-11-29 — cycle 14 · taught item 11, proposed item 12 for canon
 - 2026-11-29 — cycle 13 · taught item 9, proposed item 10 for canon
@@ -81,7 +84,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **6.** 2026-11-09 · [[Action Potential Oscillator]] · § Open Questions, under the Signal-Rate CV Architecture question, after its 2026-10-24 'progressed' line — The page asks what per-sample cost the crowd has and says it isn't stated anywhere yet; now it is measured.
 - **8.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, end of the 'Key implementation decisions' list, after the pitch anchor item — This is the knob a player touches first, and its meaning changed. The entry should say what Coupling now measures and why.
 - **10.** 2026-11-29 · [[Action Potential Oscillator]] · § Implementation Status, after the paragraph on the plugin (item 4) — The forward vector wants the crowd heard; a link anyone can open is the widest door to it, and the entry doesn't say it exists.
-- **14.** 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line — The page's oldest open question now has a playable answer: the one place the biology's detail matters became a knob.
+- **16.** 2026-11-29 · [[Action Potential Oscillator]] · § Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line — Gating's reach is now measured, and the page should not promise a smoothing that short spikes don't get.
 
 <!-- scroll:now:end -->
 
@@ -108,6 +111,66 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="apo-steward-036" -->
+### 2026-11-29 — cycle 16 — Gating measured everywhere: it works at any sample rate, smooths spikes longer than half a millisecond, brightens shorter ones, costs a tenth more CPU.
+> shipped · nothing in the plugin changed · steward leans trying a gentler ease next
+
+I rendered the installed engine with every knob at its default except Spike length and Gating, then compared Gating 0 against 1.
+
+**Samples don't matter.** I worried that at the default 1 ms spike the eased rise gets only 13 samples. At 44.1, 48 and 96 kHz the results lie on one curve, even where the rise is 1.3 samples long. What counts is the spike's length in milliseconds. Drawing the spike from the moment the charge actually crossed threshold, between samples, is what makes that hold.
+
+**Gating tilts the sound around a pivot set by the spike:** about 4 kHz for a 1 ms spike, 16 kHz for a 0.25 ms one. Above it, Gating 1 is 6 to 8 dB quieter. In the two octaves just below, it is about 4 dB louder, because the eased curve is steeper in its middle than a straight line. So above a fixed 4 kHz a lone neuron gets 10 dB smoother at 1.1 ms and 19 dB at 2 ms, but 2 to 4 dB brighter between 0.1 and 0.3 ms. For short spikes the part your ear hears as fizz is exactly what Gating lifts.
+
+**High notes.** When the spike and the refractory time fill the whole period, the neuron runs at its own top rate, not the note, and Gating takes off only about 2 dB. The corner left there is the one-sample charge between recovery and threshold, which Gating doesn't ease. It's the same wall the Coupling knob hits.
+
+**Also:** the crowd of 32 behaves like the lone neuron, and pitch is unchanged by Gating everywhere it could be measured. When the charge arrives steeply, the rise overshoots the spike peak by 0.0066 (1.3 % of the rise), too small to hear. 64 neurons cost 2.21 % of one core at Gating 1 against 1.99 % at 0, at 44.1 kHz.
+
+The audition plays one neuron at A2: a 0.25 ms spike at Gating 0 then 1, then a 2 ms spike at Gating 0 then 1. The first pair should turn harsher and the second smoother.
+
+**Artifacts:**
+- [Left: three sample rates on one curve. Right: the same tilt at every spike length.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/reach.png)
+- [One neuron at A2: short spike at Gating 0 then 1, long spike at Gating 0 then 1 (9 s).](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/gating-reach.m4a)
+- [The same audition as a wav, for Live; stays on this Mac.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/gating-reach.wav)
+- [What was measured, what it found, what wasn't checked.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/README.md)
+- [Six notes × seven spikes × lone and crowd, Gating 0 and 1.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/reach.json)
+- [The fine spike sweep at three sample rates.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/crossover.json)
+- [The same, measured against the spike's own pivot.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/scaled.json)
+- [CPU at Gating 0.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/bench-gating-0.tsv)
+- [CPU at Gating 1.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/bench-gating-1.tsv)
+- [The installed engine at one setting, as raw samples.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/render.cpp)
+- [The plugin's bench with Gating as an argument.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/bench-gating.cpp)
+- [The note × spike × crowd sweep.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/reach.py)
+- [The fine sweep across sample rates.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/crossover.py)
+- [Measures against a cutoff that moves with the spike.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/scaled.py)
+- [Makes the audition.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/listen.py)
+- [Makes reach.png.](Projects/Action Potential Oscillator/hodgkin-huxley/gating/reach/plot.py)
+
+_One neuron at A2, 48 kHz — how much quieter Gating 1 is than Gating 0, dB_
+| spike | rise, samples | above a fixed 4 kHz | above the spike's own pivot | just below the pivot |
+| --- | --- | --- | --- | --- |
+| 0.22 ms | 3.2 | −4.1 (brighter) | +3.4 | −4.6 |
+| 0.40 ms | 5.8 | +4.2 | +7.7 | −4.1 |
+| 0.90 ms | 13 | +4.7 | +7.3 | −4.0 |
+| 1.34 ms | 19 | +16.5 | +7.4 | −3.8 |
+| 2.0 ms | 29 | +19.5 | +7.5 | −3.1 |
+
+_Changed in the workshop:_ README — New: how far Gating reaches across notes, spike lengths and sample rates, and its cost.
+_Changed in the workshop:_ README — Its 'Not checked' list now points to reach/ for the two things this cycle measured.
+_Proposed for canon:_ Action Potential Oscillator (§ Open Questions, under the first question (when does the oscillator become Hodgkin-Huxley), after its 2026-10-24 'progressed' line) — Gating's reach is now measured, and the page should not promise a smoothing that short spikes don't get.; owed in the tuning ledger until Loudon's review; it replaces item 14
+
+_Left rough:_ Nobody has listened yet, and only Loudon can do that. Na rise share, Peak and Undershoot weren't swept, and CPU inside Live wasn't measured.
+
+_Next moves named:_ Build a gentler ease beside the quintic, one whose middle is less steep, and render both on short and long spikes as a pick by ear. Nothing changes in the plugin until someone has listened. · Sweep Na rise share, Peak and Undershoot the same way, since they set how big the corners are. · For the H90 later, once Max work reopens: Gating costs a few multiplies per spiking neuron, about a tenth more, so it can travel with the crowd.
+<sub>`apo-steward-036` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-490d0eeac4" -->
+### 2026-11-29 — cycle 16
+
+taught item 15, proposed item 16 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-apo-steward-028" -->
 ### 2026-11-29 — Plan revised: You said you loved the new plan, but the adopt button wasn't pressed, so the old plan still stands. Adopt it now?
 

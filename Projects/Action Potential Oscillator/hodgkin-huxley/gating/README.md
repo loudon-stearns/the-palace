@@ -34,8 +34,7 @@ The knob is in `../../plugin/reference/sketch.py`, `../../plugin/src/Algorithm.h
 ## Not checked
 
 - Nobody has heard it.
-- One note (A2), one fitted spike. At the plugin's default 1 ms spike the eased rise is only 13 samples long, and how well it works at high notes or very short spikes wasn't measured.
-- CPU with Gating up wasn't measured. It adds a few multiplies per neuron per sample only while a neuron is spiking.
+- The squid comparison is one note (A2) and one fitted spike. How far Gating reaches across notes, spike lengths and sample rates, and what it costs, was measured afterwards in `reach/`: it works at any number of samples, darkens spikes longer than about half a millisecond, brightens shorter ones, and costs about a tenth more CPU.
 
 ## Files
 

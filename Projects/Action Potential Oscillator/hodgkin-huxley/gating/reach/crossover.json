@@ -1,0 +1,290 @@
+[
+ {
+  "sr": 44100,
+  "spike_ms": 0.1,
+  "rise_samples": 1.32,
+  "cut_4k": -0.57
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.122,
+  "rise_samples": 1.61,
+  "cut_4k": -1.47
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.149,
+  "rise_samples": 1.97,
+  "cut_4k": -2.2
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.182,
+  "rise_samples": 2.41,
+  "cut_4k": -2.99
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.222,
+  "rise_samples": 2.94,
+  "cut_4k": -3.44
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.271,
+  "rise_samples": 3.59,
+  "cut_4k": -4.17
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.331,
+  "rise_samples": 4.38,
+  "cut_4k": -1.73
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.405,
+  "rise_samples": 5.36,
+  "cut_4k": 3.84
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.494,
+  "rise_samples": 6.54,
+  "cut_4k": 3.22
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.603,
+  "rise_samples": 7.98,
+  "cut_4k": -0.09
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.737,
+  "rise_samples": 9.75,
+  "cut_4k": 2.53
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 0.9,
+  "rise_samples": 11.91,
+  "cut_4k": 4.75
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 1.099,
+  "rise_samples": 14.54,
+  "cut_4k": 10.18
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 1.341,
+  "rise_samples": 17.74,
+  "cut_4k": 16.76
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 1.638,
+  "rise_samples": 21.67,
+  "cut_4k": 16.43
+ },
+ {
+  "sr": 44100,
+  "spike_ms": 2.0,
+  "rise_samples": 26.46,
+  "cut_4k": 19.56
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.1,
+  "rise_samples": 1.44,
+  "cut_4k": -1.18
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.122,
+  "rise_samples": 1.76,
+  "cut_4k": -1.57
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.149,
+  "rise_samples": 2.15,
+  "cut_4k": -1.97
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.182,
+  "rise_samples": 2.62,
+  "cut_4k": -2.88
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.222,
+  "rise_samples": 3.2,
+  "cut_4k": -4.08
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.271,
+  "rise_samples": 3.9,
+  "cut_4k": -3.79
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.331,
+  "rise_samples": 4.77,
+  "cut_4k": -1.44
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.405,
+  "rise_samples": 5.83,
+  "cut_4k": 4.21
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.494,
+  "rise_samples": 7.11,
+  "cut_4k": 2.74
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.603,
+  "rise_samples": 8.68,
+  "cut_4k": -0.57
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.737,
+  "rise_samples": 10.61,
+  "cut_4k": 2.4
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 0.9,
+  "rise_samples": 12.96,
+  "cut_4k": 4.73
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 1.099,
+  "rise_samples": 15.83,
+  "cut_4k": 10.42
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 1.341,
+  "rise_samples": 19.31,
+  "cut_4k": 16.47
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 1.638,
+  "rise_samples": 23.59,
+  "cut_4k": 16.42
+ },
+ {
+  "sr": 48000,
+  "spike_ms": 2.0,
+  "rise_samples": 28.8,
+  "cut_4k": 19.52
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.1,
+  "rise_samples": 2.88,
+  "cut_4k": -1.56
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.122,
+  "rise_samples": 3.51,
+  "cut_4k": -1.8
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.149,
+  "rise_samples": 4.29,
+  "cut_4k": -2.27
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.182,
+  "rise_samples": 5.24,
+  "cut_4k": -3.04
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.222,
+  "rise_samples": 6.39,
+  "cut_4k": -3.86
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.271,
+  "rise_samples": 7.8,
+  "cut_4k": -4.11
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.331,
+  "rise_samples": 9.53,
+  "cut_4k": -1.7
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.405,
+  "rise_samples": 11.66,
+  "cut_4k": 4.07
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.494,
+  "rise_samples": 14.23,
+  "cut_4k": 3.3
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.603,
+  "rise_samples": 17.37,
+  "cut_4k": -0.72
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.737,
+  "rise_samples": 21.23,
+  "cut_4k": 2.3
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 0.9,
+  "rise_samples": 25.92,
+  "cut_4k": 4.51
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 1.099,
+  "rise_samples": 31.65,
+  "cut_4k": 10.23
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 1.341,
+  "rise_samples": 38.62,
+  "cut_4k": 16.63
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 1.638,
+  "rise_samples": 47.17,
+  "cut_4k": 16.29
+ },
+ {
+  "sr": 96000,
+  "spike_ms": 2.0,
+  "rise_samples": 57.6,
+  "cut_4k": 19.1
+ }
+]
