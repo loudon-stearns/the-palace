@@ -64,9 +64,19 @@ What Haptic Handwheel's steward cycles taught the page, and the changes to the h
 ## From cycle 13 — 2026-11-29
 
 8. Score any cap change against the whole moving part, the motor's bell included, and across the bell's band: a heavy bell can hide a step the cap seemed to make. *(offered by the steward, cycle 13)*
-9. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · canon change owed *(proposed by the steward, cycle 13)*
+9. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · superseded by item 11 *(proposed by the steward, cycle 13)*
    Why: the sweep says the middle weight may be under what touch can notice if the bell is as heavy as its parts add up to; the two-weight test holds across the whole band.
    Path: `Projects/Haptic Handwheel.md`
    > The first caps are made in Loudon's shop, with no printer or lathe: hole-saw plugs trued on the motor itself. A 3 mm aluminium or 1/2" walnut plug matches the cap the simulation was tuned on. A maple plug with eight holes for steel pins plays light or heavy, so the lean toward a light cap whose weight the motor fakes can be tested against real weight in the same hand. Bare against all eight pins is the jump to try first: the motor's own bell may be heavy enough that a middle weight can't be told from its neighbours.
 
 - run · 2026-11-29 · cycle 13 · taught item 8, proposed item 9 for canon
+
+## From cycle 14 — 2026-11-29
+
+10. Read the source paper before you build on a number from a search summary: the 28 % touch threshold was really 13–22 %, depending on how hard the hand twists, and it reversed a cycle's worth of caution. *(offered by the steward, cycle 14)*
+11. **Proposed for canon** · 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." · canon change owed *(proposed by the steward, cycle 14)*
+    Why: the paper puts touch's threshold at 13–22 %, not the 28 % from summaries, so the middle weight is no longer doubtful when the hand twists firmly
+    Path: `Projects/Haptic Handwheel.md`
+    > The first caps are made in Loudon's shop, with no printer or lathe: hole-saw plugs trued on the motor itself. A 3 mm aluminium or 1/2" walnut plug matches the cap the simulation was tuned on. A maple plug with eight holes for steel pins plays light or heavy, so the lean toward a light cap whose weight the motor fakes can be tested against real weight in the same hand. Touch tells two twisted weights apart at about 13 % with a firm push and 22 % with a light one (Debats and colleagues, 2012), so all three weights should part if the hand twists hard, even if the motor's own bell is heavy. Bare against all eight pins is the jump to try first.
+
+- run · 2026-11-29 · cycle 14 · taught item 10, proposed item 11 for canon

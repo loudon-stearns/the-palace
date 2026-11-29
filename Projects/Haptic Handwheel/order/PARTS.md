@@ -69,6 +69,16 @@ press, a file and a clamp.
   98 mm plug (a 4″ saw) barely helps the middle step, so it isn't worth the
   saw. The middle weight is worth trying only once box day has measured the
   rotor and found it light.
+  **Softened on 2026-11-29, by reading the paper itself**
+  ([`cap_jnd.mjs`](cap_jnd.mjs), [`cap-jnd.png`](cap-jnd.png)). The 28 % was
+  cautious. Debats and colleagues (2012, PLoS ONE 7(9): e42941) find a twisted
+  inertia told apart at 22 % with a light push and 13 % with a firm one, beside
+  Knowles and Sheridan's 15 %. Against that band, the heavy-bell steps of 25 %
+  and 20 % sit right at the edge, not under it: twist firmly and all three
+  weights should part; twist lightly and the four-to-eight step may blur. So
+  still play bare against eight first, then try the middle, **and twist hard
+  when you compare** — a firm push is what sharpens the hand. Their hand swung
+  a rod about a fixed axis; fingers on a knob are near kin, not the same test.
 - **The inertia disc for the bench is the light cap itself.** Since 2026-11-07
   the bench measures a disc by hanging it from two threads and timing its
   twists (`firmware/bench/disc_inertia.py`), so the cut plug serves; nothing

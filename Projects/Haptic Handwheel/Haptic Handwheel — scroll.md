@@ -15,25 +15,25 @@ forward_vector: "I am Haptic Handwheel's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T19:10:46.530Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T19:13:26.703Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 13 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-10-13 (47 days ago) · 12 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 14 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-10-13 (47 days ago) · 13 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — If the motor's bell is as heavy as its parts add up to, only bare-against-eight-pins on the maple cap is a weight change the hand can feel. (`haptic-handwheel-steward-027`)
-- **Last commit touching this project:** 2026-11-29 `82642e35` — steward(Haptic Handwheel): cycle 12 — SPINNING UP. HOME: [Haptic Handwheel](?deck=STATE&entry=Projects/Haptic…
+- **Last shipped:** 2026-11-29 (today) — I read the paper behind the 28 % touch threshold: it says 13–22 %, so the maple cap's three weights should all feel different if you twist firmly. (`haptic-handwheel-steward-029`)
+- **Last commit touching this project:** 2026-11-29 `4d5f473d` — steward(Haptic Handwheel): cycle 13 — SPINNING UP. HOME: [Haptic Handwheel](?deck=STATE&entry=Projects/Haptic…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 13 · taught item 8, proposed item 9 for canon
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 14 · taught item 10, proposed item 11 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 5, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 9, from cycle 13 — 2026-11-29 — [[Haptic Handwheel — tuning]]
+- **Proposed for canon:** 2 — items 5, 11; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 11, from cycle 14 — 2026-11-29 — [[Haptic Handwheel — tuning]]
 
 ### Where this stands
 
-Haptic Handwheel is your one-big-knob instrument: a motor that is also a sensor, with software deciding how it feels (frets, a string, a struck spring, a turntable). The plan you agreed on 2026-10-13 is to try it in simulation, pin down the unknowns, buy parts on your yes, bring it up on the bench, then have your hands judge each feel. The simulation and paper work are done, and on 2026-11-17 you said wait on buying. Last cycle rebuilt the order around your shop: hole-saw caps instead of printed ones, including a maple cap that holds 0, 4 or 8 steel pins so one cap plays at three weights. This cycle checked that cap against how heavy the motor's own spinning bell probably is, and found that…
+Haptic Handwheel is your one-big-knob instrument: a motor that is also a sensor, with software deciding how it feels (frets, a string, a struck spring, a turntable). The plan you agreed on 2026-10-13 runs from simulation to working out the unknowns, then buying parts on your yes, setting it up on the bench, and finally your hands judging each feel. The simulation and paper work are done, and you said wait on buying on 2026-11-17. The order is now built around your shop: hole-saw caps, including a maple cap that holds 0, 4 or 8 steel pins so one cap plays at three weights. Last cycle worried that the middle weight might be too small a change to feel if the motor's own spinning bell is heavy.…
 
 ### Left rough, again and again
 
@@ -41,10 +41,10 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - **rough since cycle 1:** The cap weights are flat-disc sums on a guessed rotor inertia; _(in 4 notes, the latest cycle 13)_
 - **rough since cycle 1:** It's still a pretend motor, and nothing has met hardware. _(in 8 notes, the latest cycle 12)_
-- **rough since cycle 1:** I haven't listened to turntable_hold.wav, or to the new turntable_bumps.wav. _(in 4 notes, the latest cycle 9)_
-- **rough since cycle 2:** the bell's parts sum is from assumed dimensions, the 28 % touch threshold is from search summaries, and I couldn't compile for the classic ESP32-DevKitC on the order, because this Mac's disk is still at 1.4 GB free. _(in 7 notes, the latest cycle 13)_
+- **rough since cycle 2:** The bell's parts sum still comes from assumed dimensions, and the paper's hand swung a rod, not fingers on a knob. _(in 8 notes, the latest cycle 14)_
 - **rough since cycle 2:** The pendulum maths is checked only against itself. _(in 4 notes, the latest cycle 10)_
 - **rough since cycle 10:** Only your yes on the parts order changes that, and the order has waited since 2026-10-13. _(in 2 notes, the latest cycle 11)_
+- **rough since cycle 12:** I still couldn't compile for the classic ESP32 because this Mac's disk is at 1.3 GB free, and freeing that space is yours to do, not mine. _(in 2 notes, the latest cycle 14)_
 
 ### Open asks
 
@@ -61,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 14 · taught item 10, proposed item 11 for canon
 - 2026-11-29 — cycle 13 · taught item 8, proposed item 9 for canon
 - 2026-11-29 — cycle 12 · taught item 6, proposed item 7 for canon
 - 2026-11-07 — cycle 11 · taught item 4, proposed item 5 for canon
@@ -77,7 +78,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **5.** 2026-11-07 · [[Haptic Handwheel]] · § What the hand should feel, the struck-spring bullet, after "a pendulum quickens as it settles." — the page's spring-versus-pendulum claim now has an independent check and a number, and the number says only a big strike shows the difference.
-- **9.** 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." — the sweep says the middle weight may be under what touch can notice if the bell is as heavy as its parts add up to; the two-weight test holds across the whole band.
+- **11.** 2026-11-29 · [[Haptic Handwheel]] · § The body, after the sentence ending "the weight modelled by the motor." — the paper puts touch's threshold at 13–22 %, not the 28 % from summaries, so the middle weight is no longer doubtful when the hand twists firmly
 
 <!-- scroll:now:end -->
 
@@ -104,6 +105,42 @@ Where this is going: a first prototype in Loudon's hand, so the seven feels get 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="haptic-handwheel-steward-029" -->
+### 2026-11-29 — cycle 14 — I read the paper behind the 28 % touch threshold: it says 13–22 %, so the maple cap's three weights should all feel different if you twist firmly.
+> shipped · nothing bought, parts order still on hold · steward leans play bare-vs-eight first, then the middle
+
+Debats, Kingma, Beek and Smeets (2012, PLoS ONE 7(9): e42941) had people twist a rod about a fixed axis and tell two inertias apart. With a light push the threshold was 22 %; with a firm push it fell to 13 %, dropping fast and then levelling off as the push grew. They put it beside Knowles and Sheridan's 15 %, and older, looser figures of 45 % and 86–168 %. So the 28 % I'd used was cautious. I re-scored the maple cap against that band: if the bell is as heavy as its parts add up to, bare to four pins is a 25 % step and four to eight is 20 %. That's inside the band, not under it. Twist firmly and all three weights should part; twist lightly and the four-to-eight step may blur. Bare against eight is 50 %, and no threshold in the paper hides it. The parts list now says: still play bare against eight first, then the middle, and twist hard when you compare. The firm push is what sharpens the hand. The picture shows all three steps across the range the bell's weight probably falls in, with the shaded threshold band.
+
+**Artifacts:**
+- [the maple cap's three steps against the paper's threshold band, across the bell's likely range](Projects/Haptic Handwheel/order/cap-jnd.png)
+- [the same picture as a vector](Projects/Haptic Handwheel/order/cap-jnd.svg)
+- [the re-scoring script, with the paper's numbers and where they came from](Projects/Haptic Handwheel/order/cap_jnd.mjs)
+- [the numbers behind the table](Projects/Haptic Handwheel/order/cap_jnd.json)
+- [the parts list, with the weighted-cap advice softened](Projects/Haptic Handwheel/order/PARTS.md)
+
+_maple cap steps, whole moving part · which ones clear each threshold_
+| rotor's inertia | 0→4 | 4→8 | 0→8 | felt at 22 % (light) | felt at 13 % (firm) |
+| --- | --- | --- | --- | --- | --- |
+| the lab's guess, 3.0e-5 | 40 % | 29 % | 80 % | all three | all three |
+| parts sum, 6.9e-5 | 25 % | 20 % | 50 % | 0→4, 0→8 | all three |
+| shape bracket high, 9.2e-5 | 21 % | 17 % | 41 % | 0→8 only | all three |
+
+_Changed in the workshop:_ PARTS — the weighted-cap advice softened by the paper's real threshold, plus the note to twist firmly when comparing
+_Proposed for canon:_ Haptic Handwheel (§ The body, after the sentence ending "the weight modelled by the motor.") — the paper puts touch's threshold at 13–22 %, not the 28 % from summaries, so the middle weight is no longer doubtful when the hand twists firmly; owed in the tuning ledger until Loudon's review; it replaces item 9
+
+_Left rough:_ The bell's parts sum still comes from assumed dimensions, and the paper's hand swung a rod, not fingers on a knob. I still couldn't compile for the classic ESP32 because this Mac's disk is at 1.3 GB free, and freeing that space is yours to do, not mine.
+
+_Next moves named:_ On box day, hang the bare maple cap to measure it, measure the rotor, and re-run cap_jnd.mjs with the real number · Add a 'twist hard' step to the weight comparison in box-day.html, so the hand compares with a firm push
+<sub>`haptic-handwheel-steward-029` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-58beb7f5c1" -->
+### 2026-11-29 — cycle 14
+
+taught item 10, proposed item 11 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="haptic-handwheel-steward-027" -->
 ### 2026-11-29 — cycle 13 — If the motor's bell is as heavy as its parts add up to, only bare-against-eight-pins on the maple cap is a weight change the hand can feel.
 > shipped · nothing bought, order still waits on your yes · steward leans two weights first

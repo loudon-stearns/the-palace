@@ -1,0 +1,114 @@
+{
+ "source": "Debats et al. 2012 PLoS ONE 7(9) e42941, read from the article page 2026-11-29: 22 % low force, 13 % high force (84 %-correct); Knowles & Sheridan 15 % as cited there",
+ "caveat": "a rod rotated by the arm, not a knob turned by the fingers; rotor J bracketed, not measured; flat discs + point-mass pins",
+ "lines": [
+  {
+   "id": "firm",
+   "pct": 13,
+   "name": "a firm twist (Debats 2012)"
+  },
+  {
+   "id": "ks",
+   "pct": 15,
+   "name": "Knowles & Sheridan"
+  },
+  {
+   "id": "light",
+   "pct": 22,
+   "name": "a light twist (Debats 2012)"
+  },
+  {
+   "id": "old",
+   "pct": 28,
+   "name": "the old line, from summaries"
+  }
+ ],
+ "rows": [
+  {
+   "rotor": "the lab's guess",
+   "Jrotor": 0.00003,
+   "steps": {
+    "0→4": 40,
+    "4→8": 29,
+    "0→8": 80
+   },
+   "felt": {
+    "firm": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "ks": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "light": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "old": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ]
+   }
+  },
+  {
+   "rotor": "parts sum",
+   "Jrotor": 0.000069,
+   "steps": {
+    "0→4": 25,
+    "4→8": 20,
+    "0→8": 50
+   },
+   "felt": {
+    "firm": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "ks": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "light": [
+     "0→4",
+     "0→8"
+    ],
+    "old": [
+     "0→8"
+    ]
+   }
+  },
+  {
+   "rotor": "shape bracket, high",
+   "Jrotor": 0.0000923,
+   "steps": {
+    "0→4": 21,
+    "4→8": 17,
+    "0→8": 41
+   },
+   "felt": {
+    "firm": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "ks": [
+     "0→4",
+     "4→8",
+     "0→8"
+    ],
+    "light": [
+     "0→8"
+    ],
+    "old": [
+     "0→8"
+    ]
+   }
+  }
+ ]
+}
