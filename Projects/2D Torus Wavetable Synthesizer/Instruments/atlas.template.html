@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" class="skin-graphite">
+<head>
+<meta charset="utf-8">
+<title>The Atlas · Torus Ensemble · 2D Torus Wavetable Synthesizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --serif: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --bg: #0a0a0f; --bg-elev-1: #12121a; --bg-elev-2: #1a1a28; --border: #4a4a5e;
+    --border-soft: rgba(255,255,255,0.06);
+    --fg-1: #e8e8f0; --fg-2: #c8c8d8; --fg-3: #8a8aa0; --fg-4: #4a4a5a;
+    --accent: #e8b84a; --accent-dim: #7a6030; --accent-soft: rgba(232,184,74,0.10);
+    --info: #4a8fff; --success: #00ff66; --warn: #ff9b4a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg-1); font-family: var(--sans); }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 36px; margin: 6px 0 8px; line-height: 1.15; }
+  p.lead { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--fg-2); max-width: 800px; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  section.panel { background: var(--bg-elev-1); border: 1px solid var(--border-soft); border-radius: 6px; padding: 14px 16px 16px; }
+  section.panel h2 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); margin: 0 0 10px; font-weight: 500; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--fg-3); display: flex; gap: 8px; align-items: center; }
+  input[type=range] { accent-color: var(--accent); width: 120px; }
+  select, button { font-family: var(--mono); font-size: 12px; background: var(--bg-elev-2); color: var(--fg-1); border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; }
+  button { cursor: pointer; transition: border-color .15s cubic-bezier(.4,0,.2,1); }
+  button:hover { border-color: rgba(232,184,74,0.55); }
+  button.on, button.primary { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 14px rgba(232,184,74,0.25); }
+  button.held { border-color: var(--warn); color: var(--warn); }
+  .pads { display: grid; grid-template-columns: 34px repeat(5, 1fr); gap: 6px; margin-top: 12px; user-select: none; touch-action: none; }
+  .pads .ax { font-family: var(--mono); font-size: 11px; color: var(--fg-4); display: flex; align-items: center; justify-content: center; }
+  .pad { height: 64px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-elev-2); font-family: var(--mono); color: var(--fg-2);
+         display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: background .06s, box-shadow .12s; }
+  .pad .r { font-size: 15px; color: var(--fg-1); }
+  .pad .n { font-size: 10px; color: var(--fg-3); margin-top: 3px; }
+  .pad .k { font-size: 9px; color: var(--fg-4); }
+  .pad.same { background: transparent; border-style: dashed; border-color: var(--fg-4); cursor: default; }
+  .pad.same .r { color: var(--fg-4); font-size: 12px; }
+  .pad.cur { border-color: var(--accent); box-shadow: 0 0 16px rgba(232,184,74,0.35); }
+  .pad.flash { background: var(--accent-dim); }
+  .pad.incyc { outline: 1px dotted var(--info); outline-offset: 2px; }
+  .hits { display: flex; gap: 3px; margin-top: 8px; }
+  .hits div { flex: 1; height: 26px; border: 1px solid var(--border); border-radius: 3px; background: var(--bg-elev-2); cursor: pointer; font-family: var(--mono); font-size: 9px; color: var(--fg-4); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
+  .hits div.on { background: var(--accent-dim); border-color: var(--accent); color: var(--fg-1); }
+  .hits div.now { box-shadow: 0 0 0 2px var(--success) inset; }
+  .cycle { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; min-height: 26px; }
+  .cycle span { font-family: var(--mono); font-size: 11px; padding: 4px 7px; border-radius: 3px; border: 1px solid var(--info); color: var(--fg-2); }
+  .cycle span.now { background: rgba(74,143,255,0.25); color: var(--fg-1); }
+  .readout { font-family: var(--mono); font-size: 13px; line-height: 1.8; color: var(--fg-2); }
+  .readout b { color: var(--fg-1); font-weight: 500; }
+  .lock { color: var(--success); } .slip { color: var(--warn); } .free { color: var(--fg-3); }
+  .eq { font-family: var(--mono); font-size: 13px; color: var(--fg-1); margin: 10px 0 2px; }
+  .eqw { font-family: var(--mono); font-size: 12px; color: var(--fg-3); margin: 0 0 8px; }
+  .prose { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--fg-2); }
+  .prose p { margin: 0 0 10px; }
+  footer { margin-top: 26px; font-family: var(--mono); font-size: 12px; color: var(--fg-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .wordmark { letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">2D Torus Wavetable Synthesizer · the Torus Ensemble · instrument 2 of 5</div>
+  <h1>The Atlas</h1>
+  <p class="lead">Every pad is a lock, a:b, laid out on the lattice it comes from. Hit one and the voice jumps there, flickering through the locks in between. In <b>same note</b> the pitch holds and every pad is a new face; in <b>its own scale</b> the base holds and every pad is a new note, a scale the surface makes for itself. The step sequencer runs a cycle of locks against a bar of eighths, so the colours never line up with the beat.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>play</h2>
+      <div class="row">
+        <button id="power" class="primary">▸ start sound</button>
+        <label>surface <select id="surface"></select></label>
+        <span class="eyebrow" id="midi">midi: —</span>
+      </div>
+      <div class="row">
+        <button id="mFace" class="on">same note, new face</button>
+        <button id="mScale">its own scale</button>
+      </div>
+      <div class="row">
+        <label>note <button id="nDn">−</button><b id="noteV" style="min-width:42px;text-align:center;color:var(--fg-1)">A4</b><button id="nUp">+</button></label>
+        <button id="hold">hold the voice (space)</button>
+      </div>
+      <div class="pads" id="pads"></div>
+      <div class="eyebrow" style="margin-top:8px">rows a · columns b · keys 1–5 / q–t / a–g / z–b / 6–0 · ` the pole · [ ] note · space hold</div>
+    </section>
+
+    <section class="panel">
+      <h2>the click</h2>
+      <div class="row">
+        <label>grip <input id="grip" type="range" min="0" max="20" step="0.1" value="6"><span id="gripV">6.0</span> Hz</label>
+        <label>dip <input id="dip" type="range" min="0" max="1" step="0.01" value="0.5"><span id="dipV">0.50</span></label>
+      </div>
+      <div class="row">
+        <label>flicker <input id="sweep" type="range" min="0" max="0.6" step="0.005" value="0"><span id="sweepV">15</span> ms</label>
+        <label>decay <input id="decay" type="range" min="0" max="2" step="0.01" value="0"><span id="decayV">hold</span></label>
+      </div>
+      <div class="row">
+        <label>tear <input id="tear" type="range" min="0" max="1" step="0.01" value="0"></label>
+        <label>dead-line voice <input id="het" type="range" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <div class="row">
+        <label>longitude <input id="lon" type="range" min="0" max="1" step="0.005" value="0.25"></label>
+        <label>level <input id="level" type="range" min="0" max="1" step="0.01" value="0.4"></label>
+      </div>
+      <h2 style="margin-top:16px">the sequencer · two loops</h2>
+      <div class="row">
+        <button id="seqOn">▸ run</button>
+        <label>feel <select id="feel"><option value="jembe">12/8 · stretched eighths</option><option value="aksak">7/8 · 2+2+3</option><option value="straight">8/8 · straight</option></select></label>
+        <label>tempo <input id="bpm" type="range" min="40" max="140" step="1" value="80"><span id="bpmV">80</span></label>
+      </div>
+      <div class="hits" id="hits"></div>
+      <div class="row">
+        <button id="rec">● record the cycle</button>
+        <button id="clr">clear</button>
+        <button id="trick">the trickster's five</button>
+        <span class="eyebrow" id="cycLen"></span>
+      </div>
+      <div class="cycle" id="cycle"></div>
+    </section>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+    <section class="panel">
+      <h2>what the voice is doing</h2>
+      <div class="readout" id="readout">press start sound, then hit a pad</div>
+      <div class="prose" style="margin-top:14px">
+        <p>The bar and the cycle are two loops turning at once. With five locks in the cycle and five hits in a twelve-eighth bar they meet every bar; give the cycle four or six and the same lock lands on a different beat each time round, and the pattern only comes home after the two lengths' least common multiple. It is the torus again, one level up: a rhythm read along two axes.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>the pads · symbols and words</h2>
+      <div class="eq">h = (a − b) / (a + b)</div>
+      <div class="eqw">(height on the sphere) = (a − b) ÷ (a + b)</div>
+      <div class="eq">same note:  base = note · (a + b) / (2 · k*)</div>
+      <div class="eqw">(base) = (the note held) × (a + b) ÷ (2 × heard partial on this lock)</div>
+      <div class="eq">its own scale:  pitch = k* · 2 · base / (a + b)</div>
+      <div class="eqw">(the pad's pitch) = (heard partial) × 2 × (base) ÷ (a + b)</div>
+      <div class="eq">gain(t) = 1 − dip · (dip shape over 4 ms down, 20 ms up)</div>
+      <div class="eqw">(level at a click) = 1 − (dip depth) × (a short notch)</div>
+      <div class="prose">
+        <p>k* is the Singer's solve: the lowest harmonic of the locked period that carries at least 30% of the loudest one, read from the surface's own coefficients. On the Stiff String the étude measured it as b on every lock, and the scale that makes is the Farey scale its stair climbed. Every other surface makes a scale of its own.</p>
+        <p>The dashed cells are not new locks: 2:4 is 1:2 again. The lattice keeps them so the grid stays a grid.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer><span>instrument 2 of 5 · engine shared with <span style="color:var(--fg-2)">Hopf/hopf-control-surface.html</span>, pitch solve shared with the Singer · renders offline through the same code</span><span class="wordmark">Loud’n Live</span></footer>
+</main>
+
+<script id="engine">/*ENGINE*/</script>
+<script id="singer">/*SINGER*/</script>
+
+<script id="atlas">
+// =====================================================================
+// The Atlas — a lock grid on the Hopf torus engine. Pure control logic,
+// no DOM: the browser plays it, and node (render_atlas_demo.mjs) runs
+// this exact script offline.
+//
+// What it adds, read out of the étude's `click` helper and its two
+// clicked voices (the trickster and the stair):
+//   1. a pad per lock a:b (a, b <= 5, coprime) plus the pole 0:1;
+//   2. two modes: same note (the base is re-solved per lock with the
+//      Singer's heard-partial table) or its own scale (the base holds,
+//      so each lock sounds its heard partial of the locked period);
+//   3. the click: a gain notch, and a height sweep (the engine's own
+//      ~15 ms, or longer) that flickers through the locks in between;
+//   4. two loops: a bar of eighths with a feel, and a cycle of locks
+//      that advances one per hit, at its own length.
+// =====================================================================
+var ATLAS = (function () {
+  var TWO_PI = 2 * Math.PI;
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  var PADS = [[0, 1]];
+  for (var a = 1; a <= 5; a++) for (var b = 1; b <= 5; b++) if (gcd(a, b) === 1) PADS.push([a, b]);
+  var GAP = {};
+  PADS.forEach(function (L) { var h = (L[0] - L[1]) / (L[0] + L[1]), g = 2;
+    for (var a = 1; a <= 5; a++) for (var b = 1; b <= 5; b++) { var d = Math.abs((a - b) / (a + b) - h); if (d > 1e-9 && d < g) g = d; }
+    GAP[L.join(':')] = g; });
+
+  // Feels, as eighth positions within a bar (in short-eighth units) and the bar's length.
+  // jembe and aksak are the étude's: stretched eighths 0, 0.31, 0.645 of a beat; 2+2+3
+  // with the long beat 1.4 short beats.
+  var FEELS = {
+    jembe: (function () { var p = [], M = [0, 0.31, 0.645]; for (var g = 0; g < 4; g++) for (var i = 0; i < 3; i++) p.push(3 * (g + M[i])); return { pos: p, len: 12 }; })(),
+    aksak: { pos: [0, 1, 2, 3, 4, 4 + 2.8 / 3, 4 + 5.6 / 3], len: 6.8 },
+    straight: { pos: [0, 1, 2, 3, 4, 5, 6, 7], len: 8 }
+  };
+  var DEFAULT_HITS = { jembe: [1, 3, 6, 8, 10], aksak: [0, 2, 4, 5], straight: [0, 2, 3, 5, 6] };
+  var TRICK = [[1, 3], [3, 5], [5, 2], [3, 4], [4, 1]];   // the trickster's five-lock cycle
+
+  function Atlas(eng) {
+    this.eng = eng; this.sr = eng.sr;
+    this.p = { mode: 'face', note: 69, grip: 6, dip: 0.5, sweep: 0, decay: 0, tear: 0, het: 0, lon: 0.25, level: 0.4, bpm: 80, feel: 'jembe' };
+    this.pad = [1, 1]; this.hFrom = 0; this.hNow = 0; this.hT0 = -1; this.dipT = -1; this.hitT = -1; this.vel = 1;
+    this.amp = 0; this.gate = false; this.t = 0; this.regs = null; this.k = 1; this.base = 220; this.heard = 440;
+    this.seq = { on: false, t0: 0, last: -1, hits: DEFAULT_HITS.jembe.slice(), cycle: TRICK.map(function (x) { return x.slice(); }), ci: 0, step: -1 };
+    this.onHit = null;
+  }
+  Atlas.PADS = PADS; Atlas.FEELS = FEELS; Atlas.DEFAULT_HITS = DEFAULT_HITS; Atlas.TRICK = TRICK;
+  Atlas.prototype.setSurface = function (W) {
+    this.eng.W = W; var E = SINGER.coeffEnergy(W); this.regs = {};
+    for (var i = 0; i < PADS.length; i++) this.regs[PADS[i].join(':')] = SINGER.register(E, PADS[i][0], PADS[i][1]);
+  };
+  Atlas.prototype.kOf = function (a, b) { var r = this.regs && this.regs[a + ':' + b]; return r ? r.k : 1; };
+  // what a pad would sound, for labels: same note -> the note; its own scale -> k*·2·base/(a+b)
+  Atlas.prototype.padHz = function (a, b) {
+    var hz = 440 * Math.pow(2, (this.p.note - 69) / 12);
+    return this.p.mode === 'face' ? hz : this.kOf(a, b) * 2 * hz / (a + b);
+  };
+  Atlas.prototype.hit = function (a, b, vel) {
+    this.hFrom = this.hNow; this.pad = [a, b]; this.hT0 = this.t; this.dipT = this.t;
+    this.vel = vel === undefined ? 1 : vel;
+    if (this.p.decay > 0) { this.hitT = this.t; if (!this.gate) this.amp = 0; }
+    if (this.onHit) this.onHit(a, b);
+  };
+  Atlas.prototype.setHold = function (on) { this.gate = !!on; };
+  Atlas.prototype.setNote = function (m) { this.p.note = m; };
+  Atlas.prototype.setSeq = function (on) {
+    var s = this.seq; s.on = !!on; s.t0 = this.t; s.last = -1; s.ci = 0; s.step = -1;
+  };
+  Atlas.prototype._clock = function () {
+    var s = this.seq; if (!s.on) return;
+    var F = FEELS[this.p.feel], unit = 30 / this.p.bpm, barDur = F.len * unit;   // an eighth = half a beat
+    var ts = this.t - s.t0, bar = Math.floor(ts / barDur), w = ts - bar * barDur;
+    for (var e = 0; e < F.pos.length; e++) {
+      var id = bar * 64 + e;
+      if (F.pos[e] * unit <= w && id > s.last) {
+        s.last = id; s.step = e;
+        if (s.hits.indexOf(e) >= 0 && s.cycle.length) { var L = s.cycle[s.ci % s.cycle.length]; s.ci++; this.hit(L[0], L[1], e === s.hits[0] ? 1 : 0.8); }
+      }
+    }
+  };
+  Atlas.prototype._control = function (dt) {
+    var p = this.p, e = this.eng, a = this.pad[0], b = this.pad[1], s = a + b;
+    this._clock();
+    var hT = (a - b) / s, sw = Math.max(p.sweep, 0), since = this.t - this.hT0;
+    this.hNow = (sw > 0 && this.hT0 >= 0 && since < sw) ? this.hFrom + (hT - this.hFrom) * since / sw : hT;
+    this.k = this.kOf(a, b);
+    var hz = 440 * Math.pow(2, (p.note - 69) / 12);
+    var base = p.mode === 'face' ? hz * s / (2 * this.k) : hz;
+    this.base = base; this.heard = this.k * 2 * base / s;
+    var gap = GAP[a + ':' + b] || 1;
+    var K = a === 0 ? 0 : Math.min(p.grip, 0.4 * gap * base);
+    // the notch: down over 4 ms, back over 20 ms
+    var g = 1, d = this.t - this.dipT;
+    if (this.dipT >= 0 && d < 0.024) g = 1 - p.dip * (d < 0.004 ? d / 0.004 : 1 - (d - 0.004) / 0.02);
+    // envelope: decay > 0 is a pluck per hit (3 ms attack); decay 0 follows the hold
+    if (p.decay > 0 && this.hitT >= 0) {
+      var u = this.t - this.hitT, pl = this.vel * (u < 0.003 ? u / 0.003 : Math.exp(-(u - 0.003) / p.decay));
+      this.amp = Math.max(pl, this.gate ? this.amp + (1 - this.amp) * (1 - Math.exp(-dt / 0.012)) : 0);
+    } else {
+      var target = this.gate ? this.vel : 0, tau = this.gate ? 0.012 : 0.05;
+      this.amp += (target - this.amp) * (1 - Math.exp(-dt / tau));
+    }
+    e.t.base = base; e.t.h = this.hNow; e.t.K = K; e.t.lon = p.lon; e.t.het = p.het; e.t.stir = p.tear;
+    e.t.gain = p.level * this.amp * g;
+  };
+  Atlas.prototype.process = function (out, n) {
+    var C = 32;
+    for (var i = 0; i < n; i += C) {
+      var m = Math.min(C, n - i); this._control(m / this.sr);
+      this.eng.process(out.subarray(i, i + m), m); this.t += m / this.sr;
+    }
+  };
+  Atlas.prototype.status = function () {
+    var st = this.eng.status();
+    return { pad: this.pad.join(':'), k: this.k, base: this.base, heard: this.heard, engLock: st.a + ':' + st.b,
+             locked: st.locked, beat: st.beat, gate: this.gate, step: this.seq.step, ci: this.seq.ci };
+  };
+  return { Atlas: Atlas, PADS: PADS, FEELS: FEELS };
+})();
+if (typeof module !== 'undefined') module.exports = ATLAS;
+</script>
+
+<script>
+(function () {
+  var ctx = null, node = null, eng = new HTE.Engine(48000), at = new ATLAS.Atlas(eng);
+  var sel = document.getElementById('surface');
+  Object.keys(HTE.SURFACES).forEach(function (k) { var o = document.createElement('option'); o.textContent = k; sel.appendChild(o); });
+  sel.value = '16 · Kuramoto Bloom';
+  function noteName(m) { return ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+  function nameHz(hz) { var m = Math.round(69 + 12 * Math.log2(hz / 440)), c = Math.round(100 * (69 + 12 * Math.log2(hz / 440) - m)); return noteName(m) + (c ? (c > 0 ? ' +' : ' ') + c + '¢' : ''); }
+
+  // the pad grid: rows a = 1..5, columns b = 1..5, plus the pole
+  var padsEl = document.getElementById('pads'), padDiv = {};
+  var KEYROWS = ['12345', 'qwert', 'asdfg', 'zxcvb', '67890'], keyPad = { '`': [0, 1] };
+  function cell(html, cls) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; padsEl.appendChild(d); return d; }
+  cell('', 'ax');
+  for (var b = 1; b <= 5; b++) cell('b ' + b, 'ax');
+  function gcd(x, y) { return y ? gcd(y, x % y) : x; }
+  for (var a = 1; a <= 5; a++) {
+    cell('a ' + a, 'ax');
+    for (b = 1; b <= 5; b++) {
+      var g = gcd(a, b);
+      if (g > 1) { cell('<span class="r">' + a + ':' + b + '</span><span class="k">= ' + a / g + ':' + b / g + '</span>', 'pad same'); continue; }
+      (function (a, b) {
+        var d = cell('', 'pad'); padDiv[a + ':' + b] = d; keyPad[KEYROWS[a - 1][b - 1]] = [a, b];
+        d.onpointerdown = function (ev) { ev.preventDefault(); padHit(a, b); };
+      })(a, b);
+    }
+  }
+  cell('', 'ax');
+  (function () { var d = cell('', 'pad'); d.style.gridColumn = 'span 5'; d.style.height = '40px'; padDiv['0:1'] = d;
+    d.onpointerdown = function (ev) { ev.preventDefault(); padHit(0, 1); }; })();
+
+  function drawPads() {
+    ATLAS.PADS.forEach(function (L) { var key = L.join(':'), d = padDiv[key]; if (!d) return;
+      var hz = at.padHz(L[0], L[1]);
+      d.innerHTML = '<span class="r">' + (L[0] ? key : 'the pole · 0:1 · plain 1D wavetable') + '</span>' +
+        '<span class="n">' + (at.p.mode === 'face' ? 'k* ' + at.kOf(L[0], L[1]) : nameHz(hz)) + '</span>';
+      d.classList.toggle('cur', key === at.pad.join(':'));
+      d.classList.toggle('incyc', at.seq.cycle.some(function (c) { return c.join(':') === key; }));
+    });
+    document.getElementById('noteV').textContent = noteName(at.p.note);
+  }
+  function drawCycle() {
+    var c = document.getElementById('cycle'); c.innerHTML = '';
+    at.seq.cycle.forEach(function (L, i) { var s = document.createElement('span'); s.textContent = L[0] ? L.join(':') : 'pole';
+      if (at.seq.on && (at.seq.ci - 1) % at.seq.cycle.length === i) s.className = 'now'; c.appendChild(s); });
+    var F = ATLAS.FEELS[at.p.feel], nh = at.seq.hits.length, nc = at.seq.cycle.length;
+    function lcm(x, y) { return x && y ? x * y / gcd(x, y) : 0; }
+    var meet = nh && nc ? lcm(nh, nc) / nh : 0;
+    document.getElementById('cycLen').textContent = nc + ' locks · ' + nh + ' hits a bar · home every ' + (meet || '—') + ' bar' + (meet === 1 ? '' : 's');
+    drawPads();
+  }
+  var hitsEl = document.getElementById('hits');
+  function drawHits() {
+    hitsEl.innerHTML = ''; var F = ATLAS.FEELS[at.p.feel];
+    F.pos.forEach(function (_, e) { var d = document.createElement('div'); d.textContent = e + 1;
+      if (at.seq.hits.indexOf(e) >= 0) d.className = 'on';
+      d.onclick = function () { var i = at.seq.hits.indexOf(e); if (i >= 0) at.seq.hits.splice(i, 1); else { at.seq.hits.push(e); at.seq.hits.sort(function (p, q) { return p - q; }); } drawHits(); drawCycle(); };
+      hitsEl.appendChild(d); });
+  }
+
+  var recOn = false, recFresh = false;
+  function padHit(a, b) {
+    start(); if (!at.gate && at.p.decay === 0) setHold(true, true);
+    if (recOn) { if (recFresh) { at.seq.cycle = []; recFresh = false; } at.seq.cycle.push([a, b]); drawCycle(); }
+    at.hit(a, b);
+  }
+  at.onHit = function (a, b) { var d = padDiv[a + ':' + b]; if (!d) return; d.classList.add('flash'); setTimeout(function () { d.classList.remove('flash'); }, 90); };
+
+  function loadSurface(name) { at.setSurface(HTE.makeSurface(name)); drawPads(); }
+  loadSurface(sel.value); sel.onchange = function () { loadSurface(sel.value); };
+
+  function setMode(m) { at.p.mode = m; document.getElementById('mFace').classList.toggle('on', m === 'face'); document.getElementById('mScale').classList.toggle('on', m === 'scale'); drawPads(); }
+  document.getElementById('mFace').onclick = function () { setMode('face'); };
+  document.getElementById('mScale').onclick = function () { setMode('scale'); };
+  function bump(d) { at.setNote(Math.max(24, Math.min(96, at.p.note + d))); drawPads(); }
+  document.getElementById('nDn').onclick = function () { bump(-1); };
+  document.getElementById('nUp').onclick = function () { bump(1); };
+
+  var holdBtn = document.getElementById('hold'), stickyHold = false;
+  function setHold(on, sticky) { at.setHold(on); stickyHold = on && !!sticky; holdBtn.classList.toggle('held', on); holdBtn.textContent = on ? '■ voice held (space to release)' : 'hold the voice (space)'; }
+  holdBtn.onclick = function () { start(); setHold(!at.gate, true); };
+
+  var fmt = { grip: function (v) { return (+v).toFixed(1); }, dip: function (v) { return (+v).toFixed(2); },
+    sweep: function (v) { return v > 0 ? Math.round(v * 1000) : 15; }, decay: function (v) { return +v > 0 ? Math.round(v * 1000) + ' ms' : 'hold'; },
+    bpm: function (v) { return v; } };
+  ['grip', 'dip', 'sweep', 'decay', 'tear', 'het', 'lon', 'level', 'bpm'].forEach(function (id) {
+    var el = document.getElementById(id);
+    var f = function () { at.p[id] = +el.value; var lab = document.getElementById(id + 'V'); if (lab) lab.textContent = fmt[id](el.value); };
+    el.oninput = f; f();
+  });
+  var feel = document.getElementById('feel');
+  feel.onchange = function () { at.p.feel = feel.value; at.seq.hits = ATLAS.Atlas.DEFAULT_HITS[feel.value].slice(); drawHits(); drawCycle(); };
+
+  var seqBtn = document.getElementById('seqOn');
+  seqBtn.onclick = function () { start(); var on = !at.seq.on; if (on && !at.gate && at.p.decay === 0) setHold(true, true); at.setSeq(on); seqBtn.classList.toggle('on', on); seqBtn.textContent = on ? '■ stop' : '▸ run'; };
+  var recBtn = document.getElementById('rec');
+  recBtn.onclick = function () { recOn = !recOn; recFresh = recOn; recBtn.classList.toggle('held', recOn); recBtn.textContent = recOn ? '● recording: hit pads' : '● record the cycle'; };
+  document.getElementById('clr').onclick = function () { at.seq.cycle = []; drawCycle(); };
+  document.getElementById('trick').onclick = function () { at.seq.cycle = ATLAS.Atlas.TRICK.map(function (x) { return x.slice(); }); setMode('face'); feel.value = 'jembe'; feel.onchange(); };
+
+  function start() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var W = eng.W, old = at; eng = new HTE.Engine(ctx.sampleRate); eng.W = W;
+      at = new ATLAS.Atlas(eng); at.p = old.p; at.regs = old.regs; at.pad = old.pad; at.seq = old.seq; at.onHit = old.onHit;
+      node = ctx.createScriptProcessor(512, 0, 1);
+      node.onaudioprocess = function (e) { at.process(e.outputBuffer.getChannelData(0), e.outputBuffer.length); };
+      node.connect(ctx.destination);
+    }
+    ctx.resume(); document.getElementById('power').textContent = '■ sound on';
+  }
+  document.getElementById('power').onclick = start;
+
+  document.addEventListener('keydown', function (e) {
+    if (e.repeat || e.target.tagName === 'SELECT') return;
+    if (e.key === ' ') { e.preventDefault(); start(); setHold(!at.gate, true); return; }
+    if (e.key === '[') { bump(-1); return; } if (e.key === ']') { bump(1); return; }
+    var L = keyPad[e.key]; if (L) padHit(L[0], L[1]);
+  });
+
+  // Web MIDI: a note sets the note (and holds the voice while down); mod wheel = tear
+  if (navigator.requestMIDIAccess) {
+    navigator.requestMIDIAccess().then(function (acc) {
+      var n = 0, down = [];
+      acc.inputs.forEach(function (inp) { n++;
+        inp.onmidimessage = function (msg) { var d = msg.data, st = d[0] & 0xf0;
+          if (st === 0x90 && d[2] > 0) { start(); down.push(d[1]); at.setNote(d[1]); drawPads(); if (!stickyHold) at.setHold(true); }
+          else if (st === 0x80 || (st === 0x90 && d[2] === 0)) { down = down.filter(function (x) { return x !== d[1]; }); if (down.length) { at.setNote(down[down.length - 1]); drawPads(); } else if (!stickyHold) at.setHold(false); }
+          else if (st === 0xb0 && d[1] === 1) { at.p.tear = d[2] / 127; document.getElementById('tear').value = at.p.tear; }
+        }; });
+      document.getElementById('midi').textContent = 'midi: ' + (n ? n + ' input' + (n > 1 ? 's' : '') : 'none found');
+    }, function () { document.getElementById('midi').textContent = 'midi: not allowed here'; });
+  } else document.getElementById('midi').textContent = 'midi: not in this browser';
+
+  drawHits(); drawCycle();
+  var lastCi = -1;
+  setInterval(function () {
+    var s = at.status();
+    Array.prototype.forEach.call(hitsEl.children, function (d, i) { d.classList.toggle('now', at.seq.on && i === s.step); });
+    if (s.ci !== lastCi) { lastCi = s.ci; drawCycle(); } else drawPads();
+    if (!ctx) return;
+    var state = at.amp < 0.01 ? '<span class="free">silent</span>'
+      : s.pad === '0:1' ? '<span class="free">pole · plain 1D wavetable</span>'
+      : s.locked ? '<span class="lock">locked on ' + s.engLock + '</span>'
+      : '<span class="slip">in flight · passing ' + s.engLock + '</span>';
+    document.getElementById('readout').innerHTML =
+      'pad <b>' + (s.pad === '0:1' ? 'pole' : s.pad) + '</b> · heard partial <b>' + s.k + '</b> · pitch <b>' + s.heard.toFixed(1) + ' Hz</b> (' + nameHz(s.heard) + ')<br>' +
+      'base <b>' + s.base.toFixed(2) + ' Hz</b> · ' + state;
+  }, 60);
+})();
+</script>
+</body>
+</html>

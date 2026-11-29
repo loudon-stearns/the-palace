@@ -1,0 +1,29 @@
+{
+  "name": "Torus Singer",
+  "target": "TorusSinger",
+  "company": "Loudon Live",
+  "bundle_id": "com.LoudonLive.TorusSinger",
+  "manufacturer_code": "Loud",
+  "plugin_code": "Tors",
+  "kind": "instrument",
+  "version": "0.1.0",
+  "hostcheck": [
+    "lock=3:2",
+    "let_go=1",
+    "slip=12",
+    "surface=Membrane"
+  ],
+  "ui": {
+    "width": 1080,
+    "height": 680,
+    "min": [
+      1000,
+      620
+    ],
+    "max": [
+      1700,
+      1100
+    ],
+    "direction": "bench"
+  }
+}

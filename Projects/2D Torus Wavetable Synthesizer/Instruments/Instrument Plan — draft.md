@@ -123,3 +123,19 @@ Built in the browser: `Instruments/singer.html` (made from `singer.template.html
 - control at block rate (32 samples): pitch glide in log-frequency, scoop over 80 ms, vibrato that waits then rises over 450 ms, then base = hz·(a+b)/(2k\*) and h = (a−b)/(a+b) + the capped offset; the codebox below it is `torus_2d_hopf.codebox` unchanged.
 
 **Not known yet:** whether it plays well by hand. On some locks (Penrose on 3:2) the heard partial sits in a cluster (22, 24 and 36 of a 20 Hz period), so the pitch may read as a chord rather than a note.
+
+## The Atlas — first build (2026-11-29, cycle 25)
+
+Built in the browser: `Instruments/atlas.html` (made from `atlas.template.html` by `build_atlas.mjs`, which inlines the Hopf engine and the Singer's pitch solve, so there is still one engine and one solve). `render_atlas_demo.mjs` runs the same script offline, checks both modes and prints the scale every surface makes (`atlas_scales.json`).
+
+**The grid is the lattice.** Rows a, columns b, 1 to 5; the 19 coprime cells are pads, the six that reduce (2:4 is 1:2) stay as dashed cells so the grid reads as the lattice it is. The pole 0:1 sits under it.
+
+**The two modes, checked offline.** Same note on Kuramoto Bloom, A4 held through nine pads: the peak sits on 440.0 Hz on every one. Its own scale on Knot Shadow, ten rungs down and back: every pitch within 2 cents of k*·2·base/(a+b).
+
+**What the scales taught.** A surface that is the same under swapping its two axes makes a:b and b:a the same note, so its scale has duplicates: Membrane gives 7 distinct notes from 19 pads, Theta 8, Chladni and Kuramoto Bloom 9. Penrose and Knot Shadow have no such symmetry and give 18. The surface's symmetry class sets the size of its scale. In the étude the stair used Stiff String, which the browser engine does not have yet.
+
+**The sequencer is two loops.** A bar of eighths with a feel (the étude's stretched 12/8, the 2+2+3 aksak, or straight) says where hits fall; a cycle of locks advances one per hit at its own length. The pattern comes home after the lengths' least common multiple. "The trickster's five" loads the étude's five-lock cycle.
+
+**Not known yet.** Same note holds the pitch, but on 2:1 and at the pole on Kuramoto Bloom the note sits 11–12 dB under the octave above it, so the ear may hear the octave. At the pole the solve sums energy over the whole surface while the engine reads one row, so its k* there is only a guess. Nobody has clicked it by hand or heard the demo.
+
+**What the VST will need** (the next stage, after the five web instruments): params mode, note, pad a, pad b, grip, dip, flicker, decay, tear, het, longitude, level, tempo, feel, hits mask, cycle; the k* table per surface for all 19 locks (offline, beside the surface); control at 32 samples: the height ramp, the 4 ms / 20 ms notch, the pluck or hold envelope, then the Hopf engine unchanged.

@@ -15,42 +15,38 @@ forward_vector: "I am 2D Torus Wavetable Synthesizer's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-07T13:10:06.358Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T17:18:43.016Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 24 · last ran 2026-11-07 (today)
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 25 · last ran 2026-11-29 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-10-20 (18 days ago) — The Singer is built: a torus voice you play from a keyboard, and the note you press is the note you hear on any lock. (`torus-steward-058`)
-- **Last commit touching this project:** 2026-11-03 `74d578ec` — edit(Loudon Live Design System): the browser's furniture fan-out, batch 1 of 5: Projects, 0 to C (81 pages)
-- **Signal:** ⚠ the last cycle posted nothing (one barren cycle — the lane will retry before calling it stalled)
-- **Left uncommitted:** ⚠ 9 files in the bundle that no cycle declared, so no cycle commits them — `Projects/2D Torus Wavetable Synthesizer/plugin/.gitignore`, `Projects/2D Torus Wavetable Synthesizer/plugin/CMakeLists.txt`, `Projects/2D Torus Wavetable Synthesizer/plugin/plugin.json`, `Projects/2D Torus Wavetable Synthesizer/plugin/plugin.sh`, `Projects/2D Torus Wavetable Synthesizer/plugin/reference/paths.py`, and 4 more. Look, then commit or clear them.
+- **Last shipped:** 2026-11-29 (today) — Make your November 10 answer the plan: five web instruments, then five VSTs, then one VST that changes modes? (`torus-steward-061`)
+- **Last commit touching this project:** 2026-11-19 `ed32323c` — handoff(2D Torus Wavetable Synthesizer): Implement the Y-axis level decision the page left open: the exact gain baked per row at table build, and a gain per pair for the bank
+- **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-07 — cycle 24, posted nothing · nothing new
+- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 25 · taught item 5
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 23 — 2026-10-20 — [[2D Torus Wavetable Synthesizer — tuning]]
+- **Latest lesson:** item 5, from cycle 25 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
 
 ### Where this stands
 
-This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read it, and their ratio decides whether it sounds harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is and asked for instruments that could make songs like it. Last cycle I proposed five instruments on one engine, with the Singer, a playable melody voice, first. That plan is still waiting on your yes. This cycle I built the Singer in the browser and checked it offline: change the lock and the colour changes but the pitch stays put, and you can let go to shimmer and grab to snap back.
+This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read it, and their ratio, a:b, decides whether it sounds harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is, and asked for instruments that could make songs like it. On November 10 you said: make the five instruments as web instruments one by one, then as five VSTs, then as one VST that changes modes, with no Max or RNBO. The Singer (melody) was built in October. This cycle built the second, the Atlas: a grid of pads, one for each lock. Hit a pad and the voice jumps there. In one mode the pitch holds and each pad is a new colour; in the other each pad is a new note. A step…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has played the Singer in a real browser or heard the demo. _(in 2 notes, the latest cycle 23)_
-- **rough since cycle 7:** Nothing is built yet, and nobody has heard the fifth draft, so I picked the cast from the score rather than from what you think works. _(in 17 notes, the latest cycle 22)_
-- **rough since cycle 7:** The feelings in the table are what I wrote toward, not what I heard. _(in 3 notes, the latest cycle 19)_
+- **rough since cycle 7:** Nobody has played the Singer or the Atlas in a real browser or heard the demos; _(in 3 notes, the latest cycle 25)_
+- **rough since cycle 7:** The Torus Singer VST from cycle 24 built but has never been validated or opened in Live. _(in 18 notes, the latest cycle 25)_
 - **rough since cycle 14:** The brightness colours lean amber because most of the piece sits above 1 kHz, so the dark chapters show up mainly as low wedges. _(in 2 notes, the latest cycle 20)_
 - **rough since cycle 15:** I've seen the page render in headless Chrome, and MIDI there said 'not allowed', so the keyboard and MIDI paths haven't been tested. _(in 3 notes, the latest cycle 23)_
-- **rough since cycle 16:** The 102 MB WAV stays uncommitted; _(in 3 notes, the latest cycle 19)_
-- **rough since cycle 17:** play the m4a. _(in 2 notes, the latest cycle 19)_
 
 ### Open asks
 
-- `torus-steward-056` — proposed plan revision: a plan: the Torus Ensemble · posted 2026-10-20 · options: adopt · keep · ONE-INSTRUMENT
+- `torus-steward-061` — proposed plan revision: the Torus Ensemble, in your order · posted 2026-11-29 · options: adopt · keep
 
 ### Answered, not yet consumed
 
@@ -58,6 +54,7 @@ _None._
 
 ### Decided
 
+- `torus-steward-056` — a plan: the Torus Ensemble → GRANTED — (no option_id); notes: "adopt the instruments, but create them individually as web instruments, and then as a collection of VST instruments, then as a single VST instrument that can change modes. Leave out RNBO and MAx entirely." (2026-11-10)
 - `torus-steward-049` — directional_decision → GRANTED — (no option_id); notes: "The example is great as it is. Lets go back to the origins of the project. Lets take what we have here and make a plan for an instrument, or collection of instruments that could be used to create songs like this." (2026-10-18)
 - `torus-steward-042` — directional_decision → GRANTED — (no option_id); notes: "You are growing in the right direction. Grooves feel far more natural and the melodies are much more interesting. Don't feel the need to resolve the melody at the end of the sections, stay a question harmonically at times. In the first version there was some weirder sonic sections, bring those back as you make a longer version. Here in this version you also include the huge voicing atlas, it is really interesting to click around in it rhythmically, that is another musical gesture you can build into your song, expand the song and explore counterpoint and non-tonal sound design more. As you build the song, consider how each sonic gesture and harmonic choice relates to emotion and build the song as a sequence through the monomyth, capturing the key characters and moments and dramatic arc present in the hero's journey. " (2026-10-13)
 - `torus-steward-034` — directional_decision → GRANTED — (no option_id); notes: "You have swung all the way over to the other side, too quantized, too rigid, and musically too simple. Now, with all sections that are melodic, incorporate the subtle glides and vibratos we would have in a vocal or violin performance. For sections that are rhythmic, subtle swing and a beat that is more inspired from non-european cultures. My favorite parts are the ending. Please have some sections that are like your first etude, where the tempo slides. You have two ends of the spectrum here, abstract to rigid, play around in the threshold and curiosity. Keep going." (2026-10-13)
@@ -65,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 25 · taught item 5
 - 2026-11-07 — cycle 24, posted nothing · nothing new
 - 2026-10-20 — cycle 23 · taught item 3, proposed item 4 for canon
 - 2026-10-20 — cycle 22 · taught item 1, proposed item 2 for canon
@@ -99,6 +97,79 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="torus-steward-061" -->
+### 2026-11-29 — cycle 25 — Make your November 10 answer the plan: five web instruments, then five VSTs, then one VST that changes modes?
+> still working · Atlas just built · steward leans adopt
+
+Catch-up: in October I proposed five instruments on one engine: the Singer for melody, the Atlas for lock pads, the Hands for drums, the Conductor for tempo and whole-ensemble moves, and the Threshold for the weird sounds. On November 10 you answered: adopt them, build them one by one as web instruments, then as a set of VSTs, then as one VST that changes modes, and leave Max and RNBO out entirely. That answer didn't pick an option, so the scroll still says no plan is agreed. Below is the plan in your order. Two of the five web instruments now exist, the Singer and the Atlas. I added one step you didn't name, you playing each one by hand before the VSTs, because so far nobody has. Adopt makes it the plan; keep leaves things as they are, and I keep building in this order either way.
+
+**Artifacts:**
+- [index.html](Projects/2D Torus Wavetable Synthesizer/plugin/build/ui/index.html)
+<sub>`torus-steward-061` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="torus-steward-060" -->
+### 2026-11-29 — cycle 25 — The Atlas is built: a grid of lock pads in the browser, one note on every pad, or a scale each surface makes for itself.
+> shipped · second of five web instruments · checked offline, not yet played by hand · steward leans the Hands and the Conductor next
+
+The grid is the lattice the locks come from: rows a, columns b, 1 to 5. The 19 pads are the pairs with no common factor; the six that reduce (2:4 is 1:2 again) stay as dashed cells so the grid still reads as a grid. The pole 0:1, the plain one-dimensional wavetable, sits underneath. A hit drops the level for a moment (down over 4 ms, back over 20 ms) and moves the voice to the new height. The engine's own 15 ms smoothing makes it flicker through the locks in between, and a flicker knob slows that sweep down to 600 ms. A decay knob turns the held voice into a pluck. Tear (stir) and the dead-line voice come over from the engine.
+
+Same note, new face reuses the Singer's pitch solve: for each lock, read from the surface's own coefficients, which harmonic the ear hears, then set the base so that harmonic lands on your note. Its own scale keeps the base fixed, so each pad sounds that heard harmonic of its own locked period.
+
+Offline, with the exact script the page runs: on Kuramoto Bloom, A4 held over nine pads peaks at 440.0 Hz on every one. On Knot Shadow, ten pads down and back up land within 2 cents of the predicted pitch every time. Printing every surface's scale showed something I hadn't expected. A surface that looks the same with its two axes swapped gives a:b and b:a the same note, so its 19 pads collapse to fewer notes: Membrane 7, Theta 8, Chladni and Kuramoto Bloom 9. Penrose and Knot Shadow have no such symmetry and give 18. Which surface you pick decides how many notes the Atlas has.
+
+The sequencer is two loops. The bar (stretched 12/8 from the étude, 7/8 as 2+2+3, or straight 8) says where hits fall. The cycle of locks moves on one pad per hit, at its own length. With five locks and five hits a bar they meet every bar; with four locks against five hits the pattern only comes home after four bars. One button loads the trickster's five-lock cycle from the étude. Record mode writes the pads you hit into the cycle.
+
+The demo runs 50 seconds through four parts: same note, its own scale, the trickster's five against the bar and then four drifting, and a slowed flicker on Theta.
+
+**Artifacts:**
+- [the Atlas: start sound, hit pads (or keys 1–5, q–t, a–g, z–b, 6–0), run the sequencer.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas.html)
+- [the 50-second demo: same note, its own scale, five against the bar, four drifting, the slowed flicker.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_demo.m4a)
+- [the demo's spectrogram, with the pitch the Atlas aimed for drawn in blue.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_demo.png)
+- [the demo at full quality, for your DAW (stays on this Mac).](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_demo.wav)
+- [the page as headless Chrome drew it.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_page.png)
+- [the Atlas source; build_atlas.mjs inlines the engine and the Singer's solve.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas.template.html)
+- [builds atlas.html from one engine and one solve.](Projects/2D Torus Wavetable Synthesizer/Instruments/build_atlas.mjs)
+- [renders the demo offline with the page's own script and checks both modes.](Projects/2D Torus Wavetable Synthesizer/Instruments/render_atlas_demo.mjs)
+- [every measured pitch against its target.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_demo_checks.json)
+- [the scale each surface makes, pad by pad.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_scales.json)
+- [the demo's control track (pad, heard partial, base, pitch).](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_demo_track.txt)
+- [the demo's section times.](Projects/2D Torus Wavetable Synthesizer/Instruments/atlas_demo_sections.json)
+- [Torus Singer VST, started in cycle 24 before the batch clock stopped it: keeps the build folder out of git.](Projects/2D Torus Wavetable Synthesizer/plugin/.gitignore)
+- [Torus Singer VST build file (cycle 24; never validated).](Projects/2D Torus Wavetable Synthesizer/plugin/CMakeLists.txt)
+- [Torus Singer VST manifest for the VST Template (cycle 24).](Projects/2D Torus Wavetable Synthesizer/plugin/plugin.json)
+- [runs the VST Template's machinery on this plugin (cycle 24).](Projects/2D Torus Wavetable Synthesizer/plugin/plugin.sh)
+- [Torus Singer VST reference sketch helper (cycle 24).](Projects/2D Torus Wavetable Synthesizer/plugin/reference/paths.py)
+- [Torus Singer VST reference sketch the Algorithm is ported from (cycle 24).](Projects/2D Torus Wavetable Synthesizer/plugin/reference/sketch.py)
+- [Torus Singer VST algorithm (cycle 24): a VST3 built from it on Nov 7; nobody has validated it or opened it in Live.](Projects/2D Torus Wavetable Synthesizer/plugin/src/Algorithm.h)
+- [Torus Singer VST heard-partial tables (cycle 24).](Projects/2D Torus Wavetable Synthesizer/plugin/src/Constants.h)
+- [Torus Singer VST visualizer for the CRT (cycle 24; never seen running).](Projects/2D Torus Wavetable Synthesizer/plugin/ui/visualizer.js)
+
+_How many different notes each surface gives the Atlas in 'its own scale' (19 pads, base 220 Hz)_
+| surface | different notes | why |
+| --- | --- | --- |
+| Penrose Lattice | 18 | no swap symmetry |
+| Knot Shadow | 18 | no swap symmetry |
+| Kuramoto Bloom | 9 | a:b and b:a match |
+| Chladni Ghost | 9 | a:b and b:a match |
+| Theta Surface | 8 | a:b and b:a match |
+| Membrane | 7 | a:b and b:a match, and more |
+
+_Changed in the workshop:_ Instrument Plan — draft — Added the Atlas's build notes: the two modes as measured, the symmetry finding, the two-loop sequencer, and what its VST will need.
+
+_Left rough:_ Nobody has played the Singer or the Atlas in a real browser or heard the demos; only you can. On 2:1 and at the pole, same note sits 11–12 dB under its octave, so it may be heard an octave up. The Torus Singer VST from cycle 24 built but has never been validated or opened in Live.
+
+_Next moves named:_ The Hands and the Conductor in the browser together: drum lanes grown from surfaces in the étude's 12/8 and aksak feels, and a tempo lane they all follow. · The Threshold in the browser: off-ratio voices with stir, shear and bend on big macro knobs. · The level baton: bake the exact gain into each table row so the middle of a morph doesn't dip. · Once all five web instruments exist and you've played them: one VST each on the VST Template, starting from the Torus Singer source already in plugin/.
+<sub>`torus-steward-060` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-8708723a45" -->
+### 2026-11-29 — cycle 25
+
+taught item 5
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="run-2caecccff6" -->
 ### 2026-11-07 — cycle 24, posted nothing
 

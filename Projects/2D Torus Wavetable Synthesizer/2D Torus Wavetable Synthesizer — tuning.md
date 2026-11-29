@@ -42,3 +42,8 @@ What 2D Torus Wavetable Synthesizer's steward cycles taught the page, and the ch
 
 - run · 2026-10-20 · cycle 23 · taught item 3, proposed item 4 for canon
 - run · 2026-11-07 · cycle 24, posted nothing · nothing new
+
+## From cycle 25 — 2026-11-29
+
+5. A surface's symmetry sets how many notes its lock grid can play: a surface unchanged by swapping its axes gives a:b and b:a the same pitch, so its 19 locks collapse to 7–9 notes, while an asymmetric one gives 18. *(offered by the steward, cycle 25)*
+- run · 2026-11-29 · cycle 25 · taught item 5
