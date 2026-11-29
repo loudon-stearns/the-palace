@@ -129,3 +129,4 @@ What each baton taught the ceremony. Each item names what the run showed and the
 - run · 2026-11-19 · v1.8 · 2D Torus Wavetable Synthesizer, the Y-axis level decision implemented in the tables and the bank (cold start, commissioned at the Daily Page) · nothing new
 - run · 2026-11-19 · v1.8 · Generative Wavetable Libraries, generators and packers made level-true (cold start, commissioned at the Daily Page) · nothing new
 - run · 2026-11-19 · v1.8 · Wavetable Oscillator, the level finding carried into the pages that teach wavetables (cold start, commissioned at the Daily Page) · nothing new
+- run · 2026-11-29 · v1.8 · Dispersion Table, the bell rough made a face of the page (commissioned at the Daily Page) · nothing new
