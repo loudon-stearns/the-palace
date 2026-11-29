@@ -103,10 +103,13 @@ def normalize_per_row(table: np.ndarray, headroom: float = 0.02) -> np.ndarray:
 # Tier 1 — utility wavetables (16 x 1024)
 # ---------------------------------------------------------------------------
 
-def sine_cycle_sweep(rows, row_len):
+def sine_cycle_sweep(rows, row_len, level=False):
     """Continuous cycle-count sweep from 1 to 16 across rows.
     Each row crossfades between adjacent integer-cycle sines so every row
-    starts and ends at zero (no wrap discontinuity)."""
+    starts and ends at zero (no wrap discontinuity). The two sines share
+    nothing, so the plain blend dips 3 dB mid-way; `level` applies the
+    exact gain (Tools/level.py) and holds the row's power flat."""
+    from level import pair_stats, exact_gain
     phi = np.linspace(0.0, 2 * np.pi, row_len, endpoint=False)
     table = np.empty((rows, row_len))
     cmin, cmax = 1.0, 16.0
@@ -117,8 +120,10 @@ def sine_cycle_sweep(rows, row_len):
         if c_frac == 0.0:
             table[k] = np.sin(c_int * phi)
         else:
-            table[k] = ((1.0 - c_frac) * np.sin(c_int * phi)
-                        + c_frac * np.sin((c_int + 1) * phi))
+            a, b = np.sin(c_int * phi), np.sin((c_int + 1) * phi)
+            table[k] = (1.0 - c_frac) * a + c_frac * b
+            if level:
+                table[k] *= exact_gain(pair_stats(a, b), c_frac)
     return table
 
 

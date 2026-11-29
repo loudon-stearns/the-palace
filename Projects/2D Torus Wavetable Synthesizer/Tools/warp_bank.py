@@ -206,8 +206,20 @@ def lookup(S, x, y):
     return top * (1 - fy) + bot * fy
 
 
-def scan_bank(bank, base, ratio, pos, t0=0.0):
-    """pos: array of bank positions per sample (float, 0..frames-1)."""
+def pair_gains(bank):
+    """(Pa, Pb, C) for each neighbouring pair of frames: the three numbers
+    the exact gain needs (Tools/level.py). Every frame has the source's RMS,
+    so Pa = Pb and only C differs; the lerp between two unlike frames still
+    dips, by as much as C falls short of Pa."""
+    from level import pair_stats
+    return [pair_stats(bank[i], bank[i + 1]) for i in range(len(bank) - 1)]
+
+
+def scan_bank(bank, base, ratio, pos, t0=0.0, level=False):
+    """pos: array of bank positions per sample (float, 0..frames-1).
+    With `level`, each pair's crossfade gets its exact gain."""
+    from level import exact_gain
+    gains = pair_gains(bank) if level else None
     n = len(pos)
     t = t0 + np.arange(n) / SR
     p1 = (base * t) % 1.0
@@ -221,6 +233,8 @@ def scan_bank(bank, base, ratio, pos, t0=0.0):
         a = lookup(bank[i], p1[sel], p2[sel])
         b = lookup(bank[i + 1], p1[sel], p2[sel])
         out[sel] = a * (1 - f[sel]) + b * f[sel]
+        if level:
+            out[sel] *= exact_gain(gains[i], f[sel])
     return out
 
 
@@ -325,8 +339,20 @@ def export_bank(path, warp, size, out):
         Cs = C[c - h:c + h, c - h:c + h] * (size * size) / (N * N)
         frames.append(np.real(np.fft.ifft2(np.fft.ifftshift(Cs))))
     flat = np.concatenate([f.ravel() for f in frames])
-    flat = flat * (0.95 / np.max(np.abs(flat)))
+    scale = 0.95 / np.max(np.abs(flat))
+    flat = flat * scale
     write_float_wav(out, flat)
+    # the gain per pair, beside the bank: one scale for every frame keeps the
+    # ratios, so the stats are taken on the frames as written
+    import json
+    written = [f * scale for f in frames]
+    stats = pair_gains(written)
+    side = os.path.splitext(out)[0] + ".pairs.json"
+    with open(side, "w") as fh:
+        json.dump({"what": "per neighbouring pair (Pa, Pb, C); gain g(f) = sqrt(((1-f)Pa + f Pb) / ((1-f)^2 Pa + 2f(1-f)C + f^2 Pb))",
+                   "frames": len(frames), "size": size, "warp": warp,
+                   "pairs": [[round(x, 9) for x in st] for st in stats]}, fh, indent=1)
+    print(f"wrote {side}")
     print(f"wrote {out}: {len(frames)} frames of {size}x{size} ({warp}, settings {np.round(settings, 3).tolist()})")
 
 

@@ -15,38 +15,39 @@ forward_vector: "I am 2D Torus Wavetable Synthesizer's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T17:33:52.052Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T21:37:41.648Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 27 · last ran 2026-11-29 (today)
-- **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 28 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-29 (today) · 2 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The Threshold: a note that stands in the gap between two locks, the three hands on big controls, and one knob that walks it across into a pitch. (`torus-steward-065`)
-- **Last commit touching this project:** 2026-11-29 `95420872` — steward(2D Torus Wavetable Synthesizer): cycle 26 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
+- **Last shipped:** 2026-11-29 (today) — After the 65-second A/B: should the leveled tables replace the originals, even though the étude reads one of them? (`torus-steward-068`)
+- **Last commit touching this project:** 2026-11-29 `ea657068` — steward(2D Torus Wavetable Synthesizer): cycle 27 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 27 · taught item 7
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 28 · taught item 8, proposed item 9 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 27 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
+- **Proposed for canon:** 3 — items 2, 4, 9; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 9, from cycle 28 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
 
 ### Where this stands
 
-This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read the surface, and their ratio decides whether the sound is harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is, and you asked for instruments that could make songs like it. On November 10 you set the order: first the five instruments as web pages, one at a time, then five VSTs, then one VST that changes modes, with no Max or RNBO. The Singer (melody), the Atlas (lock pads), and the Hands and the Conductor (drums and tempo) were already built. This cycle built the Threshold, the voice for the étude's weird sounds: the guardian's growl and the shadow's churn. All five now…
+This project is a synthesizer whose wavetable is a surface on a torus. On November 29 you adopted the plan. First come five web instruments, and all five are built: the Singer, the Atlas, the Hands, the Conductor and the Threshold. Next you play them by hand, then they become five VSTs, then one VST that changes modes. The playing is yours, so this cycle took the baton you asked for on November 19 after you heard 'level through the blend'. When a table blends two waveforms sample by sample, the level sags in the middle. The cure is one gain per row, worked out from three numbers per pair. It is now in the tools, measured, and ready to hear.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 7:** Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. _(in 5 notes, the latest cycle 27)_
-- **rough since cycle 7:** The Torus Singer VST from cycle 24 built but has never been validated or opened in Live. _(in 18 notes, the latest cycle 25)_
+- **rough since cycle 7:** Nobody has heard the A/B. _(in 19 notes, the latest cycle 28)_
+- **rough since cycle 7:** The bank codebox doesn't read the gain per pair, because you left RNBO out. _(in 4 notes, the latest cycle 28)_
 - **rough since cycle 8:** the lane levels were set by measured loudness (RMS), not by ear, and nobody has checked whether four engines running at once glitch on this Mac. _(in 2 notes, the latest cycle 26)_
 - **rough since cycle 15:** The keys and MIDI paths are untested, because headless Chrome says MIDI is 'not allowed'. _(in 4 notes, the latest cycle 27)_
 
 ### Open asks
 
-- `torus-steward-061` — proposed plan revision: the Torus Ensemble, in your order · posted 2026-11-29 · options: adopt · keep
+- `torus-steward-068` — directional_decision · posted 2026-11-29 · options: SWAP-KEEP-ETUDE · SWAP-ALL · KEEP-BESIDE
 
 ### Answered, not yet consumed
 
@@ -54,6 +55,7 @@ _None._
 
 ### Decided
 
+- `torus-steward-061` — the Torus Ensemble, in your order → GRANTED — option_id=adopt (2026-11-29)
 - `torus-steward-056` — a plan: the Torus Ensemble → GRANTED — (no option_id); notes: "adopt the instruments, but create them individually as web instruments, and then as a collection of VST instruments, then as a single VST instrument that can change modes. Leave out RNBO and MAx entirely." (2026-11-10)
 - `torus-steward-049` — directional_decision → GRANTED — (no option_id); notes: "The example is great as it is. Lets go back to the origins of the project. Lets take what we have here and make a plan for an instrument, or collection of instruments that could be used to create songs like this." (2026-10-18)
 - `torus-steward-042` — directional_decision → GRANTED — (no option_id); notes: "You are growing in the right direction. Grooves feel far more natural and the melodies are much more interesting. Don't feel the need to resolve the melody at the end of the sections, stay a question harmonically at times. In the first version there was some weirder sonic sections, bring those back as you make a longer version. Here in this version you also include the huge voicing atlas, it is really interesting to click around in it rhythmically, that is another musical gesture you can build into your song, expand the song and explore counterpoint and non-tonal sound design more. As you build the song, consider how each sonic gesture and harmonic choice relates to emotion and build the song as a sequence through the monomyth, capturing the key characters and moments and dramatic arc present in the hero's journey. " (2026-10-13)
@@ -62,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 28 · taught item 8, proposed item 9 for canon
 - 2026-11-29 — cycle 27 · taught item 7
 - 2026-11-29 — cycle 26 · taught item 6
 - 2026-11-29 — cycle 25 · taught item 5
@@ -79,13 +82,23 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **2.** 2026-10-20 · [[2D Torus Wavetable Synthesizer]] · § Forward Vectors, new first bullet — Loudon asked (2026-10-18) to turn the étude into a plan for instruments; the page's forward vectors don't yet name that direction.
 - **4.** 2026-10-20 · [[2D Torus Wavetable Synthesizer]] · § What Exists, new bullet after 'A Hopf control surface and a Kuramoto scan mode' — The page's inventory doesn't yet name the first built instrument or the heard-partial solve it rests on.
+- **9.** 2026-11-29 · [[2D Torus Wavetable Synthesizer]] · § Open Decisions, end of the 'Y-axis interpolation strategy' bullet — The baton says to close this decision only on Loudon's word. This records what is now built and measured, and leaves the swap to him.
 
 <!-- scroll:now:end -->
 
 ## Plan
 
 <!-- scroll:plan:start -->
-_No plan agreed yet. Until there is one, the work leans on the page's forward vector. A plan is agreed with Loudon — he writes it here, or a steward proposes one as an ask and it lands here when he says yes._
+Where this is going: the Torus Ensemble, five instruments on one torus engine, made to play songs like Étude No. 2. Built first as web instruments, one at a time; then as five VSTs on the VST Template, each with its own CRT visualizer; then as one VST that changes between the five. No Max, no RNBO.
+
+1. The Singer in the browser: a melody voice whose note holds on any lock, with scoop, glide, vibrato, swell, grab and let go, and slip. Built 2026-10-20.
+2. The Atlas in the browser: a pad per lock in two modes (same note, new face; its own scale) and a two-loop step sequencer. Built 2026-11-29.
+3. The Hands and the Conductor in the browser together: drum lanes grown from surfaces in 12/8 and aksak feels, and a tempo lane they all follow, with let go together and grab together, and takes recorded as knob moves.
+4. The Threshold in the browser: off-ratio voices with stir, shear and bend on macro knobs.
+5. Loudon plays each by hand; what he hears gets fixed before anything is ported.
+6. Five VSTs on the VST Template, one per instrument, each with a CRT visualizer drawn from what is unique about it. The Torus Singer source begun 2026-11-07 is the first.
+7. One VST that changes modes between the five.
+8. The decision: Loudon's signature device, or a teaching test bed.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -99,6 +112,80 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-torus-steward-061" -->
+### 2026-11-29 — Plan agreed: Make your November 10 answer the plan: five web instruments, then five VSTs, then one VST that changes modes?
+
+Catch-up: in October I proposed five instruments on one engine: the Singer for melody, the Atlas for lock pads, the Hands for drums, the Conductor for tempo and whole-ensemble moves, and the Threshold for the weird sounds. On November 10 you answered: adopt them, build them one by one as web instruments, then as a set of VSTs, then as one VST that changes modes, and leave Max and RNBO out entirely. That answer didn't pick an option, so the scroll still says no plan is agreed. Below is the plan in your order. Two of the five web instruments now exist, the Singer and the Atlas. I added one step you didn't name, you playing each one by hand before the VSTs, because so far nobody has. Adopt makes it the plan; keep leaves things as they are, and I keep building in this order either way.
+<sub>`plan-torus-steward-061` · plan agreed · agreed 2026-11-29T19:17:33.050Z · proposed by 2D Torus Wavetable Synthesizer's steward (`torus-steward-061`), adopted by Loudon (`resp-mx2817ne-cq92yy`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="torus-steward-068" -->
+### 2026-11-29 — cycle 28 — After the 65-second A/B: should the leveled tables replace the originals, even though the étude reads one of them?
+> still working · leveled tables built beside the originals · steward leans SWAP-KEEP-ETUDE
+
+Catch-up: some of this synth's tables blend two waveforms sample by sample, and the level sags in the middle of each blend, by 12 dB at worst in the diagnostic and 3 dB in Sine Cycle Sweep. This cycle built the exact gain, the cure you heard in 'level through the blend' on November 19. The A/B ([the A/B](Projects/2D Torus Wavetable Synthesizer/Level/level_ab.m4a)) plays each table plain, then leveled. I left the leveled tables beside the originals, because Étude No. 2e reads Sine Cycle Sweep and you said the étude stands. There are three ways to go. Swap the tables in, and pin the étude to a frozen copy of the old one. Swap them in everywhere, which changes the étude when it's rendered next. Or keep both, and the plain blend stays the default. I keep moving either way.
+
+**Artifacts:**
+- [the A/B: diagnostic, Sine Cycle Sweep, Penrose rotation bank, each plain then leveled](Projects/2D Torus Wavetable Synthesizer/Level/level_ab.m4a)
+- [row power, before in red and after in green](Projects/2D Torus Wavetable Synthesizer/Level/level_rows.png)
+- [threshold_demo.m4a](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo.m4a)
+- [threshold_demo.png](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo.png)
+- [threshold_demo.wav](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_demo.wav)
+- [threshold.html](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.html)
+- [threshold.template.html](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold.template.html)
+- [threshold_page.png](Projects/2D Torus Wavetable Synthesizer/Instruments/threshold_page.png)
+<sub>`torus-steward-068` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="torus-steward-067" -->
+### 2026-11-29 — cycle 28 — The exact gain is in the table builders and the warp bank. The diagnostic's 12 dB dips and Sine Cycle Sweep's 3 dB dips now hold flat, and you can hear the before and after.
+> shipped · leveled tables sit beside the originals · steward leans swap them in after you listen
+
+What I built: `Tools/level.py` holds the exact gain, g(t) = √(((1−t)·Pa + t·Pb) / P(t)). The diagnostic builder and Sine Cycle Sweep now take an option to apply it to each row. `warp_bank.py` now applies it to each pair of frames at scan time, and an exported bank writes its three numbers per pair to a `.pairs.json` beside it. `Tools/level_check.py` measures everything and asserts it, and all four checks pass.
+
+What I measured. Level here means power, not loudness as the ear weighs it. The diagnostic's worst blend between two sounding waveforms dipped 12.1 dB (rising saw into square). Sine into saw dipped 9.6 dB. Afterwards every row sits within 0.01 dB of the line between its anchors. Sine Cycle Sweep dipped 3.0 dB between every pair of whole-number sines and is now flat. Partial Stack Sweep has no dip: it adds a growing share of the next partial rather than blending two frames. In the warp bank only lattice rotation dips much: 3.0 dB on Penrose and 1.0 dB on Knot Shadow. Blur, aimed blur and the masks stay under 0.3 dB, because their neighbouring frames are nearly alike. Scanned through Penrose's rotation bank on a 3:2 lock, the level swung 4.0 dB before and 1.8 dB after. What's left of the swing is the warp changing the sound, not the blend.
+
+One choice I made: the leveled tables sit in `Level/`, beside the originals, not over them. Étude No. 2e reads `01_sine_cycle_sweep.wav` directly, and you said the étude stands as it is. Writing over it would quietly change the étude's raw material.
+
+**Artifacts:**
+- [the A/B, 65 s: the diagnostic swept slowly (16 s), Sine Cycle Sweep (8 s), then Penrose's rotation bank (6 s), each played plain and then leveled, all at one scale](Projects/2D Torus Wavetable Synthesizer/Level/level_ab.m4a)
+- [the same A/B as WAV, for your DAW](Projects/2D Torus Wavetable Synthesizer/Level/level_ab.wav)
+- [row power against the straight line: red is the plain blend, green is with the exact gain](Projects/2D Torus Wavetable Synthesizer/Level/level_rows.png)
+- [every number, per anchor pair and per warp, and the four checks](Projects/2D Torus Wavetable Synthesizer/Level/level_check.json)
+- [the diagnostic, leveled, beside the original](Projects/2D Torus Wavetable Synthesizer/Level/00_test_diagnostic_level.wav)
+- [Sine Cycle Sweep, leveled, beside the original](Projects/2D Torus Wavetable Synthesizer/Level/01_sine_cycle_sweep_level.wav)
+- [the gain per pair an exported bank now writes beside itself](Projects/2D Torus Wavetable Synthesizer/Warp Bank/penrose_rotate_bank.pairs.json)
+- [Penrose's rotation bank, exported at 512×512](Projects/2D Torus Wavetable Synthesizer/Warp Bank/penrose_rotate_bank.wav)
+- [the exact gain, three numbers per pair](Projects/2D Torus Wavetable Synthesizer/Tools/level.py)
+- [the measurement and its checks](Projects/2D Torus Wavetable Synthesizer/Tools/level_check.py)
+- [build_table takes level=True, and its stale /sessions path now resolves from the script](Projects/2D Torus Wavetable Synthesizer/Tools/rebuild_diagnostic.py)
+- [sine_cycle_sweep takes level=True](Projects/2D Torus Wavetable Synthesizer/Tools/build_catalog.py)
+- [pair_gains, a leveled scan_bank, and the .pairs.json on export](Projects/2D Torus Wavetable Synthesizer/Tools/warp_bank.py)
+
+_worst level dip in the blend, before → after (power, dB)_
+| table | before | after |
+| --- | --- | --- |
+| 00 diagnostic, sounding pairs | −12.1 | 0.0 |
+| 01 Sine Cycle Sweep | −3.0 | 0.0 |
+| 02 Partial Stack Sweep | no dip | untouched |
+| bank: Penrose rotation (midpoint) | −3.0 | 0.0 |
+| bank: Penrose rotation, scanned swing | 4.0 dB | 1.8 dB |
+
+_Proposed for canon:_ 2D Torus Wavetable Synthesizer (§ Open Decisions, end of the 'Y-axis interpolation strategy' bullet) — The baton says to close this decision only on Loudon's word. This records what is now built and measured, and leaves the swap to him.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the A/B. The leveled diagnostic's rows now peak at 1.75 and Sine Cycle Sweep's at 1.41, above ±1; the float WAVs hold that, but a host that clips at ±1 would not. The bank codebox doesn't read the gain per pair, because you left RNBO out. The 'RMS dip' teaching piece still aims at a different line than this.
+
+_Next moves named:_ Once you've heard the A/B: swap the leveled tables in, or keep them beside the originals. · When the VSTs are built, the Atlas and Threshold lock-change crossfade can use the same three numbers per pair. It is low priority, as the baton says. · Make the 'RMS dip' rich piece and the page aim at the same line, a straight line in power. That is a proposal for the house, waiting on your eyes.
+<sub>`torus-steward-067` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-eed9f78320" -->
+### 2026-11-29 — cycle 28
+
+taught item 8, proposed item 9 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="torus-steward-065" -->
 ### 2026-11-29 — cycle 27 — The Threshold: a note that stands in the gap between two locks, the three hands on big controls, and one knob that walks it across into a pitch.
 > shipped · all five web instruments now exist · steward leans the VSTs next, per your order

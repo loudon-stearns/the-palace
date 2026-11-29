@@ -21,7 +21,7 @@ import subprocess
 import numpy as np
 
 
-PROJ = "/sessions/optimistic-eager-bell/mnt/The Palace/Projects/2D Torus Wavetable Synthesizer"
+PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # Tools/ -> the project bundle
 WT_DIR = f"{PROJ}/Wavetables"
 TOOLS_DIR = f"{PROJ}/Tools"
 SR = 48000
@@ -96,15 +96,21 @@ def build_anchors() -> list[np.ndarray]:
     return anchors
 
 
-def build_table(anchors: list[np.ndarray]) -> np.ndarray:
+def build_table(anchors: list[np.ndarray], level: bool = False) -> np.ndarray:
     """Linearly interpolate between adjacent anchors over SUB_ROWS sub-rows
-    each. Wraps from anchor 15 back to anchor 0 for the last segment."""
+    each. Wraps from anchor 15 back to anchor 0 for the last segment.
+    With `level`, each row gets the exact gain (Tools/level.py), so a row's
+    power sits on the straight line between its two anchors instead of
+    dipping in the middle (up to ~10 dB on sine -> rising saw)."""
+    from level import pair_stats, exact_gain
     table = np.empty((N_ROWS, ROW_LEN))
     for r in range(N_ROWS):
         anchor_lo = (r // SUB_ROWS) % N_ANCHORS
         anchor_hi = (anchor_lo + 1) % N_ANCHORS
         t = (r % SUB_ROWS) / SUB_ROWS
         table[r] = (1.0 - t) * anchors[anchor_lo] + t * anchors[anchor_hi]
+        if level:
+            table[r] *= exact_gain(pair_stats(anchors[anchor_lo], anchors[anchor_hi]), t)
     return table
 
 

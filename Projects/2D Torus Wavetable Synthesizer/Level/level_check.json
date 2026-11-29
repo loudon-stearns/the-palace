@@ -1,0 +1,159 @@
+{
+ "diagnostic": {
+  "worst_dip_db": -18.06,
+  "worst_dip_between_sounding_anchors_db": -12.05,
+  "after_max_abs_db": 0.0,
+  "peak_before": 1.0,
+  "peak_after": 1.746,
+  "pairs": [
+   {
+    "pair": "0->1",
+    "worst_dip_db": -9.62,
+    "after_db": 0.0
+   },
+   {
+    "pair": "1->2",
+    "worst_dip_db": -12.05,
+    "after_db": 0.0
+   },
+   {
+    "pair": "2->3",
+    "worst_dip_db": -3.35,
+    "after_db": 0.0
+   },
+   {
+    "pair": "3->4",
+    "worst_dip_db": -18.06,
+    "after_db": 0.0
+   },
+   {
+    "pair": "4->5",
+    "worst_dip_db": -18.06,
+    "after_db": 0.0
+   },
+   {
+    "pair": "5->6",
+    "worst_dip_db": -1.16,
+    "after_db": 0.0
+   },
+   {
+    "pair": "6->7",
+    "worst_dip_db": -1.53,
+    "after_db": 0.0
+   },
+   {
+    "pair": "7->8",
+    "worst_dip_db": -3.01,
+    "after_db": 0.0
+   },
+   {
+    "pair": "8->9",
+    "worst_dip_db": -18.06,
+    "after_db": 0.0
+   },
+   {
+    "pair": "9->10",
+    "worst_dip_db": -18.06,
+    "after_db": 0.0
+   },
+   {
+    "pair": "10->11",
+    "worst_dip_db": -4.39,
+    "after_db": 0.0
+   },
+   {
+    "pair": "11->12",
+    "worst_dip_db": -3.7,
+    "after_db": 0.0
+   },
+   {
+    "pair": "12->13",
+    "worst_dip_db": -0.54,
+    "after_db": 0.0
+   },
+   {
+    "pair": "13->14",
+    "worst_dip_db": -0.12,
+    "after_db": 0.0
+   },
+   {
+    "pair": "14->15",
+    "worst_dip_db": -0.24,
+    "after_db": 0.0
+   },
+   {
+    "pair": "15->0",
+    "worst_dip_db": 0.0,
+    "after_db": 0.0
+   }
+  ]
+ },
+ "sine_cycle_sweep": {
+  "worst_dip_db": -3.01,
+  "after_max_abs_db": 0.0,
+  "peak_before": 1.0,
+  "peak_after": 1.412
+ },
+ "partial_stack_sweep": {
+  "largest_row_to_row_drop_db": -0.024,
+  "power_first_last_db": [
+   -3.19,
+   -6.09
+  ]
+ },
+ "bank_worst_midpoint_dip_db": {
+  "penrose_lattice diffuse": -0.0,
+  "penrose_lattice aniso": -0.01,
+  "penrose_lattice rotate": -3.01,
+  "penrose_lattice plate": -0.0,
+  "penrose_lattice stiff": -2.53,
+  "membrane diffuse": -0.0,
+  "membrane aniso": -0.0,
+  "membrane rotate": -0.14,
+  "membrane plate": -0.18,
+  "membrane stiff": -0.22,
+  "knot_shadow diffuse": -0.02,
+  "knot_shadow aniso": -0.0,
+  "knot_shadow rotate": -1.02,
+  "knot_shadow plate": -0.24,
+  "knot_shadow stiff": -1.17
+ },
+ "bank_penrose_rotate": {
+  "frames": 7,
+  "scanned_spread_db": [
+   4.02,
+   1.8
+  ]
+ },
+ "level_ab": {
+  "order": [
+   "diagnostic plain 16 s",
+   "diagnostic leveled 16 s",
+   "sine cycle sweep plain 8 s",
+   "sine cycle sweep leveled 8 s",
+   "Penrose rotation bank plain 6 s",
+   "Penrose rotation bank leveled 6 s"
+  ],
+  "base_hz": 110.0,
+  "seconds": 65.4,
+  "one_scale": 0.4052
+ },
+ "checks": [
+  {
+   "check": "diagnostic dips more than 9 dB between sounding anchors before",
+   "passed": true
+  },
+  {
+   "check": "diagnostic within 0.01 dB of the line after",
+   "passed": true
+  },
+  {
+   "check": "sine sweep dips about 3 dB before",
+   "passed": true
+  },
+  {
+   "check": "sine sweep flat to 0.01 dB after",
+   "passed": true
+  }
+ ]
+}

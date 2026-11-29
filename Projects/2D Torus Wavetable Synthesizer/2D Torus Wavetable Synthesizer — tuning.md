@@ -57,3 +57,13 @@ What 2D Torus Wavetable Synthesizer's steward cycles taught the page, and the ch
 
 7. A note's distance from the nearest lock in Hz is base·|h − h(a:b)|, so at bass pitches even the widest door is only a few Hz from a lock: off-ratio in this engine means a near-harmonic series smeared by a slip of a few Hz, not a free inharmonic spread. *(offered by the steward, cycle 27)*
 - run · 2026-11-29 · cycle 27 · taught item 7
+
+## From cycle 28 — 2026-11-29
+
+8. A warp bank's frames all share one RMS, so a pair dips only as far as its frames differ: blur and masks barely move (under 0.3 dB), while lattice rotation makes neighbouring frames nearly orthogonal and dips a full 3 dB. *(offered by the steward, cycle 28)*
+9. **Proposed for canon** · 2026-11-29 · [[2D Torus Wavetable Synthesizer]] · § Open Decisions, end of the 'Y-axis interpolation strategy' bullet · canon change owed *(proposed by the steward, cycle 28)*
+   Why: The baton says to close this decision only on Loudon's word. This records what is now built and measured, and leaves the swap to him.
+   Path: `Projects/2D Torus Wavetable Synthesizer.md`
+   > — progressed 2026-11-29: the exact gain (constant-RMS in closed form, `Tools/level.py`) is built into the diagnostic and Sine Cycle Sweep builders and the warp bank, and measured in `Level/level_check.json`: dips of up to 12 dB between sounding anchors, and 3 dB on the sine sweep, now sit within 0.01 dB of the line. The leveled tables sit beside the originals until Loudon hears the A/B. Surface-to-surface morphs across symmetry classes still want the spectral-domain law.
+
+- run · 2026-11-29 · cycle 28 · taught item 8, proposed item 9 for canon
