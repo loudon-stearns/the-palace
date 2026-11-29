@@ -99,6 +99,10 @@ The card said Remotion had never carried audio. A caption card at 1920×1080, 30
 - [the render and measure script](Shop/Remotion/proofs/2026-11-15-first-sound/render.sh)
 - [what was measured](Shop/Remotion/proofs/2026-11-15-first-sound/measure-html5.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:57:21.936Z" files="Shop%2FRemotion%2Fproofs%2F2026-11-15-first-sound%2Fcaption-html5.mp4=1552a78d22e2" -->
+**Heard and seen.** Loudon, 2026-11-29: "looks perfect."
+<!-- /scroll:answer -->
+
 <sub>Remotion test, 2026-11-15 · 4.0.542, `Html5Audio`, node_modules linked from the phenomena walk in the main checkout · by the shop-tests-motion session</sub>
 <!-- /scroll:entry -->
 
