@@ -74,3 +74,8 @@ What Semantic Delay's steward cycles taught the page, and the changes to the hou
     > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test, and whose Sync knob locks them to whole beats or bars of the song's tempo. It is packaged (`package/`) and, since 2026-11-29, installed on Loudon's Mac: the helper starts at login with one singer registered, and the plugin is in the plug-in folders. Hearing it in Live is still owed, and is Loudon's to do.
 
 - run · 2026-11-29 · cycle 14 · taught item 9, proposed item 10 for canon
+
+## From cycle 15 — 2026-11-29
+
+11. A palette is checked by singing one phrase through every voice in it, not by counting the list: the shifts and spectrograms are what tell four voices apart from four copies. *(offered by the steward, cycle 15)*
+- run · 2026-11-29 · cycle 15 · taught item 11

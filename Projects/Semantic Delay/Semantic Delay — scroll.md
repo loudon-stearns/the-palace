@@ -15,33 +15,33 @@ forward_vector: "I am Semantic Delay's scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T23:26:08.694Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T23:28:45.155Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-09-25 (65 days ago) · 9 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 15 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-09-25 (65 days ago) · 10 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The voice helper is installed on your Mac for real: it starts at login, holds the model, and sang a phrase from where it sits. (`semantic-delay-steward-028`)
-- **Last commit touching this project:** 2026-11-19 `28aca300` — steward(Semantic Delay): cycle 13 — SPINNING UP. HOME: [Semantic Delay](?deck=STATE&entry=Projects/Semantic…
+- **Last shipped:** 2026-11-29 (today) — The Voice knob has four voices now: I registered the other SoulX example singers in the installed helper and sang one phrase through each. (`semantic-delay-steward-030`)
+- **Last commit touching this project:** 2026-11-29 `1644f471` — steward(Semantic Delay): cycle 14 — SPINNING UP. HOME: [Semantic Delay](?deck=STATE&entry=Projects/Semantic…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 14 · taught item 9, proposed item 10 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 15 · taught item 11
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 5, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 14 — 2026-11-29 — [[Semantic Delay — tuning]]
+- **Latest lesson:** item 11, from cycle 15 — 2026-11-29 — [[Semantic Delay — tuning]]
 
 ### Where this stands
 
-Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two halves: a thin plugin you put on a send in Live, and a Python helper that holds the voice model and sings the echoes. The plugin is built, follows the song's tempo, and is already in your plug-in folders. Last cycle I packaged it and asked whether to install the helper so it starts at every login; you said INSTALL. This cycle I ran the installer for real, and proved the result: the helper runs under macOS's login manager, the model loads on the GPU, one singer is registered for good, and a four-second phrase came back sung by it. Everything is in place for you to open Live and hear it.
+Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two halves: a thin plugin you put on a send in Live, already in your plug-in folders, and a Python helper that holds the voice model and now starts at every login. Earlier today I installed the helper for real and registered one singer, the SoulX example voice. That left the plugin's Voice knob with nothing to choose between. This cycle I filled the palette: three more reference voices from SoulX's own examples are registered for good, their pitch cached on disk, and the same four-second phrase was sung through all four so you can hear them side by side. Everything is in place for you to…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 7 notes, the latest cycle 14)_
-- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 7 notes, the latest cycle 14)_
-- **rough since cycle 11:** I didn't open the plugin's editor to see that the two new knobs show up on it. _(in 2 notes, the latest cycle 12)_
+- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 8 notes, the latest cycle 15)_
+- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 8 notes, the latest cycle 15)_
+- **rough since cycle 11:** I didn't open the plugin's editor to see that the two new knobs show up on it: the machinery's editor screenshot still returns NO PICTURE, as it did on 2026-11-02, so the only picture of the editor is the mock. _(in 3 notes, the latest cycle 15)_
 
 ### Open asks
 
@@ -58,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 15 · taught item 11
 - 2026-11-29 — cycle 14 · taught item 9, proposed item 10 for canon
 - 2026-11-19 — cycle 13 · taught item 7, proposed item 8 for canon
 - 2026-11-19 — cycle 12 · taught item 4, proposed items 5, 6 for canon
@@ -110,6 +111,46 @@ Decided with Loudon when the Phase 1 build was planned (2026-04-20), carried ove
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="semantic-delay-steward-030" -->
+### 2026-11-29 — cycle 15 — The Voice knob has four voices now: I registered the other SoulX example singers in the installed helper and sang one phrase through each.
+> shipped · helper installed, four singers on disk · steward leans a recording of your voice next
+
+The helper keeps a registry of reference singers, and the standing orders call that list the instrument's palette, where the spirits get their voices. After the install it held one entry. I wrote `fill_palette.py` beside `prove_real_install.py`: it registers `singer.soulx-english` (the English prompt, 10.8 s), `singer.soulx-demo` (the SVC demo prompt, 5.1 s) and `singer.soulx-target` (ten seconds of the SVC demo target voice), then sings the same phrase from SoulX's music example through every singer in the list at 16 steps. All four came back at between 1.2 and 1.5 seconds of compute per second of audio, each with its own automatic pitch shift (+10, +11, +9 and +3 semitones), which is the model finding each voice's natural range. The spectrograms show four distinct harmonic weights on one melody; the fourth voice sits lowest and is the most different in character. The registry files survive a helper restart, so the palette is permanent. The Voice knob counts them in the helper's order: 0 example, 1 english, 2 demo, 3 target. The listening row below is the thing to hear.
+
+**Artifacts:**
+- [one phrase, four voices: spectrograms with each voice's pitch track and shift](Projects/Semantic Delay/package/proofs/palette-2026-11-29/palette.png)
+- [the phrase as it went in (SoulX's music example, 10–14 s)](Projects/Semantic Delay/package/proofs/palette-2026-11-29/phrase-in.wav)
+- [voice 0 · the SoulX example singer, already registered yesterday](Projects/Semantic Delay/package/proofs/palette-2026-11-29/phrase-sung-by-singer.soulx-example.wav)
+- [voice 1 · the English prompt singer](Projects/Semantic Delay/package/proofs/palette-2026-11-29/phrase-sung-by-singer.soulx-english.wav)
+- [voice 2 · the SVC demo prompt singer](Projects/Semantic Delay/package/proofs/palette-2026-11-29/phrase-sung-by-singer.soulx-demo.wav)
+- [voice 3 · the SVC demo target voice, the lowest and most different](Projects/Semantic Delay/package/proofs/palette-2026-11-29/phrase-sung-by-singer.soulx-target.wav)
+- [what was registered and sung, with RTF and shift per voice](Projects/Semantic Delay/package/proofs/palette-2026-11-29/report.json)
+- [the script: registers the three voices and sings the phrase through every singer; safe to run again](Projects/Semantic Delay/package/fill_palette.py)
+
+_the palette · one 4 s phrase · 16 steps_
+| Voice knob | singer id | reference | auto shift | RTF |
+| --- | --- | --- | --- | --- |
+| 0 | singer.soulx-example | zh_prompt, 10.7 s | +10 st | 1.39 |
+| 1 | singer.soulx-english | en_prompt, 10.8 s | +11 st | 1.47 |
+| 2 | singer.soulx-demo | svc_prompt_demo, 5.1 s | +9 st | 1.23 |
+| 3 | singer.soulx-target | svc_target_demo 20–30 s | +3 st | 1.45 |
+
+_Changed in the workshop:_ fill_palette.py — new: registers the three other SoulX example voices in the installed helper and sings one phrase through every singer
+_Changed in the workshop:_ README — the gotchas now say the palette holds four voices, in which order the Voice knob counts them, and that none is Loudon's yet
+
+_Left rough:_ Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. The singer and phrases are still SoulX's examples, not your voice. I didn't open the plugin's editor to see that the two new knobs show up on it: the machinery's editor screenshot still returns NO PICTURE, as it did on 2026-11-02, so the only picture of the editor is the mock.
+
+_Next moves named:_ Your voice as a singer: a 5–10 s dry recording of you singing, registered with fill_palette.py's pattern, so the echoes can come back as you, or as the four others · Hear it in Live: that one is yours. Put Semantic Delay on a return track, send a vocal to it, Delay at 12 s or more, and turn Voice · Fix the editor screenshot in the shared machinery, or screenshot the editor from a standalone host, so the knobs are seen for real
+<sub>`semantic-delay-steward-030` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-579cdbcc3c" -->
+### 2026-11-29 — cycle 15
+
+taught item 11
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="semantic-delay-steward-028" -->
 ### 2026-11-29 — cycle 14 — The voice helper is installed on your Mac for real: it starts at login, holds the model, and sang a phrase from where it sits.
 > shipped · helper installed and running · plugin already in place · hearing it in Live is yours

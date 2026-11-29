@@ -1,0 +1,92 @@
+{
+  "when": "2026-11-29T18:30:28-0500",
+  "registered": [
+    {
+      "id": "singer.soulx-english",
+      "label": "SoulX English singer (en_prompt)",
+      "seconds": 10.8,
+      "reply": {
+        "ok": true,
+        "id": "pr-1",
+        "prompt_id": "singer.soulx-english",
+        "duration_sec": 10.785,
+        "f0_cached": true,
+        "stored_at": "/Users/loudonstearns/.local/share/semantic-delay/prompts/singer.soulx-english.wav"
+      }
+    },
+    {
+      "id": "singer.soulx-demo",
+      "label": "SoulX SVC demo singer (svc_prompt_demo)",
+      "seconds": 5.1,
+      "reply": {
+        "ok": true,
+        "id": "pr-1",
+        "prompt_id": "singer.soulx-demo",
+        "duration_sec": 5.085,
+        "f0_cached": true,
+        "stored_at": "/Users/loudonstearns/.local/share/semantic-delay/prompts/singer.soulx-demo.wav"
+      }
+    },
+    {
+      "id": "singer.soulx-target",
+      "label": "SoulX SVC demo target voice (svc_target_demo, 20-30 s)",
+      "seconds": 10.0,
+      "reply": {
+        "ok": true,
+        "id": "pr-1",
+        "prompt_id": "singer.soulx-target",
+        "duration_sec": 10.0,
+        "f0_cached": true,
+        "stored_at": "/Users/loudonstearns/.local/share/semantic-delay/prompts/singer.soulx-target.wav"
+      }
+    }
+  ],
+  "sung": [
+    {
+      "id": "singer.soulx-example",
+      "rtf": 1.39,
+      "wall_clock_ms": 5550,
+      "shift_st": 10,
+      "peak": 0.138
+    },
+    {
+      "id": "singer.soulx-english",
+      "rtf": 1.47,
+      "wall_clock_ms": 5866,
+      "shift_st": 11,
+      "peak": 0.402
+    },
+    {
+      "id": "singer.soulx-demo",
+      "rtf": 1.23,
+      "wall_clock_ms": 4902,
+      "shift_st": 9,
+      "peak": 0.419
+    },
+    {
+      "id": "singer.soulx-target",
+      "rtf": 1.45,
+      "wall_clock_ms": 5790,
+      "shift_st": 3,
+      "peak": 0.667
+    }
+  ],
+  "palette": [
+    [
+      "singer.soulx-example",
+      "SoulX example singer (zh_prompt)"
+    ],
+    [
+      "singer.soulx-english",
+      "SoulX English singer (en_prompt)"
+    ],
+    [
+      "singer.soulx-demo",
+      "SoulX SVC demo singer (svc_prompt_demo)"
+    ],
+    [
+      "singer.soulx-target",
+      "SoulX SVC demo target voice (svc_target_demo, 20-30 s)"
+    ]
+  ]
+}

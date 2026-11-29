@@ -42,6 +42,14 @@ sees it; `--uninstall` stops it and nothing answers afterwards.
   it (`proofs/real-install-2026-11-29/`): loaded on the GPU, one singer
   registered for good as `singer.soulx-example` (the SoulX example voice), a
   4 s phrase sung at RTF 1.58. `./install-helper.sh --uninstall` undoes it.
+- **The palette has four voices since 2026-11-29**: `fill_palette.py` registered
+  the other SoulX example voices (`singer.soulx-english`, `singer.soulx-demo`,
+  `singer.soulx-target`) beside `singer.soulx-example`, cached their pitch on
+  disk under `~/.local/share/semantic-delay/prompts`, and sang one phrase
+  through each (`proofs/palette-2026-11-29/`). The plugin's Voice knob counts
+  them in `prompts.list` order: 0 example, 1 english, 2 demo, 3 target. None is
+  Loudon's voice yet; a 5-10 s dry recording of him, registered the same way,
+  is the next singer.
 - **A fresh install has no singer.** The registry starts empty (three
   skeleton-era spirit files under `~/.local/share/semantic-delay/prompts` are
   skipped with a warning; they hold no audio). Register one over the RPC, as
