@@ -70,7 +70,9 @@ stopped and a link that opens its app session. Done is: its page sat, or its clo
 after its deal, with nothing left on its branch or in its folder; or let go by name; or, never sat
 and holding nothing, its session archived (Loudon, 2026-11-09: "Yes, archiving does it"). The
 archived flag is read fresh each time, so unarchiving the session brings the morning back; a morning
-holding work stays listed, archived or not, marked so. A morning's
+holding work stays listed, archived or not, marked so. A listed morning whose folder still holds
+roughs says how many: git ignores `roughs/`, so they are no unsaved work and never change who is on
+the list, but they go with the folder when it is removed (2026-11-29). A morning's
 folder and branch come from its start on the board, else from its session's record; its session
 from the app's own records on this Mac (title "Daily Page · <Entry>", which the scheduled task
 sets), read and never written. Today's morning is not listed. The brief counts the list.
@@ -85,6 +87,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VERDICTS = ["keep", "trim", "tune", "fold", "compost", "revive", "open"]
+# Where a morning's roughs are made, from a checkout's root. Ignored by git (`.gitignore` beside this file).
+ROUGHS = "_ops/daily-page/roughs"
 # The stages a page may be revived from; a `type: spore` is asleep at any stage (Revival Ceremony v2.1).
 ASLEEP = {"dormant", "composting"}
 
@@ -491,8 +495,12 @@ def held(trunk: Path, folder, branch, unmerged: set) -> dict:
     """What a morning's branch and folder still hold, read and never touched: the commits on its branch
     that main lacks, and the unsaved paths in its folder while the folder is still on that branch. A
     folder the app has handed to another branch is not read: what it holds is no longer this morning's
-    to name. The main checkout's own folder is never read here."""
-    out = {"commits": 0, "unsaved": 0, "folder": folder, "branch": branch, "folder_state": None}
+    to name. The main checkout's own folder is never read here.
+
+    `roughs` counts the files under the folder's ignored roughs folder. `git status` never shows them,
+    so they are not unsaved work and do not hold a morning; they are counted so the list can say they
+    are there before the folder is removed, which deletes them without a word."""
+    out = {"commits": 0, "unsaved": 0, "roughs": 0, "folder": folder, "branch": branch, "folder_state": None}
     if branch and branch in unmerged:
         n = git_read(trunk, "rev-list", "--count", f"main..refs/heads/{branch}")
         out["commits"] = int(n) if n and n.isdigit() else 0
@@ -504,6 +512,8 @@ def held(trunk: Path, folder, branch, unmerged: set) -> dict:
         else:
             st = git_read(folder, "status", "--porcelain")
             out["unsaved"] = len([l for l in (st or "").splitlines() if l.strip()])
+            ig = git_read(folder, "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", ROUGHS)
+            out["roughs"] = len([p for p in (ig or "").split("\0") if p.strip()])
             out["folder_state"] = "on its branch"
     return out
 
@@ -565,7 +575,7 @@ def undone(trunk: Path, s: dict, today: str, board, board_file, sessions_dir: Pa
             if sess and sess["archived"]:
                 continue                  # greeted only, and its session archived: let go by archiving
             stopped = "greeted only" if sess else "dealt, not sat (no session found)"
-        out.append({"date": d, "entry": entry, "stopped": stopped, "held": h,
+        out.append({"date": d, "entry": entry, "stopped": stopped, "held": h, "roughs": h["roughs"],
                     "session": sess["id"] if sess else None,
                     "archived": bool(sess and sess["archived"])})
     return sorted(out, key=lambda r: r["date"], reverse=True)
@@ -580,7 +590,8 @@ def undone_lines(rows: list, every: bool) -> list:
     for r in shown:
         link = (f"[{TITLE}{r['entry']}](#{r['session']})" + (" (session archived)" if r["archived"] else "")
                 if r["session"] else "no session found")
-        out.append(f"- {r['date']} · {r['entry']} — {r['stopped']} — {link}")
+        roughs = f" ({r['roughs']} rough file(s) in its folder)" if r.get("roughs") else ""
+        out.append(f"- {r['date']} · {r['entry']} — {r['stopped']}{roughs} — {link}")
     if len(rows) > len(shown):
         out.append(f"- and {len(rows) - len(shown)} more, the oldest from {rows[-1]['date']}: "
                    "`deal.py --undone --all`")
