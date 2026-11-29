@@ -50,3 +50,5 @@ The first three were anticipated while the page was a stub; this build confirmed
 - run · 2026-11-15 · zoom out: r128 against r187, WebGLRenderer and WebGPURenderer, headless (proofs/2026-11-15-r128-against-r187), probe · taught items 8–9, owed a review
 - seen by Loudon · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-context-loss-and-glsl/` · "yes, it is working well." · owed a review
 - seen by Loudon · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-r128-against-r187/` · "they look the same after the box is ticked." · owed a review
+- read · 2026-11-29 · r128 against r187 · with the box ticked the three panes look the same to him, so the four settings do carry a scene from r128 to r187 by eye · by the session holding the Shop baton · owed a review
+- read · 2026-11-29 · break the shader · the error box works well and tells him where to look · by the session holding the Shop baton · owed a review

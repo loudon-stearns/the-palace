@@ -41,3 +41,4 @@ What each job taught the Remotion page. Each item names what the job showed and 
 - run · 2026-11-15 · caption card with Kokoro's sentence, Html5Audio, study · taught item 4
 - run · 2026-11-15 · the same card through @remotion/media's Audio, probe · taught item 5
 - heard and seen by Loudon · 2026-11-29 · `Shop/Remotion/proofs/2026-11-15-first-sound/` · "looks perfect." · owed a review
+- read · 2026-11-29 · first sound · 'looks perfect': the words light with the voice · by the session holding the Shop baton · owed a review

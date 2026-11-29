@@ -65,3 +65,5 @@ What each job taught the Manim CE page. Each item names what the job showed and 
 - run · 2026-11-17 · Can a loop hold a bell, second cut (1 job: film; `Enrichment/shop-round-2026-11/pieces/wavetable/`), study · nothing new · by the bench
 - heard and seen by Loudon · 2026-11-29 · `test-2026-11-15-4k60` · "1080p is fine." · owed a review
 - heard and seen by Loudon · 2026-11-29 · `test-2026-11-15-old-against-new` · "the LaTeX ones seem more natural in their presentation, but both are acceptable." · owed a review
+- read · 2026-11-29 · 4K60 · '1080p is fine': 4K60 is not worth ten times the render for what he publishes · by the session holding the Shop baton · owed a review
+- read · 2026-11-29 · LaTeX against Typst · the LaTeX equations look more natural, both are acceptable. So Typst is allowed where its speed matters (3 s against 58 s cold) and LaTeX stays the choice when the look matters most · by the session holding the Shop baton · owed a review
