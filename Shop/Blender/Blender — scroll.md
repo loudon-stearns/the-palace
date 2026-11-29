@@ -73,6 +73,10 @@ My card had never shown a Cycles render. The worm's-eye lunge, headless, in clay
 - [EEVEE, Cycles CPU, Cycles GPU](<Shop/Blender/proofs/2026-11-15-cycles-piece/side-by-side.png>)
 - [what was measured](<Shop/Blender/proofs/2026-11-15-cycles-piece/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T19:47:17.032Z" files="Shop%2FBlender%2Fproofs%2F2026-11-15-cycles-piece%2Fside-by-side.png=06cab3601ace" -->
+**Seen.** Loudon, 2026-11-29: "the differences are too small to matter."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · Blender 5.1.2 headless, cycles_piece.py beside the files, the .blend never saved · ledger item 11 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
