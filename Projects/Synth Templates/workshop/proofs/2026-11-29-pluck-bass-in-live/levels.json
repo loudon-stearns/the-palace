@@ -1,0 +1,18 @@
+{
+ "reference": "renders/pluck-bass.wav",
+ "reference_rms_db": -27.9,
+ "renders": {
+  "vital": {
+   "from": "proofs/2026-11-29-pluck-bass/pluck-bass-vital.wav",
+   "rms_db": -30.1,
+   "gain_db": 2.2,
+   "held_at_-1dBFS": false
+  },
+  "serum": {
+   "from": "proofs/2026-11-29-pluck-bass/pluck-bass-serum.wav",
+   "rms_db": -31.1,
+   "gain_db": 3.2,
+   "held_at_-1dBFS": false
+  }
+ }
+}

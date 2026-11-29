@@ -15,51 +15,54 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T22:40:36.627Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:47:25.923Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-11-29 (today)
 - **Plan:** agreed (no dated change on the trail yet)
 - **Waiting on you:** 3 open asks
-- **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The house bass is proven. Should the next two cards be Pluck Bass, then Acid Bass? (`synth-templates-steward-021`)
-- **Last commit touching this project:** 2026-11-29 `91a407a4` — steward(Synth Templates): cycle 6 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Ready to advance:** 1 answer filed since the steward last ran — a cycle will consume it
+- **Last shipped:** 2026-11-29 (today) — Does Pluck Bass sound like the reference on Vital, Serum and Wavetable, with hard notes flashing brighter? (`synth-templates-steward-024`)
+- **Last commit touching this project:** 2026-11-29 `c89d4779` — steward(Synth Templates): cycle 7 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 2 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/postkey`, `Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/windows`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 7 · taught item 10
+- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 8 · taught item 11
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 8, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 7 — 2026-11-29 — [[Synth Templates — tuning]]
+- **Latest lesson:** item 11, from cycle 8 — 2026-11-29 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and plays on the project's own neutral voice on the site. The step on the plan now is proving the first card, the house bass, on three real synths with you listening. You heard all three takes beside the reference and said they all sound like a house bass. Then you asked for Vital and Serum themselves in the Live Set, with the preset loaded, not Samplers playing my renders. Last cycle built that Set. This cycle I opened it in Live 12 myself, which no cycle had done before. Live's log says both plugins restored their state, so the first card has its pr…
+Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and plays on the project's own neutral voice on the site. The plan's step now is proving cards on three real synths with you listening, the house bass first, then two more, each one idea past the last. The house bass is proven. This cycle took the second card, Pluck Bass. It is a saw whose filter flashes open for a few milliseconds and shuts, with velocity deciding how far it opens, so a hard note is brighter, not only louder. It is now a real preset on Vital, Serum 2 and Ableton Wavetable. Vital and Serum were rendered and fitted against the referenc…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-02:** Nobody has heard it. _(in 7 notes, the latest cycle 5)_
-- **rough since cycle 1:** The sub's octave, the filter circuit and the 35 % depth are read from factory files, not yet seen in Live, and the 180 ms release is carried over from Vital. _(in 3 notes, the latest cycle 3)_
+- **rough since 2026-11-02:** Nobody has heard it. _(in 8 notes, the latest cycle 8)_
+- **rough since cycle 1:** Wavetable's velocity route is read from factory presets, not seen, and filter keytracking is left out on all three synths. _(in 4 notes, the latest cycle 8)_
 - **rough since cycle 3:** I haven't opened the Set in Live myself. _(in 3 notes, the latest cycle 6)_
 
 ### Open asks
 
 - `synth-templates-steward-010` — ear_verdict · posted 2026-11-17 · options: SOUNDS-RIGHT · CLOSE-ADJUST · SETTING-WRONG · WONT-LOAD
 - `synth-templates-steward-018` — ear_verdict · posted 2026-11-29 · options: LOADS · ONE-FAILS · WONT-OPEN · LEVELS-OFF
-- `synth-templates-steward-021` — directional_decision · posted 2026-11-29 · options: PLUCK-THEN-ACID · MOOG-FIRST · REESE-FIRST
+- `synth-templates-steward-024` — ear_verdict · posted 2026-11-29 · options: SOUNDS-RIGHT · TOUCH-FLAT · SOUND-OFF · WONT-OPEN
 
 ### Answered, not yet consumed
 
-_None._
+- `synth-templates-steward-021` — GRANTED — option_id=PLUCK-THEN-ACID · answered 2026-11-29 — waiting for the next cycle
 
 ### Decided
 
+- `synth-templates-steward-021` — directional_decision → GRANTED — option_id=PLUCK-THEN-ACID (2026-11-29)
 - `synth-templates-steward-015` — ear_verdict → GRANTED — (no option_id); notes: "I am confused, they are all good, but in the ableton session I see samplers instead of Vital and Serum. They all sound like a house bass, but can we figure out how to have Vital and Serum in the live session with the correct preset loaded?" (2026-11-18)
 - `synth-templates-steward-003` — directional_decision → GRANTED — option_id=WAVETABLE-FIRST (2026-11-10)
 
 ### Runs
 
+- 2026-11-29 — cycle 8 · taught item 11
 - 2026-11-29 — cycle 7 · taught item 10
 - 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
 - 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
@@ -110,6 +113,88 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-024" -->
+### 2026-11-29 — cycle 8 — Does Pluck Bass sound like the reference on Vital, Serum and Wavetable, with hard notes flashing brighter?
+> still working · Set opens in Live · steward leans SOUNDS-RIGHT, moving on to Acid Bass
+
+Synth Templates teaches synthesis one card at a time, each proven on three synths by your ear. The house bass passed. Pluck Bass is the second card: a saw whose filter flashes open and shuts in a few milliseconds, with velocity deciding how far, so hard notes are brighter. It's built on all three synths, in one Live Set that plays reference, Vital, reference, Serum, reference, Wavetable, reference, with the plug-ins themselves and their presets. By measurement Serum's velocity is close to ours, Vital's is too gentle, and Wavetable can't be measured here. Listen for two things: is each one the same short thud, and do notes 1, 4 and 7 light up? I'm going on to Acid Bass meanwhile. Open the [one sitting Set](open:Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/Pluck Bass — one sitting.als).
+
+**Artifacts:**
+- [the sitting Set](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/Pluck Bass — one sitting.als)
+- [the reference](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/reference.wav)
+- [Vital, at the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/vital-matched.wav)
+- [Serum 2, at the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/serum-matched.wav)
+- [the measured comparison](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-compare.png)
+- [picker.html](Projects/Synth Templates/workshop/picker.html)
+<sub>`synth-templates-steward-024` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="synth-templates-steward-023" -->
+### 2026-11-29 — cycle 8 — The second card, Pluck Bass, is a real preset on Vital, Serum 2 and Wavetable, fitted to the reference and opened in Live as one sitting.
+> shipped · Live restored both plug-ins · not yet heard · steward leans Acid Bass next
+
+What I built. A new script, on-plugins.py, writes the card's rows as a real Vital preset and a real Serum 2 preset. It plays each in the hosted plug-in on the reference's own line: eight eighths at 120 bpm, G1 to Eb2, velocities 60 to 120. Then it fits each one against the reference. Each synth carries velocity onto the filter envelope its own way. Vital drags Velocity onto the Env 2 → cutoff route's own amount. Serum 2 adds a second Env 2 → cutoff slot with velocity as its aux; I found velocity's code, 16, by sweeping them. Wavetable routes Velocity onto Env 2's Peak, a Matrix target one factory preset uses. Then the sitting: on-live.mjs and plugin-states.py now take any card's line, not just the house bass's. The Set plays reference, Vital, reference, Serum, reference, Wavetable, reference, two bars each, with Vital and Serum as the plug-ins themselves and their presets in their state. The house bass Set still builds exactly as before.
+
+What measuring taught. The reference's pluck is over in about 20 ms, and neither synth shows a pluck that short. At our 15 ms decay Vital doesn't flash at all, however deep the route. Vital needs about 25 ms and Serum 60 ms, with deeper routes, to flash as ours does. The measuring was harder than the building. My first brightness measure read the window, not the sound: a centroid over a few milliseconds of a 65 Hz saw is mostly leakage. My second erased the saw's jump on G1. And Serum starts each note's saw at a random phase by default, so identical notes measured 13 dB apart. Now each note's flash is its share of energy above 600 Hz in its first 20 ms, and both synths restart their saw where the reference's restarts. After that the fit came out close (table).
+
+The card's On your synth rows are filled in for all three synths, and the site is rebuilt.
+
+**Artifacts:**
+- [the sitting: open it and press play once; reference, Vital, reference, Serum 2, reference, Wavetable, reference](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/Pluck Bass — one sitting.als)
+- [brightness, loudness and each note's flash: the reference in black, Vital red, Serum blue](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-compare.png)
+- [where every setting lives on each synth, side by side](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-on-three-synths.html)
+- [the reference: the site's voice](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/reference.wav)
+- [Vital's take, raised 2.2 dB to the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/vital-matched.wav)
+- [Serum 2's take, raised 3.2 dB to the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/serum-matched.wav)
+- [Vital's take as rendered](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-vital.wav)
+- [Serum 2's take as rendered](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-serum.wav)
+- [the Vital preset](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/Pluck Bass (Synth Templates).vital)
+- [the Serum 2 preset](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/Pluck Bass (Synth Templates).SerumPreset)
+- [the Wavetable preset, every value and its sure-mark in the JSON beside it](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/Pluck Bass (Synth Templates).adv)
+- [every Wavetable value written, its unit and how sure it is](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/pluck-bass-wavetable.json)
+- [the reference's line as a MIDI clip](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/pluck-bass-pattern.mid)
+- [the reference, copied beside the Wavetable preset](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/pluck-bass-reference.wav)
+- [every number: the fits' grids, each note's flash and level, the as-written and fitted errors](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-compare.json)
+- [the line the renders played](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-pattern.mid)
+- [the line in beats, which the Set's live tracks play](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/pattern.json)
+- [each plug-in's state check: plays its preset back bit for bit](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/plugins.json)
+- [the loudness match, one gain per take](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/levels.json)
+- [Vital's state, as Live keeps it](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/vital.component)
+- [Serum 2's processor state](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/serum.component)
+- [Serum 2's controller state](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/serum.controller)
+- [the Wavetable preset the Set's Wavetable track loads](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/Pluck Bass (Synth Templates).adv)
+- [Live 12's own log lines: Restored: Vital, Restored: Serum 2, no errors](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/pluck-bass-live-log.txt)
+- [the Vital and Serum 2 builder and fit for the pluck bass](Projects/Synth Templates/workshop/on-plugins.py)
+- [now writes the pluck bass's Wavetable preset too](Projects/Synth Templates/workshop/on-wavetable.py)
+- [now takes card=pluck-bass](Projects/Synth Templates/workshop/plugin-states.py)
+- [now builds any card's sitting from a pattern.json](Projects/Synth Templates/workshop/on-live.mjs)
+- [the card, now with its On your synth rows for all three](Projects/Synth Templates/workshop/cards/pluck-bass.yaml)
+- [the site, rebuilt so the Pluck Bass card shows those rows](Projects/Synth Templates/workshop/site/index.html)
+- [the new tools and their traps written down](Projects/Synth Templates/workshop/README.md)
+
+_Pluck Bass against the reference · flash = a note's first 20 ms above 600 Hz · touch = hard notes over soft_
+| take | flash off by | body brightness off by | loudness line off by | touch: flash | touch: level |
+| --- | --- | --- | --- | --- | --- |
+| reference (the site's voice) | — | — | — | +1.6 dB | +3.1 dB |
+| Vital, fitted | 0.8 dB | 0.20 oct | 3.2 dB | +0.7 dB | +3.1 dB |
+| Serum 2, fitted | 0.7 dB | 0.66 oct | 4.4 dB | +1.5 dB | +3.6 dB |
+| Wavetable | not rendered (can't be hosted here) | — | — | — | — |
+
+_Changed in the workshop:_ README — documents on-plugins.py, each synth's velocity route, the pattern.json sitting, and the window and phase traps
+
+_Left rough:_ Nobody has heard it. Wavetable's velocity route is read from factory presets, not seen, and filter keytracking is left out on all three synths.
+
+_Next moves named:_ Acid Bass, the third card: the same filter envelope with resonance turned up into the sound, plus accent and slide, carried on the same tools · if your ear says Vital's soft and hard notes sound too alike, deepen its velocity route past the fit's 0.3
+<sub>`synth-templates-steward-023` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-5da9b92dd4" -->
+### 2026-11-29 — cycle 8
+
+taught item 11
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-021" -->
 ### 2026-11-29 — cycle 7 — The house bass is proven. Should the next two cards be Pluck Bass, then Acid Bass?
 > still working · house bass loads in Live · steward leans PLUCK-THEN-ACID

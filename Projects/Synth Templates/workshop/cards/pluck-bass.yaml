@@ -64,4 +64,54 @@ render:
   pattern: "eighths, one bar; hard on 1, 4 and 7"
   length_s: 2.0
 
-mappings: {}
+mappings:             # per synth: where each block lives, and what to set it to, in that synth's own units
+  # sure: exact = a number or a switch the synth shows as written · near = a start point, finish by ear against the reference
+  #       look = a frame or shape chosen by eye · unchecked = from the manual, not yet seen on this Mac
+  # Vital and Serum 2 rows were written as real presets by on-plugins.py and fitted against the reference on 2026-11-29, by each note's
+  # flash (the share of its first 20 ms above 600 Hz), the brightness and loudness lines, and how much louder and brighter the hard
+  # notes are than the soft. Neither synth shows a 15 ms filter pluck: both need a longer decay and a deeper route to flash as ours does.
+  vital:
+    name: Vital
+    version: "1.5"
+    rows:
+      - {block: mode,    param: voices,    where: "Voice section, Voices", set: "1 (Legato off)", sure: exact}
+      - {block: osc1,    param: wave,      where: "Oscillator 1, a saw (Basic Shapes, or drawn); Phase; Random Phase", set: "a saw; Phase 0, Random Phase off, so every note starts the same", sure: look}
+      - {block: filter1, param: type,      where: "Filter 1, Analog model, Low Pass 24 dB; Oscillator 1 routed to Filter 1", set: "Low Pass, 24 dB", sure: exact}
+      - {block: filter1, param: cutoff,    where: "Filter 1, Cutoff; Key Track", set: "150 Hz, Key Track 0 (where ours sits at C2; ours tracks at half, so a low G is a little darker)", sure: near}
+      - {block: filter1, param: resonance, where: "Filter 1, Resonance", set: "a little, a 'tk' and no vowel (start near 15 %)", sure: near}
+      - {block: fenv,    param: shape,     where: "Envelope 2: Attack, Decay, Sustain, Release", set: "5 ms, 25 ms, 0 %, 25 ms (fitted: at our 15 ms Vital's pluck doesn't flash at all)", sure: near}
+      - {block: fenv,    param: amount,    where: "drag Envelope 2 onto Filter 1 Cutoff", set: "about 2 octaves (amount 0.19 of the knob) for a note at velocity 0; velocity adds the rest", sure: near}
+      - {block: vel,     param: target,    where: "drag Velocity onto the Envelope 2 → Cutoff route's amount (the small ring on the route)", set: "0.3 (fitted); a hard note flashes brighter, a soft one darker", sure: near}
+      - {block: aenv,    param: shape,     where: "Envelope 1 (hard-wired to the amp)", set: "5 ms, 180 ms, 0 %, 180 ms (fitted to the loudness line: Vital's stage ends at its time, ours rings on)", sure: near}
+      - {block: vel,     param: amp,       where: "Voice section, Velocity Track", set: "30 % (fitted: hard notes 3.1 dB over soft, as ours)", sure: near}
+    preset: "proofs/2026-11-29-pluck-bass/Pluck Bass (Synth Templates).vital"   # written and rendered in the hosted Vital by on-plugins.py
+  serum:
+    name: Serum 2
+    version: "2.1"
+    rows:
+      - {block: mode,    param: voices,    where: "Global, Mono on (Legato off, Porta 0)", set: "on", sure: exact}
+      - {block: osc1,    param: wave,      where: "Osc A, wavetable Default Shapes; WT Pos; Phase; Rand", set: "WT Pos 1, the saw; Phase 0°, Rand 0 (Serum's default is 100 % random)", sure: exact}
+      - {block: filter1, param: type,      where: "Filter 1, on; type; Osc A fully to Filter 1", set: "MG Low 24", sure: exact}
+      - {block: filter1, param: cutoff,    where: "Filter 1, Freq", set: "150 Hz (Serum shows 152); Serum has no keytrack knob, so a low G is a little brighter than ours", sure: near}
+      - {block: filter1, param: resonance, where: "Filter 1, Res", set: "a little, a 'tk' and no vowel (start at 20)", sure: near}
+      - {block: fenv,    param: shape,     where: "Env 2: Attack 0, Hold 0, Decay, Sustain, Release", set: "0 ms, 60 ms, off, 60 ms (fitted: at our 15 ms Serum's pluck barely flashes)", sure: near}
+      - {block: fenv,    param: amount,    where: "matrix slot 1: Env 2 → Filter 1 Freq", set: "53 %, about 6 of the knob's 11.4 octaves, the floor every note gets", sure: near}
+      - {block: vel,     param: target,    where: "matrix slot 2: Env 2 → Filter 1 Freq, Aux source Velocity", set: "70 % (fitted): velocity opens the pluck further", sure: near}
+      - {block: aenv,    param: shape,     where: "Env 1 (hard-wired to the amp)", set: "5 ms, 150 ms, -inf, 150 ms (fitted to the loudness line)", sure: near}
+      - {block: vel,     param: amp,       where: "matrix slot 3: Velocity → Osc A Level (Osc A at 60 %)", set: "70 % (fitted: hard notes 3.6 dB over soft; ours 3.1)", sure: near}
+    preset: "proofs/2026-11-29-pluck-bass/Pluck Bass (Synth Templates).SerumPreset"   # written and rendered in the hosted Serum 2 by on-plugins.py
+  wavetable:
+    name: Ableton Wavetable
+    version: "Live 12"
+    rows:
+      - {block: mode,    param: voices,    where: "Global, Poly / Mono switch; Glide", set: "Mono, Glide 0", sure: near}
+      - {block: osc1,    param: wave,      where: "Osc 1, category Basic Shapes; Position", set: "Basic Shapes at Position 67 %, the saw (the table runs sine, triangle, saw, square)", sure: exact}
+      - {block: filter1, param: type,      where: "Filter 1, on; Lowpass; circuit; 12 / 24 switch", set: "Lowpass, circuit Clean, 24 dB", sure: near}
+      - {block: filter1, param: cutoff,    where: "Filter 1, Freq", set: "150 Hz", sure: near}
+      - {block: filter1, param: resonance, where: "Filter 1, Res", set: "a little (start near 15 %)", sure: near}
+      - {block: fenv,    param: shape,     where: "Env 2: Attack, Decay, Sustain, Release; Peak", set: "5 ms, 25 ms, 0 %, 25 ms (Vital's fitted times); Peak 19 %, the floor", sure: near}
+      - {block: fenv,    param: amount,    where: "Matrix, Env 2 row, Filter 1 Freq column", set: "55 %, read as 5.5 of the knob's ten octaves at full peak", sure: near}
+      - {block: vel,     param: target,    where: "Matrix, Velocity row, Env 2 Peak column", set: "81 %: velocity lifts the peak from 19 % to full (read, not yet seen on the Matrix)", sure: unchecked}
+      - {block: aenv,    param: shape,     where: "Amp envelope", set: "5 ms, 180 ms, 0 %, 180 ms", sure: near}
+      - {block: vel,     param: amp,       where: "Matrix, Velocity row, Amp column", set: "50 %, Wavetable's default, kept", sure: near}
+    preset: "proofs/2026-11-29-on-wavetable/Pluck Bass (Synth Templates).adv"   # written by on-wavetable.py; can't be hosted here, so not rendered

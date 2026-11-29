@@ -1,0 +1,55 @@
+{
+ "card": "Pluck Bass",
+ "tempo": 120,
+ "notes": [
+  {
+   "time": 0.1,
+   "duration": 0.48,
+   "pitch": 36,
+   "velocity": 120
+  },
+  {
+   "time": 0.6,
+   "duration": 0.48,
+   "pitch": 36,
+   "velocity": 60
+  },
+  {
+   "time": 1.1,
+   "duration": 0.48,
+   "pitch": 36,
+   "velocity": 60
+  },
+  {
+   "time": 1.6,
+   "duration": 0.48,
+   "pitch": 39,
+   "velocity": 110
+  },
+  {
+   "time": 2.1,
+   "duration": 0.48,
+   "pitch": 36,
+   "velocity": 60
+  },
+  {
+   "time": 2.6,
+   "duration": 0.48,
+   "pitch": 36,
+   "velocity": 60
+  },
+  {
+   "time": 3.1,
+   "duration": 0.48,
+   "pitch": 31,
+   "velocity": 110
+  },
+  {
+   "time": 3.6,
+   "duration": 0.475,
+   "pitch": 34,
+   "velocity": 70
+  }
+ ],
+ "from": "cards/pluck-bass.yaml render, read as the site voice reads a mono line (on-plugins.py schedule): seconds times tempo/60"
+}

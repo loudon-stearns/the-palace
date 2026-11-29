@@ -1,0 +1,2036 @@
+{
+ "card": "pluck-bass",
+ "schedule": [
+  [
+   0.05,
+   0.29,
+   36,
+   120
+  ],
+  [
+   0.3,
+   0.54,
+   36,
+   60
+  ],
+  [
+   0.55,
+   0.79,
+   36,
+   60
+  ],
+  [
+   0.8,
+   1.04,
+   39,
+   110
+  ],
+  [
+   1.05,
+   1.29,
+   36,
+   60
+  ],
+  [
+   1.3,
+   1.54,
+   36,
+   60
+  ],
+  [
+   1.55,
+   1.79,
+   31,
+   110
+  ],
+  [
+   1.8,
+   2.0375,
+   34,
+   70
+  ]
+ ],
+ "reference": {
+  "per_note": [
+   [
+    -10.84,
+    -6.4,
+    120
+   ],
+   [
+    -12.9,
+    -10.04,
+    60
+   ],
+   [
+    -12.9,
+    -10.04,
+    60
+   ],
+   [
+    -10.85,
+    -6.58,
+    110
+   ],
+   [
+    -12.9,
+    -10.04,
+    60
+   ],
+   [
+    -12.9,
+    -10.04,
+    60
+   ],
+   [
+    -12.52,
+    -7.56,
+    110
+   ],
+   [
+    -13.52,
+    -9.56,
+    70
+   ]
+  ],
+  "touch": [
+   1.621,
+   3.1
+  ],
+  "features": {
+   "peak_dbfs": -6.4,
+   "rms_dbfs": -26.99,
+   "centroid_hz": 145.4
+  }
+ },
+ "synths": {
+  "vital": {
+   "as_mapped": {
+    "brightness_oct": 0.271,
+    "flash_db": 4.67,
+    "loudness_db": 13.91,
+    "touch": [
+     3.909,
+     6.21
+    ]
+   },
+   "chose": {
+    "phase": 0.0,
+    "veltrack": 0.3,
+    "res": 0.15,
+    "adecay": 0.18,
+    "fdecay": 0.025,
+    "floor_oct": 2.0,
+    "vel": 0.3
+   },
+   "fitted": {
+    "brightness_oct": 0.198,
+    "flash_db": 0.8,
+    "loudness_db": 3.21,
+    "touch": [
+     0.696,
+     3.15
+    ]
+   },
+   "per_note": [
+    [
+     -12.01,
+     -10.56,
+     120
+    ],
+    [
+     -13.23,
+     -14.29,
+     60
+    ],
+    [
+     -13.23,
+     -14.29,
+     60
+    ],
+    [
+     -11.88,
+     -10.26,
+     110
+    ],
+    [
+     -13.23,
+     -14.29,
+     60
+    ],
+    [
+     -13.23,
+     -14.29,
+     60
+    ],
+    [
+     -14.0,
+     -12.43,
+     110
+    ],
+    [
+     -13.71,
+     -14.01,
+     70
+    ]
+   ],
+   "features": {
+    "peak_dbfs": -10.26,
+    "rms_dbfs": -27.27,
+    "centroid_hz": 143.0
+   },
+   "trail": {
+    "level": [
+     {
+      "veltrack": 0.0,
+      "touch": [
+       3.909,
+       0.45
+      ]
+     },
+     {
+      "veltrack": 0.3,
+      "touch": [
+       3.909,
+       2.77
+      ]
+     },
+     {
+      "veltrack": 0.5,
+      "touch": [
+       3.909,
+       4.62
+      ]
+     },
+     {
+      "veltrack": 0.65,
+      "touch": [
+       3.909,
+       6.21
+      ]
+     },
+     {
+      "veltrack": 0.8,
+      "touch": [
+       3.909,
+       8.03
+      ]
+     },
+     {
+      "veltrack": 1.0,
+      "touch": [
+       3.909,
+       10.95
+      ]
+     }
+    ],
+    "pluck": [
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 0.0,
+      "brightness_oct": 0.437,
+      "flash_db": 16.59,
+      "loudness_db": 13.07,
+      "touch": [
+       -0.533,
+       2.19
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 0.3,
+      "brightness_oct": 0.2,
+      "flash_db": 0.71,
+      "loudness_db": 13.16,
+      "touch": [
+       0.817,
+       3.16
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 0.6,
+      "brightness_oct": 0.306,
+      "flash_db": 0.93,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.151,
+       2.26
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 1.0,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 0.0,
+      "brightness_oct": 0.256,
+      "flash_db": 3.78,
+      "loudness_db": 13.12,
+      "touch": [
+       -0.977,
+       2.18
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 0.3,
+      "brightness_oct": 0.264,
+      "flash_db": 0.81,
+      "loudness_db": 13.16,
+      "touch": [
+       0.031,
+       3.01
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 0.6,
+      "brightness_oct": 0.363,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.307,
+       1.98
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 1.0,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 0.0,
+      "brightness_oct": 0.209,
+      "flash_db": 1.17,
+      "loudness_db": 13.14,
+      "touch": [
+       -0.452,
+       2.21
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 0.3,
+      "brightness_oct": 0.336,
+      "flash_db": 1.0,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.241,
+       1.42
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 0.6,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 1.0,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 8.0,
+      "vel": 0.0,
+      "brightness_oct": 0.277,
+      "flash_db": 1.0,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.332,
+       2.21
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 8.0,
+      "vel": 0.3,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 8.0,
+      "vel": 0.6,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 8.0,
+      "vel": 1.0,
+      "brightness_oct": 0.364,
+      "flash_db": 1.04,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.299,
+       1.57
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 0.0,
+      "brightness_oct": 0.401,
+      "flash_db": 13.73,
+      "loudness_db": 13.05,
+      "touch": [
+       -0.477,
+       2.2
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 0.3,
+      "brightness_oct": 0.338,
+      "flash_db": 0.57,
+      "loudness_db": 13.16,
+      "touch": [
+       0.554,
+       3.35
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 0.6,
+      "brightness_oct": 0.506,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.003,
+       1.95
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 1.0,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 0.0,
+      "brightness_oct": 0.279,
+      "flash_db": 2.18,
+      "loudness_db": 13.12,
+      "touch": [
+       -0.473,
+       2.2
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 0.3,
+      "brightness_oct": 0.449,
+      "flash_db": 0.87,
+      "loudness_db": 13.17,
+      "touch": [
+       0.089,
+       3.28
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 0.6,
+      "brightness_oct": 0.551,
+      "flash_db": 0.99,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.031,
+       1.75
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 1.0,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 0.0,
+      "brightness_oct": 0.34,
+      "flash_db": 0.95,
+      "loudness_db": 13.15,
+      "touch": [
+       -0.287,
+       2.22
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 0.3,
+      "brightness_oct": 0.536,
+      "flash_db": 1.0,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.049,
+       2.39
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 0.6,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 1.0,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 8.0,
+      "vel": 0.0,
+      "brightness_oct": 0.459,
+      "flash_db": 0.98,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.209,
+       1.91
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 8.0,
+      "vel": 0.3,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 8.0,
+      "vel": 0.6,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 8.0,
+      "vel": 1.0,
+      "brightness_oct": 0.558,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.005,
+       1.85
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 0.0,
+      "brightness_oct": 0.387,
+      "flash_db": 12.05,
+      "loudness_db": 13.06,
+      "touch": [
+       -0.416,
+       2.21
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 0.3,
+      "brightness_oct": 0.464,
+      "flash_db": 0.58,
+      "loudness_db": 13.17,
+      "touch": [
+       0.597,
+       3.22
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 0.6,
+      "brightness_oct": 0.666,
+      "flash_db": 0.99,
+      "loudness_db": 13.17,
+      "touch": [
+       0.008,
+       1.91
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 1.0,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 0.0,
+      "brightness_oct": 0.338,
+      "flash_db": 1.66,
+      "loudness_db": 13.13,
+      "touch": [
+       -0.321,
+       2.21
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 0.3,
+      "brightness_oct": 0.602,
+      "flash_db": 0.92,
+      "loudness_db": 13.18,
+      "touch": [
+       0.111,
+       2.64
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 0.6,
+      "brightness_oct": 0.719,
+      "flash_db": 0.98,
+      "loudness_db": 13.17,
+      "touch": [
+       0.034,
+       1.79
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 1.0,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 0.0,
+      "brightness_oct": 0.46,
+      "flash_db": 0.91,
+      "loudness_db": 13.16,
+      "touch": [
+       -0.192,
+       2.18
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 0.3,
+      "brightness_oct": 0.694,
+      "flash_db": 1.01,
+      "loudness_db": 13.17,
+      "touch": [
+       -0.008,
+       1.7
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 0.6,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 1.0,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 8.0,
+      "vel": 0.0,
+      "brightness_oct": 0.609,
+      "flash_db": 0.98,
+      "loudness_db": 13.18,
+      "touch": [
+       -0.021,
+       2.07
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 8.0,
+      "vel": 0.3,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 8.0,
+      "vel": 0.6,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 8.0,
+      "vel": 1.0,
+      "brightness_oct": 0.732,
+      "flash_db": 0.97,
+      "loudness_db": 13.17,
+      "touch": [
+       0.05,
+       1.87
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 2.0,
+      "vel": 0.0,
+      "brightness_oct": 0.393,
+      "flash_db": 10.7,
+      "loudness_db": 13.07,
+      "touch": [
+       -0.342,
+       2.21
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 2.0,
+      "vel": 0.3,
+      "brightness_oct": 0.646,
+      "flash_db": 0.64,
+      "loudness_db": 13.14,
+      "touch": [
+       0.553,
+       3.37
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 2.0,
+      "vel": 0.6,
+      "brightness_oct": 0.906,
+      "flash_db": 1.0,
+      "loudness_db": 13.1,
+      "touch": [
+       0.005,
+       2.38
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 2.0,
+      "vel": 1.0,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 4.0,
+      "vel": 0.0,
+      "brightness_oct": 0.45,
+      "flash_db": 1.38,
+      "loudness_db": 13.12,
+      "touch": [
+       -0.243,
+       2.21
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 4.0,
+      "vel": 0.3,
+      "brightness_oct": 0.824,
+      "flash_db": 0.95,
+      "loudness_db": 13.12,
+      "touch": [
+       0.078,
+       2.48
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 4.0,
+      "vel": 0.6,
+      "brightness_oct": 0.981,
+      "flash_db": 0.97,
+      "loudness_db": 13.1,
+      "touch": [
+       0.053,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 4.0,
+      "vel": 1.0,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 6.0,
+      "vel": 0.0,
+      "brightness_oct": 0.639,
+      "flash_db": 0.9,
+      "loudness_db": 13.13,
+      "touch": [
+       -0.023,
+       2.23
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 6.0,
+      "vel": 0.3,
+      "brightness_oct": 0.942,
+      "flash_db": 1.0,
+      "loudness_db": 13.1,
+      "touch": [
+       0.015,
+       1.49
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 6.0,
+      "vel": 0.6,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 6.0,
+      "vel": 1.0,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 8.0,
+      "vel": 0.0,
+      "brightness_oct": 0.828,
+      "flash_db": 0.99,
+      "loudness_db": 13.13,
+      "touch": [
+       0.024,
+       2.83
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 8.0,
+      "vel": 0.3,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 8.0,
+      "vel": 0.6,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     },
+     {
+      "fdecay": 0.1,
+      "floor_oct": 8.0,
+      "vel": 1.0,
+      "brightness_oct": 1.0,
+      "flash_db": 0.97,
+      "loudness_db": 13.09,
+      "touch": [
+       0.045,
+       1.72
+      ]
+     }
+    ],
+    "amp": [
+     {
+      "adecay": 0.0986,
+      "brightness_oct": 0.2,
+      "flash_db": 0.71,
+      "loudness_db": 13.16,
+      "touch": [
+       0.817,
+       3.16
+      ]
+     },
+     {
+      "adecay": 0.12,
+      "brightness_oct": 0.201,
+      "flash_db": 0.74,
+      "loudness_db": 10.42,
+      "touch": [
+       0.768,
+       3.16
+      ]
+     },
+     {
+      "adecay": 0.15,
+      "brightness_oct": 0.197,
+      "flash_db": 0.77,
+      "loudness_db": 6.7,
+      "touch": [
+       0.723,
+       3.15
+      ]
+     },
+     {
+      "adecay": 0.18,
+      "brightness_oct": 0.198,
+      "flash_db": 0.8,
+      "loudness_db": 3.21,
+      "touch": [
+       0.696,
+       3.15
+      ]
+     },
+     {
+      "adecay": 0.22,
+      "brightness_oct": 0.2,
+      "flash_db": 0.83,
+      "loudness_db": 3.43,
+      "touch": [
+       0.664,
+       3.15
+      ]
+     },
+     {
+      "adecay": 0.27,
+      "brightness_oct": 0.204,
+      "flash_db": 0.86,
+      "loudness_db": 8.11,
+      "touch": [
+       0.635,
+       3.14
+      ]
+     }
+    ]
+   }
+  },
+  "serum": {
+   "as_mapped": {
+    "brightness_oct": 0.757,
+    "flash_db": 23.56,
+    "loudness_db": 10.43,
+    "touch": [
+     -4.919,
+     5.17
+    ]
+   },
+   "chose": {
+    "phase": 0.0,
+    "alevel": 0.6,
+    "velamp": 70.0,
+    "res": 0.2,
+    "adecay": 0.15,
+    "fdecay": 0.06,
+    "floor_oct": 6.0,
+    "vel": 8.0
+   },
+   "as_serum_shows": {
+    "mono_toggle": "On",
+    "a_wt_pos": "1",
+    "a_level": "60% [-8.9 dB]",
+    "filter_1_type": "MG Low 24",
+    "filter_1_freq_hz": "152",
+    "filter_1_res": "20",
+    "env_1_attack": "4.9 ms",
+    "env_1_decay": "150 ms",
+    "env_1_sustain": "-\u221e dB",
+    "env_1_release": "150 ms",
+    "env_2_decay": "60 ms",
+    "env_2_sustain": "--",
+    "mod_1_amount": "53%",
+    "mod_2_amount": "70%",
+    "mod_3_amount": "70%"
+   },
+   "fitted": {
+    "brightness_oct": 0.663,
+    "flash_db": 0.67,
+    "loudness_db": 4.41,
+    "touch": [
+     1.534,
+     3.59
+    ]
+   },
+   "per_note": [
+    [
+     -11.78,
+     -11.21,
+     120
+    ],
+    [
+     -13.12,
+     -15.86,
+     60
+    ],
+    [
+     -12.11,
+     -14.47,
+     60
+    ],
+    [
+     -10.37,
+     -11.81,
+     110
+    ],
+    [
+     -13.18,
+     -15.24,
+     60
+    ],
+    [
+     -11.9,
+     -13.94,
+     60
+    ],
+    [
+     -11.9,
+     -10.85,
+     110
+    ],
+    [
+     -14.11,
+     -14.89,
+     70
+    ]
+   ],
+   "features": {
+    "peak_dbfs": -10.85,
+    "rms_dbfs": -27.95,
+    "centroid_hz": 168.3
+   },
+   "read_back_rms_diff_db": -240.0,
+   "trail": {
+    "level": [
+     {
+      "velamp": 0.0,
+      "touch": [
+       -4.61,
+       2.58
+      ]
+     },
+     {
+      "velamp": 15.0,
+      "touch": [
+       -4.775,
+       4.07
+      ]
+     },
+     {
+      "velamp": 25.0,
+      "touch": [
+       -4.872,
+       4.84
+      ]
+     },
+     {
+      "velamp": 35.0,
+      "touch": [
+       -4.964,
+       5.47
+      ]
+     },
+     {
+      "velamp": 50.0,
+      "touch": [
+       -4.991,
+       5.48
+      ]
+     },
+     {
+      "velamp": 70.0,
+      "touch": [
+       -4.761,
+       3.6
+      ]
+     }
+    ],
+    "pluck": [
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 1.05,
+      "vel": 2.0,
+      "brightness_oct": 0.744,
+      "flash_db": 27.35,
+      "loudness_db": 10.14,
+      "touch": [
+       -5.501,
+       2.29
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 1.05,
+      "vel": 4.45,
+      "brightness_oct": 0.748,
+      "flash_db": 23.65,
+      "loudness_db": 10.24,
+      "touch": [
+       -4.761,
+       3.6
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 1.05,
+      "vel": 6.0,
+      "brightness_oct": 0.749,
+      "flash_db": 23.15,
+      "loudness_db": 10.26,
+      "touch": [
+       -0.765,
+       4.33
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 1.05,
+      "vel": 8.0,
+      "brightness_oct": 0.747,
+      "flash_db": 22.71,
+      "loudness_db": 10.24,
+      "touch": [
+       4.723,
+       5.09
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 2.0,
+      "vel": 2.0,
+      "brightness_oct": 0.751,
+      "flash_db": 24.94,
+      "loudness_db": 10.19,
+      "touch": [
+       -7.156,
+       3.11
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 2.0,
+      "vel": 4.45,
+      "brightness_oct": 0.753,
+      "flash_db": 23.9,
+      "loudness_db": 10.26,
+      "touch": [
+       -1.533,
+       4.24
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 2.0,
+      "vel": 6.0,
+      "brightness_oct": 0.751,
+      "flash_db": 23.37,
+      "loudness_db": 10.25,
+      "touch": [
+       2.585,
+       4.85
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 2.0,
+      "vel": 8.0,
+      "brightness_oct": 0.746,
+      "flash_db": 22.27,
+      "loudness_db": 10.23,
+      "touch": [
+       6.982,
+       5.5
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 4.0,
+      "vel": 2.0,
+      "brightness_oct": 0.759,
+      "flash_db": 24.8,
+      "loudness_db": 10.26,
+      "touch": [
+       -1.446,
+       4.37
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 4.0,
+      "vel": 4.45,
+      "brightness_oct": 0.752,
+      "flash_db": 23.09,
+      "loudness_db": 10.25,
+      "touch": [
+       4.001,
+       5.25
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 4.0,
+      "vel": 6.0,
+      "brightness_oct": 0.748,
+      "flash_db": 22.08,
+      "loudness_db": 10.22,
+      "touch": [
+       7.309,
+       5.68
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 4.0,
+      "vel": 8.0,
+      "brightness_oct": 0.741,
+      "flash_db": 21.01,
+      "loudness_db": 10.19,
+      "touch": [
+       11.233,
+       6.09
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 6.0,
+      "vel": 2.0,
+      "brightness_oct": 0.755,
+      "flash_db": 23.17,
+      "loudness_db": 10.25,
+      "touch": [
+       3.409,
+       5.29
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 6.0,
+      "vel": 4.45,
+      "brightness_oct": 0.747,
+      "flash_db": 21.54,
+      "loudness_db": 10.21,
+      "touch": [
+       8.597,
+       5.86
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 6.0,
+      "vel": 6.0,
+      "brightness_oct": 0.741,
+      "flash_db": 20.75,
+      "loudness_db": 10.19,
+      "touch": [
+       11.5,
+       6.13
+      ]
+     },
+     {
+      "fdecay": 0.0154,
+      "floor_oct": 6.0,
+      "vel": 8.0,
+      "brightness_oct": 0.738,
+      "flash_db": 19.97,
+      "loudness_db": 10.17,
+      "touch": [
+       14.636,
+       6.4
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 1.05,
+      "vel": 2.0,
+      "brightness_oct": 0.705,
+      "flash_db": 23.45,
+      "loudness_db": 10.17,
+      "touch": [
+       -0.833,
+       3.37
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 1.05,
+      "vel": 4.45,
+      "brightness_oct": 0.692,
+      "flash_db": 17.7,
+      "loudness_db": 10.14,
+      "touch": [
+       5.83,
+       4.86
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 1.05,
+      "vel": 6.0,
+      "brightness_oct": 0.685,
+      "flash_db": 16.95,
+      "loudness_db": 10.14,
+      "touch": [
+       11.715,
+       5.4
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 1.05,
+      "vel": 8.0,
+      "brightness_oct": 0.678,
+      "flash_db": 16.51,
+      "loudness_db": 10.15,
+      "touch": [
+       16.529,
+       5.85
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 2.0,
+      "brightness_oct": 0.702,
+      "flash_db": 19.77,
+      "loudness_db": 10.16,
+      "touch": [
+       0.167,
+       4.21
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 4.45,
+      "brightness_oct": 0.687,
+      "flash_db": 17.4,
+      "loudness_db": 10.14,
+      "touch": [
+       10.109,
+       5.29
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 6.0,
+      "brightness_oct": 0.68,
+      "flash_db": 16.7,
+      "loudness_db": 10.15,
+      "touch": [
+       14.629,
+       5.68
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 2.0,
+      "vel": 8.0,
+      "brightness_oct": 0.674,
+      "flash_db": 15.91,
+      "loudness_db": 10.14,
+      "touch": [
+       17.247,
+       5.98
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 2.0,
+      "brightness_oct": 0.686,
+      "flash_db": 17.61,
+      "loudness_db": 10.14,
+      "touch": [
+       9.191,
+       5.26
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 4.45,
+      "brightness_oct": 0.674,
+      "flash_db": 15.81,
+      "loudness_db": 10.15,
+      "touch": [
+       15.143,
+       5.78
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 6.0,
+      "brightness_oct": 0.67,
+      "flash_db": 15.0,
+      "loudness_db": 10.14,
+      "touch": [
+       16.411,
+       5.92
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 4.0,
+      "vel": 8.0,
+      "brightness_oct": 0.667,
+      "flash_db": 14.08,
+      "loudness_db": 10.14,
+      "touch": [
+       16.427,
+       5.98
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 2.0,
+      "brightness_oct": 0.671,
+      "flash_db": 15.14,
+      "loudness_db": 10.15,
+      "touch": [
+       13.88,
+       5.67
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 4.45,
+      "brightness_oct": 0.665,
+      "flash_db": 13.81,
+      "loudness_db": 10.14,
+      "touch": [
+       15.512,
+       5.85
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 6.0,
+      "brightness_oct": 0.663,
+      "flash_db": 13.13,
+      "loudness_db": 10.14,
+      "touch": [
+       15.328,
+       5.84
+      ]
+     },
+     {
+      "fdecay": 0.025,
+      "floor_oct": 6.0,
+      "vel": 8.0,
+      "brightness_oct": 0.663,
+      "flash_db": 12.33,
+      "loudness_db": 10.14,
+      "touch": [
+       14.617,
+       5.65
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 1.05,
+      "vel": 2.0,
+      "brightness_oct": 0.659,
+      "flash_db": 19.53,
+      "loudness_db": 10.12,
+      "touch": [
+       4.561,
+       3.86
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 1.05,
+      "vel": 4.45,
+      "brightness_oct": 0.648,
+      "flash_db": 13.27,
+      "loudness_db": 10.14,
+      "touch": [
+       12.149,
+       5.02
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 1.05,
+      "vel": 6.0,
+      "brightness_oct": 0.644,
+      "flash_db": 12.32,
+      "loudness_db": 10.14,
+      "touch": [
+       14.185,
+       5.23
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 1.05,
+      "vel": 8.0,
+      "brightness_oct": 0.644,
+      "flash_db": 11.01,
+      "loudness_db": 10.14,
+      "touch": [
+       13.527,
+       5.27
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 2.0,
+      "brightness_oct": 0.651,
+      "flash_db": 14.85,
+      "loudness_db": 10.12,
+      "touch": [
+       6.457,
+       4.53
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 4.45,
+      "brightness_oct": 0.642,
+      "flash_db": 12.14,
+      "loudness_db": 10.14,
+      "touch": [
+       13.224,
+       5.12
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 6.0,
+      "brightness_oct": 0.641,
+      "flash_db": 11.0,
+      "loudness_db": 10.14,
+      "touch": [
+       13.225,
+       5.2
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 2.0,
+      "vel": 8.0,
+      "brightness_oct": 0.642,
+      "flash_db": 9.25,
+      "loudness_db": 10.14,
+      "touch": [
+       11.627,
+       5.16
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 2.0,
+      "brightness_oct": 0.637,
+      "flash_db": 10.91,
+      "loudness_db": 10.14,
+      "touch": [
+       11.24,
+       4.95
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 4.45,
+      "brightness_oct": 0.637,
+      "flash_db": 8.68,
+      "loudness_db": 10.14,
+      "touch": [
+       10.723,
+       5.05
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 6.0,
+      "brightness_oct": 0.64,
+      "flash_db": 7.5,
+      "loudness_db": 10.14,
+      "touch": [
+       9.527,
+       4.99
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 4.0,
+      "vel": 8.0,
+      "brightness_oct": 0.651,
+      "flash_db": 6.26,
+      "loudness_db": 10.14,
+      "touch": [
+       8.051,
+       4.95
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 2.0,
+      "brightness_oct": 0.634,
+      "flash_db": 7.35,
+      "loudness_db": 10.14,
+      "touch": [
+       9.029,
+       4.86
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 4.45,
+      "brightness_oct": 0.642,
+      "flash_db": 5.92,
+      "loudness_db": 10.14,
+      "touch": [
+       7.556,
+       4.71
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 6.0,
+      "brightness_oct": 0.652,
+      "flash_db": 5.22,
+      "loudness_db": 10.14,
+      "touch": [
+       6.683,
+       5.09
+      ]
+     },
+     {
+      "fdecay": 0.04,
+      "floor_oct": 6.0,
+      "vel": 8.0,
+      "brightness_oct": 0.662,
+      "flash_db": 4.46,
+      "loudness_db": 10.14,
+      "touch": [
+       5.692,
+       4.98
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 1.05,
+      "vel": 2.0,
+      "brightness_oct": 0.636,
+      "flash_db": 16.59,
+      "loudness_db": 10.11,
+      "touch": [
+       7.671,
+       4.02
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 1.05,
+      "vel": 4.45,
+      "brightness_oct": 0.634,
+      "flash_db": 10.17,
+      "loudness_db": 10.14,
+      "touch": [
+       11.943,
+       4.7
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 1.05,
+      "vel": 6.0,
+      "brightness_oct": 0.643,
+      "flash_db": 8.43,
+      "loudness_db": 10.14,
+      "touch": [
+       10.87,
+       4.76
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 1.05,
+      "vel": 8.0,
+      "brightness_oct": 0.662,
+      "flash_db": 6.15,
+      "loudness_db": 10.15,
+      "touch": [
+       8.381,
+       4.74
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 2.0,
+      "brightness_oct": 0.633,
+      "flash_db": 11.25,
+      "loudness_db": 10.13,
+      "touch": [
+       8.617,
+       4.38
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 4.45,
+      "brightness_oct": 0.638,
+      "flash_db": 7.89,
+      "loudness_db": 10.14,
+      "touch": [
+       10.008,
+       4.68
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 6.0,
+      "brightness_oct": 0.652,
+      "flash_db": 6.15,
+      "loudness_db": 10.15,
+      "touch": [
+       8.294,
+       4.69
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 2.0,
+      "vel": 8.0,
+      "brightness_oct": 0.676,
+      "flash_db": 4.31,
+      "loudness_db": 10.15,
+      "touch": [
+       6.099,
+       4.62
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 2.0,
+      "brightness_oct": 0.635,
+      "flash_db": 5.95,
+      "loudness_db": 10.14,
+      "touch": [
+       7.492,
+       4.53
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 4.45,
+      "brightness_oct": 0.662,
+      "flash_db": 3.92,
+      "loudness_db": 10.15,
+      "touch": [
+       5.431,
+       4.33
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 6.0,
+      "brightness_oct": 0.684,
+      "flash_db": 2.83,
+      "loudness_db": 10.15,
+      "touch": [
+       4.208,
+       4.49
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 4.0,
+      "vel": 8.0,
+      "brightness_oct": 0.71,
+      "flash_db": 1.73,
+      "loudness_db": 10.15,
+      "touch": [
+       3.092,
+       4.76
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 2.0,
+      "brightness_oct": 0.664,
+      "flash_db": 2.9,
+      "loudness_db": 10.15,
+      "touch": [
+       4.044,
+       4.19
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 4.45,
+      "brightness_oct": 0.701,
+      "flash_db": 1.6,
+      "loudness_db": 10.15,
+      "touch": [
+       2.746,
+       4.53
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 6.0,
+      "brightness_oct": 0.72,
+      "flash_db": 1.1,
+      "loudness_db": 10.15,
+      "touch": [
+       2.254,
+       4.62
+      ]
+     },
+     {
+      "fdecay": 0.06,
+      "floor_oct": 6.0,
+      "vel": 8.0,
+      "brightness_oct": 0.741,
+      "flash_db": 0.76,
+      "loudness_db": 10.15,
+      "touch": [
+       1.803,
+       4.52
+      ]
+     }
+    ],
+    "amp": [
+     {
+      "adecay": 0.0986,
+      "brightness_oct": 0.741,
+      "flash_db": 0.76,
+      "loudness_db": 10.15,
+      "touch": [
+       1.803,
+       4.52
+      ]
+     },
+     {
+      "adecay": 0.12,
+      "brightness_oct": 0.692,
+      "flash_db": 0.71,
+      "loudness_db": 7.05,
+      "touch": [
+       1.659,
+       4.04
+      ]
+     },
+     {
+      "adecay": 0.15,
+      "brightness_oct": 0.663,
+      "flash_db": 0.67,
+      "loudness_db": 4.41,
+      "touch": [
+       1.534,
+       3.59
+      ]
+     },
+     {
+      "adecay": 0.18,
+      "brightness_oct": 0.661,
+      "flash_db": 0.66,
+      "loudness_db": 6.38,
+      "touch": [
+       1.453,
+       3.3
+      ]
+     },
+     {
+      "adecay": 0.22,
+      "brightness_oct": 0.661,
+      "flash_db": 0.65,
+      "loudness_db": 10.97,
+      "touch": [
+       1.38,
+       3.02
+      ]
+     },
+     {
+      "adecay": 0.27,
+      "brightness_oct": 0.66,
+      "flash_db": 0.64,
+      "loudness_db": 15.23,
+      "touch": [
+       1.307,
+       2.8
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "err_units": "brightness: RMS octaves between the centroid lines; flash: RMS dB between each note's share of its first 20 ms above 600 Hz; loudness: RMS dB between the level lines (each against its own peak); touch: hard notes (velocity 100+) over soft (under 80), dB of flash and dB of peak level"
+}

@@ -2,7 +2,7 @@
 """Synth Templates — the state a VST3 plugin hands Live, for each synth whose preset this project wrote, so a Live Set can
 load the plugin itself with the preset in it, not a Sampler playing its render.
 
-Usage: ~/.venvs/palace-vital/bin/python plugin-states.py <sitting folder> [vital=<.vital>] [serum=<.SerumPreset>]
+Usage: ~/.venvs/palace-vital/bin/python plugin-states.py <sitting folder> [vital=<.vital>] [serum=<.SerumPreset>] [card=pluck-bass]
   writes <synth>.component (and <synth>.controller when the plugin keeps one) and plugins.json into the sitting folder;
   on-live.mjs puts the plugin on its track when it finds them.
 
@@ -59,7 +59,8 @@ def take(path):
 
 def main():
     out = pathlib.Path(sys.argv[1]).resolve(); args = dict(a.split("=", 1) for a in sys.argv[2:])
-    card = yaml.safe_load(open(HERE / "cards" / "house-bass.yaml")); report = {}
+    cid = args.pop("card", "house-bass"); card = yaml.safe_load(open(HERE / "cards" / f"{cid}.yaml")); report = {}
+    if cid != "house-bass": return line(out, cid, card, args)
     if "vital" in args:
         V = mod("on-vital"); vh = V.vh; preset = json.load(open(args["vital"]))
         notes, vel = V.schedule(card)
@@ -91,6 +92,36 @@ def main():
                            "shows": {k: q.parameters[k].string_value.strip() for k in ["filter_1_type", "filter_1_freq_hz", "env_2_decay", "mod_1_amount", "a_wt_pos", "mono_toggle"]}}
         (out / "serum.component").write_bytes(comp)
         if ctrl: (out / "serum.controller").write_bytes(ctrl)
+    json.dump(report, open(out / "plugins.json", "w"), indent=1)
+    print(json.dumps(report, indent=1))
+
+
+def line(out, cid, card, args):
+    """a card whose line has its own pitches and velocities (the pluck bass): on-plugins.py's schedule and render, the same check"""
+    P = mod("on-plugins"); notes = P.schedule(card); report = {}
+    if "vital" in args:
+        vh = P.vh; preset = json.load(open(args["vital"]))
+        p = pedalboard.load_plugin(vh.VST); vh.load(p, preset); x0 = P.render(p, notes); comp, ctrl = parts(p)
+        q = pedalboard.load_plugin(vh.VST); put_component(q, comp); x1 = P.render(q, notes)
+        t, _ = take(pathlib.Path(args["vital"]).with_name(f"{cid}-vital.wav"))
+        report["vital"] = {"name": NAME["vital"], "vst3": vh.VST, "uid": UID["vital"], "preset": str(pathlib.Path(args["vital"]).resolve()),
+                           "component_bytes": len(comp), "controller_bytes": len(ctrl) if ctrl else 0,
+                           "state_vs_preset": same(x0, x1), "state_vs_take": same(t, x1), "preset_name": vh.current(q).get("preset_name")}
+        (out / "vital.component").write_bytes(comp)
+        if ctrl: (out / "vital.controller").write_bytes(ctrl)
+    if "serum" in args:
+        S = P.os_; p = pedalboard.load_plugin(S.VST, plugin_name=S.PLUG)
+        meta, ver, _ = S.xfer_unpack(S.get_chunk(p)); _, _, pobj = S.xfer_unpack(pathlib.Path(args["serum"]).read_bytes())
+        S.put_chunk(p, S.xfer_pack(meta, ver, pobj)); x0 = P.render(p, notes); comp, ctrl = parts(p)
+        q = pedalboard.load_plugin(S.VST, plugin_name=S.PLUG); put_component(q, comp); x1 = P.render(q, notes)
+        t, _ = take(pathlib.Path(args["serum"]).with_name(f"{cid}-serum.wav"))
+        report["serum"] = {"name": NAME["serum"], "vst3": S.VST, "uid": UID["serum"], "preset": str(pathlib.Path(args["serum"]).resolve()),
+                           "component_bytes": len(comp), "controller_bytes": len(ctrl) if ctrl else 0,
+                           "state_vs_preset": same(x0, x1), "state_vs_take": same(t, x1),
+                           "shows": {k: q.parameters[k].string_value.strip() for k in ["filter_1_type", "filter_1_freq_hz", "env_2_decay", "mod_1_amount", "mod_2_amount", "a_wt_pos", "mono_toggle"]}}
+        (out / "serum.component").write_bytes(comp)
+        if ctrl: (out / "serum.controller").write_bytes(ctrl)
+    for k in report: report[k]["preset_name"] = f"{card['name']} (Synth Templates)"
     json.dump(report, open(out / "plugins.json", "w"), indent=1)
     print(json.dumps(report, indent=1))
 

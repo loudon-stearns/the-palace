@@ -72,3 +72,8 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
 
 10. On a locked screen Live's log is the only proof a Set opened. A freshly written Set asks to be saved on quit, keys can't reach that dialog in a background Live, and a terminate signal after the log says OnQuit ends it cleanly. *(offered by the steward, cycle 7)*
 - run · 2026-11-29 · cycle 7 · taught item 10
+
+## From cycle 8 — 2026-11-29
+
+11. A short window on a low saw lies twice: a centroid over a few milliseconds is the window's leakage, and a tapered window erases the saw's jump when a cycle puts it on the edges. Judge a pluck by its energy above a split in an untapered window, with every oscillator restarting at the reference's phase. *(offered by the steward, cycle 8)*
+- run · 2026-11-29 · cycle 8 · taught item 11
