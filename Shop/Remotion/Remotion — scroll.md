@@ -122,6 +122,10 @@ What it means for the house: nothing, while ffmpeg normalizes after Remotion. It
 - [the old path, `Html5Audio`](Shop/Remotion/proofs/2026-11-15-first-sound/caption-html5.mp4)
 - [what was measured](Shop/Remotion/proofs/2026-11-15-media-audio/measure-media.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:26:14.158Z" files="Shop%2FRemotion%2Fproofs%2F2026-11-15-media-audio%2Fcaption-media.mp4=90427a5f0390;Shop%2FRemotion%2Fproofs%2F2026-11-15-first-sound%2Fcaption-html5.mp4=1552a78d22e2" -->
+**Heard and seen.** Loudon, 2026-11-29: "sounds good to me."
+<!-- /scroll:answer -->
+
 <sub>Remotion zoom-out, 2026-11-15 · 4.0.542 · rendered from the first-sound project with `--props='{"audio":"media"}'` · the sample comparison was made with numpy on the decoded audio · by the shop-tests-motion session</sub>
 <!-- /scroll:entry -->
 
