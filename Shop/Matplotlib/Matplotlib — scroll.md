@@ -75,6 +75,10 @@ Three things the card had not tried: a multi-panel publication figure, 300 dpi, 
 - [paper, Matplotlib 3.11.2](<Shop/Matplotlib/proofs/2026-11-15-kuramoto-multipanel/mpl-3.11/kuramoto-paper.png>)
 - [what was measured](<Shop/Matplotlib/proofs/2026-11-15-kuramoto-multipanel/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:08:23.553Z" files="Shop%2FMatplotlib%2Fproofs%2F2026-11-15-kuramoto-multipanel%2Fkuramoto-paper.png=b1d45700a8ba;Shop%2FMatplotlib%2Fproofs%2F2026-11-15-kuramoto-multipanel%2Fkuramoto-graphite.png=7507bb055309;Shop%2FMatplotlib%2Fproofs%2F2026-11-15-kuramoto-multipanel%2Fkuramoto-paper.svg=13e84defdfe7;Shop%2FMatplotlib%2Fproofs%2F2026-11-15-kuramoto-multipanel%2Fmpl-3.11%2Fkuramoto-paper.png=7b5bc9004bed" -->
+**Seen.** Loudon, 2026-11-29: "these all look good, but the arrow at the middle of the dials should have thinner lineweight."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · matplotlib 3.10.9 and 3.11.2, kuramoto_figure.py and make.py beside the files · ledger item 5 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
