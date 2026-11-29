@@ -81,6 +81,10 @@ Measured: no overfull boxes or missing glyphs. Compiled four times: plain, the P
 - [the PDF](<Shop/LaTeX/proofs/2026-11-15-house-type/kuramoto-card.pdf>)
 - [what was measured](<Shop/LaTeX/proofs/2026-11-15-house-type/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T19:23:02.899Z" files="Shop%2FLaTeX%2Fproofs%2F2026-11-15-house-type%2Fkuramoto-card.png=654748b46082;Shop%2FLaTeX%2Fproofs%2F2026-11-15-house-type%2Fkuramoto-card.svg=37d86f8bbb96;Shop%2FLaTeX%2Fproofs%2F2026-11-15-house-type%2Fkuramoto-card.pdf=a7a6495cddf5" -->
+**Seen.** Loudon, 2026-11-29: "everythign looks great."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · kuramoto-card.tex and make.sh beside the files, LuaHBTeX 1.24.0, PyMuPDF 1.27.2 · ledger item 3 · shop-tests-image session</sub>
 <!-- /scroll:entry -->
 
