@@ -1,0 +1,57 @@
+{
+ "card": "Acid Bass",
+ "tempo": 130,
+ "notes": [
+  {
+   "time": 0.1083,
+   "duration": 0.2283,
+   "pitch": 36,
+   "velocity": 110
+  },
+  {
+   "time": 0.3583,
+   "duration": 0.27,
+   "pitch": 36,
+   "velocity": 70
+  },
+  {
+   "time": 0.6083,
+   "duration": 0.2283,
+   "pitch": 39,
+   "velocity": 70,
+   "tied": true
+  },
+  {
+   "time": 0.8583,
+   "duration": 0.27,
+   "pitch": 36,
+   "velocity": 110
+  },
+  {
+   "time": 1.1083,
+   "duration": 0.2283,
+   "pitch": 43,
+   "velocity": 70,
+   "tied": true
+  },
+  {
+   "time": 1.3583,
+   "duration": 0.2283,
+   "pitch": 36,
+   "velocity": 70
+  },
+  {
+   "time": 1.6083,
+   "duration": 0.2283,
+   "pitch": 34,
+   "velocity": 110
+  },
+  {
+   "time": 1.8583,
+   "duration": 0.2375,
+   "pitch": 36,
+   "velocity": 70
+  }
+ ],
+ "from": "cards/acid-bass.yaml render, read as the site voice reads a tied mono line (on-acid.py schedule): seconds times tempo/60; a tied note overlaps the one before"
+}

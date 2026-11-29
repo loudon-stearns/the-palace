@@ -77,3 +77,8 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
 
 11. A short window on a low saw lies twice: a centroid over a few milliseconds is the window's leakage, and a tapered window erases the saw's jump when a cycle puts it on the edges. Judge a pluck by its energy above a split in an untapered window, with every oscillator restarting at the reference's phase. *(offered by the steward, cycle 8)*
 - run · 2026-11-29 · cycle 8 · taught item 11
+
+## From cycle 9 — 2026-11-29
+
+12. A spectrum's peak over its median does not measure resonance on a low saw, because the harmonics are a comb that reads 15 to 30 dB on every take whatever the knob; sample the harmonics at the note's pitch and judge one against the harmonics around it, and measure a level step over a cycle or more, never 4 ms. *(offered by the steward, cycle 9)*
+- run · 2026-11-29 · cycle 9 · taught item 12

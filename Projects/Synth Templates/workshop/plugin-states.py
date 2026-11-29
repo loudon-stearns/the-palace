@@ -2,7 +2,7 @@
 """Synth Templates — the state a VST3 plugin hands Live, for each synth whose preset this project wrote, so a Live Set can
 load the plugin itself with the preset in it, not a Sampler playing its render.
 
-Usage: ~/.venvs/palace-vital/bin/python plugin-states.py <sitting folder> [vital=<.vital>] [serum=<.SerumPreset>] [card=pluck-bass]
+Usage: ~/.venvs/palace-vital/bin/python plugin-states.py <sitting folder> [vital=<.vital>] [serum=<.SerumPreset>] [card=pluck-bass | acid-bass]
   writes <synth>.component (and <synth>.controller when the plugin keeps one) and plugins.json into the sitting folder;
   on-live.mjs puts the plugin on its track when it finds them.
 
@@ -97,8 +97,9 @@ def main():
 
 
 def line(out, cid, card, args):
-    """a card whose line has its own pitches and velocities (the pluck bass): on-plugins.py's schedule and render, the same check"""
-    P = mod("on-plugins"); notes = P.schedule(card); report = {}
+    """a card whose line has its own pitches and velocities: on-plugins.py's schedule and render for the pluck bass, on-acid.py's (with
+    its tied notes) for the acid bass, the same check"""
+    P = mod("on-acid") if cid == "acid-bass" else mod("on-plugins"); notes = P.schedule(card); report = {}
     if "vital" in args:
         vh = P.vh; preset = json.load(open(args["vital"]))
         p = pedalboard.load_plugin(vh.VST); vh.load(p, preset); x0 = P.render(p, notes); comp, ctrl = parts(p)

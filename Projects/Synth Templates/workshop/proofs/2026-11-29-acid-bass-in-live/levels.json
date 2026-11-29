@@ -1,0 +1,18 @@
+{
+ "reference": "renders/acid-bass.wav",
+ "reference_rms_db": -21.0,
+ "renders": {
+  "vital": {
+   "from": "proofs/2026-11-29-acid-bass/acid-bass-vital.wav",
+   "rms_db": -29.0,
+   "gain_db": 8.1,
+   "held_at_-1dBFS": false
+  },
+  "serum": {
+   "from": "proofs/2026-11-29-acid-bass/acid-bass-serum.wav",
+   "rms_db": -35.2,
+   "gain_db": 13.5,
+   "held_at_-1dBFS": true
+  }
+ }
+}

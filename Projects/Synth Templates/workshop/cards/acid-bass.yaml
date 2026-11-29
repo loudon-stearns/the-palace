@@ -66,4 +66,55 @@ render:
   pattern: "sixteenths, one bar; notes 3 and 5 tied to the one before (slide), accents on 1, 4, 7"
   length_s: 2.0
 
-mappings: {}
+mappings:             # per synth: where each block lives, and what to set it to, in that synth's own units
+  # sure: exact = a number or a switch the synth shows as written · near = a start point, finish by ear against the reference
+  #       look = a frame or shape chosen by eye · unchecked = from the manual, not yet seen on this Mac
+  # Vital and Serum 2 rows were written as real presets by on-acid.py and fitted against the reference on 2026-11-29: the level's velocity,
+  # then the sweep (filter decay, floor, accent) by each note's flash and the brightness line, then the resonance by the whistle (a harmonic's
+  # height over its neighbours), then the amp by the loudness line. Both slide into a tied note with no new attack (the level step at the tie
+  # under 3 dB, the pitch within half a semitone 90 ms in). Vital's take runs about an octave darker than ours in centroid; the ear decides.
+  vital:
+    name: Vital
+    version: "1.5"
+    rows:
+      - {block: mode,    param: voices,    where: "Voice section, Voices; Legato; Glide (Portamento); Always (force) off", set: "1 voice, Legato on, Glide 60 ms, Always off: only a tied note slides", sure: exact}
+      - {block: osc1,    param: wave,      where: "Oscillator 1, a saw (Basic Shapes, or drawn); Phase; Random Phase", set: "a saw; Phase 0, Random Phase off", sure: look}
+      - {block: filter1, param: type,      where: "Filter 1, Analog model, Low Pass; 12 / 24 dB", set: "Low Pass, 24 dB (Vital's analog model has no 18; ours is two biquads, 24 too)", sure: exact}
+      - {block: filter1, param: cutoff,    where: "Filter 1, Cutoff; Key Track", set: "150 Hz, Key Track 50 % (where ours sits at C2; ours tracks at half)", sure: near}
+      - {block: filter1, param: resonance, where: "Filter 1, Resonance", set: "55 % (fitted to the whistle; 'high': the sweep sings, no self-oscillation)", sure: near}
+      - {block: fenv,    param: shape,     where: "Envelope 2: Attack, Decay, Sustain, Release", set: "5 ms, 900 ms, 0 %, 99 ms (fitted: the sweep is cut by the key, not by the decay)", sure: near}
+      - {block: fenv,    param: amount,    where: "drag Envelope 2 onto Filter 1 Cutoff", set: "about 2.5 octaves (amount 0.23 of the knob), the floor a note at velocity 0 gets", sure: near}
+      - {block: vel,     param: accent,    where: "drag Velocity onto the Envelope 2 → Cutoff route's amount (the small ring on the route)", set: "0.14: an accented note sweeps about 1.5 octaves higher", sure: near}
+      - {block: aenv,    param: shape,     where: "Envelope 1 (hard-wired to the amp)", set: "5 ms, 1000 ms, 0 %, 200 ms (fitted to the loudness line)", sure: near}
+      - {block: vel,     param: amp,       where: "Voice section, Velocity Track", set: "30 % (fitted: hard notes 2.1 dB over soft, as ours)", sure: near}
+    preset: "proofs/2026-11-29-acid-bass/Acid Bass (Synth Templates).vital"   # written and rendered in the hosted Vital by on-acid.py
+  serum:
+    name: Serum 2
+    version: "2.1"
+    rows:
+      - {block: mode,    param: voices,    where: "Global: Mono, Legato, Porta, Always", set: "Mono on, Legato on, Porta 60 ms, Always off: only a tied note slides", sure: exact}
+      - {block: osc1,    param: wave,      where: "Osc A, wavetable Default Shapes; WT Pos; Phase; Rand", set: "WT Pos 1, the saw; Phase 0°, Rand 0", sure: exact}
+      - {block: filter1, param: type,      where: "Filter 1, on; type; Osc A fully to Filter 1", set: "MG Low 18, the 303's three poles", sure: exact}
+      - {block: filter1, param: cutoff,    where: "Filter 1, Freq", set: "150 Hz (Serum shows 152); no keytrack knob, so a G2 is 1.5 semitones brighter than ours", sure: near}
+      - {block: filter1, param: resonance, where: "Filter 1, Res", set: "60 (fitted to the whistle)", sure: near}
+      - {block: fenv,    param: shape,     where: "Env 2: Attack 0, Hold 0, Decay, Sustain, Release", set: "0 ms, 900 ms, off, 99 ms (fitted)", sure: near}
+      - {block: fenv,    param: amount,    where: "matrix slot 1: Env 2 → Filter 1 Freq", set: "21 %, about 2.5 of the knob's 11.4 octaves, the floor every note gets", sure: near}
+      - {block: vel,     param: accent,    where: "matrix slot 2: Env 2 → Filter 1 Freq, Aux source Velocity", set: "26 % (fitted): an accented note sweeps about 3 octaves higher", sure: near}
+      - {block: aenv,    param: shape,     where: "Env 1 (hard-wired to the amp)", set: "5 ms, 575 ms, -inf, 150 ms (fitted to the loudness line)", sure: near}
+      - {block: vel,     param: amp,       where: "matrix slot 3: Velocity → Osc A Level (Osc A at 60 %)", set: "30 % (fitted: hard notes 2.2 dB over soft; ours 2.0)", sure: near}
+    preset: "proofs/2026-11-29-acid-bass/Acid Bass (Synth Templates).SerumPreset"   # written and rendered in the hosted Serum 2 by on-acid.py
+  wavetable:
+    name: Ableton Wavetable
+    version: "Live 12"
+    rows:
+      - {block: mode,    param: voices,    where: "Global, Poly / Mono switch; Glide", set: "Mono, Glide 60 ms: overlapping notes slide (whether the envelopes retrigger on a tied note is read, not seen)", sure: near}
+      - {block: osc1,    param: wave,      where: "Osc 1, category Basic Shapes; Position", set: "Basic Shapes at Position 67 %, the saw", sure: exact}
+      - {block: filter1, param: type,      where: "Filter 1, on; Lowpass; circuit; 12 / 24 switch", set: "Lowpass, circuit Clean, 24 dB (MS2 if the ear wants the ladder's growl)", sure: near}
+      - {block: filter1, param: cutoff,    where: "Filter 1, Freq; Matrix, Note row, Filter 1 Freq column", set: "150 Hz; Note row 50 %, half keytracking (read, not seen)", sure: unchecked}
+      - {block: filter1, param: resonance, where: "Filter 1, Res", set: "70 % (start here; Vital fitted 55 % on its own knob)", sure: near}
+      - {block: fenv,    param: shape,     where: "Env 2: Attack, Decay, Sustain, Release; Peak", set: "5 ms, 900 ms, 0 %, 99 ms (Vital's fitted times); Peak 56 %, the floor", sure: near}
+      - {block: fenv,    param: amount,    where: "Matrix, Env 2 row, Filter 1 Freq column", set: "44 %, read as 4.4 of the knob's ten octaves at full peak", sure: near}
+      - {block: vel,     param: accent,    where: "Matrix, Velocity row, Env 2 Peak column", set: "44 %: velocity lifts the peak from 56 % to full (read, not yet seen on the Matrix)", sure: unchecked}
+      - {block: aenv,    param: shape,     where: "Amp envelope", set: "5 ms, 1000 ms, 0 %, 200 ms", sure: near}
+      - {block: vel,     param: amp,       where: "Matrix, Velocity row, Amp column", set: "50 %, Wavetable's default, kept", sure: near}
+    preset: "proofs/2026-11-29-on-wavetable/Acid Bass (Synth Templates).adv"   # written by on-wavetable.py; can't be hosted here, so not rendered

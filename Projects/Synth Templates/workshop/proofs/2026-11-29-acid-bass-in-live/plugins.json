@@ -1,0 +1,55 @@
+{
+ "vital": {
+  "name": "Vital",
+  "vst3": "/Library/Audio/Plug-Ins/VST3/Vital.vst3",
+  "uid": [
+   1448301654,
+   1769234806,
+   1769234796,
+   0
+  ],
+  "preset": "/Users/loudonstearns/Documents/The Palace/Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/Acid Bass (Synth Templates).vital",
+  "component_bytes": 175456,
+  "controller_bytes": 0,
+  "state_vs_preset": [
+   1.0,
+   -240.0
+  ],
+  "state_vs_take": [
+   1.0,
+   -72.1
+  ],
+  "preset_name": "Acid Bass (Synth Templates)"
+ },
+ "serum": {
+  "name": "Serum 2",
+  "vst3": "/Library/Audio/Plug-Ins/VST3/Serum2.vst3",
+  "uid": [
+   1448297816,
+   1718833267,
+   1701999981,
+   540147712
+  ],
+  "preset": "/Users/loudonstearns/Documents/The Palace/Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/Acid Bass (Synth Templates).SerumPreset",
+  "component_bytes": 1680,
+  "controller_bytes": 984,
+  "state_vs_preset": [
+   1.0,
+   -240.0
+  ],
+  "state_vs_take": [
+   1.0,
+   -65.8
+  ],
+  "shows": {
+   "filter_1_type": "MG Low 18",
+   "filter_1_freq_hz": "152",
+   "env_2_decay": "900 ms",
+   "mod_1_amount": "21%",
+   "mod_2_amount": "26%",
+   "a_wt_pos": "1",
+   "mono_toggle": "On"
+  },
+  "preset_name": "Acid Bass (Synth Templates)"
+ }
+}

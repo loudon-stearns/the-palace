@@ -15,33 +15,33 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T22:47:25.923Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T23:11:21.179Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 9 · last ran 2026-11-29 (today)
 - **Plan:** agreed (no dated change on the trail yet)
-- **Waiting on you:** 3 open asks
-- **Ready to advance:** 1 answer filed since the steward last ran — a cycle will consume it
-- **Last shipped:** 2026-11-29 (today) — Does Pluck Bass sound like the reference on Vital, Serum and Wavetable, with hard notes flashing brighter? (`synth-templates-steward-024`)
-- **Last commit touching this project:** 2026-11-29 `c89d4779` — steward(Synth Templates): cycle 7 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Waiting on you:** 4 open asks
+- **Ready to advance:** no unread answers
+- **Last shipped:** 2026-11-29 (today) — Does Acid Bass squelch and slide like the reference on Vital, Serum 2 and Wavetable, in the one-sitting Set? (`synth-templates-steward-027`)
+- **Last commit touching this project:** 2026-11-29 `d679134f` — steward(Synth Templates): cycle 8 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 2 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/postkey`, `Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/windows`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 8 · taught item 11
+- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 9 · taught item 12
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 8, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 11, from cycle 8 — 2026-11-29 — [[Synth Templates — tuning]]
+- **Latest lesson:** item 12, from cycle 9 — 2026-11-29 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and plays on the project's own neutral voice on the site. The plan's step now is proving cards on three real synths with you listening, the house bass first, then two more, each one idea past the last. The house bass is proven. This cycle took the second card, Pluck Bass. It is a saw whose filter flashes open for a few milliseconds and shuts, with velocity deciding how far it opens, so a hard note is brighter, not only louder. It is now a real preset on Vital, Serum 2 and Ableton Wavetable. Vital and Serum were rendered and fitted against the referenc…
+Synth Templates is a catalog of starter presets that teach synthesis: each card says what makes a sound that sound and what is yours to move, and plays on the project's own neutral voice on the site. The plan's step now is proving cards on three real synths with you listening, the house bass first, then two more, each one idea past the last. The house bass and the pluck bass are built and waiting on your ears. You chose acid as the third card, and this cycle built it: a saw into a resonant low-pass, every sixteenth a sweep down, accented notes sweeping higher, and two tied notes that slide into pitch without a new attack. It is now a preset on Vital, Serum 2 and Ableton Wavetable, fitted ag…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-02:** Nobody has heard it. _(in 8 notes, the latest cycle 8)_
-- **rough since cycle 1:** Wavetable's velocity route is read from factory presets, not seen, and filter keytracking is left out on all three synths. _(in 4 notes, the latest cycle 8)_
+- **rough since 2026-11-01:** Filter keytracking is now on Vital and Wavetable but still left out on Serum 2. _(in 3 notes, the latest cycle 9)_
+- **rough since 2026-11-02:** Nobody has heard it. _(in 9 notes, the latest cycle 9)_
+- **rough since cycle 1:** Wavetable's velocity and Note routes are read from factory presets, not seen, and whether its mono mode retriggers the envelopes on a tied note is read, not seen. _(in 5 notes, the latest cycle 9)_
 - **rough since cycle 3:** I haven't opened the Set in Live myself. _(in 3 notes, the latest cycle 6)_
 
 ### Open asks
@@ -49,10 +49,11 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 - `synth-templates-steward-010` — ear_verdict · posted 2026-11-17 · options: SOUNDS-RIGHT · CLOSE-ADJUST · SETTING-WRONG · WONT-LOAD
 - `synth-templates-steward-018` — ear_verdict · posted 2026-11-29 · options: LOADS · ONE-FAILS · WONT-OPEN · LEVELS-OFF
 - `synth-templates-steward-024` — ear_verdict · posted 2026-11-29 · options: SOUNDS-RIGHT · TOUCH-FLAT · SOUND-OFF · WONT-OPEN
+- `synth-templates-steward-027` — ear_verdict · posted 2026-11-29 · options: SOUNDS-RIGHT · TOO-DARK · SLIDE-OFF · WONT-OPEN
 
 ### Answered, not yet consumed
 
-- `synth-templates-steward-021` — GRANTED — option_id=PLUCK-THEN-ACID · answered 2026-11-29 — waiting for the next cycle
+_None._
 
 ### Decided
 
@@ -62,6 +63,7 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 ### Runs
 
+- 2026-11-29 — cycle 9 · taught item 12
 - 2026-11-29 — cycle 8 · taught item 11
 - 2026-11-29 — cycle 7 · taught item 10
 - 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
@@ -69,7 +71,7 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 - 2026-11-17 — cycle 4 · taught item 4
 - 2026-11-17 — cycle 3 · taught item 3
 - 2026-11-05 — cycle 2 · taught item 2
-- 2026-11-05 — cycle 1 · taught item 1
+- _…and 1 more in the trail below._
 
 ### Owed
 
@@ -113,6 +115,82 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-027" -->
+### 2026-11-29 — cycle 9 — Does Acid Bass squelch and slide like the reference on Vital, Serum 2 and Wavetable, in the one-sitting Set?
+> still working · three sittings now waiting on your ears · no clear lean, your call
+
+Synth Templates teaches synthesis through starter presets, each proven on three real synths against the project's own voice. Three cards are now built and none has been heard: the house bass, the pluck bass, and, this cycle, the acid bass, a resonant sweep on every sixteenth with accented notes sweeping higher and two tied notes sliding into pitch. One click: open [the acid Set](open:Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/Acid Bass — one sitting.als) in Live 12 and press play; it runs reference, Vital, reference, Serum 2, reference, Wavetable, reference, two bars each. What I could measure matches: loudness lines, the slides, the resonance's whistle. What I could not: Vital's take is about an octave darker than ours by centroid, Serum's half an octave, and Wavetable I cannot hear at all here. If you have time for only one of the three sittings, this one carries the most new ideas and its answer corrects the other two.
+
+**Artifacts:**
+- [the reference: the site's own voice](Projects/Synth Templates/workshop/renders/acid-bass.wav)
+- [Vital's take](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-vital.wav)
+- [Serum 2's take](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-serum.wav)
+- [brightness, loudness, flash and whistle, reference against both synths](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-compare.png)
+- [pluck-bass-on-three-synths.html](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-on-three-synths.html)
+- [index.html](Projects/Synth Templates/workshop/site/index.html)
+- [serum-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/serum-matched.wav)
+- [vital-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/vital-matched.wav)
+- [reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass-in-live/reference.wav)
+- [pluck-bass-reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/pluck-bass-reference.wav)
+- [pluck-bass-compare.png](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-compare.png)
+- [pluck-bass-serum.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-serum.wav)
+- [pluck-bass-vital.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-pluck-bass/pluck-bass-vital.wav)
+- [pluck-bass.wav](Projects/Synth Templates/workshop/renders/pluck-bass.wav)
+<sub>`synth-templates-steward-027` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="synth-templates-steward-026" -->
+### 2026-11-29 — cycle 9 — The third card, Acid Bass, is a real preset on Vital, Serum 2 and Wavetable, slides and all, in one Live Set that opens.
+> shipped · three cards now on three synths · steward leans your ears next
+
+What the acid bass adds to the pluck bass, and how each synth carries it. The slide: mono legato with a 60 ms glide on tied notes only (Vital: one voice, Legato on, Glide 60 ms, Always off; Serum 2: Mono, Legato, Porta 60 ms, Always off; Wavetable: Mono with Glide 60 ms). On the plugins a tie is played as the new key going down while the old is held and the old lifting 2 ms later. Measured: on both synths and the reference, a tied note is within half a semitone of its pitch 90 ms in, and the level steps less than 3 dB at the tie, so no envelope restarted. The resonance: our 'high' is a Q of 10, which no synth's knob shares, so it was fitted to the whistle, how far the resonance lifts one harmonic over the harmonics around it, and both land within 0.3 dB of the reference (Vital 55 %, Serum 60). The 303's 18 dB slope: Serum 2 has MG Low 18; Vital's analog model has only 12 and 24 and takes 24, as our own voice does. The accent: velocity on the filter envelope's amount, as on the pluck. New this cycle, half keytracking on the cutoff, which every earlier card left out: set on Vital (Key Track 50 %) and on Wavetable (the Note row at 50 %, read not seen); Serum 2 has no knob and its cutoff sits where ours does at C2. The loudness lines of all three lie on top of each other in [the comparison picture](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-compare.png). The brightness lines do not: Vital's take runs about an octave darker in centroid than ours, Serum's about half an octave, with the fit preferring the per-note flash over the line. The [card](?deck=STATE&entry=Projects/Synth Templates/workshop/cards/acid-bass.yaml) now carries all three synths' rows with how sure each one is. The one-sitting Set plays reference, Vital, reference, Serum 2, reference, Wavetable, reference, two bars each at 130 bpm; the plugins play live from their presets and the Set loaded in Live 12.4.16 with 'VST3: Restored: Vital' and 'VST3: Restored: Serum 2' in Live's own log.
+
+**Artifacts:**
+- [brightness, loudness, each note's flash and each note's whistle: the reference against Vital and Serum 2; blue bands are the slides](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-compare.png)
+- [Vital's take of the acid line, fitted](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-vital.wav)
+- [Serum 2's take of the acid line, fitted](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-serum.wav)
+- [the reference: the site's own voice](Projects/Synth Templates/workshop/renders/acid-bass.wav)
+- [every number: the fit trails, per-note flash and whistle, the slide measures](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-compare.json)
+- [the Vital preset](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/Acid Bass (Synth Templates).vital)
+- [the Serum 2 preset; read back, it renders bit-identical](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/Acid Bass (Synth Templates).SerumPreset)
+- [the Wavetable preset, from Live's factory init](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/Acid Bass (Synth Templates).adv)
+- [every Wavetable value written, its unit and how sure it is](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/acid-bass-wavetable.json)
+- [the line as a clip, the third and fifth notes tied](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/acid-bass-pattern.mid)
+- [the attacked notes as a clip](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-pattern.mid)
+- [the line in beats for the Set builder, ties as overlaps](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/pattern.json)
+- [the Live Set: reference, Vital, reference, Serum 2, reference, Wavetable, reference](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/Acid Bass — one sitting.als)
+- [the Set's line](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/pattern.json)
+- [each take's gain to the reference's loudness; the faders follow it](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/levels.json)
+- [the plugin states' check: a fresh plugin given the state plays the take](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/plugins.json)
+- [Vital's state as Live keeps it](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/vital.component)
+- [Serum 2's processor state](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/serum.component)
+- [Serum 2's controller state](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/serum.controller)
+- [the Wavetable preset the Set plays](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/Acid Bass (Synth Templates).adv)
+- [the reference, copied into the sitting](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/reference.wav)
+- [Vital's take at the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/vital-matched.wav)
+- [Serum's take raised toward the reference's loudness, held at -1 dBFS](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/serum-matched.wav)
+- [Live's own log of the Set loading: both plugins restored](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/acid-bass-live-log.txt)
+- [keeps the two compiled helpers out of git, the files the scroll flagged as undeclared](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/bin/.gitignore)
+- [the acid bass on Vital and Serum 2: presets, renders, the slide and whistle measures, the fit](Projects/Synth Templates/workshop/on-acid.py)
+- [now writes the acid bass too, with a tied clip](Projects/Synth Templates/workshop/on-wavetable.py)
+- [checks the acid line with its ties](Projects/Synth Templates/workshop/plugin-states.py)
+- [the card, now with Vital, Serum 2 and Wavetable rows](Projects/Synth Templates/workshop/cards/acid-bass.yaml)
+
+_Changed in the workshop:_ README — documents on-acid.py, how each synth carries the slide, the resonance fit, the whistle trap and the tie-step window
+
+_Left rough:_ Nobody has heard it. Vital's take runs about an octave darker than the reference in centroid, and Serum's half an octave: the fit chose each note's flash over the brightness line, and the ear may want the cutoff higher. Wavetable's velocity and Note routes are read from factory presets, not seen, and whether its mono mode retriggers the envelopes on a tied note is read, not seen. Filter keytracking is now on Vital and Wavetable but still left out on Serum 2. The card's glide essential says 'legato only', which is not a glide word, so the site's voice falls back to the taste default; it plays right but the validator warns.
+
+_Next moves named:_ Whichever answer comes first on the three sittings (house, pluck, acid), carry its correction across the other two cards' rows before the next card · Find Serum 2's matrix source code for the note, so keytracking can be a slot there as it is a knob on Vital · Make the card's glide essential a vocabulary word, or teach the validator 'legato only', so the warning goes · The fourth card climbs one idea past the acid: Loudon's pick was pluck then acid; the next fork is Moog-style bass (filter keytracking and a second oscillator) against the Reese (detuned pair), and I will build the Moog unless redirected
+<sub>`synth-templates-steward-026` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-c4e7d929d1" -->
+### 2026-11-29 — cycle 9
+
+taught item 12
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-024" -->
 ### 2026-11-29 — cycle 8 — Does Pluck Bass sound like the reference on Vital, Serum and Wavetable, with hard notes flashing brighter?
 > still working · Set opens in Live · steward leans SOUNDS-RIGHT, moving on to Acid Bass

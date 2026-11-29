@@ -1,0 +1,22 @@
+2026-11-29T18:23:13.467749: info: Loading document "/Users/loudonstearns/Documents/The Palace/Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/Acid Bass — one sitting.als"
+2026-11-29T18:23:13.504377: info: VST3: Going to restore: Vital
+2026-11-29T18:23:13.801807: info: VST3: plugin processor successfully loaded: Vital Audio 'Vital' v1.5.5 (cid: {56535456-6974-6176-6974-616C00000000})
+2026-11-29T18:23:13.813847: info: VST3: plugin supports the IInfoListener interface
+2026-11-29T18:23:13.817016: info: Vst3: couldn't initialize controller with processor state of Vital: not implemented
+2026-11-29T18:23:13.817056: info: VST3: parameter count is 2855
+2026-11-29T18:23:13.817582: info: VST3: Plugin Vital exposes no program change parameters
+2026-11-29T18:23:13.824099: info: VST3: couldn't hand processor state of Vital to controller: not implemented
+2026-11-29T18:23:13.826035: info: VST3: Restored: Vital
+2026-11-29T18:23:13.826182: info: VST3: Going to restore: Serum 2
+2026-11-29T18:23:14.092703: info: VST3: plugin processor successfully loaded: Xfer Records 'Serum 2' v2.1.5 (cid: {56534558-6673-5073-6572-756D20320000})
+2026-11-29T18:23:14.117715: info: VST3: parameter count is 2623
+2026-11-29T18:23:14.118798: info: VST3: Found 1 program change parameters for plugin Serum 2
+2026-11-29T18:23:14.136043: info: VST3: Restored: Serum 2
+2026-11-29T18:23:14.137706: info: Loaded document was created by Ableton Live 12.4.6
+2026-11-29T18:23:14.413814: info: Default App: Loading command-line document: done.
+2026-11-29T18:23:17.730889: info: VST3: plugin processor successfully loaded: Splice 'SpliceAbletonLive' v1.2.2 (cid: {ABCDEF01-9182-FAEB-5370-6C6358793761})
+2026-11-29T18:23:17.731934: info: VST3: plugin supports the IInfoListener interface
+2026-11-29T18:23:17.733103: info: Vst3: couldn't initialize controller with processor state of SpliceAbletonLive: not implemented
+2026-11-29T18:23:17.733120: info: VST3: parameter count is 2081
+2026-11-29T18:23:17.733403: info: VST3: Plugin SpliceAbletonLive exposes no program change parameters
+2026-11-29T18:23:17.733540: info: VST3: Created: SpliceAbletonLive
