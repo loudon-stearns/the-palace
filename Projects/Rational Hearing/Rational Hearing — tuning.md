@@ -50,3 +50,8 @@ What Rational Hearing's steward cycles taught the page, and the changes to the h
 
 6. Run every earlier check script on each new build: the cycle-3 student-link check caught a regression in the A/B playback that this cycle's new check, which only read state after the tap, would have let through. *(offered by the steward, cycle 4)*
 - run · 2026-11-15 · cycle 4 · taught item 6
+
+## From cycle 5 — 2026-11-29
+
+7. Measure text collisions on each label's ink, from the baseline up one cap height, and count near-touches under about 4 px. Exact overlap of the em boxes said the live ladder was clean when six labels were visibly being run into. *(offered by the steward, cycle 5)*
+- run · 2026-11-29 · cycle 5 · taught item 7

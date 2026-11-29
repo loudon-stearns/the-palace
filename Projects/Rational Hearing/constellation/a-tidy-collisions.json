@@ -1,0 +1,20 @@
+{
+  "page": "/Users/loudonstearns/Documents/The Palace/Projects/Rational Hearing/constellation/constellation-a-tidy.html",
+  "measured": "2026-11-29T20:07:44.750Z",
+  "runs": [
+    {
+      "present": "off",
+      "collisions": [],
+      "count": 0,
+      "smallest_text_px": 8.6,
+      "shot": "a-tidy-normal.png"
+    },
+    {
+      "present": "on",
+      "collisions": [],
+      "count": 0,
+      "smallest_text_px": 10,
+      "shot": "a-tidy-projector.png"
+    }
+  ]
+}

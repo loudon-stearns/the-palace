@@ -1,0 +1,44 @@
+{
+  "checked": "2026-11-29T20:08:58.028Z",
+  "results": [
+    {
+      "version": "a-tidy",
+      "ok": true,
+      "after_P5": "3:2",
+      "after_adding_5": "2:3:5",
+      "projector_edges": 11,
+      "projector_label_size": "19",
+      "after_M3": "5:4",
+      "lit": [
+        "M3"
+      ],
+      "errors": []
+    },
+    {
+      "version": "b-stars",
+      "ok": true,
+      "after_P5": "3:2",
+      "after_adding_5": "2:3:5",
+      "projector_edges": 11,
+      "projector_label_size": "19",
+      "after_M3": "5:4",
+      "lit": [
+        "M3"
+      ],
+      "errors": []
+    },
+    {
+      "version": "c-wide",
+      "ok": true,
+      "after_P5": "3:2",
+      "after_adding_5": "2:3:5",
+      "projector_edges": 11,
+      "projector_label_size": "19",
+      "after_M3": "5:4",
+      "lit": [
+        "M3"
+      ],
+      "errors": []
+    }
+  ]
+}

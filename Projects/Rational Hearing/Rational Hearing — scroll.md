@@ -15,38 +15,39 @@ forward_vector: "I am Rational Hearing's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-15T14:13:31.309Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T20:02:01.603Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 4 · last ran 2026-11-15 (today)
-- **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-11-29 (today)
+- **Plan:** agreed (no dated change on the trail yet)
+- **Waiting on you:** 1 open ask — one of them has the steward paused
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-15 (today) — A run sheet for one online class: thirteen moments in the handout's order, each a student link ready to paste into the chat. (`rational-hearing-steward-012`)
-- **Last commit touching this project:** 2026-11-15 `2fa776b8` — steward(Rational Hearing): cycle 3 — SPINNING UP. HOME: [Rational Hearing](obsidian://open?vault=The%20Palac…
+- **Last shipped:** 2026-11-29 (today) — Three constellations with no text touching. Which one goes into the page: A tidy, B stars or C wide? (`rational-hearing-steward-015`)
+- **Last commit touching this project:** 2026-11-15 `778bcd50` — steward(Rational Hearing): cycle 4 — SPINNING UP. HOME: [Rational Hearing](obsidian://open?vault=The%20Palac…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/Rational Hearing/online/check-student-link.json`. Look, then commit or clear it.
+- **Left uncommitted:** ⚠ 9 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Rational Hearing/constellation/a-tidy-fA-collisions.json`, `Projects/Rational Hearing/constellation/a-tidy-fA-normal.png`, `Projects/Rational Hearing/constellation/a-tidy-fA-projector.png`, `Projects/Rational Hearing/constellation/b-stars-fA-collisions.json`, `Projects/Rational Hearing/constellation/b-stars-fA-projector.png`, and 4 more. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-15 — cycle 4 · taught item 6
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 5 · taught item 7
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 4, 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 4 — 2026-11-15 — [[Rational Hearing — tuning]]
+- **Latest lesson:** item 7, from cycle 5 — 2026-11-29 — [[Rational Hearing — tuning]]
 
 ### Where this stands
 
-Rational Hearing is your one-page handout on intervals as whole-number ratios, built only from the primes 2, 3 and 5, rebuilt as a page you can play. Tap a partial on the ladder to hear it, tap an interval label to hear the pair, and compare the pure ratios against the piano's twelve equal steps. On 10 November you told me it's a web interaction for online classes, not a classroom projector. So last cycle the page learned to send a link instead of sound: a student clicks it, taps once, and hears the same moment on their own speakers rather than through the call. This cycle I turned that into a class you can actually run. The run sheet lists thirteen moments in the handout's order, each with…
+Rational Hearing is your one-page handout on intervals as whole-number ratios, rebuilt as a page you play in online classes. Tap a partial on the ladder to hear it, or tap an interval label to hear the pair. The ladder of partials, which you call the constellation, holds a lot of information: ten numbers in three prime columns, eleven interval labels, a note letter on every number, and your perfect, imperfect and dissonant brackets down the left. On 17 November you said to get the graphics right before any bigger plan. You asked me to find where text collides, re-space it, and show you a few versions to pick from. This cycle measured the collisions on the live page and built three versions…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-10-28:** Headless Chromium only, as before. _(in 5 notes, the latest cycle 4)_
+- **rough since 2026-10-28:** Headless Chromium only, as before. _(in 6 notes, the latest cycle 5)_
 - **rough since cycle 1:** I also don't know the web address you open the page from in class, and this one is yours: putting the page at a public address widens what the palace publishes, which waits on your yes and a Sentry sweep. _(in 3 notes, the latest cycle 4)_
+- **rough since cycle 1:** The live page is unchanged until you pick one, and the earlier student-link and run-sheet checks were not re-run on the study copies. _(in 2 notes, the latest cycle 5)_
 - **rough since cycle 3:** Until then, the run sheet's links work only on your Mac. _(in 2 notes, the latest cycle 4)_
 
 ### Open asks
 
-- `rational-hearing-steward-010` — proposed plan revision: the plan, rewritten for online classes · posted 2026-11-15 · options: adopt · keep
+- `rational-hearing-steward-015` — which constellation layout goes into the page · **steward paused on this** · posted 2026-11-29 · options: A-TIDY · B-STARS · C-WIDE · ANOTHER-ROUND
 
 ### Answered, not yet consumed
 
@@ -54,11 +55,13 @@ _None._
 
 ### Decided
 
+- `rational-hearing-steward-010` — the plan, rewritten for online classes → GRANTED — (no option_id); notes: "before moving forward with a big plan, lets get the graphics right look in the constaliation for places where text collides and re-space and modify layout for clarity of all the information, this is an information dense graphic, so it may take some rounds, show me a few versions of the constalliation that try different solutions and I can pick one before we move forward with anything else." (2026-11-17)
 - `rational-hearing-steward-007` — fold the back-row ladder into the live page → GRANTED — (no option_id); notes: "adjust the forward vector, don't plan for this to be in a classroom, instead focus on online teaching, this is a web interaction I use in online classes." (2026-11-10)
 - `rational-hearing-steward-002` — review the current state before any cycle runs → GRANTED — option_id=reviewed (2026-11-10)
 
 ### Runs
 
+- 2026-11-29 — cycle 5 · taught item 7
 - 2026-11-15 — cycle 4 · taught item 6
 - 2026-11-15 — cycle 3 · taught item 3, proposed items 4, 5 for canon
 - 2026-10-30 — cycle 2 · taught item 2
@@ -100,6 +103,96 @@ _Draft, not yet agreed: this plan was written by the builder on 2026-10-28 from 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="rational-hearing-steward-015" -->
+### 2026-11-29 — cycle 5 — Three constellations with no text touching. Which one goes into the page: A tidy, B stars or C wide?
+> paused on your eyes · 3 versions built, live page untouched · steward leans C-WIDE
+
+Rational Hearing is your interval-ratio handout as a playable page for online classes. On 17 November you asked me to fix the places where text collides in the constellation and show you a few versions before anything else moves. The live page had six touches, mostly lines running into the note letters. All three versions remove them, in normal and Projector mode. A keeps your handout's shape and adds faint column lines. B makes each partial a disc with its note inside and opens up the crowded spots, so it is a little taller. C is A spread wider, which gives a shared screen the most room. I lean C. B is the most legible up close and the most constellation-like, but it moves the furthest from your drawing. Until you pick, I'm not changing the page. Mixing them works too: tell me which parts of which.
+
+**Artifacts:**
+- [all four side by side: now, A, B, C](Projects/Rational Hearing/constellation/constellation-compare.png)
+- [A · tidy](Projects/Rational Hearing/constellation/a-tidy-normal.png)
+- [B · stars](Projects/Rational Hearing/constellation/b-stars-normal.png)
+- [C · wide](Projects/Rational Hearing/constellation/c-wide-normal.png)
+- [C as a whole page you can tap](Projects/Rational Hearing/constellation/constellation-c-wide.html)
+- [teacher-link-copied-1280x720.png](Projects/Rational Hearing/online/teacher-link-copied-1280x720.png)
+- [student-third-banner-1280x720.png](Projects/Rational Hearing/online/student-third-banner-1280x720.png)
+- [student-fifth-1280x720.png](Projects/Rational Hearing/online/student-fifth-1280x720.png)
+- [run-sheet-1280.png](Projects/Rational Hearing/online/run-sheet-1280.png)
+- [rational-hearing.html](Projects/Rational Hearing/rational-hearing.html)
+- [class-run-sheet.html](Projects/Rational Hearing/online/class-run-sheet.html)
+<sub>`rational-hearing-steward-015` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="rational-hearing-steward-014" -->
+### 2026-11-29 — cycle 5 — Three versions of the constellation, each with no text touching: A keeps your handout's shape, B makes each partial a star, C spreads it wider.
+> shipped · 3 study copies, live page untouched · steward leans C-WIDE
+
+**What collides now.** I wrote a check that measures every label on the ladder at 1440 px wide, in normal and Projector mode. It counts anything closer than 4 screen pixels as touching. The live page has six touches. Lines run into the note letters C (at 2), G (3), E (5), D (9) and B (15), because every line stopped at a fixed circle while the letters sat just inside it. The -6 line also grazes the -3 label where both arrive at 5.
+
+**What all three versions share.** Each line now stops at its own number. Each interval label slides along its line to the spot with the most clear space. Each note letter takes the clearest of eight spots around its number, with room for C# or G#. The bracket names still sit at the height of their labels, so the alignment you drew stays true. The sizes come from Projector mode, and the ladder rebuilds when you toggle it.
+
+**A · tidy.** Your handout's shape, with one small move: 6 goes up 10 units so the -6 line no longer passes just under it. Faint dotted lines mark the ×2 ×3 ×5 columns, the vertical alignment you said carries meaning, and the column heads are larger.
+
+**B · stars.** Each partial is a disc with its note letter inside, under the number. The letter always sits in the same place, and the lit ring sits on the disc. The crowded places are opened up. 6 sits clear above the -6 line, 8 and 9 have room for M2 between them, and 15 is lower so M7 and M2 leave 8 at different angles. It is about 7% taller.
+
+**C · wide.** A's layout on a wider canvas, with the columns 150 units apart instead of about 120. The ladder panel grows to 600 px on a wide screen, so on a shared screen it gets the most room and the brackets aren't squeezed.
+
+All three show no touches in normal and Projector mode, with C or A as the fundamental. Each still plays: P5 gives 3:2, adding 5 gives 2:3:5, and after Projector mode M3 gives 5:4 and lights alone.
+
+**Artifacts:**
+- [the four ladders side by side: now, A tidy, B stars, C wide](Projects/Rational Hearing/constellation/constellation-compare.png)
+- [A · tidy, the whole page to play with: your handout's shape, every label clear](Projects/Rational Hearing/constellation/constellation-a-tidy.html)
+- [B · stars, the whole page: each partial a disc with its note inside](Projects/Rational Hearing/constellation/constellation-b-stars.html)
+- [C · wide, the whole page: A on a wider canvas, ladder panel 600 px](Projects/Rational Hearing/constellation/constellation-c-wide.html)
+- [the live ladder now, where the six touches are](Projects/Rational Hearing/constellation/current-normal.png)
+- [A's ladder](Projects/Rational Hearing/constellation/a-tidy-normal.png)
+- [B's ladder](Projects/Rational Hearing/constellation/b-stars-normal.png)
+- [C's ladder](Projects/Rational Hearing/constellation/c-wide-normal.png)
+- [A in Projector mode](Projects/Rational Hearing/constellation/a-tidy-projector.png)
+- [B in Projector mode](Projects/Rational Hearing/constellation/b-stars-projector.png)
+- [C in Projector mode](Projects/Rational Hearing/constellation/c-wide-projector.png)
+- [B with A as fundamental, so the letters are C# and G#](Projects/Rational Hearing/constellation/b-stars-fA-normal.png)
+- [C beside the readout and spectrum at 1440 × 900](Projects/Rational Hearing/constellation/c-wide-section-1440.png)
+- [A beside the readout at 1440 × 900](Projects/Rational Hearing/constellation/a-tidy-section-1440.png)
+- [B beside the readout at 1440 × 900](Projects/Rational Hearing/constellation/b-stars-section-1440.png)
+- [the side-by-side sheet](Projects/Rational Hearing/constellation/compare.html)
+- [the shared ladder, its placement solver and the brackets](Projects/Rational Hearing/constellation/ladder-solver.js)
+- [builds the three versions from the live page, one config each](Projects/Rational Hearing/constellation/build.mjs)
+- [the collision check: ink boxes, 4 px touch, normal and Projector](Projects/Rational Hearing/constellation/collide.mjs)
+- [shoots each version's section at 1440](Projects/Rational Hearing/constellation/shoot-section.mjs)
+- [each version still plays, before and after Projector](Projects/Rational Hearing/constellation/check-taps.mjs)
+- [3 of 3 pass](Projects/Rational Hearing/constellation/check-taps.json)
+- [the six touches on the live page](Projects/Rational Hearing/constellation/current-collisions.json)
+- [A: none](Projects/Rational Hearing/constellation/a-tidy-collisions.json)
+- [B: none](Projects/Rational Hearing/constellation/b-stars-collisions.json)
+- [C: none](Projects/Rational Hearing/constellation/c-wide-collisions.json)
+- [what each version does and what was measured](Projects/Rational Hearing/constellation/README.md)
+- [last cycle's student-link check result, left uncommitted then](Projects/Rational Hearing/online/check-student-link.json)
+
+_Text touching on the ladder (closer than 4 px), measured at 1440 wide_
+| version | normal | Projector | A as fundamental |
+| --- | --- | --- | --- |
+| now (0.3.1) | 6 | 6 | — |
+| A · tidy | 0 | 0 | 0 / 0 |
+| B · stars | 0 | 0 | 0 / 0 |
+| C · wide | 0 | 0 | 0 / 0 |
+
+_Changed in the workshop:_ README — new workshop folder for the constellation study: the three versions and what was measured
+
+_Left rough:_ Headless Chromium only, as before. Nobody has seen the versions in a real shared screen or call. The live page is unchanged until you pick one, and the earlier student-link and run-sheet checks were not re-run on the study copies.
+
+_Next moves named:_ Fold the version you pick into rational-hearing.html, then re-run every earlier check script (student link, run sheet, back-row) on it. · Then the other dense graphics: the just-against-equal row and the spectrum's number line get the same touch check, with versions to pick from if they need them.
+<sub>`rational-hearing-steward-014` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-eb5385159c" -->
+### 2026-11-29 — cycle 5
+
+taught item 7
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="rational-hearing-steward-012" -->
 ### 2026-11-15 — cycle 4 — A run sheet for one online class: thirteen moments in the handout's order, each a student link ready to paste into the chat.
 > shipped · run sheet and hush fix, 19 of 19 checks pass · steward leans try it in one class

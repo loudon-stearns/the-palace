@@ -1,0 +1,34 @@
+{
+  "page": "/Users/loudonstearns/Documents/The Palace/Projects/Rational Hearing/rational-hearing.html",
+  "measured": "2026-11-29T20:06:48.128Z",
+  "runs": [
+    {
+      "present": "off",
+      "collisions": [
+        "line \"0\" through letter \"C\"",
+        "line \"P5\" through letter \"G\"",
+        "line \"M3\" through letter \"E\"",
+        "line \"-6\" through edge \"-3\"",
+        "line \"M2\" through letter \"D\"",
+        "line \"M7\" through letter \"B\""
+      ],
+      "count": 6,
+      "smallest_text_px": 7.9,
+      "shot": "current-normal.png"
+    },
+    {
+      "present": "on",
+      "collisions": [
+        "line \"0\" through letter \"C\"",
+        "line \"P5\" through letter \"G\"",
+        "line \"M3\" through letter \"E\"",
+        "line \"-6\" through edge \"-3\"",
+        "line \"M2\" through letter \"D\"",
+        "line \"M7\" through letter \"B\""
+      ],
+      "count": 6,
+      "smallest_text_px": 7.9,
+      "shot": "current-projector.png"
+    }
+  ]
+}
