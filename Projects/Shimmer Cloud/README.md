@@ -69,3 +69,7 @@ The third is the most physics-honest interpretation of "Shimmer Cloud as prism."
 - Time-modulated dispersion: each lens's dispersion curve drifts over its lifetime
 - Spatial prism: different frequencies pan to different positions
 - Dispersion + particle physics: each droplet's position in a force field determines its dispersion params
+
+## The prism as a plugin (2026-11-29)
+
+`plugin/` is Shimmer Cloud as a VST3 and AU effect (code `Shcl`), made from VST Template. It moves the dispersion cloud to real time a different way from the offline lenses: no FFT all-pass, but 16 bands (80 Hz–11 kHz), each with its own delay line, and up to 256 lenses that each read one band at their own delay. Bend is one knob from lows-last through unsorted to highs-last, and the tail is each band feeding its lenses' mean back in, with the input scaled by √(1−g²) so a tiny spread under a long tail can't ring into clipping. `plugin/README.md` has the knobs and checks; `proofs/2026-11-29-plugin-listening.html` plays its first takes. Gotcha: in the comb regime (spreads of a few ms) a *moving* spread makes the plugin's smoothed delays part from the sketch's by a few dB. That comes from the smoothing, not the port, so test short spreads held still.

@@ -1,0 +1,29 @@
+{
+  "name": "Shimmer Cloud",
+  "target": "ShimmerCloud",
+  "company": "Loudon Live",
+  "bundle_id": "com.LoudonLive.ShimmerCloud",
+  "manufacturer_code": "Loud",
+  "plugin_code": "Shcl",
+  "kind": "effect",
+  "version": "0.1.0",
+  "hostcheck": [
+    "spread=2000",
+    "bend=-0.8",
+    "interval=12",
+    "mix=100"
+  ],
+  "ui": {
+    "width": 900,
+    "height": 560,
+    "min": [
+      820,
+      520
+    ],
+    "max": [
+      1600,
+      1000
+    ],
+    "direction": "bench"
+  }
+}

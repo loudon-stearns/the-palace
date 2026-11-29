@@ -1,0 +1,116 @@
+{
+ "takes": {
+  "default": {
+   "name": "the plugin as it opens",
+   "settings": {
+    "spread": 300.0,
+    "bend": 0.7,
+    "lenses": 3,
+    "drift": 3.0,
+    "interval": 0.0,
+    "tail": 3.0,
+    "mix": 50.0
+   },
+   "click_lows_s": 0.135,
+   "click_highs_s": 0.272,
+   "highs_minus_lows_s": 0.136,
+   "hangs_past_words_s_40dB": 0.33
+  },
+  "highs": {
+   "name": "bend +1 \u00b7 highs last, 1.5 s",
+   "settings": {
+    "spread": 1500.0,
+    "bend": 1.0,
+    "lenses": 3,
+    "drift": 3.0,
+    "interval": 0.0,
+    "tail": 3.0,
+    "mix": 60
+   },
+   "click_lows_s": 0.361,
+   "click_highs_s": 1.315,
+   "highs_minus_lows_s": 0.954,
+   "hangs_past_words_s_40dB": 1.41
+  },
+  "scatter": {
+   "name": "bend 0 \u00b7 no sort, a scattered cloud",
+   "settings": {
+    "spread": 1500.0,
+    "bend": 0.0,
+    "lenses": 3,
+    "drift": 3.0,
+    "interval": 0.0,
+    "tail": 3.0,
+    "mix": 60
+   },
+   "click_lows_s": 0.707,
+   "click_highs_s": 0.879,
+   "highs_minus_lows_s": 0.172,
+   "hangs_past_words_s_40dB": 1.91
+  },
+  "lows": {
+   "name": "bend \u22121 \u00b7 lows last, 1.5 s",
+   "settings": {
+    "spread": 1500.0,
+    "bend": -1.0,
+    "lenses": 3,
+    "drift": 3.0,
+    "interval": 0.0,
+    "tail": 3.0,
+    "mix": 60
+   },
+   "click_lows_s": 1.293,
+   "click_highs_s": 0.323,
+   "highs_minus_lows_s": -0.97,
+   "hangs_past_words_s_40dB": 1.79
+  },
+  "far": {
+   "name": "pushed far \u00b7 6 s spread, 20 s tail, 256 lenses",
+   "settings": {
+    "spread": 6000.0,
+    "bend": 0.8,
+    "lenses": 4,
+    "drift": 3.0,
+    "interval": 0.0,
+    "tail": 20.0,
+    "mix": 70
+   },
+   "click_lows_s": 1.566,
+   "click_highs_s": 4.837,
+   "highs_minus_lows_s": 3.271,
+   "hangs_past_words_s_40dB": 7.43
+  },
+  "fifth": {
+   "name": "a fifth at the door, 8 s tail",
+   "settings": {
+    "spread": 800.0,
+    "bend": 0.7,
+    "lenses": 3,
+    "drift": 12.0,
+    "interval": 7.0,
+    "tail": 8.0,
+    "mix": 60
+   },
+   "click_lows_s": 0.28,
+   "click_highs_s": 0.684,
+   "highs_minus_lows_s": 0.404,
+   "hangs_past_words_s_40dB": 1.22
+  },
+  "tiny": {
+   "name": "very small \u00b7 4 ms spread, 0.05 ct drift",
+   "settings": {
+    "spread": 4.0,
+    "bend": 0.7,
+    "lenses": 3,
+    "drift": 0.05,
+    "interval": 0.0,
+    "tail": 0.3,
+    "mix": 50
+   },
+   "click_lows_s": 0.03,
+   "click_highs_s": 0.032,
+   "highs_minus_lows_s": 0.002,
+   "hangs_past_words_s_40dB": -0.07
+  }
+ }
+}

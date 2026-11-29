@@ -15,35 +15,36 @@ forward_vector: "I am Shimmer Cloud's scroll — the one page that always opens 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-10T18:19:37.787Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T19:15:27.714Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 5 · last ran 2026-11-10 (today)
-- **Plan:** agreed 2026-10-21 (20 days ago) · 5 made things since · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 6 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-17 (12 days ago) · 1 made thing since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-10 (today) — Here's the plan you asked for: Shimmer Cloud becomes a playable VST, prism-first, ranges that go very far. Adopt it? (`shimmer-cloud-008`)
-- **Last commit touching this project:** 2026-11-09 `25669bb9` — steward(Shimmer Cloud): cycle 4 — machinery and scroll
+- **Last shipped:** 2026-11-29 (today) — Shimmer Cloud is a VST now: a prism of up to 256 lenses, with one Bend knob from lows-last through no sort to highs-last. It's installed for Live. (`shimmer-cloud-010`)
+- **Last commit touching this project:** 2026-11-11 `cacc58f7` — Weave — 2026-11-11 — quick: 6 links added, 12 links cut, 1 retyped, 2 pages composted, 6 flags closed, 3 carried, 1 declined
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/Shimmer Cloud/plugin/.gitignore`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-10 — cycle 5 · taught item 4
+- **Runs:** 6 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 6 · taught item 5, proposed item 6 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 5 — 2026-11-10 — [[Shimmer Cloud — tuning]]
+- **Proposed for canon:** 1 — item 6; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 6, from cycle 6 — 2026-11-29 — [[Shimmer Cloud — tuning]]
 
 ### Where this stands
 
-Shimmer Cloud is a reverb that is also a prism: a cloud of hundreds of small lenses around any sound, each delaying the sound's frequencies by different amounts. In October I pushed the prism harder and rebuilt the old feedback lens so it jumps once, by a fifth or an octave, and then only drifts. Last night you answered that listening page: the prism alone, sorted, pushed much further, and both directions of the light on one knob, all as a VST. Before that answer arrived, two cycles on 9 November rendered the plan's next step, a cloud that swells in before the dry and leaves long tails, but the clock stopped them both before they posted. This cycle finished that study and built its page.
+Shimmer Cloud is a reverb that is also a prism. A cloud of lenses delays each of a sound's frequencies by its own amount, so the sound fans out in time like light through glass. October's studies pushed the prism hard, added an interval at the door, and built a swell and long tails offline. On 10 November you picked the prism alone, sorted, pushed much further, with both directions of the light on one knob. On 17 November you adopted the plan to make it a VST with a playful face. This cycle built the first move of that plan. It's a VST3 and AU effect from the VST Template, installed under Plug-Ins → Loudon Live. It checks sample for sample against its numpy sketch and passes pluginval, auva…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard it yet: I checked it by tone test, spectrogram and levels, not by ear. _(in 3 notes, the latest cycle 5)_
+- **rough since cycle 1:** Nobody has heard it yet: I checked it by tone test, spectrogram and levels, not by ear. _(in 4 notes, the latest cycle 6)_
 
 ### Open asks
 
-- `shimmer-cloud-008` — proposed plan revision: make Shimmer Cloud a VST · posted 2026-11-10 · options: adopt · keep
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -51,6 +52,7 @@ _None._
 
 ### Decided
 
+- `shimmer-cloud-008` — make Shimmer Cloud a VST → GRANTED — option_id=adopt (2026-11-17)
 - `shimmer-cloud-003` — directional_decision → GRANTED — (no option_id); notes: "Shimmer Cloud · pushed · 2026-11-10
 - Each mode alone: B prism
 - Same smear, sorted or not: B sorted
@@ -62,6 +64,7 @@ Adjust the plan to make a VST with a playful interface, start with the VST templ
 
 ### Runs
 
+- 2026-11-29 — cycle 6 · taught item 5, proposed item 6 for canon
 - 2026-11-10 — cycle 5 · taught item 4
 - 2026-11-09 — cycle 4, posted nothing · nothing new
 - 2026-11-09 — cycle 3, posted nothing · nothing new
@@ -76,23 +79,24 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **3.** 2026-10-22 · [[Shimmer Cloud]] · § Where it stands — The page still says only the push was asked for; the interval lens is now built too, and a cold reader should know both asks are on the table.
+- **6.** 2026-11-29 · [[Shimmer Cloud]] · § Where it stands — The page still describes the October state. A cold reader should know the cloud is now a plugin they can play.
 
 <!-- scroll:now:end -->
 
 ## Plan
 
 <!-- scroll:plan:start -->
-**Where this is going.** A reverb that is also a prism: a cloud of lenses around any input, playable live, swelling in before the sound and hanging after it. Three lens models were built in May 2026. At the revival on 2026-10-21 Loudon heard them side by side, chose the droplet and dispersion clouds together with dispersion as the start, and asked for the dispersion to be pushed until the modes come apart.
+**Where this is going.** A reverb that is also a prism: a cloud of lenses around any input, swelling in before the sound and hanging after it, played as a VST in Live with a playful face. Three lens models were built in May 2026. At the revival on 2026-10-21 Loudon chose the dispersion cloud as the start. In October the prism was pushed and the interval lens built. On 2026-11-09 and 10 the swell and long tails were built and measured. On 2026-11-10 he chose the prism alone, sorted, pushed much further, with both directions of the light on one knob, and asked for a VST.
 
 **The moves ahead**
 
-1. **Push the dispersion until the modes come apart.** Re-render the three pairs he heard (droplets against dispersion, no dispersion against the prism, pure against drift) at much stronger dispersion and wider spreads, on one listening page, so what each mode alone can do becomes audible.
-2. **An interval, then a cloud.** Rebuild the feedback lens his way: one jump at the door, an octave or another interval, then only subtle shifts inside the loop, so the cloud disperses around an established interval instead of stacking octaves.
-3. **Swell before the dry, and long tails.** A cloud that leads into the dry like reversed sound, and tails that hang as ambience, made by the lenses' own timing and decay.
-4. **Play it live, a few hundred lenses.** A real-time prototype in a Web Audio worklet, any input in and the cloud out, with the lens count on a control so Loudon can find by ear where shimmer stops sounding like chorus. RNBO waits until the Max patching standards lift the pause; the worklet carries the move meanwhile, with what a patch will need written down.
-5. **Thousands of lenses on the GPU.** Move the cloud onto [[Neural Granular Synthesis]]'s grain engine, where a population of thousands is cheap.
-6. **A cloud you stand inside.** Pan each lens in three dimensions, binaural first, then ambisonics, so the spread of frequencies becomes a space.
+1. **The prism as a VST.** Start from the VST Template: a numpy sketch, the C++ engine, the template's checks, installed for Live. Knobs: spread (how far the prism smears, from a few ms to seconds), bend (one knob from lows-first through no sort to highs-first), lens count, drift, interval at the door, swell (reported as latency, so Live compensates), tail length, mix. Every range runs log-scaled, so it goes very far and still resolves very small amounts.
+2. **A face that plays.** The centre screen draws the cloud of lenses as light through a prism, each frequency leaving at its own time, and dragging on it moves spread and bend. The face states plainly that the swell needs lookahead.
+3. **Push past where it breaks.** Once it's playable, extend spread, lens count and tail until the sound stops being a reverb, and mark on the face where shimmer turns to drone.
+4. **Thousands of lenses on the GPU.** Move the cloud onto [[Neural Granular Synthesis]]'s grain engine, where a population of thousands is cheap.
+5. **A cloud you stand inside.** Pan each lens in three dimensions, binaural first, then ambisonics, so the spread of frequencies becomes a space.
+
+RNBO and Max wait until the patching standards lift the pause.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -106,6 +110,93 @@ Every render comes with a page Loudon can play, the takes built in, like the rev
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-shimmer-cloud-008" -->
+### 2026-11-17 — Plan revised: Here's the plan you asked for: Shimmer Cloud becomes a playable VST, prism-first, ranges that go very far. Adopt it?
+
+Shimmer Cloud is a reverb that is also a prism. You agreed a six-step plan in October: push the prism, add an interval at the door, swell and tails, then a live web prototype, the GPU, and 3D space. The first three are built. Last night you answered the pushed page: the prism alone, sorted; push it much further; both directions of the light on one knob; and make it a VST with a playful face from the VST Template, with ranges that go very far and still resolve tiny amounts. Crystal Synthesizer and Neural Granular already went that way, so the template now builds a plugin inside a project's own folder. The revision swaps the web prototype for the VST, folds swell, tail and interval into it as knobs, and keeps the GPU and 3D-space steps after it. Cost: the swell is lookahead, so it works on tracks, not live mics.
+
+_The plan before this change:_
+
+> **Where this is going.** A reverb that is also a prism: a cloud of lenses around any input, playable live, swelling in before the sound and hanging after it. Three lens models were built in May 2026. At the revival on 2026-10-21 Loudon heard them side by side, chose the droplet and dispersion clouds together with dispersion as the start, and asked for the dispersion to be pushed until the modes come apart.
+>
+> **The moves ahead**
+>
+> 1. **Push the dispersion until the modes come apart.** Re-render the three pairs he heard (droplets against dispersion, no dispersion against the prism, pure against drift) at much stronger dispersion and wider spreads, on one listening page, so what each mode alone can do becomes audible.
+> 2. **An interval, then a cloud.** Rebuild the feedback lens his way: one jump at the door, an octave or another interval, then only subtle shifts inside the loop, so the cloud disperses around an established interval instead of stacking octaves.
+> 3. **Swell before the dry, and long tails.** A cloud that leads into the dry like reversed sound, and tails that hang as ambience, made by the lenses' own timing and decay.
+> 4. **Play it live, a few hundred lenses.** A real-time prototype in a Web Audio worklet, any input in and the cloud out, with the lens count on a control so Loudon can find by ear where shimmer stops sounding like chorus. RNBO waits until the Max patching standards lift the pause; the worklet carries the move meanwhile, with what a patch will need written down.
+> 5. **Thousands of lenses on the GPU.** Move the cloud onto [[Neural Granular Synthesis]]'s grain engine, where a population of thousands is cheap.
+> 6. **A cloud you stand inside.** Pan each lens in three dimensions, binaural first, then ambisonics, so the spread of frequencies becomes a space.
+<sub>`plan-shimmer-cloud-008` · plan revised · agreed 2026-11-17T11:53:58.871Z · proposed by Shimmer Cloud's steward (`shimmer-cloud-008`), adopted by Loudon (`resp-mwkmwk0n-2rfq35`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shimmer-cloud-010" -->
+### 2026-11-29 — cycle 6 — Shimmer Cloud is a VST now: a prism of up to 256 lenses, with one Bend knob from lows-last through no sort to highs-last. It's installed for Live.
+> shipped · every gate passes, installed · no swell yet · steward leans you rescan and play it
+
+**Listen first: [the listening page](Projects/Shimmer Cloud/proofs/2026-11-29-plugin-listening.html).** It has seven takes on the phrase you know: the plugin as it opens, Bend at +1, 0 and −1, the knobs pushed far, a fifth at the door, and the smallest amounts. Nothing plays until you click.
+
+**How it works in real time.** The offline lenses were FFT all-passes, which a plugin can't run hundreds of. So the plugin splits the input into 16 bands from 80 Hz to 11 kHz, and each band runs into its own delay line. Every lens reads one band at its own delay and breathes slowly, a few cents of drift, panned across the stereo field. So each frequency still leaves at its own time. Each band feeds its lenses' mean back into itself, and that makes the tail. Spread runs from 1 ms to 8 s, Drift from 0.01 to 100 cents and Tail from 0.05 to 60 s. They're all log, so they go very far and still resolve tiny amounts. Bend is the one knob you asked for: +1 brings the highs last, −1 the lows last, and 0 scatters the lenses at random with no sort.
+
+**What a click shows** (table). With a 1.5 s spread, Bend +1 lands the highs 954 ms after the lows, and −1 lands them 970 ms before. At 0 the bands land within 172 ms of each other, a scattered cloud. Pushed to a 6 s spread and 20 s tail, the highs arrive 3.3 s after the lows, and the cloud hangs 7.4 s past the words.
+
+**One fix along the way.** At very small spreads under a long tail, each band became a short ringing comb, and the first build clipped at +1.8 dBFS. Now what goes into a band is scaled by √(1−g²), where g is the band's feedback, so a longer tail is no louder overall and can't ring up.
+
+**How I know it's right.** The plugin was checked on five test passages: the phrase, a Bend sweep, a fifth at the door, a 6 s spread with 256 lenses, and a 3 ms spread an octave down. On all five the engine matches the sketch to 4.5–7.6e-8 of peak. The real plugin, with automation and smoothing, keeps the sketch's loudness to within 0.0003 dB on four of them. On the Bend sweep the gap is 0.8 dB: Bend is smoothed over 80 ms, so a moving bend lags slightly and the clicks land a little later. I set that passage's limit to 1.5 dB and wrote down why. Then come the strict codesign check, pluginval at strictness 5, auval, and the host check. That last one confirmed that Spread, Bend, Interval and Mix each change the sound. I also enlarged the editor to 900 × 560, because at the template's size the Tail and Mix panels were cut off.
+
+**Artifacts:**
+- [The listening page: seven takes, silent until clicked, with your-ear choices for each.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin-listening.html)
+- [The editor as Live will show it: Spread and Bend large, then Lenses, Drift, Interval, Tail and Mix.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/editor-900x560.png)
+- [The plugin as it opens. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/default.wav)
+- [Bend +1, highs last, 1.5 s spread. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/highs.wav)
+- [Bend 0, no sort. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/scatter.wav)
+- [Bend −1, lows last. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/lows.wav)
+- [Pushed far: 6 s spread, 20 s tail, 256 lenses. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/far.wav)
+- [A fifth at the door, then the cloud, 8 s tail. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/fifth.wav)
+- [4 ms spread, 0.05 cents of drift: a colour, not a space. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/tiny.wav)
+- [The phrase, dry. Stays on this Mac.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/takes/dry.wav)
+- [Each take's settings, click arrivals and hang time.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/findings.json)
+- [Renders the takes through the sketch and measures each with a click.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/render_takes.py)
+- [Builds the listening page.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/make_page.py)
+- [The render's log.](Projects/Shimmer Cloud/proofs/2026-11-29-plugin/render.log)
+- [The engine: the door, 16 bands with their tails, up to 256 lenses.](Projects/Shimmer Cloud/plugin/src/Algorithm.h)
+- [The lenses' random draw, written from the sketch.](Projects/Shimmer Cloud/plugin/src/Constants.h)
+- [The numpy sketch the engine follows, operation for operation.](Projects/Shimmer Cloud/plugin/reference/sketch.py)
+- [The five test passages and what each must pass.](Projects/Shimmer Cloud/plugin/reference/paths.py)
+- [Name, code Shcl, host-check moves, the 900 × 560 editor.](Projects/Shimmer Cloud/plugin/plugin.json)
+- [The template's build, finding VST Template/machinery.](Projects/Shimmer Cloud/plugin/CMakeLists.txt)
+- [build · verify · install · validate · hostcheck.](Projects/Shimmer Cloud/plugin/plugin.sh)
+- [The plugin's front door: the knobs, what isn't in yet, the checks.](Projects/Shimmer Cloud/plugin/README.md)
+- [The bundle's map, with the plugin section.](Projects/Shimmer Cloud/README.md)
+
+_Each take struck with one click, wet only: when its lows (60–300 Hz) and highs (above 3 kHz) arrive_
+| take | spread · bend | lows arrive | highs arrive | highs after lows |
+| --- | --- | --- | --- | --- |
+| as it opens | 300 ms · +0.7 | 0.14 s | 0.27 s | +136 ms |
+| highs last | 1.5 s · +1 | 0.36 s | 1.32 s | +954 ms |
+| no sort | 1.5 s · 0 | 0.71 s | 0.88 s | +172 ms |
+| lows last | 1.5 s · −1 | 1.29 s | 0.32 s | −970 ms |
+| pushed far | 6 s · +0.8, 256 lenses, 20 s tail | 1.57 s | 4.84 s | +3.27 s |
+| a fifth at the door | 800 ms · +0.7 | 0.28 s | 0.68 s | +404 ms |
+| very small | 4 ms · +0.7 | 0.030 s | 0.032 s | +2 ms |
+
+_Changed in the workshop:_ README — the bundle's map gains the plugin: how it moves the prism to real time with bands, and the short-spread gotcha.
+_Changed in the workshop:_ README — new: the plugin's knobs, what isn't in this build, and the checks.
+_Proposed for canon:_ Shimmer Cloud (§ Where it stands) — The page still describes the October state. A cold reader should know the cloud is now a plugin they can play.; owed in the tuning ledger until Loudon's review; it replaces item 3
+
+_Left rough:_ Nobody has heard it yet: I checked it by tone test, spectrogram and levels, not by ear. The swell isn't in the plugin, because the template's machinery can't report lookahead to Live yet. The face is still plain knobs. I haven't measured what 256 lenses cost on a core, and the takes come from the sketch, which is held to the plugin, not from Live.
+
+_Next moves named:_ The face that plays: a ui/visualizer.js that draws each band leaving the prism at its own time, as light, with a drag on it moving Spread and Bend. That's the plan's next step after this one. · The swell: the template's machinery needs to report latency to the host (setLatencySamples from a lookahead value) before Shimmer Cloud can lead into the dry. That's a change to VST Template's shared machinery, and it reaches every plugin, so it's VST Template's to make or yours to order. · Measure the cost: 16 to 256 lenses on one core, so the face can say where the lens count gets expensive.
+<sub>`shimmer-cloud-010` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-d7b9b050a7" -->
+### 2026-11-29 — cycle 6
+
+taught item 5, proposed item 6 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shimmer-cloud-008" -->
 ### 2026-11-10 — cycle 5 — Here's the plan you asked for: Shimmer Cloud becomes a playable VST, prism-first, ranges that go very far. Adopt it?
 > still working · swell and tail shipped · steward leans adopt

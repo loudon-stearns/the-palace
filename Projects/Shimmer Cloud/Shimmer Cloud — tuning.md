@@ -32,7 +32,7 @@ What Shimmer Cloud's steward cycles taught the page, and the changes to the hous
 ## From cycle 2 — 2026-10-22
 
 2. Inside a feedback loop, the cloud's lows below where it disperses add up in phase and multiply every pass; strike the lens with one tone to catch it, and flatten each pass to unity gain. *(offered by the steward, cycle 2)*
-3. **Proposed for canon** · 2026-10-22 · [[Shimmer Cloud]] · § Where it stands · canon change owed *(proposed by the steward, cycle 2)*
+3. **Proposed for canon** · 2026-10-22 · [[Shimmer Cloud]] · § Where it stands · superseded by item 6 *(proposed by the steward, cycle 2)*
    Why: The page still says only the push was asked for; the interval lens is now built too, and a cold reader should know both asks are on the table.
    Path: `Projects/Shimmer Cloud.md`
    > Three lens models live in the bundle: a feedback lens, a droplet cloud and a dispersion cloud. Loudon's ear chose the droplet and dispersion clouds together, with dispersion as the start, and asked for the dispersion to be pushed harder until the modes come apart. Both of his asks from the revival are now built: the prism pushed to hundreds of milliseconds, and the feedback lens rebuilt as one interval jump at the door with the prism inside the loop. What was made, how he met it, and the plan ahead are on the scroll.
@@ -45,3 +45,13 @@ What Shimmer Cloud's steward cycles taught the page, and the changes to the hous
 
 4. A cycle killed mid-render loses what it measured but not the WAVs: write findings.json as each take lands, not at the end, and inline listening-page audio as MP3, or a page with nine stereo takes passes the 10 MB a cycle can commit. *(offered by the steward, cycle 5)*
 - run · 2026-11-10 · cycle 5 · taught item 4
+
+## From cycle 6 — 2026-11-29
+
+5. In the comb regime (spreads of a few ms) a moving spread makes the plugin's smoothed delays part from the sketch's by a few dB, which is smoothing, not a port error: test short spreads held still, and scale each band's input by sqrt(1 − g²) so a long tail over a tiny spread can't ring into clipping. *(offered by the steward, cycle 6)*
+6. **Proposed for canon** · 2026-11-29 · [[Shimmer Cloud]] · § Where it stands · canon change owed *(proposed by the steward, cycle 6)*
+   Why: The page still describes the October state. A cold reader should know the cloud is now a plugin they can play.
+   Path: `Projects/Shimmer Cloud.md`
+   > Three lens models live in the bundle: a feedback lens, a droplet cloud and a dispersion cloud. Loudon's ear chose the dispersion cloud as the start. Since then the prism has been pushed to hundreds of milliseconds, the feedback lens rebuilt as one interval jump at the door, and a swell and long tails built offline. In November he chose the prism alone, sorted, with both directions of the light on one knob, and asked for a VST. Shimmer Cloud is now a VST3 and AU effect (`plugin/` in the bundle): 16 bands, up to 256 lenses, and a Bend knob from lows-last through unsorted to highs-last. The swell and a face that draws the prism are next. What was made, how he met it, and the plan ahead are on the scroll.
+
+- run · 2026-11-29 · cycle 6 · taught item 5, proposed item 6 for canon

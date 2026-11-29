@@ -28,3 +28,12 @@
 {"event":"TOOL_CALL","ts":"2026-11-10T18:19:37.787Z","tool":"write_blackboard","args":{"message_id":"shimmer-cloud-008"},"result":"emitted+validated+appended"}
 {"event":"CYCLE_COMPLETE","ts":"2026-11-10T18:19:37.787Z","iteration":5,"stop_reason":"end_turn","posted_messages":["shimmer-cloud-006","shimmer-cloud-007","shimmer-cloud-008"],"pending_after":["shimmer-cloud-008"]}
 {"event":"PAGE_EDIT","ts":"2026-11-10T18:19:37.787Z","cycle":5,"path":"Projects/Shimmer Cloud/README.md","why":"the bundle's map gains the swell-and-tail section: how the backward loop makes the swell, the hole at the onset, and the live lookahead cost."}
+{"event":"CYCLE_6_SPAWN","ts":"2026-11-29T19:15:27.714Z","dispatched_by":"bbs-actuator","model":"claude-opus-5-5"}
+{"event":"TOOL_CALL","ts":"2026-11-29T19:15:27.714Z","tool":"write_blackboard","args":{"message_id":"shimmer-cloud-009"},"result":"emitted+validated+appended"}
+{"event":"TOOL_CALL","ts":"2026-11-29T19:15:27.714Z","tool":"write_blackboard","args":{"message_id":"shimmer-cloud-010"},"result":"emitted+validated+appended"}
+{"event":"CYCLE_COMPLETE","ts":"2026-11-29T19:15:27.714Z","iteration":6,"stop_reason":"end_turn","posted_messages":["shimmer-cloud-009","shimmer-cloud-010"],"pending_after":[]}
+{"event":"WORKSHOP_LEFTOVERS","ts":"2026-11-29T19:15:27.714Z","cycle":6,"iteration":6,"barren":false,"count":1,"paths":[{"path":"Projects/Shimmer Cloud/plugin/.gitignore","state":"new"}]}
+{"event":"PAGE_EDIT","ts":"2026-11-29T19:15:27.714Z","cycle":6,"path":"Projects/Shimmer Cloud/README.md","why":"the bundle's map gains the plugin: how it moves the prism to real time with bands, and the short-spread gotcha."}
+{"event":"PAGE_EDIT","ts":"2026-11-29T19:15:27.714Z","cycle":6,"path":"Projects/Shimmer Cloud/plugin/README.md","why":"new: the plugin's knobs, what isn't in this build, and the checks."}
+{"event":"PROPOSED_FOR_CANON","ts":"2026-11-29T19:15:27.714Z","cycle":6,"page":"Shimmer Cloud","path":"Projects/Shimmer Cloud.md","place":"§ Where it stands","why":"The page still describes the October state. A cold reader should know the cloud is now a plugin they can play.","item":6,"ledger":"Projects/Shimmer Cloud/Shimmer Cloud — tuning.md"}
+{"event":"PROPOSAL_SUPERSEDED","ts":"2026-11-29T19:15:27.714Z","cycle":6,"item":"3","by":6}
