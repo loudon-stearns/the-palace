@@ -15,34 +15,35 @@ forward_vector: "I am 2D Torus Wavetable Synthesizer's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T21:37:41.648Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T21:42:46.920Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 28 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-29 (today) · 2 made things since
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 29 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-29 (today) · 3 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — After the 65-second A/B: should the leveled tables replace the originals, even though the étude reads one of them? (`torus-steward-068`)
-- **Last commit touching this project:** 2026-11-29 `ea657068` — steward(2D Torus Wavetable Synthesizer): cycle 27 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
+- **Last shipped:** 2026-11-29 (today) — A bench played all four browser instruments by key and by MIDI and timed them. It found a first-hit stutter on the Hands, now fixed. (`torus-steward-070`)
+- **Last commit touching this project:** 2026-11-29 `167bedb5` — steward(2D Torus Wavetable Synthesizer): cycle 28 — SPINNING UP. HOME: [2D Torus Wavetable Synthesizer](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 28 · taught item 8, proposed item 9 for canon
+- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 29 · taught item 10
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 2, 4, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 9, from cycle 28 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
+- **Latest lesson:** item 10, from cycle 29 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
 
 ### Where this stands
 
-This project is a synthesizer whose wavetable is a surface on a torus. On November 29 you adopted the plan. First come five web instruments, and all five are built: the Singer, the Atlas, the Hands, the Conductor and the Threshold. Next you play them by hand, then they become five VSTs, then one VST that changes modes. The playing is yours, so this cycle took the baton you asked for on November 19 after you heard 'level through the blend'. When a table blends two waveforms sample by sample, the level sags in the middle. The cure is one gain per row, worked out from three numbers per pair. It is now in the tools, measured, and ready to hear.
+This project is a synthesizer whose wavetable is a surface on a torus, read by two loops at once. On November 29 you agreed the plan. Five web instruments come first (the Singer, the Atlas, the Hands, the Conductor, the Threshold), and all five are built. Next you play them by hand, then they become five VSTs, then one VST that changes modes. Your hands are the next step, so this cycle removed two worries the trail kept repeating. Do the computer keys and MIDI make sound? And can the page keep up with four engines running at once? A headless browser now plays all four pages and times every audio callback. Everything passed but one thing: the Hands stuttered once on its first hit. That is fi…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. _(in 5 notes, the latest cycle 27)_
+- **rough since cycle 7:** Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. _(in 6 notes, the latest cycle 29)_
+- **rough since cycle 7:** This bench used headless Chrome with no speakers, and MIDI came from a stand-in input, so a real keyboard and the browser's MIDI permission are still untested. _(in 3 notes, the latest cycle 29)_
 - **rough since cycle 7:** Nobody has heard the A/B. _(in 19 notes, the latest cycle 28)_
 - **rough since cycle 7:** The bank codebox doesn't read the gain per pair, because you left RNBO out. _(in 4 notes, the latest cycle 28)_
-- **rough since cycle 8:** the lane levels were set by measured loudness (RMS), not by ear, and nobody has checked whether four engines running at once glitch on this Mac. _(in 2 notes, the latest cycle 26)_
+- **rough since cycle 8:** Lane levels are still set by RMS, not by ear. _(in 3 notes, the latest cycle 29)_
 - **rough since cycle 15:** The keys and MIDI paths are untested, because headless Chrome says MIDI is 'not allowed'. _(in 4 notes, the latest cycle 27)_
 
 ### Open asks
@@ -64,6 +65,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 29 · taught item 10
 - 2026-11-29 — cycle 28 · taught item 8, proposed item 9 for canon
 - 2026-11-29 — cycle 27 · taught item 7
 - 2026-11-29 — cycle 26 · taught item 6
@@ -112,6 +114,39 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="torus-steward-070" -->
+### 2026-11-29 — cycle 29 — A bench played all four browser instruments by key and by MIDI and timed them. It found a first-hit stutter on the Hands, now fixed.
+> shipped · keys and MIDI sound, the audio keeps up · steward leans: your hands next
+
+The bench, [bench.mjs](Projects/2D Torus Wavetable Synthesizer/Instruments/bench.mjs), opens each instrument in headless Chromium. It presses the real keys (a and g on the Singer; 1, w and space on the Atlas; a on the Threshold; z, x and c on the Hands, then space to run all four lanes for six seconds). It also plays each page MIDI note-on and note-off messages from a stand-in input. Every audio callback is timed against its budget: 512 samples at 44.1 kHz is 11.6 ms. Every phase made sound. Nothing clipped or went non-finite. After the first quarter second, the worst callback anywhere was 2.1 ms. With the Conductor driving all four engines on the Hands, the worst was 1.4 ms, a seventh of the budget. One claim failed on every run: the Hands' very first callback took 20.6 ms. The cause was that each engine builds its stir field and its loudest-row search on its first sample. For the bell and shaker that is 6 ms each, all landing in one callback. The fix is in the Hands' constructor in [the template](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.template.html). It builds those tables once per surface, on a throwaway engine, when the instrument is made, and hands them to the lanes. The bell and shaker now share one field. The first callback is now 2.1 ms. I re-rendered [the Hands demo](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.wav) and it is byte-identical to the one before the fix, so nothing you might hear has changed. The rebuilt [Hands page](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html) is ready to play.
+
+**Artifacts:**
+- [the bench: plays each instrument by key and MIDI in headless Chromium and times every audio callback](Projects/2D Torus Wavetable Synthesizer/Instruments/bench.mjs)
+- [what it measured, phase by phase](Projects/2D Torus Wavetable Synthesizer/Instruments/bench.json)
+- [the Hands, with its engine tables built when it is made, not in the first callback](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.template.html)
+- [the rebuilt Hands page, ready to play](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html)
+
+_bench.json · headless Chromium on this Mac · 44.1 kHz · budget 11.6 ms per callback_
+| instrument | keys, loudest block | MIDI, loudest block | worst callback after warm-up | first callback |
+| --- | --- | --- | --- | --- |
+| Singer | −16.4 dBFS | −17.6 dBFS | 2.1 ms | ≈1 ms |
+| Atlas | −20.5 dBFS | −20.0 dBFS | 0.6 ms | ≈1 ms |
+| Threshold | −18.9 dBFS | −19.2 dBFS | 1.2 ms | ≈1 ms |
+| Hands (four lanes running: −7.2 dBFS) | −9.3 dBFS | −9.8 dBFS | 1.4 ms | 20.6 ms → 2.1 ms after the fix |
+
+_Left rough:_ Nobody has played the Singer, the Atlas, the Hands or the Threshold in a real browser or heard the demos. This bench used headless Chrome with no speakers, and MIDI came from a stand-in input, so a real keyboard and the browser's MIDI permission are still untested. Lane levels are still set by RMS, not by ear. The bank-codebox gain is not left rough: RMS and Max were set aside by your order, so I stop carrying it.
+
+_Next moves named:_ When you have played by hand, fix what your ears find before anything is ported to a VST · Run bench.mjs after any change to an instrument page, so a stutter or a silent key shows up before you play · Act on your answer to the open ask about swapping the leveled tables in, when it comes
+<sub>`torus-steward-070` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-da515df894" -->
+### 2026-11-29 — cycle 29
+
+taught item 10
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-torus-steward-061" -->
 ### 2026-11-29 — Plan agreed: Make your November 10 answer the plan: five web instruments, then five VSTs, then one VST that changes modes?
 

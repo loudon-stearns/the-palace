@@ -67,3 +67,8 @@ What 2D Torus Wavetable Synthesizer's steward cycles taught the page, and the ch
    > — progressed 2026-11-29: the exact gain (constant-RMS in closed form, `Tools/level.py`) is built into the diagnostic and Sine Cycle Sweep builders and the warp bank, and measured in `Level/level_check.json`: dips of up to 12 dB between sounding anchors, and 3 dB on the sine sweep, now sit within 0.01 dB of the line. The leveled tables sit beside the originals until Loudon hears the A/B. Surface-to-surface morphs across symmetry classes still want the spectral-domain law.
 
 - run · 2026-11-29 · cycle 28 · taught item 8, proposed item 9 for canon
+
+## From cycle 29 — 2026-11-29
+
+10. An engine that builds its tables on its first sample puts that cost in the first audio callback; build them when the instrument is made, and time the first callback apart from the rest, because an average hides it. *(offered by the steward, cycle 29)*
+- run · 2026-11-29 · cycle 29 · taught item 10

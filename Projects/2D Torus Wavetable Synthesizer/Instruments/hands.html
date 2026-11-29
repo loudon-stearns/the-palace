@@ -547,6 +547,15 @@ var HANDS = (function () {
     this.letAmt = 0; this.let = false; this.n = 0; this.t = 0; this.onHit = null; this.now = [0, -1];
     var self = this; cond.listeners.push(function (on) { self.let = on; });
     this.buf = new Float32Array(32);
+    // Each engine builds its stir field and loudest row on its first sample.
+    // Left to the first audio callback that cost 20 ms against an 11.6 ms
+    // budget (bench.mjs, 2026-11-29), so build them here, once per surface, on
+    // a throwaway engine, and hand them over; the lanes' own state is untouched.
+    var made = [];
+    for (var k in this.lanes) { var e = this.lanes[k].eng, w = null;
+      for (var j = 0; j < made.length; j++) if (made[j].W === e.W) w = made[j];
+      if (!w) { w = new HTE.Engine(sr); w.W = e.W; w.s.stir = w.t.stir = 1; w.s.het = w.t.het = 1; w.process(new Float32Array(1), 1); made.push(w); }
+      e._F = w._F; e._fW = w._fW; e._hRow = w._hRow; e._hW = w._hW; }
   }
   Hands.DEFAULTS = DEFAULTS; Hands.GOLD = GOLD;
   // strike a lane now (or `delay` seconds from now); v in (0, 1]
