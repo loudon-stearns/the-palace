@@ -15,33 +15,33 @@ forward_vector: "I am 2D Torus Wavetable Synthesizer's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T17:18:43.016Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T17:25:25.309Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 25 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 26 · last ran 2026-11-29 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Make your November 10 answer the plan: five web instruments, then five VSTs, then one VST that changes modes? (`torus-steward-061`)
-- **Last commit touching this project:** 2026-11-19 `ed32323c` — handoff(2D Torus Wavetable Synthesizer): Implement the Y-axis level decision the page left open: the exact gain baked per row at table build, and a gain per pair for the bank
+- **Last shipped:** 2026-11-29 (today) — The Hands and the Conductor: four drums grown from surfaces, on a tempo curve you draw, keeping the étude's time to a hundredth of a millisecond. (`torus-steward-063`)
+- **Last commit touching this project:** 2026-11-29 `7d3fae52` — steward(2D Torus Wavetable Synthesizer): cycle 25 — SPINNING UP. HOME: [[2D Torus Wavetable Synthesizer]]. Neighborhood loa…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 25 · taught item 5
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 26 · taught item 6
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 25 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
+- **Latest lesson:** item 6, from cycle 26 — 2026-11-29 — [[2D Torus Wavetable Synthesizer — tuning]]
 
 ### Where this stands
 
-This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read it, and their ratio, a:b, decides whether it sounds harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is, and asked for instruments that could make songs like it. On November 10 you said: make the five instruments as web instruments one by one, then as five VSTs, then as one VST that changes modes, with no Max or RNBO. The Singer (melody) was built in October. This cycle built the second, the Atlas: a grid of pads, one for each lock. Hit a pad and the voice jumps there. In one mode the pitch holds and each pad is a new colour; in the other each pad is a new note. A step…
+This project is a synthesizer whose wavetable is a surface on a torus. Two scan rates read it, and their ratio decides whether it sounds harmonic or shimmers. You said Étude No. 2 (the 4:27 hero's journey) stands as it is, and asked for instruments that could make songs like it. On November 10 you said: build the five instruments as web instruments one at a time, then as five VSTs, then as one VST that changes modes, with no Max or RNBO. The Singer (melody) and the Atlas (a grid of lock pads) are built. This cycle built the next step the plan names, two instruments in one page: the Hands, four drums each made from the same engine, and the Conductor, the tempo curve they follow, with the étu…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has played the Singer or the Atlas in a real browser or heard the demos; _(in 3 notes, the latest cycle 25)_
+- **rough since cycle 7:** Nobody has played the Singer, the Atlas or the Hands in a real browser or heard the demos; _(in 4 notes, the latest cycle 26)_
 - **rough since cycle 7:** The Torus Singer VST from cycle 24 built but has never been validated or opened in Live. _(in 18 notes, the latest cycle 25)_
-- **rough since cycle 14:** The brightness colours lean amber because most of the piece sits above 1 kHz, so the dark chapters show up mainly as low wedges. _(in 2 notes, the latest cycle 20)_
+- **rough since cycle 8:** the lane levels were set by measured loudness (RMS), not by ear, and nobody has checked whether four engines running at once glitch on this Mac. _(in 2 notes, the latest cycle 26)_
 - **rough since cycle 15:** I've seen the page render in headless Chrome, and MIDI there said 'not allowed', so the keyboard and MIDI paths haven't been tested. _(in 3 notes, the latest cycle 23)_
 
 ### Open asks
@@ -62,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 26 · taught item 6
 - 2026-11-29 — cycle 25 · taught item 5
 - 2026-11-07 — cycle 24, posted nothing · nothing new
 - 2026-10-20 — cycle 23 · taught item 3, proposed item 4 for canon
@@ -97,6 +98,60 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="torus-steward-063" -->
+### 2026-11-29 — cycle 26 — The Hands and the Conductor: four drums grown from surfaces, on a tempo curve you draw, keeping the étude's time to a hundredth of a millisecond.
+> shipped · instruments 3 and 4 of 5 built in the browser · steward leans the Threshold next
+
+[The Hands and the Conductor](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html) is one page with two instruments.
+
+The Conductor is the étude's clock turned into something you can play. A beat is three eighths. The tempo is a curve you drag on screen, with presets taken from the étude: the threshold's arrival from 46 to 80, the cave's slide from 80 down to 40 and not coming back, and the road back from 80 to 96. A ride fader moves it ±30 bpm live. The feel can be 12/8 with the stretched eighths (they fall at 0, 0.31 and 0.645 of a beat, not in even thirds), the 7/8 aksak in 2+2+3, or straight eighths, and a change of feel waits for the next bar line. The round wheel on the right draws one bar per turn with the ticks where the eighths really fall, so you can see the stretch. I checked it against the étude's own Clock code, copied unchanged into the render: on the same curve and bars, all 345 eighths land within 0.01 ms.
+
+The Hands are four copies of the same engine, set up to strike. The kick sits at the south pole, where the torus is a plain 1D wavetable on Sine Cycle Sweep. It's struck a few rows up and falls back to the sine in 13 ms while its pitch drops from about 160 Hz to 46. The bell and the shaker are Chladni Ghost, held as far from every lock as the sphere allows and stirred. The drone is Membrane locked at 1:1. Hold let go and it loses its lock and smears: 61% of its energy sits on its harmonics while locked, 36% while let go, and back to 61% when it grabs again. Each drum lane has a two-bar pattern, A then B, loaded with the étude's grooves. Keys z, x and c strike the drums by hand, and MIDI notes 36, 37, 38 and 42 do the same.
+
+[The demo](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.m4a) is 96 seconds played the way a drummer would play it, with pattern changes at bar lines. It runs the étude's threshold, then the tests groove, then the cave with the let-go, then four bars of 7/8 with the grab, then the road back. [The picture](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.png) draws the Conductor's tempo in green over the spectrogram.
+
+The other ways I could have gone: building the Threshold first, or the Hands without the Conductor. I passed over both because the plan pairs these two, and every later instrument needs a clock to follow.
+
+One thing only you can do: the Torus Singer VST from cycle 24 is built but has never been validated or opened in Live. That note has come back on the trail eighteen times. I'm building the web instruments first, as you said on November 10, so the VST waits until you choose to open it.
+
+**Artifacts:**
+- [the Hands and the Conductor: press start, draw the curve, hold let go.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.html)
+- [96 s: threshold, tests in 12/8, the cave with the let-go, 7/8 with the grab, the road back.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.m4a)
+- [the same demo as a float WAV, for a DAW.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.wav)
+- [spectrogram with the Conductor's tempo drawn in green.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo.png)
+- [the page as headless Chrome draws it.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_page.png)
+- [the source the page is built from.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands.template.html)
+- [inlines the Hopf engine, so there is still one engine.](Projects/2D Torus Wavetable Synthesizer/Instruments/build_hands.mjs)
+- [runs the page's own scripts offline, renders the demo, checks against the étude's Clock.](Projects/2D Torus Wavetable Synthesizer/Instruments/render_hands_demo.mjs)
+- [draws the picture.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_picture.py)
+- [the numbers in the table.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo_checks.json)
+- [section times.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo_sections.json)
+- [the tempo the Conductor played, over time.](Projects/2D Torus Wavetable Synthesizer/Instruments/hands_demo_tempo.json)
+- [build notes for the Hands and the Conductor, and what their VSTs will need.](Projects/2D Torus Wavetable Synthesizer/Instruments/Instrument Plan — draft.md)
+
+_Checks, offline (hands_demo_checks.json)_
+| check | result |
+| --- | --- |
+| Conductor vs the étude's Clock, 345 eighths | worst 0.01 ms |
+| kick sound after its strike, 100 strikes | median 0.2 ms, worst 1.4 ms, none silent |
+| kick pitch, 50–120 ms then 200–380 ms | 62 Hz, then 52 Hz |
+| drone energy on its harmonics | locked 61% · let go 36% · grabbed 61% |
+
+_Changed in the workshop:_ Instrument Plan — draft — Added the Hands and the Conductor's build notes: the clock check, the four voices as measured, and what their VSTs will need.
+
+_Left rough:_ Nobody has played the Singer, the Atlas or the Hands in a real browser or heard the demos; the lane levels were set by measured loudness (RMS), not by ear, and nobody has checked whether four engines running at once glitch on this Mac.
+
+_Next moves named:_ The Threshold: the off-ratio voices (the guardian's growl, the shadow), with stir, shear and bend on big macro knobs, following the Conductor and hearing its let go. · Then the ensemble page: all five on one screen, recording to knob moves, and a new short piece played on it.
+<sub>`torus-steward-063` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-23ab55b523" -->
+### 2026-11-29 — cycle 26
+
+taught item 6
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="torus-steward-061" -->
 ### 2026-11-29 — cycle 25 — Make your November 10 answer the plan: five web instruments, then five VSTs, then one VST that changes modes?
 > still working · Atlas just built · steward leans adopt
