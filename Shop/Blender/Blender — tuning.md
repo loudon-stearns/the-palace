@@ -49,3 +49,4 @@ What each job taught the Blender page. Each item names what the job showed and w
 - run · 2026-11-15 · Cycles on CPU and Metal against EEVEE, the blocking scene, probe · taught item 11
 - seen by Loudon · 2026-11-29 · `Shop/Blender/proofs/2026-11-15-cycles-piece/` · "the differences are too small to matter." · owed a review
 - read · 2026-11-29 · the Cycles clay · to his eye Cycles and EEVEE clay differ too little to matter as a ground for ComfyUI, so EEVEE (under a second) stays the default ground and Cycles is not worth its wait there. This says nothing about a dressed, lit piece, which nobody has rendered · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/Blender/proofs/2026-11-15-cycles-piece/` · 0041ef22 · ledger: Cycles and EEVEE clay differ too little to matter as a ground; EEVEE stays the default · by the session holding the Shop baton

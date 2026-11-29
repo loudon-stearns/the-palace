@@ -38,3 +38,4 @@ What each job taught the LaTeX page. Each item names what the job showed and wha
 - run · 2026-11-15 · house-type card (Loudon Live faces, fixed source date), probe · taught item 3
 - seen by Loudon · 2026-11-29 · `Shop/LaTeX/proofs/2026-11-15-house-type/` · "everythign looks great." · owed a review
 - read · 2026-11-29 · the house type card · everything looks great: the Loudon Live faces through lualatex read right to him, and he raised nothing about the gloss being light · by the session holding the Shop baton · owed a review
+- taken up · 2026-11-29 · `Shop/LaTeX/proofs/2026-11-15-house-type/` · 0041ef22 · ledger: the Loudon Live faces through lualatex pass his eye · by the session holding the Shop baton
