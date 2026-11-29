@@ -87,6 +87,11 @@ Also learned: the page's pinned route, the Inference API, now answers **402 Paym
 - [what each call did, and the 402](<Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/renders.json>)
 - [what was measured](<Shop/FLUX (Hugging Face)/proofs/2026-11-15-split-way/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:39:14.205Z" files="Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fcompare.jpg=37bddb56818d;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fsplit.png=1938e2700bbd;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fdrawn.png=c8a46e042094;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fwhole-klein.png=44630f41df6b;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fwhole-krea.png=f62cadca631e;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fplate-klein.png=447e1daa26c5;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fplate-krea.png=b84afcb6232a;Shop%2FFLUX%20(Hugging%20Face)%2Fproofs%2F2026-11-15-split-way%2Fsplit.svg=b6a57948d95a" -->
+**Seen.** Loudon, 2026-11-29: "helps"
+- pick · `split.svg`
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · FLUX.1-Krea-dev and flux-3-image-klein through their Hugging Face Spaces, seed 1975, 1344×768; render.py, split.py, sheet.py beside the files · $0 spent · shop-tests-image session</sub>
 <!-- /scroll:entry -->
 
