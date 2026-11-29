@@ -66,6 +66,10 @@ CHILD	deepens	Cooperation Yields Agency
 Can an Instrument Notice Where the Work Stops?	emerged-from	Creative Coach
 Can an Instrument Notice Where the Work Stops?	connects-to	Reflective Practice
 Can an Instrument Notice Where the Work Stops?	connects-to	Retrospective Delay
+Zen	member-of	Palace Philosophies
+Zen	emerged-from	Shunryu Suzuki
+Zen	mirrors	FOUR PILLARS
+Zen	connects-to	The Drift
 Weaving Memory into the Palace	connects-to	Weave Ceremony
 Weaving Memory into the Palace	deepens	Palace as Context Injection System
 Weaving Memory into the Palace	mirrors	Deposit Ceremony
@@ -218,6 +222,13 @@ The Curve Is the Material	connects-to	Piano String Inharmonicity
 The Curve Is the Material	deepens	Harmonicity and Inharmonicity
 The Curve Is the Material	connects-to	Lateral Access
 The Curve Is the Material	connects-to	Metaphor as Coupling Medium
+Tuning the Partials	emerged-from	Dispersion Table
+Tuning the Partials	mirrors	Floquet Time-Modulated Loops
+Tuning the Partials	connects-to	Categorizing Inharmonicity
+Tuning the Partials	connects-to	Harmonicity and Inharmonicity
+Tuning the Partials	connects-to	Piano String Inharmonicity
+Tuning the Partials	connects-to	Inharmonic Wavetable Synthesis
+Tuning the Partials	connects-to	Bessel Functions in Synthesis
 Creative Coach	emerged-from	FOUR PILLARS
 Creative Coach	connects-to	The Multilinear Self
 Creative Coach	connects-to	Identity Molting
@@ -1915,6 +1926,7 @@ The Daily Page	connects-to	The Remembering Page
 The Daily Page	connects-to	Concierge
 The Daily Page	connects-to	Closing Well
 The Daily Page	connects-to	Review Layer
+The Daily Page	connects-to	Zen
 Deposit Ceremony	deepens	SUBSTRATE
 Deposit Ceremony	connects-to	README - The Palace Guide
 Deposit Ceremony	spawned	Deposit Ceremony — Context
