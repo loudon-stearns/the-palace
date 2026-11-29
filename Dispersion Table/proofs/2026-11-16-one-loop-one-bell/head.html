@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" class="skin-graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+<title>One Loop, One Bell</title>
+<style>
+:root{--bg:#0a0a0f;--bg1:#12121a;--bg2:#1a1a28;--border:#4a4a5e;--fg1:#e8e8f0;--fg2:#c8c8d8;--fg3:#8a8aa0;--fg4:#4a4a5a;--accent:#e8b84a;--accent-soft:rgba(232,184,74,.10);--info:#4a8fff;--ok:#00ff66;--warn:#ff9b4a;
+--ink:#e8e8f0;--paper:#12121a;color-scheme:dark;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--display:'Anton','Bebas Neue',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg1);font:17px/1.75 var(--serif)}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+.eyebrow{font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--fg3)}
+h1{font:400 44px/1.05 var(--display);letter-spacing:.005em;margin:6px 0 10px;text-transform:uppercase}
+h2{font:600 22px/1.2 var(--sans);margin:34px 0 6px}
+p{margin:8px 0;color:var(--fg2)}
+.math{white-space:pre-wrap;font:14px/1.6 var(--mono);color:var(--fg1);background:var(--bg1);border:1px solid var(--border);padding:10px 12px;margin:10px 0;overflow-x:auto}
+.math .w{color:var(--fg3)}
+button{font:600 13px/1 var(--sans);color:var(--fg1);background:var(--bg2);border:1px solid var(--border);padding:9px 12px;cursor:pointer;border-radius:3px}
+button:hover{border-color:rgba(232,184,74,.55)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);color:#0a0a0f;border-color:var(--accent);box-shadow:0 0 14px rgba(232,184,74,.35)}
+.clips{display:grid;gap:10px;margin:14px 0}
+.clip{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;background:var(--bg1);border:1px solid var(--border);padding:10px 12px}
+.clip .n{font:400 26px/1 var(--display);color:var(--accent);min-width:28px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lab{font:12px var(--mono);color:var(--fg3);min-width:62px}
+.reveal{font:13px/1.5 var(--mono);color:var(--fg2);grid-column:1/-1;display:none}
+.reveal.on{display:block}
+#lad{width:100%;height:auto;display:block;background:var(--bg1);border:1px solid var(--border)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.read{font:13px/1.6 var(--mono);color:var(--fg2);white-space:pre-wrap}
+.note{font:13px/1.6 var(--sans);color:var(--fg3)}
+footer{margin-top:40px;font:12px var(--mono);color:var(--fg4)}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Dispersion Table · daily page rough · 2026-11-16 · sketch</div>
+<h1>One loop, one bell</h1>
+<p>The page says one warp knob walks a loop from <em>pure</em> through <em>piano</em> to <em>bell</em>. The rich face found that the recipe it tried bends partials, but no one had heard a bell come out. So this rough designs the stored phase curve on purpose. It puts two sharp allpass sections where a bell's off-grid partials sit, then runs the real loop, sample by sample, in this page.</p>
+<div class="math">2πfτ + θ(f) = 2πk
+<span class="w">(trip delay phase at f) + (stored phase curve at f) = (a whole number of turns)</span></div>
+<p>Every frequency that makes a whole number of turns rings. The stored curve decides which ones those are.</p>
+
+<h2>1 · Blind: six struck sounds</h2>
+<p>Each sound is struck once and rings for four seconds. Some come from a loop with a stored curve. Some are sines added up, which is the textbook way to fake a bell. One is a plain plucked loop. For each, choose what it sounds like and what you think made it. Answers reveal after Submit.</p>
+<div class="clips" id="clips"></div>
+<div class="row"><button class="primary" id="submit">Submit and reveal</button><span class="note" id="score"></span></div>
+
+<h2>2 · The knob: string to bell</h2>
+<p>One knob controls how sharp the two stored sections are. At zero the loop is a plain string, with every partial on the harmonic grid. At the top, the sections are sharp enough to add a partial at the tierce, 2.4 times the hum, and another at 5.33. The drawing shows where the loop's partials land against the grid, and against a church bell's.</p>
+<p>The loop runs live. Strike it, then move the knob while it rings: the partials already sounding bend to their new places, because the stored curve changes under the ringing loop. Start at zero for a string and sweep up.</p>
+<input type="range" id="knob" min="0" max="1" step="0.01" value="0" aria-label="warp: section sharpness">
+<div class="row" style="margin-top:8px"><button id="strike">▸ strike (bell-voiced)</button><button id="strikeplain">▸ strike (plain)</button><button id="damp">■ damp</button><span class="note" id="kread"></span><span class="note" id="kmode"></span></div>
+<svg id="lad" viewBox="0 0 820 230" font-family="ui-monospace, Menlo, monospace" font-size="11" style="margin-top:10px" role="img" aria-label="where the loop's partials land against the harmonic grid and a church bell"></svg>
+<div class="read" id="tab"></div>
+
+<div id="after" hidden>
+<h2>3 · What the rough found before you listened</h2>
+<p>The loop's measured partials land where the condition above predicts, to under 0.01 cents. Two sharp sections put the loop within 9 cents of every partial in a church bell's list. One extra partial comes along: the 7th harmonic, which a real bell does not have. The loop cannot skip a turn.</p>
+<p>The tierce came out 25 dB quiet from a plain strike. A sharp section's partial has a long trip, so little energy reaches it, and then it rings almost forever. So the stored curve put the partials in the right places but could not set their levels. The <em>bell-voiced</em> strike feeds the loop the first 30 ms of the sine bell. Then the loop's own partials and decays take over. The page already says this: a wavetable stores how much each partial weighs, and a dispersion table stores where it sits.</p>
+<p class="note">The sine bell uses approximate ratios of a tuned church bell (hum 1, prime 2, tierce 2.4, quint 3, nominal 4, then 5, 5.33, 6, 8), with levels and decay times that are guesses, not measurements. It is an illustration, not a measured bell. No one has heard any of this yet.</p>
+</div>
+<footer>LOUD’N LIVE · a rough for the Dispersion Table’s morning · the loop runs in this page</footer>
+</main>
+<script src="../../../_ops/loudon-eval/answers.js"></script>
+<script>
