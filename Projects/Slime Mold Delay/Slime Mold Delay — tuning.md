@@ -57,3 +57,8 @@ What Slime Mold Delay's steward cycles taught the page. The orchestrator grew th
 
 7. Feeding the flakes evenly doesn't give every flake a road. Five equally hungry flakes compete for the same road budget, and on a drum loop the dish carved down to fewer roads than it kept raw. *(offered by the steward, cycle 16)*
 - run · 2026-11-29 · cycle 16 · taught item 7
+
+## From cycle 17 — 2026-11-29
+
+8. A dish that carves well can still be deaf to the music afterward. Whether roads keep following the food is set by the idle threshold (QEPS), not by Feed, Clock, Budget or the push floor, so judge every law change on music that changes and isn't looped. *(offered by the steward, cycle 17)*
+- run · 2026-11-29 · cycle 17 · taught item 8

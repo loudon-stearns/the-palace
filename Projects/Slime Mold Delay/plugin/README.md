@@ -65,6 +65,17 @@ probes) and `bank/report.json`. This is the offline renderer now; `../headless/`
 older ones, which run the law from before cycle 11. Since 2026-11-29 the bank renders each dish twice,
 with Appetite at its default and at 0 (`-raw`), and the report names the flakes a tube touches at the end.
 
+`python3 longbank.py` (2026-11-29) plays forty seconds of music that changes, unlooped, through
+the plugin: the 2D Torus etude 'two grooves' from 5 s (bright and middle-heavy, then from about 23 s
+the lows take over) and the choir singing vowels, each at Appetite 0.6 and 0. It writes
+`bank/long-<name>.wav`, `bank/long-report.json` and `bank/timeline.png`: every quarter second,
+each flake's share of the food against whether a live tube touches it. What it showed: once
+the mesh is carved (about 11 s in) the roads almost never change again, one road gained or
+lost in thirty seconds, whatever Feed, Clock or Budget say. `reference/sticky_roads.py` replays
+the dish alone (its scores match the plugin's to 0.02) and finds the lever is QEPS, the flow
+under which a tube counts as idle: at 0.015 a road almost never falls under it; at 0.04 roads
+come and go with the music (10 to 15 changes in thirty seconds). The plugin still runs 0.015.
+
 ## Gotchas
 
 - Everything the dish decides depends only on the band levels and the knobs, never on the

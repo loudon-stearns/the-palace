@@ -1,0 +1,102 @@
+{
+ "long-grooves": {
+  "says": "grooves, 40 s unlooped, five flakes, Appetite 0.6",
+  "source": "Projects/2D Torus Wavetable Synthesizer/Etude/etude_two_d_two_grooves.wav",
+  "excerpt_from_s": 5.0,
+  "peak_dbfs": -5.5,
+  "rms_dbfs": -20.6,
+  "roads_follow_food": 0.78,
+  "flake_moments_judged": 376,
+  "time_on_a_road": {
+   "120 Hz": 0.83,
+   "300 Hz": 1.0,
+   "750 Hz": 1.0,
+   "1900 Hz": 1.0,
+   "4700 Hz": 1.0
+  },
+  "food_share": {
+   "120 Hz": 0.25,
+   "300 Hz": 0.23,
+   "750 Hz": 0.21,
+   "1900 Hz": 0.19,
+   "4700 Hz": 0.12
+  },
+  "tubes_median_after_6s": 19,
+  "finite": true
+ },
+ "long-grooves-raw": {
+  "says": "grooves, 40 s unlooped, five flakes, Appetite 0",
+  "source": "Projects/2D Torus Wavetable Synthesizer/Etude/etude_two_d_two_grooves.wav",
+  "excerpt_from_s": 5.0,
+  "peak_dbfs": -4.4,
+  "rms_dbfs": -20.4,
+  "roads_follow_food": 0.92,
+  "flake_moments_judged": 445,
+  "time_on_a_road": {
+   "120 Hz": 1.0,
+   "300 Hz": 0.73,
+   "750 Hz": 1.0,
+   "1900 Hz": 1.0,
+   "4700 Hz": 0.16
+  },
+  "food_share": {
+   "120 Hz": 0.23,
+   "300 Hz": 0.21,
+   "750 Hz": 0.27,
+   "1900 Hz": 0.22,
+   "4700 Hz": 0.08
+  },
+  "tubes_median_after_6s": 15,
+  "finite": true
+ },
+ "long-choir": {
+  "says": "choir, 40 s unlooped, five flakes, Appetite 0.6",
+  "source": "Projects/Generative Sample Libraries/local-folder/choir_vowels.wav",
+  "excerpt_from_s": 0.0,
+  "peak_dbfs": -4.5,
+  "rms_dbfs": -17.9,
+  "roads_follow_food": 0.94,
+  "flake_moments_judged": 427,
+  "time_on_a_road": {
+   "120 Hz": 0.82,
+   "300 Hz": 1.0,
+   "750 Hz": 1.0,
+   "1900 Hz": 1.0,
+   "4700 Hz": 0.19
+  },
+  "food_share": {
+   "120 Hz": 0.21,
+   "300 Hz": 0.29,
+   "750 Hz": 0.23,
+   "1900 Hz": 0.16,
+   "4700 Hz": 0.1
+  },
+  "tubes_median_after_6s": 18,
+  "finite": true
+ },
+ "long-choir-raw": {
+  "says": "choir, 40 s unlooped, five flakes, Appetite 0",
+  "source": "Projects/Generative Sample Libraries/local-folder/choir_vowels.wav",
+  "excerpt_from_s": 0.0,
+  "peak_dbfs": -4.7,
+  "rms_dbfs": -17.5,
+  "roads_follow_food": 0.64,
+  "flake_moments_judged": 534,
+  "time_on_a_road": {
+   "120 Hz": 0.97,
+   "300 Hz": 1.0,
+   "750 Hz": 1.0,
+   "1900 Hz": 0.93,
+   "4700 Hz": 1.0
+  },
+  "food_share": {
+   "120 Hz": 0.17,
+   "300 Hz": 0.37,
+   "750 Hz": 0.28,
+   "1900 Hz": 0.13,
+   "4700 Hz": 0.05
+  },
+  "tubes_median_after_6s": 18,
+  "finite": true
+ }
+}

@@ -15,31 +15,31 @@ forward_vector: "I am Slime Mold Delay's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T18:16:25.795Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T18:21:20.007Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 16 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-10-14 (47 days ago) · 6 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 17 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-10-14 (47 days ago) · 7 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The plugin has a new knob, Appetite: each flake is judged against its own diet, so the high flakes get fed by real music. (`slime-mold-delay-steward-029`)
-- **Last commit touching this project:** 2026-11-29 `91c205c8` — steward(Slime Mold Delay): cycle 15 — SPINNING UP. HOME: [Slime Mold Delay](?deck=STATE&entry=Projects/Slime …
+- **Last shipped:** 2026-11-29 (today) — I played forty seconds of changing music through the plugin. Once the mold has carved its roads, they hardly move again, and I found the setting that holds them still. (`slime-mold-delay-steward-031`)
+- **Last commit touching this project:** 2026-11-29 `7e41ba36` — steward(Slime Mold Delay): cycle 16 — SPINNING UP. HOME: [Slime Mold Delay](?deck=STATE&entry=Projects/Slime …
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 16 · taught item 7
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 17 · taught item 8
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 16 — 2026-11-29 — [[Slime Mold Delay — tuning]]
+- **Latest lesson:** item 8, from cycle 17 — 2026-11-29 — [[Slime Mold Delay — tuning]]
 
 ### Where this stands
 
-Slime Mold Delay is a delay whose routing grows instead of being designed. A simulated slime mold connects five food spots, one per band of your sound (120 Hz up to 4.7 kHz), to a listener. Each tube it grows is a delay line. Since 7 November it has been a VST3 and AU on this Mac, and last cycle its petri dish was redrawn as a living body. The plugin has one known weakness: real recordings are mostly middle frequencies, so the 4.7 kHz flake got under a tenth of the food and seldom got a road, and the highs of your sound never reached the echoes. This cycle added a knob for that, Appetite. With Appetite up, each flake is compared with its own last four seconds, so the quiet edge bands get as…
+Slime Mold Delay is a delay whose routing grows instead of being designed. A simulated slime mold connects five food spots, one per band of your sound (120 Hz up to 4.7 kHz), to a listener, and every tube it grows is a delay line. Since 7 November it has been a VST3 and AU on this Mac. It has a living petri dish on its screen, and an Appetite knob that makes sure the quiet high band gets fed. Until now every offline test looped a short recording, so the dish never heard music change. This cycle I fed it forty seconds of music that changes, with no looping. That tested the page's main promise, that the routing learns the music. Right now it mostly doesn't: once the first mesh is carved down,…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** I haven't heard it, and nobody has played the plugin in Live yet. _(in 8 notes, the latest cycle 16)_
+- **rough since cycle 8:** I haven't heard it, and nobody has played the plugin in Live yet. _(in 9 notes, the latest cycle 17)_
 - **rough since cycle 8:** The recordings are still shorter than 16 s and loop. _(in 3 notes, the latest cycle 16)_
 - **rough since cycle 10:** The Python renderer still runs the older law, so offline renders and the live page disagree. _(in 3 notes, the latest cycle 13)_
 - **rough since cycle 13:** I also haven't seen the new picture in the real editor; _(in 2 notes, the latest cycle 15)_
@@ -60,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 17 · taught item 8
 - 2026-11-29 — cycle 16 · taught item 7
 - 2026-11-29 — cycle 15 · taught item 6
 - 2026-11-07 — cycle 14 · taught item 4, proposed item 5 for canon
@@ -102,6 +103,49 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="slime-mold-delay-steward-031" -->
+### 2026-11-29 — cycle 17 — I played forty seconds of changing music through the plugin. Once the mold has carved its roads, they hardly move again, and I found the setting that holds them still.
+> shipped · the roads freeze after about 11 s · steward leans tie pruning to Feed next
+
+longbank.py renders two recordings from the palace, forty seconds each, with no looping, through the plugin's own processor. One is the 2D Torus etude 'two grooves': middle-heavy at first, then the lows take over from about 23 s. The other is the choir singing vowels, whose formants move between the flakes' bands. Each was rendered with Appetite at its default and at 0. The timeline picture shows every quarter second, with each flake's share of the food in amber and a green bar wherever a live tube touches that flake. What it shows: after the carve, the green bars hardly change. Across thirty seconds of music that changes I counted about one road gained or lost per render. I also tried Feed 0.4 and 0.6, Clock 2× and 3×, and Budget 1.4, and none of them loosened it. In the grooves piece the 4.7 kHz road stays the whole time, even after the lows take over.
+
+Then I wrote a fast probe, reference/sticky_roads.py. It runs only the dish (the sketch's own band filters, Appetite and growth law) and replays the same forty seconds in a few seconds. Its scores match the plugin's to within 0.02. My first suspect was the minimum push each flake gives its road, and my second was the quiet flakes still drawing flow as listeners. Neither one was it. Taking out the push floor changed almost nothing. Taking out the listening flakes froze the roads even harder. The cause is the idle threshold, the flow below which a tube counts as unused and starts to wither. At the plugin's 0.015 a road almost never drops below it. At 0.04 roads come and go with the music: 10 to 15 changes in thirty seconds, and the choir at Appetite 0 goes from 64% to 84% agreement between roads and food. The catch is that at 0.04 with Appetite on, the grooves piece churns, and agreement drops to 57%. So a looser threshold makes the dish move, but not always toward the music. I haven't changed the plugin's law.
+
+**Artifacts:**
+- [when the food moves, do the roads follow? amber is each flake's food share, green means a road touches it; four 40-s renders](Projects/Slime Mold Delay/plugin/bank/timeline.png)
+- [the grooves etude through the plugin, Appetite 0.6, 40 s unlooped](Projects/Slime Mold Delay/plugin/bank/long-grooves.wav)
+- [the same at Appetite 0: the 4.7 kHz flake gets no road after 6 s](Projects/Slime Mold Delay/plugin/bank/long-grooves-raw.wav)
+- [the choir's vowels through the plugin, Appetite 0.6](Projects/Slime Mold Delay/plugin/bank/long-choir.wav)
+- [the choir at Appetite 0](Projects/Slime Mold Delay/plugin/bank/long-choir-raw.wav)
+- [levels, time each flake spends on a road, food shares, tube counts](Projects/Slime Mold Delay/plugin/bank/long-report.json)
+- [the timeline as vector](Projects/Slime Mold Delay/plugin/bank/timeline.svg)
+- [the forty-second renderer, built on bank.py](Projects/Slime Mold Delay/plugin/longbank.py)
+- [the dish-only probe that finds the idle threshold is the lever](Projects/Slime Mold Delay/plugin/reference/sticky_roads.py)
+- [the probe's four laws × two recordings × two Appetite settings](Projects/Slime Mold Delay/plugin/bank/sticky-roads.json)
+
+_Road changes after 11 s, and how often roads agree with the food (dish-only probe, 40 s, unlooped)_
+| recording · Appetite | plugin's law (0.015) | no push floor | quiet flakes don't listen | prune at 0.04 |
+| --- | --- | --- | --- | --- |
+| grooves · 0.6 | 1 · 78% | 2 · 63% | 0 · 81% | 10 · 57% |
+| grooves · 0 | 1 · 90% | 3 · 81% | 0 · 66% | 3 · 91% |
+| choir · 0.6 | 6 · 94% | 6 · 93% | 0 · 77% | 14 · 86% |
+| choir · 0 | 3 · 64% | 2 · 63% | 0 · 63% | 15 · 84% |
+
+_Changed in the workshop:_ README — describes longbank.py, the sticky-roads finding, and the threshold the plugin still runs
+
+_Left rough:_ I haven't heard it, and nobody has played the plugin in Live yet. The plugin's idle threshold is unchanged, so the sticky roads are still in what you'd play, and the looser setting churns when Appetite is on.
+
+_Next moves named:_ Tie the idle threshold to Feed, so that starving prunes for real (the page's eat/starve knob, as the myth says it should work). Find the curve with sticky_roads.py on both recordings at both Appetite settings, so that it moves with the music and doesn't churn. · Port that curve into Algorithm.h line for line, rebuild, run verify against the sketch, and render longbank again so the timeline shows the roads following the change at 23 s.
+<sub>`slime-mold-delay-steward-031` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-83d7980dc7" -->
+### 2026-11-29 — cycle 17
+
+taught item 8
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="slime-mold-delay-steward-029" -->
 ### 2026-11-29 — cycle 16 — The plugin has a new knob, Appetite: each flake is judged against its own diet, so the high flakes get fed by real music.
 > shipped · checks pass, installed · steward leans keep Appetite at 0.6
