@@ -35,3 +35,7 @@ Opened on Loudon's "Yes, open it" of 2026-11-11. Opus builders worked from open 
 4. **A failed `new-worktree.mjs` can leave a branch and no folder.** On 2026-11-10 a cut died partway on "Too many open files in system"; the branch was listed and the folder was gone. Run it again with the same `--name`: the script finds the branch and checks it out (`_ops/worktree/new-worktree.mjs:245-247`). `--base` is not read on that second run, so the branch stands where the failed run forked it. `--remove` refuses while the folder is missing. No spec change.
 
 - run · 2026-11-10 · fan-out over open handoffs, builders on `fanout/*` branches · taught items 1–4
+
+## From the disk cleanup — 2026-11-29
+
+5. **`git worktree remove` deletes what git ignores, and the preview called the tree clean.** By the session's account: seven of fifteen app worktrees held Daily Page roughs under the ignored `_ops/daily-page/roughs/`, 53 files with no other copy, found with `git status --porcelain --ignored` and copied out before removal. Archiving the fifteen had freed nothing. Forced: [[Worktree Practice]] § Closing a worktree well; `SKILL.md`, the steps. Owed: the preview naming ignored files.

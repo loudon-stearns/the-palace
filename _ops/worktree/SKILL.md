@@ -137,6 +137,17 @@ unsaved in it, and how many commits each branch the session wrote holds that mai
 suggested pile (waiting on Loudon, unclear, can go) with a `because:` line. It reads files and wakes no
 session. The pile is a suggestion for Loudon to check, not a close.
 
+**Removing a desktop session's worktree.** Archiving leaves the folder on disk (2026-11-29: fifteen sessions archived, nothing freed). On Loudon's yes for the folders named to him:
+
+1. **Done?** `trunk-state.mjs --sessions` puts it in "can go", its branch is on main, no open session is working in that folder (the app reuses folders, so check the folder, not the name), and `deal.py --undone` does not list its morning.
+2. **List what git ignores:** `git -C "<folder>" status --porcelain --ignored`, the `!!` lines. The preview's "tree: clean" does not count them.
+3. **Rescue.** Copy what has no other copy to the same path in the main checkout (`rsync -a --ignore-existing`), then `cmp` each file. A file that differs from one already there is a second version: keep both, overwrite neither. Build trees, caches and installs are let go. A Daily Page morning whose close has landed skips this step.
+4. **Preview:** `node _ops/worktree/new-worktree.mjs --name pool-<folder> --dir .claude/worktrees/<folder> --remove --dry-run`. The name is only a label here. Never add `--delete-branch`.
+5. **Remove:** the same line without `--dry-run`.
+6. **Say** what was freed, what was rescued and where, and what was let go.
+
+If the permission classifier refuses, name the folders for Loudon and leave them. It refused plain `git worktree remove` on 2026-11-03 and allowed this route on his yes on 2026-11-29; neither day is a promise.
+
 ## Ceremonies in a worktree
 
 The palace ceremonies assume a single working tree; worktrees split that. The rule: **canon and

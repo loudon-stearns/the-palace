@@ -61,7 +61,7 @@ Look at the six pieces under the new rail first; it is quick, and it gates the p
 
 ## Receiving environment
 
-The work is on main. Five worktrees still stand, about 2.7 GB each, all merged, kept in case a maker makes another pass: branch `hook/<slug>`, directory `/Users/loudonstearns/Documents/palace-hook-<slug>`, profile `stigmergy`, for `substrate`, `the-lens`, `inharmonic-wavetable-synthesis`, `the-dichotomy-of-control` and `biomechanical-synthesis`. Recreate one with `node _ops/worktree/new-worktree.mjs --name hook/<slug> --profile stigmergy`. Whether they stay is his call. The preview servers are down.
+The work is on main. The five `hook/<slug>` worktrees were removed on 2026-11-29 on Loudon's yes; the branches stand, for `substrate`, `the-lens`, `inharmonic-wavetable-synthesis`, `the-dichotomy-of-control` and `biomechanical-synthesis`. Recreate one with `node _ops/worktree/new-worktree.mjs --name hook/<slug> --profile stigmergy`. The preview servers are down.
 
 ## Calibrations from this session
 
