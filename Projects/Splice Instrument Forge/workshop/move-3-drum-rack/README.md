@@ -46,4 +46,4 @@ A pad may carry `layers` instead of `file`: `[{ "file", "uuid", "vel": [1, 80] }
 
 - Pan is not set per pad (the mixer shell's default); level is, by the per-drum rule.
 - The pattern is sixteenths only, 4/4.
-- Pads are Simpler in Classic mode as the factory kits are; a Drum Sampler pad is the smaller, more idiomatic Live 12 choice and the next thing to prove.
+- Pads are Simpler in One-Shot mode (`Globals/PlaybackMode` 1), as Live's own *Sample on Drum Pad Default* is. Until 2026-11-29 they were Classic, which Simpler.adv ships, and every hit is a 0.2-beat note, so Live cut each sample at the note's end plus a 50 ms release: about 136 ms of an 1,826 ms 808 at 140. A layered pad is a Sampler, which has no One-Shot, so its notes are held to that pad's next hit instead. The bounces never showed the cut, because `sketch-render.py` plays every sample whole. A Drum Sampler pad is the smaller, more idiomatic Live 12 choice and the next thing to prove.

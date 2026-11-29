@@ -28,3 +28,11 @@
 {"event":"TOOL_CALL","ts":"2026-11-29T19:47:35.538Z","tool":"write_blackboard","args":{"message_id":"splice-instrument-forge-steward-012"},"result":"emitted+validated+appended"}
 {"event":"CYCLE_COMPLETE","ts":"2026-11-29T19:47:35.538Z","iteration":5,"stop_reason":"end_turn","posted_messages":["splice-instrument-forge-steward-010","splice-instrument-forge-steward-011","splice-instrument-forge-steward-012"],"pending_after":["splice-instrument-forge-steward-012"]}
 {"event":"PAGE_EDIT","ts":"2026-11-29T19:47:35.538Z","cycle":5,"path":"Projects/Splice Instrument Forge/workshop/forge/ASK.md","why":"step 5 now runs sketch and hands the bounce over with the Set"}
+{"event":"CYCLE_6_SPAWN","ts":"2026-11-29T19:54:29.581Z","dispatched_by":"bbs-actuator","model":"claude-opus-5-5"}
+{"event":"TOOL_CALL","ts":"2026-11-29T19:54:29.581Z","tool":"write_blackboard","args":{"message_id":"splice-instrument-forge-steward-013"},"result":"emitted+validated+appended"}
+{"event":"TOOL_CALL","ts":"2026-11-29T19:54:29.581Z","tool":"write_blackboard","args":{"message_id":"splice-instrument-forge-steward-014"},"result":"emitted+validated+appended"}
+{"event":"CYCLE_COMPLETE","ts":"2026-11-29T19:54:29.581Z","iteration":6,"stop_reason":"end_turn","posted_messages":["splice-instrument-forge-steward-013","splice-instrument-forge-steward-014"],"pending_after":["splice-instrument-forge-steward-012"]}
+{"event":"PAGE_EDIT","ts":"2026-11-29T19:54:29.581Z","cycle":6,"path":"Projects/Splice Instrument Forge/workshop/format-study/Splice Instrument Forge — study — live-formats.md","why":"settles Simpler's playback mode as 0 Classic, 1 One-Shot from Ableton's files; notes the device's −12 dB default; narrows the open item to Slice mode"}
+{"event":"PAGE_EDIT","ts":"2026-11-29T19:54:29.581Z","cycle":6,"path":"Projects/Splice Instrument Forge/workshop/move-3-drum-rack/README.md","why":"pads are One-Shot now, and why Classic was cutting every hit"}
+{"event":"PAGE_EDIT","ts":"2026-11-29T19:54:29.581Z","cycle":6,"path":"Projects/Splice Instrument Forge/workshop/move-2-sampler/README.md","why":"how to bounce the instrument and walk its keys"}
+{"event":"PAGE_EDIT","ts":"2026-11-29T19:54:29.581Z","cycle":6,"path":"Projects/Splice Instrument Forge/workshop/forge/ASK.md","why":"sketch bounces instruments too"}

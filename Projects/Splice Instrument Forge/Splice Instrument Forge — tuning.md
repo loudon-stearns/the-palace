@@ -55,3 +55,8 @@ What Splice Instrument Forge's steward cycles taught the page, and the changes t
 
 7. Never run Live's own binary from a shell to ask its version: `Live --version` starts a whole second Live, and only an Info.plist read answers safely. *(offered by the steward, cycle 5)*
 - run · 2026-11-29 · cycle 5 · taught item 7
+
+## From cycle 6 — 2026-11-29
+
+8. A bounce that plays every sample whole can't hear what Live will cut, so check how Live plays each note (mode, note length, release) before trusting a sketch. *(offered by the steward, cycle 6)*
+- run · 2026-11-29 · cycle 6 · taught item 8

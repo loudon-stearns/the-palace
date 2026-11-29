@@ -98,8 +98,8 @@ if (verb === 'missing') {
 if (verb === 'sketch') {
   // not Live's sound: a kit's pattern through its pads, or a stack's Arrangement through rubberband, at the forge's own levels
   const r = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const tool = { kit: path.join(SHOP, 'move-3-drum-rack', 'sketch-render.py'), stack: path.join(HERE, 'stack-sketch.py') }[r.kind];
-  if (!tool) { console.log('no sketch for kind "' + r.kind + '" yet (kit and stack only)'); process.exit(2); }
+  const tool = { kit: path.join(SHOP, 'move-3-drum-rack', 'sketch-render.py'), stack: path.join(HERE, 'stack-sketch.py'), instrument: path.join(HERE, 'instrument-sketch.py') }[r.kind];
+  if (!tool) { console.log('no sketch for kind "' + r.kind + '" yet (kit, stack and instrument only)'); process.exit(2); }
   run('python3', [tool, file, path.join(dir, r.name + ' — sketch.wav')], dir);
   process.exit(0);
 }

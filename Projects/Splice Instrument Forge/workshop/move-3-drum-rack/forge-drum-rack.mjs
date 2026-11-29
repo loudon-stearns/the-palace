@@ -109,6 +109,9 @@ function padDevice(pad, setDir) {
   d = d.replace(/<UserName Value="[^"]*" \/>/, '<UserName Value="' + esc(pad.name) + '" />');
   // Sampler's default ignores velocity for level (Vol < Vel 0); Simpler's is 0.35. Match Simpler, so a layered pad still moves within a layer.
   if (layered) { const vv = element(d, 'VolumeVelScale'); d = replaceEl(d, vv, vv.text.replace(/<Manual Value="[^"]*" \/>/, '<Manual Value="0.349999994" />')); }
+  // A single-sample pad plays One-Shot (Globals/PlaybackMode 1), as Live's own Sample on Drum Pad Default does: the hit rings
+  // to its end whatever the note length. Simpler.adv ships Classic (0), which cut every hit at its 0.2-beat note (2026-11-29).
+  if (!layered) { const g = element(d, 'Globals'); d = replaceEl(d, g, g.text.replace(/<PlaybackMode Value="\d+" \/>/, '<PlaybackMode Value="1" />')); }
   const parts = layered ? pad.layers.map((l, i) => samplePart(l.abs, i, l.vel, setDir)) : [samplePart(pad.abs, 0, null, setDir)];
   d = d.replace(/<SampleParts \/>/, '<SampleParts>\n' + parts.join('\n') + '\n</SampleParts>');
   return { xml: d };
@@ -180,6 +183,11 @@ function buildAls(kit, pads, setDir) {
     }
   } else pads.forEach((pad, i) => notes.push({ time: i, duration: 0.5, pitch: pad.note, velocity: 100 }));
   const length = bars * beatsPerBar;
+  // Sampler has no One-Shot, so a layered pad's note is held until that pad's next hit (or the clip's end) and the hit rings.
+  for (const pad of pads.filter((p) => p.layers?.length > 1)) {
+    const own = notes.filter((n) => n.pitch === pad.note).sort((a, b) => a.time - b.time);
+    own.forEach((n, k) => { n.duration = Math.max(0.2, (k + 1 < own.length ? own[k + 1].time : length) - n.time - 0.01); });
+  }
   let c = fs.readFileSync(path.join(SHELLS, 'MidiClip.xml'), 'utf8').trim();
   c = c.replace(/^<MidiClip Id="\d+" Time="[^"]+">/, '<MidiClip Id="0" Time="0">');
   c = setValue(c, 'CurrentStart', 0).replace(/<CurrentEnd Value="[^"]*" \/>/, '<CurrentEnd Value="' + fmt(length) + '" />');

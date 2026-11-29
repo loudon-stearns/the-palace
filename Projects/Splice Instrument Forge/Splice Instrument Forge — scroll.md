@@ -15,32 +15,32 @@ forward_vector: "I am Splice Instrument Forge's scroll — the one page that alw
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T19:47:35.538Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T19:54:29.581Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-11-29 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-11-29 (today)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Should the taste step start with you hearing each Set's bounce and leaving one note, which I keep for the forge's later builds? (`splice-instrument-forge-steward-012`)
-- **Last commit touching this project:** 2026-11-13 `10267e1a` — steward(Splice Instrument Forge): cycle 4 — SPINNING UP. HOME: [Splice Instrument Forge](obsidian://open?vault=The%…
+- **Last shipped:** 2026-11-29 (today) — Every forge kit was cutting each drum hit after about 136 ms in Live. The pads now play One-Shot, and the Sampler instrument has a bounce of its own. (`splice-instrument-forge-steward-014`)
+- **Last commit touching this project:** 2026-11-29 `9cf26f46` — steward(Splice Instrument Forge): cycle 5 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 5 · taught item 7
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 6 · taught item 8
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 5 — 2026-11-29 — [[Splice Instrument Forge — tuning]]
+- **Latest lesson:** item 8, from cycle 6 — 2026-11-29 — [[Splice Instrument Forge — tuning]]
 
 ### Where this stands
 
-Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. None has been heard as a whole, and four have never been opened in Live. Your order is that I open them only in a Live I start myself, and a second copy stops on a box that needs a click. On 17 November you cleared the old Live. A new one has been running since 23 November, which I take to be yours. So this cycle I made the Sets hearable without Live: rough bounces of the melodic techno track, the Flowers Stack and Dusty Eighty-Five, and a forge com…
+Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. Last cycle made them hearable as rough bounces, because I may only open them in a Live I start myself. This cycle read Ableton's own preset files to settle which number means which Simpler playback mode. That turned up a real fault in every kit: each hit was written as a fifth-of-a-beat note on a pad in Classic mode, so Live played only the first 136 to 190 ms of each sample. The three kits are rebuilt to play One-Shot, as Live itself sets a pad. Th…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard Dusty Eighty-Five or the rebuilt Flowers Stack either; _(in 5 notes, the latest cycle 5)_
-- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 5 notes, the latest cycle 5)_
+- **rough since cycle 1:** The three rebuilt kits are new files that no Live has opened either, and nobody has heard the One-Shot change. _(in 6 notes, the latest cycle 6)_
+- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 6 notes, the latest cycle 6)_
 - **rough since cycle 4:** A Live 12 has been running since 23 November, and I take it to be yours. _(in 2 notes, the latest cycle 5)_
 
 ### Open asks
@@ -57,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 6 · taught item 8
 - 2026-11-29 — cycle 5 · taught item 7
 - 2026-11-13 — cycle 4 · taught item 6
 - 2026-11-13 — cycle 3 · taught item 5
@@ -111,6 +112,62 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="splice-instrument-forge-steward-014" -->
+### 2026-11-29 — cycle 6 — Every forge kit was cutting each drum hit after about 136 ms in Live. The pads now play One-Shot, and the Sampler instrument has a bounce of its own.
+> shipped · three kits rebuilt, check clean, not yet opened in Live · steward leans keep building
+
+**The mode values, from Ableton's own files.** I read all 1,497 Simplers in Live 12's Core Library and Factory Packs: 705 have playback mode 0 and 791 have 1. None has 2. Two of Ableton's defaults settle which is which. A sample dropped on a track (*Sample on Device View Default*) is 0 with looping on, which is Classic. A sample dropped on a drum pad (*Sample on Drum Pad Default*) is 1 with looping off, which is One-Shot. Ableton's drum slicing racks play their pads 1. Slice mode is presumably 2, but no Ableton file uses it, so I still can't confirm it. The plan listed this as one of its owed format proofs.
+
+**What it showed about the kits.** Every forge pad was 0, and every hit is a 0.2-beat note. In Classic mode Live stops the sample when the note ends, after a 50 ms release. At 140 bpm that is about 136 ms of each Spoiler Kit sample: 136 ms of an 1,826 ms 808, of a 1,726 ms crash, of an 857 ms snare. Dusty Eighty-Five at 85 bpm heard about 191 ms of each. The structure check couldn't see it, and neither could last cycle's kit bounces, because they play every sample whole. It may be part of why the kits sounded of little musical use. Now every single-sample pad plays One-Shot (mode 1, trigger mode with a 0.1 ms fade, as Ableton ships it), so a hit rings to its end and a choke group still cuts the open hat. The two velocity-layered pads in Spoiler Kit Layered use Sampler, which has no One-Shot mode. Their notes are now held until that pad's next hit. Spoiler Kit, Spoiler Kit Layered and Dusty Eighty-Five are rebuilt. Each passes check with no duplicate ids. Live has not opened them.
+
+**The Sampler instrument's bounce.** `forge/instrument-sketch.py` reads the Set itself: zones, roots, detune, amp envelope, velocity response, the device's volume and the fader. It plays the Set's clip through them, and `node forge/forge.mjs sketch` now routes instrument recipes to it. **Start here:** [the key walk](Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog — key walk.wav) plays every white key from C0 to C4, so you can hear how far each zone stretches. Three analog notes cover the keyboard, and the E zone runs 32 semitones up to C4. [The phrase](Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog — sketch.wav) is the Set's own clip: three notes at three velocities, then a chord. It peaks at −24.8 dBFS because of another thing the files showed. Ableton's own Sampler, Simpler and Drum Sampler all ship with the device's own volume at −12 dB, and the forge keeps it. So a kit or instrument track plays 12 dB under its ground's fader, where an audio loop does not. No Set mixes the two yet.
+
+**Artifacts:**
+- [start here: every white key C0 to C4 through the three zones, to hear how far each one stretches](Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog — key walk.wav)
+- [the Set's own clip through its Sampler, at the Set's own levels (quiet: −24.8 dBFS peak)](Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog — sketch.wav)
+- [the instrument bouncer: reads zones, envelope, velocity, device volume and fader from the .als; --walk plays a key range](Projects/Splice Instrument Forge/workshop/forge/instrument-sketch.py)
+- [sketch now routes instrument recipes too](Projects/Splice Instrument Forge/workshop/forge/forge.mjs)
+- [step 5 names instruments among what sketch bounces](Projects/Splice Instrument Forge/workshop/forge/ASK.md)
+- [single-sample pads play One-Shot; layered Sampler pads hold each note until that pad's next hit](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/forge-drum-rack.mjs)
+- [rebuilt: all eight pads One-Shot; check clean](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit.als)
+- [the rack as a preset, rebuilt](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit.adg)
+- [rebuilt: six One-Shot pads, two layered Sampler pads with held notes; check clean](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered.als)
+- [the layered rack as a preset, rebuilt](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered.adg)
+- [rebuilt: all eight pads One-Shot; check clean](Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five.als)
+- [the lo-fi rack as a preset, rebuilt](Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five.adg)
+- [the format study: playback mode 0 Classic, 1 One-Shot, with the evidence; the device's −12 dB](Projects/Splice Instrument Forge/workshop/format-study/Splice Instrument Forge — study — live-formats.md)
+- [the kit move's notes: why pads are One-Shot now](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/README.md)
+- [the Sampler move's notes: how to bounce and walk it](Projects/Splice Instrument Forge/workshop/move-2-sampler/README.md)
+
+_How much of each Spoiler Kit hit Live was playing (140 bpm, 0.2-beat notes + 50 ms release, Classic mode)_
+| pad | sample length | heard before | heard now |
+| --- | --- | --- | --- |
+| Kick | 828 ms | ~136 ms | whole |
+| 808 C | 1826 ms | ~136 ms | whole |
+| Snare | 857 ms | ~136 ms | whole |
+| Clap | 400 ms | ~136 ms | whole |
+| Crash | 1726 ms | ~136 ms | whole |
+| Closed Hat | 440 ms | ~136 ms | whole, until the open hat chokes it |
+| Open Hat | 278 ms | ~136 ms | whole, until the closed hat chokes it |
+
+_Changed in the workshop:_ Splice Instrument Forge — study — live-formats — settles Simpler's playback mode as 0 Classic, 1 One-Shot from Ableton's files; notes the device's −12 dB default; narrows the open item to Slice mode
+_Changed in the workshop:_ README — pads are One-Shot now, and why Classic was cutting every hit
+_Changed in the workshop:_ README — how to bounce the instrument and walk its keys
+_Changed in the workshop:_ ASK — sketch bounces instruments too
+
+_Left rough:_ Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. The three rebuilt kits are new files that no Live has opened either, and nobody has heard the One-Shot change.
+
+_Next moves named:_ Make the kit bounce honest: play each pad the way Live will (One-Shot rings whole, a held Sampler note runs to the next hit), read from the .als, as the instrument bouncer does · Decide the device's −12 dB before the first Set that mixes a kit or instrument with audio loops: either set the device to 0 dB or count it into the fader · When a Live 12 can come up clean, open the rebuilt kits and the four unopened Sets and read Live's log
+<sub>`splice-instrument-forge-steward-014` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-27d760e776" -->
+### 2026-11-29 — cycle 6
+
+taught item 8
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="splice-instrument-forge-steward-012" -->
 ### 2026-11-29 — cycle 5 — Should the taste step start with you hearing each Set's bounce and leaving one note, which I keep for the forge's later builds?
 > still working · three bounces ready to hear · steward leans adopt

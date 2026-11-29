@@ -53,7 +53,9 @@ Nothing new is needed for move two. A one-shot Sampler is the writer's `library`
 
 Default file: 45 KB, 109 targets. Same `Player > MultiSampleMap > SampleParts` as Sampler, plus:
 
-- `Globals > PlaybackMode` and `SimplerSlicing > PlaybackMode`, both `0` in every shell read. The mode enum (Classic, One-Shot, Slice) is **not yet confirmed by value**; every factory kit pad read is `0`, hats included, so the kits play Classic. To confirm the enum, save one Simpler in each mode from Live and diff.
+- `Globals > PlaybackMode`: **0 is Classic, 1 is One-Shot**, read from Ableton's own files (2026-11-29). Of 1,497 Simplers in the Core Library and Factory Packs, 705 read `0` and 791 read `1`; none reads `2`. The two drop defaults settle it: `Dropping Samples/On Device View/Sample on Device View Default.adv` (a sample dropped on a track, which Live plays Classic, looped) is `0` with `LoopOn` true; `Dropping Samples/On Drum Rack/Sample on Drum Pad Default.adv` (a sample dropped on a pad, which Live plays One-Shot) is `1`, with `LoopOn` false and the filter and pitch envelope off. The slicing racks agree: `Slicing/Drums Gritty`, `Drums Lofi` and `Low End Boom` play their pads `1`; `Default` and `Vocal Slices` play `0`. Slice mode is presumably `2`, but no Ableton file uses it, so it stays unconfirmed. `SimplerSlicing > PlaybackMode` is `0` everywhere.
+- So a forge kit pad that should ring out whatever the note length (a one-shot drum hit) wants `Globals/PlaybackMode` 1, as Live itself would give it; the forge's pads are `0` today, which plays the sample only while the note is held, through the amp envelope.
+- Every Simpler, Sampler and Drum Sampler default ships with the device's own `VolumeAndPan/Volume` at −12 dB. The forge keeps it, so a kit or instrument track plays 12 dB under its ground's fader, where an audio track (no device) does not. No Set mixes the two yet.
 - `SimplerSlicing` and per-part slice fields (`SlicingThreshold`, `SlicingBeatGrid`, `SlicePoints`, `ManualSlicePoints`…), which stay as the shell has them for one-shots.
 - A `MultiSamplePart` carries attributes `InitUpdateAreSlicesFromOnsetsEditableAfterRead="false" HasImportedSlicePoints="true" NeedsAnalysisData="true"`; keep them.
 
@@ -159,12 +161,12 @@ For a Splice download: `RelativePathType` 1, `RelativePath` from the Set's folde
 | Device | Where the sample goes | Also set |
 |---|---|---|
 | Sampler (`MultiSampler`) | a `MultiSamplePart` under `Player/MultiSampleMap/SampleParts` | key/vel ranges, `RootKey`, `SampleEnd`, loops |
-| Simpler (`OriginalSimpler`) | same part, one of them, full key range | `Globals/PlaybackMode` once the enum is confirmed |
+| Simpler (`OriginalSimpler`) | same part, one of them, full key range | `Globals/PlaybackMode`: 0 Classic, 1 One-Shot |
 | Drum Sampler (`DrumCell`) | a `SampleRef Id="0"` inside `UserSample/Value` | `Voice_PlaybackStart/Length`, `Volume` if wanted |
 | Session Set (`.als`) | an `AudioClip` in `MainSequencer/ClipSlotList/ClipSlot[i]/ClipSlot/Value`, one per scene it plays in | `Loop`, `IsWarped`, two `WarpMarkers`, `Scenes` with one `Scene` per row, view flag 1 |
 | Drum Rack (`.adg`) | one `DrumBranchPreset` per pad under `GroupDevicePreset/BranchPresets`, its Simpler as above | `ZoneSettings/ReceivingNote` = 128 − MIDI note, `ChokeGroup`, `Name`, branch `Id` |
 
 ## Open
 
-1. Confirm Simpler's `PlaybackMode` enum by saving one preset per mode.
+1. Slice mode's `PlaybackMode` value (presumably 2): no Ableton file uses it; save one from Live to confirm.
 2. Prove a `DrumCell` pad in a Set.
