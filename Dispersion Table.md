@@ -105,3 +105,7 @@ The pedagogical spine for the entry's eventual teaching artifact, stated as a la
 > *"The string knows nothing of harmonics; it only knows how to come back to itself."* — from the source dialogue, 2026-06-01
 >
 > *"A wavetable is a loop that forgot it was traveling."* — from the source dialogue, 2026-06-01
+
+## Active Baton
+
+[[Dispersion Table — baton — one loop, one bell]] — drafted 2026-11-29
