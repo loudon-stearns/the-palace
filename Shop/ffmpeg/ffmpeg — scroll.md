@@ -181,6 +181,10 @@ The whole job landed at −16.0 LUFS and −1.0 dBTP, 48 kHz. The load average w
 - [the run script](Shop/ffmpeg/proofs/2026-11-15-study-timed/run.sh)
 - [the times, with the load at each step](Shop/ffmpeg/proofs/2026-11-15-study-timed/times.json)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T22:29:13.598Z" files="Shop%2Fffmpeg%2Fproofs%2F2026-11-15-study-timed%2FA-study.mp4=7feb39dfeabf;Kuramoto%20Coupling%2Fsync-arriving.mp4=3d1661b107bb;Shop%2Fffmpeg%2Fproofs%2F2026-11-15-study-timed%2FB-study-1080p30.mp4=4ce71157aa89" -->
+**Heard and seen.** Loudon, 2026-11-29: "nothing lost"
+<!-- /scroll:answer -->
+
 <sub>ffmpeg test, 2026-11-15 · 8.1 (Homebrew), M1 Max · libx264 `-preset medium` · the 4K re-encode's own file was not kept · by the shop-tests-motion session</sub>
 <!-- /scroll:entry -->
 
