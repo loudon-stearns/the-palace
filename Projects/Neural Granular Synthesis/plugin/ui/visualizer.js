@@ -15,20 +15,32 @@
 //  - In the middle, the soma: its size is the crowd's agreement, its brightness the
 //    firing and the amplifier. A needle from it points at the mean phase, as long as
 //    the agreement is strong (the Kuramoto order parameter, drawn).
+//  - With more than one voice, every crowd gets a tunnel of its own, nested one inside
+//    the next, each in its own colour (cycle 19). Each is turned to its own mean phase,
+//    so a locked chord draws a column of filaments down the top of the glass, and a
+//    crowd still scattered is snow in its own ring. The newest note's crowd (the focus)
+//    shows its pacemakers in amber and its every neuron at the mouth. Silent crowds keep
+//    running, drawn faint.
 //  - Drag on the glass: left and right is Tightness, up and down is Life. A drag is
 //    the knob moving, with automation.
 //
 // Contract with the editor (VST Template machinery/ui/editor.html, § the CRT's picture):
 //   NeuralGranularTunnel.mount(el, hooks)      draws into el; hooks { get, set, begin, end } by id
 //   NeuralGranularTunnel.frame(probes, params) probes in kProbes order: sync, core, f0, env, fire,
-//                                              f00..f23 (followers), p00..p23 (pacemakers)
+//                                              f00..f23 (followers), p00..p23 (pacemakers),
+//                                              voices, focus, then per voice v0..v3: sync, f0,
+//                                              env, a 12-bin histogram of the whole crowd
 // Nothing else is read; nothing is fetched.
 const NeuralGranularTunnel = (() => {
-  const BINS = 24, ROWS = 72, SIZES = [32, 64, 128, 256];
+  const BINS = 24, ROWS = 72, SIZES = [32, 64, 128, 256], VOICES = 4, VB = 12;
+  const HUES = [[124, 255, 178], [110, 214, 255], [196, 156, 255], [255, 140, 184]];
+  const TUBE = [1.0, 0.76, 0.55, 0.36];
   const PHOS = [124, 255, 178], AMBER = [255, 179, 71], INK = [200, 255, 225];
   const NOTE = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
   let el = null, cv = null, g = null, W = 0, H = 0, dpr = 1, hooks = null;
   const rows = [];   // newest first: { f: Float32Array(BINS), p: Float32Array(BINS), env }
+  const vrows = [[], [], [], []];   // per voice, newest first: { h: Float32Array(VB), env, focus }
+  let voices = [];   // per voice now: { sync, f0, env }
   let now = { sync: 0, core: 0, f0: 0, env: 0, fire: 0, n: 128, tight: 0.8, life: 0.2 };
   let t = 0, drag = null, seed = 1;
 
@@ -84,7 +96,16 @@ const NeuralGranularTunnel = (() => {
       sync: probes[0] || 0, core: probes[1] || 0, f0: probes[2] || 0, env: probes[3] || 0, fire: probes[4] || 0,
       n: SIZES[Math.round(params.size ?? 2)] || 128,
       tight: params.tight ?? 0.8, life: params.life ?? 0.2,
+      count: Math.round(params.voices ?? 3) + 1, focus: Math.round(probes[5 + 2 * BINS + 1] || 0),
     };
+    voices = [];
+    for (let k = 0; k < VOICES; ++k) {
+      const o = 5 + 2 * BINS + 2 + k * (3 + VB), h = new Float32Array(VB);
+      for (let b = 0; b < VB; ++b) h[b] = probes[o + 3 + b] || 0;
+      voices.push({ sync: probes[o] || 0, f0: probes[o + 1] || 0, env: probes[o + 2] || 0 });
+      vrows[k].unshift({ h, env: probes[o + 2] || 0, focus: k === now.focus });
+      if (vrows[k].length > ROWS) vrows[k].pop();
+    }
     const f = new Float32Array(BINS), p = new Float32Array(BINS);
     for (let b = 0; b < BINS; ++b) { f[b] = probes[5 + b] || 0; p[b] = probes[5 + BINS + b] || 0; }
     rows.unshift({ f, p, env: now.env });
@@ -105,6 +126,7 @@ const NeuralGranularTunnel = (() => {
 
   function draw() {
     if (!g || !W || !H) return;
+    if (now.count > 1) return drawChord();
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.globalCompositeOperation = "source-over";
     g.fillStyle = "#020604"; g.fillRect(0, 0, W, H);
@@ -176,6 +198,98 @@ const NeuralGranularTunnel = (() => {
     g.fillText(`agreement ${now.sync.toFixed(2)}   followers ${now.core.toFixed(2)}`, fs, fs * 3.0);
     g.fillStyle = rgba(now.core > 0.7 ? INK : PHOS, now.core > 0.7 ? 0.95 : 0.55);
     g.fillText(state, W - fs * 7.2, fs * 1.6);
+    g.fillStyle = rgba(PHOS, 0.5);
+    g.fillText(`tightness ${now.tight.toFixed(2)}  ·  locks at ${lockAt.toFixed(2)}`, fs, H - fs * 2.4);
+    g.fillStyle = rgba(AMBER, 0.6);
+    g.fillText(`life ${(100 * now.life).toFixed(0)}% pacemakers`, fs, H - fs);
+    g.fillStyle = rgba(PHOS, 0.3);
+    g.fillText("drag: ←→ tightness  ↑↓ life", W - fs * 17, H - fs);
+  }
+
+  // more than one voice: a tunnel per crowd, nested, each in its own colour
+  const vangle = b => -Math.PI / 2 + ((b + 0.5) / VB) * 2 * Math.PI;
+  function drawChord() {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = "#020604"; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = "lighter";
+    const count = Math.min(VOICES, now.count);
+
+    g.lineWidth = 1;
+    for (let v = 0; v < count; ++v)
+      for (let k = ROWS - 1; k >= 0; k -= 12) {
+        const r = ringAt(k);
+        g.strokeStyle = rgba(HUES[v], 0.04 * (1 - r.depth));
+        g.beginPath(); g.ellipse(r.cx, r.cy, r.R * TUBE[v], r.R * TUBE[v], 0, 0, 2 * Math.PI); g.stroke();
+      }
+
+    // history, back to front, every crowd in its own ring
+    for (let v = 0; v < count; ++v) {
+      const vr = vrows[v], col = HUES[v];
+      for (let k = vr.length - 1; k >= 1; --k) {
+        const row = vr[k], r = ringAt(k), R = r.R * TUBE[v];
+        const fade = (1 - r.depth) * (0.12 + 0.88 * row.env) * 0.9;
+        const sz = Math.max(0.7, 3.0 * r.s * (W / 900) * (0.6 + 0.4 * TUBE[v]));
+        for (let b = 0; b < VB; ++b) {
+          if (row.h[b] < 0.004) continue;
+          const a = vangle(b), x = r.cx + Math.cos(a) * R, y = r.cy + Math.sin(a) * R;
+          g.fillStyle = rgba(col, Math.min(1, row.h[b] * 5) * fade);
+          g.fillRect(x - sz, y - sz, 2 * sz, 2 * sz);
+        }
+      }
+    }
+
+    // the mouth: every neuron as a spark. The focus crowd shows its pacemakers in amber.
+    const r = ringAt(0);
+    seed = 7;
+    for (let v = 0; v < count; ++v) {
+      const R = r.R * TUBE[v], col = HUES[v], lit = 0.12 + 0.88 * voices[v].env;
+      const big = 1.4 + 1.0 * TUBE[v];
+      const sets = v === now.focus && rows.length
+        ? [...Array(BINS).keys()].flatMap(b => [[angle(b), 2 * Math.PI / BINS, rows[0].f[b], col], [angle(b), 2 * Math.PI / BINS, rows[0].p[b], AMBER]])
+        : [...Array(VB).keys()].map(b => [vangle(b), 2 * Math.PI / VB, vrows[v][0] ? vrows[v][0].h[b] : 0, col]);
+      for (const [a0, span, share, c] of sets) {
+        const cnt = Math.round(share * now.n);
+        for (let i = 0; i < cnt; ++i) {
+          const a = a0 + (rnd() - 0.5) * span, rr = R * (1 + (rnd() - 0.5) * 0.05);
+          const x = r.cx + Math.cos(a) * rr, y = r.cy + Math.sin(a) * rr;
+          const gr = g.createRadialGradient(x, y, 0, x, y, big * 3);
+          gr.addColorStop(0, rgba(c, 0.85 * lit)); gr.addColorStop(1, rgba(c, 0));
+          g.fillStyle = gr; g.fillRect(x - big * 3, y - big * 3, big * 6, big * 6);
+        }
+      }
+      // each crowd's needle: its agreement, as far as its own ring
+      g.strokeStyle = rgba(col, (0.2 + 0.6 * voices[v].sync) * lit); g.lineWidth = 1.2 + TUBE[v];
+      g.beginPath(); g.moveTo(r.cx, r.cy); g.lineTo(r.cx, r.cy - R * voices[v].sync); g.stroke();
+    }
+
+    // the soma: how much the sounding crowds agree, on average
+    let sum = 0, wsum = 0;
+    for (let v = 0; v < count; ++v) { sum += voices[v].sync * voices[v].env; wsum += voices[v].env; }
+    const mean = wsum > 1e-3 ? sum / wsum : 0;
+    const sr = r.R * (0.05 + 0.16 * mean);
+    const gr = g.createRadialGradient(r.cx, r.cy, 0, r.cx, r.cy, sr * 2.2);
+    gr.addColorStop(0, rgba(INK, 0.5 * Math.min(1, wsum))); gr.addColorStop(1, rgba(PHOS, 0));
+    g.fillStyle = gr; g.beginPath(); g.arc(r.cx, r.cy, sr * 2.2, 0, 2 * Math.PI); g.fill();
+
+    // readouts: one line per crowd, in its colour
+    g.globalCompositeOperation = "source-over";
+    const fs = Math.max(10, Math.min(14, H * 0.03));
+    g.font = `${fs}px "JetBrains Mono", ui-monospace, monospace`;
+    g.fillStyle = rgba(PHOS, 0.75);
+    g.fillText(`${count} CROWDS OF ${now.n}`, fs, fs * 1.6);
+    let locked = 0;
+    for (let v = 0; v < count; ++v) {
+      const x = voices[v], on = x.env > 1e-3;
+      if (on && x.sync > 0.7) ++locked;
+      g.fillStyle = rgba(HUES[v], on ? 0.85 : 0.3);
+      const mark = v === now.focus ? "▸" : " ";
+      g.fillText(`${mark}${on ? noteName(x.f0).padEnd(4) : "—   "} ${x.sync.toFixed(2)}`, fs, fs * (3.0 + 1.35 * v));
+    }
+    const sounding = voices.slice(0, count).filter(x => x.env > 1e-3).length;
+    g.fillStyle = rgba(locked && locked === sounding ? INK : PHOS, locked && locked === sounding ? 0.95 : 0.55);
+    g.fillText(sounding ? `${locked} OF ${sounding} LOCKED` : "SILENT", W - fs * 10, fs * 1.6);
+    const lockAt = 1 / Math.max(0.25, 1 - now.life);
     g.fillStyle = rgba(PHOS, 0.5);
     g.fillText(`tightness ${now.tight.toFixed(2)}  ·  locks at ${lockAt.toFixed(2)}`, fs, H - fs * 2.4);
     g.fillStyle = rgba(AMBER, 0.6);

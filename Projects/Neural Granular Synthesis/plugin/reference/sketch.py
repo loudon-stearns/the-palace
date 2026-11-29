@@ -19,9 +19,16 @@ time so src/Algorithm.h can follow it operation for operation.
                overall spread never changes, only how evenly it is covered:
                L = 0 locks like a switch, L = 1 arrives softly (cycle 15).
                Starting phases are nudged the same way, once, at reset.
-  the voice    mono, last note priority: a note sets the pitch (with glide) and
-               opens the amplifier. The crowd runs between notes, silent, so a
-               note lands on a crowd already in motion.
+  voices       1 to 4 crowds, one per held note (cycle 19). Every crowd shares
+               the knobs, the rates and the spike, and keeps its own phases, pitch,
+               glide, amplifier and level. With one voice the instrument is mono,
+               last note priority, exactly as before. With more, a new note takes
+               a silent crowd (the one silent longest), else the one released
+               longest ago, else steals the oldest held note; a crowd woken from
+               silence lands on its note; a stolen or released one glides
+               from its last pitch. Every crowd runs between notes,
+               silent, so a note lands on a crowd already in motion. The voices
+               are summed before the final tanh.
   even level   an automatic gain (300 ms) that holds loudness as the crowd
                locks; off, the lock is also a swell.
 
@@ -29,7 +36,11 @@ Probes: sync (the whole crowd's agreement, 0..1), core (the followers' agreement
 f0 (the glided pitch), env (the amplifier), fire (spikes per neuron per period,
 smoothed), then two 24-bin histograms of where the followers (f00..f23) and the
 pacemakers (p00..p23) sit around the crowd's mean phase, as shares of the crowd,
-refreshed every 32 samples. The CRT draws from the histograms.
+refreshed every 32 samples, all for the focus voice (the newest note still held, or
+the last one played). Then voices (how many are sounding) and focus, and for each of
+the four voices v0..v3: its agreement (vNs), pitch (vNf), amplifier (vNe) and a
+12-bin histogram of the whole crowd around its own mean phase (vNb00..vNb11).
+The CRT draws from the histograms.
 """
 import math
 
@@ -43,6 +54,8 @@ A2 = 0.6710436067037893
 A3 = 0.5497004779019703
 BINS = 24
 METER = 32
+VOICES = 4
+VB = 12
 LN001 = -4.605170185988091
 TWO_PI = 2.0 * math.pi
 
@@ -79,6 +92,35 @@ def spike_shape(width, sr):
     return s, n
 
 
+class Voice:
+    """one crowd: its phases, its pitch and its amplifier."""
+
+    def __init__(self, n, lump):
+        self.place(n, lump)
+        self.acc = [0.0] * RING
+        self.pos = 0
+        self.f0 = 110.0
+        self.f0s = 110.0
+        self.note, self.vel, self.stamp = -1, 0.0, 0
+        self.env_stage, self.env = 0, 0.0
+        self.lvl = 1e-4
+        self.gain = 1.0
+        self.dcx = self.dcy = 0.0
+        self.fire = 0.0
+        self.r = 0.0
+        self.hist = [0.0] * VB
+
+    def place(self, n, lump):
+        self.th = [TWO_PI * fract(0.5 + i * A3 + lump * (U_PHASE[i] - 0.5)) for i in range(n)]
+        self.c = [math.cos(t) for t in self.th]
+        self.s = [math.sin(t) for t in self.th]
+        sx = sy = 0.0
+        for i in range(n):
+            sx += self.c[i]
+            sy += self.s[i]
+        self.sx, self.sy = sx, sy
+
+
 class Crowd:
     def __init__(self, sr):
         self.sr = sr
@@ -91,59 +133,117 @@ class Crowd:
         self.size_idx, self.n = size_idx, n
         self.lump = lump
         self.jit = [2.0 * fract(0.5 + i * A1 + lump * (U_RATE[i] - 0.5)) - 1.0 for i in range(n)]
-        self.th = [TWO_PI * fract(0.5 + i * A3 + lump * (U_PHASE[i] - 0.5)) for i in range(n)]
-        self.c = [math.cos(t) for t in self.th]
-        self.s = [math.sin(t) for t in self.th]
         pu = [fract(0.5 + i * A2) for i in range(n)]
         self.pace_rank = [sum(1 for j in range(n) if pu[j] < pu[i]) for i in range(n)]
-        sx = sy = 0.0
-        for i in range(n):
-            sx += self.c[i]
-            sy += self.s[i]
-        self.sx, self.sy = sx, sy
+        for vo in self.vo:
+            vo.place(n, lump)
         self.clock = 0
 
     def reset(self, v0):
-        self.acc = [0.0] * RING
-        self.pos = 0
         self.width = v0["width"]
         self.spike, self.spike_n = spike_shape(self.width, self.sr)
+        n = SIZES[int(v0["size"])]
+        self.vo = [Voice(n, v0["lump"]) for _ in range(VOICES)]
         self.build(int(v0["size"]), v0["lump"])
-        self.f0 = 110.0
-        self.f0s = 110.0
-        self.held, self.current, self.vel = [], -1, 0.0
-        self.env_stage, self.env = 0, 0.0
-        self.lvl = 1e-4
-        self.gain = 1.0
-        self.dcx = self.dcy = 0.0
-        self.fire = 0.0
+        self.count = int(v0["voices"]) + 1
+        self.held = []
+        self.focus = 0
+        self.stamp = 0
         self.mcount = 0
         self.r_core = 0.0
         self.hist_f = [0.0] * BINS
         self.hist_p = [0.0] * BINS
 
+    def set_count(self, count):
+        if count == self.count:
+            return
+        self.count = count
+        self.held = []
+        for k in range(VOICES):
+            vo = self.vo[k]
+            if (k >= count or count == 1) and vo.env_stage in (1, 3):
+                vo.env_stage = 2
+        if self.focus >= count:
+            self.focus = 0
+
+    def pick(self):
+        best, key = 0, None
+        for k in range(self.count):
+            vo = self.vo[k]
+            cls = 0 if vo.env_stage == 0 else 1 if vo.env_stage == 2 else 2
+            kk = (cls, vo.stamp)
+            if key is None or kk < key:
+                best, key = k, kk
+        return best
+
     def note_on(self, note, vel):
-        if note in self.held:
-            self.held.remove(note)
-        self.held.append(note)
-        if len(self.held) > 16:
-            self.held.pop(0)
-        self.current, self.vel = note, vel
-        self.f0 = 440.0 * math.pow(2.0, (note - 69.0) / 12.0)
-        self.env_stage = 1
+        f0 = 440.0 * math.pow(2.0, (note - 69.0) / 12.0)
+        self.stamp += 1
+        if self.count == 1:
+            if note in self.held:
+                self.held.remove(note)
+            self.held.append(note)
+            if len(self.held) > 16:
+                self.held.pop(0)
+            k = 0
+        else:
+            k = -1
+            for j in range(VOICES):
+                if self.vo[j].note == note and self.vo[j].env_stage != 0:
+                    k = j
+                    break
+            if k < 0 or k >= self.count:
+                if k >= 0:
+                    self.vo[k].note = -1
+                k = self.pick()
+        vo = self.vo[k]
+        if self.count > 1 and vo.env_stage == 0:
+            vo.f0s = f0                   # a crowd woken from silence lands on its note
+        vo.note, vo.vel, vo.f0, vo.stamp = note, vel, f0, self.stamp
+        vo.env_stage = 1
+        self.focus = k
 
     def note_off(self, note):
-        if note in self.held:
-            self.held.remove(note)
-        if note == self.current:
-            if self.held:
-                self.current = self.held[-1]
-                self.f0 = 440.0 * math.pow(2.0, (self.current - 69.0) / 12.0)
-            elif self.env_stage != 0:
-                self.env_stage = 2
+        if self.count == 1:
+            vo = self.vo[0]
+            if note in self.held:
+                self.held.remove(note)
+            if note == vo.note:
+                if self.held:
+                    vo.note = self.held[-1]
+                    vo.f0 = 440.0 * math.pow(2.0, (vo.note - 69.0) / 12.0)
+                elif vo.env_stage != 0:
+                    vo.env_stage = 2
+            return
+        for k in range(VOICES):
+            vo = self.vo[k]
+            if vo.note == note and vo.env_stage in (1, 3):
+                vo.env_stage = 2
+                if k == self.focus:
+                    best, st = -1, -1
+                    for j in range(self.count):
+                        if self.vo[j].env_stage in (1, 3) and self.vo[j].stamp > st:
+                            best, st = j, self.vo[j].stamp
+                    if best >= 0:
+                        self.focus = best
 
     def meter(self, listen_m):
-        n, th, c, s, rank = self.n, self.th, self.c, self.s, self.pace_rank
+        n, rank = self.n, self.pace_rank
+        w = 1.0 / n
+        for k in range(VOICES):
+            vo = self.vo[k]
+            psi = math.atan2(vo.sy, vo.sx)
+            h = [0.0] * VB
+            for i in range(n):
+                rel = vo.th[i] - psi
+                rel -= TWO_PI * math.floor(rel / TWO_PI)
+                b = int(rel * (VB / TWO_PI))
+                if b > VB - 1:
+                    b = VB - 1
+                h[b] += w
+            vo.hist = h
+        vo = self.vo[self.focus]
+        th, c, s = vo.th, vo.c, vo.s
         cx = cy = 0.0
         nf = 0
         for i in range(n):
@@ -152,9 +252,8 @@ class Crowd:
                 cy += s[i]
                 nf += 1
         self.r_core = math.sqrt(cx * cx + cy * cy) / nf if nf > 0 else 0.0
-        psi = math.atan2(self.sy, self.sx)
+        psi = math.atan2(vo.sy, vo.sx)
         hf, hp = [0.0] * BINS, [0.0] * BINS
-        w = 1.0 / n
         for i in range(n):
             rel = th[i] - psi
             rel -= TWO_PI * math.floor(rel / TWO_PI)
@@ -170,6 +269,7 @@ class Crowd:
     def step(self, v, i_):
         sr = self.sr
         # the shape of the crowd: size restarts it, lumpiness re-places the rates, width re-draws the spike
+        self.set_count(int(v["voices"][i_]) + 1)
         if int(v["size"][i_]) != self.size_idx:
             self.build(int(v["size"][i_]), v["lump"][i_])
         lump = v["lump"][i_]
@@ -182,91 +282,114 @@ class Crowd:
             self.width = v["width"][i_]
             self.spike, self.spike_n = spike_shape(self.width, sr)
 
-        # the amplifier: a straight attack, an exponential release
-        if self.env_stage == 1:
-            self.env += 1.0 / (v["attack"][i_] * sr)
-            if self.env >= 1.0:
-                self.env, self.env_stage = 1.0, 3
-        elif self.env_stage == 2:
-            self.env *= math.exp(LN001 / (v["release"][i_] * sr))
-            if self.env < 1e-5:
-                self.env, self.env_stage = 0.0, 0
-
-        self.f0s += (self.f0 - self.f0s) * (1.0 - math.exp(-1.0 / (v["glide"][i_] * sr + 1.0)))
         n = self.n
         sig = v["spread"][i_]
         kk = v["tight"][i_] * 4.0 * sig / math.pi
         listen_m = int(math.floor(v["life"][i_] * n + 0.5))
-        w0 = TWO_PI * self.f0s
-        kabs = kk * w0
-        zx, zy = self.sx / n, self.sy / n
         dt = 1.0 / sr
-        th, c, s, jit, rank = self.th, self.c, self.s, self.jit, self.pace_rank
-        acc, sp, ln, pos = self.acc, self.spike, self.spike_n, self.pos
+        jit, rank = self.jit, self.pace_rank
+        sp, ln = self.spike, self.spike_n
         resync = (self.clock & 63) == 0
-        sx = sy = 0.0
-        fired = 0
-        for i in range(n):
-            pull = kabs * (zy * c[i] - zx * s[i]) if rank[i] >= listen_m else 0.0
-            d = (w0 * (1.0 + sig * jit[i]) + pull) * dt
-            t = th[i] + d
-            if t >= TWO_PI:
-                t -= TWO_PI
-                frac = t / d if d > 0.0 else 0.0
-                for j in range(ln):
-                    x = j - frac + 1.0
-                    x0 = int(math.floor(x))
-                    f = x - x0
-                    if x0 >= 0 and x0 + 1 < ln + 2:
-                        k = (pos + j) & (RING - 1)
-                        acc[k] += sp[x0] * (1.0 - f) + sp[x0 + 1] * f
-                fired += 1
-            th[i] = t
-            if resync:
-                c[i] = math.cos(t)
-                s[i] = math.sin(t)
-            else:
-                d2 = d * d
-                cd = 1.0 - d2 * 0.5
-                sd = d - d2 * d / 6.0
-                ci = c[i]
-                c[i] = ci * cd - s[i] * sd
-                s[i] = ci * sd + s[i] * cd
-            sx += c[i]
-            sy += s[i]
-        self.sx, self.sy = sx, sy
+        glide_a = 1.0 - math.exp(-1.0 / (v["glide"][i_] * sr + 1.0))
+        rel_k = math.exp(LN001 / (v["release"][i_] * sr))
+        even = v["even"][i_] > 0.5
+        level = math.pow(10.0, v["level"][i_] / 20.0)
+        velo = v["velocity"][i_]
+        mix = 0.0
+        for k in range(VOICES):
+            vo = self.vo[k]
+            if k >= self.count and vo.env_stage == 0:
+                continue
+            # the amplifier: a straight attack, an exponential release
+            if vo.env_stage == 1:
+                vo.env += 1.0 / (v["attack"][i_] * sr)
+                if vo.env >= 1.0:
+                    vo.env, vo.env_stage = 1.0, 3
+            elif vo.env_stage == 2:
+                vo.env *= rel_k
+                if vo.env < 1e-5:
+                    vo.env, vo.env_stage = 0.0, 0
 
-        y = acc[pos]
-        acc[pos] = 0.0
-        self.pos = (pos + 1) & (RING - 1)
-        y /= math.sqrt(n)
-        dc = y - self.dcx + 0.995 * self.dcy
-        self.dcx, self.dcy = y, dc
-        y = dc
-        self.lvl += (y * y - self.lvl) * self.agc_a
-        g = min(40.0, 0.16 / math.sqrt(self.lvl + 1e-9)) if v["even"][i_] > 0.5 else 0.35
-        self.gain += (g - self.gain) * self.gain_a
-        amp = math.pow(10.0, v["level"][i_] / 20.0) * (1.0 - v["velocity"][i_] * (1.0 - self.vel)) * self.env
-        out = math.tanh(y * self.gain * amp)
+            vo.f0s += (vo.f0 - vo.f0s) * glide_a
+            w0 = TWO_PI * vo.f0s
+            kabs = kk * w0
+            zx, zy = vo.sx / n, vo.sy / n
+            th, c, s = vo.th, vo.c, vo.s
+            acc, pos = vo.acc, vo.pos
+            sx = sy = 0.0
+            fired = 0
+            for i in range(n):
+                pull = kabs * (zy * c[i] - zx * s[i]) if rank[i] >= listen_m else 0.0
+                d = (w0 * (1.0 + sig * jit[i]) + pull) * dt
+                t = th[i] + d
+                if t >= TWO_PI:
+                    t -= TWO_PI
+                    frac = t / d if d > 0.0 else 0.0
+                    for j in range(ln):
+                        x = j - frac + 1.0
+                        x0 = int(math.floor(x))
+                        f = x - x0
+                        if x0 >= 0 and x0 + 1 < ln + 2:
+                            q = (pos + j) & (RING - 1)
+                            acc[q] += sp[x0] * (1.0 - f) + sp[x0 + 1] * f
+                    fired += 1
+                th[i] = t
+                if resync:
+                    c[i] = math.cos(t)
+                    s[i] = math.sin(t)
+                else:
+                    d2 = d * d
+                    cd = 1.0 - d2 * 0.5
+                    sd = d - d2 * d / 6.0
+                    ci = c[i]
+                    c[i] = ci * cd - s[i] * sd
+                    s[i] = ci * sd + s[i] * cd
+                sx += c[i]
+                sy += s[i]
+            vo.sx, vo.sy = sx, sy
+            vo.r = math.sqrt(sx * sx + sy * sy) / n
 
-        self.fire += (fired * sr / (n * self.f0s) - self.fire) * self.fire_a
+            y = acc[pos]
+            acc[pos] = 0.0
+            vo.pos = (pos + 1) & (RING - 1)
+            y /= math.sqrt(n)
+            dc = y - vo.dcx + 0.995 * vo.dcy
+            vo.dcx, vo.dcy = y, dc
+            y = dc
+            vo.lvl += (y * y - vo.lvl) * self.agc_a
+            g = min(40.0, 0.16 / math.sqrt(vo.lvl + 1e-9)) if even else 0.35
+            vo.gain += (g - vo.gain) * self.gain_a
+            amp = level * (1.0 - velo * (1.0 - vo.vel)) * vo.env
+            mix += y * vo.gain * amp
+            vo.fire += (fired * sr / (n * vo.f0s) - vo.fire) * self.fire_a
+        out = math.tanh(mix)
+
         self.clock += 1
         self.mcount += 1
         if self.mcount >= METER:
             self.mcount = 0
             self.meter(listen_m)
-        return out, math.sqrt(sx * sx + sy * sy) / n
+        return out
+
+
+def probe_names():
+    names = ["sync", "core", "f0", "env", "fire"] + [f"f{b:02d}" for b in range(BINS)] + [f"p{b:02d}" for b in range(BINS)]
+    names += ["voices", "focus"]
+    for k in range(VOICES):
+        names += [f"v{k}s", f"v{k}f", f"v{k}e"] + [f"v{k}b{b:02d}" for b in range(VB)]
+    return names
 
 
 def render(v, sr, inputs=None, notes=()):
     steps = len(v["level"])
     out = np.zeros((1, steps))
-    names = ["sync", "core", "f0", "env", "fire"] + [f"f{b:02d}" for b in range(BINS)] + [f"p{b:02d}" for b in range(BINS)]
+    names = probe_names()
     pr = np.zeros((len(names), steps))
     cr = Crowd(sr)
     cr.reset({k: a[0] for k, a in v.items()})
     pv = {k: a.tolist() for k, a in v.items()}
     events, k = list(notes), 0
+    base = 5 + 2 * BINS + 2
     for i in range(steps):
         while k < len(events) and events[k][0] <= i:
             _, on, note, vel = events[k]
@@ -275,9 +398,15 @@ def render(v, sr, inputs=None, notes=()):
                 cr.note_on(note, vel / 127.0)
             else:
                 cr.note_off(note)
-        o, sync = cr.step(pv, i)
-        out[0, i] = o
-        pr[0, i], pr[1, i], pr[2, i], pr[3, i], pr[4, i] = sync, cr.r_core, cr.f0s, cr.env, cr.fire
+        out[0, i] = cr.step(pv, i)
+        fo = cr.vo[cr.focus]
+        pr[0, i], pr[1, i], pr[2, i], pr[3, i], pr[4, i] = fo.r, cr.r_core, fo.f0s, fo.env, fo.fire
         pr[5:5 + BINS, i] = cr.hist_f
-        pr[5 + BINS:, i] = cr.hist_p
+        pr[5 + BINS:5 + 2 * BINS, i] = cr.hist_p
+        pr[5 + 2 * BINS, i] = sum(1 for vo in cr.vo if vo.env_stage != 0)
+        pr[5 + 2 * BINS + 1, i] = cr.focus
+        for q in range(VOICES):
+            vo, o = cr.vo[q], base + q * (3 + VB)
+            pr[o, i], pr[o + 1, i], pr[o + 2, i] = vo.r, vo.f0s, vo.env
+            pr[o + 3:o + 3 + VB, i] = vo.hist
     return dict(out=out, probes={nm: pr[j] for j, nm in enumerate(names)})

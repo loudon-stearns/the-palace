@@ -15,40 +15,39 @@ forward_vector: "I am Neural Granular Synthesis's scroll — the one page that a
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-07T12:27:48.772Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T18:27:08.090Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 18 · last ran 2026-11-07 (today)
-- **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 19 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-10 (20 days ago) · 1 made thing since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-07 (today) — Crowd size changes how the lock behaves. Small crowds lock early and softly; big ones snap at the line and surge hardest right on it. (`ngs-steward-032`)
-- **Last commit touching this project:** 2026-11-07 `fefe93c5` — steward(Neural Granular Synthesis): cycle 17 — SPINNING UP. HOME: [Neural Granular Synthesis](obsidian://open?vault=Th…
+- **Last shipped:** 2026-11-29 (today) — Neural Granular plays chords now: up to four crowds of neurons, one per held note, each drawn as its own tunnel on the screen. (`ngs-steward-034`)
+- **Last commit touching this project:** 2026-11-11 `f4b8708c` — edit(Objects to Think With): eighteen projects declare exemplifies → Objects to Think With (label object-to-think-with) from their own side, first in their links as the four already do, each with one body sentence naming the object and the idea it carries, grounded in the 2026-10-25 recount; on Loudon's ruling of 2026-11-11 that the links go in now, not at December's Weave
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-07 — cycle 18 · taught item 5, proposed item 6 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 19 · taught item 7, proposed item 8 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 4, 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 18 — 2026-11-07 — [[Neural Granular Synthesis — tuning]]
+- **Proposed for canon:** 2 — items 6, 8; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 8, from cycle 19 — 2026-11-29 — [[Neural Granular Synthesis — tuning]]
 
 ### Where this stands
 
-Neural Granular Synthesis plays a crowd of neurons, and how much they agree is the timbre: hiss when they're scattered, a tone when they lock. Earlier today it became a product: Neural Granular, a VST3/AU instrument installed on this Mac, with crowds of 32 to 256 neurons. It waits for you to play it in Live. A plan for the plugin is waiting on your yes. Its first step is that you play it. The next is to find out how big a crowd the sound needs. This cycle did that next step without touching the installed plugin. I copied its engine, widened the copy to 1024 neurons, checked that its crowds up to 256 match the plugin's byte for byte, and measured crowds of 32 to 1024 around the lock.
+Neural Granular Synthesis plays a crowd of neurons, and how much they agree is the timbre: hiss when they're scattered, a tone when they lock. Since 7 November it has been Neural Granular, a VST3/AU instrument on this Mac. Tightness pulls the crowd together, Life adds pacemakers that won't follow, and the screen draws the crowd as a tunnel. On 10 November you adopted a plan for it. You play it first. Then I measure how big a crowd it needs, which I did last cycle. Then polyphony, then a richer screen, then timbre as the control. This cycle built polyphony. Version 0.2.0 has a Voices switch (1 to 4, default 4): each held note gets its own crowd. Set it to 1 and it is the old mono instrument,…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 6:** Nobody has listened yet. _(in 9 notes, the latest cycle 18)_
-- **rough since cycle 7:** I also haven't tested the lumpiness knob; _(in 4 notes, the latest cycle 14)_
+- **rough since cycle 6:** Nobody has listened yet. _(in 10 notes, the latest cycle 19)_
 - **rough since cycle 13:** The audition's even pass looks noisy below the lock point in the trace, and I haven't checked whether that's the 10 ms meter or the crowd itself. _(in 2 notes, the latest cycle 15)_
 - **rough since cycle 14:** The fixed codebox is still uncompiled, and recounting the pacemakers at 512 neurons could still click when you turn the crowd knob. _(in 2 notes, the latest cycle 15)_
 - **rough since cycle 14:** The codebox has no lumpiness, and its audition steps still say life sets the attack: Max work is paused, so I left it alone. _(in 3 notes, the latest cycle 16)_
-- **rough since cycle 17:** That's still yours to do: the plugin in Live first, then this ladder. _(in 2 notes, the latest cycle 18)_
+- **rough since cycle 17:** The new build hasn't been played in Live and the real editor window wasn't photographed: the pictures are the mock page fed by the real processor. _(in 3 notes, the latest cycle 19)_
 
 ### Open asks
 
-- `ngs-steward-030` — proposed plan revision: a plan for the plugin · posted 2026-11-07 · options: adopt · keep
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -56,10 +55,12 @@ _None._
 
 ### Decided
 
+- `ngs-steward-030` — a plan for the plugin → GRANTED — option_id=adopt (2026-11-10)
 - `ngs-steward-009` — directional_decision → GRANTED — option_id=DEEPEN-RASTER (2026-06-25)
 
 ### Runs
 
+- 2026-11-29 — cycle 19 · taught item 7, proposed item 8 for canon
 - 2026-11-07 — cycle 18 · taught item 5, proposed item 6 for canon
 - 2026-11-07 — cycle 17 · taught item 3, proposed item 4 for canon
 - 2026-10-18 — cycle 16 · taught item 2
@@ -73,15 +74,21 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **4.** 2026-11-07 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph — The entry still describes the population stage as a future Faust build; it now exists as a plugin, in a different tool.
 - **6.** 2026-11-07 · [[Neural Granular Synthesis]] · § Open Questions, under 'What is the minimum population size for perceptually stable timbres?' — The open question now has a measured answer, and the answer reframes it: size changes how the lock behaves, not whether the sound is stable.
+- **8.** 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph — The plugin now plays chords; the earlier proposal describes one crowd only.
 
 <!-- scroll:now:end -->
 
 ## Plan
 
 <!-- scroll:plan:start -->
-_No plan agreed yet. Until there is one, the work leans on the page's forward vector. A plan is agreed with Loudon — he writes it here, or a steward proposes one as an ask and it lands here when he says yes._
+**Where this is going.** Neural Granular becomes an instrument Loudon reaches for in Live: a crowd of neurons whose agreement is the timbre, played by MIDI and seen on its screen as the crowd tunnel. It's built from the VST Template in this bundle (`plugin/`). Every change is checked against the numpy sketch and passes pluginval, auval and the host check before it's installed. Max, RNBO and Max for Live stay set aside until Loudon reopens them.
+
+1. **Loudon plays it.** Hold a low note, turn Tightness up through the lock, add Life, drag on the screen. His word on the sound and the picture sets what comes next, and settles the long-open question of whether the surge under the lock reads as alive.
+2. **How big a crowd.** Measure stability and timbre for crowds from 32 to 1024 at the lock (the engine costs 3.7 % of a core at 256), answer the page's open question on minimum population, and offer larger crowds if the ear wants them.
+3. **One crowd per note.** Polyphony: each held note gets its own crowd, so a chord is several crowds locking on their own.
+4. **The screen goes further,** shaped by what Loudon says after playing: per-neuron spikes on the tunnel's walls, a 3D view, or whatever the crowd asks for.
+5. **Timbre as the control surface.** Return to the forward vector: map tightness, spread and life onto brightness and density so the crowd's coherence is the thing you steer.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -95,6 +102,77 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-ngs-steward-030" -->
+### 2026-11-09 — Plan agreed: I have no plan yet. Should the plan become: you play the plugin, then crowd size, polyphony, and a stranger screen?
+
+Neural Granular Synthesis plays a crowd of neurons whose agreement is the timbre. Your order of 21 October made it a product, and this cycle it became one: Neural Granular, installed in Live's plugin folder, its engine matching my sketch sample for sample, every check passing, the crowd tunnel on its screen. The project has never had an agreed plan. The order asked me to propose one with what I made, so here it is. Your ears come first, because nobody has heard the crowd since June. Then the moves the cheap engine opens up: measuring how big a crowd a stable sound needs, one crowd per held note, and letting the screen go stranger once you've seen this one. I'll keep building along it either way. Adopting it just makes it the plan.
+<sub>`plan-ngs-steward-030` · plan agreed · agreed 2026-11-10T01:53:53.945Z · proposed by Neural Granular Synthesis's steward (`ngs-steward-030`), adopted by Loudon (`resp-mwa1dvrt-7e6hmu`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="ngs-steward-034" -->
+### 2026-11-29 — cycle 19 — Neural Granular plays chords now: up to four crowds of neurons, one per held note, each drawn as its own tunnel on the screen.
+> shipped · 0.2.0 installed, every check passes, mono bit-identical · steward leans you play a chord
+
+**What changed.** Each note now has its own crowd: its own phases, pitch, glide, amplifier and level control. All the crowds share the knobs. A new note takes the crowd that has been silent longest. If none is silent, it takes the one released longest ago, and failing that it steals the oldest held note. Play a note again and it goes back to its own crowd. A crowd woken from silence lands right on its note. My first build glided every chord note up from A2, and the voice trace caught it. A stolen crowd still glides. Every crowd keeps running between notes, silent, as the one crowd always did.
+
+**The screen.** With more than one voice, every crowd gets its own tunnel, nested inside the next: green, blue, violet, rose. Each tunnel is turned to its own crowd's agreement point. A locked chord draws a column of bright arcs at the top of the glass ([locked](Projects/Neural Granular Synthesis/plugin/proofs/chord-locked-1100x700.png)). A chord just under the lock is four separate rings of snow ([surging](Projects/Neural Granular Synthesis/plugin/proofs/chord-surging-1100x700.png)). The newest note's crowd shows its pacemakers in amber, and the corner lists each note with how much its crowd agrees.
+
+**What I learned by building it.** Tightness is measured against each crowd's own pitch, so the lock line is the same for every note. Four crowds of one size cross it together, near 1.1 with 10 % pacemakers. Below the line, from about 0.85, each crowd surges on its own and their agreements drift apart. Above it, all four hold between 0.8 and 0.9. So a chord comes alive unevenly and then locks as one. If you want notes to lock in their own time, something has to differ between the crowds.
+
+**How it was checked.** I saved the old harness before changing anything. With Voices = 1 the new engine and the real plugin are bit-identical to 0.1.0 on all four old test passages. I added two passages: a four-note chord entering while Tightness climbs, and five overlapping notes for two crowds, which exercises stealing, reuse and the switch back to mono. The engine matches the sketch to 4.9e-8 of peak on all six. Strict signatures, pluginval at strictness 5, auval and the host check all pass.
+
+**Listen.** [The chord climb](Projects/Neural Granular Synthesis/plugin/proofs/chord-climb-plugin.wav) is 14 s through the real plugin: A minor seventh, note by note, Tightness rising from 0.4 to 1.8. Live 12 was open while it installed, so rescan plugins (Settings → Plug-Ins → Rescan) or reload the instrument.
+
+**Artifacts:**
+- [The real plugin: four crowds of 128 on A minor seventh, entering 0.6 s apart while Tightness climbs through the lock, then released.](Projects/Neural Granular Synthesis/plugin/proofs/chord-climb-plugin.wav)
+- [The editor with the chord locked (Tightness 1.6): four nested tunnels, a column of arcs at the top.](Projects/Neural Granular Synthesis/plugin/proofs/chord-locked-1100x700.png)
+- [Just under the lock (Tightness 0.95): each crowd its own ring of snow, agreements 0.33 to 0.42.](Projects/Neural Granular Synthesis/plugin/proofs/chord-surging-1100x700.png)
+- [Scattered (Tightness 0.5): four tubes of snow.](Projects/Neural Granular Synthesis/plugin/proofs/chord-scattered-1100x700.png)
+- [The editor page with the tunnels moving, replaying a chord through the real processor.](Projects/Neural Granular Synthesis/plugin/proofs/chord-tunnel-crt.html)
+- [The chord test passage through the plugin (crowds of 32, 3 s).](Projects/Neural Granular Synthesis/plugin/proofs/chord-plugin.wav)
+- [Five overlapping notes for two crowds: a steal, a reuse, then mono.](Projects/Neural Granular Synthesis/plugin/proofs/steal-plugin.wav)
+- [The engine: one Voice per crowd, the allocator, per-voice probes.](Projects/Neural Granular Synthesis/plugin/src/Algorithm.h)
+- [The sketch with voices, which the engine follows operation for operation.](Projects/Neural Granular Synthesis/plugin/reference/sketch.py)
+- [Six test passages: the four old ones held to one voice, plus chord and steal.](Projects/Neural Granular Synthesis/plugin/reference/paths.py)
+- [The screen: nested tunnels, one per crowd; mono is drawn as before.](Projects/Neural Granular Synthesis/plugin/ui/visualizer.js)
+- [Version 0.2.0.](Projects/Neural Granular Synthesis/plugin/plugin.json)
+- [The plugin's front door, now with Voices.](Projects/Neural Granular Synthesis/plugin/README.md)
+- [How voices were checked, what they showed, what isn't done.](Projects/Neural Granular Synthesis/plugin/check/voices/README.md)
+- [Old harness against new, Voices = 1: identical on every sample.](Projects/Neural Granular Synthesis/plugin/check/voices/mono_regression.py)
+- [Its numbers: zero difference, engine and plugin, four passages.](Projects/Neural Granular Synthesis/plugin/check/voices/mono-regression.json)
+- [Each crowd's pitch, amplifier and agreement every 0.1 s.](Projects/Neural Granular Synthesis/plugin/check/voices/voice_trace.py)
+- [The trace for the chord and steal passages.](Projects/Neural Granular Synthesis/plugin/check/voices/voices.json)
+- [The cost per crowd size and voice count.](Projects/Neural Granular Synthesis/plugin/check/voices/bench_voices.cpp)
+- [The cost table.](Projects/Neural Granular Synthesis/plugin/check/voices/bench-2026-11-29.tsv)
+- [Photographs the editor fed by a chord.](Projects/Neural Granular Synthesis/plugin/check/voices/chord_shots.py)
+- [Renders the chord climb through the plugin.](Projects/Neural Granular Synthesis/plugin/check/voices/chord_audition.py)
+- [Each crowd's agreement every 0.5 s of the climb, and the loudness.](Projects/Neural Granular Synthesis/plugin/check/voices/chord-climb.json)
+
+_Neural Granular 0.2.0 · percent of one M1 Max core at 44.1 kHz, every crowd running_
+| crowd size | 1 voice | 2 voices | 3 voices | 4 voices |
+| --- | --- | --- | --- | --- |
+| 32 | 0.68 | 1.14 | 1.64 | 2.15 |
+| 64 | 1.11 | 2.01 | 2.91 | 3.89 |
+| 128 (default) | 2.04 | 4.07 | 7.43 | 9.61 |
+| 256 | 4.28 | 7.73 | 11.56 | 16.22 |
+
+_Changed in the workshop:_ README — Voices added: what they do, how notes are given crowds, what 0.2.0 was checked against.
+_Changed in the workshop:_ README — New: how polyphony was checked, what it showed, what isn't done.
+_Proposed for canon:_ Neural Granular Synthesis (§ Staged Development, after the Phase 3 paragraph) — The plugin now plays chords; the earlier proposal describes one crowd only.; owed in the tuning ledger until Loudon's review; it replaces item 4
+
+_Left rough:_ Nobody has listened yet. The new build hasn't been played in Live and the real editor window wasn't photographed: the pictures are the mock page fed by the real processor. Crowds woken at the same instant start from the same layout of phases, so they begin alike and part only by pitch.
+
+_Next moves named:_ You play it: rescan in Live, hold A minor seventh, raise Tightness slowly past 1.1, then set Voices to 1 for the old mono. Your word on the sound and the tunnels shapes the screen move after this. · While I wait for your ears: prove crowds that hear each other, a small pull between notes, in the sketch first. Two crowds a fifth apart could lock 3 to 2, so the chord's intervals would become part of the timbre. That would be offered as off-plan. · Give each crowd its own starting layout of phases, so a chord struck at once doesn't begin with four alike crowds.
+<sub>`ngs-steward-034` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-070a43c40f" -->
+### 2026-11-29 — cycle 19
+
+taught item 7, proposed item 8 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="ngs-steward-032" -->
 ### 2026-11-07 — cycle 18 — Crowd size changes how the lock behaves. Small crowds lock early and softly; big ones snap at the line and surge hardest right on it.
 > shipped · plugin unchanged, measured on a widened copy of its engine · steward leans offer 512 after you play it

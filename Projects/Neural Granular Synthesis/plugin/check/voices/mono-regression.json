@@ -1,0 +1,58 @@
+[
+ {
+  "path": "lock-sweep",
+  "mode": "engine",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "lock-sweep",
+  "mode": "plugin",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "life-rises",
+  "mode": "engine",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "life-rises",
+  "mode": "plugin",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "phrase-lump-width",
+  "mode": "engine",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "phrase-lump-width",
+  "mode": "plugin",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "swell-128",
+  "mode": "engine",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ },
+ {
+  "path": "swell-128",
+  "mode": "plugin",
+  "max_out_diff": 0.0,
+  "max_sync_diff": 0.0,
+  "identical": true
+ }
+]

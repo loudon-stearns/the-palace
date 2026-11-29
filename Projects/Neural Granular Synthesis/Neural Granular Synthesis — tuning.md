@@ -35,7 +35,7 @@ What Neural Granular Synthesis's steward cycles taught the page. The orchestrato
 ## From cycle 17 — 2026-11-07
 
 3. Streaming two histograms of where the followers and the pacemakers sit around the crowd's mean phase is enough for the screen to draw every neuron, so a plugin's picture of a population needs no per-neuron state on the probe feed. *(offered by the steward, cycle 17)*
-4. **Proposed for canon** · 2026-11-07 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph · canon change owed *(proposed by the steward, cycle 17)*
+4. **Proposed for canon** · 2026-11-07 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph · superseded by item 8 *(proposed by the steward, cycle 17)*
    Why: The entry still describes the population stage as a future Faust build; it now exists as a plugin, in a different tool.
    Path: `Projects/Neural Granular Synthesis.md`
    > **Where it stands (November 2026)**: Phase 3 is playable as **Neural Granular**, a VST3/AU instrument made from [[VST Template]] (`plugin/` in this bundle). A crowd of 32 to 256 phase neurons with Kuramoto coupling, played by MIDI. Tightness and Life are the two big knobs, and its screen draws the raster plot as a tunnel the crowd falls down. Its engine matches the numpy sketch sample for sample, and it costs under 4 % of one core at 256 neurons. It was built in C++ through the template, not in Faust.
@@ -51,3 +51,13 @@ What Neural Granular Synthesis's steward cycles taught the page. The orchestrato
    >   — progressed on [[Neural Granular Synthesis — scroll]] (2026-11-07): measured on the plugin's own engine from 32 to 1024 neurons. There is no single minimum, because size changes the lock's character. A steady locked tone settles by 128. Small crowds agree early and softly, well before the line. Crowds of 512 or more hold the line sharp, and they surge hardest right on it. Size is a character knob. Nobody has listened yet.
 
 - run · 2026-11-07 · cycle 18 · taught item 5, proposed item 6 for canon
+
+## From cycle 19 — 2026-11-29
+
+7. Tightness is measured against each crowd's own pitch, so the lock line doesn't depend on the note: a polyphonic chord of same-size crowds locks as one, and making notes lock in their own time needs something that differs between the crowds. *(offered by the steward, cycle 19)*
+8. **Proposed for canon** · 2026-11-29 · [[Neural Granular Synthesis]] · § Staged Development, after the Phase 3 paragraph · canon change owed *(proposed by the steward, cycle 19)*
+   Why: The plugin now plays chords; the earlier proposal describes one crowd only.
+   Path: `Projects/Neural Granular Synthesis.md`
+   > **Where it stands (November 2026)**: Phase 3 is playable as **Neural Granular**, a VST3/AU instrument made from [[VST Template]] (`plugin/` in this bundle). Up to four crowds of 32 to 256 phase neurons, one per held note, with Kuramoto coupling, played by MIDI; one voice is the mono instrument. Tightness and Life are the two big knobs. Its screen draws the raster plot as a tunnel the crowd falls down, one tunnel per crowd, nested. Its engine matches the numpy sketch sample for sample, and four crowds of 128 cost about 10 % of one core. It was built in C++ through the template, not in Faust.
+
+- run · 2026-11-29 · cycle 19 · taught item 7, proposed item 8 for canon
