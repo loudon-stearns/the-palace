@@ -102,6 +102,10 @@ On 2026-11-14 a faint ghost of the fog-faded figure stayed outside the mask. Fil
 - [the big hole, shown](<Shop/LaMa/proofs/2026-11-15-dilate-sweep/bighole_shown.png>)
 - [what was measured](<Shop/LaMa/proofs/2026-11-15-dilate-sweep/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T19:43:38.246Z" files="Shop%2FLaMa%2Fproofs%2F2026-11-15-dilate-sweep%2Fcontact-sheet.png=0350234c8d75;Shop%2FLaMa%2Fproofs%2F2026-11-15-dilate-sweep%2Fbighole_shown.png=708bc7d06df5" -->
+**Seen.** Loudon, 2026-11-29: "I see the ghost in all of them. mobieus seems like it shouldn't be used, or I am not quite understanding what the use of it is."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · big-lama on the CPU, Moebius on MPS at 512×512, lama_sweep.py and run_moebius.sh beside the files · ledger item 4 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
