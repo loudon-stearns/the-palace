@@ -50,6 +50,14 @@ sees it; `--uninstall` stops it and nothing answers afterwards.
   them in `prompts.list` order: 0 example, 1 english, 2 demo, 3 target. None is
   Loudon's voice yet; a 5-10 s dry recording of him, registered the same way,
   is the next singer.
+- **Your own voice is one command since 2026-11-29**: `add_singer.py <recording>` (or
+  `--record 12` for the mic, through ffmpeg) trims silence, refuses a clip that is
+  short, silent or clipped, registers it for good, lists where the Voice knob finds
+  it, and sings the test phrase back in it. Proven with a Kokoro stand-in
+  (`singer.standin-spoken`, Voice position 4; `proofs/add-singer-2026-11-29/`).
+  The contract has no `prompts.unregister`, so a singer is removed only by
+  deleting its files under `~/.local/share/semantic-delay/prompts` and restarting
+  the helper. `--record` is untested: this session has no microphone permission.
 - **A fresh install has no singer.** The registry starts empty (three
   skeleton-era spirit files under `~/.local/share/semantic-delay/prompts` are
   skipped with a warning; they hold no audio). Register one over the RPC, as

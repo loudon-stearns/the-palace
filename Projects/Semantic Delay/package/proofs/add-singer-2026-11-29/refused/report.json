@@ -1,0 +1,41 @@
+{
+  "when": "2026-11-29T18:36:18-0500",
+  "id": "singer.should-not-exist",
+  "label": "Should Not Exist",
+  "checks": [
+    {
+      "check": "the file exists",
+      "ok": true,
+      "detail": "proofs/add-singer-2026-11-29/too-short.wav"
+    },
+    {
+      "check": "not silent",
+      "ok": true,
+      "detail": "peak 1.000"
+    },
+    {
+      "check": "not clipped",
+      "ok": true,
+      "detail": "0.09% of samples at full scale"
+    },
+    {
+      "check": "between 5 and 30 s once silence is trimmed",
+      "ok": false,
+      "detail": "2.0 s (trimmed 0.0 s from the start, 0.0 s from the end)"
+    },
+    {
+      "check": "loud enough to copy",
+      "ok": true,
+      "detail": "rms -10.5 dBFS"
+    }
+  ],
+  "source": {
+    "file": "proofs/add-singer-2026-11-29/too-short.wav",
+    "seconds_used": 2.0
+  },
+  "reference": {
+    "seconds": 2.0,
+    "peak": 1.0,
+    "rms_dbfs": -10.5
+  }
+}

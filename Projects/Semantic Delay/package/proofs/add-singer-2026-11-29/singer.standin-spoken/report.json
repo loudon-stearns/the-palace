@@ -1,0 +1,92 @@
+{
+  "when": "2026-11-29T18:36:09-0500",
+  "id": "singer.standin-spoken",
+  "label": "Stand-in spoken voice (Kokoro am_michael, until Loudon records)",
+  "checks": [
+    {
+      "check": "the file exists",
+      "ok": true,
+      "detail": "proofs/add-singer-2026-11-29/standin-am_michael.wav"
+    },
+    {
+      "check": "not silent",
+      "ok": true,
+      "detail": "peak 0.500"
+    },
+    {
+      "check": "not clipped",
+      "ok": true,
+      "detail": "0.00% of samples at full scale"
+    },
+    {
+      "check": "between 5 and 30 s once silence is trimmed",
+      "ok": true,
+      "detail": "14.8 s (trimmed 0.4 s from the start, 0.9 s from the end)"
+    },
+    {
+      "check": "loud enough to copy",
+      "ok": true,
+      "detail": "rms -27.0 dBFS"
+    },
+    {
+      "check": "registered with the helper",
+      "ok": true,
+      "detail": "0.6 s, pitch cached"
+    },
+    {
+      "check": "listed in the palette",
+      "ok": true,
+      "detail": "Voice knob position 4 of 5: singer.soulx-example, singer.soulx-english, singer.soulx-demo, singer.soulx-target, singer.standin-spoken"
+    },
+    {
+      "check": "sang the test phrase in the new voice",
+      "ok": true,
+      "detail": "rtf 1.65, pitch shift -11 st, peak 0.285"
+    }
+  ],
+  "source": {
+    "file": "proofs/add-singer-2026-11-29/standin-am_michael.wav",
+    "seconds_used": 16.15
+  },
+  "reference": {
+    "seconds": 14.85,
+    "peak": 0.5,
+    "rms_dbfs": -27.0
+  },
+  "register_reply": {
+    "ok": true,
+    "id": "pr-1",
+    "prompt_id": "singer.standin-spoken",
+    "duration_sec": 14.848,
+    "f0_cached": true,
+    "stored_at": "/Users/loudonstearns/.local/share/semantic-delay/prompts/singer.standin-spoken.wav"
+  },
+  "palette": [
+    [
+      "singer.soulx-example",
+      "SoulX example singer (zh_prompt)"
+    ],
+    [
+      "singer.soulx-english",
+      "SoulX English singer (en_prompt)"
+    ],
+    [
+      "singer.soulx-demo",
+      "SoulX SVC demo singer (svc_prompt_demo)"
+    ],
+    [
+      "singer.soulx-target",
+      "SoulX SVC demo target voice (svc_target_demo, 20-30 s)"
+    ],
+    [
+      "singer.standin-spoken",
+      "Stand-in spoken voice (Kokoro am_michael, until Loudon records)"
+    ]
+  ],
+  "voice_knob_position": 4,
+  "sung": {
+    "rtf": 1.65,
+    "wall_clock_ms": 6595,
+    "shift_st": -11
+  }
+}

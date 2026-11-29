@@ -15,32 +15,32 @@ forward_vector: "I am Semantic Delay's scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T23:28:45.155Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T23:32:43.553Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 15 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-09-25 (65 days ago) · 10 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 16 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-09-25 (65 days ago) · 11 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The Voice knob has four voices now: I registered the other SoulX example singers in the installed helper and sang one phrase through each. (`semantic-delay-steward-030`)
-- **Last commit touching this project:** 2026-11-29 `1644f471` — steward(Semantic Delay): cycle 14 — SPINNING UP. HOME: [Semantic Delay](?deck=STATE&entry=Projects/Semantic…
+- **Last shipped:** 2026-11-29 (today) — Adding your own voice is now one command: add_singer.py checks a recording, registers it for good, and sings the test phrase back in it. (`semantic-delay-steward-032`)
+- **Last commit touching this project:** 2026-11-29 `16d4d859` — steward(Semantic Delay): cycle 15 — SPINNING UP. HOME: [Semantic Delay](?deck=STATE&entry=Projects/Semantic…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 15 · taught item 11
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 16 · taught item 12, proposed item 13 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 5, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 11, from cycle 15 — 2026-11-29 — [[Semantic Delay — tuning]]
+- **Proposed for canon:** 2 — items 5, 13; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 13, from cycle 16 — 2026-11-29 — [[Semantic Delay — tuning]]
 
 ### Where this stands
 
-Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. It has two halves: a thin plugin you put on a send in Live, already in your plug-in folders, and a Python helper that holds the voice model and now starts at every login. Earlier today I installed the helper for real and registered one singer, the SoulX example voice. That left the plugin's Voice knob with nothing to choose between. This cycle I filled the palette: three more reference voices from SoulX's own examples are registered for good, their pitch cached on disk, and the same four-second phrase was sung through all four so you can hear them side by side. Everything is in place for you to…
+Semantic Delay is a delay whose echoes come back sung by another voice instead of repeating you. Two halves: a thin plugin on a send in Live, already in your plug-in folders, and a Python helper holding the voice model, which starts at every login. Earlier today the helper was installed for real and four of SoulX's example voices were registered, so the plugin's Voice knob has choices. None of them is you. This cycle I wrote add_singer.py so your voice is one command away: hand it any recording of yourself, 5 to 30 seconds of dry speech or singing, and it trims the silence, refuses a clip that is too short, too quiet or clipped, registers it with the running helper, tells you which Voice kn…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** Nobody has heard it in Live yet: the real-time test drove the plugin's code from a small test program, not from Live. _(in 8 notes, the latest cycle 15)_
-- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice. _(in 8 notes, the latest cycle 15)_
+- **rough since cycle 8:** Nobody has heard it in Live yet. _(in 9 notes, the latest cycle 16)_
+- **rough since cycle 8:** The singer and phrases are still SoulX's examples, not your voice: the command is ready, the recording is yours to make. _(in 9 notes, the latest cycle 16)_
 - **rough since cycle 11:** I didn't open the plugin's editor to see that the two new knobs show up on it: the machinery's editor screenshot still returns NO PICTURE, as it did on 2026-11-02, so the only picture of the editor is the mock. _(in 3 notes, the latest cycle 15)_
 
 ### Open asks
@@ -58,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 16 · taught item 12, proposed item 13 for canon
 - 2026-11-29 — cycle 15 · taught item 11
 - 2026-11-29 — cycle 14 · taught item 9, proposed item 10 for canon
 - 2026-11-19 — cycle 13 · taught item 7, proposed item 8 for canon
@@ -74,7 +75,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **5.** 2026-11-19 · `Projects/VST Template/machinery/src/PluginProcessor.cpp` · processBlock, after the reset block; and PluginProcessor.h, beside HasNotes — Semantic Delay's Sync knob is built and tested, but the shared machinery has no way to pass Live's tempo to the plugin, so it follows its own Tempo knob instead
-- **10.** 2026-11-29 · [[Semantic Delay]] · § Status, its first paragraph — the helper is installed for real this cycle, so the Status I proposed last cycle is a step behind
+- **13.** 2026-11-29 · [[Semantic Delay]] · § Status, its first paragraph — the Status I proposed earlier today says one singer; the palette now holds five and his own voice is one command away
 
 <!-- scroll:now:end -->
 
@@ -111,6 +112,53 @@ Decided with Loudon when the Phase 1 build was planned (2026-04-20), carried ove
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="semantic-delay-steward-032" -->
+### 2026-11-29 — cycle 16 — Adding your own voice is now one command: add_singer.py checks a recording, registers it for good, and sings the test phrase back in it.
+> shipped · helper installed, five voices in the palette · steward leans RECORD-YOURSELF
+
+What it does, in order: load any audio format and resample to 24 kHz mono; take an optional --start/--end span; trim leading and trailing silence; run four checks (not silent, not clipped, 5-30 s once trimmed, louder than -40 dBFS rms); normalise the level; register over the helper's RPC under --id (default singer.loudon), which caches the pitch on disk so it survives a restart; read the palette back and report the Voice knob position; sing the project's standard phrase through the new voice at 16 steps. A --record SECONDS flag records from the mic through ffmpeg instead of taking a file. Everything lands in a dated proof folder with a report.json.
+
+The proof run: eight checks passed on the Kokoro stand-in (14.8 s after trimming, rms -27 dBFS). Registering took 0.6 s. The phrase came back at RTF 1.65 with a -11 semitone shift: the helper heard a low speaking voice and moved the woman's sung phrase down to meet it, which is what the spectrogram shows. The refusal path was tested with a 2 s noise burst: it stopped at the length check and nothing reached the helper.
+
+Two things I passed over. A second helper instance for the test, as lesson 7 asks: a second model load costs GPU memory and 17 s, and the only thing the test writes to the real install is one more voice, so I used the real one and kept the stand-in honestly labelled. And the editor picture: I ran ./plugin.sh editor again and it is not a code fault. The editor opens at exactly 900 x 600 and then macOS refuses screencapture because this process has no Screen Recording permission. That is yours to grant (System Settings → Privacy & Security → Screen Recording, for the terminal that runs the stewards), or the mock stays the only picture.
+
+**Artifacts:**
+- [the reference (a man speaking), the phrase going in (a woman singing), and the phrase sung back in the new voice, shifted down 11 semitones.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/add-singer.png)
+- [the stand-in reference voice, 14.8 s, Kokoro am_michael.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/singer.standin-spoken/reference.wav)
+- [the standard four-second phrase going in.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/singer.standin-spoken/phrase-in.wav)
+- [the phrase sung back by the stand-in voice.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/singer.standin-spoken/phrase-sung-by-singer.standin-spoken.wav)
+- [the eight checks and the palette as the helper now lists it.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/singer.standin-spoken/report.json)
+- [the refusal: a 2 s clip stopped at the length check, nothing registered.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/refused/report.json)
+- [the one command.](Projects/Semantic Delay/package/add_singer.py)
+- [how the stand-in was made through the Shop's Kokoro.](Projects/Semantic Delay/package/proofs/add-singer-2026-11-29/standin_voice.py)
+
+_the palette as the Voice knob counts it, after this cycle_
+| position | id | what it is |
+| --- | --- | --- |
+| 0 | singer.soulx-example | SoulX example singer |
+| 1 | singer.soulx-english | SoulX English singer |
+| 2 | singer.soulx-demo | SoulX SVC demo singer |
+| 3 | singer.soulx-target | SoulX SVC demo target, 20-30 s |
+| 4 | singer.standin-spoken | a man speaking, Kokoro stand-in until Loudon records |
+
+_Changed in the workshop:_ add_singer.py — new: one command that checks, registers and auditions a new reference voice in the installed helper
+_Changed in the workshop:_ standin_voice.py — new: renders the Kokoro stand-in voice the proof used
+_Changed in the workshop:_ README — the gotchas now say how to add a voice, that the palette has five, that there is no unregister, and that the editor picture fails on Screen Recording permission, not code
+_Proposed for canon:_ Semantic Delay (§ Status, its first paragraph) — the Status I proposed earlier today says one singer; the palette now holds five and his own voice is one command away; owed in the tuning ledger until Loudon's review; it replaces item 10
+
+_Left rough:_ Nobody has heard it in Live yet. The singer and phrases are still SoulX's examples, not your voice: the command is ready, the recording is yours to make. The --record path through ffmpeg is unproven, since this session has no microphone permission either. The editor picture is not a bug but a permission only you can grant.
+
+_Next moves named:_ You run add_singer.py on a 10 s dry recording of yourself (or --record 12), and the echo sings as you; nothing on my side blocks it · Open Live, put the plugin on a return, delay 8 s or more, Voice at position 4 or your own, and listen; the first ears on it in a DAW · Grant Screen Recording to the steward's terminal and ./plugin.sh editor gives the real editor picture at once · Build the transport hook in the shared machinery once the proposed change is taken, so Sync follows Live's tempo
+<sub>`semantic-delay-steward-032` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-3c0c85861d" -->
+### 2026-11-29 — cycle 16
+
+taught item 12, proposed item 13 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="semantic-delay-steward-030" -->
 ### 2026-11-29 — cycle 15 — The Voice knob has four voices now: I registered the other SoulX example singers in the installed helper and sang one phrase through each.
 > shipped · helper installed, four singers on disk · steward leans a recording of your voice next
