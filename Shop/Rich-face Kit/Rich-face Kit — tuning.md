@@ -39,3 +39,4 @@ What each run taught the Rich-face Kit page. Each item names what the run showed
 - run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute-2; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
 - run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute-2; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
 - seen by Loudon · 2026-11-29 · `Shop/Rich-face Kit/proofs/2026-11-15-frame-features/` · "midi" · owed a review
+- heard and seen by Loudon · 2026-11-29 · `Shop/Rich-face Kit/proofs/2026-11-15-second-file/` · "they sound the same." · owed a review

@@ -103,6 +103,10 @@ Nobody has heard this.
 - [the script that made the wav](Shop/Rich-face Kit/proofs/2026-11-15-second-file/make-pluck.mjs)
 - [the check: a piece origin, the frame, the null](Shop/Rich-face Kit/proofs/2026-11-15-second-file/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:43:13.876Z" files="Shop%2FRich-face%20Kit%2Fproofs%2F2026-11-15-second-file%2Fsecond-file.html=a797e3e7b6c3;Shop%2FRich-face%20Kit%2Fproofs%2F2026-11-15-second-file%2Fpluck.wav=bcc494163c4a;Shop%2FRich-face%20Kit%2Fproofs%2F2026-11-15-second-file%2Fframe.png=baa26ab9f892" -->
+**Heard and seen.** Loudon, 2026-11-29: "they sound the same."
+<!-- /scroll:answer -->
+
 <sub>Rich-face Kit test proof, 2026-11-15 · checked by web-smoke, conform --browser (0 errors; 3 warnings: the wav was untracked at the time, and the opaque frame blocked the declared fetch twice) and check.mjs (pass) · made by the session giving the web Specialists their test scrolls</sub>
 <!-- /scroll:entry -->
 
