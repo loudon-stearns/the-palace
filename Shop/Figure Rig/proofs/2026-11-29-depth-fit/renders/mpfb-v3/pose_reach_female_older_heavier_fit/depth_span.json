@@ -1,0 +1,13 @@
+{
+ "near_m": 3.3008,
+ "far_m": 4.1116,
+ "depth_range": "fit",
+ "fixed_grey_near": 0.6283,
+ "fixed_grey_far": 0.3967,
+ "visible_near_m": 3.3008,
+ "visible_far_m": 3.9939,
+ "probe_pixels": 37015,
+ "fit_grey_near": 1.0,
+ "fit_grey_far": 0.12,
+ "black_at_m": 4.0884
+}

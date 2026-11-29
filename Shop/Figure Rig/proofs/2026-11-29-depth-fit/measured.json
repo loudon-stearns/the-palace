@@ -1,0 +1,72 @@
+{
+ "date": "2026-11-29",
+ "what": "grey levels (0-255) of the figure's own pixels in the depth plate",
+ "renders": {
+  "reach_female_old_heavy_short_fit": {
+   "figure_pixels": 49552,
+   "grey_p2": 120.0,
+   "grey_median": 197.0,
+   "grey_p98": 251.0,
+   "grey_spread_p2_p98": 131.0,
+   "distinct_levels": 203,
+   "near_m": 2.758,
+   "far_m": 3.4759,
+   "depth_range": "fit"
+  },
+  "reach_female_old_heavy_short_fixed": {
+   "figure_pixels": 50655,
+   "grey_p2": 220.0,
+   "grey_median": 225.0,
+   "grey_p98": 228.0,
+   "grey_spread_p2_p98": 8.0,
+   "distinct_levels": 65,
+   "near_m": 2.758,
+   "far_m": 3.4759,
+   "depth_range": "fixed"
+  },
+  "reach_female_older_heavier_fit": {
+   "figure_pixels": 36812,
+   "grey_p2": 150.0,
+   "grey_median": 201.0,
+   "grey_p98": 251.0,
+   "grey_spread_p2_p98": 101.0,
+   "distinct_levels": 186,
+   "near_m": 3.3008,
+   "far_m": 4.1116,
+   "depth_range": "fit"
+  },
+  "reach_female_older_heavier_fixed": {
+   "figure_pixels": 37672,
+   "grey_p2": 193.0,
+   "grey_median": 200.0,
+   "grey_p98": 207.0,
+   "grey_spread_p2_p98": 14.0,
+   "distinct_levels": 87,
+   "near_m": 3.3008,
+   "far_m": 4.1116,
+   "depth_range": "fixed"
+  },
+  "reach_male_fit": {
+   "figure_pixels": 34943,
+   "grey_p2": 50.0,
+   "grey_median": 214.0,
+   "grey_p98": 251.0,
+   "grey_spread_p2_p98": 201.0,
+   "distinct_levels": 235,
+   "near_m": 3.789,
+   "far_m": 4.674,
+   "depth_range": "fit"
+  },
+  "reach_male_fixed": {
+   "figure_pixels": 35797,
+   "grey_p2": 144.0,
+   "grey_median": 178.0,
+   "grey_p98": 185.0,
+   "grey_spread_p2_p98": 41.0,
+   "distinct_levels": 83,
+   "near_m": 3.789,
+   "far_m": 4.674,
+   "depth_range": "fixed"
+  }
+ }
+}

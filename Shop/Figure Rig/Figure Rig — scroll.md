@@ -49,6 +49,31 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-depth-fit" -->
+### 2026-11-29 — The depth plate fitted to the figure, and a third body
+
+Loudon, of the 2026-11-15 reach: "your depth shows the entire body at basically a single depth, refning the depth range around the figure would help resolve the pose properly". The cause was in my script: the plate mapped a fixed 2.0 to 5.5 m, whatever the figure. Now it fits itself: it renders the figure once, reads back the nearest and farthest point the camera sees, and maps that span from white down to a dark grey, with no display curve bending it. The same reach, the same two bodies, each rendered the old way and the new, and a third body with every dial at its end, because he asked for "a more dramatic difference".
+
+Measured on the figure's own pixels, of 255 grey levels: the old plate spent 41 on the man, 14 on the second body and 8 on the third. The fitted plate spends 201, 101 and 131. All 18 keypoints stayed in view on every render; a figure takes about 10 s either way.
+
+What the fitted plate costs: the floor in front of the figure is nearer than the figure, so it now comes out flat white. And the pose itself is unchanged, the odd right arm included; the plate now shows the arm running up and away from the camera, where before it showed nothing.
+
+**The question:** in the fitted plates, can you now read which leg is forward and where the raised arm goes, and does the third body read as a clearly different person?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [depth, old against new, three bodies](Shop/Figure Rig/proofs/2026-11-29-depth-fit/depth-old-against-new.png)
+- [three bodies: ink and fitted depth](Shop/Figure Rig/proofs/2026-11-29-depth-fit/three-bodies.png)
+- [the man, fitted depth, full size](Shop/Figure Rig/proofs/2026-11-29-depth-fit/renders/mpfb-v3/pose_reach_male_fit/depth_plate.png)
+- [the third body, fitted depth, full size](Shop/Figure Rig/proofs/2026-11-29-depth-fit/renders/mpfb-v3/pose_reach_female_old_heavy_short_fit/depth_plate.png)
+- [what was measured](Shop/Figure Rig/proofs/2026-11-29-depth-fit/measured.json)
+- [the script, with the fit](Shop/Figure Rig/proofs/2026-11-29-depth-fit/pose_rig_mpfb_v3.py)
+- [the run](Shop/Figure Rig/proofs/2026-11-29-depth-fit/run.sh)
+
+<sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 · `--depth-range fit` is the default in this folder's copy of the script only; the card's Run line and BLUELINE's copy still map 2.0 to 5.5 m · the OpenPose draw was not rerun · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="tests-2026-11-15" -->
 ### 2026-11-15 — The test list
 
