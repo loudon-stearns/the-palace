@@ -182,3 +182,23 @@ A pickup has two beats: **claim** it when you catch it, **close** it when the mo
 **Close it — when the move lands:**
 7. Post the close. `node _ops/stigmergy/close-handoff.mjs <id | entry> --commit <hash>` retires the card — an explicit close is the *only* thing that clears it (done is never inferred). Cite the commit that landed the move: it makes the close a checkable claim, not a self-report. **Complete, or re-baton the rest:** if you finished the whole move, close plain; if you did only part, `--partial --remainder "<what's left>"` posts the leftover as a fresh `handoff_ready` so it reappears as open work. Never let "in the spirit of the original" quietly drop scope — a gap becomes a new baton, not silence.
 8. Delete the baton file (git is its archive) and remove the "Active Baton" section from the parent entry. Steward batons are the exception — updated in place, never deleted or closed, until their page ends and the steward leaves stewardship.
+
+## Where this stands, end of 2026-11-29
+
+**Done.** Loudon answered every test proof on the Shop's scrolls, in the scroll itself: forty-five answers across 2026-11-25 to 2026-11-29. Each was read onto its ledger, and closed on the board with `node _ops/loudon-eval/take-answer.mjs` (landed 6ae733ca). The card reviews followed on his word "start reviews": thirty-two Specialists' cards and ledgers and the Maker's picture branch, drafted one Opus agent per Specialist on a branch, checked, shown to him on one page, and landed on his word "Land them" (d9f6c59f). The page showing every changed line is `The Shop/reviews/card-reviews-2026-11-29.html`.
+
+**Still owed a review:** one line on the Maker's ledger (his read of the marks behind the tree), two on Sound from Code's (his "only wetter", see below).
+
+**Six questions put to him, unanswered when this was written.** Where a card depends on one it says "read as".
+1. CAD Drafter: "labeling the hold right over the hole" — the red HOLD note, or the hole label over a hole?
+2. Mermaid: does "straight" mean ELK's square elbows?
+3. Depth Anything: are "Mono large" and "Bono Large" the Depth Anything 3 large model?
+4. Web Audio Worklet: did his Chrome honour the bigger blocks, and which browser heard 702 voices?
+5. AuK: does "good edit, well done." say the voice held, or only that the swap landed?
+6. Sound from Code: what was "only wetter" judging? The section asked the question but the convolved cue was never made. This session read a finding into it and withdrew it on the ledger.
+
+**Decisions that are his and not made:** Observable Plot to 0.6.19 (he said "move to it"; the move is not done), p5.js to 2.x, Three.js to r187, Tone.js to 15.5.72, Matplotlib to 3.11.2, D3 by modules or whole; SAM 2.1 large into SAM's Run line, Depth Anything 3 in place of V2-Small, the model that spells as a second Lettering route, Typst beside LaTeX in Manim; the hum-lowered Oliveros room on her rich face. Three frontmatter lines the reviews could not touch: FLUX's `tool` and forward vector (the route now answers 402), ComfyUI's and Blender's forward vectors.
+
+**Work the reviews point at, none done:** Figure Rig writes depth over a fixed 2.0 to 5.5 m (read from the code, not proven by a render); the Shop graph settles too scrunched; Matplotlib's dial arrows thinner; a Rich-face Kit piece taking MIDI in its frame; Kokoro's RNBO override itself rendered; p5.js under a real finger; AuK's Run script setting `HF_HUB_DISABLE_IMPLICIT_TOKEN=1`; a general Mac runner for LightOnOCR-3; the real "less fake" test for Sound from Code. Each Specialist's sheet inside the review page lists its own.
+
+**A trap met at landing.** A ledger line edited on a branch while main appended to the same ledger came through the union merge in two forms, owed and reviewed (Ableton Session Writer, fixed in b7cca2fe). Settling lines in place and append-only ledgers pull against each other; after any review landing, search each ledger for a line in two forms.
