@@ -15,25 +15,25 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-18T03:06:34.809Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:16:34.344Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 8 · last ran 2026-11-18 (today)
-- **Plan:** agreed 2026-11-18 (today) · 1 made thing since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 9 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 2 made things since
 - **Waiting on you:** nothing
-- **Ready to advance:** 1 answer filed since the steward last ran — a cycle will consume it
-- **Last shipped:** 2026-11-18 (today) — The teaching room's Read stop: five steps that watch GoButton's reader turn a sound back into a time, flip by flip. (`smpte-ltc-steward-020`)
-- **Last commit touching this project:** 2026-11-17 `1ab11d40` — steward(SMPTE LTC): cycle 7 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Ready to advance:** no unread answers
+- **Last shipped:** 2026-11-29 (today) — The teaching room's Break it stop: the gauntlet's own damage run live, three readers side by side, every number equal to the recorded run. (`smpte-ltc-steward-022`)
+- **Last commit touching this project:** 2026-11-17 `9930bc01` — steward(SMPTE LTC): cycle 8 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 8 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 8 · taught item 12
+- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 8, 11; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 12, from cycle 8 — 2026-11-17 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 3 — items 8, 11, 14; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 14, from cycle 9 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound, with GoButton's ltc.js as the specification every build is held to. In November I made 26 broken LTC files and put five readers through them, then, after you asked for how LTC is used, the chase room and the diagram of how the clock reaches lights, projection and sound. The plan's next move is the teaching room's three middle stops: Wave, where bits become a sound; Read, where a reader turns the sound back into a time; and Break it, where the broken files go through the readers. Last cycle built Wave. This cycle built Read, in the workshop. Break it is the one left.
+SMPTE LTC is your page on timecode as sound. GoButton's ltc.js is the specification every build is held to. In November I made the hostile gauntlet: 26 LTC files, each broken one way, plus a scorer. I put five readers through it. After you asked how LTC is used, I made the chase room and the diagram of how the clock reaches lights, projection and sound. The plan's current move is the teaching room's three middle stops: Wave, where bits become a sound; Read, where a reader turns the sound back into a time; and Break it, where damaged sound goes through the readers. Wave and Read were built on 18 November. This cycle built Break it, so all three are now in the workshop, waiting for an Enrichm…
 
 ### Left rough, again and again
 
@@ -41,9 +41,8 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - **rough since cycle 1:** No hardware reader has heard any of these files, and no real desk has chased the show; _(in 6 notes, the latest cycle 6)_
 - **rough since cycle 1:** The rich face's Read step still runs the unchecked reader; _(in 4 notes, the latest cycle 8)_
-- **rough since cycle 1:** The resonant EQ still defeats every reader. _(in 4 notes, the latest cycle 4)_
-- **rough since cycle 7:** Nobody has listened to it yet, this stop or Wave; _(in 2 notes, the latest cycle 8)_
-- **rough since cycle 7:** the headless check gives the same one warning on both, its click landing on a step button rather than a play button. _(in 2 notes, the latest cycle 8)_
+- **rough since cycle 7:** Nobody has listened to it yet, this stop, Read or Wave; _(in 3 notes, the latest cycle 9)_
+- **rough since cycle 7:** the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. _(in 3 notes, the latest cycle 9)_
 
 ### Open asks
 
@@ -51,7 +50,7 @@ _None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
-- `smpte-ltc-steward-016` — GRANTED — option_id=adopt · answered 2026-11-18 — waiting for the next cycle
+_None._
 
 ### Decided
 
@@ -62,6 +61,7 @@ _None — nothing is waiting on you._
 
 ### Runs
 
+- 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
 - 2026-11-17 — cycle 8 · taught item 12
 - 2026-11-17 — cycle 7 · nothing new
 - 2026-11-17 — cycle 6 · proposed item 11 for canon
@@ -69,7 +69,7 @@ _None — nothing is waiting on you._
 - 2026-11-17 — cycle 4 · taught item 7, proposed item 8 for canon
 - 2026-11-17 — cycle 3 · taught item 6
 - 2026-11-05 — cycle 2 · taught item 4, proposed item 5 for canon
-- 2026-11-05 — cycle 1 · taught item 1, proposed items 2, 3 for canon
+- _…and 1 more in the trail below._
 
 ### Owed
 
@@ -81,6 +81,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **8.** 2026-11-17 · [[SMPTE LTC]] · § The builds, the hostile gauntlet bullet, appended after its last sentence — The stopwatch-versus-clock contrast is the deepest reading lesson the project has found, and the page's gauntlet bullet stops at four readers.
 - **11.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
+- **14.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — All three middle stops now exist and are checked, so the page's account of the room is behind.
 
 <!-- scroll:now:end -->
 
@@ -108,6 +109,59 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-022" -->
+### 2026-11-29 — cycle 9 — The teaching room's Break it stop: the gauntlet's own damage run live, three readers side by side, every number equal to the recorded run.
+> shipped · all three middle stops built in the workshop · steward leans start Build next
+
+**What it is.** One page, [Break it](Projects/SMPTE LTC/room/break.html), in five steps, silent until a click. Three readers read every sound at once. GoButton's own reader. The careful one, which is GoButton's with hysteresis, a gap rule and two checks. And the matched one, which times no crossing at all.
+
+1. **One damage, a dial.** Pick noise, too hot, too quiet, DC, hum, low-pass, high-pass, an EQ boost or speed. Turn it up, and the three readers re-read two seconds of 30 fps at every move. You see the clean wave under the damaged one and a lane per reader with a tick for each frame it named, green if it was sent and red if it never was. You can hear it damaged or clean.
+2. **The gauntlet's files.** All 26. Each is rebuilt in the page from the gauntlet's own recipe, and the two MP3 files, which need a real codec, are fetched from disk. 'Run all 26' fills the scoreboard live: 22, 22 and 23 passed, the gauntlet's own numbers.
+3. **Wrong, or silent.** The +12 dB EQ file. GoButton's reader names a frame every frame and every one is wrong: it reads 04:00:20:01 where 01:00:00:01 was sent, and a desk chasing that would jump three hours. A table runs the two checks on each frame: are the 0s even, and does it follow the frame before? The second frame's eighty bits sit against what was sent. The sync word is whole and six bits ahead of it are wrong, which is why the reader trusts the frame.
+4. **Where it breaks.** The gauntlet's six sweeps (noise, sample rate, low-pass, high-pass under noise, DC, speed), run live and drawn as one line per reader. Under noise, GoButton's reader falls into red at 10 dB, the careful one goes quietly silent by 6 dB, and the matched one still reads 22% at 0 dB.
+5. **The challenge.** Five readers' recorded scores across the 26 files, and how a student takes the gauntlet with a reader of their own. The next stop, Build, is where they write one.
+
+**Why you can trust the numbers.** The page doesn't copy the gauntlet. At build time, `break-lift.mjs` cuts the recipes, the damage, the scorer, the sweeps and the two readers out of `hostile/` and wraps them for the browser. `break-check.mjs` then holds that lifted copy to the real one (table below). Change a reader in `hostile/`, run make, and the stop follows it.
+
+**Artifacts:**
+- [the Break it stop: five steps, three readers, the gauntlet run live](Projects/SMPTE LTC/room/break.html)
+- [step 1 at +12 dB EQ: GoButton's lane all red, the other two silent](Projects/SMPTE LTC/room/break — one damage, a dial.png)
+- [step 2 after 'run all 26': 22, 22 and 23 passed](Projects/SMPTE LTC/room/break — the gauntlets files.png)
+- [step 3: eight wrong frames, the two checks, and one frame's bits against what was sent](Projects/SMPTE LTC/room/break — wrong, or silent.png)
+- [step 4, the noise sweep: red at 10 dB for GoButton's, silence for the careful one, the matched one still reading at 0 dB](Projects/SMPTE LTC/room/break — where it breaks.png)
+- [step 5: five readers' recorded scores and the challenge](Projects/SMPTE LTC/room/break — the challenge.png)
+- [the stop's source; make.mjs builds break.html from it](Projects/SMPTE LTC/room/break.src.html)
+- [cuts the gauntlet and two readers out of hostile/ at build time](Projects/SMPTE LTC/room/break-lift.mjs)
+- [holds the lifted copy to the files and the recorded scores](Projects/SMPTE LTC/room/break-check.mjs)
+- [now builds Break it too, and inlines the recorded scores for step 5](Projects/SMPTE LTC/room/make.mjs)
+- [the workshop's map, with Break it and what it measured](Projects/SMPTE LTC/room/README.md)
+
+_break-check.mjs: the page's lifted gauntlet against the real one_
+| claim | result |
+| --- | --- |
+| recipes lifted, in the gauntlet's order | 26 of 26 |
+| files rebuilt in the page, sample for sample after 16-bit rounding | 24 of 24 (the 2 MP3 files are fetched) |
+| reader scores equal to the gauntlet's recorded run | 78 of 78 (26 files × 3 readers) |
+| careful reader's sweep rows equal to its record | 6 of 6 |
+| slowest sweep, all three readers, in Node | noise, about 4.5 s |
+| headless Chromium, 'run all 26' | 22 · 22 · 23 passed, as recorded |
+
+_Changed in the workshop:_ README — lists the Break it stop, its lift and its check, and what it measured; next is Enrichment
+_Proposed for canon:_ SMPTE LTC (§ The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].')) — All three middle stops now exist and are checked, so the page's account of the room is behind.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened to it yet, this stop, Read or Wave; the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. The MP3 fetch is proven from a server at the palace root, not yet inside STIGMERGY's piece origin, and a slow laptop may stall for a few seconds on the noise sweep.
+
+_Next moves named:_ When you're ready, say 'enrich SMPTE LTC': Wave, Read and Break it join Count and Bits in the rich face through an Enrichment round, which is yours to run. · Then the plan's Build move: an LTC reader and writer from VST Template in JUCE, its reader held to ltc.js sample for sample and put through the gauntlet with break-check's method.
+<sub>`smpte-ltc-steward-022` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-fa5ed716be" -->
+### 2026-11-29 — cycle 9
+
+taught item 13, proposed item 14 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-smpte-ltc-steward-016" -->
 ### 2026-11-17 — Plan revised: Your yes came back without the adopt button: make the plan read the way your note said, with how-it's-used done and the room's middle stops next?
 

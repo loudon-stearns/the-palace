@@ -1,0 +1,1380 @@
+<!doctype html>
+<!--
+  the teaching room · Break it — the gauntlet's damage, live, through three readers (workshop draft, not yet a face)
+  built by make.mjs from this file, the rich face's ltc.js (inlined whole) and the gauntlet itself, lifted at build
+  time by break-lift.mjs from ../hostile/ (its recipes, its damage, its scorer, its sweeps, and three readers).
+  sound: nothing plays until a play button is clicked; the AudioContext is made on that click. Changing step, or Hush, stops it.
+  files: the two MP3 files need a real codec, so they are fetched; everything else is rebuilt here from its recipe.
+  check: Projects/SMPTE LTC/room/break-check.mjs holds the lifted copy to the files and the gauntlet's recorded scores.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="">
+<meta name="piece:files" content="/Projects/SMPTE%20LTC/hostile/files/">
+<title>SMPTE LTC · the teaching room · Break it</title>
+<style>
+  :root { color-scheme: dark; --bg0: #0a0a0f; --e1: #12121a; --e2: #1a1a28; --f1: #e8e8f0; --f2: #c8c8d8; --f3: #8a8aa0; --f4: #4a4a5a;
+    --ac: #e8b84a; --line: #4a4a5e; --one: #7fb8ff; --good: #7fd19b; --bad: #ff6b6b; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  body { margin: 0; background: var(--bg0); color: var(--f1); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .lede { color: var(--f2); margin: 0 0 12px; max-width: 780px; }
+  .eyebrow { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--f3); margin: 14px 0 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 13px var(--mono); color: var(--f1); background: var(--e2); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: rgba(232,184,74,.55); }
+  button.on { background: rgba(232,184,74,.12); border-color: var(--ac); color: var(--ac); }
+  .say { color: var(--f2); max-width: 820px; margin: 8px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  label { font: 12px var(--mono); color: var(--f3); display: inline-flex; gap: 6px; align-items: center; }
+  input[type=range] { width: 360px; }
+  canvas { width: 100%; display: block; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .reg { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin: 6px 0; }
+  .cell { font: 11px var(--mono); text-align: center; padding: 3px 0; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .cell.b1 { color: var(--one); } .cell.stale { opacity: .3; }
+  .cell.sw { border-color: rgba(232,184,74,.35); } .cell.hit { background: rgba(127,209,155,.18); border-color: var(--good); }
+  .cell.miss { background: rgba(255,107,107,.14); } .cell.newest { outline: 1px solid var(--ac); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; font: 13px var(--mono); margin: 8px 0; }
+  .stats b { display: block; font-size: 20px; font-weight: 400; color: var(--ac); }
+  .stats span { color: var(--f3); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .key { font: 11px var(--mono); color: var(--f3); }
+  .ok, .stats b.ok { color: var(--good); } .bad, .stats b.bad { color: var(--bad); } .dim, .stats b.dim { color: var(--f3); }
+  .note { color: var(--f3); font-size: 13px; margin-top: 12px; max-width: 820px; }
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  th { color: var(--f3); font-weight: 400; }
+  tr.wrong td { background: rgba(255,107,107,.08); }
+  .lanes { margin: 6px 0; }
+  .lane { display: grid; grid-template-columns: 150px 1fr 270px; gap: 10px; align-items: center; margin: 3px 0; font: 12px var(--mono); }
+  .lane canvas { height: 26px; }
+  .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; margin: 8px 0; }
+  .files button { text-align: left; font-size: 12px; }
+  .bits { font: 12px var(--mono); letter-spacing: .5px; word-break: break-all; }
+  .bits i { font-style: normal; color: var(--bad); background: rgba(255,107,107,.15); }
+  td.p { color: var(--good); } td.f { color: var(--bad); } td.x { color: var(--f3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Break it</h1>
+  <p class="lede">The fifth stop in the teaching room. Read watched one reader turn a clean sound back into a time. Here the sound is damaged the way real cables, desks and codecs damage it, and three readers try at once: GoButton's own, the careful one (GoButton's with hysteresis, a gap rule and two checks), and the matched one, which times no crossing at all. Every damage is the hostile gauntlet's own code, run here, not a copy of it. Nothing plays until you click.</p>
+  <nav id="nav"></nav>
+  <section id="step"></section>
+  <div class="row"><button id="hush">Hush</button><span class="key" id="playing"></span></div>
+  <p class="note">A reader's score has three numbers. <span class="ok">Right</span>: frames it named that were sent. <span class="bad">Wrong</span>: frames it named that were never sent. Missed: frames sent that it never named. Wrong is the one that matters: a desk that hears nothing runs on by itself, and a desk told the wrong time fires the wrong cue.</p>
+</main>
+<script>// ======================================================================
+// title: SMPTE LTC — rich — ltc.js
+// born: 2026-11-04
+// links: [[SMPTE LTC]] connects-to · rich-face-engine · loaded by the pieces in [[SMPTE LTC — rich.json]]
+// forward_vector: I am GoButton's tested LTC specification, copied whole so the teaching room runs
+//   the same code the show runs: counting with drop-frame, the 80 bits, the encoder and the decoder.
+//   I change only when the original does, and then I am copied again, never edited here.
+// source: GoButton Local/v2/device/ltc.js at commit b169078 (2026-10-06),
+//   sha256 40efd97cafc3a34f85196440ae9e457083a0eef9c4019ee2837bbefb2c38f7cc. Everything below the
+//   line of dashes is that file, byte for byte; "SMPTE LTC — rich — checks.mjs" holds it to that.
+// ----------------------------------------------------------------------
+// ======================================================================
+// ltc.js: LTC (SMPTE timecode as audio), in plain JavaScript
+// ======================================================================
+// THIS FILE GOES INTO MAX, in the device's folder: the timecode device's
+// scripts (timecode.js, timecodebuild.js, timecodecore.js) load it.
+//
+// It is also the SPECIFICATION and the TEST for the timecode device's two
+// gen~ codeboxes (v2/timecode/ltc-encoder.genexpr and ltc-decoder.genexpr).
+// gen~ code can't be run outside Max, so every algorithm is written here
+// first, tested in Node (tests/v2-ltc-tests.js), and the codebox then
+// follows it line for line. It is pure: no Max, Node or browser features.
+// v2/timecode/LTC-NOTES.md explains LTC in one page.
+//
+// The encoder and the decoder are written the way gen~ works: a few numbers
+// of state, and one small function called once for every sample. That is on
+// purpose, so the codebox can be compared with them a line at a time.
+//
+// CONTENTS
+//   1. RATES            the six standard frame rates
+//   2. COUNTING         a timecode ↔ a frame number, with drop-frame
+//   3. THE FRAME        one timecode as 80 bits
+//   4. THE ENCODER      frame numbers in, audio samples out, at any sample rate
+//   5. THE DECODER      audio samples in, timecodes out, with no rate setting
+//   6. CLIPS            the TIMECODE track: which timecode a place in the set has
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Ltc = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ====================================================================
+  // 1. RATES
+  // ====================================================================
+  // fps    real frames a second (the two "fractional" rates run 0.1% slow)
+  // count  how many frame numbers a second has: 0 to count - 1
+  // drop   drop-frame counting (only ever with 29.97)
+  const RATES = {
+    '23.976': { fps: 24000 / 1001, count: 24, drop: false },
+    '24': { fps: 24, count: 24, drop: false },
+    '25': { fps: 25, count: 25, drop: false },
+    '29.97': { fps: 30000 / 1001, count: 30, drop: false },
+    '29.97 drop': { fps: 30000 / 1001, count: 30, drop: true },
+    '30': { fps: 30, count: 30, drop: false },
+  };
+
+  // ====================================================================
+  // 2. COUNTING
+  // ====================================================================
+  // A timecode is { h, m, s, f }. A frame number counts frames from
+  // 00:00:00:00. Without drop-frame that is simple arithmetic.
+  //
+  // DROP-FRAME drops no pictures: it skips the frame NUMBERS 00 and 01 at
+  // the start of every minute, except every tenth minute, so a count that
+  // really runs at 29.97 stays with the clock on the wall. So a minute has
+  // 1798 frame numbers, a tenth minute has 1800, and ten minutes have 17982.
+  const DROP_MINUTE = 1798;
+  const DROP_TEN_MINUTES = 17982;
+
+  function toFrames(tc, rate) {
+    const minutes = tc.h * 60 + tc.m;
+    const plain = (minutes * 60 + tc.s) * rate.count + tc.f;
+    if (!rate.drop) return plain;
+    // Two numbers are skipped for every minute so far, but not for the tenth ones.
+    return plain - 2 * (minutes - Math.floor(minutes / 10));
+  }
+
+  function fromFrames(n, rate) {
+    const day = rate.drop ? 24 * 6 * DROP_TEN_MINUTES : 24 * 3600 * rate.count;
+    n = ((Math.floor(n) % day) + day) % day;   // timecode runs round the clock: after 23:59:59:29 comes 00:00:00:00
+    if (rate.drop) {
+      // Put back the numbers that were skipped, then it is plain arithmetic.
+      const tens = Math.floor(n / DROP_TEN_MINUTES);
+      const rest = n % DROP_TEN_MINUTES;
+      // The first minute of each ten has all 1800 numbers; the other nine have 1798.
+      const minutesIn = rest < 1800 ? 0 : 1 + Math.floor((rest - 1800) / DROP_MINUTE);
+      n += 2 * (tens * 9 + minutesIn);
+    }
+    const f = n % rate.count;
+    const seconds = Math.floor(n / rate.count);
+    return { h: Math.floor(seconds / 3600), m: Math.floor(seconds / 60) % 60, s: seconds % 60, f };
+  }
+
+  // "01:02:03:04" → { h, m, s, f }, or null when it is not a timecode. A ;
+  // or a . before the frames is accepted too (drop-frame is often written so).
+  function parse(text) {
+    const m = String(text).trim().match(/^(\d{1,2}):(\d{2}):(\d{2})[:;.](\d{2})$/);
+    if (!m) return null;
+    const tc = { h: Number(m[1]), m: Number(m[2]), s: Number(m[3]), f: Number(m[4]) };
+    if (tc.h > 23 || tc.m > 59 || tc.s > 59 || tc.f > 29) return null;
+    return tc;
+  }
+
+  function text(tc) {
+    const two = (n) => (n < 10 ? '0' : '') + n;
+    return two(tc.h) + ':' + two(tc.m) + ':' + two(tc.s) + ':' + two(tc.f);
+  }
+
+  // ====================================================================
+  // 3. THE FRAME
+  // ====================================================================
+  // One timecode as the 80 bits LTC sends, bit 0 first. Each number is sent
+  // as two decimal digits, each digit in binary, smallest bit first.
+  const SYNC = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1];   // bits 64 to 79, the same in every frame
+
+  // Where each digit goes: [first bit, how many bits].
+  const DIGITS = {
+    frameUnits: [0, 4], frameTens: [8, 2],
+    secondUnits: [16, 4], secondTens: [24, 3],
+    minuteUnits: [32, 4], minuteTens: [40, 3],
+    hourUnits: [48, 4], hourTens: [56, 2],
+  };
+  const DROP_BIT = 10;
+
+  function frameBits(tc, rate) {
+    const bits = new Array(80).fill(0);
+    const put = (place, digit) => {
+      for (let i = 0; i < place[1]; i++) bits[place[0] + i] = (digit >> i) & 1;
+    };
+    put(DIGITS.frameUnits, tc.f % 10); put(DIGITS.frameTens, Math.floor(tc.f / 10));
+    put(DIGITS.secondUnits, tc.s % 10); put(DIGITS.secondTens, Math.floor(tc.s / 10));
+    put(DIGITS.minuteUnits, tc.m % 10); put(DIGITS.minuteTens, Math.floor(tc.m / 10));
+    put(DIGITS.hourUnits, tc.h % 10); put(DIGITS.hourTens, Math.floor(tc.h / 10));
+    if (rate.drop) bits[DROP_BIT] = 1;
+    for (let i = 0; i < 16; i++) bits[64 + i] = SYNC[i];
+    // The polarity bit makes the number of 0 bits in the frame even, so the
+    // wave points the same way at every sync word. It is bit 59 at 25
+    // frames, bit 27 at every other rate.
+    let zeros = 0;
+    for (const b of bits) if (b === 0) zeros++;
+    if (zeros % 2 === 1) bits[rate.count === 25 ? 59 : 27] = 1;
+    return bits;
+  }
+
+  // The 80 bits back into a timecode (bits 27, 43, 58 and 59 are ignored).
+  function readBits(bits) {
+    const get = (place) => {
+      let digit = 0;
+      for (let i = 0; i < place[1]; i++) digit += bits[place[0] + i] << i;
+      return digit;
+    };
+    return {
+      h: get(DIGITS.hourTens) * 10 + get(DIGITS.hourUnits),
+      m: get(DIGITS.minuteTens) * 10 + get(DIGITS.minuteUnits),
+      s: get(DIGITS.secondTens) * 10 + get(DIGITS.secondUnits),
+      f: get(DIGITS.frameTens) * 10 + get(DIGITS.frameUnits),
+      drop: bits[DROP_BIT] === 1,
+    };
+  }
+
+  // ====================================================================
+  // 4. THE ENCODER
+  // ====================================================================
+  // Bi-phase mark: the level flips at the start of every bit, and a 1 flips
+  // again in its middle. The encoder keeps a PHASE that runs from 0 to 80
+  // through the frame (the whole number is the bit, the fraction is how far
+  // into it), moved on by 80 x fps / sample rate each sample. That works at
+  // any frame rate and any sample rate, whole number of samples per bit or
+  // not (29.97 at 48 kHz is 20.02).
+  //
+  // THE ENCODER COUNTS BY ITSELF, sample for sample, so timecode runs as
+  // evenly as the sound card's clock. JavaScript never says "be at this
+  // frame NOW" while the show plays: a message from JavaScript arrives some
+  // milliseconds late, a different number each time, and a frame at 30 a
+  // second is only 33 ms long. Three things from outside steer it instead:
+  //
+  //   NUDGE  move the count BY so many frames (the hack's lesson: move BY,
+  //          not TO). JavaScript reads where the playhead is and where the
+  //          encoder is in the same moment, and sends the difference. The
+  //          difference is right whenever it arrives.
+  //   FROM, TO   the encoder only SOUNDS from one place in the count up to
+  //          another: a clip's own first frame and its end. So a clip starts
+  //          and ends exactly on its frame, to the sample, with JavaScript
+  //          only having to say so in good time.
+  //   SET    be at this frame now. Only used while Live is stopped (the
+  //          three seconds of timecode up to the playhead), when there is no
+  //          music to be in time with.
+  //
+  // It is silent below 00:00:00:00, whatever it is told (Loudon, 2026-10-05:
+  // "never jump to hour 23"): a count that would be negative is not sent as
+  // 23:59:59, which a lighting desk would take for the end of the day.
+  //
+  // The state (the codebox keeps the same numbers):
+  //   frame   the frame number being sent (may be negative: then it is silent)
+  //   phase   0 to 80: where in the frame the next sample is
+  //   level   +1 or -1
+  //   bits    the 80 bits of that frame
+  //   run     true = send; false = silence (it goes on counting)
+  //   from    { frame, phase }: silent before this place in the count
+  //   to      { frame, phase }: silent from this place on
+  //   speed   1 normally; the tests run it a little fast or slow
+  const TINY = 1e-9;
+  const FOREVER = 100000000;   // a frame number no day reaches: "no end"
+  function newEncoder(rate, sampleRate, startFrame, startPhase) {
+    const e = { rate, sampleRate, frame: startFrame || 0, phase: startPhase || 0, level: 1, speed: 1, bits: null,
+      run: true, from: { frame: 0, phase: 0 }, to: { frame: FOREVER, phase: 0 } };
+    e.bits = frameBits(fromFrames(e.frame, rate), rate);
+    return e;
+  }
+
+  // set: be at this frame now. The next sample is the start of that frame's
+  // bit "phase".
+  function setEncoder(e, frame, phase) {
+    e.frame = frame;
+    e.phase = phase || 0;
+    e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+  }
+
+  // nudge: move the count by so many whole frames and so many bits (0 to 80).
+  function nudgeEncoder(e, frames, phase) {
+    e.phase += phase || 0;
+    const extra = Math.floor(e.phase / 80);   // the bits may carry into the next frame
+    e.phase -= extra * 80;
+    e.frame += Math.floor(frames) + extra;
+    e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+  }
+
+  // Would the next sample sound? Not below 00:00:00:00, not outside from/to.
+  // (Frames and bits are compared apart: put together as one number, a
+  // frame number in the millions leaves no room for the last digits of the
+  // bits. TINY as in encodeSample: a hair under counts as reached.)
+  function sounding(e) {
+    const p = e.phase + TINY;
+    const reached = e.frame > e.from.frame || (e.frame === e.from.frame && p >= e.from.phase);
+    const ended = e.frame > e.to.frame || (e.frame === e.to.frame && p >= e.to.phase);
+    return e.run && e.frame >= 0 && reached && !ended;
+  }
+
+  // One sample out.
+  function encodeSample(e) {
+    const step = (80 * e.rate.fps * e.speed) / e.sampleRate;   // how far the phase moves in one sample
+    // (TINY: adding a fraction 1600 times can come out a hair under the
+    // whole number it should reach. A hair under counts as reached.)
+    const before = e.phase + TINY;
+    const bit = Math.floor(before);
+    // The start of a bit was crossed during the last sample (or this is the
+    // very start of the frame): flip.
+    if (before - step < bit) e.level = -e.level;
+    // The middle of a 1 was crossed during the last sample: flip again.
+    const half = bit + 0.5;
+    if (e.bits[bit] === 1 && before >= half && before - step < half) e.level = -e.level;
+    const out = sounding(e) ? e.level : 0;
+    e.phase += step;
+    if (e.phase + TINY >= 80) {
+      // The frame is done: the next one.
+      e.phase = Math.max(0, e.phase - 80);
+      e.frame += 1;
+      e.bits = frameBits(fromFrames(e.frame, e.rate), e.rate);
+    }
+    return out;
+  }
+
+  // n samples in one go (for the tests and for writing WAV files).
+  function encode(e, n) {
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) out[i] = encodeSample(e);
+    return out;
+  }
+
+  // ====================================================================
+  // 5. THE DECODER
+  // ====================================================================
+  // It needs no frame-rate setting. It measures the time between flips, in
+  // samples, and keeps a running measure of how long one BIT is:
+  //   - a pulse shorter than 3/4 of a bit is a SHORT one (half a 1);
+  //   - a pulse up to 1 1/2 bits is a LONG one (a 0);
+  //   - two short pulses in a row are a 1.
+  // Every 0 and every 1 refreshes the measure, so it follows any frame rate
+  // and a tape that runs fast or slow. A pulse longer than 1 1/2 bits means
+  // the measure is wrong (or the signal stopped): start measuring again.
+  //
+  // Each bit is shifted into the last 80 bits heard. When the newest 16 are
+  // the sync word, the 64 before them are a frame: read its digits.
+  //
+  // The frame rate is worked out from the samples between one sync word and
+  // the next (averaged, because 23.976 and 24 differ by one part in 1000).
+  //
+  // The state (the codebox keeps the same numbers):
+  //   last      the sign of the last sample (+1 or -1)
+  //   count     samples since the last flip
+  //   bit       the running measure of one bit, in samples (0 = not known)
+  //   half      1 when a short pulse is waiting for its other half
+  //   bits      the last 80 bits heard
+  //   fresh     how many of them were heard since the measure last began
+  //             (a frame is only read when all 80 are: never half a frame)
+  //   since     samples since the last sync word
+  //   frameLen  the running measure of one frame, in samples (0 = not known)
+  const SMOOTH_BIT = 0.25;     // how fast the bit measure follows (1 = at once)
+  const SMOOTH_FRAME = 0.2;    // how fast the frame measure follows
+  const LOCK_FRAMES = 3;       // no sync word for this many frames: not locked
+
+  function newDecoder(sampleRate) {
+    return { sampleRate, last: 0, count: 0, bit: 0, half: 0, bits: new Array(80).fill(0), fresh: 0, since: 0, frameLen: 0, frames: 0, out: null };
+  }
+
+  // One sample in. Returns a frame when this sample completed one:
+  //   { h, m, s, f, drop, fps, rate, now }   (rate = the standard rate's name, or '')
+  // and null otherwise. h, m, s, f is the frame that was just READ; now is
+  // the time it is at this sample: the frame after it (THE TIME NOW, below).
+  function decodeSample(d, x) {
+    d.count += 1;
+    d.since += 1;
+    const sign = x >= 0 ? 1 : -1;
+    if (d.last === 0) { d.last = sign; return null; }
+    if (sign === d.last) return null;
+    // A flip: the pulse that just ended was "count" samples long.
+    d.last = sign;
+    const pulse = d.count;
+    d.count = 0;
+    if (d.bit === 0) { d.bit = pulse; d.half = 0; d.fresh = 0; return null; }   // the first pulse: take it for a whole bit, to start
+    if (pulse > d.bit * 1.5) {
+      // Too long for a bit: the measure was a short pulse's, or the signal
+      // paused. This pulse is the new measure.
+      d.bit = pulse;
+      d.half = 0;
+      d.fresh = 0;
+      return null;
+    }
+    if (pulse < d.bit * 0.75) {
+      // A short pulse: half of a 1. The second half completes it.
+      if (d.half === 0) { d.half = pulse; return null; }
+      d.bit += (d.half + pulse - d.bit) * SMOOTH_BIT;
+      d.half = 0;
+      return heard(d, 1);
+    }
+    // A long pulse: a 0. (A short one left waiting was noise: forget it.)
+    d.half = 0;
+    d.bit += (pulse - d.bit) * SMOOTH_BIT;
+    return heard(d, 0);
+  }
+
+  // One bit was heard: shift it in, and look for the sync word.
+  function heard(d, bit) {
+    d.bits.shift();
+    d.bits.push(bit);
+    d.fresh += 1;
+    for (let i = 0; i < 16; i++) if (d.bits[64 + i] !== SYNC[i]) return null;
+    if (d.fresh < 80) { d.since = 0; return null; }   // a sync word, but not a whole frame before it yet
+    // A frame. How long was it, in samples?
+    if (d.frames > 0 && d.since < d.bit * 80 * 1.5) {
+      d.frameLen = d.frameLen === 0 ? d.since : d.frameLen + (d.since - d.frameLen) * SMOOTH_FRAME;
+    }
+    d.since = 0;
+    d.frames += 1;
+    const tc = readBits(d.bits);
+    tc.fps = d.frameLen > 0 ? d.sampleRate / d.frameLen : d.sampleRate / (d.bit * 80);
+    tc.rate = nameRate(tc.fps, tc.drop);
+    tc.now = nextFrame(tc, countFor(tc.fps), tc.drop);
+    d.out = tc;
+    return tc;
+  }
+
+  // THE TIME NOW. A frame's number belongs to the START of the frame: the
+  // frame named 04:00:00:00 begins at the moment hour four begins. But a
+  // reader only has the number when the frame has ENDED, because the sync
+  // word that says "this was a frame" is its last 16 bits. So at the moment
+  // a frame has been read, the time it names is one frame old, and the time
+  // NOW is the next frame's. That is what a reader should show, and what the
+  // reader codebox sends out (Loudon's question, 2026-10-05).
+  //   count  how many frame numbers a second has (24, 25 or 30)
+  //   drop   drop-frame counting: frames 00 and 01 are skipped at the start
+  //          of a minute, except every tenth
+  function nextFrame(tc, count, drop) {
+    let f = tc.f + 1;
+    let s = tc.s;
+    let m = tc.m;
+    let h = tc.h;
+    if (f >= count) { f = 0; s += 1; }
+    if (s >= 60) { s = 0; m += 1; }
+    if (m >= 60) { m = 0; h += 1; }
+    if (h >= 24) h = 0;
+    if (drop && s === 0 && f < 2 && m % 10 !== 0) f = 2;
+    return { h, m, s, f };
+  }
+
+  // A TIME AS ONE NUMBER: the seconds since midnight, times 100, plus the
+  // frames (01:00:00:12 is 360012). The reader codebox sends the time now
+  // this way out of its 8th outlet, so that one [snapshot~] reads the whole
+  // time at one sample: four separate ones, each on its own clock, can
+  // catch a new second with an old frame number (seen in Live, 2026-10-05).
+  // It stays below 8,640,000, which every kind of number in Max holds exactly.
+  function packTime(tc) {
+    return ((tc.h * 60 + tc.m) * 60 + tc.s) * 100 + tc.f;
+  }
+
+  function unpackTime(n) {
+    const whole = Math.max(0, Math.round(n));
+    const seconds = Math.floor(whole / 100);
+    return { h: Math.floor(seconds / 3600), m: Math.floor(seconds / 60) % 60, s: seconds % 60, f: whole % 100 };
+  }
+
+  // How many frame numbers a second has, from the frame rate the reader
+  // measures (23.976 counts 24, 29.97 counts 30; a tape a little off speed
+  // still falls in the right one of the three).
+  function countFor(fps) {
+    if (fps < 24.5) return 24;
+    if (fps < 27.5) return 25;
+    return 30;
+  }
+
+  // Is the decoder hearing timecode right now?
+  function locked(d) {
+    return d.frames > 0 && d.bit > 0 && d.since < d.bit * 80 * LOCK_FRAMES;
+  }
+
+  // The standard rate nearest to a measured one (within 0.05%), or ''.
+  function nameRate(fps, drop) {
+    for (const name of Object.keys(RATES)) {
+      const r = RATES[name];
+      if (r.drop === !!drop && Math.abs(fps / r.fps - 1) < 0.0005) return name;
+    }
+    return '';
+  }
+
+  // Every frame in a block of samples (for the tests).
+  function decode(d, samples) {
+    const out = [];
+    for (let i = 0; i < samples.length; i++) {
+      const tc = decodeSample(d, samples[i]);
+      if (tc) out.push(Object.assign({ at: i }, tc));
+    }
+    return out;
+  }
+
+  // ====================================================================
+  // 6. CLIPS
+  // ====================================================================
+  // The TIMECODE track (the guide): a clip named hh:mm:ss:ff sends timecode
+  // that is exactly that time at the clip's start and runs on from there in
+  // real seconds, whatever the tempo does. A clip named Pre-Roll right
+  // before one counts UP INTO it, so the count arrives exactly on the clip's
+  // time at the clip's start: the run-in that lights, sound and projection
+  // need to lock on.
+  //
+  // A RUN is one unbroken stretch of timecode: a timecode clip, together
+  // with the Pre-Roll (or Pre-Rolls) right before it.
+  //
+  //   runs(clips, secondsAt, rate) → { runs, look }
+  //     clips      [{ start, end, name }] in beats, in time order (showset.js)
+  //     secondsAt  beat → seconds into the set, as Live plays (the plan's
+  //                clock: timecodecore.js, plan)
+  //     rate       one of RATES
+  //   a run: { start, end   the run in beats (start = its Pre-Roll's start)
+  //            clipStart    where the named clip starts
+  //            name, zero   the clip's name, and that time as a frame number
+  //            zeroSeconds  secondsAt(clipStart)
+  //            from, to     the count at the run's start and at its end, in
+  //                         frames (fractions too). Never below 0, never past
+  //                         the end of the day: timecode does not go round
+  //                         the clock here (Loudon, 2026-10-05).
+  //            preRoll      seconds of Pre-Roll before the clip (0 = none) }
+  //   look: what the programmer should look at: [{ beat, text }]
+
+  // How many frame numbers a day has.
+  function dayFrames(rate) {
+    return rate.drop ? 24 * 6 * DROP_TEN_MINUTES : 24 * 3600 * rate.count;
+  }
+
+  // Why a clip's name is not a timecode at this rate ('' = it is one).
+  function badTime(tc, rate) {
+    if (tc.f >= rate.count) return 'there is no frame ' + tc.f + ' at ' + rate.count + ' frames a second';
+    if (rate.drop && tc.s === 0 && tc.f < 2 && tc.m % 10 !== 0) return 'drop-frame skips that number (frames 00 and 01 at the start of a minute)';
+    return '';
+  }
+
+  function runs(clips, secondsAt, rate) {
+    const out = [];
+    const look = [];
+    const joined = (a, b) => Math.abs(a.end - b.start) < 1e-6;
+    for (let i = 0; i < clips.length; i++) {
+      const c = clips[i];
+      if (isPreRoll(c.name)) {
+        // A Pre-Roll belongs to the timecode clip right after it (other
+        // Pre-Rolls may sit between: Live splits a clip when one is dropped
+        // on it). With none, it has nothing to count up to.
+        let j = i;
+        while (clips[j + 1] && joined(clips[j], clips[j + 1]) && isPreRoll(clips[j + 1].name)) j++;
+        const next = clips[j + 1];
+        if (!next || !joined(clips[j], next) || !parse(next.name)) {
+          look.push({ beat: c.start, text: 'the Pre-Roll has no timecode clip right after it: it sends nothing' });
+        }
+        continue;
+      }
+      const tc = parse(c.name);
+      if (!tc) {
+        look.push({ beat: c.start, text: 'the clip "' + c.name + '" is not a timecode (hh:mm:ss:ff) or Pre-Roll: it sends nothing' });
+        continue;
+      }
+      const bad = badTime(tc, rate);
+      if (bad) {
+        look.push({ beat: c.start, text: 'the clip "' + c.name + '": ' + bad + ': it sends nothing' });
+        continue;
+      }
+      // The Pre-Roll (or Pre-Rolls) right before it: the run starts there.
+      let start = c.start;
+      for (let j = i - 1; j >= 0 && isPreRoll(clips[j].name) && Math.abs(clips[j].end - start) < 1e-6; j--) start = clips[j].start;
+      const before = clips[i - 1];
+      if (before && joined(before, c) && before.name.trim() === c.name.trim()) {
+        look.push({ beat: c.start, text: 'two clips in a row are named ' + c.name.trim() + ': the timecode starts again here. If Live split one clip, join the two (Cmd-J) or rename the second' });
+      }
+      const run = { start, end: c.end, clipStart: c.start, name: c.name.trim(), zero: toFrames(tc, rate), zeroSeconds: secondsAt(c.start) };
+      run.preRoll = run.zeroSeconds - secondsAt(start);
+      run.from = framesAt(run, start, secondsAt, rate);
+      run.to = framesAt(run, c.end, secondsAt, rate);
+      if (run.from < 0) {
+        look.push({ beat: start, text: 'the Pre-Roll before ' + run.name + ' would start before 00:00:00:00: it is silent until 00:00:00:00' });
+        run.from = 0;
+      }
+      if (run.to > dayFrames(rate)) {
+        look.push({ beat: c.start, text: 'the clip ' + run.name + ' runs past the end of the day: it is silent from 24:00:00:00' });
+        run.to = dayFrames(rate);
+      }
+      out.push(run);
+    }
+    return { runs: out, look };
+  }
+
+  // The count at a beat, by a run's clock: the clip's time, plus the real
+  // time since the clip's start (minus, in its Pre-Roll). In frames, with
+  // fractions; it may be below 0 or outside the run: the caller decides.
+  function framesAt(run, beat, secondsAt, rate) {
+    return run.zero + (secondsAt(beat) - run.zeroSeconds) * rate.fps;
+  }
+
+  // The run a beat is in, or null.
+  function runAt(list, beat) {
+    for (const run of list) if (beat >= run.start && beat < run.end) return run;
+    return null;
+  }
+
+  // A count in frames as the encoder takes it: { frame, phase } (whole
+  // frames, and bits 0 to 80 into the next one).
+  function split(frames) {
+    const frame = Math.floor(frames + 1e-9);
+    return { frame, phase: Math.max(0, (frames - frame) * 80) };
+  }
+
+  // Which timecode a beat has: { frame, phase }, or null where nothing is
+  // sent (outside every run, or where the count would be below 0).
+  function timecodeAt(clips, beat, secondsAt, rate) {
+    const run = runAt(runs(clips, secondsAt, rate).runs, beat);
+    if (!run) return null;
+    const frames = framesAt(run, beat, secondsAt, rate);
+    if (frames < run.from - 1e-9 || frames >= run.to) return null;
+    return split(frames);
+  }
+
+  function isPreRoll(name) {
+    return /^pre[- ]?roll$/i.test(String(name).trim());
+  }
+
+  return {
+    RATES, SYNC, FOREVER, toFrames, fromFrames, parse, text, frameBits, readBits, dayFrames,
+    newEncoder, setEncoder, nudgeEncoder, sounding, encodeSample, encode,
+    newDecoder, decodeSample, decode, locked, nameRate, nextFrame, countFor, packTime, unpackTime,
+    runs, runAt, framesAt, split, timecodeAt, isPreRoll,
+  };
+});
+</script>
+<script>// lifted by break-lift.mjs from ../hostile/gauntlet.mjs, careful-reader.mjs and matched-reader.mjs
+self.Gauntlet = (function (L) {
+const fs = null, path = null, execFileSync = null, FILES = null;
+function writeWav() { throw new Error("needs a real MP3 codec"); }
+function readWav() { throw new Error("needs a real MP3 codec"); }
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function gauss(r) { const u = Math.max(r(), 1e-12), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+// ---------- making clean LTC ----------
+// render(rateName, sampleRate, startText, seconds, speed) -> { y, frames: Set of 'hh:mm:ss:ff' }
+function render(rateName, sr, start, seconds, speed = 1) {
+  const rate = L.RATES[rateName];
+  const startFrame = L.toFrames(L.parse(start), rate);
+  const e = L.newEncoder(rate, sr, startFrame, 0);
+  e.speed = speed;
+  const n = Math.round(seconds * sr);
+  const y = new Float32Array(n);
+  const frames = new Set();
+  for (let i = 0; i < n; i++) { frames.add(e.frame); y[i] = 0.5 * L.encodeSample(e); }
+  const key = [...frames].map((f) => L.text(L.fromFrames(f, rate)));
+  return { y, key, rate: rateName, sr };
+}
+
+// ---------- the damage ----------
+const fx = {
+  gain(y, g) { return y.map((v) => v * g); },
+  invert(y) { return y.map((v) => -v); },
+  clip(y, at) { return y.map((v) => Math.max(-at, Math.min(at, v))); },
+  dc(y, off) { return y.map((v) => v + off); },
+  noise(y, snrDb, seed = 1) {
+    const r = rng(seed); let p = 0; for (const v of y) p += v * v; p /= y.length;
+    const a = Math.sqrt(p / 10 ** (snrDb / 10));
+    return y.map((v) => v + a * gauss(r));
+  },
+  hum(y, hz, sr, level) { return y.map((v, i) => v + level * Math.sin(2 * Math.PI * hz * i / sr)); },
+  // one-pole low-pass: the standard's soft edge (25 µs rise, 10-90%) is tau = 25/2.2 µs
+  lowpass1(y, fc, sr) { const a = 1 - Math.exp(-2 * Math.PI * fc / sr); let z = 0; return y.map((v) => (z += a * (v - z))); },
+  // biquads (RBJ cookbook)
+  biquad(y, b0, b1, b2, a1, a2) {
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0; const out = new Float32Array(y.length);
+    for (let i = 0; i < y.length; i++) { const x = y[i]; const o = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = o; out[i] = o; }
+    return out;
+  },
+  rbj(type, y, f, sr, q = 0.7071, gainDb = 0) {
+    const w = 2 * Math.PI * f / sr, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), A = 10 ** (gainDb / 40);
+    let b0, b1, b2, a0, a1, a2;
+    if (type === 'lp') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = b0; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; }
+    if (type === 'hp') { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = b0; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; }
+    if (type === 'peak') { b0 = 1 + al * A; b1 = -2 * c; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * c; a2 = 1 - al / A; }
+    return fx.biquad(y, b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0);
+  },
+  // a crude broadcast compressor: fast attack, slow release, 10:1 above -20 dBFS, then make-up
+  compress(y, sr) {
+    let env = 0; const at = Math.exp(-1 / (0.0005 * sr)), rel = Math.exp(-1 / (0.2 * sr)), th = 0.1;
+    return y.map((v) => { const a = Math.abs(v); env = a > env ? at * env + (1 - at) * a : rel * env + (1 - rel) * a;
+      const g = env > th ? (th + (env - th) / 10) / env : 1; return v * g * 3; });
+  },
+  dropout(y, sr, at, len) { const o = Float32Array.from(y); o.fill(0, Math.round(at * sr), Math.round((at + len) * sr)); return o; },
+  reverse(y) { return Float32Array.from(y).reverse(); },
+  // linear-interpolation resampler: plays y as if its clock were `ratio` times faster
+  resample(y, ratio) { const n = Math.floor((y.length - 1) / ratio); const o = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const t = i * ratio, k = Math.floor(t), u = t - k; o[i] = y[k] * (1 - u) + y[k + 1] * u; } return o; },
+  // through a real lossy codec (lame), and back
+  mp3(y, sr, kbps) {
+    const tmp = fs.mkdtempSync(path.join(FILES, '.mp3-'));
+    const a = path.join(tmp, 'a.wav'), b = path.join(tmp, 'a.mp3'), c = path.join(tmp, 'b.wav');
+    writeWav(a, y, sr);
+    // --resample holds the rate: at low bitrates lame quietly drops to 22.05 kHz, and a file read back
+    // at the old rate plays at double speed (the first gauntlet's 16-mp3-32 was that, not a codec loss)
+    execFileSync('lame', ['--quiet', '-b', String(kbps), '--resample', String(sr / 1000), a, b]);
+    execFileSync('lame', ['--quiet', '--decode', b, c]);
+    const out = readWav(c).y; fs.rmSync(tmp, { recursive: true }); return out;
+  },
+};
+const softEdges = (y, sr) => fx.lowpass1(y, 2.2 / (2 * Math.PI * 25e-6), sr);
+const concat = (...ys) => { const n = ys.reduce((a, y) => a + y.length, 0); const o = new Float32Array(n); let k = 0; for (const y of ys) { o.set(y, k); k += y.length; } return o; };
+
+
+// ---------- the reader under test, and its score ----------
+function read(y, sr) { return L.decode(L.newDecoder(sr), y); }
+function score(out, key, wantRate) {
+  const set = new Set(key); let right = 0, wrong = 0; const seen = new Set();
+  for (const tc of out) { const t = L.text(tc); if (set.has(t)) { right++; seen.add(t); } else wrong++; }
+  // the rate is judged once it has settled: the name on the last frame read. How many frames it
+  // took to settle is reported apart (23.976 and 24 differ by one part in a thousand).
+  const last = out.length ? out[out.length - 1].rate || '?' : '';
+  let settle = out.length; for (let i = out.length - 1; i >= 0 && (out[i].rate || '?') === last; i--) settle = i;
+  return { expected: key.length, right, wrong, missed: key.length - seen.size, rate: last, settleFrames: settle, rateOk: wantRate ? last === wantRate : null };
+}
+// a frame is lost at the start (the reader needs 80 bits before the first sync) and one at the end
+// (cut mid-frame), so "passed" allows three missing frames (a careful reader may spend one more confirming) and no wrong ones.
+const passed = (s, slack = 3) => s.wrong === 0 && s.missed <= slack;
+
+
+const SR = 48000;
+function cases() {
+  const c = [];
+  const add = (name, why, make, opts = {}) => c.push({ name, why, make, ...opts });
+  const base = (rate = '30', start = '01:00:00:00', secs = 4, sr = SR, speed = 1) => render(rate, sr, start, secs, speed);
+  add('00-clean-30', 'the control: clean 30 fps, soft 25 µs edges', () => { const r = base(); r.y = softEdges(r.y, SR); return r; }, { wantRate: '30' });
+  add('01-clean-23976', 'clean 23.976: must be told apart from 24 by measuring, one part in 1000', () => base('23.976'), { wantRate: '23.976' });
+  add('02-drop-minute', '29.97 drop across 00:00:59;20 → 00:01:00;02: the skipped numbers must not appear', () => base('29.97 drop', '00:00:59:20', 2), { wantRate: '29.97 drop' });
+  add('03-drop-tenth', '29.97 drop across the tenth minute: 00:09:59;29 → 00:10:00;00, nothing skipped', () => base('29.97 drop', '00:09:59:20', 2), { wantRate: '29.97 drop' });
+  add('04-inverted', 'polarity flipped by a miswired cable: the level carries nothing', () => { const r = base(); r.y = fx.invert(softEdges(r.y, SR)); return r; }, { wantRate: '30' });
+  add('05-quiet', '-46 dBFS, barely there, no noise: louder is not better', () => { const r = base(); r.y = fx.gain(softEdges(r.y, SR), 0.01); return r; }, { wantRate: '30' });
+  add('06-hot-clipped', '+24 dB into a hard clip: a square wave hardly minds', () => { const r = base(); r.y = fx.clip(fx.gain(softEdges(r.y, SR), 16), 0.99); return r; }, { wantRate: '30' });
+  add('07-noise-20dB', 'white noise 20 dB down', () => { const r = base(); r.y = fx.noise(softEdges(r.y, SR), 20, 7); return r; }, { wantRate: '30' });
+  add('08-noise-6dB', 'white noise only 6 dB down: a bad line', () => { const r = base(); r.y = fx.noise(softEdges(r.y, SR), 6, 8); return r; }, { wantRate: '30' });
+  add('09-hum', 'mains hum at 60 Hz, as loud as the code itself', () => { const r = base(); r.y = fx.hum(softEdges(r.y, SR), 60, SR, 0.5); return r; }, { wantRate: '30' });
+  add('10-dc-offset', 'a DC offset of 40% of the level: every crossing moves', () => { const r = base(); r.y = fx.dc(softEdges(r.y, SR), 0.2); return r; }, { wantRate: '30' });
+  add('11-highpass-300', 'a 300 Hz high-pass (a phone line, a vocal channel\'s low cut): the flat tops sag', () => { const r = base('24'); r.y = fx.rbj('hp', softEdges(r.y, SR), 300, SR); return r; }, { wantRate: '24' });
+  add('12-lowpass-3k', 'a 3 kHz low-pass at 30 fps (a cheap codec, a long cable): the edges smear into each other', () => { const r = base(); r.y = fx.rbj('lp', r.y, 3000, SR); return r; }, { wantRate: '30' });
+  add('13-eq-peak', 'someone thought it was music: +12 dB at 2 kHz, Q 2', () => { const r = base(); r.y = fx.clip(fx.rbj('peak', softEdges(r.y, SR), 2000, SR, 2, 12), 0.99); return r; }, { wantRate: '30' });
+  add('14-compressor', 'a broadcast compressor, 10:1 with make-up gain', () => { const r = base(); r.y = fx.compress(softEdges(r.y, SR), SR); return r; }, { wantRate: '30' });
+  add('15-mp3-128', 'round trip through MP3 at 128 kbps, 44.1 kHz', () => { const r = base('25', '10:00:00:00', 4, 44100); r.y = fx.mp3(softEdges(r.y, 44100), 44100, 128); return r; }, { wantRate: '25' });
+  add('16-mp3-32', 'round trip through MP3 at 32 kbps: the codec gives up on high frequencies', () => { const r = base('25', '10:00:00:00', 4, 44100); r.y = fx.mp3(softEdges(r.y, 44100), 44100, 32); return r; }, { wantRate: '25' });
+  add('17-44k1', '30 fps at 44.1 kHz: a bit is 18.375 samples, never a whole number', () => { const r = base('30', '01:00:00:00', 4, 44100); r.y = softEdges(r.y, 44100); return r; }, { wantRate: '30' });
+  add('18-8k', '30 fps at 8 kHz: a half bit is 1.67 samples', () => base('30', '01:00:00:00', 4, 8000), { wantRate: '30' });
+  add('19-wrong-clock', 'rendered at 48 kHz, played by a card running at 44.1: 8.1% slow, every pitch drops', () => { const r = base(); r.y = fx.resample(softEdges(r.y, SR), 44100 / 48000); return r; }, { wantRate: null, note: 'reads at the wrong speed by design: its rate should NOT name 30' });
+  add('20-varispeed-half', 'tape at half speed', () => { const r = base('25', '02:00:00:00', 6, SR, 0.5); r.y = softEdges(r.y, SR); return r; });
+  add('21-varispeed-x4', 'shuttle at 4×', () => { const r = base('25', '02:00:00:00', 2, SR, 4); r.y = softEdges(r.y, SR); return r; });
+  add('22-tape-stop', 'the tape slows from 1× to 0.2× and keeps reading', () => {
+    const rate = L.RATES['25']; const e = L.newEncoder(rate, SR, L.toFrames(L.parse('02:00:00:00'), rate)); const n = 5 * SR, y = new Float32Array(n); const frames = new Set();
+    for (let i = 0; i < n; i++) { e.speed = 1 - 0.8 * (i / n); frames.add(e.frame); y[i] = 0.5 * L.encodeSample(e); }
+    return { y: softEdges(y, SR), key: [...frames].map((f) => L.text(L.fromFrames(f, rate))), sr: SR };
+  });
+  add('23-reverse', 'played backward: GoButton\'s reader is forward-only, so this is the room\'s open door', () => { const r = base(); r.y = fx.reverse(softEdges(r.y, SR)); return r; }, { expectFail: true });
+  add('24-dropout', '200 ms of silence in the middle: the reader must lose lock and find it again', () => { const r = base('30', '01:00:00:00', 4); r.y = fx.dropout(softEdges(r.y, SR), SR, 2, 0.2); return r; }, { wantRate: "30", slack: 12, note: "6 frames are silent and 1 is cut on each side of the gap; with the start and the end, 10 no reader can read. A careful reader spends one more confirming at the start and one after the gap: 12" });
+  add('25-rate-change', '25 fps, then a cut to 29.97 drop: one reader, no setting, must follow', () => {
+    const a = base('25', '05:00:00:00', 2), b = base('29.97 drop', '05:10:00:00', 2);
+    return { y: softEdges(concat(a.y, b.y), SR), key: [...a.key, ...b.key], sr: SR };
+  }, { slack: 5 });
+  return c;
+}
+
+
+const SWEEPS = {
+  noise: (trial, row) => [30, 20, 15, 12, 10, 8, 6, 4, 3, 2, 1, 0].map((db) => { const r = render('30', SR, '01:00:00:00', 4); r.y = fx.noise(softEdges(r.y, SR), db, 100 + db); return row(db, trial(r)); }),
+  sampleRate: (trial, row) => [4000, 5000, 6000, 7000, 8000, 11025, 16000, 22050, 32000, 44100, 48000, 96000].map((sr) => { const r = render('30', sr, '01:00:00:00', 4); return row(sr, trial(r)); }),
+  lowpass: (trial, row) => [12000, 8000, 6000, 5000, 4000, 3000, 2500, 2000, 1500, 1200, 1000].map((fc) => { const r = render('30', SR, '01:00:00:00', 4); r.y = fx.rbj('lp', r.y, fc, SR); return row(fc, trial(r)); }),
+  highpassWithNoise: (trial, row) => [20, 100, 300, 600, 1000, 1500, 2000].map((fc) => { const r = render('24', SR, '01:00:00:00', 4); r.y = fx.noise(fx.rbj('hp', softEdges(r.y, SR), fc, SR), 20, 300 + fc); return row(fc, trial(r)); }),
+  dc: (trial, row) => [0, 0.1, 0.2, 0.3, 0.35, 0.4, 0.45, 0.48].map((off) => { const r = render('30', SR, '01:00:00:00', 4); r.y = fx.dc(fx.rbj('lp', r.y, 6000, SR), off); return row(off, trial(r)); }),
+  speed: (trial, row) => [0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8, 10, 12, 16].map((sp) => { const r = render('25', SR, '02:00:00:00', Math.max(0.6, 2 / sp), sp); return row(sp, trial(r)); }),
+};
+return { render, fx, softEdges, score, passed, cases, SWEEPS, SR, readers: {
+  gobutton: { name: "GoButton's", read },
+  careful: { name: "the careful one", read: (function (L) {
+// The careful reader: GoButton's LTC reader with three changes, each one earned by a hostile file.
+//
+// Everything not marked CHANGE is ltc.js's decodeSample and heard, line for line, so the two
+// can be read side by side. Run it with:  node gauntlet.mjs run careful-reader.mjs
+//
+//   CHANGE 1 — LISTEN WITH HYSTERESIS (earned by 08-noise-6dB, and by the noise sweep, where
+//     GoButton's reader read 26 WRONG frames at 10 dB). A flip counts only when the signal
+//     crosses all the way from one side of a band to the other. The band is centred on the
+//     signal's own middle (so a DC offset moves it too) and is a fifth of its height wide.
+//   CHANGE 2 — A GAP IS A GAP (earned by 24-dropout). A pulse more than four bits long is not
+//     a new measure of the bit: it is silence. Forget the measure and learn it again from the
+//     next pulse, instead of shrinking down to it a quarter at a time.
+//   CHANGE 3 — TRUST A FRAME ONLY WHEN IT IS CHECKED (earned by 13-eq-peak, where GoButton's
+//     reader found every sync word and read 119 frames, every one of them wrong). LTC has no
+//     checksum, but it has two checks a reader can make: the polarity bit makes every frame's
+//     count of 0s even, and every frame is the one after the frame before. A frame is passed on
+//     only when its 0s are even and it follows the last frame heard. That costs one frame at
+//     the start, and one after every cut, and nothing else.
+
+const SMOOTH_BIT = 0.25, SMOOTH_FRAME = 0.2;
+const BAND = 0.2;        // CHANGE 1: the hysteresis band, as a share of the signal's half-height
+const FOLLOW = 0.002;    // CHANGE 1: how fast the top and bottom follow the signal down, per sample
+const GAP_BITS = 4;      // CHANGE 2
+
+function newReader(sampleRate) {
+  return { sampleRate, last: 0, count: 0, bit: 0, half: 0, bits: new Array(80).fill(0), fresh: 0, since: 0, frameLen: 0, frames: 0,
+    hi: 0, lo: 0, prev: null };
+}
+
+function readSample(d, x) {
+  d.count += 1;
+  d.since += 1;
+  // CHANGE 1: track the signal's top and bottom; they jump out at once and sag back slowly.
+  d.hi = x > d.hi ? x : d.hi - (d.hi - x) * FOLLOW;
+  d.lo = x < d.lo ? x : d.lo - (d.lo - x) * FOLLOW;
+  const mid = (d.hi + d.lo) / 2, band = ((d.hi - d.lo) / 2) * BAND;
+  let sign = d.last;
+  if (x > mid + band) sign = 1; else if (x < mid - band) sign = -1;
+  if (sign === 0) return null;
+  if (d.last === 0) { d.last = sign; return null; }
+  if (sign === d.last) return null;
+  d.last = sign;
+  const pulse = d.count;
+  d.count = 0;
+  if (d.bit === 0) { d.bit = pulse; d.half = 0; d.fresh = 0; return null; }
+  if (pulse > d.bit * GAP_BITS) { d.bit = 0; d.half = 0; d.fresh = 0; d.prev = null; return null; }   // CHANGE 2
+  if (pulse > d.bit * 1.5) { d.bit = pulse; d.half = 0; d.fresh = 0; return null; }
+  if (pulse < d.bit * 0.75) {
+    if (d.half === 0) { d.half = pulse; return null; }
+    d.bit += (d.half + pulse - d.bit) * SMOOTH_BIT;
+    d.half = 0;
+    return heard(d, 1);
+  }
+  d.half = 0;
+  d.bit += (pulse - d.bit) * SMOOTH_BIT;
+  return heard(d, 0);
+}
+
+function heard(d, bit) {
+  d.bits.shift();
+  d.bits.push(bit);
+  d.fresh += 1;
+  for (let i = 0; i < 16; i++) if (d.bits[64 + i] !== L.SYNC[i]) return null;
+  if (d.fresh < 80) { d.since = 0; return null; }
+  if (d.frames > 0 && d.since < d.bit * 80 * 1.5) {
+    d.frameLen = d.frameLen === 0 ? d.since : d.frameLen + (d.since - d.frameLen) * SMOOTH_FRAME;
+  }
+  d.since = 0;
+  d.frames += 1;
+  const tc = L.readBits(d.bits);
+  tc.fps = d.frameLen > 0 ? d.sampleRate / d.frameLen : d.sampleRate / (d.bit * 80);
+  tc.rate = L.nameRate(tc.fps, tc.drop);
+  tc.now = L.nextFrame(tc, L.countFor(tc.fps), tc.drop);
+  // CHANGE 3: the two checks.
+  let zeros = 0; for (const b of d.bits) if (b === 0) zeros++;
+  if (zeros % 2 === 1) { d.prev = null; return null; }
+  // "The one after" is asked of all three counts, not the measured rate: a tape at half speed
+  // measures 12.5 fps and still counts 25 to the second.
+  const follows = d.prev && d.prev.drop === tc.drop && [24, 25, 30].some((n) => L.text(L.nextFrame(d.prev, n, tc.drop)) === L.text(tc));
+  d.prev = tc;
+  return follows ? tc : null;
+}
+
+function read(samples, sampleRate) {
+  const d = newReader(sampleRate), out = [];
+  for (let i = 0; i < samples.length; i++) { const tc = readSample(d, samples[i]); if (tc) out.push(Object.assign({ at: i }, tc)); }
+  return out;
+}
+
+return { read };
+})(self.Ltc).read },
+  matched: { name: "the matched one", read: (function (L) {
+// The matched reader: an LTC reader that never times a single crossing. It keeps its own clock.
+//
+// Every reader before this one times the gaps between zero crossings, so anything that moves a crossing
+// moves the bit. A resonant EQ moves them by a quarter bit (13-eq-peak); noise 6 dB down adds false ones
+// (08-noise-6dB); a 32 kbps codec smears them (16-mp3-32). This reader asks a different question. It keeps
+// a clock that ticks once a half bit, and at each tick asks which way the signal leaned, on balance, over
+// the whole half bit it just heard. That sum is the filter matched to the bit: a box as long as the thing
+// it is looking for. A crossing pushed a quarter bit late still leaves most of the half bit on the right
+// side of zero, so the sum keeps its sign; noise adds up to nearly nothing over twenty samples.
+//
+//   1. PREPARE — a high-pass a tenth of the bit rate takes out DC and hum; it follows the bit rate.
+//   2. FIND THE BIT — until the clock runs, a plain crossing timer (smoothed, with hysteresis) learns
+//      roughly how long a bit is. That is all it is used for.
+//   3. KEEP THE CLOCK — the signal is summed in quarter bits. Where two half bits differ in sign, a flip
+//      happened between them, and the two quarters either side of the tick should cancel. What is left
+//      over says how early or late the tick is, and the clock is nudged toward it (and its rate a little).
+//   4. PAIR THE HALVES — biphase mark flips at every bit boundary, so of the two ways to pair half bits
+//      into bits, the right one always has a flip between pairs. The reader keeps score of both and uses
+//      the one that breaks the rule less. A bit is 1 if its two halves differ.
+//   5. TRUST ONLY A CHECKED FRAME — the sync word, then the careful reader's two checks: even 0s, and the
+//      frame after the last.
+//   6. LET GO — if the signal goes quiet or the pairing rule keeps breaking, the clock stops and the
+//      reader goes back to finding the bit.
+//
+// What it does not take yet: 13-eq-peak, where the ringing after each flip pulls the clock a quarter bit
+// early and the reader keeps letting go, and 16-mp3-32, read 90 of 100. It reads no wrong frame anywhere.
+//
+// Forward only, like GoButton's. Run it with:  node gauntlet.mjs run matched-reader.mjs
+
+const PHASE_GAIN = 0.25;   // 3: how much of a measured timing error the clock takes at once
+const RATE_GAIN = 0.02;    // 3: how much of it goes into the clock's rate
+const LOST = 0.25;         // 6: let go when this share of bit boundaries have no flip
+const QUIET = 0.1;         // 6: let go when the signal falls below a tenth of its recent peak
+const SMOOTH_FRAME = 0.2;
+
+function newReader(sampleRate) {
+  return {
+    sr: sampleRate, t: 0,
+    // 1. the high-pass, a biquad whose corner follows the bit rate
+    hp: { x1: 0, x2: 0, y1: 0, y2: 0, c: null, forH: 0 },
+    env: 0,
+    // 2. the crossing timer
+    acq: { last: 0, count: 0, bit: 0, steady: 0, hi: 0, lo: 0, ma: [], sum: 0, lastCross: 0 },
+    // 3. the clock: H samples per half bit, p samples into the current half, q the quarter sums
+    locked: false, H: 0, p: 0, q: [0, 0], qi: 0, S: [], Q: [],
+    // 4. pairing
+    k: 0, viol: [0, 0], cells: 0,
+    // 5. the frame
+    bits: new Array(80).fill(0), fresh: 0, lastSyncT: 0, frameLen: 0, frames: 0, prev: null,
+  };
+}
+
+function highpass(d, x) {
+  const h = d.hp;
+  const H = d.locked ? d.H : d.acq.bit / 2 || d.sr / 4800;
+  if (!h.c || Math.abs(H - h.forH) > 0.02 * h.forH) {
+    const fc = Math.min(d.sr / (2 * H) / 10, d.sr / 8), w = 2 * Math.PI * fc / d.sr, c = Math.cos(w), al = Math.sin(w) / (2 * Math.SQRT1_2), a0 = 1 + al;
+    h.c = [(1 + c) / 2 / a0, -(1 + c) / a0, (1 + c) / 2 / a0, -2 * c / a0, (1 - al) / a0];
+    h.forH = H;
+  }
+  const [b0, b1, b2, a1, a2] = h.c;
+  const y = b0 * x + b1 * h.x1 + b2 * h.x2 - a1 * h.y1 - a2 * h.y2;
+  h.x2 = h.x1; h.x1 = x; h.y2 = h.y1; h.y1 = y;
+  return y;
+}
+
+// 2. FIND THE BIT: smooth over a few samples, cross with hysteresis, and keep the shortest steady pulse
+// family as the half bit. Returns true when it is steady enough to start the clock.
+function findBit(d, x) {
+  const a = d.acq;
+  const n = Math.max(1, Math.round(d.sr / 16000));
+  a.ma.push(x); a.sum += x; if (a.ma.length > n) a.sum -= a.ma.shift();
+  const v = a.sum / a.ma.length;
+  a.hi = v > a.hi ? v : a.hi * 0.998; a.lo = v < a.lo ? v : a.lo * 0.998;
+  const band = (a.hi - a.lo) * 0.1;
+  a.count += 1;
+  let sign = a.last;
+  if (v > band) sign = 1; else if (v < -band) sign = -1;
+  if (sign === 0 || sign === a.last) { if (a.last === 0) a.last = sign; return false; }
+  a.last = sign;
+  const pulse = a.count; a.count = 0;
+  if (a.bit === 0) { a.bit = pulse * 2; a.steady = 0; return false; }
+  // a pulse is a half bit (a 1's half) or a whole bit (a 0); take either as a measure of the bit
+  // (the sync word's twelve 1s mean half-bit pulses come every frame, so a pulse well under half the
+  // bit means the bit is shorter than we thought)
+  // (a pulse is whole samples, so allow a sample of slack, and take whichever reading is closer by ratio)
+  const dw = Math.abs(pulse - a.bit), dh = Math.abs(pulse * 2 - a.bit), half = Math.abs(Math.log(pulse * 2 / a.bit)) < Math.abs(Math.log(pulse / a.bit));
+  const m = (half ? dh : dw) < a.bit * 0.25 + 1 ? (half ? pulse * 2 : pulse) : null;
+  if (m === null) {
+    a.steady = 0; a.halves = 0; a.wholes = 0; a.sumP = 0; a.sumU = 0;
+    if (pulse * 2 < a.bit * 0.6) a.bit = pulse * 2;
+    else if (pulse > a.bit * 1.5) a.bit = pulse;
+    else a.bit = Math.abs(Math.log(pulse / a.bit)) < Math.abs(Math.log(pulse * 2 / a.bit)) ? pulse : pulse * 2;
+    return false;
+  }
+  // the bit is the samples counted over the bits they made, so a pulse rounded short and the next
+  // rounded long average out instead of pulling the estimate one way
+  a.sumP = (a.sumP || 0) * 0.9 + pulse; a.sumU = (a.sumU || 0) * 0.9 + (half ? 0.5 : 1);
+  a.bit = a.sumP / a.sumU;
+  a.steady += 1;
+  if (half) a.halves = (a.halves || 0) + 1; else a.wholes = (a.wholes || 0) + 1;
+  // a run of 0s alone is a square wave at half the bit's pitch and looks like a run of 1s at half the
+  // speed: wait until both kinds of pulse have been heard, which the sync word guarantees every frame
+  return a.steady >= 24 && a.halves >= 8 && a.wholes >= 2;
+}
+
+function letGo(d) {
+  d.locked = false; d.acq.steady = 0; d.acq.halves = 0; d.acq.wholes = 0; d.acq.count = 0; d.S = []; d.Q = []; d.viol = [0, 0]; d.cells = 0;
+  d.fresh = 0; d.prev = null; d.frames = 0; d.frameLen = 0;
+}
+
+function readSample(d, x) {
+  d.t += 1;
+  const y = highpass(d, x);
+  const ay = Math.abs(y);
+  d.env = ay > d.env ? ay : d.env * (1 - 1 / (d.sr * 0.02));
+  d.peak = Math.max(d.env, (d.peak || 0) * (1 - 1 / (d.sr * 0.5)));
+
+  if (!d.locked) {
+    if (findBit(d, y)) {
+      // start the clock on the crossing just heard: it is a half-bit boundary
+      d.locked = true; d.H = d.acq.bit / 2; d.p = 0; d.q = [0, 0]; d.qi = 0; d.S = []; d.Q = []; d.k = 0; d.viol = [0, 0]; d.cells = 0;
+    }
+    return null;
+  }
+  if (d.env < QUIET * d.peak) { letGo(d); return null; }
+
+  // 3. KEEP THE CLOCK: spread this one sample across quarter-bit boundaries by the time it covers
+  let left = 1, out = null;
+  while (left > 1e-9) {
+    const edge = d.qi === 0 ? d.H / 2 : d.H;
+    const take = Math.min(left, edge - d.p);
+    d.q[d.qi] += y * take; d.p += take; left -= take;
+    if (d.p >= edge - 1e-9) {
+      if (d.qi === 0) { d.qi = 1; continue; }
+      const r = halfBit(d);
+      if (r === 'lost') { letGo(d); return null; }
+      if (r) out = r;
+      d.p -= d.H; d.q = [0, 0]; d.qi = 0;
+    }
+  }
+  return out;
+}
+
+// one half bit has closed: its quarters are d.q
+function halfBit(d) {
+  const [q1, q2] = d.q, s = q1 + q2;
+  const prev = d.S.length ? d.S[d.S.length - 1] : null, prevQ = d.Q.length ? d.Q[d.Q.length - 1] : null;
+  if (prev !== null && Math.sign(prev) !== Math.sign(s)) {
+    // a flip between the two halves: the quarters either side of the tick should cancel
+    const m = prevQ[1] + q1, scale = (Math.abs(prev) + Math.abs(s)) / 2 || 1;
+    let delta = (m * Math.sign(s) / scale) * d.H / 2;          // > 0: the tick is late by this many samples
+    delta = Math.max(-d.H / 4, Math.min(d.H / 4, delta));
+    d.p += PHASE_GAIN * delta;
+    d.H -= RATE_GAIN * delta;
+  }
+  d.S.push(s); d.Q.push([q1, q2]); if (d.S.length > 2) { d.S.shift(); d.Q.shift(); }
+  d.k += 1;
+  if (prev === null) return null;
+  // 4. PAIR THE HALVES: at parity k%2 this tick would be a bit boundary; was there a flip?
+  const par = d.k % 2, noFlip = Math.sign(prev) === Math.sign(s) ? 1 : 0;
+  d.viol[par] += (noFlip - d.viol[par]) * 0.05;
+  // which ticks are bit boundaries: the parity that breaks the rule less
+  const boundary = d.viol[0] <= d.viol[1] ? 0 : 1;
+  if (par !== boundary) {
+    // this tick is a bit's middle: prev and s are its two halves
+    d.cells += 1;
+    if (d.cells > 40 && Math.min(d.viol[0], d.viol[1]) > LOST) return 'lost';
+    return heard(d, Math.sign(prev) !== Math.sign(s) ? 1 : 0);
+  }
+  return null;
+}
+
+function heard(d, bit) {
+  d.bits.shift(); d.bits.push(bit); d.fresh += 1;
+  for (let i = 0; i < 16; i++) if (d.bits[64 + i] !== L.SYNC[i]) return null;
+  const since = d.t - d.lastSyncT; d.lastSyncT = d.t;
+  if (d.fresh < 80) return null;
+  if (d.frames > 0 && since < d.H * 160 * 1.5) d.frameLen = d.frameLen === 0 ? since : d.frameLen + (since - d.frameLen) * SMOOTH_FRAME;
+  d.frames += 1;
+  const tc = L.readBits(d.bits);
+  tc.fps = d.frameLen > 0 ? d.sr / d.frameLen : d.sr / (d.H * 160);
+  tc.rate = L.nameRate(tc.fps, tc.drop);
+  tc.now = L.nextFrame(tc, L.countFor(tc.fps), tc.drop);
+  // 5. the two checks
+  let zeros = 0; for (const b of d.bits) if (b === 0) zeros++;
+  if (zeros % 2 === 1) { d.prev = null; return null; }
+  const follows = d.prev && d.prev.drop === tc.drop && [24, 25, 30].some((n) => L.text(L.nextFrame(d.prev, n, tc.drop)) === L.text(tc));
+  d.prev = tc;
+  return follows ? tc : null;
+}
+
+function read(samples, sampleRate) {
+  const d = newReader(sampleRate), out = [];
+  for (let i = 0; i < samples.length; i++) { const tc = readSample(d, samples[i]); if (tc) out.push(Object.assign({ at: i }, tc)); }
+  return out;
+}
+
+return { read };
+})(self.Ltc).read },
+} };
+})(self.Ltc);</script>
+<script>const RECORDED = {"answers":[{"name":"00-clean-30","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"01-clean-23976","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23"]},{"name":"02-drop-minute","key":["00:00:59:20","00:00:59:21","00:00:59:22","00:00:59:23","00:00:59:24","00:00:59:25","00:00:59:26","00:00:59:27","00:00:59:28","00:00:59:29","00:01:00:02","00:01:00:03","00:01:00:04","00:01:00:05","00:01:00:06","00:01:00:07","00:01:00:08","00:01:00:09","00:01:00:10","00:01:00:11","00:01:00:12","00:01:00:13","00:01:00:14","00:01:00:15","00:01:00:16","00:01:00:17","00:01:00:18","00:01:00:19","00:01:00:20","00:01:00:21","00:01:00:22","00:01:00:23","00:01:00:24","00:01:00:25","00:01:00:26","00:01:00:27","00:01:00:28","00:01:00:29","00:01:01:00","00:01:01:01","00:01:01:02","00:01:01:03","00:01:01:04","00:01:01:05","00:01:01:06","00:01:01:07","00:01:01:08","00:01:01:09","00:01:01:10","00:01:01:11","00:01:01:12","00:01:01:13","00:01:01:14","00:01:01:15","00:01:01:16","00:01:01:17","00:01:01:18","00:01:01:19","00:01:01:20","00:01:01:21"]},{"name":"03-drop-tenth","key":["00:09:59:20","00:09:59:21","00:09:59:22","00:09:59:23","00:09:59:24","00:09:59:25","00:09:59:26","00:09:59:27","00:09:59:28","00:09:59:29","00:10:00:00","00:10:00:01","00:10:00:02","00:10:00:03","00:10:00:04","00:10:00:05","00:10:00:06","00:10:00:07","00:10:00:08","00:10:00:09","00:10:00:10","00:10:00:11","00:10:00:12","00:10:00:13","00:10:00:14","00:10:00:15","00:10:00:16","00:10:00:17","00:10:00:18","00:10:00:19","00:10:00:20","00:10:00:21","00:10:00:22","00:10:00:23","00:10:00:24","00:10:00:25","00:10:00:26","00:10:00:27","00:10:00:28","00:10:00:29","00:10:01:00","00:10:01:01","00:10:01:02","00:10:01:03","00:10:01:04","00:10:01:05","00:10:01:06","00:10:01:07","00:10:01:08","00:10:01:09","00:10:01:10","00:10:01:11","00:10:01:12","00:10:01:13","00:10:01:14","00:10:01:15","00:10:01:16","00:10:01:17","00:10:01:18","00:10:01:19"]},{"name":"04-inverted","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"05-quiet","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"06-hot-clipped","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"07-noise-20dB","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"08-noise-6dB","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"09-hum","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"10-dc-offset","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"11-highpass-300","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23"]},{"name":"12-lowpass-3k","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"13-eq-peak","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"14-compressor","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"15-mp3-128","key":["10:00:00:00","10:00:00:01","10:00:00:02","10:00:00:03","10:00:00:04","10:00:00:05","10:00:00:06","10:00:00:07","10:00:00:08","10:00:00:09","10:00:00:10","10:00:00:11","10:00:00:12","10:00:00:13","10:00:00:14","10:00:00:15","10:00:00:16","10:00:00:17","10:00:00:18","10:00:00:19","10:00:00:20","10:00:00:21","10:00:00:22","10:00:00:23","10:00:00:24","10:00:01:00","10:00:01:01","10:00:01:02","10:00:01:03","10:00:01:04","10:00:01:05","10:00:01:06","10:00:01:07","10:00:01:08","10:00:01:09","10:00:01:10","10:00:01:11","10:00:01:12","10:00:01:13","10:00:01:14","10:00:01:15","10:00:01:16","10:00:01:17","10:00:01:18","10:00:01:19","10:00:01:20","10:00:01:21","10:00:01:22","10:00:01:23","10:00:01:24","10:00:02:00","10:00:02:01","10:00:02:02","10:00:02:03","10:00:02:04","10:00:02:05","10:00:02:06","10:00:02:07","10:00:02:08","10:00:02:09","10:00:02:10","10:00:02:11","10:00:02:12","10:00:02:13","10:00:02:14","10:00:02:15","10:00:02:16","10:00:02:17","10:00:02:18","10:00:02:19","10:00:02:20","10:00:02:21","10:00:02:22","10:00:02:23","10:00:02:24","10:00:03:00","10:00:03:01","10:00:03:02","10:00:03:03","10:00:03:04","10:00:03:05","10:00:03:06","10:00:03:07","10:00:03:08","10:00:03:09","10:00:03:10","10:00:03:11","10:00:03:12","10:00:03:13","10:00:03:14","10:00:03:15","10:00:03:16","10:00:03:17","10:00:03:18","10:00:03:19","10:00:03:20","10:00:03:21","10:00:03:22","10:00:03:23","10:00:03:24"]},{"name":"16-mp3-32","key":["10:00:00:00","10:00:00:01","10:00:00:02","10:00:00:03","10:00:00:04","10:00:00:05","10:00:00:06","10:00:00:07","10:00:00:08","10:00:00:09","10:00:00:10","10:00:00:11","10:00:00:12","10:00:00:13","10:00:00:14","10:00:00:15","10:00:00:16","10:00:00:17","10:00:00:18","10:00:00:19","10:00:00:20","10:00:00:21","10:00:00:22","10:00:00:23","10:00:00:24","10:00:01:00","10:00:01:01","10:00:01:02","10:00:01:03","10:00:01:04","10:00:01:05","10:00:01:06","10:00:01:07","10:00:01:08","10:00:01:09","10:00:01:10","10:00:01:11","10:00:01:12","10:00:01:13","10:00:01:14","10:00:01:15","10:00:01:16","10:00:01:17","10:00:01:18","10:00:01:19","10:00:01:20","10:00:01:21","10:00:01:22","10:00:01:23","10:00:01:24","10:00:02:00","10:00:02:01","10:00:02:02","10:00:02:03","10:00:02:04","10:00:02:05","10:00:02:06","10:00:02:07","10:00:02:08","10:00:02:09","10:00:02:10","10:00:02:11","10:00:02:12","10:00:02:13","10:00:02:14","10:00:02:15","10:00:02:16","10:00:02:17","10:00:02:18","10:00:02:19","10:00:02:20","10:00:02:21","10:00:02:22","10:00:02:23","10:00:02:24","10:00:03:00","10:00:03:01","10:00:03:02","10:00:03:03","10:00:03:04","10:00:03:05","10:00:03:06","10:00:03:07","10:00:03:08","10:00:03:09","10:00:03:10","10:00:03:11","10:00:03:12","10:00:03:13","10:00:03:14","10:00:03:15","10:00:03:16","10:00:03:17","10:00:03:18","10:00:03:19","10:00:03:20","10:00:03:21","10:00:03:22","10:00:03:23","10:00:03:24"]},{"name":"17-44k1","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"18-8k","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"19-wrong-clock","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"20-varispeed-half","key":["02:00:00:00","02:00:00:01","02:00:00:02","02:00:00:03","02:00:00:04","02:00:00:05","02:00:00:06","02:00:00:07","02:00:00:08","02:00:00:09","02:00:00:10","02:00:00:11","02:00:00:12","02:00:00:13","02:00:00:14","02:00:00:15","02:00:00:16","02:00:00:17","02:00:00:18","02:00:00:19","02:00:00:20","02:00:00:21","02:00:00:22","02:00:00:23","02:00:00:24","02:00:01:00","02:00:01:01","02:00:01:02","02:00:01:03","02:00:01:04","02:00:01:05","02:00:01:06","02:00:01:07","02:00:01:08","02:00:01:09","02:00:01:10","02:00:01:11","02:00:01:12","02:00:01:13","02:00:01:14","02:00:01:15","02:00:01:16","02:00:01:17","02:00:01:18","02:00:01:19","02:00:01:20","02:00:01:21","02:00:01:22","02:00:01:23","02:00:01:24","02:00:02:00","02:00:02:01","02:00:02:02","02:00:02:03","02:00:02:04","02:00:02:05","02:00:02:06","02:00:02:07","02:00:02:08","02:00:02:09","02:00:02:10","02:00:02:11","02:00:02:12","02:00:02:13","02:00:02:14","02:00:02:15","02:00:02:16","02:00:02:17","02:00:02:18","02:00:02:19","02:00:02:20","02:00:02:21","02:00:02:22","02:00:02:23","02:00:02:24"]},{"name":"21-varispeed-x4","key":["02:00:00:00","02:00:00:01","02:00:00:02","02:00:00:03","02:00:00:04","02:00:00:05","02:00:00:06","02:00:00:07","02:00:00:08","02:00:00:09","02:00:00:10","02:00:00:11","02:00:00:12","02:00:00:13","02:00:00:14","02:00:00:15","02:00:00:16","02:00:00:17","02:00:00:18","02:00:00:19","02:00:00:20","02:00:00:21","02:00:00:22","02:00:00:23","02:00:00:24","02:00:01:00","02:00:01:01","02:00:01:02","02:00:01:03","02:00:01:04","02:00:01:05","02:00:01:06","02:00:01:07","02:00:01:08","02:00:01:09","02:00:01:10","02:00:01:11","02:00:01:12","02:00:01:13","02:00:01:14","02:00:01:15","02:00:01:16","02:00:01:17","02:00:01:18","02:00:01:19","02:00:01:20","02:00:01:21","02:00:01:22","02:00:01:23","02:00:01:24","02:00:02:00","02:00:02:01","02:00:02:02","02:00:02:03","02:00:02:04","02:00:02:05","02:00:02:06","02:00:02:07","02:00:02:08","02:00:02:09","02:00:02:10","02:00:02:11","02:00:02:12","02:00:02:13","02:00:02:14","02:00:02:15","02:00:02:16","02:00:02:17","02:00:02:18","02:00:02:19","02:00:02:20","02:00:02:21","02:00:02:22","02:00:02:23","02:00:02:24","02:00:03:00","02:00:03:01","02:00:03:02","02:00:03:03","02:00:03:04","02:00:03:05","02:00:03:06","02:00:03:07","02:00:03:08","02:00:03:09","02:00:03:10","02:00:03:11","02:00:03:12","02:00:03:13","02:00:03:14","02:00:03:15","02:00:03:16","02:00:03:17","02:00:03:18","02:00:03:19","02:00:03:20","02:00:03:21","02:00:03:22","02:00:03:23","02:00:03:24","02:00:04:00","02:00:04:01","02:00:04:02","02:00:04:03","02:00:04:04","02:00:04:05","02:00:04:06","02:00:04:07","02:00:04:08","02:00:04:09","02:00:04:10","02:00:04:11","02:00:04:12","02:00:04:13","02:00:04:14","02:00:04:15","02:00:04:16","02:00:04:17","02:00:04:18","02:00:04:19","02:00:04:20","02:00:04:21","02:00:04:22","02:00:04:23","02:00:04:24","02:00:05:00","02:00:05:01","02:00:05:02","02:00:05:03","02:00:05:04","02:00:05:05","02:00:05:06","02:00:05:07","02:00:05:08","02:00:05:09","02:00:05:10","02:00:05:11","02:00:05:12","02:00:05:13","02:00:05:14","02:00:05:15","02:00:05:16","02:00:05:17","02:00:05:18","02:00:05:19","02:00:05:20","02:00:05:21","02:00:05:22","02:00:05:23","02:00:05:24","02:00:06:00","02:00:06:01","02:00:06:02","02:00:06:03","02:00:06:04","02:00:06:05","02:00:06:06","02:00:06:07","02:00:06:08","02:00:06:09","02:00:06:10","02:00:06:11","02:00:06:12","02:00:06:13","02:00:06:14","02:00:06:15","02:00:06:16","02:00:06:17","02:00:06:18","02:00:06:19","02:00:06:20","02:00:06:21","02:00:06:22","02:00:06:23","02:00:06:24","02:00:07:00","02:00:07:01","02:00:07:02","02:00:07:03","02:00:07:04","02:00:07:05","02:00:07:06","02:00:07:07","02:00:07:08","02:00:07:09","02:00:07:10","02:00:07:11","02:00:07:12","02:00:07:13","02:00:07:14","02:00:07:15","02:00:07:16","02:00:07:17","02:00:07:18","02:00:07:19","02:00:07:20","02:00:07:21","02:00:07:22","02:00:07:23","02:00:07:24"]},{"name":"22-tape-stop","key":["02:00:00:00","02:00:00:01","02:00:00:02","02:00:00:03","02:00:00:04","02:00:00:05","02:00:00:06","02:00:00:07","02:00:00:08","02:00:00:09","02:00:00:10","02:00:00:11","02:00:00:12","02:00:00:13","02:00:00:14","02:00:00:15","02:00:00:16","02:00:00:17","02:00:00:18","02:00:00:19","02:00:00:20","02:00:00:21","02:00:00:22","02:00:00:23","02:00:00:24","02:00:01:00","02:00:01:01","02:00:01:02","02:00:01:03","02:00:01:04","02:00:01:05","02:00:01:06","02:00:01:07","02:00:01:08","02:00:01:09","02:00:01:10","02:00:01:11","02:00:01:12","02:00:01:13","02:00:01:14","02:00:01:15","02:00:01:16","02:00:01:17","02:00:01:18","02:00:01:19","02:00:01:20","02:00:01:21","02:00:01:22","02:00:01:23","02:00:01:24","02:00:02:00","02:00:02:01","02:00:02:02","02:00:02:03","02:00:02:04","02:00:02:05","02:00:02:06","02:00:02:07","02:00:02:08","02:00:02:09","02:00:02:10","02:00:02:11","02:00:02:12","02:00:02:13","02:00:02:14","02:00:02:15","02:00:02:16","02:00:02:17","02:00:02:18","02:00:02:19","02:00:02:20","02:00:02:21","02:00:02:22","02:00:02:23","02:00:02:24","02:00:03:00"]},{"name":"23-reverse","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"24-dropout","key":["01:00:00:00","01:00:00:01","01:00:00:02","01:00:00:03","01:00:00:04","01:00:00:05","01:00:00:06","01:00:00:07","01:00:00:08","01:00:00:09","01:00:00:10","01:00:00:11","01:00:00:12","01:00:00:13","01:00:00:14","01:00:00:15","01:00:00:16","01:00:00:17","01:00:00:18","01:00:00:19","01:00:00:20","01:00:00:21","01:00:00:22","01:00:00:23","01:00:00:24","01:00:00:25","01:00:00:26","01:00:00:27","01:00:00:28","01:00:00:29","01:00:01:00","01:00:01:01","01:00:01:02","01:00:01:03","01:00:01:04","01:00:01:05","01:00:01:06","01:00:01:07","01:00:01:08","01:00:01:09","01:00:01:10","01:00:01:11","01:00:01:12","01:00:01:13","01:00:01:14","01:00:01:15","01:00:01:16","01:00:01:17","01:00:01:18","01:00:01:19","01:00:01:20","01:00:01:21","01:00:01:22","01:00:01:23","01:00:01:24","01:00:01:25","01:00:01:26","01:00:01:27","01:00:01:28","01:00:01:29","01:00:02:00","01:00:02:01","01:00:02:02","01:00:02:03","01:00:02:04","01:00:02:05","01:00:02:06","01:00:02:07","01:00:02:08","01:00:02:09","01:00:02:10","01:00:02:11","01:00:02:12","01:00:02:13","01:00:02:14","01:00:02:15","01:00:02:16","01:00:02:17","01:00:02:18","01:00:02:19","01:00:02:20","01:00:02:21","01:00:02:22","01:00:02:23","01:00:02:24","01:00:02:25","01:00:02:26","01:00:02:27","01:00:02:28","01:00:02:29","01:00:03:00","01:00:03:01","01:00:03:02","01:00:03:03","01:00:03:04","01:00:03:05","01:00:03:06","01:00:03:07","01:00:03:08","01:00:03:09","01:00:03:10","01:00:03:11","01:00:03:12","01:00:03:13","01:00:03:14","01:00:03:15","01:00:03:16","01:00:03:17","01:00:03:18","01:00:03:19","01:00:03:20","01:00:03:21","01:00:03:22","01:00:03:23","01:00:03:24","01:00:03:25","01:00:03:26","01:00:03:27","01:00:03:28","01:00:03:29"]},{"name":"25-rate-change","key":["05:00:00:00","05:00:00:01","05:00:00:02","05:00:00:03","05:00:00:04","05:00:00:05","05:00:00:06","05:00:00:07","05:00:00:08","05:00:00:09","05:00:00:10","05:00:00:11","05:00:00:12","05:00:00:13","05:00:00:14","05:00:00:15","05:00:00:16","05:00:00:17","05:00:00:18","05:00:00:19","05:00:00:20","05:00:00:21","05:00:00:22","05:00:00:23","05:00:00:24","05:00:01:00","05:00:01:01","05:00:01:02","05:00:01:03","05:00:01:04","05:00:01:05","05:00:01:06","05:00:01:07","05:00:01:08","05:00:01:09","05:00:01:10","05:00:01:11","05:00:01:12","05:00:01:13","05:00:01:14","05:00:01:15","05:00:01:16","05:00:01:17","05:00:01:18","05:00:01:19","05:00:01:20","05:00:01:21","05:00:01:22","05:00:01:23","05:00:01:24","05:10:00:00","05:10:00:01","05:10:00:02","05:10:00:03","05:10:00:04","05:10:00:05","05:10:00:06","05:10:00:07","05:10:00:08","05:10:00:09","05:10:00:10","05:10:00:11","05:10:00:12","05:10:00:13","05:10:00:14","05:10:00:15","05:10:00:16","05:10:00:17","05:10:00:18","05:10:00:19","05:10:00:20","05:10:00:21","05:10:00:22","05:10:00:23","05:10:00:24","05:10:00:25","05:10:00:26","05:10:00:27","05:10:00:28","05:10:00:29","05:10:01:00","05:10:01:01","05:10:01:02","05:10:01:03","05:10:01:04","05:10:01:05","05:10:01:06","05:10:01:07","05:10:01:08","05:10:01:09","05:10:01:10","05:10:01:11","05:10:01:12","05:10:01:13","05:10:01:14","05:10:01:15","05:10:01:16","05:10:01:17","05:10:01:18","05:10:01:19","05:10:01:20","05:10:01:21","05:10:01:22","05:10:01:23","05:10:01:24","05:10:01:25","05:10:01:26","05:10:01:27","05:10:01:28","05:10:01:29"]}],"readers":[{"name":"GoButton's","rows":[{"name":"00-clean-30","pass":true,"right":118,"expected":120,"wrong":0},{"name":"01-clean-23976","pass":true,"right":94,"expected":96,"wrong":0},{"name":"02-drop-minute","pass":true,"right":58,"expected":60,"wrong":0},{"name":"03-drop-tenth","pass":true,"right":58,"expected":60,"wrong":0},{"name":"04-inverted","pass":true,"right":118,"expected":120,"wrong":0},{"name":"05-quiet","pass":true,"right":118,"expected":120,"wrong":0},{"name":"06-hot-clipped","pass":true,"right":118,"expected":120,"wrong":0},{"name":"07-noise-20dB","pass":true,"right":118,"expected":120,"wrong":0},{"name":"08-noise-6dB","pass":false,"right":0,"expected":120,"wrong":0},{"name":"09-hum","pass":true,"right":118,"expected":120,"wrong":0},{"name":"10-dc-offset","pass":true,"right":118,"expected":120,"wrong":0},{"name":"11-highpass-300","pass":true,"right":94,"expected":96,"wrong":0},{"name":"12-lowpass-3k","pass":true,"right":118,"expected":120,"wrong":0},{"name":"13-eq-peak","pass":false,"right":0,"expected":120,"wrong":119},{"name":"14-compressor","pass":true,"right":118,"expected":120,"wrong":0},{"name":"15-mp3-128","pass":true,"right":98,"expected":100,"wrong":0},{"name":"16-mp3-32","pass":false,"right":88,"expected":100,"wrong":6},{"name":"17-44k1","pass":true,"right":118,"expected":120,"wrong":0},{"name":"18-8k","pass":true,"right":118,"expected":120,"wrong":0},{"name":"19-wrong-clock","pass":true,"right":118,"expected":120,"wrong":0},{"name":"20-varispeed-half","pass":true,"right":73,"expected":75,"wrong":0},{"name":"21-varispeed-x4","pass":true,"right":198,"expected":200,"wrong":0},{"name":"22-tape-stop","pass":true,"right":74,"expected":76,"wrong":0},{"name":"23-reverse","pass":false,"right":0,"expected":120,"wrong":0},{"name":"24-dropout","pass":true,"right":110,"expected":120,"wrong":0},{"name":"25-rate-change","pass":true,"right":108,"expected":110,"wrong":0}]},{"name":"the careful one","rows":[{"name":"00-clean-30","pass":true,"right":117,"expected":120,"wrong":0},{"name":"01-clean-23976","pass":true,"right":93,"expected":96,"wrong":0},{"name":"02-drop-minute","pass":true,"right":57,"expected":60,"wrong":0},{"name":"03-drop-tenth","pass":true,"right":57,"expected":60,"wrong":0},{"name":"04-inverted","pass":true,"right":117,"expected":120,"wrong":0},{"name":"05-quiet","pass":true,"right":117,"expected":120,"wrong":0},{"name":"06-hot-clipped","pass":true,"right":117,"expected":120,"wrong":0},{"name":"07-noise-20dB","pass":true,"right":117,"expected":120,"wrong":0},{"name":"08-noise-6dB","pass":false,"right":0,"expected":120,"wrong":0},{"name":"09-hum","pass":true,"right":117,"expected":120,"wrong":0},{"name":"10-dc-offset","pass":true,"right":117,"expected":120,"wrong":0},{"name":"11-highpass-300","pass":true,"right":93,"expected":96,"wrong":0},{"name":"12-lowpass-3k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"13-eq-peak","pass":false,"right":0,"expected":120,"wrong":0},{"name":"14-compressor","pass":true,"right":117,"expected":120,"wrong":0},{"name":"15-mp3-128","pass":true,"right":97,"expected":100,"wrong":0},{"name":"16-mp3-32","pass":false,"right":70,"expected":100,"wrong":0},{"name":"17-44k1","pass":true,"right":117,"expected":120,"wrong":0},{"name":"18-8k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"19-wrong-clock","pass":true,"right":117,"expected":120,"wrong":0},{"name":"20-varispeed-half","pass":true,"right":72,"expected":75,"wrong":0},{"name":"21-varispeed-x4","pass":true,"right":197,"expected":200,"wrong":0},{"name":"22-tape-stop","pass":true,"right":73,"expected":76,"wrong":0},{"name":"23-reverse","pass":false,"right":0,"expected":120,"wrong":0},{"name":"24-dropout","pass":true,"right":108,"expected":120,"wrong":0},{"name":"25-rate-change","pass":true,"right":106,"expected":110,"wrong":0}]},{"name":"the matched one","rows":[{"name":"00-clean-30","pass":true,"right":118,"expected":120,"wrong":0},{"name":"01-clean-23976","pass":true,"right":93,"expected":96,"wrong":0},{"name":"02-drop-minute","pass":true,"right":57,"expected":60,"wrong":0},{"name":"03-drop-tenth","pass":true,"right":57,"expected":60,"wrong":0},{"name":"04-inverted","pass":true,"right":118,"expected":120,"wrong":0},{"name":"05-quiet","pass":true,"right":118,"expected":120,"wrong":0},{"name":"06-hot-clipped","pass":true,"right":118,"expected":120,"wrong":0},{"name":"07-noise-20dB","pass":true,"right":118,"expected":120,"wrong":0},{"name":"08-noise-6dB","pass":true,"right":118,"expected":120,"wrong":0},{"name":"09-hum","pass":true,"right":118,"expected":120,"wrong":0},{"name":"10-dc-offset","pass":true,"right":118,"expected":120,"wrong":0},{"name":"11-highpass-300","pass":true,"right":94,"expected":96,"wrong":0},{"name":"12-lowpass-3k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"13-eq-peak","pass":false,"right":0,"expected":120,"wrong":0},{"name":"14-compressor","pass":true,"right":118,"expected":120,"wrong":0},{"name":"15-mp3-128","pass":true,"right":98,"expected":100,"wrong":0},{"name":"16-mp3-32","pass":false,"right":90,"expected":100,"wrong":0},{"name":"17-44k1","pass":true,"right":118,"expected":120,"wrong":0},{"name":"18-8k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"19-wrong-clock","pass":true,"right":117,"expected":120,"wrong":0},{"name":"20-varispeed-half","pass":true,"right":73,"expected":75,"wrong":0},{"name":"21-varispeed-x4","pass":true,"right":198,"expected":200,"wrong":0},{"name":"22-tape-stop","pass":true,"right":73,"expected":76,"wrong":0},{"name":"23-reverse","pass":false,"right":0,"expected":120,"wrong":0},{"name":"24-dropout","pass":true,"right":110,"expected":120,"wrong":0},{"name":"25-rate-change","pass":true,"right":105,"expected":110,"wrong":0}]},{"name":"two checks only","rows":[{"name":"00-clean-30","pass":true,"right":117,"expected":120,"wrong":0},{"name":"01-clean-23976","pass":true,"right":93,"expected":96,"wrong":0},{"name":"02-drop-minute","pass":true,"right":57,"expected":60,"wrong":0},{"name":"03-drop-tenth","pass":true,"right":57,"expected":60,"wrong":0},{"name":"04-inverted","pass":true,"right":117,"expected":120,"wrong":0},{"name":"05-quiet","pass":true,"right":117,"expected":120,"wrong":0},{"name":"06-hot-clipped","pass":true,"right":117,"expected":120,"wrong":0},{"name":"07-noise-20dB","pass":true,"right":117,"expected":120,"wrong":0},{"name":"08-noise-6dB","pass":false,"right":0,"expected":120,"wrong":0},{"name":"09-hum","pass":true,"right":117,"expected":120,"wrong":0},{"name":"10-dc-offset","pass":true,"right":117,"expected":120,"wrong":0},{"name":"11-highpass-300","pass":true,"right":93,"expected":96,"wrong":0},{"name":"12-lowpass-3k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"13-eq-peak","pass":false,"right":0,"expected":120,"wrong":4},{"name":"14-compressor","pass":true,"right":117,"expected":120,"wrong":0},{"name":"15-mp3-128","pass":true,"right":97,"expected":100,"wrong":0},{"name":"16-mp3-32","pass":false,"right":60,"expected":100,"wrong":0},{"name":"17-44k1","pass":true,"right":117,"expected":120,"wrong":0},{"name":"18-8k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"19-wrong-clock","pass":true,"right":117,"expected":120,"wrong":0},{"name":"20-varispeed-half","pass":true,"right":72,"expected":75,"wrong":0},{"name":"21-varispeed-x4","pass":true,"right":197,"expected":200,"wrong":0},{"name":"22-tape-stop","pass":true,"right":73,"expected":76,"wrong":0},{"name":"23-reverse","pass":false,"right":0,"expected":120,"wrong":0},{"name":"24-dropout","pass":true,"right":108,"expected":120,"wrong":0},{"name":"25-rate-change","pass":true,"right":106,"expected":110,"wrong":0}]},{"name":"the room's backward, checked","rows":[{"name":"00-clean-30","pass":true,"right":117,"expected":120,"wrong":0},{"name":"01-clean-23976","pass":true,"right":93,"expected":96,"wrong":0},{"name":"02-drop-minute","pass":true,"right":57,"expected":60,"wrong":0},{"name":"03-drop-tenth","pass":true,"right":57,"expected":60,"wrong":0},{"name":"04-inverted","pass":true,"right":117,"expected":120,"wrong":0},{"name":"05-quiet","pass":true,"right":117,"expected":120,"wrong":0},{"name":"06-hot-clipped","pass":true,"right":117,"expected":120,"wrong":0},{"name":"07-noise-20dB","pass":true,"right":117,"expected":120,"wrong":0},{"name":"08-noise-6dB","pass":false,"right":0,"expected":120,"wrong":0},{"name":"09-hum","pass":false,"right":0,"expected":120,"wrong":0},{"name":"10-dc-offset","pass":true,"right":117,"expected":120,"wrong":0},{"name":"11-highpass-300","pass":true,"right":93,"expected":96,"wrong":0},{"name":"12-lowpass-3k","pass":true,"right":117,"expected":120,"wrong":0},{"name":"13-eq-peak","pass":false,"right":0,"expected":120,"wrong":0},{"name":"14-compressor","pass":true,"right":117,"expected":120,"wrong":0},{"name":"15-mp3-128","pass":true,"right":97,"expected":100,"wrong":0},{"name":"16-mp3-32","pass":false,"right":87,"expected":100,"wrong":0},{"name":"17-44k1","pass":true,"right":117,"expected":120,"wrong":0},{"name":"18-8k","pass":false,"right":0,"expected":120,"wrong":0},{"name":"19-wrong-clock","pass":true,"right":117,"expected":120,"wrong":0},{"name":"20-varispeed-half","pass":true,"right":72,"expected":75,"wrong":0},{"name":"21-varispeed-x4","pass":true,"right":197,"expected":200,"wrong":0},{"name":"22-tape-stop","pass":true,"right":73,"expected":76,"wrong":0},{"name":"23-reverse","pass":true,"right":117,"expected":120,"wrong":0},{"name":"24-dropout","pass":true,"right":109,"expected":120,"wrong":0},{"name":"25-rate-change","pass":true,"right":106,"expected":110,"wrong":0}]}]};</script>
+<script>
+(function () {
+  const L = self.Ltc, G = self.Gauntlet;
+  const $ = (id) => document.getElementById(id);
+  const MONO = '11px ui-monospace, Menlo, monospace';
+  const READERS = ['gobutton', 'careful', 'matched'];
+  const COLOR = { gobutton: '#e8b84a', careful: '#7fd19b', matched: '#7fb8ff' };
+  // what the gauntlet's WAV files did to every sample: 16 bits, written and read back
+  const q16 = (y) => y.map((v) => Math.round(Math.max(-1, Math.min(1, v)) * 32767) / 32768);
+  let ctx = null, src = null;
+
+  function play(y, sr, label, slow) {
+    hush();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, y.length, slow ? sr / slow : sr); buf.copyToChannel(Float32Array.from(y), 0);
+    src = ctx.createBufferSource(); src.buffer = buf;
+    const g = ctx.createGain(); g.gain.value = 0.08;
+    src.connect(g).connect(ctx.destination); src.start();
+    src.onended = () => { if ($('playing')) $('playing').textContent = ''; };
+    $('playing').textContent = 'playing: ' + label;
+  }
+  function hush() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } $('playing').textContent = ''; }
+  $('hush').onclick = hush;
+
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
+  function canvas(h) { const c = document.createElement('canvas'); c.height = h; c.style.height = h + 'px'; return c; }
+  function fit(c) { const w = c.clientWidth || 1000; const dpr = window.devicePixelRatio || 1; c.width = w * dpr; c.height = parseInt(c.style.height) * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); return { g, w, h: parseInt(c.style.height) }; }
+
+  // run every reader on y and score it against the frames that went in
+  function trial(y, sr, key, wantRate) {
+    const out = {};
+    for (const k of READERS) { const read = G.readers[k].read(y, sr); out[k] = { read, s: G.score(read, key, wantRate) }; }
+    return out;
+  }
+
+  // a stretch of the wave: the clean one in grey under the damaged one in gold
+  function drawWave(c, clean, broken, sr, at, ms) {
+    const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+    const a = Math.round(at * sr), n = Math.max(4, Math.round(ms / 1000 * sr)), mid = h / 2 + 9;
+    let peak = 0.05; for (let i = a; i < a + n && i < broken.length; i++) peak = Math.max(peak, Math.abs(broken[i]), clean ? Math.abs(clean[i] || 0) : 0);
+    const amp = (h / 2 - 18) / peak, X = (i) => ((i - a) / n) * w;
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    const line = (y, col) => { g.strokeStyle = col; g.lineWidth = 1.4; g.beginPath(); for (let i = a; i < a + n && i < y.length; i++) { const v = mid - y[i] * amp; i === a ? g.moveTo(X(i), v) : g.lineTo(X(i), v); } g.stroke(); };
+    if (clean) line(clean, 'rgba(200,200,216,.35)');
+    line(broken, '#e8b84a');
+    g.font = MONO; g.fillStyle = '#8a8aa0'; g.fillText(ms + ' ms at ' + at.toFixed(2) + ' s · ' + (clean ? 'grey: clean · gold: damaged · ' : '') + 'scaled to fit, peak ' + (20 * Math.log10(peak)).toFixed(1) + ' dBFS', 6, 12);
+  }
+
+  // one lane a reader: a tick at the moment it named each frame, green if sent, red if never sent
+  function lanes(host, res, seconds, sr) {
+    const box = el('div', 'lanes'); host.appendChild(box);
+    for (const k of READERS) {
+      const { read, s } = res[k];
+      const row = el('div', 'lane'); const c = canvas(26);
+      row.appendChild(el('span', '', G.readers[k].name));
+      row.appendChild(c);
+      const st = el('span');
+      st.innerHTML = '<span class="ok">' + s.right + '</span>/' + s.expected + ' right · <span class="' + (s.wrong ? 'bad' : 'dim') + '">' + s.wrong + ' wrong</span> · ' + s.missed + ' missed';
+      row.appendChild(st); box.appendChild(row);
+      requestAnimationFrame(() => {
+        const { g, w, h } = fit(c); g.fillStyle = '#12121a'; g.fillRect(0, 0, w, h);
+        const set = null;
+        for (const tc of read) { const t = L.text(tc); g.fillStyle = res.keySet.has(t) ? '#7fd19b' : '#ff6b6b'; g.fillRect((tc.at / sr / seconds) * w, 3, 2, h - 6); }
+      });
+    }
+    const k = el('div', 'key', 'each tick is a frame named, at the moment the reader named it · green: it was sent · red: it never was · a gap: the reader said nothing');
+    box.appendChild(k);
+  }
+  function showTrial(host, clean, broken, sr, key, wantRate, at) {
+    const res = trial(broken, sr, key, wantRate); res.keySet = new Set(key);
+    const c = canvas(150); host.appendChild(c); requestAnimationFrame(() => drawWave(c, clean, broken, sr, at, 6));
+    lanes(host, res, broken.length / sr, sr);
+    return res;
+  }
+
+  // ---------- step 1: one damage, a dial ----------
+  const START = '01:00:00:00';
+  const clean30 = (secs, speed) => { const r = G.render('30', G.SR, START, secs, speed || 1); r.y = G.softEdges(r.y, G.SR); return r; };
+  const DIALS = {
+    noise:   { say: 'noise', unit: 'dB below the code', min: 0, max: 30, step: 1, v: 12, f: (y, v) => G.fx.noise(y, v, 7), tell: 'White noise. The crossings jitter, and below about 10 dB false ones appear between the real ones. Every reader that times crossings goes silent somewhere here; the matched one adds up a whole half bit and hears through a lot more.' },
+    hot:     { say: 'too hot', unit: 'dB of gain into a clip', min: 0, max: 40, step: 1, v: 24, f: (y, v) => G.fx.clip(G.fx.gain(y, 10 ** (v / 20)), 0.99), tell: 'Gain into a hard clip. LTC is a square wave already, so clipping squares it harder and costs nothing. Louder is not better, but it is not this kind of worse.' },
+    quiet:   { say: 'too quiet', unit: 'dB of gain', min: -90, max: 0, step: 1, v: -46, f: (y, v) => G.fx.gain(y, 10 ** (v / 20)), tell: 'Turned down, then written to 16 bits like the files. The level carries nothing, so the readers follow it down until there are too few steps of 16-bit level left to make a square wave.' },
+    dc:      { say: 'DC offset', unit: 'of the level, added', min: 0, max: 0.48, step: 0.01, v: 0.2, f: (y, v) => G.fx.dc(y, v), tell: 'The whole wave lifted. A reader that looks for zero finds it moved, so short pulses grow and long ones shrink. GoButton\'s and the careful one look for the middle of the wave, not zero, and the matched one takes the DC out first.' },
+    hum:     { say: 'mains hum', unit: 'level of 60 Hz, against the code\'s 0.5', min: 0, max: 1.5, step: 0.05, v: 0.5, f: (y, v) => G.fx.hum(y, 60, G.SR, v), tell: 'A ground loop. 60 Hz is slow beside a 1200 Hz bit, so it shifts the zero back and forth over a frame. When the hum is bigger than the code, there are stretches with no crossing at all.' },
+    lowpass: { say: 'low-pass', unit: 'Hz', min: 800, max: 12000, step: 100, v: 3000, f: (y, v) => G.fx.rbj('lp', y, v, G.SR), tell: 'A cheap codec or a long cable. The edges round off and smear into each other. The 1s\' half bits are 2400 Hz at 30 fps, so a cut below that starts to swallow them.' },
+    highpass:{ say: 'high-pass', unit: 'Hz', min: 20, max: 3000, step: 10, v: 300, f: (y, v) => G.fx.rbj('hp', y, v, G.SR), tell: 'A low cut on a vocal channel. The flat tops sag back toward zero, so a long 0 can sag through it and cross early.' },
+    eq:      { say: 'EQ boost', unit: 'dB at 2 kHz, Q 2', min: 0, max: 18, step: 1, v: 12, f: (y, v) => G.fx.clip(G.fx.rbj('peak', y, 2000, G.SR, 2, v), 0.99), tell: 'Someone thought it was music. A resonant boost rings after every edge and moves each crossing by a quarter of a bit. This is the damage that beats every reader the room has.' },
+    speed:   { say: 'speed', unit: '× (shuttle and varispeed)', min: 0.05, max: 16, step: 0.05, v: 0.5, speed: true, tell: 'The tape faster or slower. Every pulse stretches together, so a reader that keeps a running measure of the bit follows it. Go far enough and the 0s at one speed are the 1s at another.' },
+  };
+  const st1 = { dial: 'eq' };
+  function stepDial(host) {
+    host.innerHTML = '<div class="eyebrow">step 1 · one damage, a dial</div><h2>Pick a way to break it, then turn it up.</h2>' +
+      '<p class="say">Two seconds of 30 fps from 01:00:00:00, with the standard\'s soft edges. Choose a damage and move the slider; the three readers read it again each time. Look at the red first.</p>';
+    const pick = el('div', 'row'); host.appendChild(pick);
+    const ctl = el('div', 'row'); host.appendChild(ctl);
+    const tell = el('p', 'say'); host.appendChild(tell);
+    const out = el('div'); host.appendChild(out);
+    const playRow = el('div', 'row'); playRow.innerHTML = '<button id="p1">hear it damaged</button><button id="p1c">hear it clean</button><span class="key">the same two seconds; LTC is a buzz, kept quiet here</span>'; host.appendChild(playRow);
+    let last = null;
+    const draw = () => {
+      const D = DIALS[st1.dial], v = +$('amt').value; $('amtv').textContent = (D.speed ? v.toFixed(2) : String(v)) + ' ' + D.unit;
+      tell.textContent = D.tell;
+      const r = D.speed ? clean30(Math.max(0.6, 2 / v), v) : clean30(2);
+      const clean = q16(r.y), broken = D.speed ? clean : q16(D.f(r.y, v));
+      out.innerHTML = '';
+      showTrial(out, D.speed ? null : clean, broken, G.SR, r.key, null, Math.min(1, broken.length / G.SR / 2));
+      last = { clean, broken };
+    };
+    const choose = (k) => {
+      st1.dial = k; const D = DIALS[k];
+      pick.querySelectorAll('button').forEach((b) => (b.className = b.dataset.k === k ? 'on' : ''));
+      ctl.innerHTML = '<label>' + D.say + ' <input type="range" id="amt" min="' + D.min + '" max="' + D.max + '" step="' + D.step + '" value="' + D.v + '"></label><span class="key" id="amtv"></span>';
+      let t = null; $('amt').oninput = () => { clearTimeout(t); t = setTimeout(draw, 60); };
+      draw();
+    };
+    pick.innerHTML = '<span class="key">damage</span>' + Object.entries(DIALS).map(([k, D]) => '<button data-k="' + k + '">' + D.say + '</button>').join('');
+    pick.querySelectorAll('button').forEach((b) => (b.onclick = () => { hush(); choose(b.dataset.k); }));
+    $('p1').onclick = () => last && play(last.broken, G.SR, DIALS[st1.dial].say + ' at ' + $('amtv').textContent);
+    $('p1c').onclick = () => last && play(last.clean, G.SR, 'clean');
+    requestAnimationFrame(() => choose(st1.dial));
+  }
+
+  // ---------- step 2: the gauntlet's files ----------
+  const CASES = G.cases();
+  function wavFrom(buf) {
+    const b = new DataView(buf); let p = 12, sr = 0, data = 0, len = 0;
+    while (p < b.byteLength - 8) { const id = String.fromCharCode(b.getUint8(p), b.getUint8(p + 1), b.getUint8(p + 2), b.getUint8(p + 3)), n = b.getUint32(p + 4, true);
+      if (id === 'fmt ') sr = b.getUint32(p + 12, true); if (id === 'data') { data = p + 8; len = n; } p += 8 + n + (n & 1); }
+    const y = new Float32Array(len / 2); for (let i = 0; i < y.length; i++) y[i] = b.getInt16(data + i * 2, true) / 32768; return { y, sr };
+  }
+  async function fetchFile(name) {
+    for (const u of ['../hostile/files/' + name + '.wav', '/Projects/SMPTE%20LTC/hostile/files/' + name + '.wav']) {
+      try { const r = await fetch(u); if (r.ok) return wavFrom(await r.arrayBuffer()); } catch (e) {}
+    }
+    return null;
+  }
+  async function load(c) {
+    try { const r = c.make(); return { y: q16(r.y), sr: r.sr || G.SR, key: r.key, from: 'rebuilt here from its recipe, the same sample for sample as the file' }; }
+    catch (e) {
+      const f = await fetchFile(c.name), a = RECORDED.answers.find((x) => x.name === c.name);
+      if (f) return { y: f.y, sr: f.sr, key: a.key, from: 'its file, fetched: an MP3 round trip needs a real codec, which this page does not have' };
+      return { missing: true };
+    }
+  }
+  const st2 = { file: '13-eq-peak' };
+  function stepFiles(host) {
+    host.innerHTML = '<div class="eyebrow">step 2 · the gauntlet\'s files</div><h2>Twenty-six files, each broken one way.</h2>' +
+      '<p class="say">The hostile gauntlet: noise, hum, clipping, EQ, a compressor, MP3, odd sample rates, a card clock running slow, varispeed, a tape stop, reverse, a dropout, a cut from one rate to another. A reader passes a file when it names no wrong frame and misses no more than the few no reader can catch (the start, the end, a dropout). Pick one, or run them all.</p>';
+    const grid = el('div', 'files'); host.appendChild(grid);
+    const why = el('p', 'say'); host.appendChild(why);
+    const out = el('div'); host.appendChild(out);
+    const row = el('div', 'row'); row.innerHTML = '<button id="p2">hear this file</button><button id="p2s">hear it four times slower</button><button id="all">run all 26</button><span class="key" id="allk"></span>'; host.appendChild(row);
+    const tbl = el('table'); host.appendChild(tbl);
+    let cur = null;
+    const show = async (name) => {
+      st2.file = name; hush();
+      grid.querySelectorAll('button').forEach((b) => (b.className = b.dataset.k === name ? 'on' : ''));
+      const c = CASES.find((x) => x.name === name); out.innerHTML = '<p class="key">reading…</p>';
+      const f = await load(c); out.innerHTML = '';
+      if (f.missing) { why.textContent = c.why; out.innerHTML = '<p class="say">This one is an MP3 round trip, which needs a real codec, and the file could not be fetched here. Its recorded scores are in the last step.</p>'; cur = null; return; }
+      why.innerHTML = '<b>' + name + '</b>: ' + c.why + (c.note ? ' (' + c.note + ')' : '') + '. <span class="key">' + f.from + '; ' + f.sr + ' Hz, ' + (f.y.length / f.sr).toFixed(2) + ' s.</span>';
+      showTrial(out, null, f.y, f.sr, f.key, c.wantRate, Math.min(1, f.y.length / f.sr / 2));
+      cur = f;
+    };
+    grid.innerHTML = CASES.map((c) => '<button data-k="' + c.name + '">' + c.name + '</button>').join('');
+    grid.querySelectorAll('button').forEach((b) => (b.onclick = () => show(b.dataset.k)));
+    $('p2').onclick = () => cur && play(cur.y, cur.sr, st2.file);
+    $('p2s').onclick = () => cur && play(cur.y, cur.sr, st2.file + ', four times slower', 4);
+    $('all').onclick = async () => {
+      const rows = []; let i = 0;
+      tbl.innerHTML = '<tr><th>file</th>' + READERS.map((k) => '<th>' + G.readers[k].name + '</th>').join('') + '</tr>';
+      const pass = Object.fromEntries(READERS.map((k) => [k, 0]));
+      for (const c of CASES) {
+        $('allk').textContent = 'reading ' + (++i) + ' of 26…'; await new Promise((r) => setTimeout(r, 0));
+        const f = await load(c); const tr = el('tr'); tr.innerHTML = '<td>' + c.name + '</td>';
+        for (const k of READERS) {
+          if (f.missing) { tr.innerHTML += '<td class="x">not here</td>'; continue; }
+          const s = G.score(G.readers[k].read(f.y, f.sr), f.key, c.wantRate), ok = G.passed(s, c.slack ?? 3) && s.rateOk !== false;
+          if (ok) pass[k]++;
+          tr.innerHTML += '<td class="' + (ok ? 'p' : 'f') + '">' + (ok ? 'pass' : 'fail') + ' · ' + s.right + '/' + s.expected + (s.wrong ? ' · <b class="bad">' + s.wrong + ' wrong</b>' : '') + '</td>';
+        }
+        tbl.appendChild(tr);
+      }
+      const tr = el('tr'); tr.innerHTML = '<td><b>passed</b></td>' + READERS.map((k) => '<td><b>' + pass[k] + ' of 26</b></td>').join(''); tbl.appendChild(tr);
+      $('allk').textContent = 'done';
+    };
+    requestAnimationFrame(() => show(st2.file));
+  }
+
+  // ---------- step 3: wrong, or silent ----------
+  function stepWrong(host) {
+    host.innerHTML = '<div class="eyebrow">step 3 · wrong, or silent</div><h2>Through a +12 dB EQ, GoButton\'s reader names a time every frame. Every one is wrong.</h2>' +
+      '<p class="say">This is the file 13-eq-peak: +12 dB at 2 kHz, the boost a mixer might give a vocal. The ringing after each edge moves the crossings a quarter bit, some short pulses read as long, and bits change. The sync word survives, so GoButton\'s reader finds every frame and reads it: 04:00:20:01 where 01:00:00:01 was sent. A desk chasing this would jump three hours. The careful reader asks two free questions of each frame: is its count of 0s even, and is it the frame after the last one? These fail, so it says nothing. Nothing is safe: a desk that hears nothing runs on by itself.</p>';
+    const c = canvas(150); host.appendChild(c);
+    const tbl = el('table'); host.appendChild(tbl);
+    const bitsBox = el('div'); host.appendChild(bitsBox);
+    const row = el('div', 'row'); row.innerHTML = '<button id="p3">hear it</button><button id="p3c">hear the clean file</button>'; host.appendChild(row);
+    const k = CASES.find((x) => x.name === '13-eq-peak'), r = k.make(), y = q16(r.y);
+    const ref = G.render('30', G.SR, START, 4); const clean = q16(G.softEdges(ref.y, G.SR));
+    requestAnimationFrame(() => drawWave(c, clean, y, G.SR, 1.0, 3));
+    // GoButton's reader, run here sample by sample so the register it read from can be kept
+    const d = L.newDecoder(G.SR), seen = [];
+    for (let i = 0; i < y.length && seen.length < 8; i++) { const tc = L.decodeSample(d, y[i]); if (tc) seen.push({ at: i, tc, bits: d.bits.slice() }); }
+    const rate = L.RATES['30'], F0 = L.toFrames(L.parse(START), rate), spf = G.SR / 30;
+    let prev = null;
+    tbl.innerHTML = '<tr><th>at sample</th><th>sent</th><th>GoButton\'s reader named</th><th>0s in the frame</th><th>the frame after the last?</th><th>the careful reader</th></tr>' +
+      seen.map((e) => {
+        const sent = L.fromFrames(F0 + Math.floor(e.at / spf) - 1, rate), zeros = e.bits.filter((b) => b === 0).length;
+        const follows = prev && L.text(L.nextFrame(prev, 30, false)) === L.text(e.tc); prev = e.tc;
+        return '<tr class="wrong"><td>' + e.at + '</td><td>' + L.text(sent) + '</td><td class="bad">' + L.text(e.tc) + '</td><td class="' + (zeros % 2 ? 'bad' : 'ok') + '">' + zeros + (zeros % 2 ? ', odd' : ', even') + '</td><td class="' + (follows ? 'ok' : 'bad') + '">' + (prev && seen[0] !== e ? (follows ? 'yes' : 'no') : 'nothing before it') + '</td><td class="dim">' + (zeros % 2 === 0 && follows ? 'passes it on' : 'says nothing') + '</td></tr>';
+      }).join('');
+    const e = seen[1], sent = L.fromFrames(F0 + Math.floor(e.at / spf) - 1, rate), want = L.frameBits(sent, rate);
+    bitsBox.innerHTML = '<p class="say">The second frame, bit by bit. Top: the eighty bits sent. Below: the eighty in GoButton\'s register when it read it, the bits it got wrong in red. The sync word at the end is untouched; that is why the reader trusts the rest.</p>' +
+      '<div class="bits">sent&nbsp;&nbsp;' + want.join('') + '</div><div class="bits">heard&nbsp;' + e.bits.map((b, i) => b === want[i] ? String(b) : '<i>' + b + '</i>').join('') + '</div>' +
+      '<p class="say">Of GoButton\'s 119 frames from this file, 4 have an even count of 0s and follow the one before, by chance. A reader with only the two checks reads those 4 wrong. The careful reader also needs a clean crossing (hysteresis), and reads none. Asking for two checked frames in a row also reads none. All three still read nothing right here: this damage beats every reader the room has, so far.</p>';
+    $('p3').onclick = () => play(y, G.SR, '13-eq-peak');
+    $('p3c').onclick = () => play(clean, G.SR, 'the clean file it came from');
+  }
+
+  // ---------- step 4: where it breaks ----------
+  const SW = {
+    noise: { say: 'noise', x: 'dB below the code', tell: 'The same four seconds, under more and more noise.' },
+    sampleRate: { say: 'sample rate', x: 'Hz', tell: 'The same 30 fps, recorded at twelve sample rates. At 8 kHz a half bit is 1.67 samples.' },
+    lowpass: { say: 'low-pass', x: 'Hz', tell: 'The hard edges through a low-pass, the corner coming down.' },
+    highpassWithNoise: { say: 'high-pass, with noise', x: 'Hz', tell: '24 fps, a high-pass going up, and noise 20 dB down on top.' },
+    dc: { say: 'DC offset', x: 'added', tell: 'An offset, after a 6 kHz low-pass so the edges are not perfectly square.' },
+    speed: { say: 'speed', x: '×', tell: '25 fps, from a twentieth of the speed up to sixteen times.' },
+  };
+  const st4 = { sweep: 'noise' };
+  function stepSweep(host) {
+    host.innerHTML = '<div class="eyebrow">step 4 · where it breaks</div><h2>Turn one damage all the way, and find each reader\'s edge.</h2>' +
+      '<p class="say">The gauntlet\'s six sweeps, run here. Each line is a reader: how much of the file it read right at each setting. A red number is wrong frames, beside a dot in the colour of the reader that read them. A good reader falls off its edge into silence, and never into red.</p>';
+    const pick = el('div', 'row'); host.appendChild(pick);
+    const tell = el('p', 'say'); host.appendChild(tell);
+    const c = canvas(260); host.appendChild(c);
+    const legend = el('div', 'key'); legend.innerHTML = READERS.map((k) => '<span style="color:' + COLOR[k] + '">● ' + G.readers[k].name + '</span>').join(' &nbsp; '); host.appendChild(legend);
+    let token = 0;
+    const run = async (k) => {
+      st4.sweep = k; const my = ++token;
+      pick.querySelectorAll('button').forEach((b) => (b.className = b.dataset.k === k ? 'on' : ''));
+      tell.textContent = SW[k].tell + ' Reading…';
+      const rows = {};
+      for (const rk of READERS) {
+        if (my !== token) return;
+        await new Promise((r) => setTimeout(r, 0));
+        const trial = (r) => G.score(G.readers[rk].read(r.y, r.sr || G.SR), r.key, null);
+        rows[rk] = G.SWEEPS[k](trial, (v, s) => [v, +(s.right / s.expected).toFixed(3), s.wrong]);
+        draw(rows, k);
+      }
+      tell.textContent = SW[k].tell;
+    };
+    const draw = (rows, k) => {
+      const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+      const any = rows[Object.keys(rows)[0]], n = any.length, L0 = 44, top = 14, bot = h - 40, X = (i) => L0 + (i / (n - 1)) * (w - L0 - 16), Y = (f) => bot - f * (bot - top);
+      g.font = MONO; g.textAlign = 'right'; g.fillStyle = '#8a8aa0';
+      for (const f of [0, 0.5, 1]) { g.fillText(Math.round(f * 100) + '%', L0 - 6, Y(f) + 4); g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(L0, Y(f)); g.lineTo(w, Y(f)); g.stroke(); }
+      g.textAlign = 'center'; any.forEach(([v], i) => g.fillText(String(v), X(i), bot + 16)); g.fillText(SW[k].x, w / 2, bot + 32);
+      Object.entries(rows).forEach(([rk, rr], j) => {
+        g.strokeStyle = COLOR[rk]; g.fillStyle = COLOR[rk]; g.lineWidth = 2; g.beginPath();
+        rr.forEach(([, f], i) => { const yy = Y(f) + (j - 1) * 2; i ? g.lineTo(X(i), yy) : g.moveTo(X(i), yy); }); g.stroke();
+        rr.forEach(([, f, wr], i) => { g.fillStyle = COLOR[rk]; g.beginPath(); g.arc(X(i), Y(f) + (j - 1) * 2, 3, 0, 7); g.fill();
+          if (wr) { const ty = Y(f) - 8 - j * 12; g.fillStyle = COLOR[rk]; g.beginPath(); g.arc(X(i) - 16, ty - 4, 3, 0, 7); g.fill(); g.fillStyle = '#ff6b6b'; g.fillText(wr + '✕', X(i), ty); } });
+      });
+    };
+    pick.innerHTML = '<span class="key">sweep</span>' + Object.entries(SW).map(([k, s]) => '<button data-k="' + k + '">' + s.say + '</button>').join('');
+    pick.querySelectorAll('button').forEach((b) => (b.onclick = () => run(b.dataset.k)));
+    requestAnimationFrame(() => run(st4.sweep));
+  }
+
+  // ---------- step 5: the challenge ----------
+  function stepChallenge(host) {
+    const R = RECORDED.readers;
+    host.innerHTML = '<div class="eyebrow">step 5 · the challenge</div><h2>Write a reader that passes them all.</h2>' +
+      '<p class="say">Five readers have taken the gauntlet so far, recorded below. No one passes everything. 13-eq-peak and the 32 kbps MP3 beat all five, and only the room\'s backward readers read a tape played backward. The challenge is open: a module that exports <kbd>read(samples, sampleRate)</kbd> and returns the frames it names, each with <kbd>h, m, s, f</kbd> and a <kbd>rate</kbd>, takes the gauntlet with <kbd>node "Projects/SMPTE LTC/hostile/gauntlet.mjs" run your-reader.mjs</kbd>. The bar, in order: no wrong frame anywhere, then the most files passed. The next stop, Build, is where you write one.</p>';
+    const tbl = el('table'); host.appendChild(tbl);
+    tbl.innerHTML = '<tr><th>file</th>' + R.map((r) => '<th>' + r.name + '</th>').join('') + '</tr>' +
+      RECORDED.answers.map((a) => '<tr><td>' + a.name + '</td>' + R.map((r) => { const x = r.rows.find((y) => y.name === a.name); return '<td class="' + (x.pass ? 'p' : 'f') + '">' + (x.pass ? 'pass' : 'fail') + (x.wrong ? ' · <b class="bad">' + x.wrong + ' wrong</b>' : '') + '</td>'; }).join('') + '</tr>').join('') +
+      '<tr><td><b>passed</b></td>' + R.map((r) => '<td><b>' + r.rows.filter((x) => x.pass).length + ' of 26</b></td>').join('') + '</tr>' +
+      '<tr><td><b>wrong frames</b></td>' + R.map((r) => { const n = r.rows.reduce((s, x) => s + x.wrong, 0); return '<td class="' + (n ? 'f' : 'p') + '"><b>' + n + '</b></td>'; }).join('') + '</tr>';
+    host.appendChild(el('p', 'key', 'recorded by gauntlet.mjs run, 2026-11-05 to 2026-11-17, files only; the sweeps in step 4 are run live'));
+  }
+
+  const STEPS = [
+    { name: 'one damage, a dial', build: stepDial },
+    { name: 'the gauntlet\'s files', build: stepFiles },
+    { name: 'wrong, or silent', build: stepWrong },
+    { name: 'where it breaks', build: stepSweep },
+    { name: 'the challenge', build: stepChallenge },
+  ];
+  let cur = 0;
+  function nav() { $('nav').innerHTML = ''; STEPS.forEach((s, i) => { const b = el('button', i === cur ? 'on' : '', (i + 1) + ' · ' + s.name); b.onclick = () => go(i); $('nav').appendChild(b); }); }
+  function go(i) { hush(); cur = i; nav(); const host = $('step'); host.innerHTML = ''; STEPS[i].build(host); }
+  go(0);
+})();
+</script>
+</body>
+</html>

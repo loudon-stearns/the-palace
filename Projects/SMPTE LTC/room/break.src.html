@@ -1,0 +1,368 @@
+<!doctype html>
+<!--
+  the teaching room · Break it — the gauntlet's damage, live, through three readers (workshop draft, not yet a face)
+  built by make.mjs from this file, the rich face's ltc.js (inlined whole) and the gauntlet itself, lifted at build
+  time by break-lift.mjs from ../hostile/ (its recipes, its damage, its scorer, its sweeps, and three readers).
+  sound: nothing plays until a play button is clicked; the AudioContext is made on that click. Changing step, or Hush, stops it.
+  files: the two MP3 files need a real codec, so they are fetched; everything else is rebuilt here from its recipe.
+  check: Projects/SMPTE LTC/room/break-check.mjs holds the lifted copy to the files and the gauntlet's recorded scores.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="">
+<meta name="piece:files" content="/Projects/SMPTE%20LTC/hostile/files/">
+<title>SMPTE LTC · the teaching room · Break it</title>
+<style>
+  :root { color-scheme: dark; --bg0: #0a0a0f; --e1: #12121a; --e2: #1a1a28; --f1: #e8e8f0; --f2: #c8c8d8; --f3: #8a8aa0; --f4: #4a4a5a;
+    --ac: #e8b84a; --line: #4a4a5e; --one: #7fb8ff; --good: #7fd19b; --bad: #ff6b6b; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  body { margin: 0; background: var(--bg0); color: var(--f1); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .lede { color: var(--f2); margin: 0 0 12px; max-width: 780px; }
+  .eyebrow { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--f3); margin: 14px 0 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 13px var(--mono); color: var(--f1); background: var(--e2); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: rgba(232,184,74,.55); }
+  button.on { background: rgba(232,184,74,.12); border-color: var(--ac); color: var(--ac); }
+  .say { color: var(--f2); max-width: 820px; margin: 8px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  label { font: 12px var(--mono); color: var(--f3); display: inline-flex; gap: 6px; align-items: center; }
+  input[type=range] { width: 360px; }
+  canvas { width: 100%; display: block; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .reg { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin: 6px 0; }
+  .cell { font: 11px var(--mono); text-align: center; padding: 3px 0; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .cell.b1 { color: var(--one); } .cell.stale { opacity: .3; }
+  .cell.sw { border-color: rgba(232,184,74,.35); } .cell.hit { background: rgba(127,209,155,.18); border-color: var(--good); }
+  .cell.miss { background: rgba(255,107,107,.14); } .cell.newest { outline: 1px solid var(--ac); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; font: 13px var(--mono); margin: 8px 0; }
+  .stats b { display: block; font-size: 20px; font-weight: 400; color: var(--ac); }
+  .stats span { color: var(--f3); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .key { font: 11px var(--mono); color: var(--f3); }
+  .ok, .stats b.ok { color: var(--good); } .bad, .stats b.bad { color: var(--bad); } .dim, .stats b.dim { color: var(--f3); }
+  .note { color: var(--f3); font-size: 13px; margin-top: 12px; max-width: 820px; }
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  th { color: var(--f3); font-weight: 400; }
+  tr.wrong td { background: rgba(255,107,107,.08); }
+  .lanes { margin: 6px 0; }
+  .lane { display: grid; grid-template-columns: 150px 1fr 270px; gap: 10px; align-items: center; margin: 3px 0; font: 12px var(--mono); }
+  .lane canvas { height: 26px; }
+  .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; margin: 8px 0; }
+  .files button { text-align: left; font-size: 12px; }
+  .bits { font: 12px var(--mono); letter-spacing: .5px; word-break: break-all; }
+  .bits i { font-style: normal; color: var(--bad); background: rgba(255,107,107,.15); }
+  td.p { color: var(--good); } td.f { color: var(--bad); } td.x { color: var(--f3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Break it</h1>
+  <p class="lede">The fifth stop in the teaching room. Read watched one reader turn a clean sound back into a time. Here the sound is damaged the way real cables, desks and codecs damage it, and three readers try at once: GoButton's own, the careful one (GoButton's with hysteresis, a gap rule and two checks), and the matched one, which times no crossing at all. Every damage is the hostile gauntlet's own code, run here, not a copy of it. Nothing plays until you click.</p>
+  <nav id="nav"></nav>
+  <section id="step"></section>
+  <div class="row"><button id="hush">Hush</button><span class="key" id="playing"></span></div>
+  <p class="note">A reader's score has three numbers. <span class="ok">Right</span>: frames it named that were sent. <span class="bad">Wrong</span>: frames it named that were never sent. Missed: frames sent that it never named. Wrong is the one that matters: a desk that hears nothing runs on by itself, and a desk told the wrong time fires the wrong cue.</p>
+</main>
+<script>/*@LTC*/</script>
+<script>/*@CORE*/</script>
+<script>const RECORDED = /*@RESULTS*/;</script>
+<script>
+(function () {
+  const L = self.Ltc, G = self.Gauntlet;
+  const $ = (id) => document.getElementById(id);
+  const MONO = '11px ui-monospace, Menlo, monospace';
+  const READERS = ['gobutton', 'careful', 'matched'];
+  const COLOR = { gobutton: '#e8b84a', careful: '#7fd19b', matched: '#7fb8ff' };
+  // what the gauntlet's WAV files did to every sample: 16 bits, written and read back
+  const q16 = (y) => y.map((v) => Math.round(Math.max(-1, Math.min(1, v)) * 32767) / 32768);
+  let ctx = null, src = null;
+
+  function play(y, sr, label, slow) {
+    hush();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, y.length, slow ? sr / slow : sr); buf.copyToChannel(Float32Array.from(y), 0);
+    src = ctx.createBufferSource(); src.buffer = buf;
+    const g = ctx.createGain(); g.gain.value = 0.08;
+    src.connect(g).connect(ctx.destination); src.start();
+    src.onended = () => { if ($('playing')) $('playing').textContent = ''; };
+    $('playing').textContent = 'playing: ' + label;
+  }
+  function hush() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } $('playing').textContent = ''; }
+  $('hush').onclick = hush;
+
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
+  function canvas(h) { const c = document.createElement('canvas'); c.height = h; c.style.height = h + 'px'; return c; }
+  function fit(c) { const w = c.clientWidth || 1000; const dpr = window.devicePixelRatio || 1; c.width = w * dpr; c.height = parseInt(c.style.height) * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); return { g, w, h: parseInt(c.style.height) }; }
+
+  // run every reader on y and score it against the frames that went in
+  function trial(y, sr, key, wantRate) {
+    const out = {};
+    for (const k of READERS) { const read = G.readers[k].read(y, sr); out[k] = { read, s: G.score(read, key, wantRate) }; }
+    return out;
+  }
+
+  // a stretch of the wave: the clean one in grey under the damaged one in gold
+  function drawWave(c, clean, broken, sr, at, ms) {
+    const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+    const a = Math.round(at * sr), n = Math.max(4, Math.round(ms / 1000 * sr)), mid = h / 2 + 9;
+    let peak = 0.05; for (let i = a; i < a + n && i < broken.length; i++) peak = Math.max(peak, Math.abs(broken[i]), clean ? Math.abs(clean[i] || 0) : 0);
+    const amp = (h / 2 - 18) / peak, X = (i) => ((i - a) / n) * w;
+    g.strokeStyle = 'rgba(255,255,255,.10)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    const line = (y, col) => { g.strokeStyle = col; g.lineWidth = 1.4; g.beginPath(); for (let i = a; i < a + n && i < y.length; i++) { const v = mid - y[i] * amp; i === a ? g.moveTo(X(i), v) : g.lineTo(X(i), v); } g.stroke(); };
+    if (clean) line(clean, 'rgba(200,200,216,.35)');
+    line(broken, '#e8b84a');
+    g.font = MONO; g.fillStyle = '#8a8aa0'; g.fillText(ms + ' ms at ' + at.toFixed(2) + ' s · ' + (clean ? 'grey: clean · gold: damaged · ' : '') + 'scaled to fit, peak ' + (20 * Math.log10(peak)).toFixed(1) + ' dBFS', 6, 12);
+  }
+
+  // one lane a reader: a tick at the moment it named each frame, green if sent, red if never sent
+  function lanes(host, res, seconds, sr) {
+    const box = el('div', 'lanes'); host.appendChild(box);
+    for (const k of READERS) {
+      const { read, s } = res[k];
+      const row = el('div', 'lane'); const c = canvas(26);
+      row.appendChild(el('span', '', G.readers[k].name));
+      row.appendChild(c);
+      const st = el('span');
+      st.innerHTML = '<span class="ok">' + s.right + '</span>/' + s.expected + ' right · <span class="' + (s.wrong ? 'bad' : 'dim') + '">' + s.wrong + ' wrong</span> · ' + s.missed + ' missed';
+      row.appendChild(st); box.appendChild(row);
+      requestAnimationFrame(() => {
+        const { g, w, h } = fit(c); g.fillStyle = '#12121a'; g.fillRect(0, 0, w, h);
+        const set = null;
+        for (const tc of read) { const t = L.text(tc); g.fillStyle = res.keySet.has(t) ? '#7fd19b' : '#ff6b6b'; g.fillRect((tc.at / sr / seconds) * w, 3, 2, h - 6); }
+      });
+    }
+    const k = el('div', 'key', 'each tick is a frame named, at the moment the reader named it · green: it was sent · red: it never was · a gap: the reader said nothing');
+    box.appendChild(k);
+  }
+  function showTrial(host, clean, broken, sr, key, wantRate, at) {
+    const res = trial(broken, sr, key, wantRate); res.keySet = new Set(key);
+    const c = canvas(150); host.appendChild(c); requestAnimationFrame(() => drawWave(c, clean, broken, sr, at, 6));
+    lanes(host, res, broken.length / sr, sr);
+    return res;
+  }
+
+  // ---------- step 1: one damage, a dial ----------
+  const START = '01:00:00:00';
+  const clean30 = (secs, speed) => { const r = G.render('30', G.SR, START, secs, speed || 1); r.y = G.softEdges(r.y, G.SR); return r; };
+  const DIALS = {
+    noise:   { say: 'noise', unit: 'dB below the code', min: 0, max: 30, step: 1, v: 12, f: (y, v) => G.fx.noise(y, v, 7), tell: 'White noise. The crossings jitter, and below about 10 dB false ones appear between the real ones. Every reader that times crossings goes silent somewhere here; the matched one adds up a whole half bit and hears through a lot more.' },
+    hot:     { say: 'too hot', unit: 'dB of gain into a clip', min: 0, max: 40, step: 1, v: 24, f: (y, v) => G.fx.clip(G.fx.gain(y, 10 ** (v / 20)), 0.99), tell: 'Gain into a hard clip. LTC is a square wave already, so clipping squares it harder and costs nothing. Louder is not better, but it is not this kind of worse.' },
+    quiet:   { say: 'too quiet', unit: 'dB of gain', min: -90, max: 0, step: 1, v: -46, f: (y, v) => G.fx.gain(y, 10 ** (v / 20)), tell: 'Turned down, then written to 16 bits like the files. The level carries nothing, so the readers follow it down until there are too few steps of 16-bit level left to make a square wave.' },
+    dc:      { say: 'DC offset', unit: 'of the level, added', min: 0, max: 0.48, step: 0.01, v: 0.2, f: (y, v) => G.fx.dc(y, v), tell: 'The whole wave lifted. A reader that looks for zero finds it moved, so short pulses grow and long ones shrink. GoButton\'s and the careful one look for the middle of the wave, not zero, and the matched one takes the DC out first.' },
+    hum:     { say: 'mains hum', unit: 'level of 60 Hz, against the code\'s 0.5', min: 0, max: 1.5, step: 0.05, v: 0.5, f: (y, v) => G.fx.hum(y, 60, G.SR, v), tell: 'A ground loop. 60 Hz is slow beside a 1200 Hz bit, so it shifts the zero back and forth over a frame. When the hum is bigger than the code, there are stretches with no crossing at all.' },
+    lowpass: { say: 'low-pass', unit: 'Hz', min: 800, max: 12000, step: 100, v: 3000, f: (y, v) => G.fx.rbj('lp', y, v, G.SR), tell: 'A cheap codec or a long cable. The edges round off and smear into each other. The 1s\' half bits are 2400 Hz at 30 fps, so a cut below that starts to swallow them.' },
+    highpass:{ say: 'high-pass', unit: 'Hz', min: 20, max: 3000, step: 10, v: 300, f: (y, v) => G.fx.rbj('hp', y, v, G.SR), tell: 'A low cut on a vocal channel. The flat tops sag back toward zero, so a long 0 can sag through it and cross early.' },
+    eq:      { say: 'EQ boost', unit: 'dB at 2 kHz, Q 2', min: 0, max: 18, step: 1, v: 12, f: (y, v) => G.fx.clip(G.fx.rbj('peak', y, 2000, G.SR, 2, v), 0.99), tell: 'Someone thought it was music. A resonant boost rings after every edge and moves each crossing by a quarter of a bit. This is the damage that beats every reader the room has.' },
+    speed:   { say: 'speed', unit: '× (shuttle and varispeed)', min: 0.05, max: 16, step: 0.05, v: 0.5, speed: true, tell: 'The tape faster or slower. Every pulse stretches together, so a reader that keeps a running measure of the bit follows it. Go far enough and the 0s at one speed are the 1s at another.' },
+  };
+  const st1 = { dial: 'eq' };
+  function stepDial(host) {
+    host.innerHTML = '<div class="eyebrow">step 1 · one damage, a dial</div><h2>Pick a way to break it, then turn it up.</h2>' +
+      '<p class="say">Two seconds of 30 fps from 01:00:00:00, with the standard\'s soft edges. Choose a damage and move the slider; the three readers read it again each time. Look at the red first.</p>';
+    const pick = el('div', 'row'); host.appendChild(pick);
+    const ctl = el('div', 'row'); host.appendChild(ctl);
+    const tell = el('p', 'say'); host.appendChild(tell);
+    const out = el('div'); host.appendChild(out);
+    const playRow = el('div', 'row'); playRow.innerHTML = '<button id="p1">hear it damaged</button><button id="p1c">hear it clean</button><span class="key">the same two seconds; LTC is a buzz, kept quiet here</span>'; host.appendChild(playRow);
+    let last = null;
+    const draw = () => {
+      const D = DIALS[st1.dial], v = +$('amt').value; $('amtv').textContent = (D.speed ? v.toFixed(2) : String(v)) + ' ' + D.unit;
+      tell.textContent = D.tell;
+      const r = D.speed ? clean30(Math.max(0.6, 2 / v), v) : clean30(2);
+      const clean = q16(r.y), broken = D.speed ? clean : q16(D.f(r.y, v));
+      out.innerHTML = '';
+      showTrial(out, D.speed ? null : clean, broken, G.SR, r.key, null, Math.min(1, broken.length / G.SR / 2));
+      last = { clean, broken };
+    };
+    const choose = (k) => {
+      st1.dial = k; const D = DIALS[k];
+      pick.querySelectorAll('button').forEach((b) => (b.className = b.dataset.k === k ? 'on' : ''));
+      ctl.innerHTML = '<label>' + D.say + ' <input type="range" id="amt" min="' + D.min + '" max="' + D.max + '" step="' + D.step + '" value="' + D.v + '"></label><span class="key" id="amtv"></span>';
+      let t = null; $('amt').oninput = () => { clearTimeout(t); t = setTimeout(draw, 60); };
+      draw();
+    };
+    pick.innerHTML = '<span class="key">damage</span>' + Object.entries(DIALS).map(([k, D]) => '<button data-k="' + k + '">' + D.say + '</button>').join('');
+    pick.querySelectorAll('button').forEach((b) => (b.onclick = () => { hush(); choose(b.dataset.k); }));
+    $('p1').onclick = () => last && play(last.broken, G.SR, DIALS[st1.dial].say + ' at ' + $('amtv').textContent);
+    $('p1c').onclick = () => last && play(last.clean, G.SR, 'clean');
+    requestAnimationFrame(() => choose(st1.dial));
+  }
+
+  // ---------- step 2: the gauntlet's files ----------
+  const CASES = G.cases();
+  function wavFrom(buf) {
+    const b = new DataView(buf); let p = 12, sr = 0, data = 0, len = 0;
+    while (p < b.byteLength - 8) { const id = String.fromCharCode(b.getUint8(p), b.getUint8(p + 1), b.getUint8(p + 2), b.getUint8(p + 3)), n = b.getUint32(p + 4, true);
+      if (id === 'fmt ') sr = b.getUint32(p + 12, true); if (id === 'data') { data = p + 8; len = n; } p += 8 + n + (n & 1); }
+    const y = new Float32Array(len / 2); for (let i = 0; i < y.length; i++) y[i] = b.getInt16(data + i * 2, true) / 32768; return { y, sr };
+  }
+  async function fetchFile(name) {
+    for (const u of ['../hostile/files/' + name + '.wav', '/Projects/SMPTE%20LTC/hostile/files/' + name + '.wav']) {
+      try { const r = await fetch(u); if (r.ok) return wavFrom(await r.arrayBuffer()); } catch (e) {}
+    }
+    return null;
+  }
+  async function load(c) {
+    try { const r = c.make(); return { y: q16(r.y), sr: r.sr || G.SR, key: r.key, from: 'rebuilt here from its recipe, the same sample for sample as the file' }; }
+    catch (e) {
+      const f = await fetchFile(c.name), a = RECORDED.answers.find((x) => x.name === c.name);
+      if (f) return { y: f.y, sr: f.sr, key: a.key, from: 'its file, fetched: an MP3 round trip needs a real codec, which this page does not have' };
+      return { missing: true };
+    }
+  }
+  const st2 = { file: '13-eq-peak' };
+  function stepFiles(host) {
+    host.innerHTML = '<div class="eyebrow">step 2 · the gauntlet\'s files</div><h2>Twenty-six files, each broken one way.</h2>' +
+      '<p class="say">The hostile gauntlet: noise, hum, clipping, EQ, a compressor, MP3, odd sample rates, a card clock running slow, varispeed, a tape stop, reverse, a dropout, a cut from one rate to another. A reader passes a file when it names no wrong frame and misses no more than the few no reader can catch (the start, the end, a dropout). Pick one, or run them all.</p>';
+    const grid = el('div', 'files'); host.appendChild(grid);
+    const why = el('p', 'say'); host.appendChild(why);
+    const out = el('div'); host.appendChild(out);
+    const row = el('div', 'row'); row.innerHTML = '<button id="p2">hear this file</button><button id="p2s">hear it four times slower</button><button id="all">run all 26</button><span class="key" id="allk"></span>'; host.appendChild(row);
+    const tbl = el('table'); host.appendChild(tbl);
+    let cur = null;
+    const show = async (name) => {
+      st2.file = name; hush();
+      grid.querySelectorAll('button').forEach((b) => (b.className = b.dataset.k === name ? 'on' : ''));
+      const c = CASES.find((x) => x.name === name); out.innerHTML = '<p class="key">reading…</p>';
+      const f = await load(c); out.innerHTML = '';
+      if (f.missing) { why.textContent = c.why; out.innerHTML = '<p class="say">This one is an MP3 round trip, which needs a real codec, and the file could not be fetched here. Its recorded scores are in the last step.</p>'; cur = null; return; }
+      why.innerHTML = '<b>' + name + '</b>: ' + c.why + (c.note ? ' (' + c.note + ')' : '') + '. <span class="key">' + f.from + '; ' + f.sr + ' Hz, ' + (f.y.length / f.sr).toFixed(2) + ' s.</span>';
+      showTrial(out, null, f.y, f.sr, f.key, c.wantRate, Math.min(1, f.y.length / f.sr / 2));
+      cur = f;
+    };
+    grid.innerHTML = CASES.map((c) => '<button data-k="' + c.name + '">' + c.name + '</button>').join('');
+    grid.querySelectorAll('button').forEach((b) => (b.onclick = () => show(b.dataset.k)));
+    $('p2').onclick = () => cur && play(cur.y, cur.sr, st2.file);
+    $('p2s').onclick = () => cur && play(cur.y, cur.sr, st2.file + ', four times slower', 4);
+    $('all').onclick = async () => {
+      const rows = []; let i = 0;
+      tbl.innerHTML = '<tr><th>file</th>' + READERS.map((k) => '<th>' + G.readers[k].name + '</th>').join('') + '</tr>';
+      const pass = Object.fromEntries(READERS.map((k) => [k, 0]));
+      for (const c of CASES) {
+        $('allk').textContent = 'reading ' + (++i) + ' of 26…'; await new Promise((r) => setTimeout(r, 0));
+        const f = await load(c); const tr = el('tr'); tr.innerHTML = '<td>' + c.name + '</td>';
+        for (const k of READERS) {
+          if (f.missing) { tr.innerHTML += '<td class="x">not here</td>'; continue; }
+          const s = G.score(G.readers[k].read(f.y, f.sr), f.key, c.wantRate), ok = G.passed(s, c.slack ?? 3) && s.rateOk !== false;
+          if (ok) pass[k]++;
+          tr.innerHTML += '<td class="' + (ok ? 'p' : 'f') + '">' + (ok ? 'pass' : 'fail') + ' · ' + s.right + '/' + s.expected + (s.wrong ? ' · <b class="bad">' + s.wrong + ' wrong</b>' : '') + '</td>';
+        }
+        tbl.appendChild(tr);
+      }
+      const tr = el('tr'); tr.innerHTML = '<td><b>passed</b></td>' + READERS.map((k) => '<td><b>' + pass[k] + ' of 26</b></td>').join(''); tbl.appendChild(tr);
+      $('allk').textContent = 'done';
+    };
+    requestAnimationFrame(() => show(st2.file));
+  }
+
+  // ---------- step 3: wrong, or silent ----------
+  function stepWrong(host) {
+    host.innerHTML = '<div class="eyebrow">step 3 · wrong, or silent</div><h2>Through a +12 dB EQ, GoButton\'s reader names a time every frame. Every one is wrong.</h2>' +
+      '<p class="say">This is the file 13-eq-peak: +12 dB at 2 kHz, the boost a mixer might give a vocal. The ringing after each edge moves the crossings a quarter bit, some short pulses read as long, and bits change. The sync word survives, so GoButton\'s reader finds every frame and reads it: 04:00:20:01 where 01:00:00:01 was sent. A desk chasing this would jump three hours. The careful reader asks two free questions of each frame: is its count of 0s even, and is it the frame after the last one? These fail, so it says nothing. Nothing is safe: a desk that hears nothing runs on by itself.</p>';
+    const c = canvas(150); host.appendChild(c);
+    const tbl = el('table'); host.appendChild(tbl);
+    const bitsBox = el('div'); host.appendChild(bitsBox);
+    const row = el('div', 'row'); row.innerHTML = '<button id="p3">hear it</button><button id="p3c">hear the clean file</button>'; host.appendChild(row);
+    const k = CASES.find((x) => x.name === '13-eq-peak'), r = k.make(), y = q16(r.y);
+    const ref = G.render('30', G.SR, START, 4); const clean = q16(G.softEdges(ref.y, G.SR));
+    requestAnimationFrame(() => drawWave(c, clean, y, G.SR, 1.0, 3));
+    // GoButton's reader, run here sample by sample so the register it read from can be kept
+    const d = L.newDecoder(G.SR), seen = [];
+    for (let i = 0; i < y.length && seen.length < 8; i++) { const tc = L.decodeSample(d, y[i]); if (tc) seen.push({ at: i, tc, bits: d.bits.slice() }); }
+    const rate = L.RATES['30'], F0 = L.toFrames(L.parse(START), rate), spf = G.SR / 30;
+    let prev = null;
+    tbl.innerHTML = '<tr><th>at sample</th><th>sent</th><th>GoButton\'s reader named</th><th>0s in the frame</th><th>the frame after the last?</th><th>the careful reader</th></tr>' +
+      seen.map((e) => {
+        const sent = L.fromFrames(F0 + Math.floor(e.at / spf) - 1, rate), zeros = e.bits.filter((b) => b === 0).length;
+        const follows = prev && L.text(L.nextFrame(prev, 30, false)) === L.text(e.tc); prev = e.tc;
+        return '<tr class="wrong"><td>' + e.at + '</td><td>' + L.text(sent) + '</td><td class="bad">' + L.text(e.tc) + '</td><td class="' + (zeros % 2 ? 'bad' : 'ok') + '">' + zeros + (zeros % 2 ? ', odd' : ', even') + '</td><td class="' + (follows ? 'ok' : 'bad') + '">' + (prev && seen[0] !== e ? (follows ? 'yes' : 'no') : 'nothing before it') + '</td><td class="dim">' + (zeros % 2 === 0 && follows ? 'passes it on' : 'says nothing') + '</td></tr>';
+      }).join('');
+    const e = seen[1], sent = L.fromFrames(F0 + Math.floor(e.at / spf) - 1, rate), want = L.frameBits(sent, rate);
+    bitsBox.innerHTML = '<p class="say">The second frame, bit by bit. Top: the eighty bits sent. Below: the eighty in GoButton\'s register when it read it, the bits it got wrong in red. The sync word at the end is untouched; that is why the reader trusts the rest.</p>' +
+      '<div class="bits">sent&nbsp;&nbsp;' + want.join('') + '</div><div class="bits">heard&nbsp;' + e.bits.map((b, i) => b === want[i] ? String(b) : '<i>' + b + '</i>').join('') + '</div>' +
+      '<p class="say">Of GoButton\'s 119 frames from this file, 4 have an even count of 0s and follow the one before, by chance. A reader with only the two checks reads those 4 wrong. The careful reader also needs a clean crossing (hysteresis), and reads none. Asking for two checked frames in a row also reads none. All three still read nothing right here: this damage beats every reader the room has, so far.</p>';
+    $('p3').onclick = () => play(y, G.SR, '13-eq-peak');
+    $('p3c').onclick = () => play(clean, G.SR, 'the clean file it came from');
+  }
+
+  // ---------- step 4: where it breaks ----------
+  const SW = {
+    noise: { say: 'noise', x: 'dB below the code', tell: 'The same four seconds, under more and more noise.' },
+    sampleRate: { say: 'sample rate', x: 'Hz', tell: 'The same 30 fps, recorded at twelve sample rates. At 8 kHz a half bit is 1.67 samples.' },
+    lowpass: { say: 'low-pass', x: 'Hz', tell: 'The hard edges through a low-pass, the corner coming down.' },
+    highpassWithNoise: { say: 'high-pass, with noise', x: 'Hz', tell: '24 fps, a high-pass going up, and noise 20 dB down on top.' },
+    dc: { say: 'DC offset', x: 'added', tell: 'An offset, after a 6 kHz low-pass so the edges are not perfectly square.' },
+    speed: { say: 'speed', x: '×', tell: '25 fps, from a twentieth of the speed up to sixteen times.' },
+  };
+  const st4 = { sweep: 'noise' };
+  function stepSweep(host) {
+    host.innerHTML = '<div class="eyebrow">step 4 · where it breaks</div><h2>Turn one damage all the way, and find each reader\'s edge.</h2>' +
+      '<p class="say">The gauntlet\'s six sweeps, run here. Each line is a reader: how much of the file it read right at each setting. A red number is wrong frames, beside a dot in the colour of the reader that read them. A good reader falls off its edge into silence, and never into red.</p>';
+    const pick = el('div', 'row'); host.appendChild(pick);
+    const tell = el('p', 'say'); host.appendChild(tell);
+    const c = canvas(260); host.appendChild(c);
+    const legend = el('div', 'key'); legend.innerHTML = READERS.map((k) => '<span style="color:' + COLOR[k] + '">● ' + G.readers[k].name + '</span>').join(' &nbsp; '); host.appendChild(legend);
+    let token = 0;
+    const run = async (k) => {
+      st4.sweep = k; const my = ++token;
+      pick.querySelectorAll('button').forEach((b) => (b.className = b.dataset.k === k ? 'on' : ''));
+      tell.textContent = SW[k].tell + ' Reading…';
+      const rows = {};
+      for (const rk of READERS) {
+        if (my !== token) return;
+        await new Promise((r) => setTimeout(r, 0));
+        const trial = (r) => G.score(G.readers[rk].read(r.y, r.sr || G.SR), r.key, null);
+        rows[rk] = G.SWEEPS[k](trial, (v, s) => [v, +(s.right / s.expected).toFixed(3), s.wrong]);
+        draw(rows, k);
+      }
+      tell.textContent = SW[k].tell;
+    };
+    const draw = (rows, k) => {
+      const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+      const any = rows[Object.keys(rows)[0]], n = any.length, L0 = 44, top = 14, bot = h - 40, X = (i) => L0 + (i / (n - 1)) * (w - L0 - 16), Y = (f) => bot - f * (bot - top);
+      g.font = MONO; g.textAlign = 'right'; g.fillStyle = '#8a8aa0';
+      for (const f of [0, 0.5, 1]) { g.fillText(Math.round(f * 100) + '%', L0 - 6, Y(f) + 4); g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(L0, Y(f)); g.lineTo(w, Y(f)); g.stroke(); }
+      g.textAlign = 'center'; any.forEach(([v], i) => g.fillText(String(v), X(i), bot + 16)); g.fillText(SW[k].x, w / 2, bot + 32);
+      Object.entries(rows).forEach(([rk, rr], j) => {
+        g.strokeStyle = COLOR[rk]; g.fillStyle = COLOR[rk]; g.lineWidth = 2; g.beginPath();
+        rr.forEach(([, f], i) => { const yy = Y(f) + (j - 1) * 2; i ? g.lineTo(X(i), yy) : g.moveTo(X(i), yy); }); g.stroke();
+        rr.forEach(([, f, wr], i) => { g.fillStyle = COLOR[rk]; g.beginPath(); g.arc(X(i), Y(f) + (j - 1) * 2, 3, 0, 7); g.fill();
+          if (wr) { const ty = Y(f) - 8 - j * 12; g.fillStyle = COLOR[rk]; g.beginPath(); g.arc(X(i) - 16, ty - 4, 3, 0, 7); g.fill(); g.fillStyle = '#ff6b6b'; g.fillText(wr + '✕', X(i), ty); } });
+      });
+    };
+    pick.innerHTML = '<span class="key">sweep</span>' + Object.entries(SW).map(([k, s]) => '<button data-k="' + k + '">' + s.say + '</button>').join('');
+    pick.querySelectorAll('button').forEach((b) => (b.onclick = () => run(b.dataset.k)));
+    requestAnimationFrame(() => run(st4.sweep));
+  }
+
+  // ---------- step 5: the challenge ----------
+  function stepChallenge(host) {
+    const R = RECORDED.readers;
+    host.innerHTML = '<div class="eyebrow">step 5 · the challenge</div><h2>Write a reader that passes them all.</h2>' +
+      '<p class="say">Five readers have taken the gauntlet so far, recorded below. No one passes everything. 13-eq-peak and the 32 kbps MP3 beat all five, and only the room\'s backward readers read a tape played backward. The challenge is open: a module that exports <kbd>read(samples, sampleRate)</kbd> and returns the frames it names, each with <kbd>h, m, s, f</kbd> and a <kbd>rate</kbd>, takes the gauntlet with <kbd>node "Projects/SMPTE LTC/hostile/gauntlet.mjs" run your-reader.mjs</kbd>. The bar, in order: no wrong frame anywhere, then the most files passed. The next stop, Build, is where you write one.</p>';
+    const tbl = el('table'); host.appendChild(tbl);
+    tbl.innerHTML = '<tr><th>file</th>' + R.map((r) => '<th>' + r.name + '</th>').join('') + '</tr>' +
+      RECORDED.answers.map((a) => '<tr><td>' + a.name + '</td>' + R.map((r) => { const x = r.rows.find((y) => y.name === a.name); return '<td class="' + (x.pass ? 'p' : 'f') + '">' + (x.pass ? 'pass' : 'fail') + (x.wrong ? ' · <b class="bad">' + x.wrong + ' wrong</b>' : '') + '</td>'; }).join('') + '</tr>').join('') +
+      '<tr><td><b>passed</b></td>' + R.map((r) => '<td><b>' + r.rows.filter((x) => x.pass).length + ' of 26</b></td>').join('') + '</tr>' +
+      '<tr><td><b>wrong frames</b></td>' + R.map((r) => { const n = r.rows.reduce((s, x) => s + x.wrong, 0); return '<td class="' + (n ? 'f' : 'p') + '"><b>' + n + '</b></td>'; }).join('') + '</tr>';
+    host.appendChild(el('p', 'key', 'recorded by gauntlet.mjs run, 2026-11-05 to 2026-11-17, files only; the sweeps in step 4 are run live'));
+  }
+
+  const STEPS = [
+    { name: 'one damage, a dial', build: stepDial },
+    { name: 'the gauntlet\'s files', build: stepFiles },
+    { name: 'wrong, or silent', build: stepWrong },
+    { name: 'where it breaks', build: stepSweep },
+    { name: 'the challenge', build: stepChallenge },
+  ];
+  let cur = 0;
+  function nav() { $('nav').innerHTML = ''; STEPS.forEach((s, i) => { const b = el('button', i === cur ? 'on' : '', (i + 1) + ' · ' + s.name); b.onclick = () => go(i); $('nav').appendChild(b); }); }
+  function go(i) { hush(); cur = i; nav(); const host = $('step'); host.innerHTML = ''; STEPS[i].build(host); }
+  go(0);
+})();
+</script>
+</body>
+</html>

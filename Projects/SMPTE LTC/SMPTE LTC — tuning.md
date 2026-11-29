@@ -91,3 +91,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
 
 12. A reader that begins on a 1 hears its halves as 0s until the first real 0 resets its measure, and it is the reset of the count of bits heard, not the sync word, that keeps those wrong bits from ever becoming a frame. *(offered by the steward, cycle 8)*
 - run · 2026-11-17 · cycle 8 · taught item 12
+
+## From cycle 9 — 2026-11-29
+
+13. Lift a test into a teaching page at build time, cut from its source rather than copied, and hold the lifted copy to the recorded scores: then the page cannot drift from the tests it teaches. *(offered by the steward, cycle 9)*
+14. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') · canon change owed *(proposed by the steward, cycle 9)*
+    Why: All three middle stops now exist and are checked, so the page's account of the room is behind.
+    Path: `Projects/SMPTE LTC.md`
+    > Count and Bits are built into the rich face. Wave, Read and Break it are built in the workshop (`room/`), each on GoButton's own ltc.js, Break it on the hostile gauntlet's own recipes and readers, and wait to join them through [[Enrichment]]. Build is still to make.
+
+- run · 2026-11-29 · cycle 9 · taught item 13, proposed item 14 for canon
