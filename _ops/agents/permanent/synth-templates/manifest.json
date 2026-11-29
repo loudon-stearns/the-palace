@@ -27,7 +27,7 @@
   ],
   "model": {
     "provider": "anthropic",
-    "name": "opus",
+    "name": "claude-fable-5-1",
     "endpoint": "https://api.anthropic.com/v1"
   },
   "tool_registry": [
