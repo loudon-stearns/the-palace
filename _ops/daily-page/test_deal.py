@@ -78,6 +78,12 @@ class Roughs(unittest.TestCase):
         self.assertEqual(h["unsaved"], 0, "git status does not show ignored files, and the dealer does not call them work")
         self.assertEqual(deal.where_held(h), "nothing", "roughs do not stop a close")
 
+    def test_finders_own_file_is_not_a_rough(self):
+        self.rough("Some Page/which one.html")
+        self.rough(".DS_Store", "finder\n")
+        self.rough("Some Page/.DS_Store", "finder\n")
+        self.assertEqual(self.held()["roughs"], 1)
+
     def test_unsaved_work_is_still_counted_beside_roughs(self):
         self.rough("Some Page/which one.html")
         (self.folder / "notes.md").write_text("not yet committed\n")

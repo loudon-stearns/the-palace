@@ -71,8 +71,10 @@ after its deal, with nothing left on its branch or in its folder; or let go by n
 and holding nothing, its session archived (Loudon, 2026-11-09: "Yes, archiving does it"). The
 archived flag is read fresh each time, so unarchiving the session brings the morning back; a morning
 holding work stays listed, archived or not, marked so. A listed morning whose folder still holds
-roughs says how many: git ignores `roughs/`, so they are no unsaved work and never change who is on
-the list, but they go with the folder when it is removed (2026-11-29). A morning's
+roughs says how many, while the folder is on the morning's branch: git ignores `roughs/`, so they
+are no unsaved work and never change who is on the list, but they go with the folder when it is
+removed (2026-11-29). A folder the app has detached or handed on is not read, so it shows no count,
+and a reused folder's count may include an earlier morning's roughs. A morning's
 folder and branch come from its start on the board, else from its session's record; its session
 from the app's own records on this Mac (title "Daily Page · <Entry>", which the scheduled task
 sets), read and never written. Today's morning is not listed. The brief counts the list.
@@ -513,7 +515,8 @@ def held(trunk: Path, folder, branch, unmerged: set) -> dict:
             st = git_read(folder, "status", "--porcelain")
             out["unsaved"] = len([l for l in (st or "").splitlines() if l.strip()])
             ig = git_read(folder, "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", ROUGHS)
-            out["roughs"] = len([p for p in (ig or "").split("\0") if p.strip()])
+            out["roughs"] = len([p for p in (ig or "").split("\0")
+                                 if p.strip() and p.rsplit("/", 1)[-1] != ".DS_Store"])  # Finder's file is no rough
             out["folder_state"] = "on its branch"
     return out
 
