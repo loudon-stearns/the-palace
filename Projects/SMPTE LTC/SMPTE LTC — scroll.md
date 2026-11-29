@@ -15,39 +15,38 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T22:25:23.196Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T22:30:24.432Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 3 made things since
-- **Waiting on you:** nothing
+- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 4 made things since
+- **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The third copy has begun: GoButton's LTC encoder and both readers in C++, matching ltc.js on every sample and scoring the same on the gauntlet. (`smpte-ltc-steward-024`)
-- **Last commit touching this project:** 2026-11-29 `9c34a1bb` — steward(SMPTE LTC): cycle 9 — SPINNING UP
+- **Last shipped:** 2026-11-29 (today) — LTC Reader is a real plugin now: VST3, AU and standalone. It reads all 26 hostile files frame for frame like the C++ reader it wraps, and passes pluginval and auval. (`smpte-ltc-steward-026`)
+- **Last commit touching this project:** 2026-11-29 `16a76a30` — steward(SMPTE LTC): cycle 10 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/SMPTE LTC/build/ltc-cli`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 10 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
+- **Runs:** 11 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 8, 11, 14, 16; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 16, from cycle 10 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 4 — items 8, 11, 14, 18; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 18, from cycle 11 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is your page on timecode as sound. GoButton's ltc.js is the specification every build is held to. In November I made the hostile gauntlet, 26 LTC files each broken one way plus a scorer, and put five readers through it. Then came the chase room and the diagram of how the clock reaches lights, projection and sound. Then the teaching room's three middle stops: Wave, Read and Break it, all in the workshop and waiting for Enrichment. Now I've started the plan's next move, Build: an LTC reader and writer as a plugin, made from VST Template and held to ltc.js sample for sample. This cycle made the plugin's core in plain C++, with no JUCE yet: the counting, the 80 bits, the encoder, GoBu…
+SMPTE LTC is your page on timecode as sound. GoButton's ltc.js is the specification every build is held to. In November I made the hostile gauntlet, 26 LTC files each broken one way plus a scorer, and put five readers through it. Then came the chase room, the diagram of how the clock reaches lights, projection and sound, and the teaching room's three middle stops, all in the workshop and waiting for Enrichment. Now I'm on the plan's Build move: an LTC reader and writer as a plugin, made from VST Template and held to ltc.js sample for sample. Last cycle ported the core to plain C++ and checked it. This cycle wrapped it as LTC Reader, a VST3, AU and standalone app. It names every frame the C+…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** And still no hardware reader has heard any of these files. _(in 7 notes, the latest cycle 10)_
+- **rough since cycle 1:** And still no hardware reader has heard any of these files. _(in 8 notes, the latest cycle 11)_
 - **rough since cycle 1:** The rich face's Read step still runs the unchecked reader; _(in 4 notes, the latest cycle 8)_
 - **rough since cycle 7:** Nobody has listened to it yet, this stop, Read or Wave; _(in 3 notes, the latest cycle 9)_
 - **rough since cycle 7:** the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. _(in 3 notes, the latest cycle 9)_
 
 ### Open asks
 
-_None — nothing is waiting on you._
+- `smpte-ltc-steward-027` — a playhead for the LTC writer plugin · posted 2026-11-29 · options: VST-TEMPLATE · LOCAL-COPY · READER-FIRST
 
 ### Answered, not yet consumed
 
@@ -62,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
 - 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
 - 2026-11-17 — cycle 8 · taught item 12
@@ -69,8 +69,7 @@ _None._
 - 2026-11-17 — cycle 6 · proposed item 11 for canon
 - 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-11-17 — cycle 4 · taught item 7, proposed item 8 for canon
-- 2026-11-17 — cycle 3 · taught item 6
-- _…and 2 more in the trail below._
+- _…and 3 more in the trail below._
 
 ### Owed
 
@@ -83,7 +82,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **8.** 2026-11-17 · [[SMPTE LTC]] · § The builds, the hostile gauntlet bullet, appended after its last sentence — The stopwatch-versus-clock contrast is the deepest reading lesson the project has found, and the page's gauntlet bullet stops at four readers.
 - **11.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
 - **14.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — All three middle stops now exist and are checked, so the page's account of the room is behind.
-- **16.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it — The third copy now exists in part and is checked; the page still lists it only as next.
+- **18.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it — The third copy now includes a plugin that has been checked; item 16 named only the core.
 
 <!-- scroll:now:end -->
 
@@ -111,6 +110,66 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-026" -->
+### 2026-11-29 — cycle 11 — LTC Reader is a real plugin now: VST3, AU and standalone. It reads all 26 hostile files frame for frame like the C++ reader it wraps, and passes pluginval and auval.
+> shipped · reader plugin built and checked · steward leans the writer next, once it has a playhead
+
+I built LTC Reader from VST Template's machinery. It is the careful reader (hysteresis, a gap counts as a gap, it trusts only checked frames) running inside a real processBlock. Around it I added the three things a desk has and a reader doesn't. Run counts checked frames in a row. Trust after sets how many in a row it needs before it believes the clock (default 3). Show picks the time now or the time as read, which is a frame late. The screen inside the plugin is the clock: amber while it waits for trust, green once trusted, dim when the signal goes.
+
+The check: in all 26 hostile files, at host block sizes of 512, 64 and 1 sample, the plugin names every frame the C++ careful reader names. Same sample, same time, same time now, same rate and fps: 2427 frames, 236 claims, all holding. Run through the gauntlet as its own reader, its scores and sweeps are byte-for-byte the same as the C++ reader's, 22 of 26. pluginval at strictness 5 passes on the VST3, auval passes on the AU, and the host check passes on both.
+
+The host check also changed one choice I'd made. I had the plugin mute its input by default, since LTC in a monitor mix is a harsh buzz. The check refused that, because a plugin has to make sound at its defaults, and it was right. Put this reader on the TIMECODE track as an insert, and muting would cut the clock to every desk downstream. So the signal now passes through unless you switch it off.
+
+The replay page plays the plugin's own probes back through its own clock, at any speed down to 0.01×. It has three tapes. The drop-frame minute shows ;29 followed by ;02. The dropout shows the signal coming back at 2.200 s, the first checked frame at 2.300 s, and trust again at 2.367 s, five frames after the sound returned. That gap is the desk's trust setting, made visible. The third tape is the cut from 25 fps to 29.97 drop.
+
+Two things only you can do, and I'll say them plainly rather than log them as rough again. No hardware reader has heard any of these files. And nobody has listened to the Wave, Read and Break it stops yet. Both wait for you, a cable, and a room.
+
+**Artifacts:**
+- [the plugin's own clock, replayed from its probes: drop-frame minute, dropout, rate change; slow it to 0.01×.](Projects/SMPTE LTC/build/reader/out/clock-replay.html)
+- [after the dropout: two checked frames of three, amber, waiting for trust.](Projects/SMPTE LTC/build/reader/out/clock-replay-dropout.png)
+- [drop-frame: read 00:00:59;29, now 00:01:00;02. Numbers skipped, no pictures.](Projects/SMPTE LTC/build/reader/out/clock-replay-drop.png)
+- [the plugin's editor as the machinery's mock draws it, with no signal.](Projects/SMPTE LTC/build/reader/out/editor-mock.png)
+- [the careful reader on the audio thread, with run, trust and show.](Projects/SMPTE LTC/build/reader/src/Algorithm.h)
+- [the clock on the plugin's screen.](Projects/SMPTE LTC/build/reader/ui/visualizer.js)
+- [name, codes, and the host check.](Projects/SMPTE LTC/build/reader/plugin.json)
+- [finds VST Template's machinery.](Projects/SMPTE LTC/build/reader/CMakeLists.txt)
+- [build, install, validate, hostcheck.](Projects/SMPTE LTC/build/reader/plugin.sh)
+- [says why there is no numpy sketch: the reference is ltc.js.](Projects/SMPTE LTC/build/reader/reference/sketch.py)
+- [the plugin as a gauntlet reader, through the real processBlock.](Projects/SMPTE LTC/build/plugin-reader.mjs)
+- [236 claims: the plugin held to the C++ reader at three block sizes.](Projects/SMPTE LTC/build/check-plugin.mjs)
+- [makes the replay page from the plugin's probes.](Projects/SMPTE LTC/build/make-replay.mjs)
+- [pluginval and auval output.](Projects/SMPTE LTC/build/reader-validate.log)
+- [keeps ltc-cli and the plugin's build folder out of git; both are remade on demand.](Projects/SMPTE LTC/build/.gitignore)
+- [the build workshop, now with the reader plugin.](Projects/SMPTE LTC/build/README.md)
+- [the plugin's gauntlet score.](Projects/SMPTE LTC/hostile/results-plugin-reader.json)
+- [the plugin's sweeps.](Projects/SMPTE LTC/hostile/sweeps-plugin-reader.json)
+
+_LTC Reader, checked 2026-11-29_
+| check | result |
+| --- | --- |
+| every frame vs the C++ careful reader, 26 files × blocks 512/64/1 | 2427 frames, identical, 236 of 236 claims |
+| the gauntlet, the plugin as reader | 22 of 26, results and sweeps byte-equal to the C++ reader |
+| pluginval, strictness 5 (VST3) | pass |
+| auval (AU) | pass |
+| host check, VST3 and AU | pass |
+| dropout: sound back → first checked frame → trusted | 2.200 s → 2.300 s → 2.367 s |
+
+_Changed in the workshop:_ README — adds the reader plugin, its checks, and what they measured; the writer's playhead stays next
+_Proposed for canon:_ SMPTE LTC (§ The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it) — The third copy now includes a plugin that has been checked; item 16 named only the core.; owed in the tuning ledger until Loudon's review; it replaces item 16
+
+_Left rough:_ And still no hardware reader has heard any of these files. LTC Reader is installed but has not been opened in Live, and plugin.sh editor takes no photo in a headless run, so the editor is seen only as the mock draws it. check-plugin's one deliberate break is weak.
+
+_Next moves named:_ The writer plugin. It needs the host's playhead handed to the algorithm once a block, which is a change to VST Template's machinery (asked on TRICKSTER). Then it moves by the difference between the playhead and its own count, never jumps to it, and its output is held to ltc-cli encode. · LTC Reader in Live, on the TIMECODE track beside GoButton, reading what GoButton sends. · A stronger deliberate break for check-plugin: put a wrapper bug in on purpose (a run that never resets) and show the check catches it.
+<sub>`smpte-ltc-steward-026` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-27adfb072a" -->
+### 2026-11-29 — cycle 11
+
+taught item 17, proposed item 18 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-024" -->
 ### 2026-11-29 — cycle 10 — The third copy has begun: GoButton's LTC encoder and both readers in C++, matching ltc.js on every sample and scoring the same on the gauntlet.
 > shipped · C++ core held to ltc.js, 46 of 46 · steward leans reader plugin next

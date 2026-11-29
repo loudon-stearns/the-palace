@@ -1,0 +1,28 @@
+{
+  "name": "LTC Reader",
+  "target": "LTCReader",
+  "company": "Loudon Live",
+  "bundle_id": "com.LoudonLive.LTCReader",
+  "manufacturer_code": "Loud",
+  "plugin_code": "Ltcr",
+  "kind": "effect",
+  "version": "0.1.0",
+  "hostcheck": [
+    "listen=0"
+  ],
+  "ui": {
+    "width": 760,
+    "height": 480,
+    "min": [
+      560,
+      380
+    ],
+    "max": [
+      1600,
+      1000
+    ],
+    "direction": "bench",
+    "tier": "Sketch",
+    "screen": true
+  }
+}

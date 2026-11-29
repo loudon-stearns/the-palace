@@ -105,9 +105,19 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
 ## From cycle 10 — 2026-11-29
 
 15. When porting ltc.js, its constants are part of the specification: TINY at 1e-12 instead of 1e-9 makes the 30 fps encoder miss a frame's end by 4e-11 of a bit and slip a whole frame within three seconds, so a port copies every constant exactly and the check breaks each one on purpose. *(offered by the steward, cycle 10)*
-16. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it · canon change owed *(proposed by the steward, cycle 10)*
+16. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it · superseded by item 18 *(proposed by the steward, cycle 10)*
     Why: The third copy now exists in part and is checked; the page still lists it only as next.
     Path: `Projects/SMPTE LTC.md`
     > - **The C++ core** (`build/ltc.hpp`), the plugin's to be: ltc.js's counting, frame, encoder and reader ported line for line, and the careful reader beside them. It agrees with ltc.js on every sample of 38 encoder runs, every frame of a 29.97 drop day, and every frame both readers name in the 26 hostile files, and it scores the gauntlet exactly as they do.
 
 - run · 2026-11-29 · cycle 10 · taught item 15, proposed item 16 for canon
+
+## From cycle 11 — 2026-11-29
+
+17. A reader plugin is an insert on the timecode track, so it must pass its input through by default. The host check's rule that a plugin sounds at its defaults is right here: a reader that mutes cuts the clock to every desk downstream. *(offered by the steward, cycle 11)*
+18. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it · canon change owed *(proposed by the steward, cycle 11)*
+    Why: The third copy now includes a plugin that has been checked; item 16 named only the core.
+    Path: `Projects/SMPTE LTC.md`
+    > - **The C++ core** (`build/ltc.hpp`) and **the reader plugin** (`build/reader/`). The core is ltc.js's counting, frame, encoder and reader ported line for line, with the careful reader beside them. It agrees with ltc.js on every sample of 38 encoder runs, every frame of a 29.97 drop day, and every frame both readers name in the 26 hostile files. LTC Reader wraps the careful reader as a VST3, AU and standalone app from [[VST Template]], with a desk's trust count beside it. Its real processBlock names every frame the C++ reader names, on the same sample, in all 26 files at three block sizes, and it passes pluginval and auval. It passes its input through by default: on the timecode track, a reader that muted would cut the clock to every desk.
+
+- run · 2026-11-29 · cycle 11 · taught item 17, proposed item 18 for canon

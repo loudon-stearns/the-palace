@@ -1,0 +1,4 @@
+# made, not kept: check.mjs compiles ltc-cli itself, and reader/plugin.sh build makes reader/build/
+ltc-cli
+reader/build/
+reader/build.configure.log

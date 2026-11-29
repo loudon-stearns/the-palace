@@ -28,13 +28,42 @@ The one trap met: TINY. ltc.js's 1e-9 is load-bearing, not tidiness: at 1e-12 th
 the end of a frame by 4e-11 of a bit and drifts a frame in three seconds. A port that "tidies" a constant
 breaks the rule that the copies agree.
 
+## The reader plugin (`reader/`), 2026-11-29
+
+LTC Reader: VST3, AU and a standalone app, from VST Template's machinery (`reader/plugin.sh build`,
+then `install`, `validate`, `hostcheck`). `reader/src/Algorithm.h` wraps `ltc.hpp`'s careful reader
+and adds what a desk has and a reader does not: **run** (checked frames in a row), **trust after**
+(how many in a row before the clock is trusted, 1 to 10, default 3), and **show** (the time now, or
+as read, a frame late). Audio passes through by default: put on the timecode track as an insert, a
+reader that muted would cut the clock to every desk downstream. Its CRT (`reader/ui/visualizer.js`)
+is the clock: amber while it waits for trust, green once trusted, dim when the signal goes.
+
+- `plugin-reader.mjs` — the plugin as a gauntlet reader: VST Template's harness runs the real
+  processBlock, and every sample its `heard` probe is 1 is a frame.
+- `check-plugin.mjs` — 236 claims, all holding on 2026-11-29: in all 26 hostile files, at host blocks
+  of 512, 64 and 1, the plugin names every frame `ltc-cli decode careful` names, on the same sample,
+  with the same time, time now, rate and fps (2427 frames); run and trusted follow the frames heard;
+  listen on passes every sample through unchanged, listen off is silent. Its one break on purpose
+  is weak: a frame moved by one sample is caught.
+- Through the gauntlet (`node ../hostile/gauntlet.mjs run ../build/plugin-reader.mjs`, and `sweep`):
+  `results-plugin-reader.json` and `sweeps-plugin-reader.json` are byte-equal to the C++ careful
+  reader's. 22 of 26.
+- `reader-validate.log` — pluginval at strictness 5 on the VST3, and auval on the AU: both pass. The
+  host check passes on both formats; it moves only `listen`, since show and trust change the picture,
+  not the sound.
+- `make-replay.mjs` → `reader/out/clock-replay.html`: the plugin's own probes from three hostile
+  files (the drop-frame minute, the dropout, the rate change) replayed through its visualizer at 1×
+  to 0.01×, with a log of every frame. `?tape=1&t=2.34` opens paused there. In the dropout the
+  signal comes back at 2.200 s, the first checked frame is named at 2.300 s, and the clock is
+  trusted again at 2.367 s: five frames after the sound returned.
+- `reader/out/editor-mock.png` — the editor as the machinery's mock draws it, with no signal.
+  `plugin.sh editor` photographs nothing in a headless run.
+
 Next here:
-- The reader plugin, from VST Template, `--kind effect`: audio in passes through, the careful reader
-  listens, and the time now, the rate it hears and whether it trusts the clock go to probes and the CRT.
-  Its check: the plugin's processBlock reads the gauntlet's files the same as `ltc-cli decode careful`.
 - The writer plugin needs the host's playhead, and the VST Template machinery passes `step()` none
   (`machinery/src/PluginProcessor.cpp`). That is a change to VST Template's machinery, for its own
   project: a playhead (seconds, playing or not) handed to the algorithm once a block. Then the writer
   moves by the difference between the playhead and its own count, never to it.
+- The reader in Live: on the TIMECODE track beside GoButton, reading what GoButton sends.
 - gen~ stays paused (Loudon, 2026-10-16); the Build stop's side-by-side can show JavaScript and C++ now
   and take the codebox when the patching standards exist.
