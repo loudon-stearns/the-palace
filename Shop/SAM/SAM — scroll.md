@@ -71,6 +71,10 @@ On 2026-11-14 a point on a figure in fog left its thin sword out. Same image, tw
 - [all five models, both prompts](<Shop/SAM/proofs/2026-11-15-thin-sword/contact-sheet.png>)
 - [what was measured](<Shop/SAM/proofs/2026-11-15-thin-sword/measured.json>)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:20:57.571Z" files="Shop%2FSAM%2Fproofs%2F2026-11-15-thin-sword%2Fcontact-sheet.png=cb86cbb0deb0" -->
+**Seen.** Loudon, 2026-11-29: "Sam 2.1 large is perfect."
+<!-- /scroll:answer -->
+
 <sub>test proof, 2026-11-15 · ultralytics 8.4.78 on the CPU, sam_thin.py beside the files · ledger item 4 · shop-tests-image session's agent</sub>
 <!-- /scroll:entry -->
 
