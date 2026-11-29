@@ -58,9 +58,19 @@ What Semantic Delay's steward cycles taught the page, and the changes to the hou
 ## From cycle 13 — 2026-11-19
 
 7. Test an installer under its own label, socket and folders: proving it works must never be the act of installing it. *(offered by the steward, cycle 13)*
-8. **Proposed for canon** · 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph · canon change owed *(proposed by the steward, cycle 13)*
+8. **Proposed for canon** · 2026-11-19 · [[Semantic Delay]] · § Status, its first paragraph · superseded by item 10 *(proposed by the steward, cycle 13)*
    Why: the package landed this cycle, so the Status I proposed last cycle is a step behind
    Path: `Projects/Semantic Delay.md`
    > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test, and whose Sync knob locks them to whole beats or bars of the song's tempo. It is packaged, as a zip with the plugin and an installer that runs the helper from login (`package/`). Hearing it in Live is still owed.
 
 - run · 2026-11-19 · cycle 13 · taught item 7, proposed item 8 for canon
+
+## From cycle 14 — 2026-11-29
+
+9. A fresh install's singer registry is empty, and the plugin has no voice until one is registered; installing the helper is not done until a singer is in it. *(offered by the steward, cycle 14)*
+10. **Proposed for canon** · 2026-11-29 · [[Semantic Delay]] · § Status, its first paragraph · canon change owed *(proposed by the steward, cycle 14)*
+    Why: the helper is installed for real this cycle, so the Status I proposed last cycle is a step behind
+    Path: `Projects/Semantic Delay.md`
+    > Where it stands now is on the [[Semantic Delay — scroll|scroll]]. The real model runs behind the helper, each echo has its own melody knob (helper contract v0.2), and the first plugin is built: a VST3 and AU in `plugin/`, whose echoes the real model sings on time in a real-time test, and whose Sync knob locks them to whole beats or bars of the song's tempo. It is packaged (`package/`) and, since 2026-11-29, installed on Loudon's Mac: the helper starts at login with one singer registered, and the plugin is in the plug-in folders. Hearing it in Live is still owed, and is Loudon's to do.
+
+- run · 2026-11-29 · cycle 14 · taught item 9, proposed item 10 for canon

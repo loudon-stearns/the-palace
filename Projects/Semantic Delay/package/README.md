@@ -35,10 +35,17 @@ sees it; `--uninstall` stops it and nothing answers afterwards.
 
 ## Gotchas
 
-- **The installer was not run for real.** The test installs under a test
-  label. Running `./install-helper.sh` with no options is what puts the agent
-  in `~/Library/LaunchAgents`; that, and loading 698M parameters at every
-  login, is Loudon's call.
+- **Installed for real on 2026-11-29**, on Loudon's INSTALL. The agent is in
+  `~/Library/LaunchAgents/com.LoudonLive.SemanticDelay.helper.plist`, the helper
+  in `~/Library/Application Support/Semantic Delay/helper`, the log in
+  `~/Library/Logs/Semantic Delay/helper.log`. `prove_real_install.py` checked
+  it (`proofs/real-install-2026-11-29/`): loaded on the GPU, one singer
+  registered for good as `singer.soulx-example` (the SoulX example voice), a
+  4 s phrase sung at RTF 1.58. `./install-helper.sh --uninstall` undoes it.
+- **A fresh install has no singer.** The registry starts empty (three
+  skeleton-era spirit files under `~/.local/share/semantic-delay/prompts` are
+  skipped with a warning; they hold no audio). Register one over the RPC, as
+  `prove_real_install.py` does, or the plugin has no voice to echo with.
 - **Signed for this Mac only.** Ad hoc, arm64, not notarized. On another Mac
   the download quarantine is cleared by `install-plugin.sh`, but Gatekeeper
   may still refuse; a Developer ID signature is the fix when it ships.

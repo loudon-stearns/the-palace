@@ -1,0 +1,59 @@
+{
+  "when": "2026-11-29T18:27:28-0500",
+  "checks": [
+    {
+      "check": "launchd holds the helper under the real label",
+      "ok": true,
+      "detail": "pid 8957"
+    },
+    {
+      "check": "the plist is in ~/Library/LaunchAgents",
+      "ok": true,
+      "detail": "/Users/loudonstearns/Library/LaunchAgents/com.LoudonLive.SemanticDelay.helper.plist"
+    },
+    {
+      "check": "the model is loaded at the real socket",
+      "ok": true,
+      "detail": "device mps, build semantic-delay-daemon 0.2.0"
+    },
+    {
+      "check": "a singer is registered for good",
+      "ok": true,
+      "detail": "singer.soulx-example"
+    },
+    {
+      "check": "a phrase is sung through the installed helper",
+      "ok": true,
+      "detail": "4.0 s out, RTF 1.58, corr -0.011"
+    }
+  ],
+  "convert": {
+    "seconds_in": 4.0,
+    "seconds_out": 4.0,
+    "rtf": 1.58,
+    "wall_clock_ms": 6318,
+    "waveform_corr_with_input": -0.011,
+    "peak": 0.128
+  },
+  "hello": {
+    "ok": true,
+    "id": "h-1",
+    "protocol_version": "0.2",
+    "supported_versions": [
+      "0.1",
+      "0.2"
+    ],
+    "features": [
+      "coupling"
+    ],
+    "model": {
+      "name": "SoulX-Singer-SVC",
+      "sr": 24000,
+      "loaded": true,
+      "device": "mps"
+    },
+    "prompt_count": 0,
+    "build": "semantic-delay-daemon 0.2.0"
+  },
+  "pid": "8957"
+}
