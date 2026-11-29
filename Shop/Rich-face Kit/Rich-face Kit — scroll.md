@@ -77,6 +77,10 @@ Nobody has seen this outside a headless browser.
 - [the probe framed opaque, headless](Shop/Rich-face Kit/proofs/2026-11-15-frame-features/frames.png)
 - [the check that ran it](Shop/Rich-face Kit/proofs/2026-11-15-frame-features/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:41:38.358Z" files="Shop%2FRich-face%20Kit%2Fproofs%2F2026-11-15-frame-features%2Fframe-features.html=504b5573c7f8;Shop%2FRich-face%20Kit%2Fproofs%2F2026-11-15-frame-features%2Fframes.png=8ae8963c3c90" -->
+**Seen.** Loudon, 2026-11-29: "midi"
+<!-- /scroll:answer -->
+
 <sub>Rich-face Kit test proof, 2026-11-15 · checked by web-smoke (parses), conform --browser (0 errors; 1 warning, play-silent, because it opens a silent context) and check.mjs (alone, framed opaque, framed same-origin, on a piece origin it starts itself) · made by the session giving the web Specialists their test scrolls</sub>
 <!-- /scroll:entry -->
 

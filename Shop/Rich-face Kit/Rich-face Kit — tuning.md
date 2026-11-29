@@ -34,3 +34,8 @@ What each run taught the Rich-face Kit page. Each item names what the run showed
 - run · 2026-11-15 · shelf: fourteen library files added through pin-cdn.mjs --add, and the fourteen 2026-11-15 web proofs run through web-smoke and conform --browser together, probe · taught item 5, owed a review
 - run · 2026-11-15 · second-file proof: a declared wav played in a frame on a piece origin, nulled against the page's own pluck, probe · taught items 1 and 2, owed a review
 - run · 2026-11-15 · frame-features proof: thirteen newer browser features asked alone, framed opaque and framed same-origin, probe · taught items 3 and 4, owed a review
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute-2; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- run · 2026-11-17 · One piece for Generative Sample Libraries (1 job: one-flute-2; `Enrichment/shop-round-2026-11/pieces/flute/`), sketch · nothing new · by the bench
+- seen by Loudon · 2026-11-29 · `Shop/Rich-face Kit/proofs/2026-11-15-frame-features/` · "midi" · owed a review
