@@ -45,6 +45,8 @@ HISTBITS = 17
 HIST = 1 << HISTBITS
 MASK = HIST - 1
 NBANDS = 5
+# Appetite: each flake judged against its own diet (Algorithm.h, DIET_S).
+DIET_S, DIET_CAP = 4.0, 8.0
 BAND_HZ = (120.0, 300.0, 750.0, 1900.0, 4700.0)
 BAND_Q = 1.2
 FADE_TICKS = 12                  # a cut tube fades for 0.4 s before its slot is free
@@ -55,7 +57,7 @@ WET_GAIN = 3.0
 SINK, FOOD, BRANCH = 0, 1, 2
 FREE, LIVE, FADING = 0, 1, 2
 
-PARAM_IDS = ["feed", "flow", "clock", "budget", "dish", "cover", "regen", "dry", "wet"]
+PARAM_IDS = ["feed", "flow", "clock", "budget", "dish", "cover", "regen", "dry", "wet", "appetite"]
 PROBES = ([f"lv{k}" for k in range(NBANDS)] + [f"tip{i}{c}" for i in range(PROBE_MAX) for c in "xy"]
           + ["tubes", "used", "group"]
           + [f"g{j}{f}" for j in range(GROUP) for f in ("ax", "ay", "bx", "by", "d", "q")])
@@ -504,11 +506,13 @@ class Plugin:
         self.ae = 1.0 - math.exp(-1.0 / (0.023 * sr))
         self.cg = 1.0 - math.exp(-1.0 / (sr / TICK_HZ))
         self.cv = 1.0 - math.exp(-1.0 / (0.6 * sr))
+        self.cd = 1.0 - math.exp(-1.0 / (DIET_S * TICK_HZ))
 
     def reset(self, v):
         self.now = 0
         self.ic1 = [0.0] * NBANDS; self.ic2 = [0.0] * NBANDS
         self.bandv = [0.0] * NBANDS; self.e = [0.0] * NBANDS
+        self.diet = [0.0] * NBANDS
         self.tick_acc = 0.0; self.clock_acc = 0.0
         self.vs = v["flow"]
         self.cover_was = v["cover"]
@@ -531,12 +535,23 @@ class Plugin:
             d.seed_mesh()
         self.cover_was = v["cover"]
         self.clock_acc += v["clock"]
-        levels = [math.sqrt(x) for x in self.e]
+        levels = self.appetite([math.sqrt(x) for x in self.e], v["appetite"])
         d.now_born = self.now
         while self.clock_acc >= 1.0:
             d.step(levels, v["feed"], v["budget"])
             self.clock_acc -= 1.0
         self.sync(v)
+
+    def appetite(self, levels, a):
+        """Each flake judged against its own diet: a slow mean per band, and at 1 every band
+        scaled so its mean meets the mean of all five (capped at DIET_CAP)."""
+        mean = 0.0
+        for k in range(NBANDS):
+            self.diet[k] += self.cd * (levels[k] - self.diet[k])
+            mean += self.diet[k]
+        mean /= NBANDS
+        eps = 0.02 * mean + 1e-4
+        return [levels[k] * math.pow(min(DIET_CAP, (mean + eps) / (self.diet[k] + eps)), a) for k in range(NBANDS)]
 
     def sync(self, v):
         """Set each line's target gain from its tube, and list the lines in slot order."""

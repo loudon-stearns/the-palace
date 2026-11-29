@@ -2,6 +2,38 @@
  "drums-five": {
   "says": "the drum loop on the Five flakes dish, knobs at their defaults",
   "source": "Projects/Quantum Synthesizer/proofs/drum.wav",
+  "peak_dbfs": -6.4,
+  "rms_dbfs": -23.4,
+  "last_second_rms_dbfs": -28.0,
+  "band_food_share": {
+   "120 Hz": 0.13,
+   "300 Hz": 0.17,
+   "750 Hz": 0.24,
+   "1900 Hz": 0.24,
+   "4700 Hz": 0.21
+  },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "300 Hz",
+   "750 Hz"
+  ],
+  "tubes_at": {
+   "3s": 138,
+   "7s": 38,
+   "11s": 17,
+   "15.9s": 10
+  },
+  "road_used_at": {
+   "3s": 14.93,
+   "7s": 4.01,
+   "11s": 2.11,
+   "15.9s": 1.35
+  },
+  "finite": true
+ },
+ "drums-five-raw": {
+  "says": "the drum loop on the Five flakes dish, knobs at their defaults; Appetite 0, raw levels",
+  "source": "Projects/Quantum Synthesizer/proofs/drum.wav",
   "peak_dbfs": -4.8,
   "rms_dbfs": -22.8,
   "last_second_rms_dbfs": -23.6,
@@ -12,6 +44,13 @@
    "1900 Hz": 0.19,
    "4700 Hz": 0.1
   },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "300 Hz",
+   "750 Hz",
+   "1900 Hz",
+   "4700 Hz"
+  ],
   "tubes_at": {
    "3s": 138,
    "7s": 30,
@@ -29,6 +68,40 @@
  "voice-five": {
   "says": "a speaking voice on the Five flakes dish: speech feeds the middle flakes in bursts",
   "source": "Shop/Maker/coordination-demos/2026-05-30-narrated-beats/narration.wav",
+  "peak_dbfs": -3.8,
+  "rms_dbfs": -20.2,
+  "last_second_rms_dbfs": -17.5,
+  "band_food_share": {
+   "120 Hz": 0.19,
+   "300 Hz": 0.26,
+   "750 Hz": 0.24,
+   "1900 Hz": 0.19,
+   "4700 Hz": 0.13
+  },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "300 Hz",
+   "750 Hz",
+   "1900 Hz",
+   "4700 Hz"
+  ],
+  "tubes_at": {
+   "3s": 138,
+   "7s": 32,
+   "11s": 25,
+   "15.9s": 20
+  },
+  "road_used_at": {
+   "3s": 14.93,
+   "7s": 3.35,
+   "11s": 2.58,
+   "15.9s": 2.03
+  },
+  "finite": true
+ },
+ "voice-five-raw": {
+  "says": "a speaking voice on the Five flakes dish: speech feeds the middle flakes in bursts; Appetite 0, raw levels",
+  "source": "Shop/Maker/coordination-demos/2026-05-30-narrated-beats/narration.wav",
   "peak_dbfs": -4.8,
   "rms_dbfs": -21.3,
   "last_second_rms_dbfs": -18.7,
@@ -39,6 +112,12 @@
    "1900 Hz": 0.15,
    "4700 Hz": 0.08
   },
+  "flakes_on_roads_at_end": [
+   "300 Hz",
+   "750 Hz",
+   "1900 Hz",
+   "4700 Hz"
+  ],
   "tubes_at": {
    "3s": 138,
    "7s": 26,
@@ -57,6 +136,40 @@
   "says": "the piano on the Ring dish with Regen high, so the roads ring",
   "source": "Projects/Inharmonic Wavetable Synthesis/trajectory-library/01-real-piano-two-walls.wav",
   "peak_dbfs": -1.7,
+  "rms_dbfs": -8.9,
+  "last_second_rms_dbfs": -7.9,
+  "band_food_share": {
+   "120 Hz": 0.24,
+   "300 Hz": 0.25,
+   "750 Hz": 0.24,
+   "1900 Hz": 0.17,
+   "4700 Hz": 0.1
+  },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "300 Hz",
+   "750 Hz",
+   "1900 Hz",
+   "4700 Hz"
+  ],
+  "tubes_at": {
+   "3s": 141,
+   "7s": 23,
+   "11s": 15,
+   "15.9s": 17
+  },
+  "road_used_at": {
+   "3s": 14.98,
+   "7s": 2.31,
+   "11s": 1.49,
+   "15.9s": 1.89
+  },
+  "finite": true
+ },
+ "piano-ring-raw": {
+  "says": "the piano on the Ring dish with Regen high, so the roads ring; Appetite 0, raw levels",
+  "source": "Projects/Inharmonic Wavetable Synthesis/trajectory-library/01-real-piano-two-walls.wav",
+  "peak_dbfs": -1.7,
   "rms_dbfs": -8.4,
   "last_second_rms_dbfs": -8.2,
   "band_food_share": {
@@ -66,6 +179,11 @@
    "1900 Hz": 0.12,
    "4700 Hz": 0.04
   },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "300 Hz",
+   "750 Hz"
+  ],
   "tubes_at": {
    "3s": 141,
    "7s": 18,
@@ -83,6 +201,39 @@
  "drums-scatter-starving": {
   "says": "the drums on the Scatter dish, Clock 2x, Feed sinking from eating to starving after 6 s",
   "source": "Projects/Quantum Synthesizer/proofs/drum.wav",
+  "peak_dbfs": -6.2,
+  "rms_dbfs": -23.5,
+  "last_second_rms_dbfs": -23.1,
+  "band_food_share": {
+   "120 Hz": 0.17,
+   "300 Hz": 0.21,
+   "750 Hz": 0.22,
+   "1900 Hz": 0.22,
+   "4700 Hz": 0.19
+  },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "300 Hz",
+   "750 Hz",
+   "1900 Hz"
+  ],
+  "tubes_at": {
+   "3s": 127,
+   "7s": 13,
+   "11s": 15,
+   "15.9s": 14
+  },
+  "road_used_at": {
+   "3s": 13.61,
+   "7s": 1.35,
+   "11s": 1.69,
+   "15.9s": 1.35
+  },
+  "finite": true
+ },
+ "drums-scatter-starving-raw": {
+  "says": "the drums on the Scatter dish, Clock 2x, Feed sinking from eating to starving after 6 s; Appetite 0, raw levels",
+  "source": "Projects/Quantum Synthesizer/proofs/drum.wav",
   "peak_dbfs": -7.1,
   "rms_dbfs": -24.5,
   "last_second_rms_dbfs": -26.5,
@@ -93,6 +244,11 @@
    "1900 Hz": 0.16,
    "4700 Hz": 0.08
   },
+  "flakes_on_roads_at_end": [
+   "120 Hz",
+   "1900 Hz",
+   "4700 Hz"
+  ],
   "tubes_at": {
    "3s": 127,
    "7s": 12,

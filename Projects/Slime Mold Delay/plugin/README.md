@@ -23,6 +23,7 @@ The law is the flow dish's 'compete' law (`../slime-mold-flow-dish.html`, cycle 
 | **Flow speed** (hero) | how fast the cytoplasm streams, in dishes a second. Faster means shorter echoes, higher-pitched combs. |
 | **Clock** | how fast the dish thinks, 0 (frozen topology) to 4×. |
 | **Budget** | how much total road the dish can afford. |
+| **Appetite** | how each flake judges its food. At 0 it eats the raw level of its band, so real music (which is mostly middle) leaves the 4.7 kHz flake hungry. At 1 each band is held against its own last four seconds, so every flake eats as much as the average. Default 0.6. |
 | **Dish** | Five flakes, Ring, or Scatter (flakes placed by the dish's own random draw). |
 | **Cover again** | lays a fresh mesh over the carved roads, and the carving starts over. |
 | **Regen** | how much sound recirculates through the network. |
@@ -45,7 +46,7 @@ over the 138-tube mesh and 5.5 ms over carved roads (the straight-stick picture 
 The plugin streams 38 probes: five band levels, three tips, tube count and road used,
 and four tube slots per group, cycling through all 288 slots about four times a second.
 
-## Checks (`./plugin.sh all`, 2026-11-07)
+## Checks (`./plugin.sh all`, 2026-11-07; build, verify, install and hostcheck again 2026-11-29 with Appetite)
 
 - verify: four paths (moves, starve, ring, scatter), engine = sketch to under 1e-7 of peak
   sample for sample; plugin loudness within 0.31 dB of the sketch every quarter second.
@@ -61,7 +62,8 @@ through the plugin's own processor, picture and sound together.
 loop, a speaking voice, a piano) through the plugin's own processor: `bank/<name>.wav`,
 `bank/roads.png` (the roads each one grew, at 3, 7, 11 and 16 seconds, read back from the
 probes) and `bank/report.json`. This is the offline renderer now; `../headless/` holds the
-older ones, which run the law from before cycle 11.
+older ones, which run the law from before cycle 11. Since 2026-11-29 the bank renders each dish twice,
+with Appetite at its default and at 0 (`-raw`), and the report names the flakes a tube touches at the end.
 
 ## Gotchas
 

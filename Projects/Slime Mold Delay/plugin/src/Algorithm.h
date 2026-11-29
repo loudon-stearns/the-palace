@@ -27,7 +27,7 @@ namespace algo
     using tpl::Taper;
 
     // ── 1. Parameters. ────────────────────────────────────────────────────────
-    enum Param { Feed, Flow, Clock, Budget, Dish, Cover, Regen, Dry, Wet, kNumParams };
+    enum Param { Feed, Flow, Clock, Budget, Dish, Cover, Regen, Dry, Wet, Appetite, kNumParams };
 
     inline constexpr ParamSpec kParams[kNumParams] = {
         //  id        name            unit      min   max   default taper          smooth choices                         auto  group    hero
@@ -40,6 +40,7 @@ namespace algo
         { "regen",  "Regen",        "",       0.3,  1.5,  1.0,    Taper::Linear, 0.0,   "",                             true, "Echo" },
         { "dry",    "Dry",          "",       0.0,  1.0,  0.3,    Taper::Linear, 20.0,  "",                             true, "Mix" },
         { "wet",    "Wet",          "",       0.0,  1.5,  1.0,    Taper::Linear, 20.0,  "",                             true, "Mix" },
+        { "appetite", "Appetite",   "",       0.0,  1.0,  0.6,    Taper::Linear, 0.0,   "",                             true, "Mold" },
     };
 
     // ── 2. Audio in and out, and probes. ──────────────────────────────────────
@@ -84,6 +85,10 @@ namespace algo
     inline constexpr int GROUP = 4;
     inline constexpr int NGROUPS = TMAX / GROUP;
     inline constexpr double WET_GAIN = 3.0;
+    // Appetite: each flake is judged against its own diet. A slow mean of each band's level
+    // (DIET_S seconds) is held, and at Appetite 1 every band is scaled so its mean meets the
+    // mean of all five; at 0 the flakes eat the raw levels. The boost is capped at DIET_CAP.
+    inline constexpr double DIET_S = 4.0, DIET_CAP = 8.0;
 
     enum Kind { SINK = 0, FOOD = 1, BRANCH = 2 };
     enum TState { FREE = 0, LIVE = 1, FADING = 2 };
@@ -661,7 +666,8 @@ namespace algo
         int64_t now = 0;
         double ic1[NBANDS] {}, ic2[NBANDS] {}, bandv[NBANDS] {}, e[NBANDS] {};
         double tickAcc = 0, clockAcc = 0, vs = 0.9, coverWas = 0;
-        double nin[NMAX] {}, inj[NMAX] {}, levels[NBANDS] {};
+        double nin[NMAX] {}, inj[NMAX] {}, levels[NBANDS] {}, diet[NBANDS] {};
+        double cd = 0;
 
         // the lines, rebuilt at every tick in slot order
         int nlines = 0;
@@ -691,12 +697,13 @@ namespace algo
             ae = 1.0 - std::exp (-1.0 / (0.023 * sr));
             cg = 1.0 - std::exp (-1.0 / (sr / TICK_HZ));
             cv = 1.0 - std::exp (-1.0 / (0.6 * sr));
+            cd = 1.0 - std::exp (-1.0 / (DIET_S * TICK_HZ));
         }
 
         void reset (const double* v)
         {
             now = 0;
-            for (int k = 0; k < NBANDS; ++k) { ic1[k] = 0; ic2[k] = 0; bandv[k] = 0; e[k] = 0; }
+            for (int k = 0; k < NBANDS; ++k) { ic1[k] = 0; ic2[k] = 0; bandv[k] = 0; e[k] = 0; diet[k] = 0; }
             tickAcc = 0.0; clockAcc = 0.0;
             vs = v[Flow];
             coverWas = v[Cover];
@@ -722,6 +729,7 @@ namespace algo
             coverWas = v[Cover];
             clockAcc += v[Clock];
             for (int k = 0; k < NBANDS; ++k) levels[k] = std::sqrt (e[k]);
+            appetite (v[Appetite]);
             d.nowBorn = now;
             while (clockAcc >= 1.0)
             {
@@ -729,6 +737,17 @@ namespace algo
                 clockAcc -= 1.0;
             }
             sync (v);
+        }
+
+        // each flake judged against its own diet (DIET_S above)
+        void appetite (double a)
+        {
+            double mean = 0.0;
+            for (int k = 0; k < NBANDS; ++k) { diet[k] += cd * (levels[k] - diet[k]); mean += diet[k]; }
+            mean /= NBANDS;
+            const double eps = 0.02 * mean + 1e-4;
+            for (int k = 0; k < NBANDS; ++k)
+                levels[k] *= std::pow (std::min (DIET_CAP, (mean + eps) / (diet[k] + eps)), a);
         }
 
         // sound leaves a junction split the way the flow splits there

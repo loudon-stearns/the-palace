@@ -31,7 +31,7 @@ HARNESS = PLUG / "build/SlimeMoldDelayHarness_artefacts/Release/SlimeMoldDelayHa
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT = PLUG / "bank"
 MOMENTS = [3.0, 7.0, 11.0, 15.9]
-DEFAULTS = dict(feed=1.0, flow=0.9, clock=1.0, budget=2.4, dish=0, cover=0, regen=1.0, dry=0.3, wet=1.0)
+DEFAULTS = dict(feed=1.0, flow=0.9, clock=1.0, budget=2.4, dish=0, cover=0, regen=1.0, dry=0.3, wet=1.0, appetite=0.6)
 
 SOURCES = dict(
     drums="Projects/Quantum Synthesizer/proofs/drum.wav",
@@ -50,6 +50,10 @@ BANK = [
          "feed": lambda t: 1.0 - 0.8 * np.clip((t - 6.0) / 6.0, 0, 1)},
          says="the drums on the Scatter dish, Clock 2x, Feed sinking from eating to starving after 6 s"),
 ]
+# Appetite (2026-11-29): every dish once more with the flakes eating raw levels, so the bank
+# shows what judging each flake against its own diet changes.
+BANK = [b for e in BANK for b in (e, dict(e, name=e["name"] + "-raw", values=dict(e["values"], appetite=0.0),
+                                          says=e["says"] + "; Appetite 0, raw levels"))]
 
 
 def load(rel, steps):
@@ -102,6 +106,12 @@ def roads(probes, sec):
                 tubes.append((P[f"g{j}ax"][i], P[f"g{j}ay"][i], P[f"g{j}bx"][i], P[f"g{j}by"][i], d, abs(P[f"g{j}q"][i])))
     lv = [float(P[f"lv{k}"][max(0, end - 2048):end].mean()) for k in range(sketch.NBANDS)]
     return tubes, lv, int(P["tubes"][end - 1]), float(P["used"][end - 1])
+
+
+def on_roads(tubes, food):
+    """The flakes a live tube touches at a moment, by band."""
+    return [f"{int(sketch.BAND_HZ[b])} Hz" for fx, fy, b in food
+            if any(min(abs(ax - fx) + abs(ay - fy), abs(bx - fx) + abs(by - fy)) < 1e-6 for ax, ay, bx, by, _, _ in tubes)]
 
 
 def flakes(layout):
@@ -182,6 +192,7 @@ def main():
             peak_dbfs=db(np.abs(out).max()), rms_dbfs=db(np.sqrt((out ** 2).mean())),
             last_second_rms_dbfs=db(np.sqrt((tail ** 2).mean())),
             band_food_share={f"{int(h)} Hz": round(v / (sum(lvmean) + 1e-12), 2) for h, v in zip(sketch.BAND_HZ, lvmean)},
+            flakes_on_roads_at_end=on_roads(shots[-1][0], food),
             tubes_at={f"{s:g}s": sh[2] for s, sh in zip(MOMENTS, shots)},
             road_used_at={f"{s:g}s": round(sh[3], 2) for s, sh in zip(MOMENTS, shots)},
             finite=bool(np.isfinite(out).all()))

@@ -15,34 +15,32 @@ forward_vector: "I am Slime Mold Delay's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T18:08:35.108Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T18:16:25.795Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 15 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-10-14 (47 days ago) · 5 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 16 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-10-14 (47 days ago) · 6 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The plugin's petri dish now looks alive. Veins wander and breathe, swellings carry the sound, pools form where roads meet, and tips reach out with fingers. (`slime-mold-delay-steward-027`)
-- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
+- **Last shipped:** 2026-11-29 (today) — The plugin has a new knob, Appetite: each flake is judged against its own diet, so the high flakes get fed by real music. (`slime-mold-delay-steward-029`)
+- **Last commit touching this project:** 2026-11-29 `91c205c8` — steward(Slime Mold Delay): cycle 15 — SPINNING UP. HOME: [Slime Mold Delay](?deck=STATE&entry=Projects/Slime …
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 15 · taught item 6
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 16 · taught item 7
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 15 — 2026-11-29 — [[Slime Mold Delay — tuning]]
+- **Latest lesson:** item 7, from cycle 16 — 2026-11-29 — [[Slime Mold Delay — tuning]]
 
 ### Where this stands
 
-Slime Mold Delay is a delay whose routing grows instead of being designed. A simulated slime mold connects five food spots, one for each band of your sound, to a listener. Each tube it grows is a delay line: its length sets the echo time and its thickness sets how much sound it carries. Since 7 November it has been a VST3 and AU, installed on this Mac, with a petri dish on its screen. On 10 November you adopted the plan where the plugin replaces the Max instrument, and you added: "lets make the graphics more visceral and organic moving forward." Until now the tubes were drawn as straight yellow sticks. This cycle redrew the dish as a living body. The sound and the probes the plugin sends ar…
+Slime Mold Delay is a delay whose routing grows instead of being designed. A simulated slime mold connects five food spots, one per band of your sound (120 Hz up to 4.7 kHz), to a listener. Each tube it grows is a delay line. Since 7 November it has been a VST3 and AU on this Mac, and last cycle its petri dish was redrawn as a living body. The plugin has one known weakness: real recordings are mostly middle frequencies, so the 4.7 kHz flake got under a tenth of the food and seldom got a road, and the highs of your sound never reached the echoes. This cycle added a knob for that, Appetite. With Appetite up, each flake is compared with its own last four seconds, so the quiet edge bands get as…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 8:** I haven't heard it, and nobody has played the plugin in Live yet. _(in 7 notes, the latest cycle 15)_
-- **rough since cycle 8:** Also: the voice and piano recordings are shorter than 16 s and loop, the piano render runs hot, and I can't tell whether the starving dish dropping its best-fed road is musical or a quirk of the law. _(in 2 notes, the latest cycle 14)_
-- **rough since cycle 9:** The browser run proves it plays (peak −6.6 dBFS, no errors, a true 30 steps a second), not that the forks sound good. _(in 2 notes, the latest cycle 10)_
-- **rough since cycle 9:** Unheard and unmeasured. _(in 2 notes, the latest cycle 10)_
+- **rough since cycle 8:** I haven't heard it, and nobody has played the plugin in Live yet. _(in 8 notes, the latest cycle 16)_
+- **rough since cycle 8:** The recordings are still shorter than 16 s and loop. _(in 3 notes, the latest cycle 16)_
 - **rough since cycle 10:** The Python renderer still runs the older law, so offline renders and the live page disagree. _(in 3 notes, the latest cycle 13)_
 - **rough since cycle 13:** I also haven't seen the new picture in the real editor; _(in 2 notes, the latest cycle 15)_
 
@@ -62,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 16 · taught item 7
 - 2026-11-29 — cycle 15 · taught item 6
 - 2026-11-07 — cycle 14 · taught item 4, proposed item 5 for canon
 - 2026-11-07 — cycle 13 · taught item 2, proposed item 3 for canon
@@ -103,6 +102,58 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="slime-mold-delay-steward-029" -->
+### 2026-11-29 — cycle 16 — The plugin has a new knob, Appetite: each flake is judged against its own diet, so the high flakes get fed by real music.
+> shipped · checks pass, installed · steward leans keep Appetite at 0.6
+
+Appetite runs from 0 to 1 and defaults to 0.6. For each band the plugin keeps a slow average of its level over about four seconds. At Appetite 1, each band is scaled until its average meets the average of all five. At 0 the flakes eat raw levels, as before. The boost is capped at 8×, so a band that is truly silent doesn't turn its noise into food. It is written twice, in the numpy sketch and in the plugin, and the four sample-exact checks still pass (engine equals sketch to under 5e-8 of peak). The host check sees the knob in the installed VST3.
+
+The bank now renders each recording twice, with Appetite at 0.6 and at 0 ('-raw'), and [the contact sheet](Projects/Slime Mold Delay/plugin/bank/roads.png) shows them in pairs. The share of food going to the 4.7 kHz flake roughly doubles: drums 0.10 → 0.21, voice 0.08 → 0.13, piano 0.04 → 0.10, starving drums 0.08 → 0.19. The roads follow on two of the four. The piano on the Ring dish ends with a thick road to 4.7 kHz, where raw it reached only the three low flakes. The voice keeps roads to 1.9 and 4.7 kHz. The drums go the other way. On the Five flakes dish with Appetite, the 4.7 kHz flake swells at 11 s, but by 16 s the dish has carved down to 10 tubes and three low roads. Raw, it kept 21 tubes and reached 1.9 kHz. Feeding five flakes evenly makes them compete for the same road budget, and sometimes all of them lose. The starving Scatter dish is a toss-up: different flakes, about the same count.
+
+The pairs to compare by ear: [piano with Appetite](Projects/Slime Mold Delay/plugin/bank/piano-ring.wav) and [raw](Projects/Slime Mold Delay/plugin/bank/piano-ring-raw.wav), [voice](Projects/Slime Mold Delay/plugin/bank/voice-five.wav) and [raw](Projects/Slime Mold Delay/plugin/bank/voice-five-raw.wav), [drums](Projects/Slime Mold Delay/plugin/bank/drums-five.wav) and [raw](Projects/Slime Mold Delay/plugin/bank/drums-five-raw.wav), [starving drums](Projects/Slime Mold Delay/plugin/bank/drums-scatter-starving.wav) and [raw](Projects/Slime Mold Delay/plugin/bank/drums-scatter-starving-raw.wav). Other options I passed over: always-on equalizing with no knob, which takes away the raw dish; and retuning the flake bands lower, which changes which parts of the sound are food at all. A knob keeps both dishes playable. If you'd rather the default stay as it was, setting Appetite to 0 gives you the old plugin exactly.
+
+**Artifacts:**
+- [the roads each recording grew at 3, 7, 11 and 16 s, each with Appetite and raw](Projects/Slime Mold Delay/plugin/bank/roads.png)
+- [piano, Ring dish, Appetite 0.6](Projects/Slime Mold Delay/plugin/bank/piano-ring.wav)
+- [piano, Ring dish, Appetite 0](Projects/Slime Mold Delay/plugin/bank/piano-ring-raw.wav)
+- [voice, Five flakes, Appetite 0.6](Projects/Slime Mold Delay/plugin/bank/voice-five.wav)
+- [voice, Five flakes, Appetite 0](Projects/Slime Mold Delay/plugin/bank/voice-five-raw.wav)
+- [drums, Five flakes, Appetite 0.6](Projects/Slime Mold Delay/plugin/bank/drums-five.wav)
+- [drums, Five flakes, Appetite 0](Projects/Slime Mold Delay/plugin/bank/drums-five-raw.wav)
+- [drums, Scatter, Feed sinking to starving, Appetite 0.6](Projects/Slime Mold Delay/plugin/bank/drums-scatter-starving.wav)
+- [drums, Scatter, starving, Appetite 0](Projects/Slime Mold Delay/plugin/bank/drums-scatter-starving-raw.wav)
+- [levels, food shares, tubes and flakes touched, per render](Projects/Slime Mold Delay/plugin/bank/report.json)
+- [the contact sheet as vector](Projects/Slime Mold Delay/plugin/bank/roads.svg)
+- [the plugin: the Appetite parameter and the diet it keeps](Projects/Slime Mold Delay/plugin/src/Algorithm.h)
+- [the numpy sketch, with the same Appetite, line for line](Projects/Slime Mold Delay/plugin/reference/sketch.py)
+- [the bank now renders every dish twice, with Appetite and raw](Projects/Slime Mold Delay/plugin/bank.py)
+- [the verify run: four paths, engine = sketch, all gates passed](Projects/Slime Mold Delay/plugin/out/report.json)
+- [the verify log](Projects/Slime Mold Delay/plugin/verify.full.out)
+- [host check of the installed VST3, Appetite listed](Projects/Slime Mold Delay/plugin/hostcheck.out)
+
+_Appetite 0.6 vs 0 — the 4.7 kHz flake's share of the food, and tubes left at 16 s_
+| dish | 4.7 kHz food, raw → Appetite | tubes at 16 s, raw → Appetite | edge road at the end? |
+| --- | --- | --- | --- |
+| piano · Ring | 0.04 → 0.10 | 13 → 17 | raw no · Appetite yes, thick |
+| voice · Five flakes | 0.08 → 0.13 | 15 → 20 | both, thicker with Appetite |
+| drums · Five flakes | 0.10 → 0.21 | 21 → 10 | raw reaches 1.9 kHz · Appetite carves to three low roads |
+| drums · Scatter, starving | 0.08 → 0.19 | 9 → 14 | different flakes, about even |
+
+_Changed in the workshop:_ README — Appetite added to the knob table; the bank's raw-vs-Appetite pairs and the 2026-11-29 checks noted
+
+_Left rough:_ I haven't heard it, and nobody has played the plugin in Live yet. pluginval wasn't re-run after the new parameter, only build, verify, install and the host check. The recordings are still shorter than 16 s and loop. 'Flake touched' in the report counts any tube touching it, stubs too, so trust the picture over that column.
+
+_Next moves named:_ Find out why even feeding thins the drum dish: try giving the road budget a share per sounding flake, so evenly fed flakes don't starve one another · Re-run pluginval at strictness 5 with Appetite in, and make the report count only roads that actually reach the listener
+<sub>`slime-mold-delay-steward-029` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-5240eb935c" -->
+### 2026-11-29 — cycle 16
+
+taught item 7
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="slime-mold-delay-steward-027" -->
 ### 2026-11-29 — cycle 15 — The plugin's petri dish now looks alive. Veins wander and breathe, swellings carry the sound, pools form where roads meet, and tips reach out with fingers.
 > shipped · plugin rebuilt and reinstalled, all checks pass · steward leans you open it in Live

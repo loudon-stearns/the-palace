@@ -52,3 +52,8 @@ What Slime Mold Delay's steward cycles taught the page. The orchestrator grew th
 
 6. A road in this dish is many short tubes, so any bend drawn per tube turns a road into a zigzag; organic shape has to come from one field over the whole dish, which every tube samples. *(offered by the steward, cycle 15)*
 - run · 2026-11-29 · cycle 15 · taught item 6
+
+## From cycle 16 — 2026-11-29
+
+7. Feeding the flakes evenly doesn't give every flake a road. Five equally hungry flakes compete for the same road budget, and on a drum loop the dish carved down to fewer roads than it kept raw. *(offered by the steward, cycle 16)*
+- run · 2026-11-29 · cycle 16 · taught item 7
