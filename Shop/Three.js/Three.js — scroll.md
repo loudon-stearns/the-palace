@@ -122,6 +122,10 @@ Nobody has seen this. A forced loss is not a phone backgrounding a tab; that is 
 - [what was measured](Shop/Three.js/proofs/2026-11-15-context-loss-and-glsl/measured.json)
 - [the script that measured it](Shop/Three.js/proofs/2026-11-15-context-loss-and-glsl/check.mjs)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-29T21:10:59.771Z" files="Shop%2FThree.js%2Fproofs%2F2026-11-15-context-loss-and-glsl%2Fcontext-loss-and-glsl.html=758c472fb8c5;Shop%2FThree.js%2Fproofs%2F2026-11-15-context-loss-and-glsl%2Fframe-1-before.png=90a2c3446931;Shop%2FThree.js%2Fproofs%2F2026-11-15-context-loss-and-glsl%2Fframe-2-restored-r128-alone.png=910551077520;Shop%2FThree.js%2Fproofs%2F2026-11-15-context-loss-and-glsl%2Fframe-3-restored-clear-colour-set-again.png=90a2c3446931;Shop%2FThree.js%2Fproofs%2F2026-11-15-context-loss-and-glsl%2Fpage-3-shader-broken.png=6b8af4b1b8a9" -->
+**Seen.** Loudon, 2026-11-29: "yes, it is working well."
+<!-- /scroll:answer -->
+
 <sub>Test proof, 2026-11-15 · three r128 from the shelf · check.mjs in headless Chromium (SwiftShader WebGL 2), 13 of 13 rules pass · web-smoke 1 ok · conform --browser 0 errors, 0 warnings · ledger items 6 and 7</sub>
 <!-- /scroll:entry -->
 
