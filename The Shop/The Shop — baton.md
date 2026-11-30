@@ -343,3 +343,15 @@ Meant to be complete. Strike a line when it lands, with the commit.
 47. This baton: claimed, long, and now mostly a log. When the goal's first loop is judged done, close with `close-handoff.mjs --partial --remainder`, carrying this list.
 48. The goal itself: the Shop gets used and gets better by use. Tonight is what that looks like when it works.
 
+## At the close, 2026-11-29 late
+
+Loudon: "lets just record our progress and close well". Changes to the open-work list above since it was revisited, so the list plus this is current:
+
+- **Line 1.** Figure Rig's scroll: he answered six sections himself and his three conversation verdicts were written on. Waiting for his eye now: the first reach redraw on three depths (`test-2026-11-29-redraw-on-fitted-depth`) and saying who the figure is (`test-2026-11-29-who-the-figure-is`). Lines 2 and 3 (D3's graph, Matplotlib's arrows) still wait.
+- **Line 4.** His answer: "it is good. in the future we need to be more specific with basic human details: age, sex, build, race, etc..." Acted on (`dfdf4982`): the rig writes the body's dials as words (`figure.json`) and the redraw's prompt leads with them. The male body's chest came out male and the old body old, on one seed. Clothing is still unsaid and is the next thing to say.
+- **Line 16.** Half done by the above: sex and age are said; clothing is not.
+- **Line 46.** Three of the merged worktrees went when their sessions were archived. All twelve sessions this one started are finished, merged and archived.
+- **New.** Faint grid lines on one words-first redraw, cause unknown. The bands that turn a dial into "young adult" or "heavy-set" are the script's own reading, unchecked. Figure Rig's ledger owes a review on item 14.
+
+**Figure Rig in one paragraph, for whoever picks this up.** `Shop/Figure Rig/proofs/2026-11-14-card-check/` holds the scripts the card's Run line names: `pose_rig_mpfb_v3.py` (body, plates, camera fitted to the figure, depth fitted to what the camera sees, fine line on hands and toes, `figure.json`), `mocap_pose.py` (a frame of recorded movement onto the body, planted feet, a seat, `--scan`), `redraw_test.py` (the D2 redraw, prompt leading with who the figure is). Recorded clips live in gitignored `_tools/mocap/cmu/`; `proofs/2026-11-29-real-poses/manifest.json` fetches them. Each of the day's steps is a section on the scroll with its sheet, and items 3 to 14 on the ledger say what each taught, traps included.
+
