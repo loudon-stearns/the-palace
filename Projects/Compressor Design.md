@@ -45,9 +45,9 @@ A compressor taken apart to its fundamentals and built back up one block at a ti
 
 ## The page and the lessons
 
-Each section from The curve down is one fundamental, in the order the sequence teaches them. A section says the thing in plain words and numbers, names the setting that returns you to the section before, and ends on a claim. Its lesson sits beside it and walks up to a test of that claim, one that can come out against the page ([[Progressive Staging]]). When it does, the page changes: the knee section once said a soft knee's harmonics stop, and its lesson measured that they don't.
+Each section from The curve down is one fundamental, in the order the sequence teaches them. A section says the thing in plain words and numbers, names the setting that returns you to the section before, and ends on a claim. A section's lesson sits beside it and walks up to a test of that claim, one that can come out against the page ([[Progressive Staging]]). When it does, the page changes: the knee section once said a soft knee's harmonics stop, and its lesson measured that they don't.
 
-Each lesson is a whole compressor you can play, and nothing made for one is thrown away in the next. Each shows the gain moving, because the gain is the compressor. Which lessons exist, and which is being made now, is on the scroll.
+Most sections have no lesson yet. Each one is meant to be a compressor you can play, built on the one before with nothing thrown away, and to show the gain moving, because the gain is the compressor. What has been made so far is on the scroll.
 
 ## The designs
 
@@ -68,7 +68,7 @@ In words: the signal is measured, the measurement is put in decibels, a curve tu
 | Lookahead limiter | Infinite ratio, the audio delayed so the gain arrives first, peaks measured between the samples. | Lookahead and the limiter |
 | Multiband | Crossover filters, one compressor per band, summed. | The family |
 
-[[Blood Compressor]] is the first of these whole, in one body: a sidechain high-pass, a linked RMS detector, a soft knee, 5 ms of delay, ballistics in dB, makeup. This page is the same line taken apart.
+[[Blood Compressor]] is the first of these whole, in one body: a sidechain high-pass, a linked RMS detector, a soft knee, ballistics in dB, makeup, and a 5 ms delay that sits on the gain and not the audio, so it reacts late where a lookahead reacts early. This page is the same line taken apart.
 
 ## The curve
 
@@ -79,10 +79,10 @@ The rule is a curve from level in to level out, with levels in decibels.
 ```
 out  = in                     in ≤ T
 out  = T + (in − T) / R       in > T
-gain = out − in               in dB, never above 0
+gain = out − in               in dB; never above 0 while R ≥ 1
 ```
 
-Below the threshold T the output is the input. Above it, every R dB in gives one more dB out. The gain is what's left when you take the input from the output. Ratio is the slope of the curve above the threshold, 1/R.
+Below the threshold T the output is the input. Above it, every R dB in gives one more dB out. The gain is what's left when you take the input from the output. The ratio sets the slope of the curve above the threshold: 1/R.
 
 Here nothing remembers. The level is the size of each sample, so the curve bends the waveform itself and the compressor is a distortion, a clipper when the ratio is high. That is a complete instrument, and it is the reason every later section exists.
 
@@ -107,7 +107,7 @@ The edges of the formula are where it teaches most:
 - R = 0 divides by zero. It catches anyone who took a ratio for a safe number.
 - R below 1 turns the gain positive above the threshold: upward expansion. The expander most studios mean works below the threshold; it is this curve mirrored, and it arrives in The family.
 
-*Back a section:* W = 0. *The claim:* a wider knee makes the harmonics fall faster and never makes them stop.
+*Back a section:* W = 0. *The claim:* a knee makes the harmonics fall faster than a corner does, and no width makes them stop.
 
 ## The detector
 
@@ -139,11 +139,11 @@ Each new value is mostly the last one plus a little of what just came in, and ho
 
 Where the smoother sits is a design choice you can hear. It can smooth the level before the curve, or the gain after it. Smoothing the gain in decibels, after the curve, is the reference arrangement (Giannoulis, Massberg and Reiss, 2012). Smoothing the level first is the older layout: the level has to climb to the threshold before anything happens, so the attack seems to lag. Two more variations are common, a hold time before release begins and a release that lengthens the longer the compression has lasted.
 
-*Back a section:* both times at zero leave the detector alone. *The claim:* the same attack and release times make a different envelope depending on where the smoother sits.
+*Back a section:* with α at 0 for both, the smoother passes the detector straight through. *The claim:* the same attack and release times make a different envelope depending on where the smoother sits.
 
 ## Makeup and mix
 
-Compression only turns down. Makeup gain turns the whole result back up by a fixed amount, so what was loud ends up where it started and what was quiet ends up louder. Auto makeup takes the amount from the curve: the gain that brings a 0 dB input back out at 0 dB, which for a hard knee is −T × (1 − 1/R). At a −18 dB threshold and 4:1 that is 13.5 dB.
+Compression only turns down. Makeup gain turns the whole result back up by a fixed amount, so what was loud ends up where it started and what was quiet ends up louder. Auto makeup takes the amount from the curve: the gain that brings a 0 dB input back out at 0 dB, which for a hard knee is −T × (1 − 1/R). At a −18 dB threshold and 4:1 that is 13.5 dB. Makeup also tilts every comparison, because turned up, the compressed version is simply louder.
 
 Mix blends the compressed signal with the dry one: parallel compression. The dry path keeps the peaks and the wet one lifts what is under them. If the wet path is late, as it is after lookahead, the dry path has to be delayed to match or the two will comb.
 
@@ -159,9 +159,9 @@ The detector does not have to hear what the audio path carries. A filter in the 
 
 A compressor can only react to a peak that has already arrived, so a fast transient slips through while the gain is still on its way down. Lookahead delays the audio by L samples and leaves the sidechain alone, so the gain is already down when the peak gets there. The price is L samples of latency, which the host has to be told about.
 
-A limiter is this taken to its end: the ratio at infinity, and a gain that has finished falling inside the lookahead time. One more step makes a ceiling you can trust. The waveform between two samples can rise above both of them, so a true-peak limiter measures an oversampled copy of the signal; ITU-R BS.1770's true-peak meter oversamples four times at 48 kHz.
+A limiter is this taken to its end: the ratio at infinity, and a gain that has finished falling inside the lookahead time. The one-pole smoother of The ballistics never quite finishes, so a limiter that must hold its ceiling uses one that does: the lowest gain wanted in the lookahead window, held, then averaged over it. One more step makes a ceiling you can trust. The waveform between two samples can rise above both of them, so a true-peak limiter measures an oversampled copy of the signal; ITU-R BS.1770's true-peak meter oversamples four times at 48 kHz.
 
-*Back a section:* lookahead at zero. *The claim:* without lookahead a limiter overshoots its ceiling on a fast transient; with it the overshoot is gone, and the cost is exactly L samples of delay.
+*Back a section:* lookahead at zero. *The claim:* without lookahead a limiter overshoots its ceiling on a fast transient; with it, and a gain that settles inside L, the sample peaks stay under the ceiling, and the cost is exactly L samples of delay.
 
 ## Feedback
 
@@ -179,7 +179,7 @@ The gain is a signal too, and multiplying by it is modulation. Three costs follo
 - **Aliasing.** A fast change of gain is wide in frequency. Whatever it makes above half the sample rate folds back down as tones that belong to nothing in the music. Running the gain stage oversampled moves the fold out of the way.
 - **Latency.** Lookahead and oversampling filters both delay the signal, and the delay has to be reported and matched on any parallel path.
 
-*Back a section:* oversampling at 1×. *The claim:* a 50 Hz tone through a 1 ms release comes out with harmonics that a 100 ms release does not put there.
+*Back a section:* oversampling at 1×. *The claim:* a 50 Hz tone through a 1 ms release comes out with harmonics far louder than a 100 ms release leaves.
 
 ## The family
 
@@ -194,7 +194,7 @@ The same blocks, aimed differently, make every standard dynamics device.
 - **Dynamic EQ:** the computed gain moves one filter band and not the whole signal.
 - **The analog characters:** VCA, FET, opto and vari-mu are these blocks with a particular curve, a particular timing and usually a particular topology. What each one's settings are is not yet written here.
 
-*Back a section:* each device has a setting that is the plain compressor. *The claim:* a limiter, a gate, a de-esser and a ducker can each be made from the compressor of the earlier sections by re-aiming the curve and the sidechain; only the gate's hold is new.
+*Back a section:* each device has a setting that is the plain compressor. *The claim:* a limiter, a gate, a de-esser and a ducker can each be made from the compressor of the earlier sections by re-aiming the curve and the sidechain; only the gate's second threshold is new.
 
 ## Cross-Domain Resonance
 
