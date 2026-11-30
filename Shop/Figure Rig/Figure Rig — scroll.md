@@ -69,6 +69,10 @@ Nobody has seen these but the agent that made them.
 - [what was measured](Shop/Figure Rig/proofs/2026-11-29-real-poses/ground-measured.json)
 - [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/run-ground.sh)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T02:02:03.991Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Fground-old-against-new.png=3f53af8e31ab;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_ground_seated_new%2Fink_plate.png=c4dbcd2942d5;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_ground_seated_new%2Fdepth_plate.png=f48bf46c8ed9" -->
+**Seen.** Loudon, 2026-11-29: "looks great."
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · `--seat` adds the box; planting is the default with a recorded pose and `--no-plant` gives the old rule · both are now in the script my Run line names · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
