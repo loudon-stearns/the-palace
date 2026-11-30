@@ -95,6 +95,10 @@ Nobody has seen these but the agent that made them.
 - [how much of the frame the figure takes](Shop/Figure Rig/proofs/2026-11-29-real-poses/frame-measured.json)
 - [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/run-frame.sh)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T03:18:16.123Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Fframe-old-against-new.png=c0e86e84c8f3;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Fhand-old-against-new.png=9d4698f40e3d;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_frame_squat_new%2Fink_plate.png=c9b864a2f86f;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_frame_seated_new%2Fink_plate.png=efd8bd4c6643" -->
+**Seen.** Loudon, 2026-11-29: "right size"
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · `--fill 0.82` and the fine line are now the default in the script my Run line names; `--fill 0` and `--one-brush` give the old plate · no redraw has been made from the new plates yet · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
