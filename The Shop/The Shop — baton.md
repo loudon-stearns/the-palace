@@ -282,12 +282,12 @@ Loudon: "this was great progress, we have done much, lets do a partial closing o
 Meant to be complete. Strike a line when it lands, with the commit.
 
 **A. On a scroll, waiting for Loudon's eye**
-1. Figure Rig, seven sections of 2026-11-29. Spoken to in conversation and on the ledger, but not answered on the scroll: the fitted depth ("great! big difference."), the five arms ("4th is best, but they are all awkward"), the squat redraw (his ruling). No word yet: the first reach redraw on three depths, the six recorded poses, planted feet and the seat, the figure filling the frame with fine-line hands, the redraws from the new plates.
+1. *Updated the same night: he answered six of the seven on the scroll, and the card was reviewed on them (`506c4eac`). Still unanswered: the first reach redraw on three depths. Not understood: flags he left without words on the arm sheets and the depth sheets.* Figure Rig, seven sections of 2026-11-29. Spoken to in conversation and on the ledger, but not answered on the scroll: the fitted depth ("great! big difference."), the five arms ("4th is best, but they are all awkward"), the squat redraw (his ruling). No word yet: the first reach redraw on three depths, the six recorded poses, planted feet and the seat, the figure filling the frame with fine-line hands, the redraws from the new plates.
 2. D3.js, the Shop graph given more room (`test-2026-11-29-shop-graph-spread`).
 3. Matplotlib, the thinner dial arrows (`test-2026-11-29-thinner-arrows`).
 
 **B. Waiting on a word from Loudon**
-4. The redraw's look, new tonight: the generator drew the figures unclothed, put a female chest on a male-dialled body, and moved from spare ink toward a fuller figure drawing. Clothe it? Name the sex? Keep the fuller look?
+4. *Answered in part the same night: "it is good. in the future we need to be more specific with basic human details: age, sex, build, race, etc..." The fuller look stands; the next step is passing the body's dials to the prompt. Clothing he did not speak to.* The redraw's look, new tonight: the generator drew the figures unclothed, put a female chest on a male-dialled body, and moved from spare ink toward a fuller figure drawing. Clothe it? Name the sex? Keep the fuller look?
 5. ~~Whether his conversation verdicts may be written onto the three Figure Rig sections as answers.~~ Done 2026-11-29 on his yes: four quotations on three sections, each marked as said in conversation.
 6. The six questions from the card reviews: CAD Drafter (which label), Mermaid ("straight"), Depth Anything ("Mono large"), Web Audio Worklet (did Chrome honour the blocks; which browser heard 702), AuK (did the voice hold), Sound from Code (what "only wetter" judged).
 7. The hum-lowered Oliveros room onto Pauline Oliveros's rich face.
