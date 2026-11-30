@@ -15,13 +15,13 @@ forward_vector: "I am Compressor Design's scroll — the one page that always op
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T11:00:29-05:00 from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T13:42:41-05:00 from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
 - **Status:** active · **Stage:** growing · **Steward:** none — this project has no permanent steward yet
 - **Plan:** agreed 2026-11-30 (today) · 0 made things since
 - **Waiting on you:** nothing
 - **Last shipped:** nothing on the board yet — but the bundle holds 3 media files (see the making trail)
-- **Last commit touching this project:** 2026-11-30 `6683c1c9` — deposit(D-2026-11-30-COMPRESSOR): the re-read's two fixes to Compressor Design, and the ledger's line on the cold read
+- **Last commit touching this project:** 2026-11-30 `ee66e285` — edit(Compressor Design): the scroll's first Plan: eleven moves, one lesson per section of the entry and one that binds them; on Loudon's "Yes, write the Plan" of 2026-11-30
 
 ### Where this stands
 
@@ -56,7 +56,7 @@ _Nothing decided on the board yet._
 10. **Re-aim the blocks.** Limiter, expander, gate, de-esser, ducker, multiband, dynamic EQ, each made from the earlier lessons' compressor. The analog characters are researched here before anything is claimed about them.
 11. **Bind the sequence.** One index in this order, one check that runs every lesson's tests, and a challenge round, after the model of Dissolutions' learning sequences.
 
-**Open before the first move:** the tool. The three lessons that exist are Web Audio pages. Max work is paused on six sibling scrolls until there are Max patching standards, and this scroll doesn't say either way.
+**The tool:** Web Audio, like the three lessons that exist. Loudon chose it on 2026-11-30.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -68,6 +68,33 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-2026-11-30T13-42-41-05-00" -->
+### 2026-11-30 — Plan revised: the tool is Web Audio
+
+The Plan's foot held one question open: which tool the lessons are built in. The working session asked Loudon "Which tool should the lessons be built in — Web Audio, or Max?" and relays his whole answer: "Web Audio". The Concierge did not see the exchange. Only that paragraph changes, and the sentence that records his answer is the working session's wording. The opening and the eleven moves are word for word as they were; no lesson is started by this.
+
+_The plan before this change:_
+
+> **Where this is going.** A full set of lessons on the digital compressor: one move per section of the entry, in the entry's order and under the entry's names, so a heading on the page, a move on the scroll and a lesson on the rich face are the same thing called the same thing. Each move makes one lesson: a whole compressor you can play, walked up in steps to a test of that section's claim, with a setting that returns it to the lesson before. The checks pile up, so a change made for a later lesson that breaks an earlier one fails. Three lessons already exist, for the knee and the detector.
+>
+> **The moves ahead**
+>
+> 1. **Hear the curve alone.** A compressor with no memory, threshold and ratio only, played as the distortion it is. Test: harmonics appear and the dynamics don't change.
+> 2. **Round the corner.** The knee. The lesson exists (the knee in the spectrum, sent back once and remade); this move is Loudon's verdict on it and re-basing it on the first lesson.
+> 3. **Give it a memory.** The detector: peak against RMS, the ring against the one-pole. Two lessons exist (the window you can hear; one ring, two clocks); this move adds peak against RMS and takes Loudon's verdict on the two.
+> 4. **Split rise from fall.** Attack and release, with a switch that moves the smoother from before the curve to after it. Test: same times, different envelope.
+> 5. **Give back what was taken.** Makeup, auto makeup and mix. Test: a blind comparison, first unmatched and then matched by ear.
+> 6. **Choose what it listens to.** Sidechain filter, key solo, external key, stereo link. Test: the soloed key is a different performance.
+> 7. **Let it see the peak coming.** Lookahead and the limiter, with the overshoot measured and the latency counted. True peak last.
+> 8. **Turn the arrow round.** Feedback against feedforward on the same blocks. Test: the measured ratio against 2 − 1/R.
+> 9. **Count what a moving gain costs.** Ripple on a low note, aliasing from a fast gain, with and without oversampling.
+> 10. **Re-aim the blocks.** Limiter, expander, gate, de-esser, ducker, multiband, dynamic EQ, each made from the earlier lessons' compressor. The analog characters are researched here before anything is claimed about them.
+> 11. **Bind the sequence.** One index in this order, one check that runs every lesson's tests, and a challenge round, after the model of Dissolutions' learning sequences.
+>
+> **Open before the first move:** the tool. The three lessons that exist are Web Audio pages. Max work is paused on six sibling scrolls until there are Max patching standards, and this scroll doesn't say either way.
+<sub>`plan-2026-11-30T13-42-41-05-00` · plan revised · agreed 2026-11-30T13:42:41-05:00 · the Concierge, on Loudon's word as relayed</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-2026-11-30T11-00-29-05-00" -->
 ### 2026-11-30 — Plan agreed: eleven moves, one lesson per section of the entry and one that binds them
 
