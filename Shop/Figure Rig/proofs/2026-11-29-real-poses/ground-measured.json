@@ -1,0 +1,179 @@
+{
+ "date": "2026-11-29",
+ "what": "where each foot's lowest point sits against the floor (z = 0), metres; from pose_from_mocap.json of each render",
+ "renders": {
+  "stride_old": {
+   "recorded_foot_lift_leg_lengths": {
+    "L": [
+     0.076,
+     0.15
+    ],
+    "R": [
+     0.158,
+     0.074
+    ]
+   },
+   "recorded_foot_speed_leg_lengths_per_s": {
+    "L": 0.97,
+    "R": 0.86
+   },
+   "planted_in_recording": [
+    "L",
+    "R"
+   ],
+   "plant": false,
+   "foot_low_after_m": {
+    "L": 0.0393,
+    "R": 0.0
+   }
+  },
+  "stride_new": {
+   "recorded_foot_lift_leg_lengths": {
+    "L": [
+     0.076,
+     0.15
+    ],
+    "R": [
+     0.158,
+     0.074
+    ]
+   },
+   "recorded_foot_speed_leg_lengths_per_s": {
+    "L": 0.97,
+    "R": 0.86
+   },
+   "planted_in_recording": [
+    "L",
+    "R"
+   ],
+   "plant": true,
+   "foot_low_before_m": {
+    "L": 0.0888,
+    "R": 0.0495
+   },
+   "foot_low_after_m": {
+    "L": 0.0,
+    "R": -0.0
+   },
+   "lowest_point_after_m": -0.0
+  },
+  "squat_old": {
+   "recorded_foot_lift_leg_lengths": {
+    "L": [
+     0.091,
+     0.121
+    ],
+    "R": [
+     0.141,
+     0.127
+    ]
+   },
+   "recorded_foot_speed_leg_lengths_per_s": {
+    "L": 0.05,
+    "R": 0.07
+   },
+   "planted_in_recording": [
+    "L",
+    "R"
+   ],
+   "plant": false,
+   "foot_low_after_m": {
+    "L": 0.0404,
+    "R": 0.0627
+   }
+  },
+  "squat_new": {
+   "recorded_foot_lift_leg_lengths": {
+    "L": [
+     0.091,
+     0.121
+    ],
+    "R": [
+     0.141,
+     0.127
+    ]
+   },
+   "recorded_foot_speed_leg_lengths_per_s": {
+    "L": 0.05,
+    "R": 0.07
+   },
+   "planted_in_recording": [
+    "L",
+    "R"
+   ],
+   "plant": true,
+   "foot_low_before_m": {
+    "L": 0.802,
+    "R": 0.8243
+   },
+   "foot_low_after_m": {
+    "L": 0.0,
+    "R": 0.0
+   },
+   "lowest_point_after_m": -0.0627
+  },
+  "seated_old": {
+   "recorded_foot_lift_leg_lengths": {
+    "L": [
+     0.137,
+     0.133
+    ],
+    "R": [
+     0.051,
+     0.062
+    ]
+   },
+   "recorded_foot_speed_leg_lengths_per_s": {
+    "L": 0.22,
+    "R": 0.7
+   },
+   "planted_in_recording": [
+    "L",
+    "R"
+   ],
+   "plant": false,
+   "foot_low_after_m": {
+    "L": 0.0548,
+    "R": 0.0
+   }
+  },
+  "seated_new": {
+   "recorded_foot_lift_leg_lengths": {
+    "L": [
+     0.137,
+     0.133
+    ],
+    "R": [
+     0.051,
+     0.062
+    ]
+   },
+   "recorded_foot_speed_leg_lengths_per_s": {
+    "L": 0.22,
+    "R": 0.7
+   },
+   "planted_in_recording": [
+    "L",
+    "R"
+   ],
+   "plant": true,
+   "foot_low_before_m": {
+    "L": 0.6688,
+    "R": 0.614
+   },
+   "foot_low_after_m": {
+    "L": 0.0,
+    "R": 0.0
+   },
+   "lowest_point_after_m": 0.0,
+   "seat": {
+    "top_m": 0.2445,
+    "centre": [
+     -0.003,
+     0.025
+    ],
+    "size_m": 0.34
+   }
+  }
+ }
+}

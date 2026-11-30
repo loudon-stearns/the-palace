@@ -112,6 +112,8 @@ def parse_args():
     p.add_argument("--pose-from-bvh", default=None, help="a CMU (cgspeed) BVH; with --frame")
     p.add_argument("--frame", type=int, default=0, help="frame of the BVH; 0 is its T-pose")
     p.add_argument("--yaw", type=float, default=0.0, help="turn the figure, degrees, after its heading is cancelled")
+    p.add_argument("--no-plant", action="store_true", help="old ground rule: lowest point to the floor, feet not planted")
+    p.add_argument("--seat", action="store_true", help="put a plain box under the pelvis, for a pose recorded sitting")
     # parametric body (macro detail) — male/female/young/old come from here
     p.add_argument("--gender", type=float, default=0.5)  # 0=female 1=male (MPFB macro.json; fixed 2026-11-14)
     p.add_argument("--age",    type=float, default=0.5)  # 0=baby .25=young 1=old
@@ -421,8 +423,11 @@ def main():
     if a.pose_from_bvh:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import mocap_pose
-        used = mocap_pose.retarget(body, arm, a.pose_from_bvh, a.frame, a.yaw)
-        json.dump({"bvh": os.path.basename(a.pose_from_bvh), "frame": a.frame, "yaw": a.yaw, "pose": used},
+        ground = {}
+        used = mocap_pose.retarget(body, arm, a.pose_from_bvh, a.frame, a.yaw, plant=not a.no_plant, report=ground)
+        if a.seat: ground["seat"] = mocap_pose.add_seat(body, arm)
+        print("  ground:", {k: v for k, v in ground.items()})
+        json.dump({"bvh": os.path.basename(a.pose_from_bvh), "frame": a.frame, "yaw": a.yaw, "ground": ground, "pose": used},
                   open(os.path.join(out, "pose_from_mocap.json"), "w"), indent=1)
     else:
         apply_pose(arm, pd)
@@ -433,6 +438,8 @@ def main():
     bpy.ops.object.shade_smooth()
 
     add_ground(mt)
+    seat = bpy.data.objects.get("seat")           # 2026-11-29: a seated pose's box wears the same ink
+    if seat: seat.data.materials.clear(); seat.data.materials.append(mt)
     add_lights()
     cam = add_camera()
     frame_camera(cam, body)        # height-adaptive: frame children + adults alike

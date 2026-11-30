@@ -59,7 +59,54 @@ def import_bvh(path):
     new = [o for o in bpy.data.objects if o not in before and o.type == 'ARMATURE']
     return new[0]
 
-def retarget(body, tgt, bvh, frame, yaw_deg=0.0):
+def _region_low(body, prefixes, min_w=0.3):
+    """Lowest world z (and the points) of the visible mesh weighted to bones whose names start with `prefixes`."""
+    dg = bpy.context.evaluated_depsgraph_get(); ob = body.evaluated_get(dg); me = ob.data
+    idx = {g.index for g in body.vertex_groups if g.name.startswith(prefixes)}
+    pts = [ob.matrix_world @ v.co for v in me.vertices if any(g.group in idx and g.weight >= min_w for g in v.groups)]
+    return (min(p.z for p in pts) if pts else None), pts
+
+def foot_low(body, side):
+    """Lowest point of one foot, toes included: side is 'L' or 'R'."""
+    dg = bpy.context.evaluated_depsgraph_get(); ob = body.evaluated_get(dg); me = ob.data
+    idx = {g.index for g in body.vertex_groups if g.name.endswith("." + side) and g.name.startswith(("foot", "toe"))}
+    zs = [(ob.matrix_world @ v.co).z for v in me.vertices if any(g.group in idx and g.weight >= 0.3 for g in v.groups)]
+    return min(zs)
+
+def _raise_foot(tgt, side, dz):
+    """Lift one ankle by dz with a two-joint IK (hip and knee bend; the twist bones stay locked),
+    then give the foot back the tilt it had, so a flat foot stays flat."""
+    chain = [f"upperleg01.{side}", f"upperleg02.{side}", f"lowerleg01.{side}", f"lowerleg02.{side}"]
+    foot = tgt.pose.bones[f"foot.{side}"]
+    bpy.context.view_layer.update()
+    foot_rot = (tgt.matrix_world @ foot.matrix).to_3x3().normalized()
+    goal = tgt.matrix_world @ foot.head + Vector((0, 0, dz))
+    e = bpy.data.objects.new(f"ik_goal_{side}", None); bpy.context.collection.objects.link(e); e.location = goal
+    tip = tgt.pose.bones[chain[-1]]
+    for n in (chain[1], chain[3]):
+        b = tgt.pose.bones[n]; b.lock_ik_x = b.lock_ik_y = b.lock_ik_z = True
+    c = tip.constraints.new('IK'); c.target = e; c.chain_count = 4; c.use_tail = True; c.iterations = 200
+    bpy.context.view_layer.update()
+    mats = [(n, tgt.pose.bones[n].matrix.copy()) for n in chain]
+    tip.constraints.remove(c); bpy.data.objects.remove(e, do_unlink=True)
+    for n, m in mats:
+        tgt.pose.bones[n].matrix = m; bpy.context.view_layer.update()
+    inv = tgt.matrix_world.to_3x3().inverted()
+    foot.matrix = Matrix.LocRotScale(foot.matrix.to_translation(), (inv @ foot_rot).to_quaternion(), Vector((1, 1, 1)))
+    bpy.context.view_layer.update()
+
+def add_seat(body, tgt, size=0.34):
+    """A plain box under the pelvis, its top where the body's underside is: what the sitter was sitting on."""
+    low, pts = _region_low(body, ("pelvis", "root"))
+    if low is None or low < 0.08: return None
+    under = [p for p in pts if p.z < low + 0.03]
+    cx = sum(p.x for p in under) / len(under); cy = sum(p.y for p in under) / len(under)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(cx, cy, low / 2))
+    seat = bpy.context.object; seat.name = "seat"; seat.scale = (size, size, low)
+    bpy.context.view_layer.update()
+    return {"top_m": round(low, 4), "centre": [round(cx, 3), round(cy, 3)], "size_m": size}
+
+def retarget(body, tgt, bvh, frame, yaw_deg=0.0, plant=True, report=None):
     """Pose `tgt` (an MPFB default rig, at rest) from frame `frame` of `bvh`. Frame 0 is the T-pose."""
     mpfb_tpose(tgt)
     targets = [t for ts in CMU_TO_DEFAULT.values() for t in ts]
@@ -74,8 +121,35 @@ def retarget(body, tgt, bvh, frame, yaw_deg=0.0):
     src.rotation_mode = 'XYZ'
     src.rotation_euler.z += _heading(t_across) - _heading(s_across)
     src_ref = _snap(src, CMU_TO_DEFAULT)
+    # How long the recording's legs are, from its T-pose; and where its floor is, from the clip itself:
+    # the lowest each ankle and each toe joint ever gets. (The T-pose frame is no guide to the floor:
+    # cgspeed puts it at the origin, not standing where the mover stood.)
+    leg_src = _whead(src, "LeftUpLeg").z - _whead(src, "LeftFoot").z
+    JOINTS = (("L", "LeftFoot", "LeftToeBase"), ("R", "RightFoot", "RightToeBase"))
+    act = src.animation_data.action
+    last = int(act.frame_range[1])
+    floor_ankle, floor_toe = 1e9, 1e9
+    for f in range(3, last + 1, 6):
+        sc.frame_set(f); bpy.context.view_layer.update()
+        for _, n, t in JOINTS:
+            floor_ankle = min(floor_ankle, _whead(src, n).z); floor_toe = min(floor_toe, _whead(src, t).z)
+    feet_T = {s: (floor_ankle, floor_toe) for s, _, _ in JOINTS}
+    # how fast each foot is moving around this frame: 6 frames either side, 0.1 s at 120 frames a second
+    def _pos():
+        bpy.context.view_layer.update()
+        return {s: (_whead(src, n).copy(), _whead(src, t).copy()) for s, n, t in JOINTS}
+    sc.frame_set(max(2, frame + 1 - 6)); a0 = _pos()
+    sc.frame_set(min(last, frame + 1 + 6)); a1 = _pos()
+    speed = {s: round(min((a1[s][0] - a0[s][0]).length, (a1[s][1] - a0[s][1]).length) / 0.1 / leg_src, 2) for s, _, _ in JOINTS}
     sc.frame_set(frame + 1)
     src_now = _snap(src, CMU_TO_DEFAULT)
+    # A foot counts as planted when it is both low and still: its ankle or toe joint within 0.17 leg
+    # lengths of the lowest that joint gets in the clip, and moving under 1.2 leg lengths a second (a swinging foot in a walk moves four or five; a foot
+    # rolling from heel to toe in a stride moves about one).
+    # Height alone is too loose by a few centimetres (a heel strike, a toe-off and a flat foot all differ).
+    lift = {s: (round((_whead(src, n).z - feet_T[s][0]) / leg_src, 3), round((_whead(src, t).z - feet_T[s][1]) / leg_src, 3))
+            for s, n, t in (("L", "LeftFoot", "LeftToeBase"), ("R", "RightFoot", "RightToeBase"))}
+    planted = [s for s in ("L", "R") if min(lift[s]) < 0.17 and speed[s] < 1.2]
     # cancel the mover's heading at this frame, so the figure faces as the rig did; then an asked-for turn
     D_hips = src_now["Hips"] @ src_ref["Hips"].inverted()
     fwd = D_hips @ Vector((0, -1, 0))
@@ -95,11 +169,30 @@ def retarget(body, tgt, bvh, frame, yaw_deg=0.0):
         pb.matrix = Matrix.LocRotScale(pb.matrix.to_translation(), R.to_quaternion(), Vector((1, 1, 1)))
     bpy.context.view_layer.update()
     bpy.data.objects.remove(src, do_unlink=True)
-    # feet on the ground: drop the figure so its lowest point is at z = 0
-    dg = bpy.context.evaluated_depsgraph_get()
-    me = body.evaluated_get(dg)
-    zmin = min((body.matrix_world @ v.co).z for v in me.data.vertices)
-    tgt.location.z -= zmin; bpy.context.view_layer.update()
+    # ground. Before 2026-11-29 evening: drop the figure so its lowest point is at z = 0, which leaves a
+    # second planted foot floating. Now: every foot the recording had planted is put on the ground. The
+    # body is set down until its HIGHEST planted foot touches; a planted foot that then sits below the
+    # ground is lifted back to it by bending its own hip and knee (a leg can always shorten; it cannot
+    # always lengthen).
+    def lowest():
+        dg = bpy.context.evaluated_depsgraph_get(); me = body.evaluated_get(dg)
+        return min((body.matrix_world @ v.co).z for v in me.data.vertices)
+    info = {"recorded_foot_lift_leg_lengths": lift, "recorded_foot_speed_leg_lengths_per_s": speed, "planted_in_recording": planted, "plant": bool(plant)}
+    if plant and planted:
+        lows = {s: foot_low(body, s) for s in planted}
+        info["foot_low_before_m"] = {s: round(z, 4) for s, z in lows.items()}
+        tgt.location.z -= max(lows.values()); bpy.context.view_layer.update()
+        for s in ("L", "R"):                        # planted feet come up to the floor; no foot stays under it
+            for _ in range(3):                      # the IK lands close; a second pass closes the rest
+                z = foot_low(body, s)
+                if z > -0.004: break
+                _raise_foot(tgt, s, -z)
+        info["foot_low_after_m"] = {s: round(foot_low(body, s), 4) for s in ("L", "R")}
+        info["lowest_point_after_m"] = round(lowest(), 4)
+    else:
+        tgt.location.z -= lowest(); bpy.context.view_layer.update()
+        info["foot_low_after_m"] = {s: round(foot_low(body, s), 4) for s in ("L", "R")}
+    if report is not None: report.update(info)
     return {pb.name: [round(math.degrees(a), 3) for a in pb.matrix_basis.to_euler('XYZ')]
             for pb in tgt.pose.bones if pb.name in set(targets)}
 

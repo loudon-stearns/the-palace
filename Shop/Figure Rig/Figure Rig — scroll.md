@@ -49,6 +49,29 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-planted-feet-and-seat" -->
+### 2026-11-29 — Planted feet, and a seat
+
+The first of the tweaks, after Loudon's "from there we can try more optimizations and tweaks". Two faults a viewer sees first: the seated figure sat on air, and only one foot touched the ground.
+
+The seat is a plain box put under the pelvis, its top where the body's underside is. The feet: I now read from the recording which feet were on the floor, a foot that is both low and nearly still, and set the body down until those feet touch, bending a knee a little where one leg would otherwise go through the floor. Measured: before, the second foot floated 4 to 6 cm in all three poses; after, both feet sit on the floor to the millimetre.
+
+What it cost: in the squat the hand that rested on the floor now sinks about 6 cm into it, because my arms and legs are not the recorded person's and I chose the feet. The first two ways I tried to tell a planted foot from a lifted one, by height alone, found none at all.
+
+**The question:** does the seated figure now sit, and do the feet look planted? Is the hand going into the floor in the squat a fault worth fixing next?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [three poses, as they were against planted and seated](Shop/Figure Rig/proofs/2026-11-29-real-poses/ground-old-against-new.png)
+- [the seated figure with its seat, ink, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_ground_seated_new/ink_plate.png)
+- [the seated figure, fitted depth, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_ground_seated_new/depth_plate.png)
+- [what was measured](Shop/Figure Rig/proofs/2026-11-29-real-poses/ground-measured.json)
+- [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/run-ground.sh)
+
+<sub>Figure Rig test proof, 2026-11-29 · `--seat` adds the box; planting is the default with a recorded pose and `--no-plant` gives the old rule · both are now in the script my Run line names · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-squat-redraw" -->
 ### 2026-11-29 — A recorded squat, redrawn
 
