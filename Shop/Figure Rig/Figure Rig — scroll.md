@@ -158,6 +158,11 @@ Nobody has seen these but the agent that made them.
 - pick · `redraw_D2_depth_fit.png`
 <!-- /scroll:answer -->
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Fsquat-redraw.png=9881a632e758" -->
+**Seen.** Loudon, 2026-11-29: "I think the fitted depth did give a better drawing, also, using a real pose made a really big difference, the pose feels natural. We should regularly be using real poses and getting the depth fitted, from there we can try more optimizations and tweaks."
+*Said in conversation on 2026-11-29, of the sheet sent to him there, not typed into this scroll; placed here the same night by the session holding the Shop baton on his word, "Yes, write my verdicts onto the Figure Rig sections".*
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, SDXL base with the canny, depth and openpose ControlNets, seed 4242, 26 steps · one seed, one pose: a look, not a measure · CMU clip 69_70, frame 362 · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
@@ -240,6 +245,16 @@ Nobody has seen these but the agent that made them.
 - flag · `arm-variants.png`
 <!-- /scroll:answer -->
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-reach-arm%2Farm-variants-close.png=aa39d9c641d3" -->
+**Seen.** Loudon, 2026-11-29: "4th is best, but they are all awkward"
+*Said in conversation on 2026-11-29, of the sheet sent to him there, not typed into this scroll; placed here the same night by the session holding the Shop baton on his word, "Yes, write my verdicts onto the Figure Rig sections".*
+<!-- /scroll:answer -->
+
+<!-- scroll:answer by="Loudon" date="2026-11-29" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-reach-arm%2Farm-variants-close.png=aa39d9c641d3" -->
+**Seen.** Loudon, 2026-11-29: "I think we have a situation where the shoulders and the arm are in very strange orientation, not natural and maybe not possible. lets work from real human poses"
+*Said in conversation on 2026-11-29, of the sheet sent to him there, not typed into this scroll; placed here the same night by the session holding the Shop baton on his word, "Yes, write my verdicts onto the Figure Rig sections".*
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2, depth fitted · bone names and rest directions read from the rig by `bones.py` · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
@@ -269,6 +284,11 @@ Nobody has seen these but the agent that made them.
 **Seen.** Loudon, 2026-11-29, marks only
 - flag · `three-bodies.png`
 - flag · `depth-old-against-new.png`
+<!-- /scroll:answer -->
+
+<!-- scroll:answer by="Loudon" date="2026-11-29" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-depth-fit%2Fdepth-old-against-new.png=3c9a4fc1442b;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-depth-fit%2Fthree-bodies.png=7ee5c869bcb3" -->
+**Seen.** Loudon, 2026-11-29: "great! big difference."
+*Said in conversation on 2026-11-29, of the sheet sent to him there, not typed into this scroll; placed here the same night by the session holding the Shop baton on his word, "Yes, write my verdicts onto the Figure Rig sections".*
 <!-- /scroll:answer -->
 
 <sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 · `--depth-range fit` is the default in this folder's copy of the script and, since later the same day on Loudon's "great! big difference.", in the copy the card's Run line names; BLUELINE's own copy still maps 2.0 to 5.5 m · the OpenPose draw was not rerun · by the session holding the Shop baton</sub>
