@@ -2,3 +2,4 @@
 ltc-cli
 reader/build/
 reader/build.configure.log
+writer-core/writer-cli

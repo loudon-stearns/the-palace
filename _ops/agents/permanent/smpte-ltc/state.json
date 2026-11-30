@@ -1,7 +1,7 @@
 {
-  "iteration": 12,
-  "last_active": "2026-11-29T23:37:45.598Z",
-  "last_read_cursor": "smpte-ltc-steward-030",
+  "iteration": 13,
+  "last_active": "2026-11-29T23:44:54.561Z",
+  "last_read_cursor": "smpte-ltc-steward-032",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

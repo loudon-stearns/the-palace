@@ -1,6 +1,6 @@
 # room — the teaching room's middle stops
 
-Workshop for the plan's middle move: the teaching room's Wave, Read and Break it stops, built here and
+Workshop for the teaching room's stops after Count and Bits: Wave, Read, Break it and Build, built here and
 proposed through Enrichment. Not an entry. Count and Bits already live in the rich face
 (`../SMPTE LTC — rich — the teaching room.html`).
 
@@ -26,6 +26,27 @@ proposed through Enrichment. Not an entry. Count and Bits already live in the ri
   what was sent); where it breaks (the gauntlet's six sweeps, run live, three readers); the challenge (five readers'
   recorded scores, and how to take the gauntlet). Built by `make.mjs` from `break.src.html` and ltc.js, with the
   gauntlet lifted in by `break-lift.mjs`.
+- `build.html` — the Build stop, five steps: one law, three copies (count → bits → flips → sound, and what each copy is,
+  where it ran, and what it has been held to); side by side (frameBits, encodeSample, sounding, nudgeEncoder and
+  setEncoder in JavaScript, C++ and gen~, cut from the real files at build time, constants marked); held to each other
+  (the compiled C++ encoder's nine runs recorded as block checksums and end states, re-run live in ltc.js and compared
+  block by block, then TINY changed in a copy of encodeSample to show where the copies part); move by, not to (a message
+  that lands late: "be at" is off by the delay, "move by" by nothing; then a two-bit move torn and read wrong against a
+  0.1 % trim that costs nothing); write a reader (the plainest reader in a text box, run on four tapes, with the three
+  fixes that make it pass all four). Built by `make.mjs` from `build.src.html`, `build-core.js`, ltc.js, and what
+  `build-lift.mjs` lifts.
+- `build-lift.mjs` — cuts the five encoder functions out of ltc.js, `../build/ltc.hpp` and GoButton's
+  `ltc-encoder.genexpr` (by header comment; path in `LTC_GENEXPR` if it moves), and runs `../build/ltc-cli` nine times
+  for the record. `../build/check.mjs` must have compiled ltc-cli first.
+- `build-core.js` — what the stop measures: block checksums, ltc.js run the way a record describes, the late-message and
+  tear-or-trim experiments, the four tapes and the scorer, and the starter reader. Its one copy of LTC code is
+  encodeSample with TINY as a parameter, kept only to show what the constant does.
+- `build-check.mjs` — 36 claims, all holding on 2026-11-29: the lifted sources are the files' own lines and agree on TINY;
+  ltc.js matches the C++ record on all 432 blocks and nine end states; TINY 1e-12 parts at sample 1120 and ends a frame
+  off, 0 at sample 60, 1e-6 not in a second; "be at" 15 ms late is 36 bits off and "move by" is exact at any delay; a
+  two-bit move is read as 00:00:04:02 and a trim is clean; the starter passes two tapes, and band, peak band and running
+  bit take it to four.
+- `build — one law, three copies.png` and four more, one a step — the Build stop, headless, 2026-11-29.
 - `break-lift.mjs` — cuts the gauntlet's recipes, damage, scorer and sweeps, and the careful and matched readers,
   out of `../hostile/` at build time and wraps them for the browser. It writes nothing about LTC itself: change a
   recipe or a reader in `hostile/`, run make, and the stop follows.
@@ -57,6 +78,10 @@ Measured in Break it: in a headless Chromium served from the palace root, "run a
 the gauntlet's own numbers, and the 32 kbps MP3 file fetches and reads 88, 70 and 90 of 100. The +12 dB EQ's
 second frame keeps its sync word whole and gets six bits wrong ahead of it, which is why a reader trusts it.
 
-Not checked: by ear, any of the three stops. `conform.mjs --browser` gives each one warning, play-silent: its click
+Measured in Build: a two-bit nudge mid-frame is not a lost frame but a wrong one, 00:00:04:02 read by GoButton's reader
+for 01:00:01:00; the starter reader's first bug was a sync check run at every flip rather than every bit, which named
+every odd frame twice. gen~ is shown, not held: a codebox cannot run in a page, and Max work is paused.
+
+Not checked: by ear, any of the four stops. `conform.mjs --browser` gives each one warning, play-silent: its click
 lands on the first step button, not a play button; a play button does start sound headless.
 Next here: the three stops go to the rich face through Enrichment, beside Count and Bits.

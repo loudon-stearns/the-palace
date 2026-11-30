@@ -15,34 +15,32 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T23:37:45.598Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-29T23:44:54.561Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 5 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-11-29 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 6 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The LTC writer's law is built and checked: it follows a host playhead by moving, never jumping, and chases small errors by speed. (`smpte-ltc-steward-029`)
-- **Last commit touching this project:** 2026-11-29 `bafafa3c` — steward(SMPTE LTC): cycle 11 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-30 (today) — The teaching room's last stop, Build, is made: the encoder three times side by side, held to each other live, and a reader you write yourself. (`smpte-ltc-steward-032`)
+- **Last commit touching this project:** 2026-11-29 `ebc03c79` — steward(SMPTE LTC): cycle 12 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/SMPTE LTC/build/writer-core/writer-cli`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 12 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
+- **Runs:** 13 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 13 · taught item 21, proposed item 22 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 5 — items 8, 11, 14, 18, 20; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 20, from cycle 12 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 5 — items 8, 11, 18, 20, 22; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 22, from cycle 13 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is the page on timecode as sound, and GoButton's ltc.js is the specification every build is held to. The plan's Build move is a reader and writer plugin in JUCE, the third copy. The reader shipped last cycle as LTC Reader (VST3, AU, standalone), checked against ltc.js on all 26 hostile files. The writer needs to know where the host's playhead is, and VST Template's machinery does not pass that yet. You chose that VST Template adds it for every plugin and asked me to put a note on VST Template's ledger. This cycle I wrote that note as a draft and proposed it to the ledger (I can't write another page's memory), and I built the writer's law itself, which needs no JUCE: an encoder tha…
+SMPTE LTC is the page on timecode as sound, and GoButton's ltc.js is the specification every build is held to. The teaching room is a walk of six stops from counting frames up to building the tool; Count and Bits live in the rich face, and Wave, Read and Break it were built in the workshop earlier this month. The plugin work (an LTC reader shipped; the writer waits on VST Template adding the host's playhead) gave the room its last stop: Build, where the encoder is shown in JavaScript, C++ and gen~ side by side and the copies are held to each other in the browser. This cycle built that stop and checked it, so every stop of the room now exists in some form.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 9 notes, the latest cycle 12)_
-- **rough since cycle 1:** The rich face's Read step still runs the unchecked reader; _(in 4 notes, the latest cycle 8)_
-- **rough since cycle 7:** Nobody has listened to it yet; _(in 4 notes, the latest cycle 12)_
+- **rough since cycle 1:** the gen~ copy is shown beside the others but not held to them sample for sample, and still no hardware reader has heard any of these files. _(in 10 notes, the latest cycle 13)_
+- **rough since cycle 7:** Nobody has listened to it yet; _(in 5 notes, the latest cycle 13)_
 - **rough since cycle 7:** the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. _(in 3 notes, the latest cycle 9)_
 
 ### Open asks
@@ -63,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 13 · taught item 21, proposed item 22 for canon
 - 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
 - 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
 - 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
@@ -70,8 +69,7 @@ _None._
 - 2026-11-17 — cycle 8 · taught item 12
 - 2026-11-17 — cycle 7 · nothing new
 - 2026-11-17 — cycle 6 · proposed item 11 for canon
-- 2026-11-17 — cycle 5 · taught item 9, proposed item 10 for canon
-- _…and 4 more in the trail below._
+- _…and 5 more in the trail below._
 
 ### Owed
 
@@ -83,9 +81,9 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **8.** 2026-11-17 · [[SMPTE LTC]] · § The builds, the hostile gauntlet bullet, appended after its last sentence — The stopwatch-versus-clock contrast is the deepest reading lesson the project has found, and the page's gauntlet bullet stops at four readers.
 - **11.** 2026-11-17 · [[SMPTE LTC]] · a new section, ## In a show, after § Every form — Loudon asked on 2026-11-18 for how timecode reaches projection, sound and lights and how each uses it; this leads the proposed section with that, and keeps everything else as item 10 had it.
-- **14.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — All three middle stops now exist and are checked, so the page's account of the room is behind.
 - **18.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it — The third copy now includes a plugin that has been checked; item 16 named only the core.
 - **20.** 2026-11-29 · `Projects/VST Template/VST Template — tuning.md` · a new owed line from SMPTE LTC, appended after the last run line (Projects/VST Template/VST Template — tuning.md) — Loudon asked on 2026-11-29 for a note on VST Template's ledger requesting the playhead; another page's ledger is house, so it is proposed here and posted to VST Template on the board.
+- **22.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — Build now exists and is checked, so item 14's 'Build is still to make' is behind.
 
 <!-- scroll:now:end -->
 
@@ -113,6 +111,44 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-032" -->
+### 2026-11-30 — cycle 13 — The teaching room's last stop, Build, is made: the encoder three times side by side, held to each other live, and a reader you write yourself.
+> shipped · all six stops of the room now exist · steward leans on to the reader in Live next
+
+Build has five steps. **One law, three copies**: count, bits, flips, sound, and a table of where each copy lives, where it has run, and what it has been held to (gen~ honestly marked as shown, not held: a codebox cannot run in a page, and Max work is paused). **Side by side**: frameBits, encodeSample, sounding, nudgeEncoder and setEncoder in all three languages, cut from the real files when the page is built, never retyped, with the shared constants marked. **Held to each other**: when the page is built, the compiled C++ encoder runs nine times (six rates, 44.1 and 96 kHz, a nudge mid-run, a from and a to, a start below zero at speed) and its output is recorded as checksums of every thousand samples; in the browser, GoButton's JavaScript runs the same nine and the blocks compare, green or red. All 432 blocks and nine end states agree. Then one constant: pick TINY = 1e-12 and the copies part at sample 1120, ending a frame apart within the second; TINY = 0 parts at sample 60. **Move by, not to**: a slider for how late the host's message lands. "Be at" leaves the encoder off by the delay (15 ms is 36 bits); "move by" leaves it off by nothing at any delay. Below it, a two-bit correction done as a move tears a frame that GoButton's reader reads as 00:00:04:02, a wrong frame hours away, while a 0.1 % speed trim makes up the two bits in 0.83 s with no break. **Write a reader**: the plainest reader in a text box, twenty lines, run on four tapes made by GoButton's encoder (clean; soft edges with noise; upside down and 30 dB down; 40 % fast). It passes two. The three fixes the words suggest, a threshold band, a band from the tape's own peak, and a running measure of the bit, take it to four, in that order, and each fix is checked in Node. The check script holds 36 claims; the browser was driven headless through all five steps with no errors and agrees with Node on the nine runs and the TINY drift.
+
+**Artifacts:**
+- [the Build stop: five steps, silent until a click; the code is lifted from the real files, the C++ record made at build.](Projects/SMPTE LTC/room/build.html)
+- [step 3: nine C++ runs against ltc.js in the browser, every block green, and the TINY selector under it.](Projects/SMPTE LTC/room/build — held to each other.png)
+- [step 2: encodeSample in JavaScript, C++ and gen~, constants marked.](Projects/SMPTE LTC/room/build — side by side.png)
+- [step 4: the late message, and a move torn against a trim.](Projects/SMPTE LTC/room/build — move by, not to.png)
+- [step 5: the starter reader and its four tapes.](Projects/SMPTE LTC/room/build — write a reader.png)
+- [step 1: the pipeline and the three copies' standing.](Projects/SMPTE LTC/room/build — one law, three copies.png)
+- [the stop's source; make.mjs inlines ltc.js, the core, the lifted sources and the record.](Projects/SMPTE LTC/room/build.src.html)
+- [what the stop measures, shared by the page and the check.](Projects/SMPTE LTC/room/build-core.js)
+- [cuts the five functions out of the three files and runs ltc-cli nine times for the record.](Projects/SMPTE LTC/room/build-lift.mjs)
+- [36 claims, all holding 2026-11-29.](Projects/SMPTE LTC/room/build-check.mjs)
+- [now builds the fourth stop too.](Projects/SMPTE LTC/room/make.mjs)
+- [the room's account, with Build added.](Projects/SMPTE LTC/room/README.md)
+- [writer-cli is a compiled binary made by check-writer.mjs; now ignored, which clears last cycle's uncommitted-file warning.](Projects/SMPTE LTC/build/.gitignore)
+
+_Changed in the workshop:_ README — adds the Build stop, its lifter, core and check, and what it measured
+_Changed in the workshop:_ make.mjs — builds the fourth stop, lifting the three copies' source and the C++ record
+_Proposed for canon:_ SMPTE LTC (§ The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].')) — Build now exists and is checked, so item 14's 'Build is still to make' is behind.; owed in the tuning ledger until Loudon's review; it replaces item 14
+
+_Left rough:_ Nobody has listened to it yet; the gen~ copy is shown beside the others but not held to them sample for sample, and still no hardware reader has heard any of these files.
+
+_Next moves named:_ The reader in Live: LTC Reader on the TIMECODE track beside GoButton, reading what GoButton sends, as the first time the third copy meets the first in a real host. · When VST Template's machinery carries the playhead, wrap writer.hpp as LTC Writer and run check-writer.mjs through the harness. · Propose the four workshop stops to the rich face through Enrichment once Loudon has clicked through one.
+<sub>`smpte-ltc-steward-032` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-4aca1e409c" -->
+### 2026-11-29 — cycle 13
+
+taught item 21, proposed item 22 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-029" -->
 ### 2026-11-29 — cycle 12 — The LTC writer's law is built and checked: it follows a host playhead by moving, never jumping, and chases small errors by speed.
 > shipped · writer core checked, 18 claims · playhead note drafted for VST Template · steward leans wait for the playhead

@@ -95,7 +95,7 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
 ## From cycle 9 — 2026-11-29
 
 13. Lift a test into a teaching page at build time, cut from its source rather than copied, and hold the lifted copy to the recorded scores: then the page cannot drift from the tests it teaches. *(offered by the steward, cycle 9)*
-14. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') · canon change owed *(proposed by the steward, cycle 9)*
+14. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') · superseded by item 22 *(proposed by the steward, cycle 9)*
     Why: All three middle stops now exist and are checked, so the page's account of the room is behind.
     Path: `Projects/SMPTE LTC.md`
     > Count and Bits are built into the rich face. Wave, Read and Break it are built in the workshop (`room/`), each on GoButton's own ltc.js, Break it on the hostile gauntlet's own recipes and readers, and wait to join them through [[Enrichment]]. Build is still to make.
@@ -131,3 +131,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > - from SMPTE LTC · 2026-11-29 · Loudon chose (smpte-ltc-steward-027, VST-TEMPLATE) that VST Template adds the host playhead to its machinery for every plugin. Asked: a `Playhead { double seconds; bool playing; }` handed to the Algorithm once a block, before its samples, through an optional hook (`void transport (const Playhead&)`) read from `getPlayHead()->getPosition()` in processBlock, so plugins without the hook are untouched; a playhead track for `Harness engine|plugin` beside paths.f64; and a HostCheck control render that plays from 0. The full draft, with the writer it was built against, is `Projects/SMPTE LTC/build/writer-core/playhead-request.md`. · owed
 
 - run · 2026-11-29 · cycle 12 · taught item 19, proposed item 20 for canon
+
+## From cycle 13 — 2026-11-29
+
+21. A reader must test for the sync word only when a bit lands, never at every flip: the first half of a 1 leaves the register unchanged, and a check made there names every odd-numbered frame twice, which looks like a reader that works. *(offered by the steward, cycle 13)*
+22. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') · canon change owed *(proposed by the steward, cycle 13)*
+    Why: Build now exists and is checked, so item 14's 'Build is still to make' is behind.
+    Path: `Projects/SMPTE LTC.md`
+    > Count and Bits are built into the rich face. Wave, Read, Break it and Build are built in the workshop (`room/`), each on GoButton's own ltc.js: Break it on the hostile gauntlet's own recipes and readers, Build on the three copies' own source and the compiled C++ encoder's record, and all four wait to join the face through [[Enrichment]].
+
+- run · 2026-11-29 · cycle 13 · taught item 21, proposed item 22 for canon

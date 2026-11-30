@@ -1,0 +1,255 @@
+<!doctype html>
+<!--
+  the teaching room · Build — the same encoder three times, held to each other (workshop draft, not yet a face)
+  built by make.mjs from this file, build-core.js, the rich face's ltc.js (inlined whole), the three copies'
+  source cut out of the real files by build-lift.mjs, and a record of what the compiled C++ encoder put out.
+  sound: nothing plays until a play button is clicked; the AudioContext is made on that click. Hush stops it.
+  check: Projects/SMPTE LTC/room/build-check.mjs runs the same core in Node and pins every number the words claim.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="">
+<title>SMPTE LTC · the teaching room · Build</title>
+<style>
+  :root { color-scheme: dark; --bg0: #0a0a0f; --e1: #12121a; --e2: #1a1a28; --f1: #e8e8f0; --f2: #c8c8d8; --f3: #8a8aa0; --f4: #4a4a5a;
+    --ac: #e8b84a; --line: #4a4a5e; --one: #7fb8ff; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  body { margin: 0; background: var(--bg0); color: var(--f1); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 20px 18px 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .lede { color: var(--f2); margin: 0 0 12px; max-width: 820px; }
+  .eyebrow { font: 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--f3); margin: 14px 0 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 13px var(--mono); color: var(--f1); background: var(--e2); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: rgba(232,184,74,.55); }
+  button.on { background: rgba(232,184,74,.12); border-color: var(--ac); color: var(--ac); }
+  .say { color: var(--f2); max-width: 860px; margin: 8px 0; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  label { font: 12px var(--mono); color: var(--f3); display: inline-flex; gap: 6px; align-items: center; }
+  select, input[type=range] { font: 12px var(--mono); background: var(--e1); color: var(--f1); border: 1px solid var(--line); border-radius: 2px; padding: 3px 4px; }
+  canvas { width: 100%; display: block; background: var(--e1); border: 1px solid rgba(255,255,255,.06); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+  .cols pre, pre.code { margin: 0; padding: 8px 10px; background: var(--e1); border: 1px solid rgba(255,255,255,.06); font: 11.5px/1.45 var(--mono); color: var(--f2); overflow: auto; max-height: 520px; white-space: pre; }
+  .cols h3 { font: 12px var(--mono); color: var(--f3); margin: 0 0 4px; letter-spacing: .08em; text-transform: uppercase; }
+  .cols h3 b { color: var(--ac); font-weight: 400; }
+  mark { background: rgba(232,184,74,.18); color: var(--ac); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; font: 13px var(--mono); margin: 8px 0; }
+  .stats b { display: block; font-size: 20px; font-weight: 400; color: var(--ac); }
+  .stats span { color: var(--f3); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .key { font: 11px var(--mono); color: var(--f3); }
+  .ok { color: #7fd19b; } .bad { color: #ff6b6b; }
+  .note { color: var(--f3); font-size: 13px; margin-top: 12px; max-width: 860px; }
+  table { border-collapse: collapse; width: 100%; font: 13px var(--mono); margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+  th { color: var(--f3); font-weight: 400; }
+  .strip { display: grid; grid-template-columns: repeat(48, 1fr); gap: 1px; margin: 4px 0 8px; }
+  .strip i { display: block; height: 10px; background: #7fd19b; opacity: .85; } .strip i.bad { background: #ff6b6b; } .strip i.none { background: var(--e2); }
+  textarea { width: 100%; box-sizing: border-box; min-height: 340px; background: var(--e1); color: var(--f1); border: 1px solid var(--line); font: 12px/1.45 var(--mono); padding: 8px 10px; resize: vertical; }
+  kbd { font: 12px var(--mono); color: var(--one); }
+  .pipe { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; margin: 10px 0; }
+  .pipe div { flex: 1 1 150px; background: var(--e1); border: 1px solid rgba(255,255,255,.06); padding: 8px 10px; font-size: 13px; }
+  .pipe div b { display: block; font: 12px var(--mono); color: var(--ac); font-weight: 400; margin-bottom: 2px; }
+  .pipe div small { color: var(--f3); display: block; font: 11px var(--mono); margin-top: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Build</h1>
+  <p class="lede">The last stop in the teaching room. The earlier stops used GoButton's encoder and reader as given; here they are the thing. The same encoder exists three times, in JavaScript, in C++ and in a gen~ codebox, and the rule of the house is that every copy is held to the first sample for sample. Five steps: the law, the copies side by side, the holding, the one move a writer may make, and your own reader.</p>
+  <nav id="nav"></nav>
+  <section id="step"></section>
+  <div class="row"><button id="hush">Hush</button><span class="key" id="playing"></span></div>
+  <p class="note">The code shown is cut from the real files when this page is built, never retyped; the C++ numbers are what the compiled encoder put out, recorded at the same build. The JavaScript runs here, now.</p>
+</main>
+<script>/*@LTC*/</script>
+<script>/*@CORE*/</script>
+<script>
+(function () {
+  const L = self.Ltc;
+  const C = { blockSums, encodeRun, compare, firstDrift, lateMessage, tearOrTrim, readerTapes, scoreReader, STARTER, compileReader, fmt };
+  const SRC = /*@SOURCES*/ null;
+  const REC = /*@RECORD*/ null;
+  const $ = (id) => document.getElementById(id);
+  const el = (t, cls, html) => { const e = document.createElement(t); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let ctx = null, src = null;
+  function play(y, sr, label) {
+    hush();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, y.length, sr);
+    buf.copyToChannel(y instanceof Float32Array ? y : Float32Array.from(y), 0);
+    src = ctx.createBufferSource(); src.buffer = buf;
+    const g = ctx.createGain(); g.gain.value = 0.08;
+    src.connect(g).connect(ctx.destination); src.start();
+    src.onended = () => { $('playing').textContent = ''; };
+    $('playing').textContent = 'playing: ' + label;
+  }
+  function hush() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } $('playing').textContent = ''; }
+  $('hush').onclick = hush;
+  function canvas(h) { const c = document.createElement('canvas'); c.height = h; c.style.height = h + 'px'; return c; }
+  function fit(c) { const w = c.clientWidth || 1000; const dpr = window.devicePixelRatio || 1; c.width = w * dpr; c.height = parseInt(c.style.height) * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr); return { g, w, h: parseInt(c.style.height) }; }
+  function drawTwo(c, a, b, n, labels) {
+    const { g, w, h } = fit(c); g.clearRect(0, 0, w, h);
+    const X = (i) => (i / n) * w;
+    const lane = (y, top, bot, color) => { const mid = (top + bot) / 2, amp = (bot - top) / 2 * 0.8; g.strokeStyle = color; g.lineWidth = 1.5; g.beginPath(); for (let i = 0; i < n; i++) { const v = mid - y[i] * amp; if (i === 0) g.moveTo(X(i), v); else { g.lineTo(X(i), v); } g.lineTo(X(i + 1), v); } g.stroke(); };
+    lane(a, 14, h / 2 - 4, '#e8b84a'); lane(b, h / 2 + 4, h - 10, '#7fb8ff');
+    g.fillStyle = '#8a8aa0'; g.font = '10px ui-monospace, Menlo, monospace'; g.textAlign = 'left';
+    g.fillText(labels[0], 6, 11); g.fillText(labels[1], 6, h / 2 + 1);
+    g.strokeStyle = '#ff6b6b'; g.lineWidth = 1;
+    for (let i = 0; i < n; i++) if (a[i] !== b[i]) { g.beginPath(); g.moveTo(X(i), 2); g.lineTo(X(i), h - 2); g.stroke(); }
+  }
+
+  // ---------- step 1: one law ----------
+  function stepLaw(host) {
+    host.innerHTML = '<div class="eyebrow">step 1 · one law, three copies</div><h2>Count → bits → flips → samples. Three times.</h2>' +
+      '<p class="say">An LTC encoder is four small jobs in a row, and nothing else. GoButton\'s <kbd>ltc.js</kbd> does them in ' + SRC.lines.js + ' lines and is the specification: it is tested in Node, and when any copy disagrees with it, the copy has the slip. The C++ core (<kbd>build/ltc.hpp</kbd>, ' + SRC.lines.cpp + ' lines) is ported line for line, same order, same names, and is what the LTC Reader plugin runs. The gen~ codebox (<kbd>ltc-encoder.genexpr</kbd>, ' + SRC.lines.gen + ' lines) is the same again in gen~\'s one-sample-at-a-time idiom, for the Max for Live device.</p>';
+    const p = el('div', 'pipe');
+    [['count', 'fromFrames', 'a frame number → hh:mm:ss:ff, with drop-frame\'s skipped numbers put back'],
+     ['bits', 'frameBits', 'the time as eighty bits: eight BCD digits, the flags, the sync word, the polarity bit'],
+     ['flips', 'encodeSample', 'a phase 0 to 80 moved on each sample; flip at every bit, flip again mid-1'],
+     ['sound', 'sounding', 'silent below 00:00:00:00, silent outside from/to, silent when not running']]
+      .forEach(([a, b, c]) => p.appendChild(el('div', '', '<b>' + a + '</b>' + c + '<small>' + b + '</small>')));
+    host.appendChild(p);
+    const t = el('table'); host.appendChild(t);
+    t.innerHTML = '<tr><th>copy</th><th>where</th><th>ran where</th><th>held to ltc.js</th></tr>' +
+      '<tr><td>JavaScript</td><td>GoButton Local/v2/device/ltc.js (the room\'s pinned copy)</td><td>Node, the browser, GoButton</td><td>is the specification; its own tests</td></tr>' +
+      '<tr><td>C++</td><td>Projects/SMPTE LTC/build/ltc.hpp</td><td>ltc-cli, LTC Reader (VST3, AU, app)</td><td class="ok">every sample of 38 encoder runs, every frame of a 29.97 drop day, every frame of 26 hostile files (build/check.mjs)</td></tr>' +
+      '<tr><td>gen~</td><td>' + esc(SRC.genPath) + '</td><td>Live 12, 2026-10-05</td><td class="bad">not yet sample for sample: a codebox cannot run here, and Max work is paused until there are patching standards</td></tr>';
+    host.appendChild(el('p', 'key', 'the shared constants, as each copy writes them: ' + esc(SRC.constants.js) + ' · ' + esc(SRC.constants.cpp) + ' · ' + esc(SRC.constants.gen)));
+  }
+
+  // ---------- step 2: side by side ----------
+  const PARTS = [['frameBits', 'the eighty bits'], ['encodeSample', 'one sample'], ['sounding', 'does it sound?'], ['nudgeEncoder', 'move by'], ['setEncoder', 'be at']];
+  const HILITE = ['TINY', '0.5', '80', 'SYNC', 'zeros', '27', '59', 'extra', 'half', 'before'];
+  function hl(code) { let s = esc(code); for (const w of HILITE) s = s.replace(new RegExp('(?<![\\w.])' + w.replace('.', '\\.') + '(?![\\w])', 'g'), '<mark>' + w + '</mark>'); return s; }
+  function stepSide(host) {
+    host.innerHTML = '<div class="eyebrow">step 2 · side by side</div><h2>Pick a job. Read it three times.</h2>' +
+      '<p class="say">The same lines in three languages, cut from the real files. Read across, not down: the constants are marked, because they are part of the specification. gen~ has no functions and no arrays of its own kind, so its copy keeps the eighty bits in a <kbd>Data</kbd> and rebuilds them once a frame; it also has no <kbd>fromFrames</kbd> to call, so the counting is inlined above its bits. Where JavaScript says <kbd>e.level = -e.level</kbd>, gen~ says <kbd>lv = 0 - lv</kbd>; that is idiom, not difference.</p>';
+    const row = el('div', 'row'); host.appendChild(row);
+    const cols = el('div', 'cols'); host.appendChild(cols);
+    let cur = 'encodeSample';
+    const show = () => {
+      row.innerHTML = ''; PARTS.forEach(([k, name]) => { const b = el('button', k === cur ? 'on' : '', k + ' · ' + name); b.onclick = () => { cur = k; show(); }; row.appendChild(b); });
+      const p = SRC.parts[cur];
+      cols.innerHTML = '';
+      [['JavaScript', 'ltc.js', p.js], ['C++', 'ltc.hpp', p.cpp], ['gen~', 'ltc-encoder.genexpr', p.gen || '// the codebox was not beside this build']].forEach(([n, f, code]) => {
+        const d = el('div'); d.appendChild(el('h3', '', n + ' <b>' + f + '</b> · ' + code.split('\n').length + ' lines')); const pre = el('pre'); pre.innerHTML = hl(code); d.appendChild(pre); cols.appendChild(d);
+      });
+    };
+    show();
+    host.appendChild(el('p', 'key', 'line counts differ because a C++ lambda and a gen~ loop are not the same size; what must not differ is any number.'));
+  }
+
+  // ---------- step 3: held to each other ----------
+  function strip(blocks) { const s = el('div', 'strip'); blocks.forEach((ok) => s.appendChild(el('i', ok ? '' : 'bad'))); return s; }
+  function stepHeld(host) {
+    host.innerHTML = '<div class="eyebrow">step 3 · held to each other</div><h2>Every sample, or it is not a copy.</h2>' +
+      '<p class="say">When this page was built, the compiled C++ encoder ran ' + REC.length + ' times: six rates, two more sample rates, a nudge mid-run, a from and a to, a start below zero at a speed. Each run\'s samples were summed in blocks of a thousand and its end state written down. Now, in your browser, GoButton\'s JavaScript runs the same ' + REC.length + ' and the blocks are compared: green where the thousand samples agree, red where one differs. Then the lesson under it: change one constant in the JavaScript and watch where the copies part.</p>';
+    const t = el('table'); host.appendChild(t);
+    t.innerHTML = '<tr><th>run</th><th>blocks of 1000, C++ against ltc.js</th><th>end state (frame · phase · level)</th><th></th></tr>';
+    let all = true;
+    REC.forEach((r) => {
+      const c = C.compare(L, r); all = all && c.agree;
+      const tr = el('tr'); t.appendChild(tr);
+      tr.appendChild(el('td', '', r.name));
+      const td = el('td'); td.appendChild(strip(c.blocks)); td.appendChild(el('span', 'key', c.blocks.filter(Boolean).length + ' of ' + c.blocks.length + ' agree')); tr.appendChild(td);
+      tr.appendChild(el('td', c.endSame ? 'ok' : 'bad', esc(r.end.split(/\s+/).map((v, i) => i === 1 ? (+v).toFixed(6) : v).join(' · ')) + '<br><span class="key">js ' + c.end.map((v, i) => i === 1 ? v.toFixed(6) : v).join(' · ') + '</span>'));
+      const b = el('button', '', '▶'); b.onclick = () => play(C.encodeRun(L, r).y.subarray(0, Math.min(r.n, r.sr)), r.sr, r.name); const tb = el('td'); tb.appendChild(b); tr.appendChild(tb);
+    });
+    host.appendChild(el('p', all ? 'say ok' : 'say bad', all ? 'All ' + REC.length + ' runs agree on every block and every end state: this browser\'s JavaScript and the compiled C++ are one encoder.' : 'A run disagrees: the copies have parted. That is a finding, not a display bug.'));
+    // the lesson: TINY
+    host.appendChild(el('div', 'eyebrow', 'one constant'));
+    host.appendChild(el('p', 'say', 'ltc.js adds a hair, TINY, before it takes the floor of the phase: adding 80 × 30 / 48000 sixteen hundred times can land a hair under the whole number it should reach. The C++ port copies it as 1e-9. "Tidy" it and the copies part: below, the JavaScript runs again with TINY changed, against the record of the C++ at 1e-9, on the first run (30 fps, 48 kHz). Red is the first block where a sample differs.'));
+    const row = el('div', 'row'); host.appendChild(row);
+    const sel = el('select'); [['1e-9', 'TINY = 1e-9 (as written)'], ['1e-12', 'TINY = 1e-12 (a thousandth of a hair)'], ['0', 'TINY = 0 (none)'], ['1e-6', 'TINY = 1e-6 (a thousand hairs)'], ['1e-3', 'TINY = 1e-3']].forEach(([v, n]) => { const o = el('option', '', n); o.value = v; sel.appendChild(o); });
+    const lab = el('label', '', 'the constant '); lab.appendChild(sel); row.appendChild(lab);
+    const out = el('div'); host.appendChild(out);
+    const cv = canvas(120); host.appendChild(cv);
+    const redo = () => {
+      const tiny = +sel.value; const r = REC[0];
+      const c = C.compare(L, r, { tiny }); const at = C.firstDrift(L, r, tiny);
+      out.innerHTML = ''; out.appendChild(strip(c.blocks));
+      const n = c.blocks.filter(Boolean).length;
+      out.appendChild(el('p', n === c.blocks.length ? 'say ok' : 'say bad', n === c.blocks.length ? 'Every block agrees: at this TINY the arithmetic still lands.' : 'Parts at sample ' + at + ' (' + (at / r.sr * 1000).toFixed(1) + ' ms in): ' + n + ' of ' + c.blocks.length + ' blocks agree. End state ' + c.end.map((v, i) => i === 1 ? v.toFixed(6) : v).join(' · ') + ' against the C++\'s ' + esc(r.end.split(/\s+/).map((v, i) => i === 1 ? (+v).toFixed(6) : v).join(' · ')) + (Math.abs(c.end[0] - c.endC[0]) >= 1 ? ': a whole frame off within the second.' : '.')));
+      const a = C.encodeRun(L, r).y, b = C.encodeRun(L, r, { tiny }).y;
+      const from = at < 0 ? 0 : Math.max(0, at - 100); const N = 300;
+      drawTwo(cv, a.subarray(from, from + N), b.subarray(from, from + N), N, ['ltc.js as written, samples ' + from + ' to ' + (from + N), 'ltc.js with TINY = ' + sel.value + '  (red: a sample that differs)']);
+    };
+    sel.onchange = redo; redo();
+    host.appendChild(el('p', 'key', 'at 1e-6 and above nothing differs in this second; the hair is a lower bound, and the port copies the number anyway, because "nothing differs in a second" is not "nothing differs in a day".'));
+  }
+
+  // ---------- step 4: move by, not to ----------
+  function stepMove(host) {
+    host.innerHTML = '<div class="eyebrow">step 4 · move by, not to</div><h2>Steer an encoder that counts by itself.</h2>' +
+      '<p class="say">The encoder counts frames at the sound card\'s clock. The host (Live, a DAW, a plugin\'s playhead) knows where the show is and tells the encoder, but its message lands late, a different number of milliseconds each time, and a frame is 33 ms. Two ways to say it. <b>Be at</b> the place I read: the encoder lands where the host <i>was</i>, late by the delay. <b>Move by</b> the difference I read: the host reads both counts in the same moment and sends the gap, which is right whenever it lands. Below, a device encoder three bits behind the host, and a message that lands late.</p>';
+    const row = el('div', 'row'); host.appendChild(row);
+    const rng = el('input'); rng.type = 'range'; rng.min = 0; rng.max = 60; rng.value = 15; rng.step = 1;
+    const lab = el('label', '', 'the message lands late by '); lab.appendChild(rng); const ms = el('span', 'key'); lab.appendChild(ms); row.appendChild(lab);
+    const st = el('div', 'stats'); host.appendChild(st);
+    const redo = () => {
+      ms.textContent = rng.value + ' ms';
+      const none = C.lateMessage(L, { mode: 'none', delayMs: +rng.value, behindBits: 3 });
+      const set = C.lateMessage(L, { mode: 'set', delayMs: +rng.value, behindBits: 3 });
+      const nudge = C.lateMessage(L, { mode: 'nudge', delayMs: +rng.value, behindBits: 3 });
+      st.innerHTML = '<div><b>' + none.errorBits.toFixed(2) + '</b><span>bits behind, left alone</span></div>' +
+        '<div><b class="' + (Math.abs(set.errorBits) > 0.01 ? 'bad' : 'ok') + '">' + set.errorBits.toFixed(2) + '</b><span>bits off after "be at" (the delay, in bits: ' + set.delayBits.toFixed(1) + ')</span></div>' +
+        '<div><b class="' + (Math.abs(nudge.errorBits) > 0.01 ? 'bad' : 'ok') + '">' + nudge.errorBits.toFixed(2) + '</b><span>bits off after "move by"</span></div>';
+    };
+    rng.oninput = redo; redo();
+    host.appendChild(el('div', 'eyebrow', 'and what a move costs'));
+    host.appendChild(el('p', 'say', 'A move rebuilds the frame\'s bits mid-frame, so the frame on the wire is torn, and a reader does not merely miss a torn frame: it may read it. Below, an encoder two bits behind corrects itself at one second, by a move of two bits or by leaning its speed 0.1 % until the two bits are made up, and GoButton\'s reader listens for three seconds. This is the LTC writer\'s law (<kbd>build/writer-core/writer.hpp</kbd>): move only when off by a whole frame or more; under that, trim.'));
+    const t = el('table'); host.appendChild(t);
+    t.innerHTML = '<tr><th>correction</th><th>frames named in 3 s</th><th>out of sequence</th><th>wrong frame read</th><th>took</th><th></th></tr>';
+    [['none', 'left two bits behind'], ['move', 'move by two bits at 1.02 s'], ['trim', 'speed 1.001 until the two bits are made up']].forEach(([mode, name]) => {
+      const r = C.tearOrTrim(L, { mode, offBits: 2 });
+      const tr = el('tr'); t.appendChild(tr);
+      tr.innerHTML = '<td>' + name + '</td><td>' + r.frames + '</td><td class="' + (r.breaks ? 'bad' : 'ok') + '">' + (r.breaks ? r.lostAt.join('<br>') : 'none') + '</td><td class="' + (r.wrong.length ? 'bad' : 'ok') + '">' + (r.wrong.length ? r.wrong.join(', ') : 'none') + '</td><td>' + (mode === 'trim' ? (r.trimSamples / 48000).toFixed(2) + ' s' : mode === 'move' ? 'one sample' : '—') + '</td><td></td>';
+      const b = el('button', '', '▶'); b.onclick = () => play(r.y, 48000, name + ' (the tear is a tick at 1 s)'); tr.lastChild.appendChild(b);
+    });
+    host.appendChild(el('p', 'key', 'the moved frame came back as a time hours away: a wrong frame, which a desk would fire a cue on. Lesson 19 in this page\'s tuning ledger: a sub-frame correction is a speed trim, never a bit move.'));
+  }
+
+  // ---------- step 5: write a reader ----------
+  function stepReader(host) {
+    host.innerHTML = '<div class="eyebrow">step 5 · write a reader</div><h2>Now read it back yourself.</h2>' +
+      '<p class="say">Break it ended by saying this is where you write one. Here is the plainest reader there is: it times the gaps between zero crossings, calls a gap short or long against a fixed bit of twenty samples, shifts bits into a register and reads a frame when the sync word arrives. It reads the clean tape and the upside-down one. It fails two. Edit it and press run: the tapes are a clean second of 30 fps at 48 kHz made by GoButton\'s encoder, the same with softened edges and noise, the same upside down and 30 dB down, and the same run 40 % fast. Three ideas, in the order they help: a threshold band instead of the sign; a band set from the tape\'s own peak, not a fixed number; a running measure of the bit, refreshed by every 0 and every 1. When all four pass, take the gauntlet: twenty-six files, <kbd>node "Projects/SMPTE LTC/hostile/gauntlet.mjs" run your-reader.mjs</kbd>, and the bar is no wrong frame anywhere.</p>';
+    const ta = el('textarea'); ta.value = C.STARTER; ta.spellcheck = false; host.appendChild(ta);
+    const row = el('div', 'row'); host.appendChild(row);
+    const run = el('button', 'on', 'run on the four tapes'); row.appendChild(run);
+    const reset = el('button', '', 'start again'); reset.onclick = () => { ta.value = C.STARTER; }; row.appendChild(reset);
+    const out = el('div'); host.appendChild(out);
+    const tapes = C.readerTapes(L);
+    const go = () => {
+      let read; try { read = C.compileReader(ta.value); } catch (e) { out.innerHTML = '<p class="say bad">' + esc(String(e)) + '</p>'; return; }
+      const t = el('table'); out.innerHTML = ''; out.appendChild(t);
+      t.innerHTML = '<tr><th>tape</th><th>frames sent</th><th>named</th><th>right</th><th>wrong</th><th>twice</th><th></th><th></th></tr>';
+      let passed = 0;
+      tapes.forEach((tape) => {
+        const s = C.scoreReader(read, tape); if (s.pass) passed++;
+        const tr = el('tr'); t.appendChild(tr);
+        tr.innerHTML = '<td>' + tape.name + '</td><td>' + s.of + '</td><td>' + s.named + '</td><td>' + s.right + '</td><td class="' + (s.wrong ? 'bad' : '') + '">' + s.wrong + '</td><td class="' + (s.twice ? 'bad' : '') + '">' + s.twice + '</td><td class="' + (s.pass ? 'ok' : 'bad') + '">' + (s.error ? esc(s.error) : s.pass ? 'pass' : 'fail') + '</td><td></td>';
+        const b = el('button', '', '▶'); b.onclick = () => play(tape.y, 48000, tape.name); tr.lastChild.appendChild(b);
+      });
+      out.appendChild(el('p', passed === 4 ? 'say ok' : 'say', passed + ' of 4. ' + (passed === 4 ? 'Every tape read, no wrong frame: your reader is ready for the gauntlet.' : 'A pass is no wrong frame, nothing named twice, and at most two of the sent frames missed (the first frame has no sync word before it).')));
+    };
+    run.onclick = go; go();
+  }
+
+  const STEPS = [
+    { name: 'one law, three copies', build: stepLaw },
+    { name: 'side by side', build: stepSide },
+    { name: 'held to each other', build: stepHeld },
+    { name: 'move by, not to', build: stepMove },
+    { name: 'write a reader', build: stepReader },
+  ];
+  let cur = 0;
+  function nav() { $('nav').innerHTML = ''; STEPS.forEach((s, i) => { const b = el('button', i === cur ? 'on' : '', (i + 1) + ' · ' + s.name); b.onclick = () => go(i); $('nav').appendChild(b); }); }
+  function go(i) { hush(); cur = i; nav(); const host = $('step'); host.innerHTML = ''; STEPS[i].build(host); }
+  go(0);
+})();
+</script>
+</body>
+</html>
