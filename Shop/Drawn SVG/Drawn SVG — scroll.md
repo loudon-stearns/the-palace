@@ -50,6 +50,34 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-deposit-ceremony" -->
+### 2026-11-17 — the second light enrichment round
+
+the second light enrichment round: Deposit Ceremony, one piece
+
+The job placed-before-read is the piece: placed on 2026-11-29 as a proposal in Deposit Ceremony's rich face, after a second verdict of keep once one line changed, which the maker changed. It was finished on 2026-11-17 and held in the workshop until Loudon's word, because its line says how one deposit met its read. The working session sent him the picture on 2026-11-29 before he agreed to its placing; the bench records no words of his on it. The job words-wait is the first version; its challenger sent it back for a small remake and it is kept here, not placed. See challenge.md beside this file. deposit-record.json is written once by `python3 make.py gather`; both scripts check it against git.
+
+**What each piece claims, written before it was made:**
+- words-wait: In one deposit (D-2026-11-04-AUDILLUSIONS), the words were written to a branch and fixed there three times within 13 minutes of being written (3 factual fixes, a cold reader's 21, a second reader's 6), then sat on the branch with no new commit for 3 days 22 h, and reached main in one merge whose message records that every word was read. The record does not show when the words were put in front of their reader.
+- placed-before-read: In one deposit (D-2026-11-04-AUDILLUSIONS), the map's yes came as a title change, not a read of the words, so the words were placed on a branch, outside canon: written, then fixed three times (3 factual fixes, a cold reader's 21, a second reader's 6), all within 13 min 25 s. They then sat with no new commit for 3 days 22 h and reached main in one merge whose message records that every word was read. Of the 6 deposits run under v2.8 and v2.9, it is the only one placed on a branch before its read; in 4 the read came first. The record does not show when the words were put in front of their reader.
+
+**Each piece, and who has seen it:**
+- **words-wait**, for Deposit Ceremony, Anything waiting on Loudon's read waits in a worktree of its own, on a branch, never in a scratch folder; it merges to main after his yes. · hand: the deposit's five branch commits and its merge, read from git (merge f91572e2, branch 4bee43f9..47a76840) into deposit-record.json, and checked against git again on every run → hand: fix counts read two ways, from each commit body's own numbering and from git's numstat → Drawn SVG → hand: headless Chrome rasterises the SVG to PNG at 2x · nobody has seen this yet
+- **placed-before-read**, for Deposit Ceremony, Anything waiting on Loudon's read waits in a worktree of its own, on a branch, never in a scratch folder; it merges to main after his yes. · hand: the same record as words-wait (deposit-record.json, checked against git), plus the six v2.8/v2.9 runs from the tuning ledger, each row citing its commit or ledger line; the script checks the six against the ledger's run lines and the repeat's origin against the diffs → Drawn SVG → hand: headless Chrome rasterises the SVG to PNG at 2x · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [words-wait: Deposit Ceremony — words wait on a branch.svg](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — words wait on a branch.svg)
+- [words-wait: Deposit Ceremony — words wait on a branch.png](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — words wait on a branch.png)
+- [placed-before-read: Deposit Ceremony — placed before the read.svg](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — placed before the read.svg)
+- [placed-before-read: Deposit Ceremony — placed before the read.png](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — placed before the read.png)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 3 batches from 2026-11-17 by deposit-maker at 694ea27e, b67afdbf · folder Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/ · presented 2026-11-29 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-animate-the-background" -->
 ### 2026-11-17 — the second light enrichment round
 

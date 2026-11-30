@@ -65,6 +65,22 @@ _Loudon's standing direction for this ceremony — never regenerated. It holds u
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-deposit-ceremony" -->
+### 2026-11-17 — the second light enrichment round
+
+Made for this page through the Shop, beside: Anything waiting on Loudon's read waits in a worktree of its own, on a branch, never in a scratch folder; it merges to main after his yes.. Nothing here is wired into the page; that is still the page's call.
+
+The whole round, with what each piece claims and who has seen it, is on [Drawn SVG's scroll](Shop/Drawn SVG/Drawn SVG — scroll.md). Nobody has seen any of these yet.
+
+**Artifacts:**
+- [words-wait: Deposit Ceremony — words wait on a branch.svg](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — words wait on a branch.svg)
+- [words-wait: Deposit Ceremony — words wait on a branch.png](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — words wait on a branch.png)
+- [placed-before-read: Deposit Ceremony — placed before the read.svg](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — placed before the read.svg)
+- [placed-before-read: Deposit Ceremony — placed before the read.png](Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/Deposit Ceremony — placed before the read.png)
+
+<sub>a link from the Shop · 2 pieces for Deposit Ceremony · folder Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/ · presented 2026-11-29 by the bench (Shop/shop.mjs present)</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="run-543460d055" -->
 ### 2026-10-14 — D-2026-10-14-LOUDLIVE
 
