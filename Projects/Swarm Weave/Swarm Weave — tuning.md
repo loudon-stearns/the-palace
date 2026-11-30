@@ -35,3 +35,8 @@ What Swarm Weave's steward cycles taught the page, and the changes to the house 
    > *Where they stand (2026-11-29):* the Bridge lens and stratified random are built into `partition-palace.py` (`--lens bridge`, `--lens stratified`) and ran in the 2026-09-24 weave. The Deep-Structure lens is not built yet. Its first cut lives in this page's workshop (`deep-structure/`): the 64 pattern tags that weave's workers left, read into 14 families. Not one tag used the eight names above, so the eight are where the index began, not its vocabulary.
 
 - run · 2026-11-29 · cycle 1 · taught item 1, proposed items 2, 3 for canon
+
+## From cycle 2 — 2026-11-29
+
+4. A Deep-Structure family fails when its name is broad enough to be the palace's own method, not when its finds came from one room; so the test of a family is whether a worker inside it can split it, and a split that two rooms draw out independently is a key. *(offered by the steward, cycle 2)*
+- run · 2026-11-29 · cycle 2 · taught item 4

@@ -1,0 +1,34 @@
+{
+ "family": "structural-identity-is-the-finding",
+ "run": "2026-11-30, Swarm Weave cycle 2, one palace-reader worker, brief room-worker.md, room from rooms.py seed 20261130",
+ "note": "The worker's report, kept whole for every verdict that held or showed; null and fake verdicts keep their reason in brief. Quotes were checked against the pages by the steward: all present.",
+ "pairs": [
+  {"a": "Douglas Hofstadter", "b": "Portamento and Physical Pitch Modeling", "verdict": "fake", "spark": 2, "why": "Hofstadter is the test for real analogy and any 'same law' page passes it; Portamento adds nothing particular."},
+  {"a": "Douglas Hofstadter", "b": "Rank-N Lattice Analysis", "verdict": "fake", "spark": 2, "why": "Same general license; Exponential Decay Curvature stands in unchanged."},
+  {"a": "Douglas Hofstadter", "b": "Striatum", "verdict": "holds", "spark": 3, "link_type": "mirrors",
+   "quote_a": "DSP math and musical feeling are both true descriptions of the same sound.",
+   "quote_b": "Spinoza's intuition and the basal ganglia are describing the same phenomenon from different floors.",
+   "swap_test": "What joins them is Hofstadter's levels of description, not his analogy test: one phenomenon, two true descriptions at different floors. Exponential Decay Curvature's rates are a timescale, not a level, so the reading changes; Portamento in Striatum's place is much weaker. A neighbouring shape, not this family's."},
+  {"a": "Exponential Decay Curvature", "b": "Leverage Points Framework", "verdict": "fake", "spark": 1, "why": "Leverage Points says 'same pattern' in one closing sentence and shows no structure."},
+  {"a": "Exponential Decay Curvature", "b": "Striatum", "verdict": "fake", "spark": 1, "why": "Rank-N rhymes with the curve better; Striatum's floors are felt versus neural, a different kind of two."},
+  {"a": "Leverage Points Framework", "b": "Portamento and Physical Pitch Modeling", "verdict": "null", "spark": 1},
+  {"a": "Leverage Points Framework", "b": "Striatum", "verdict": "null", "spark": 1, "why": "Both mention the Four Pillars; a hub, not this shape."},
+  {"a": "Leverage Points Framework", "b": "Three.js", "verdict": "null", "spark": 1},
+  {"a": "Rank-N Lattice Analysis", "b": "Striatum", "verdict": "fake", "spark": 1, "why": "One method parameterized against two descriptions of one thing; they meet only at 'same'."},
+  {"a": "Striatum", "b": "Three.js", "verdict": "null", "spark": 1, "why": "Three.js's real partner here is Rank-N: 'one stored field read in two directions' against 'so the picture and the sound cannot drift'. One buffer, two readers. Never paired, no link on the map."}
+ ],
+ "probes": [
+  {"page": "Threshold Conatus", "verdict": "shows", "spark": 3, "rhymes_with": "Portamento and Physical Pitch Modeling",
+   "quote": "Kuramoto Coupling, Lateral Access, and Trickster are all expressing threshold conatus in different disciplinary languages. Should this shared structural principle become a named entry, or does Threshold Conatus already name it sufficiently?",
+   "swap_test": "Both reach for Action Potential Oscillator and Kuramoto Coupling as the shared frame (the third-node convergence). Swap in Hofstadter and it flips: much of Threshold Conatus is the loose kind of analogy. The page claims the shape and is the best test case for where it fails."},
+  {"page": "Murmuration", "verdict": "shows", "spark": 3, "rhymes_with": "Three.js",
+   "quote": "and that morph is a *flocking* parameter, not a crossfade.",
+   "swap_test": "Both insist the generating system really drives the output, not a cosmetic stand-in ('not a cosmetic sine stand-in'). Hofstadter fits only through his general real-versus-decorative line."},
+  {"page": "The Blindspot Is the Surprise Fuel", "verdict": "null", "spark": 1},
+  {"page": "Mermaid", "verdict": "null", "spark": 1},
+  {"page": "Revival Ceremony", "verdict": "null", "spark": 1, "why": "Test-by-making, not structure mapping."},
+  {"page": "OBS", "verdict": "null", "spark": 1}
+ ],
+ "gloss": {"reading": "two-shapes", "note": "As written it is the palace's whole method (the Jewel's 'a connection you had to force is not a find'), so it fits almost any page. Under it: 'a cross-domain analogy is real when the structure maps' (Hofstadter, the decay curve against the compressor, Portamento's spring), and 'one object, two readings' (the decay curve as envelope or waveform, Rank-N's field read two ways, Three.js's one buffer, Striatum's floors), an identity rather than an analogy, mostly housed by Dissolutions already. The Kuramoto convergence is a third thing, a shared hub in the link graph. Leverage Points carries none of these beyond one sentence."},
+ "summary": "One of ten pairs held, on a neighbouring shape, and two of six probes showed. As a key, 'structural identity is the finding' is the palace's mood, not a shape it keeps; the real keys are narrower: 'one stored object, two readers' (Rank-N with Three.js) and 'levels of description' (Hofstadter with Striatum)."
+}

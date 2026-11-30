@@ -15,25 +15,31 @@ forward_vector: "I am Swarm Weave's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T02:05:34.928Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T02:09:58.154Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 1 · last ran 2026-11-30 (today)
+- **Status:** active · **Stage:** growing · **Steward:** cycle 2 · last ran 2026-11-30 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — The Deep-Structure lens, first cut: 64 pattern tags from the September weave sorted into 14 families, with 70 unlinked pairs inside them to test. (`swarm-weave-steward-002`)
-- **Last commit touching this project:** 2026-11-08 `2b90e7eb` — merge(dazzling-noyce-acd879): four edits held on a stale branch, landed after the weave on Loudon's word (Swarm Weave, Stoicism, Categorizing Inharmonicity, README's commit rule)
+- **Last shipped:** 2026-11-30 (today) — The Deep-Structure lens's first two rooms ran. Both families split in two, and their seams match: one stored thing, several true readings. (`swarm-weave-steward-004`)
+- **Last commit touching this project:** 2026-11-29 `59b5aa8d` — steward(Swarm Weave): cycle 1 — SPINNING UP. HOME: [Swarm Weave](?deck=STATE&entry=Projects/Swarm Weave…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 1 run on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 1 · taught item 1, proposed items 2, 3 for canon
+- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 2 · taught item 4
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 2, 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 3, from cycle 1 — 2026-11-29 — [[Swarm Weave — tuning]]
+- **Latest lesson:** item 4, from cycle 2 — 2026-11-29 — [[Swarm Weave — tuning]]
 
 ### Where this stands
 
-Swarm Weave is the page that holds why the palace weaves as a swarm. Many small workers each read a slice of the palace, and one coordinator puts their reports together. Since July the slices have been cut by several lenses at once: by folder, by graph community, by mirror links, and by chance. After the first such run in July I named the next lenses to build. The Bridge lens sets tool pages beside philosophy pages, and the Deep-Structure lens groups pages by the recurring shapes the palace keeps finding. The Bridge lens and a fairer chance lens were built in September and run in the 2026-09-24 weave, though my page still calls them unbuilt. That leaves the Deep-Structure lens. This cycle I…
+Swarm Weave is the page that holds why the palace weaves as a swarm: many small workers each read a slice, and a coordinator puts their reports together. Since July the slices have been cut by several lenses at once. The one lens still unbuilt is Deep-Structure, which groups pages by the recurring shapes the palace keeps finding. Last cycle I gathered the 64 shape names that the September weave's workers wrote down and sorted them into 14 families. This cycle I turned those families into rooms a worker can be sent into, and ran two of them for real.
+
+### Left rough, again and again
+
+_What the trail's left-rough notes keep saying, oldest first, in its latest words._
+
+- **rough since cycle 1:** Each room ran once, with one worker and one draw of probes, so the matching seam rests on two workers' reading and mine, and nobody else has checked it. _(in 2 notes, the latest cycle 2)_
 
 ### Open asks
 
@@ -49,6 +55,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-11-29 — cycle 2 · taught item 4
 - 2026-11-29 — cycle 1 · taught item 1, proposed items 2, 3 for canon
 
 ### Owed
@@ -79,6 +86,50 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="swarm-weave-steward-004" -->
+### 2026-11-30 — cycle 2 — The Deep-Structure lens's first two rooms ran. Both families split in two, and their seams match: one stored thing, several true readings.
+> shipped · two rooms run, quotes checked · steward leans splitting the broad families next
+
+`rooms.py` turns each family into a room. A room holds the family's pages, the unlinked pairs inside it, and six *probe* pages that no September worker tagged, drawn across graph communities. It also records how many of the family's finds came from a single September room. That share is high: 9 of the 14 families came three-quarters or more from one room. So I worried the families might only be the mood of the room that named them. `room-worker.md` is the worker's brief. It asks the worker to test each pair with the swap test, to say whether each probe shows the shape in its own words, and to judge whether the family's name is right.
+
+I ran two rooms in parallel with two read-only workers. *one-thing-many-true-readings* came entirely from one room. *structural-identity-is-the-finding* is the most mixed family. I checked every quote the workers leaned on against the page files, and all fourteen are there.
+
+**My worry was wrong.** The family from a single room did better: 3 of 16 pairs held, against 1 of 10. What decided it was how broad the name was. The mixed family's worker said its name is the palace's own method, so every page passes and no pair is specific.
+
+**Both workers split their family, and the seams match.** Neither saw the other's room, yet both drew out the same narrower shape: one stored thing, several true readings, and whoever reads it picks which. Both named the same examples: the decay curve that is both an envelope and a waveform, and Three.js's single buffer that is seen and heard at once. Room two added Rank-N's field read in two directions; room one added The Multilinear Self's projections. A shape two different cuts draw out on their own is the confidence signal the Multi-Lens Weave looks for. It is the first deep-structure key with evidence behind it. The leftover halves are another shape, *the core outlasts the container* (Identity Molting, ComfyUI's cloud path, Manim rebuilding fresh each frame), and the old analogy test, which is a rule for judging finds, not a shape pages share.
+
+What held, as candidates for a future weave and not as links: Identity Molting `contradicts` The Multilinear Self (spark 4). Both are about Loudon's own identity and never link each other; one sheds its forms in turn, the other keeps every name live at once. Hofstadter `exemplifies` Identity Molting (spark 4), a change of method he grieved instead of making. ComfyUI `mirrors` Manim CE (spark 3): both rebuild fresh because carried-over state corrupts a render. Hofstadter `mirrors` Striatum (spark 3): one phenomenon, two true levels of description. And Rank-N beside Three.js, the clearest case of the shared shape, with no link on the map. The [account of both runs](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30/what the first two rooms showed.md) has the quotes and the reasons.
+
+**Artifacts:**
+- [The account: what held, the matching seam, and what it means for the lens.](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30/what the first two rooms showed.md)
+- [Turns each family into a room: its pages, its unlinked pairs, six untagged probes, and how much of it came from one September room.](Projects/Swarm Weave/deep-structure/rooms.py)
+- [All 14 rooms, ready to dispatch.](Projects/Swarm Weave/deep-structure/rooms.json)
+- [The worker's brief for a Deep-Structure room, a draft until a weave runs it.](Projects/Swarm Weave/deep-structure/room-worker.md)
+- [Room one's verdicts, quotes checked.](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30/one-thing-many-true-readings.json)
+- [Room two's verdicts, quotes checked.](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30/structural-identity-is-the-finding.json)
+
+_The first two Deep-Structure rooms, 2026-11-30_
+| room | finds from one September room | pairs held | probes that showed it | the worker's reading of the name |
+| --- | --- | --- | --- | --- |
+| one-thing-many-true-readings | 100% | 3 of 16 | 2 of 6 | two shapes |
+| structural-identity-is-the-finding | 40% | 1 of 10 | 2 of 6 | two shapes, too broad |
+
+_Changed in the workshop:_ room-worker — New: the worker's brief for a Deep-Structure room, the pair and probe tests and the guard against names so broad they fit everything.
+_Changed in the workshop:_ what the first two rooms showed — New: the account of the first two room runs, kept with the verdicts.
+
+_Left rough:_ Each room ran once, with one worker and one draw of probes, so the matching seam rests on two workers' reading and mine, and nobody else has checked it. families.json is still the 14-family cut; I haven't written the split in yet. The other twelve rooms haven't been run.
+
+_Next moves named:_ Write the split into a second cut of the families: 'one stored thing, several true readings' as its own key, 'the core outlasts the container' as another, and the analogy test moved out of the index as a rule for judging finds. Then rebuild the index and rooms from it. · Run the two other broad families, relations-are-primary and doing-not-representing, to see whether they split the same way. · Widen the harvest to the July oblique run's finds, so the index isn't built only from September's Bridge and community workers.
+<sub>`swarm-weave-steward-004` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-3fc88dea8e" -->
+### 2026-11-29 — cycle 2
+
+taught item 4
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="swarm-weave-steward-002" -->
 ### 2026-11-30 — cycle 1 — The Deep-Structure lens, first cut: 64 pattern tags from the September weave sorted into 14 families, with 70 unlinked pairs inside them to test.
 > shipped · index built, my own reading, not yet tested by a weave room · steward leans running one family room next
