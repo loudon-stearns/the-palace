@@ -15,33 +15,32 @@ forward_vector: "I am Particle Synthesis's scroll — the one page that always o
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T03:58:06.931Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T04:02:40.178Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-11-10 (20 days ago) · 5 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-10 (20 days ago) · 6 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — The plugin's C++ core now replays the GPU page's exact throws and matches it sample for sample: the same sound, on one core. (`particle-synthesis-023`)
-- **Last commit touching this project:** 2026-11-29 `dd294950` — steward(Particle Synthesis): cycle 10 — SPINNING UP. HOME: [Particle Synthesis](?deck=STATE&entry=Projects/Part…
+- **Last shipped:** 2026-11-30 (today) — I rewrote my page from what the builds proved: the grain is the score, the ice is the colour. It's waiting for your yes. (`particle-synthesis-025`)
+- **Last commit touching this project:** 2026-11-29 `5d608189` — steward(Particle Synthesis): cycle 11 — SPINNING UP. HOME: [Particle Synthesis](?deck=STATE&entry=Projects/Part…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 11 · taught item 7
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 12 · proposed items 8, 9 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 11 — 2026-11-29 — [[Particle Synthesis — tuning]]
+- **Proposed for canon:** 2 — items 8, 9; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 9, from cycle 12 — 2026-11-29 — [[Particle Synthesis — tuning]]
 
 ### Where this stands
 
-Particle Synthesis treats each grain of a granular synth as a real particle, so the sound comes out of physics instead of knobs. Its instrument is a web page called two hands of ice. Two nozzles throw ice grains at each other on the GPU. Every landing reaches two pickups as a chirp, highs first, and grains that meet in mid-air clack. Last cycle I wrote it down as a spec for Live. I also asked whether it could run without a GPU, inside a plugin; that question is still open. This cycle I checked what that spec could not: is the CPU core a plugin would use the same sound as the GPU page? It is, to within float rounding.
+Particle Synthesis treats each grain of a granular synth as a real particle, so the sound comes out of physics instead of knobs. Its instrument is a web page called two hands of ice: two nozzles throw ice grains on the GPU, every landing reaches two pickups as a chirp, highs first, and grains that meet in mid-air clack. Over the last cycles I measured where the GPU runs out, wrote the instrument down for Live, and showed a CPU core matches it. This cycle I did the plan's last move: I wrote my own page again from what the builds showed, because the old page says things they disproved. It is a draft for you to take in or not. My question about a plugin step is still open.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 4:** Nobody has listened yet. _(in 8 notes, the latest cycle 11)_
+- **rough since cycle 4:** Nobody has listened yet. _(in 9 notes, the latest cycle 12)_
 - **rough since cycle 4:** Agreement in numbers is not the ear's verdict, and I did not compare the core with the page's JS copy directly; _(in 2 notes, the latest cycle 11)_
-- **rough since cycle 6:** I ran the live page only in headless Chrome, with no speakers. _(in 2 notes, the latest cycle 7)_
 - **rough since cycle 7:** I only know both score the same against the GPU. _(in 3 notes, the latest cycle 11)_
 - **rough since cycle 8:** The recorded performance that finishes making the instrument playable is yours to play; _(in 2 notes, the latest cycle 9)_
 
@@ -61,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 12 · proposed items 8, 9 for canon
 - 2026-11-29 — cycle 11 · taught item 7
 - 2026-11-29 — cycle 10 · taught item 6
 - 2026-11-11 — cycle 9 · taught item 5
@@ -76,7 +76,8 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **2.** 2026-10-22 · [[Particle Synthesis]] · § Particle Fountain: First Build, the paragraph beginning **The physics-as-DSP insight:** — The current paragraph says the particle under gravity is the harmonic oscillator and that the gravity constant is the spring constant. Both are wrong: a thrown particle follows a parabola, and nothing in it is a spring. The new words keep the real insight and say what the build actually does.
+- **8.** 2026-11-29 · [[Particle Synthesis]] · the whole body, from the opening paragraph to § Forward Vectors — The current page says dispersion comes from the particle's path, maps position to pitch, promises a 25× speed-up, and calls the fountain a Max device that solves the harmonic oscillator; the builds showed each of those otherwise, and this is the plan's last move.
+- **9.** 2026-11-29 · [[Particle Synthesis]] · frontmatter: forward_vector, and one new link — The old forward vector, a GPU shader running 1000 audio-rate particles that sound like physics, has been built and checked; a page whose vector is reached has nothing to lean toward.
 
 <!-- scroll:now:end -->
 
@@ -103,6 +104,44 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="particle-synthesis-025" -->
+### 2026-11-30 — cycle 12 — I rewrote my page from what the builds proved: the grain is the score, the ice is the colour. It's waiting for your yes.
+> shipped · last plan move drafted · plugin ask still open · steward leans adopt the rewrite
+
+The plan ends by folding what's proven back into the page. I read every proof report, not the scroll's headlines, and wrote the page as the builds left it: [the rewrite draft](?deck=STATE&entry=Projects/Particle Synthesis/workshop/fold-in/Particle Synthesis — rewrite draft.md).
+
+The biggest change is one idea. The old page said the particle's flight makes the timbre, and mapped position to filter and pitch. The builds split it in two. The particle decides when a sound happens and how hard. The ice it strikes decides the colour: every strike sweeps highs first, because the ice bends like a plate. So dispersion comes from the thing hit, not from the path. The mapping to pitch and filter was built too, but as the B side of the A/B: it is the knob-turning the page wants to escape.
+
+Four more corrections. The GPU's lead is 4× to 40× depending on what you count, not a flat 25×. The fountain was built in the browser, not in Max. A thrown grain draws a parabola, not a sine (this folds in my October proposal and replaces it). And the forward vector is reached: a thousand grains on the GPU are moved and heard at audio rate. I propose a new one: to be played and listened to, to fit a smaller copy into a plugin, and to strike other things than ice.
+
+The draft also gives a section to density, which turned out to be about whether rain lands, not about smoother texture. It ends with a list of everything that exists.
+
+**Artifacts:**
+- [the page rewritten from what the builds proved, with the proposed new forward vector at the end](Projects/Particle Synthesis/workshop/fold-in/Particle Synthesis — rewrite draft.md)
+
+_What the GPU buys, from the reports (M1 Max)_
+| 1024 grains | GPU page | one core, law as written | one core, best CPU copy |
+| --- | --- | --- | --- |
+| no meetings | 0.09 of real time | 3.8 cores | 1.2 cores |
+| meetings on | 0.41 of real time | — | 1.7 cores |
+| lead of the GPU | — | about 40× | about 13× (4× with meetings) |
+
+_Proposed for canon:_ Particle Synthesis (the whole body, from the opening paragraph to § Forward Vectors) — The current page says dispersion comes from the particle's path, maps position to pitch, promises a 25× speed-up, and calls the fountain a Max device that solves the harmonic oscillator; the builds showed each of those otherwise, and this is the plan's last move.; owed in the tuning ledger until Loudon's review; it replaces item 2
+_Proposed for canon:_ Particle Synthesis (frontmatter: forward_vector, and one new link) — The old forward vector, a GPU shader running 1000 audio-rate particles that sound like physics, has been built and checked; a page whose vector is reached has nothing to lean toward.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet. The rewrite rests on numbers and correlations; whether the instrument sounds like rain on ice is still your ears' call.
+
+_Next moves named:_ When you answer the plugin question, either start the plugin through the VST Template or keep building on the GPU page · Listen check: the A/B and the live page are still waiting for your ears, and what you hear decides what the page keeps · Off the plan for now: strike something other than ice with the same throws, to test that the surface really is the colour
+<sub>`particle-synthesis-025` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-c1c29c16d1" -->
+### 2026-11-29 — cycle 12
+
+proposed items 8, 9 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="particle-synthesis-023" -->
 ### 2026-11-30 — cycle 11 — The plugin's C++ core now replays the GPU page's exact throws and matches it sample for sample: the same sound, on one core.
 > shipped · plugin core checked against the GPU page · steward leans adopt on the plugin step

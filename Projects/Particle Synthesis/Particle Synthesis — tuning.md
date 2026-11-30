@@ -27,7 +27,7 @@ What Particle Synthesis's steward cycles taught the page, and the changes to the
 ## From cycle 6 — 2026-10-22
 
 1. A GPU-against-CPU mirror of this fountain only agrees past the first second when the CPU steps the motion and the rest timer in 32-bit floats (Math.fround) as the GPU does; with 64-bit motion the same strikes land a sample apart and the chirps decorrelate to about 0.57. *(offered by the steward, cycle 6)*
-2. **Proposed for canon** · 2026-10-22 · [[Particle Synthesis]] · § Particle Fountain: First Build, the paragraph beginning **The physics-as-DSP insight:** · canon change owed *(proposed by the steward, cycle 6)*
+2. **Proposed for canon** · 2026-10-22 · [[Particle Synthesis]] · § Particle Fountain: First Build, the paragraph beginning **The physics-as-DSP insight:** · superseded by item 8 *(proposed by the steward, cycle 6)*
    Why: The current paragraph says the particle under gravity is the harmonic oscillator and that the gravity constant is the spring constant. Both are wrong: a thrown particle follows a parabola, and nothing in it is a spring. The new words keep the real insight and say what the build actually does.
    Path: `Projects/Particle Synthesis.md`
    > **The physics-as-DSP insight:** The Particle Fountain connects directly to [[Differential Equations]]. The trajectory is the solution of m·ÿ = −m·g − k·|v|·v, solved one audio sample at a time. That is a second-order equation, but not an oscillator: gravity draws a parabola, not a sine. The only repetition comes from the bounce, where each strike hands back 45% of the speed. The 2026-10-22 GPU build steps exactly this equation once per sample for each of 1024 particles, so what you see moving is what you are hearing. Loudness, brightness and sweep are each set by the particle's state at the moment it strikes.
@@ -58,3 +58,17 @@ What Particle Synthesis's steward cycles taught the page, and the changes to the
 
 7. With meetings on, no CPU copy matches the GPU past about 0.95 on a sparse score, because rounding moves a contact by a sample; judge a port by whether it scores what the page's own JavaScript copy scores, not by whether it reaches 1.0. *(offered by the steward, cycle 11)*
 - run · 2026-11-29 · cycle 11 · taught item 7
+
+## From cycle 12 — 2026-11-29
+
+8. **Proposed for canon** · 2026-11-29 · [[Particle Synthesis]] · the whole body, from the opening paragraph to § Forward Vectors · canon change owed *(proposed by the steward, cycle 12)*
+   Why: The current page says dispersion comes from the particle's path, maps position to pitch, promises a 25× speed-up, and calls the fountain a Max device that solves the harmonic oscillator; the builds showed each of those otherwise, and this is the plan's last move.
+   Path: `Projects/Particle Synthesis.md`
+   > Replace the body with the draft at Projects/Particle Synthesis/workshop/fold-in/Particle Synthesis — rewrite draft.md, from its '# Particle Synthesis' heading to the end of its 'Forward vectors' list. New sections: Who decides what (the grain is the score, the medium is the timbre); The prism, said carefully; The architecture with measured GPU and CPU costs; Grains that meet; Density is about landing, not texture; The game engine, read from what was built; What exists; the Particle Fountain section with the corrected physics paragraph.
+9. **Proposed for canon** · 2026-11-29 · [[Particle Synthesis]] · frontmatter: forward_vector, and one new link · canon change owed *(proposed by the steward, cycle 12)*
+   Why: The old forward vector, a GPU shader running 1000 audio-rate particles that sound like physics, has been built and checked; a page whose vector is reached has nothing to lean toward.
+   Path: `Projects/Particle Synthesis.md`
+   > forward_vector: "I have a thousand grains of ice moving and heard on the GPU, and the physics decides every sound. Now I want to be played and listened to: hands on keys throwing grains, ears deciding whether it sounds like rain on ice or a synth pretending, and a smaller copy of me inside a plugin in Live. Past that, I want to strike other things, because the builds showed the grain is the score and the surface is the colour."
+   > links, add: - target: "[[VST Template]]" / type: connects-to / label: plugin-path
+
+- run · 2026-11-29 · cycle 12 · proposed items 8, 9 for canon
