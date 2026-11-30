@@ -15,13 +15,13 @@ forward_vector: "I am Compressor Design's scroll — the one page that always op
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T13:42:41-05:00 from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T19:05:19.200Z from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
 - **Status:** active · **Stage:** growing · **Steward:** none — this project has no permanent steward yet
 - **Plan:** agreed 2026-11-30 (today) · 0 made things since
 - **Waiting on you:** nothing
-- **Last shipped:** nothing on the board yet — but the bundle holds 3 media files (see the making trail)
-- **Last commit touching this project:** 2026-11-30 `ee66e285` — edit(Compressor Design): the scroll's first Plan: eleven moves, one lesson per section of the entry and one that binds them; on Loudon's "Yes, write the Plan" of 2026-11-30
+- **Last shipped:** nothing on the board yet — but the bundle holds 4 media files (see the making trail)
+- **Last commit touching this project:** 2026-11-30 `5d688e80` — edit(Compressor Design): the Plan's open question is answered: the lessons are built in Web Audio; on Loudon's "Web Audio" of 2026-11-30, relayed
 
 ### Where this stands
 
@@ -68,6 +68,18 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="made-2026-11-30-the-curve-alone" -->
+### 2026-11-30 — The curve alone: the Plan's first lesson, made and not yet heard
+
+The Plan's first move, hearing the curve alone. A compressor with a threshold and a ratio and no memory, walked in six steps from a wire to a test of the claim that closes the entry's section The curve. The working session made it in Web Audio on Loudon's "Yes, start it" of 2026-11-30, as it relays his words, and it sits on the rich face under The curve as a proposal. What plays is the same function that is drawn and checked.
+
+Its last step measures the section's claim and does not wholly agree with it: a −24 dB note and a −6 dB note through a −18 dB threshold at 4:1 come out with peaks 9 dB apart, not 18, with the harmonics the claim names. The entry's claim and the Plan's first move are as they were; whether either changes is Loudon's to say.
+
+**Artifacts:**
+- [the curve alone](Projects/Compressor Design/Compressor Design — rich — the curve alone.html)
+
+<sub>hand-appended · lesson · sketch · proposal · its numbers run headless by the bundle's check (53 PASS) and the piece checker (0 errors); seen in headless Chromium only; nobody has heard it and no challenger has read it</sub>
+<!-- /scroll:entry -->
 <!-- scroll:entry id="plan-2026-11-30T13-42-41-05-00" -->
 ### 2026-11-30 — Plan revised: the tool is Web Audio
 

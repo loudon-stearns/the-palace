@@ -1,0 +1,527 @@
+<!doctype html>
+<!--
+  title: Compressor Design — rich — the curve alone
+  born: 2026-11-30
+  links: [[Compressor Design]] (connects-to · rich-face-piece) · the first lesson of the scroll's Plan, for § The curve · the knee in the spectrum, set to W = 0, is this lesson's curve
+  forward_vector: I am the first compressor of the sequence, and the walk up to the curve section's claim. A threshold and a ratio with nothing else around them: first a wire; then the rule in numbers; then the gain swinging inside one cycle because nothing remembers; then the harmonics that bending makes, up to a clipper; then a phrase, where the gain is a band and not a line; and last the test of what the page says, that such a box gives harmonics and not dynamics, with a fader moved once a note beside it. I change only when the section I serve does, and every later lesson has to be able to come back to me.
+  sound: nothing plays until Play is clicked; the AudioContext and its worklet are made on that click. Changing step stops the sound, and so does hiding the tab. The compressor that plays is the core's own function, run in an AudioWorklet; no other compressor follows it.
+  check: Projects/Compressor Design/Compressor Design — rich — check.mjs runs this page's core and its worklet in Node.
+-->
+<html lang="en" class="skin-graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- needs nothing of its host: no device, no storage, no file, no host; sound only on a click -->
+<meta name="piece:needs" content="">
+<title>The curve alone · Compressor Design</title>
+<meta name="theme-color" content="#0a0a0f">
+<style data-furniture="_ops/loudon-live/design-system/controls.css 2026-11-03">
+/* The browser's furniture, re-dressed: inlined from _ops/loudon-live/design-system/controls.css on 2026-11-03 (_ops/furniture-fanout/furnish.py).
+   In a layer, so every rule this page writes wins. Left out, because the page dresses it: button, field. */
+@layer furniture {
+:where(*) { --fx-bg: var(--bg, #0a0a0f); --fx-bg-elev-1: var(--bg-elev-1, #12121a); --fx-bg-elev-2: var(--bg-elev-2, #1a1a28); --fx-bg-elev-3: #22222e; --fx-fg-1: var(--fg-1, #e8e8f0); --fx-fg-2: var(--fg-2, #c8c8d8); --fx-fg-3: var(--fg-3, #8a8aa0); --fx-fg-4: var(--fg-4, #4a4a5a); --fx-fg-on-accent: #0a0a0f; --fx-border: var(--border, #4a4a5e); --fx-border-soft: var(--border-soft, rgba(255,255,255,0.06)); --fx-border-hover: rgba(232,184,74,0.55); --fx-accent: var(--accent, #e8b84a); --fx-accent-soft: var(--accent-soft, rgba(232,184,74,0.10)); --fx-accent-line: var(--accent-line, rgba(232,184,74,0.50)); --fx-danger: #ff2a2a; --fx-mono: var(--mono, 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace); --fx-r-xs: 1px; --fx-r-sm: 2px; --fx-r-md: 4px; --fx-r-pill: 999px; --fx-s-1: 4px; --fx-s-2: 8px; --fx-s-3: 12px; --fx-s-4: 16px; --fx-s-5: 20px; --fx-s-6: 24px; --fx-t-fast: 120ms; --fx-ease: cubic-bezier(.4, 0, .2, 1); --fx-lh-normal: 1.5; --fx-t-eyebrow: 11px; --fx-tr-eyebrow: 0.18em; --fx-t-caption: 13px; --fx-shadow-2: inset 0 1px 0 rgba(255,255,255,0.07), 0 6px 16px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.50); --fx-shadow-3: inset 0 1px 0 rgba(255,255,255,0.10), 0 18px 40px -8px rgba(0,0,0,0.70), 0 4px 10px rgba(0,0,0,0.45); }
+:root { color-scheme: dark; }
+::-webkit-scrollbar {width: 11px; height: 11px;}
+::-webkit-scrollbar-track {background: linear-gradient(to right, transparent calc(50% - .5px), var(--fx-border-soft) calc(50% - .5px), var(--fx-border-soft) calc(50% + .5px), transparent calc(50% + .5px));}
+::-webkit-scrollbar-track:horizontal {background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--fx-border-soft) calc(50% - .5px), var(--fx-border-soft) calc(50% + .5px), transparent calc(50% + .5px));}
+::-webkit-scrollbar-thumb {background: var(--fx-fg-4); border: 0 solid transparent; border-width: 0 2.5px; background-clip: padding-box; border-radius: 0;}
+::-webkit-scrollbar-thumb:horizontal {border-width: 2.5px 0;}
+::-webkit-scrollbar-thumb:hover {background-color: var(--fx-fg-3);}
+::-webkit-scrollbar-thumb:active {background-color: var(--fx-accent);}
+::-webkit-scrollbar-corner {background: transparent;}
+::-webkit-scrollbar-button {display: none; width: 0; height: 0;}
+@supports not selector(::-webkit-scrollbar) {* {scrollbar-width: thin; scrollbar-color: var(--fx-fg-4) transparent;}
+*:hover {scrollbar-color: var(--fx-fg-3) transparent;}}
+::selection {background: var(--fx-accent); color: var(--fx-fg-on-accent); text-shadow: none;}
+:focus {outline: none;}
+:focus-visible {outline: 1px solid var(--fx-accent); outline-offset: 2px; border-radius: var(--fx-r-xs);}
+input[type="number"] {-moz-appearance: textfield;}
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button {-webkit-appearance: none; margin: 0;}
+input[type="range"] {appearance: none; -webkit-appearance: none; width: 100%; height: 14px; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; cursor: ew-resize;}
+input[type="range"]:focus {outline: none;}
+input[type="range"]::-webkit-slider-runnable-track {height: 2px; background: var(--fx-border); border-radius: 0;}
+input[type="range"]::-moz-range-track {height: 2px; background: var(--fx-border); border-radius: 0;}
+input[type="range"]::-moz-range-progress {height: 2px; background: var(--fx-fg-2);}
+input[type="range"]::-webkit-slider-thumb {-webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; background: var(--fx-fg-1); border: 1px solid var(--fx-bg); border-radius: var(--fx-r-xs); transition: background-color var(--fx-t-fast) var(--fx-ease);}
+input[type="range"]::-moz-range-thumb {width: 10px; height: 10px; background: var(--fx-fg-1); border: 1px solid var(--fx-bg); border-radius: var(--fx-r-xs);}
+input[type="range"]:hover::-webkit-slider-thumb, input[type="range"]:active::-webkit-slider-thumb, input[type="range"]:focus-visible::-webkit-slider-thumb {background: var(--fx-accent);}
+input[type="range"]:hover::-moz-range-thumb, input[type="range"]:active::-moz-range-thumb {background: var(--fx-accent);}
+input[type="range"][orient="vertical"] {writing-mode: vertical-lr; direction: rtl; width: 14px; height: 100%; cursor: ns-resize;}
+[style*="overflow"], .scroll, .scroller {overscroll-behavior: contain; scrollbar-gutter: stable;}
+* {-webkit-tap-highlight-color: transparent;}
+label, input[type="range"] {user-select: none; -webkit-user-select: none;}
+@media (prefers-reduced-motion: reduce) {*, *::before, *::after {animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;}}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --bg:#0a0a0f; --bg-elev-1:#12121a; --bg-elev-2:#1a1a28; --border:#4a4a5e; --border-soft:rgba(255,255,255,0.06);
+    --fg-1:#e8e8f0; --fg-2:#c8c8d8; --fg-3:#8a8aa0; --fg-4:#4a4a5a;
+    --accent:#e8b84a; --accent-dim:#7a6030; --accent-soft:rgba(232,184,74,0.10); --accent-line:rgba(232,184,74,0.5);
+    --info:#4a8fff; --warn:#e8651b;
+    --serif:'Cormorant Garamond','Source Serif 4',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+    --display:'Anton','Bebas Neue',Impact,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg-1)}
+  body{font-family:var(--serif);font-size:17px;line-height:1.7;padding:28px 16px 36px}
+  main{max-width:960px;margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-3)}
+  h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.05;margin:6px 0 10px}
+  h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;margin:4px 0 8px;letter-spacing:.01em}
+  p.lead{font-size:19px;color:var(--fg-2);margin:0 0 18px;max-width:66ch}
+  .rail{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+  .rail button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);background:transparent;border:1px solid var(--border);border-radius:4px;padding:7px 11px;cursor:pointer;transition:all .22s cubic-bezier(.4,0,.2,1)}
+  .rail button[aria-current="step"]{color:var(--fg-1);border-color:var(--fg-3);background:var(--bg-elev-2)}
+  p.say{color:var(--fg-2);margin:0 0 14px;max-width:68ch}
+  .panel{background:var(--bg-elev-1);border:1px solid var(--border-soft);border-radius:4px;padding:18px;margin:0 0 14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  button.play{font-family:var(--sans);font-weight:500;font-size:14px;color:#0a0a0f;background:var(--accent);border:0;border-radius:4px;padding:9px 20px;cursor:pointer;margin-left:auto;transition:box-shadow .22s cubic-bezier(.4,0,.2,1)}
+  button.play:hover{box-shadow:0 0 24px var(--accent-soft)}
+  canvas.stage{width:100%;display:block;background:var(--bg-elev-2);border-radius:4px}
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin-top:12px;font-family:var(--sans);font-size:13px;color:var(--fg-3);line-height:1.5}
+  .legend b{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2);display:block}
+  .ctl{display:grid;grid-template-columns:130px 1fr auto;gap:6px 14px;align-items:center;margin-top:14px}
+  .ctl[hidden],.rowb[hidden],[hidden]{display:none !important}
+  .ctl label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+  .ctl input[type=range]{width:100%;accent-color:var(--accent)}
+  .ctl .v{font-family:var(--mono);font-size:14px;color:var(--fg-1);text-align:right;white-space:nowrap;min-width:11ch}
+  .meter{font-family:var(--mono);font-size:13px;color:var(--fg-2);margin-top:12px;line-height:1.7}
+  .meter b{color:var(--accent);font-weight:400}
+  .meter i{color:var(--warn);font-style:normal}
+  .eq{font-family:var(--mono);font-size:13px;color:var(--fg-1);margin:14px 0 0;overflow-wrap:anywhere}
+  .eq.words{color:var(--fg-3);font-size:12px;margin-top:2px}
+  .rowb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  button.ghost{font-family:var(--sans);font-size:14px;color:var(--fg-2);background:transparent;border:1px solid var(--border);border-radius:4px;padding:8px 14px;cursor:pointer}
+  button.ghost[aria-pressed="true"]{color:var(--fg-1);border-color:var(--fg-3);background:var(--bg-elev-2)}
+  button.ghost:disabled{opacity:.35;cursor:default}
+  button.ab{font-family:var(--display);font-size:22px;letter-spacing:.06em;color:var(--fg-2);background:transparent;border:1px solid var(--border);border-radius:4px;padding:6px 26px;cursor:pointer}
+  button.ab[aria-pressed="true"]{color:#0a0a0f;background:var(--accent);border-color:var(--accent)}
+  .hint{font-family:var(--sans);font-size:13px;color:var(--fg-3)}
+  table.marks{border-collapse:collapse;margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--fg-2)}
+  table.marks td,table.marks th{border-bottom:1px solid var(--border-soft);padding:5px 14px 5px 0;text-align:left;font-weight:400;vertical-align:top}
+  table.marks th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+  table.marks b{color:var(--accent);font-weight:400}
+  .walk{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  footer{margin-top:28px;font-family:var(--sans);font-size:13px;color:var(--fg-4);display:flex;align-items:center;gap:10px}
+  footer b{font-family:var(--display);font-weight:400;letter-spacing:.06em;color:var(--fg-3)}
+  footer svg{flex:none}
+  @media (max-width:520px){h1{font-size:34px}h2{font-size:23px}.ctl{grid-template-columns:96px 1fr auto}}
+  .tw{overflow-x:auto}
+  .live{font-family:var(--mono);font-size:12px;color:var(--fg-3);margin-top:8px;min-height:1.6em}
+  .live b{color:var(--info);font-weight:400}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Compressor Design · the curve · six steps</div>
+  <h1>The curve alone</h1>
+  <p class="lead">A compressor is a volume fader with a rule. Here the rule works with nothing else around it: no detector, no attack, no release, a threshold and a ratio and that is all. It is a whole compressor and you can play it. Six steps, from a wire to a test of what the page says such a box does to music. Nothing plays until you press Play.</p>
+
+  <nav class="rail" aria-label="Steps" id="rail"></nav>
+
+  <section aria-live="polite">
+    <div class="eyebrow" id="stepEyebrow"></div>
+    <h2 id="stepTitle"></h2>
+    <p class="say" id="stepSay"></p>
+  </section>
+
+  <div class="panel">
+    <div class="tabs"><span class="eyebrow">Hear</span><span class="hint" id="hearHint"></span><button class="play" id="play">Play</button></div>
+    <canvas class="stage" id="stage"></canvas>
+    <div class="legend" id="legend"></div>
+
+    <div class="ctl" id="ctlP" hidden>
+      <label for="pk">tone’s peak</label><input id="pk" type="range" min="-30" max="0" step="0.5" value="-6"><span class="v" id="pkv"></span>
+    </div>
+    <div class="ctl" id="ctlT" hidden>
+      <label for="th">threshold T</label><input id="th" type="range" min="-36" max="0" step="0.5" value="-18"><span class="v" id="thv"></span>
+    </div>
+    <div class="ctl" id="ctlR" hidden>
+      <label for="ra">ratio R</label><input id="ra" type="range" min="0" max="9" step="1" value="4"><span class="v" id="rav"></span>
+    </div>
+    <div class="rowb" id="askRow" hidden><span class="eyebrow">coming out, the two notes are</span>
+      <button class="ghost" data-ans="same">still 18 dB apart</button><button class="ghost" data-ans="closer">closer together</button>
+    </div>
+    <div class="rowb" id="abRow" hidden><span class="eyebrow">obey the rule with</span>
+      <button class="ghost" data-ab="curve">the curve, every sample</button><button class="ghost" data-ab="fader">a fader, once a note</button>
+    </div>
+    <div class="meter" id="meter"></div>
+    <div class="live" id="live"></div>
+    <div class="eq" id="eq1"></div><div class="eq words" id="eq1w"></div>
+    <div class="eq" id="eq2"></div><div class="eq words" id="eq2w"></div>
+  </div>
+
+  <div class="walk"><button class="ghost" id="back">Back</button><button class="ghost" id="next">Next</button></div>
+
+  <footer><svg id="sigil" width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"></svg><b>LOUD’N LIVE</b> · Compressor Design · the curve alone · Sketch, 2026-11-30</footer>
+</main>
+
+<script id="cv-core">
+// The whole compressor of this lesson, written once. The page draws and measures with it, the audio thread
+// plays with it (the worklet below is built from this same function's source), and the check runs it in Node.
+const CV_CORE = function () {
+  const SR = 44100, M = 8192, K = 63;
+  const dB = (v) => 20 * Math.log10(Math.max(v, 1e-30));
+  const lin = (d) => Math.pow(10, d / 20);
+  // The rule, levels in dB: under the threshold out = in; over it, every R dB in gives one more dB out.
+  function curve(L, T, R) { return L > T ? T + (L - T) / R : L; }
+  // The gain is what is left when the input is taken from the output: 0 under the threshold, negative over it.
+  // out − in is (T − in) × (1 − 1/R); written that way, rounding cannot push it above 0, and at 1:1 it is exactly 0.
+  function gainDb(L, T, R) { return L > T ? (T - L) * (1 - 1 / R) : 0; }
+  // No memory: the level is the size of this one sample, and the gain is the rule's gain for that level.
+  function shape(x, T, R) {
+    const a = x < 0 ? -x : x; if (a < 1e-15) return x;
+    const L = 20 * Math.log10(a); return L > T ? x * Math.pow(10, gainDb(L, T, R) / 20) : x;
+  }
+  const SIN = new Float64Array(M); for (let i = 0; i < M; i++) SIN[i] = Math.sin(2 * Math.PI * i / M);
+  // One cycle of a sine with peak P dB through the shape: its peak, its average level (RMS), each harmonic's
+  // amplitude up to the 63rd, and everything that is not the first harmonic as a share of the first.
+  function measure(P, T, R) {
+    const A = lin(P), y = new Float64Array(M); let pk = 0, sq = 0;
+    for (let i = 0; i < M; i++) { const v = shape(A * SIN[i], T, R); y[i] = v; const a = v < 0 ? -v : v; if (a > pk) pk = a; sq += v * v; }
+    const h = new Float64Array(K + 1);
+    for (let k = 1; k <= K; k++) {
+      let s = 0, c = 0;
+      for (let i = 0, j = 0; i < M; i++, j = (j + k) & (M - 1)) { s += y[i] * SIN[j]; c += y[i] * SIN[(j + M / 4) & (M - 1)]; }
+      h[k] = Math.hypot(2 * s / M, 2 * c / M);
+    }
+    const rms = Math.sqrt(sq / M), f = h[1], rest = Math.sqrt(Math.max(0, rms * rms - f * f / 2));
+    return { A, peak: dB(pk), rms: dB(rms), fund: dB(f), thd: f > 0 ? rest / (f / Math.SQRT2) : 0, h };
+  }
+  // The share of each cycle a sine with peak P spends over the threshold.
+  function over(P, T) { return P > T ? 1 - (2 / Math.PI) * Math.asin(lin(T - P)) : 0; }
+  // The test tone: 220.5 Hz, 200 samples a cycle, 220 whole cycles, at full scale; the page sets its level.
+  function tone() { const n = 44000, y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = Math.sin(2 * Math.PI * i / 200); return y; }
+  // The phrase: eight plucked notes, each with its own peak level in dB.
+  const NOTES = [[220.00, -6], [329.63, -24], [261.63, -12], [329.63, -24], [220.00, -3], [392.00, -18], [293.66, -9], [329.63, -24]];
+  function phrase() {
+    const len = Math.round(0.375 * SR), at = Math.round(0.004 * SR), fade = Math.round(0.012 * SR), tau = 0.22 * SR;
+    const x = new Float32Array(len * NOTES.length), notes = [];
+    NOTES.forEach((nt, k) => {
+      const f = nt[0], P = nt[1], A = lin(P);
+      for (let i = 0; i < len; i++) {
+        let e = i < at ? 0.5 - 0.5 * Math.cos(Math.PI * i / at) : Math.exp(-(i - at) / tau);
+        if (i >= len - fade) e *= 0.5 + 0.5 * Math.cos(Math.PI * (i - (len - fade)) / fade);
+        x[k * len + i] = A * e * Math.sin(2 * Math.PI * f * i / SR);
+      }
+      notes.push({ start: k * len, len, f, P });
+    });
+    return { x, notes };
+  }
+  // The test pair: a quiet held note and a loud one, 18 dB apart, the same pitch, with silence between.
+  const PAIR = { quiet: -24, loud: -6 };
+  function pair() {
+    const n = 2 * SR, fade = Math.round(0.02 * SR), quiet = new Float32Array(n), loud = new Float32Array(n), both = new Float32Array(n), notes = [];
+    const put = (buf, P, a, b) => {
+      const A = lin(P);
+      for (let i = a; i < b; i++) { let e = 1; if (i - a < fade) e = 0.5 - 0.5 * Math.cos(Math.PI * (i - a) / fade); else if (b - i <= fade) e = 0.5 - 0.5 * Math.cos(Math.PI * (b - i) / fade); buf[i] = A * e * Math.sin(2 * Math.PI * i / 200); }
+      notes.push({ start: a, len: b - a, f: SR / 200, P });
+    };
+    put(quiet, PAIR.quiet, Math.round(0.05 * SR), Math.round(0.95 * SR)); put(loud, PAIR.loud, Math.round(1.05 * SR), Math.round(1.95 * SR));
+    for (let i = 0; i < n; i++) both[i] = quiet[i] + loud[i];
+    return { quiet, loud, both, notes };
+  }
+  return { SR, M, K, dB, lin, curve, gainDb, shape, measure, over, tone, phrase, pair, NOTES, PAIR };
+};
+const CV = CV_CORE();
+</script>
+<script>
+// The audio thread. Its compressor is CV.shape and nothing else: the source of the core above is put in here whole,
+// so what plays is what the page draws and what the check measures. It reports the peaks it saw, in and out.
+// No DynamicsCompressor follows it: a second compressor would be heard as this one. With R at 1 or more the
+// output is never larger than the input, and the master gain is a half.
+const WORKLET = `
+const CV = (${CV_CORE.toString()})();
+class CurveAlone extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.T = -18; this.R = 1; this.n = 0; this.pi = 0; this.po = 0;
+    this.port.onmessage = (e) => { const d = e.data; if (typeof d.T === 'number') this.T = d.T; if (typeof d.R === 'number') this.R = d.R; };
+  }
+  process(inputs, outputs) {
+    const out = outputs[0]; if (!out || !out[0]) return true;
+    const x = inputs[0] && inputs[0][0], L = out[0], n = L.length, T = this.T, R = this.R;
+    for (let i = 0; i < n; i++) {
+      const v = x ? x[i] : 0, y = CV.shape(v, T, R); L[i] = y;
+      const a = v < 0 ? -v : v, b = y < 0 ? -y : y; if (a > this.pi) this.pi = a; if (b > this.po) this.po = b;
+    }
+    for (let c = 1; c < out.length; c++) out[c].set(L);
+    this.n += n; if (this.n >= 4096) { this.port.postMessage({ pi: this.pi, po: this.po }); this.n = 0; this.pi = 0; this.po = 0; }
+    return true;
+  }
+}
+registerProcessor('curve-alone', CurveAlone);
+`;
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const RATIOS = [1, 1.5, 2, 3, 4, 6, 8, 12, 20, Infinity];
+  const S = { step: 0, P: -6, T: -18, ri: 4, ans: null, ab: 'curve' };
+  const num = (v, d = 1) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace('-', '−');
+  const fmtR = (r) => (r === Infinity ? '∞' : String(r)) + ':1';
+
+  const STEPS = [
+    { key: 'wire', kind: 'tone', focus: -1, rail: 'a wire', title: 'A wire',
+      say: 'Start with the ratio at 1:1. Every level comes out as it went in, so the box is a wire. The tone you hear is the tone that went in, the gain sits at 0 dB, and the spectrum is one line. Move the tone’s level and the only thing that changes is how loud it is. Any later step comes back to this one when its ratio is set to 1.',
+      hear: 'a 220 Hz tone through a ratio of 1:1',
+      eq: ['y[n] = g[n] · x[n],   g = 1', '(each sample out) = (a gain) × (the same sample in); at 1:1 the gain is always 1, which is 0 dB'], eq2: ['', ''] },
+    { key: 'rule', kind: 'tone', focus: 0, rail: 'the rule', title: 'The rule',
+      say: 'Now the fader gets its rule: a threshold at −18 dB and a ratio of 4:1. Under the threshold nothing happens. Over it, every 4 dB in gives 1 dB more out. The left-hand chart is that rule, level in against level out, and the dot is the tone’s peak. Push the tone past the threshold and read the numbers under the charts: level in, level out, and the gain, which is the gap between them. Press Play and you hear the tone turned down. You also hear something the rule did not mention.',
+      hear: 'the tone through the rule; move its level, the threshold, the ratio',
+      eq: ['out = in   (in ≤ T)        out = T + (in − T) ÷ R   (in > T)', '(level out) = (level in) under the threshold; over it, (the threshold) + (how far over) ÷ (the ratio)'],
+      eq2: ['gain = out − in', '(the gain, in dB) = (level out) − (level in): zero under the threshold, below zero over it'] },
+    { key: 'memory', kind: 'tone', focus: 1, rail: 'no memory', title: 'Nothing remembers',
+      say: 'Here is the catch. This box has no memory, so the only level it knows is the size of the one sample passing through. A tone’s samples swing from zero up to the peak and back twice in every cycle, and the gain swings with them: the lower trace in the middle chart is the gain across one cycle. Where the wave is under the threshold the gain is 0 dB. Where it is over, the gain dips. So the tops of the wave are pressed down and the rest is left as it was, and the wave comes out a different shape.',
+      hear: 'the same tone; watch the gain inside one cycle',
+      eq: ['L[n] = 20 · log10 |x[n]|', '(the level the rule sees) = (the size of this one sample, in decibels); no sample before it counts'],
+      eq2: ['g[n] = 10 ^ (gain(L[n]) ÷ 20)', '(the gain on this sample) = (the rule’s gain for this sample’s own level), turned from decibels back into a multiplier'] },
+    { key: 'harm', kind: 'tone', focus: 2, rail: 'harmonics', title: 'A bent wave is new harmonics',
+      say: 'A wave that has changed shape has changed spectrum. The right-hand chart shows what the bending added: harmonics at 3, 5, 7 and on, the odd multiples of the tone, because both halves of the wave are pressed the same way. Raise the ratio and they grow. At the top of the ratio’s travel it is ∞, the rule lies flat, and the box is a clipper: the wave is cut off at the threshold. The edge you heard two steps ago was these.',
+      hear: 'the tone; raise the ratio to ∞ and it is a clipper',
+      eq: ['R = ∞:   |y| = 10 ^ (T ÷ 20)   wherever |x| is over the threshold', 'at an infinite ratio every sample over the threshold comes out at the threshold: the wave is clipped there'],
+      eq2: ['share of the first = √(power of everything else) ÷ √(power of the first harmonic)', 'the harmonics all together, as a share of the tone itself (total harmonic distortion)'] },
+    { key: 'phrase', kind: 'phrase', focus: -1, rail: 'a phrase', title: 'A phrase',
+      say: 'Now music in place of the test tone: eight plucked notes, some loud and some quiet. The picture is the whole phrase. On top, the level going in, grey, and coming out, amber. Under it, the gain. Look at the gain on a loud note. It is not a line but a filled band, because it swings from 0 dB down to its lowest point and back twice in every cycle of the note, hundreds of times a second. Listen to a loud note: the buzz is there while the note is over the threshold and fades as the note dies away under it. The quiet notes pass clean.',
+      hear: 'eight plucked notes through the rule',
+      eq: ['y[n] = g[n] · x[n]', 'the same line as step 1; all that has changed is how the gain gets made'], eq2: ['', ''] },
+    { key: 'test', kind: 'pair', focus: -1, rail: 'harmonics, not dynamics?', title: 'Harmonics, not dynamics?',
+      say: 'The page claims that with no memory a compressor is a waveshaper, and that what you hear is harmonics, not dynamics. Test it. Two held notes go in, a quiet one at −24 dB and a loud one at −6 dB, so 18 dB apart. Before you look at any numbers, answer: coming out, are they still 18 dB apart, or closer together? Then compare two ways of obeying the same rule. One is this lesson’s box, the curve on every sample. The other is a fader moved once for each note to where the rule says, and left there.',
+      hear: 'a quiet note, then a loud one, 18 dB apart',
+      eq: ['fader:   g = gain(the note’s peak),   held for the whole note', '(the fader’s gain) = (the rule’s gain for the note’s loudest point), one number a note, and it does not move inside the note'],
+      eq2: ['', ''] },
+  ];
+  const step = () => STEPS[S.step];
+  const R = () => (step().key === 'wire' ? 1 : RATIOS[S.ri]);
+
+  const mcache = new Map();
+  function meas(P, T, r) { const k = P + '|' + T + '|' + r; if (!mcache.has(k)) { if (mcache.size > 80) mcache.clear(); mcache.set(k, CV.measure(P, T, r)); } return mcache.get(k); }
+  const SRC = { phrase: CV.phrase(), pair: CV.pair() };
+
+  // ── sound ──
+  let ctx = null, G = null, voice = null, playing = false, liveM = null, soundErr = '';
+  async function build() {
+    const c = new AudioContext({ sampleRate: CV.SR });                     // made on the click, never before
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+    try { await c.audioWorklet.addModule(url); }
+    catch (e) { await c.audioWorklet.addModule('data:text/javascript;charset=utf-8,' + encodeURIComponent(WORKLET)); }   // a page opened from disk refuses the Blob URL
+    finally { URL.revokeObjectURL(url); }
+    const g = {};
+    g.master = c.createGain(); g.master.gain.value = 0.5; g.master.connect(c.destination);
+    g.node = new AudioWorkletNode(c, 'curve-alone', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });   // stereo, place one
+    g.node.port.onmessage = (e) => { liveM = e.data; };
+    g.curveBus = c.createGain(); g.faderBus = c.createGain(); g.faderBus.gain.value = 0;
+    g.node.connect(g.curveBus).connect(g.master); g.faderBus.connect(g.master);
+    g.level = c.createGain(); g.level.connect(g.node);                      // the tone's level, set live
+    g.fq = c.createGain(); g.fl = c.createGain(); g.fq.connect(g.faderBus); g.fl.connect(g.faderBus);   // one fader for each note of the pair
+    const buf = (y) => { const b = c.createBuffer(1, y.length, CV.SR); b.copyToChannel(y, 0); return b; };
+    g.buf = { tone: buf(CV.tone()), phrase: buf(SRC.phrase.x), both: buf(SRC.pair.both), quiet: buf(SRC.pair.quiet), loud: buf(SRC.pair.loud) };
+    c.onstatechange = () => { if (c.state !== 'running' && playing) stopSound(); };
+    ctx = c; G = g;
+  }
+  function push(fast) {
+    if (!ctx) return; const t = ctx.currentTime, r = R(), tc = fast ? 0.001 : 0.012, pair = step().kind === 'pair';
+    G.node.port.postMessage({ T: S.T, R: r });
+    G.level.gain.setTargetAtTime(CV.lin(S.P), t, tc);
+    G.fq.gain.setTargetAtTime(CV.lin(CV.gainDb(CV.PAIR.quiet, S.T, r)), t, tc);
+    G.fl.gain.setTargetAtTime(CV.lin(CV.gainDb(CV.PAIR.loud, S.T, r)), t, tc);
+    const fader = pair && S.ab === 'fader';
+    G.curveBus.gain.setTargetAtTime(fader ? 0 : 1, t, 0.012); G.faderBus.gain.setTargetAtTime(fader ? 1 : 0, t, 0.012);
+  }
+  function stopVoice() {
+    if (!voice || !ctx) { voice = null; return; }
+    const t = ctx.currentTime;
+    for (const it of voice.items) { try { it.e.gain.setTargetAtTime(0, t, 0.01); it.s.stop(t + 0.08); } catch (e) { /* already stopped */ } }
+    voice = null;
+  }
+  function startVoice() {
+    stopVoice(); push(true);
+    const t0 = ctx.currentTime + 0.03, items = [], kind = step().kind;
+    const mk = (b, dest) => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; const e = ctx.createGain(); e.gain.value = 0; e.gain.setTargetAtTime(1, t0, 0.012); s.connect(e).connect(dest); s.start(t0); items.push({ s, e }); return b.duration; };
+    let dur;
+    if (kind === 'tone') dur = mk(G.buf.tone, G.level);
+    else if (kind === 'phrase') dur = mk(G.buf.phrase, G.node);
+    else { dur = mk(G.buf.both, G.node); mk(G.buf.quiet, G.fq); mk(G.buf.loud, G.fl); }
+    voice = { items, t0, dur };
+  }
+  function stopSound() { playing = false; stopVoice(); liveM = null; $('play').textContent = 'Play'; $('live').textContent = ''; }
+  async function play() {
+    soundErr = '';
+    try { if (!ctx) await build(); if (ctx.state !== 'running') await ctx.resume(); }
+    catch (e) { soundErr = 'The sound did not start in this browser: ' + (e && e.message ? e.message : e); writeMeter(); return; }
+    playing = true; $('play').textContent = 'Stop'; startVoice();
+  }
+  $('play').onclick = () => (playing ? stopSound() : play());
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stopSound(); });
+  const refresh = () => { writeMeter(); push(false); };
+
+  // ── controls ──
+  $('pk').oninput = () => { S.P = +$('pk').value; refresh(); };
+  $('th').oninput = () => { S.T = +$('th').value; refresh(); };
+  $('ra').oninput = () => { S.ri = +$('ra').value; refresh(); };
+  document.querySelectorAll('[data-ans]').forEach((b) => (b.onclick = () => { S.ans = b.dataset.ans; refresh(); }));
+  document.querySelectorAll('[data-ab]').forEach((b) => (b.onclick = () => { S.ab = b.dataset.ab; refresh(); }));
+
+  function rail() { const r = $('rail'); r.innerHTML = ''; STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = (i + 1) + ' · ' + s.rail; if (i === S.step) b.setAttribute('aria-current', 'step'); b.onclick = () => goStep(i); r.appendChild(b); }); }
+  function goStep(i) {
+    stopSound(); S.step = Math.max(0, Math.min(STEPS.length - 1, i)); const s = step();
+    if (s.key !== 'wire' && S.ri === 0) S.ri = 4;          // leaving the wire: the rule comes back at 4:1
+    $('pk').value = S.P; $('th').value = S.T; $('ra').value = S.ri;
+    rail();
+    $('stepEyebrow').textContent = `Step ${S.step + 1} of ${STEPS.length} · ${s.rail}`;
+    $('stepTitle').textContent = s.title; $('stepSay').textContent = s.say; $('hearHint').textContent = s.hear;
+    $('eq1').textContent = s.eq[0]; $('eq1w').textContent = s.eq[1]; $('eq2').textContent = s.eq2[0]; $('eq2w').textContent = s.eq2[1];
+    $('ctlP').hidden = s.kind !== 'tone'; $('ctlT').hidden = $('ctlR').hidden = s.key === 'wire';
+    $('askRow').hidden = $('abRow').hidden = s.kind !== 'pair';
+    $('back').disabled = S.step === 0; $('next').disabled = S.step === STEPS.length - 1;
+    legend(); writeMeter();
+  }
+  $('back').onclick = () => goStep(S.step - 1); $('next').onclick = () => goStep(S.step + 1);
+
+  function legend() {
+    const tone = [['the rule', 'level in against level out, in dB; dashed, a wire; the dot, the tone’s peak; the blue drop, the gain there'], ['one cycle', 'the tone in, grey, and out, amber; under them the gain across the same cycle, in dB'], ['the spectrum', 'harmonics 1 to 31, in dB under the tone going in']];
+    const strip = [['the level', 'the peak level at each moment, in dB: going in, grey; coming out, amber; dashed, the threshold'], ['the gain', 'in dB: a band where it swings inside every cycle, a line where it is held'], ['the numbers on top', 'each note’s peak level going in']];
+    $('legend').innerHTML = (step().kind === 'tone' ? tone : strip).map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('');
+  }
+
+  function writeMeter() {
+    const s = step(), r = R();
+    $('pkv').textContent = num(S.P) + ' dB'; $('thv').textContent = num(S.T) + ' dB'; $('rav').textContent = fmtR(RATIOS[S.ri]);
+    document.querySelectorAll('[data-ans]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ans === S.ans));
+    document.querySelectorAll('[data-ab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ab === S.ab));
+    let h = '';
+    if (s.kind === 'tone') {
+      const m = meas(S.P, S.T, r), g = CV.gainDb(S.P, S.T, r), ov = S.P - S.T;
+      h = `at the tone’s peak: in <b>${num(S.P)} dB</b> → out <b>${num(S.P + g)} dB</b> · gain <b>${num(g)} dB</b>`;
+      if (s.key === 'wire') h += '<br>a ratio of 1:1: out is in, and the spectrum is one line';
+      else if (ov <= 0) h += '<br>the tone is under the threshold, so nothing happens to it';
+      else if (r === 1) h += '<br>the ratio is 1:1, so this is the wire of step 1 again';
+      else h += `<br>${num(ov)} dB over the threshold, ÷ ${r === Infinity ? '∞' : r}, is ${num(ov / r)} dB over on the way out`;
+      if (s.key === 'memory' || s.key === 'harm') {
+        if (g < 0) h += `<br>the wave is over the threshold for <b>${num(100 * CV.over(S.P, S.T), 0)}%</b> of each cycle; the gain goes from 0 to ${num(g)} dB and back twice a cycle, 441 times a second`;
+        else h += '<br>the gain stays at 0 dB all the way round the cycle';
+      }
+      if (s.key === 'harm') {
+        if (m.thd < 1e-6) h += '<br>one line in the spectrum: the tone, and nothing above it';
+        else h += `<br>the 3rd harmonic is <b>${num(CV.dB(m.h[3] / m.h[1]))} dB</b> against the first · all the harmonics together are <b>${num(100 * m.thd, 0)}%</b> of the first · the first itself comes out at ${num(m.fund)} dB${r === Infinity ? '<br>R = ∞: the rule is flat over the threshold, and the wave is clipped at it' : ''}`;
+      }
+    } else if (s.kind === 'phrase') {
+      const row = (name, f) => `<tr><th>${name}</th>${SRC.phrase.notes.map((n) => `<td>${f(n)}</td>`).join('')}</tr>`;
+      h = `<div class="tw"><table class="marks">${row('note’s peak in', (n) => num(n.P, 0))}${row('out', (n) => num(CV.curve(n.P, S.T, r)))}${row('gain at the peak', (n) => { const g = CV.gainDb(n.P, S.T, r); return g < 0 ? `<b>${num(g)}</b>` : '0'; })}</table></div>all in dB · threshold ${num(S.T)} dB · ratio ${fmtR(r)}`;
+    } else {
+      const q = meas(CV.PAIR.quiet, S.T, r), l = meas(CV.PAIR.loud, S.T, r), gq = CV.gainDb(CV.PAIR.quiet, S.T, r), gl = CV.gainDb(CV.PAIR.loud, S.T, r);
+      const gapIn = CV.PAIR.loud - CV.PAIR.quiet, gapPk = l.peak - q.peak, gapRms = l.rms - q.rms;
+      h = `threshold ${num(S.T)} dB · ratio ${fmtR(r)} · ${S.ab === 'fader' ? 'playing the fader: one gain a note' : 'playing the curve: a gain for every sample'}`;
+      if (!S.ans) h += '<br><span class="hint">Answer above before the numbers show.</span>';
+      else if (gl === 0) h += `<br><br>At these settings the loud note is not turned down at all, so the two notes come out ${gapIn} dB apart, as they went in, and there is nothing to test. Put the threshold under the loud note and the ratio above 1:1.`;
+      else {
+        const right = S.ans === 'closer';
+        h += `<br><br>${right ? 'You said closer together, and the numbers agree.' : 'You said still 18 dB apart; the numbers say otherwise.'} `
+          + (gq === 0 ? 'The quiet note is under the threshold and comes out untouched. ' : `The quiet note is over the threshold too, and comes out at ${num(q.peak)} dB. `)
+          + `The loud note’s peak comes out at <b>${num(l.peak)} dB</b>, where the rule puts it, so peaks that went in ${gapIn} dB apart come out <b>${num(gapPk)} dB</b> apart. By average level, the RMS, they come out <b>${num(gapRms)} dB</b> apart. The dynamics did change. `
+          + `And the harmonics are there: the loud note’s 3rd harmonic is <b>${num(CV.dB(l.h[3] / l.h[1]))} dB</b> against its first, and its harmonics all together are <b>${num(100 * l.thd, 0)}%</b> of the first. `
+          + `The fader, moved once a note to where the same rule says, puts the peaks in the same places and adds no harmonics at all.`
+          + `<br><br>So the page’s claim comes out half right. With no memory you get the harmonics and the dynamics both. The harmonics are the price of having no memory: the gain moves inside every cycle, where a fader’s holds still. The knee softens them, and the detector and the ballistics after it slow the gain down until it moves like the fader. Which of the two you notice first is for your ears, and the switch above is there for that.`;
+      }
+    }
+    if (soundErr) h += `<br><i>${soundErr}</i>`;
+    $('meter').innerHTML = h;
+  }
+
+  // ── drawing ──
+  function fit(c, H) { const w = c.clientWidth, d = devicePixelRatio || 1; c.style.height = H + 'px'; if (c.width !== Math.round(w * d) || c.height !== Math.round(H * d)) { c.width = Math.round(w * d); c.height = Math.round(H * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h: H }; }
+  const C = { grid: '#2a2a38', fg2: '#c8c8d8', fg3: '#8a8aa0', fg4: '#4a4a5a', amber: '#e8b84a', blue: '#4a8fff', fg1: '#e8e8f0' };
+  function boxes(w) { if (w >= 640) { const bw = (w - 48) / 3, h = 320; return { h, b: [0, 1, 2].map((i) => ({ x: 12 + i * (bw + 12), y: 12, w: bw, h: h - 24 })) }; } const h = 3 * 260; return { h, b: [0, 1, 2].map((i) => ({ x: 12, y: 12 + i * 260, w: w - 24, h: 236 })) }; }
+  function frame(g, B, title, on) { g.lineWidth = 1; g.strokeStyle = on ? C.fg3 : C.grid; g.strokeRect(B.x, B.y, B.w, B.h); g.fillStyle = on ? C.fg1 : C.fg3; g.textAlign = 'left'; g.fillText(title, B.x + 6, B.y + 13); }
+  const floorFor = (g) => -Math.max(12, 6 * Math.ceil(-g * 1.15 / 6));
+
+  function drawTone(g, lay) {
+    const r = R(), [B1, B2, B3] = lay.b, f = step().focus, A = CV.lin(S.P), gp = CV.gainDb(S.P, S.T, r);
+    // 1 · the rule
+    { const lo = -48, hi = 0, X = (v) => B1.x + (v - lo) / (hi - lo) * B1.w, Y = (v) => B1.y + B1.h - (v - lo) / (hi - lo) * B1.h;
+      g.save(); g.beginPath(); g.rect(B1.x, B1.y, B1.w, B1.h); g.clip();
+      g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(X(lo), B1.y, X(S.P) - X(lo), B1.h);
+      g.strokeStyle = C.fg4; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(lo), Y(lo)); g.lineTo(X(hi), Y(hi)); g.stroke(); g.setLineDash([]);
+      g.strokeStyle = C.amber; g.lineWidth = 2; g.beginPath(); g.moveTo(X(lo), Y(lo)); g.lineTo(X(Math.max(lo, S.T)), Y(Math.max(lo, S.T))); g.lineTo(X(hi), Y(CV.curve(hi, S.T, r))); g.stroke(); g.lineWidth = 1;
+      if (gp < 0) { g.strokeStyle = C.blue; g.lineWidth = 2; g.beginPath(); g.moveTo(X(S.P), Y(S.P)); g.lineTo(X(S.P), Y(S.P + gp)); g.stroke(); g.lineWidth = 1; g.fillStyle = C.blue; g.textAlign = 'right'; g.fillText('gain ' + num(gp), X(S.P) - 6, (Y(S.P) + Y(S.P + gp)) / 2 + 3); }
+      g.fillStyle = C.fg1; g.beginPath(); g.arc(X(S.P), Y(S.P + gp), 4, 0, 2 * Math.PI); g.fill();
+      g.restore();
+      frame(g, B1, 'the rule · dB in → dB out', f === 0);
+      if (step().key !== 'wire') { g.fillStyle = C.fg3; g.textAlign = 'center'; g.fillText('T', X(S.T), B1.y + B1.h - 4); g.strokeStyle = 'rgba(232,184,74,0.35)'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(X(S.T), B1.y + 18); g.lineTo(X(S.T), B1.y + B1.h - 14); g.stroke(); g.setLineDash([]); } }
+    // 2 · one cycle, and the gain across it
+    { const n = 400, top = B2.y + 20, wh = B2.h * 0.56, cy = top + wh / 2, sc = wh / 2 - 4, X = (i) => B2.x + 8 + i / n * (B2.w - 16);
+      frame(g, B2, 'one cycle', f === 1);
+      const line = (fn, col) => { g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); for (let i = 0; i <= n; i++) { const y = cy - fn(A * Math.sin(2 * Math.PI * i / n)) / A * sc; i ? g.lineTo(X(i), y) : g.moveTo(X(i), y); } g.stroke(); g.lineWidth = 1; };
+      line((x) => x, C.fg4); line((x) => CV.shape(x, S.T, r), C.amber);
+      const tl = CV.lin(S.T) / A;
+      if (step().key !== 'wire' && tl <= 1.02) { g.strokeStyle = 'rgba(232,184,74,0.35)'; g.setLineDash([2, 4]); for (const sg of [1, -1]) { g.beginPath(); g.moveTo(X(0), cy - sg * tl * sc); g.lineTo(X(n), cy - sg * tl * sc); g.stroke(); } g.setLineDash([]); g.fillStyle = C.fg3; g.textAlign = 'right'; g.fillText('threshold', X(n), cy - tl * sc - 4); }
+      const gt = top + wh + 22, gh = B2.y + B2.h - 10 - gt, fl = floorFor(gp), GY = (d) => gt + (d / fl) * gh;
+      g.strokeStyle = C.grid; g.beginPath(); g.moveTo(X(0), GY(0)); g.lineTo(X(n), GY(0)); g.moveTo(X(0), GY(fl)); g.lineTo(X(n), GY(fl)); g.stroke();
+      g.fillStyle = f === 1 ? C.fg1 : C.fg3; g.textAlign = 'left'; g.fillText('the gain · dB', X(0), gt - 8);
+      g.fillStyle = C.fg3; g.textAlign = 'right'; g.fillText('0', X(n), GY(0) - 3); g.fillText(String(fl).replace('-', '−'), X(n), GY(fl) - 3);
+      g.strokeStyle = C.blue; g.lineWidth = 2; g.beginPath();
+      for (let i = 0; i <= n; i++) { const a = Math.abs(A * Math.sin(2 * Math.PI * i / n)), d = a < 1e-15 ? 0 : CV.gainDb(20 * Math.log10(a), S.T, r); i ? g.lineTo(X(i), GY(d)) : g.moveTo(X(i), GY(d)); }
+      g.stroke(); g.lineWidth = 1; }
+    // 3 · the spectrum
+    { const top = 0, bot = -96, K = 31, x0 = B3.x + 30, xw = B3.w - 40, X = (k) => x0 + (k - 0.5) / K * xw, Y = (d) => B3.y + 26 + (top - d) / (top - bot) * (B3.h - 46);
+      frame(g, B3, 'the spectrum · dB under the tone in', f === 2);
+      g.textAlign = 'right'; for (const d of [0, -24, -48, -72, -96]) { g.fillStyle = C.fg3; g.fillText(String(d).replace('-', '−'), B3.x + 26, Y(d) + 3); g.strokeStyle = C.grid; g.beginPath(); g.moveTo(x0, Y(d)); g.lineTo(x0 + xw, Y(d)); g.stroke(); }
+      g.textAlign = 'center'; g.fillStyle = C.fg3; for (let k = 1; k <= K; k += (B3.w < 420 ? 4 : 2)) g.fillText(String(k), X(k), B3.y + B3.h - 5);
+      const m = meas(S.P, S.T, r); g.lineWidth = Math.max(2, Math.min(5, xw / K * 0.5));
+      for (let k = 1; k <= K; k++) { const d = CV.dB(m.h[k] / m.A); if (d <= bot) continue; g.strokeStyle = k === 1 ? C.fg1 : C.amber; g.beginPath(); g.moveTo(X(k), Y(bot)); g.lineTo(X(k), Y(d)); g.stroke(); }
+      g.lineWidth = 1; }
+  }
+
+  // The peak level going in, one value for each column of the strip, taken over a little more than a cycle either side.
+  const envCache = new Map();
+  function envIn(kind, n) {
+    const k = kind + '|' + n; if (envCache.has(k)) return envCache.get(k);
+    const x = kind === 'phrase' ? SRC.phrase.x : SRC.pair.both, N = x.length, e = new Float64Array(n), halo = 220;
+    for (let c = 0; c < n; c++) { const a = Math.max(0, Math.floor(c * N / n) - halo), b = Math.min(N, Math.ceil((c + 1) * N / n) + halo); let m = 0; for (let i = a; i < b; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > m) m = v; } e[c] = CV.dB(m); }
+    if (envCache.size > 6) envCache.clear(); envCache.set(k, e); return e;
+  }
+  function drawStrip(g, w, h) {
+    const kind = step().kind, r = R(), src = kind === 'phrase' ? SRC.phrase : SRC.pair, N = (kind === 'phrase' ? src.x : src.both).length, fader = kind === 'pair' && S.ab === 'fader';
+    const x0 = 44, xw = w - 56, n = Math.max(2, Math.floor(xw)), e = envIn(kind, n), X = (c) => x0 + c / n * xw;
+    const A = { y: 38, h: h * 0.48 }, Bg = { y: 38 + h * 0.48 + 34, h: h - (38 + h * 0.48 + 34) - 14 }, lo = -48, shown = kind !== 'pair' || !!S.ans;
+    const LY = (d) => A.y + (0 - Math.max(lo, d)) / (0 - lo) * A.h;
+    const noteAt = (c) => { const i = (c + 0.5) * N / n; for (const nt of src.notes) if (i >= nt.start && i < nt.start + nt.len) return nt; return null; };
+    const outOf = (c) => { if (!fader) return CV.curve(e[c], S.T, r); const nt = noteAt(c); return e[c] + (nt ? CV.gainDb(nt.P, S.T, r) : 0); };
+    let deep = 0; for (const nt of src.notes) deep = Math.min(deep, CV.gainDb(nt.P, S.T, r)); const fl = floorFor(deep), GY = (d) => Bg.y + (d / fl) * Bg.h;
+    g.fillStyle = C.fg1; g.textAlign = 'left'; g.fillText('the level · dB', x0, 12);
+    g.textAlign = 'right'; for (const d of [0, -12, -24, -36, -48]) { g.fillStyle = C.fg3; g.fillText(String(d).replace('-', '−'), x0 - 6, LY(d) + 3); g.strokeStyle = C.grid; g.beginPath(); g.moveTo(x0, LY(d)); g.lineTo(x0 + xw, LY(d)); g.stroke(); }
+    g.fillStyle = 'rgba(138,138,160,0.28)'; g.beginPath(); g.moveTo(X(0), LY(lo)); for (let c = 0; c < n; c++) g.lineTo(X(c + 0.5), LY(e[c])); g.lineTo(X(n), LY(lo)); g.closePath(); g.fill();
+    if (shown) { g.strokeStyle = C.amber; g.lineWidth = 1.5; g.beginPath(); let pen = false; for (let c = 0; c < n; c++) { const d = outOf(c); if (d <= lo) { pen = false; continue; } pen ? g.lineTo(X(c + 0.5), LY(d)) : g.moveTo(X(c + 0.5), LY(d)); pen = true; } g.stroke(); g.lineWidth = 1; }
+    g.strokeStyle = 'rgba(232,184,74,0.45)'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x0, LY(S.T)); g.lineTo(x0 + xw, LY(S.T)); g.stroke(); g.setLineDash([]); g.fillStyle = C.fg3; g.textAlign = 'left'; g.fillText('T', x0 + xw + 3, LY(S.T) + 3);
+    g.textAlign = 'left'; for (const nt of src.notes) { g.fillStyle = C.fg2; g.fillText(num(nt.P, 0), x0 + nt.start / N * xw + 2, A.y - 6); }
+    g.fillStyle = C.fg1; g.textAlign = 'left'; g.fillText(fader ? 'the gain · dB · one number a note' : 'the gain · dB · swinging inside every cycle', x0, Bg.y - 10);
+    g.textAlign = 'right'; g.fillStyle = C.fg3; g.fillText('0', x0 - 6, GY(0) + 3); g.fillText(String(fl).replace('-', '−'), x0 - 6, GY(fl) + 3);
+    g.strokeStyle = C.grid; g.beginPath(); g.moveTo(x0, GY(0)); g.lineTo(x0 + xw, GY(0)); g.moveTo(x0, GY(fl)); g.lineTo(x0 + xw, GY(fl)); g.stroke();
+    if (!shown) { g.fillStyle = C.fg3; g.textAlign = 'center'; g.fillText('what comes out, and the gain, show once you have answered', x0 + xw / 2, Bg.y + Bg.h / 2 + 3); }
+    else if (fader) { g.strokeStyle = C.blue; g.lineWidth = 2; g.beginPath(); for (let c = 0; c < n; c++) { const nt = noteAt(c), d = nt ? CV.gainDb(nt.P, S.T, r) : 0; c ? g.lineTo(X(c + 0.5), GY(d)) : g.moveTo(X(c + 0.5), GY(d)); } g.stroke(); g.lineWidth = 1; }
+    else { g.fillStyle = 'rgba(74,143,255,0.55)'; g.beginPath(); g.moveTo(X(0), GY(0)); for (let c = 0; c < n; c++) g.lineTo(X(c + 0.5), GY(CV.gainDb(e[c], S.T, r))); g.lineTo(X(n), GY(0)); g.closePath(); g.fill(); g.strokeStyle = C.blue; g.beginPath(); g.moveTo(X(0), GY(0)); g.lineTo(X(n), GY(0)); g.stroke(); }
+    if (playing && voice && ctx) { const t = ctx.currentTime - voice.t0; if (t >= 0) { const px = x0 + ((t % voice.dur) / voice.dur) * xw; g.strokeStyle = C.fg1; g.beginPath(); g.moveTo(px, A.y); g.lineTo(px, Bg.y + Bg.h); g.stroke(); } }
+  }
+
+  let last = '', lastLive = '';
+  function draw() {
+    requestAnimationFrame(draw);
+    const c = $('stage'), kind = step().kind, moving = playing && kind !== 'tone';
+    const sig = [S.step, S.P, S.T, S.ri, S.ab, S.ans, c.clientWidth].join('|');
+    if (sig !== last || moving) {
+      last = sig;
+      if (kind === 'tone') { const lay = boxes(c.clientWidth), { g } = fit(c, lay.h); g.clearRect(0, 0, c.clientWidth, lay.h); g.font = '10.5px JetBrains Mono, monospace'; drawTone(g, lay); }
+      else { const H = 352, { g, w } = fit(c, H); g.clearRect(0, 0, w, H); g.font = '10.5px JetBrains Mono, monospace'; drawStrip(g, w, H); }
+    }
+    let lv = '';
+    if (playing && liveM && !(kind === 'pair' && S.ab === 'fader') && liveM.pi > 1e-6) lv = `heard now, measured in the audio thread: peak in <b>${num(CV.dB(liveM.pi))} dB</b> · peak out <b>${num(CV.dB(liveM.po))} dB</b>`;
+    if (lv !== lastLive) { lastLive = lv; $('live').innerHTML = lv; }
+  }
+
+  { const pts = []; for (let i = 0; i <= 240; i++) { const t = i / 240 * 2 * Math.PI; pts.push((9 * Math.sin(3 * t + Math.PI / 2)).toFixed(2) + ',' + (9 * Math.sin(2 * t)).toFixed(2)); } $('sigil').innerHTML = `<polyline points="${pts.join(' ')}" fill="none" stroke="#e8b84a" stroke-width="1"/>`; }
+  goStep(0); draw();
+})();
+</script>
+</body>
+</html>

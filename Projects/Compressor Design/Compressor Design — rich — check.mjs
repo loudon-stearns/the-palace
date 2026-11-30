@@ -1,12 +1,16 @@
 // Compressor Design — rich — check.mjs
-// born: 2026-11-03 · checks [[Compressor Design]]'s three rich-face pieces: "the window you can hear",
-// "one ring two clocks" and "the knee in the spectrum"
+// born: 2026-11-03 · checks [[Compressor Design]]'s four rich-face pieces: "the window you can hear",
+// "one ring two clocks", "the knee in the spectrum" and "the curve alone"
 // forward_vector: I re-run, headless, every claim the three pieces make about their own engines and about
 // the sections they serve: that the ring's running sum is the window's sum and lets go of the first sample in;
 // that 100, 500 and 1000 samples sort from twitchy to sluggish on the two measures the piece shows; that the
 // window's attack and release are one straight shape and slide~'s never arrive; that the ring's exit is the
 // sample the sum subtracts and a comb at 500 slots; and that the quadratic knee's harmonics fall faster than
-// the corner's but do not stop, while a cubic's do. What a listener hears I cannot check.
+// the corner's but do not stop, while a cubic's do; and, for the first lesson of the sequence, that the curve alone
+// is the page's rule, a wire at 1:1 and a clipper at ∞, remembers nothing, makes odd harmonics and changes the
+// dynamics too, that the knee piece comes back to it at W = 0, and that the worklet that plays it is the core
+// itself. The checks pile up: a later lesson's change that breaks an earlier one fails here. What a listener
+// hears I cannot check.
 //
 //   node "Projects/Compressor Design/Compressor Design — rich — check.mjs"
 //
@@ -31,6 +35,8 @@ const core = (file, id, name) => {
 const CD = core('the window you can hear', 'cd-core', 'CD');
 const RB = core('one ring two clocks', 'rb-core', 'RB');
 const KN = core('the knee in the spectrum', 'kn-core', 'KN');
+const CV = core('the curve alone', 'cv-core', 'CV');
+const CV_CORE = core('the curve alone', 'cv-core', 'CV_CORE');
 
 let fails = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}  (${detail})`); if (!ok) fails++; };
@@ -170,6 +176,97 @@ const T = -18;
   check('R < 1: louder out than in above the threshold, untouched below it (upward expansion)', up > 0 && under === 0, `at −6 dB in: +${up.toFixed(2)} dB; at −30 dB in: ${under} dB`);
   const raw = (x, W) => x + (1 / 4 - 1) * (x - T + W / 2) ** 2 / (2 * W);
   check('W = 0: the knee term alone is 0 ÷ 0, so the hard corner needs a branch', Number.isNaN(raw(T, 0)), `knee term at the threshold with W = 0: ${raw(T, 0)}`);
+}
+
+console.log('— the curve alone —');
+{
+  const T = -18, R4 = 4, lin = (d) => Math.pow(10, d / 20), dBv = (v) => 20 * Math.log10(Math.max(v, 1e-30));
+  // a sine through the page's own curve, sample by sample, and its harmonics by a plain Fourier sum: written here on its own
+  const ownShape = (x, T, R) => { const a = Math.abs(x); if (a < 1e-15) return x; const L = 20 * Math.log10(a); return Math.sign(x) * lin(own(L, T, R, 1e-12)); };
+  const ownMeasure = (P, T, R, f = ownShape) => {
+    const N = 4096, A = lin(P), y = new Float64Array(N); let pk = 0, sq = 0;
+    for (let i = 0; i < N; i++) { y[i] = f(A * Math.sin(2 * Math.PI * i / N), T, R); pk = Math.max(pk, Math.abs(y[i])); sq += y[i] * y[i]; }
+    const h = [0]; for (let k = 1; k <= 9; k++) { let s = 0, c = 0; for (let i = 0; i < N; i++) { s += y[i] * Math.sin(2 * Math.PI * k * i / N); c += y[i] * Math.cos(2 * Math.PI * k * i / N); } h.push(Math.hypot(2 * s / N, 2 * c / N)); }
+    const rms = Math.sqrt(sq / N);
+    return { peak: dBv(pk), rms: dBv(rms), h, thd: Math.sqrt(Math.max(0, rms * rms - h[1] * h[1] / 2)) / (h[1] / Math.SQRT2) };
+  };
+
+  // 1 · the rule is the page's, and the knee piece comes back to it
+  {
+    let worst = 0; for (const R of [1, 1.5, 2, 4, 8, 20]) for (let x = -60; x <= 0; x += 0.05) worst = Math.max(worst, Math.abs(CV.curve(x, T, R) - own(x, T, R, 1e-12)));
+    check('the lesson’s rule is the page’s curve: out = in under T, T + (in − T)/R over it', worst < 1e-9, `worst gap ${worst.toExponential(2)} dB, ratios 1 to 20`);
+    let back = 0, backS = 0;
+    for (const R of [1, 2, 4, 8, Infinity]) { for (let x = -60; x <= 0; x += 0.05) back = Math.max(back, Math.abs(KN.curve(x, T, R, 0) - CV.curve(x, T, R))); for (let v = -1; v <= 1; v += 0.001) backS = Math.max(backS, Math.abs(KN.shape(v, { T, R, W: 0 }) - CV.shape(v, T, R))); }
+    check('back a section: the knee piece with W = 0 is this lesson’s curve, and bends a sample the same way', back === 0 && backS < 1e-14, `curve gap ${back}, sample gap ${backS.toExponential(1)}, ratios 1 to ∞`);
+    let up = -Infinity, under = 0, diff = 0; for (const R of [1, 1.5, 4, 20, Infinity]) for (let x = -60; x <= 0; x += 0.05) { const g = CV.gainDb(x, T, R); up = Math.max(up, g); if (x <= T) under = Math.max(under, Math.abs(g)); diff = Math.max(diff, Math.abs(g - (own(x, T, R, 1e-12) - x))); }
+    check('the gain is out − in, never above 0 dB while R ≥ 1, and exactly 0 under the threshold', up <= 0 && under === 0 && diff < 1e-9, `largest gain ${up} dB; largest under T ${under} dB; worst gap from the page’s out − in ${diff.toExponential(1)} dB`);
+  }
+  // 2 · the two ends of the ratio
+  {
+    let wire = 0, clip = 0; const th = lin(T);
+    for (let v = -1; v <= 1; v += 0.0005) { wire = Math.max(wire, Math.abs(CV.shape(v, T, 1) - v)); clip = Math.max(clip, Math.abs(CV.shape(v, T, Infinity) - Math.sign(v) * Math.min(Math.abs(v), th))); }
+    const m1 = CV.measure(-6, T, 1);
+    check('a ratio of 1:1 is a wire: every sample comes out as it went in, and the spectrum is one line', wire === 0 && m1.thd < 1e-6 && Math.abs(m1.peak + 6) < 1e-9, `worst sample gap ${wire.toExponential(1)}; everything but the first harmonic ${m1.thd.toExponential(1)} of it`);
+    check('a ratio of ∞ is a clipper: every sample over the threshold comes out at the threshold', clip < 1e-12, `worst gap from a hard clip at ${th.toFixed(4)}: ${clip.toExponential(1)}`);
+  }
+  // 3 · nothing remembers
+  {
+    const x = CV.phrase().x, n = x.length; let rev = 0;
+    for (let i = 0; i < n; i += 7) rev = Math.max(rev, Math.abs(CV.shape(x[n - 1 - i], T, R4) - CV.shape(Array.from(x).reverse()[i], T, R4)));
+    const a = CV.shape(0.4, T, R4), b = CV.shape(0.4, T, R4); CV.shape(1, T, R4); const c = CV.shape(0.4, T, R4);
+    check('nothing remembers: a sample comes out the same whatever came before it', rev === 0 && a === b && b === c, `0.4 → ${a.toFixed(6)} before and after a full-scale sample`);
+    const A = lin(-6); let zero = CV.gainDb(dBv(Math.abs(A * Math.sin(1e-9))), T, R4), deep = CV.gainDb(-6, T, R4), cnt = 0; const N = 200000;
+    for (let i = 0; i < N; i++) if (Math.abs(A * Math.sin(2 * Math.PI * (i + 0.5) / N)) > lin(T)) cnt++;
+    check('inside one cycle the gain goes from 0 dB at the crossing to the rule’s gain at the peak', zero === 0 && Math.abs(deep + 9) < 1e-12, `at the crossing ${zero} dB, at a −6 dB peak ${deep.toFixed(2)} dB`);
+    check('a −6 dB tone is over a −18 dB threshold for 84% of each cycle', Math.abs(CV.over(-6, T) - cnt / N) < 1e-4 && Math.abs(CV.over(-6, T) - 0.838) < 0.001 && CV.over(-24, T) === 0, `the piece says ${(100 * CV.over(-6, T)).toFixed(2)}%, counted ${(100 * cnt / N).toFixed(2)}%`);
+  }
+  // 4 · the bend is harmonics, odd ones
+  {
+    const m = CV.measure(-6, T, R4), o = ownMeasure(-6, T, R4), rel = (h, k) => dBv(h[k] / h[1]);
+    let even = 0; for (let k = 2; k <= 62; k += 2) even = Math.max(even, m.h[k] / m.h[1]);
+    check('the harmonics are the odd ones: no even harmonic above −200 dB', dBv(even) < -200, `largest even harmonic ${dBv(even).toFixed(0)} dB against the first`);
+    check('the piece’s harmonics are the ones a plain Fourier sum finds: 3rd, 5th, 7th', [3, 5, 7].every((k) => Math.abs(rel(m.h, k) - rel(o.h, k)) < 0.01), [3, 5, 7].map((k) => `${k}: ${rel(m.h, k).toFixed(2)} / ${rel(o.h, k).toFixed(2)} dB`).join(', '));
+    const quiet = CV.measure(-24, T, R4), inf = CV.measure(-6, T, Infinity);
+    check('a tone under the threshold comes out pure, and the harmonics grow with the ratio', quiet.thd < 1e-6 && inf.thd > m.thd && m.thd > CV.measure(-6, T, 2).thd, `everything but the first, as a share of it: 2:1 ${(100 * CV.measure(-6, T, 2).thd).toFixed(1)}%, 4:1 ${(100 * m.thd).toFixed(1)}%, ∞:1 ${(100 * inf.thd).toFixed(1)}%`);
+  }
+  // 5 · the test, as the piece measures it: the claim is "harmonics, not dynamics"
+  {
+    const q = CV.measure(-24, T, R4), l = CV.measure(-6, T, R4), oq = ownMeasure(-24, T, R4), ol = ownMeasure(-6, T, R4);
+    const gapPk = l.peak - q.peak, gapRms = l.rms - q.rms;
+    check('the harmonics are there: a −6 dB note’s 3rd harmonic is 13 dB under its first, and all of them are 24% of it', Math.abs(dBv(ol.h[3] / ol.h[1]) + 13.3) < 0.1 && Math.abs(ol.thd - 0.243) < 0.005 && Math.abs(l.thd - ol.thd) < 0.001, `3rd ${dBv(ol.h[3] / ol.h[1]).toFixed(2)} dB; share ${(100 * ol.thd).toFixed(1)}% here, ${(100 * l.thd).toFixed(1)}% in the piece`);
+    check('the dynamics change too, against the page’s claim: peaks 18 dB apart come out 9 dB apart, where the rule puts them', Math.abs(l.peak - CV.curve(-6, T, R4)) < 1e-9 && Math.abs(q.peak + 24) < 1e-9 && Math.abs(gapPk - 9) < 1e-9 && Math.abs((ol.peak - oq.peak) - 9) < 1e-6, `loud note out at ${l.peak.toFixed(2)} dB, quiet at ${q.peak.toFixed(2)} dB; apart ${gapPk.toFixed(2)} dB in the piece, ${(ol.peak - oq.peak).toFixed(2)} dB here`);
+    check('by average level they come out 10.7 dB apart: the curve leaves the loud note 1.7 dB louder than a fader would', Math.abs(gapRms - 10.68) < 0.05 && Math.abs(gapRms - (ol.rms - oq.rms)) < 0.01, `${gapRms.toFixed(2)} dB in the piece, ${(ol.rms - oq.rms).toFixed(2)} dB here; the fader’s gap is the peaks’, 9 dB`);
+    const g = lin(CV.gainDb(-6, T, R4)), fad = ownMeasure(-6, T, R4, (x) => g * x);
+    check('a fader moved once a note puts the peak in the same place and adds no harmonics', Math.abs(fad.peak - l.peak) < 1e-9 && fad.thd < 1e-6, `peak ${fad.peak.toFixed(2)} dB; everything but the first ${fad.thd.toExponential(1)} of it`);
+  }
+  // 6 · what plays is the core: the worklet, run here with a stub for the audio thread
+  {
+    const html = readFileSync(join(HERE, 'Compressor Design — rich — the curve alone.html'), 'utf8');
+    const w = html.match(/const WORKLET = `([\s\S]*?)`;/);
+    const hole = '${CV_CORE.toString()}', src = w ? w[1] : '';
+    const posts = [], reg = {};
+    const W = { Math, Float64Array, Float32Array, AudioWorkletProcessor: class { constructor() { this.port = { postMessage: (m) => posts.push(m), onmessage: null }; } }, registerProcessor: (name, cls) => { reg[name] = cls; } };
+    vm.createContext(W); vm.runInContext(src.replace(hole, CV_CORE.toString()), W);
+    const P = reg['curve-alone'], p = new P(); p.port.onmessage({ data: { T, R: R4 } });
+    const x = CV.phrase().x, n = x.length - (x.length % 128), yL = new Float32Array(n), yR = new Float32Array(n);
+    for (let i = 0; i < n; i += 128) { const o = [new Float32Array(128), new Float32Array(128)]; p.process([[x.subarray(i, i + 128)]], [o]); yL.set(o[0], i); yR.set(o[1], i); }
+    let gap = 0, lr = 0, pk = 0; for (let i = 0; i < n; i++) { gap = Math.max(gap, Math.abs(yL[i] - Math.fround(CV.shape(x[i], T, R4)))); lr = Math.max(lr, Math.abs(yL[i] - yR[i])); if (i < 4096) pk = Math.max(pk, Math.abs(x[i])); }
+    check('the worklet is built from the core’s own source, with nothing copied by hand', !!w && src.includes(hole) && !/Math\.pow|log10/.test(src.replace(hole, '')), 'its compressor is the one line CV.shape(v, T, R)');
+    check('what plays is what is drawn: the worklet’s output is the core’s, sample for sample, on the whole phrase', gap === 0 && lr === 0, `${n} samples in blocks of 128; worst gap ${gap}, left against right ${lr}`);
+    check('the worklet reports the peaks it saw, and with nothing connected it is silent', posts.length === Math.floor(n / 4096) && Math.abs(posts[0].pi - pk) === 0 && posts[0].po <= posts[0].pi && (() => { const o = [new Float32Array(128), new Float32Array(128)]; new P().process([[]], [o]); return o[0].every((v) => v === 0); })(), `${posts.length} reports; the first: in ${dBv(posts[0].pi).toFixed(2)} dB, out ${dBv(posts[0].po).toFixed(2)} dB`);
+  }
+  // 7 · the sounds are what the piece says they are
+  {
+    const t = CV.tone(), ph = CV.phrase(), pr = CV.pair(); let inside = 0;
+    for (let i = 1; i < t.length - 1; i++) inside = Math.max(inside, Math.abs(t[i + 1] - 2 * t[i] + t[i - 1]));
+    const seam = Math.abs(t[0] - 2 * t[t.length - 1] + t[t.length - 2]);
+    check('the tone is 220 whole cycles of 200 samples, 220.5 Hz, so its loop has no seam', t.length === 44000 && seam <= inside * 1.01 && CV.SR / 200 === 220.5, `second difference at the seam ${seam.toExponential(2)}, largest inside ${inside.toExponential(2)}`);
+    const pks = ph.notes.map((nt) => { let m = 0; for (let i = nt.start; i < nt.start + nt.len; i++) m = Math.max(m, Math.abs(ph.x[i])); return dBv(m); });
+    check('each of the phrase’s eight notes peaks within 0.3 dB of the level the piece prints over it', ph.notes.length === 8 && pks.every((v, i) => Math.abs(v - ph.notes[i].P) < 0.3), pks.map((v, i) => `${ph.notes[i].P}: ${v.toFixed(2)}`).join(', '));
+    const held = (buf, nt) => { let m = 0; for (let i = nt.start; i < nt.start + nt.len; i++) m = Math.max(m, Math.abs(buf[i])); return dBv(m); };
+    let sum = 0; for (let i = 0; i < pr.both.length; i++) sum = Math.max(sum, Math.abs(pr.both[i] - (pr.quiet[i] + pr.loud[i])));
+    check('the test pair is a −24 dB note and a −6 dB note, 18 dB apart, and the two faders’ notes add up to it', Math.abs(held(pr.quiet, pr.notes[0]) + 24) < 0.01 && Math.abs(held(pr.loud, pr.notes[1]) + 6) < 0.01 && sum === 0, `${held(pr.quiet, pr.notes[0]).toFixed(3)} and ${held(pr.loud, pr.notes[1]).toFixed(3)} dB`);
+  }
 }
 
 console.log(fails ? `\n${fails} FAIL` : '\nall PASS');

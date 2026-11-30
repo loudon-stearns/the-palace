@@ -94,6 +94,30 @@
       "stamped": "2026-11-10"
     },
     {
+      "heading": "The curve",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-30",
+        "by": "the working session · placed by the Concierge",
+        "round": "the scroll's Plan, first move: Hear the curve alone"
+      },
+      "made": "2026-11-30",
+      "pieces": [
+        {
+          "file": "Compressor Design — rich — the curve alone.html",
+          "origin": "made",
+          "by": "the working session · Web Audio Worklet",
+          "title": "The curve alone · from a wire to a test of the section's claim",
+          "caption": "The first compressor of the sequence: a threshold and a ratio with nothing else, walked from a wire to a test of this section's claim.",
+          "near": "Here nothing remembers",
+          "place": "band",
+          "height": 1360
+        }
+      ],
+      "made_against": "e2e4b4b5daa1",
+      "stamped": "2026-11-30"
+    },
+    {
       "heading": "The detector",
       "status": "proposal",
       "proposed": {
