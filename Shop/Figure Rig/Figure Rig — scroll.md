@@ -153,6 +153,11 @@ Nobody has seen these but the agent that made them.
 - [redraw on the fitted depth, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_squat/redraw_D2_depth_fit.png)
 - [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/redraw.sh)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T03:19:21.412Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Fsquat-redraw.png=9881a632e758;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_squat%2Fredraw_D2_depth_fixed.png=e8ff2e54e757;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_squat%2Fredraw_D2_depth_fit.png=78f2eb21adaa" -->
+**Seen.** Loudon, 2026-11-29: "keep the redraw on fitted depth"
+- pick · `redraw_D2_depth_fit.png`
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, SDXL base with the canny, depth and openpose ControlNets, seed 4242, 26 steps · one seed, one pose: a look, not a measure · CMU clip 69_70, frame 362 · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
