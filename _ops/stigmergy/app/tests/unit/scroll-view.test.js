@@ -187,6 +187,19 @@ describe('the trail as cards (2026-10-13): a section joins its board message', (
     expect(decisionFor(msg, [msg, grant])).toEqual({ option: 'SHIP — ship it', notes: 'yes, and louder', ts: '2026-07-02T09:00:00Z' });
     expect(cardSpec(sec, [msg]).decision).toBeNull();
   });
+  test("carries the steward's evidence mark from the board to the card, and nothing else's", () => {
+    const sec = sections.find((s) => s.id === 'gsl-039');
+    const marked = { ...msg, payload: { ...msg.payload, artifacts: [
+      { path: 'Projects/GSL/shots/for-loudon.png', caption: 'the picture' },
+      { path: 'Projects/GSL/shots/check-390.png', caption: 'a check', evidence: true },
+      { path: 'Projects/GSL/shots/check-844.png', caption: 'a check', evidence: 'yes' },
+    ] } };
+    const light = cardSpec(sec, [marked]).artifacts.light;
+    const by = (name) => light.find((a) => a.path.endsWith(name));
+    expect(by('check-390.png').evidence).toBe(true);
+    expect('evidence' in by('for-loudon.png')).toBe(false);
+    expect('evidence' in by('check-844.png')).toBe(false);   // only a plain true counts
+  });
   test('falls back to the section prose when no message is on the board', () => {
     const sec = sections.find((s) => s.id === 'gsl-039');
     const c = cardSpec(sec, []);

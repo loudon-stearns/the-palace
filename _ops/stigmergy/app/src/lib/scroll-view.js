@@ -233,7 +233,10 @@ export function cardSpec(section, messages) {
   const p = msg.payload || {};
   const arts = [];
   const norm = (path) => palacePathOf(path) || path;
-  if (Array.isArray(p.artifacts)) for (const a of p.artifacts) if (a && a.path) arts.push({ path: norm(a.path), caption: a.caption || null });
+  // `evidence: true` is the steward's mark on a picture it took to check its
+  // own work; the card folds those away (card-pictures.js). Only the board
+  // carries it: the scroll's text keeps the plain link.
+  if (Array.isArray(p.artifacts)) for (const a of p.artifacts) if (a && a.path) arts.push({ path: norm(a.path), caption: a.caption || null, ...(a.evidence === true ? { evidence: true } : {}) });
   if (typeof p.artifact_path === 'string' && p.artifact_path && !arts.some((a) => a.path === norm(p.artifact_path))) arts.push({ path: norm(p.artifact_path), caption: p.caption || null });
   // The scroll is the durable text and can be corrected; the board is
   // append-only and cannot. So where the two name one file by different paths

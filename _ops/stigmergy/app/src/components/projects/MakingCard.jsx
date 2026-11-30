@@ -5,6 +5,7 @@ import EquationBlock from '../EquationBlock.jsx';
 import TableBlock from '../TableBlock.jsx';
 import Linkify from '../../lib/linkify.jsx';
 import { sectionState } from '../../lib/scroll-answers.js';
+import { foldPictures, foldLine } from '../../lib/card-pictures.js';
 import { FileMarks, SectionAnswer, useReviewDraft } from './SectionReview.jsx';
 
 // MakingCard — one made thing on a project's trail, played the way the
@@ -23,6 +24,9 @@ import { FileMarks, SectionAnswer, useReviewDraft } from './SectionReview.jsx';
 //      you have scrolled past, so only the pieces you are looking at run.
 //   3. A section with no board message behind it falls back to its own prose
 //      and whatever links lift, which is what the trail showed before.
+//   4. A card shows the pictures meant for the reader and folds the rest
+//      behind one line (lib/card-pictures.js): a steward's checking
+//      screenshots are listed so they commit, not so they are looked at.
 
 export function LazyMount({ children, placeholderHeight = 120, margin = '900px' }) {
   const ref = useRef(null);
@@ -65,6 +69,27 @@ function HeavyArtifact({ artifact, under }) {
 }
 
 const dim = { color: 'var(--phosphor-dim)', textShadow: 'none', fontSize: 11 };
+
+// The folded pictures: one line saying how many and what they are, and a
+// button that opens them in place. Closed, none of them load.
+function FoldedPictures({ folded, marked, under }) {
+  const [open, setOpen] = useState(false);
+  if (!folded.length) return null;
+  return (
+    <div data-testid="folded-pictures" data-open={open ? 'true' : 'false'} data-count={folded.length} style={{ marginTop: 8 }}>
+      <button
+        type="button"
+        data-testid="folded-pictures-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        style={{ ...dim, background: 'none', border: '1px dashed var(--phosphor-dim)', padding: '3px 10px', fontFamily: 'var(--font-mono)', cursor: 'pointer', borderRadius: 0 }}
+      >
+        {open ? '▾' : '▸'} {foldLine(folded, marked)} · {open ? 'fold away' : 'show'}
+      </button>
+      {open ? <ArtifactSlot payload={{ artifacts: folded }} under={under} /> : null}
+    </div>
+  );
+}
 const prose = { whiteSpace: 'pre-wrap', wordBreak: 'break-word', maxWidth: '78ch', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--phosphor)', marginTop: 6 };
 
 // `review` is the scroll's word on answering: { home, stale, onAnswered }, or
@@ -83,9 +108,11 @@ export default function MakingCard({ spec, index, refIndex, onNavigate, review =
   const foot = canReview && (own.size > 0 || spec.question || (spec.answers || []).length) ? (
     <SectionAnswer home={review.home} section={spec.id} question={spec.question} answers={spec.answers || []} state={state} stale={stale} review={draft} onAnswered={review.onAnswered} />
   ) : null;
+  const { shown, folded, marked } = foldPictures(spec.artifacts.light);
   const media = (
     <>
-      {spec.artifacts.light.length ? <ArtifactSlot payload={{ artifacts: spec.artifacts.light }} under={under} /> : null}
+      {shown.length ? <ArtifactSlot payload={{ artifacts: shown }} under={under} /> : null}
+      <FoldedPictures folded={folded} marked={marked} under={under} />
       {spec.artifacts.heavy.length ? (
         <div style={{ marginTop: 8, display: 'grid', gap: 6 }}>
           {spec.artifacts.heavy.map((a) => <HeavyArtifact key={a.path} artifact={a} under={under} />)}

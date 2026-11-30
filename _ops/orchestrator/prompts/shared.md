@@ -486,6 +486,13 @@ propose its changes in `proposed_edits`. Draft a proposed new entry without
 field so it survives. A cycle may post
 several `shipped_artifact`s; each becomes its own section of the trail.
 
+**Mark the pictures you took for yourself.** A screenshot you took to check
+your own work (the page at another size, a before-and-after proving nothing
+moved) is still listed in `artifacts`, so it commits. Give it
+`"evidence": true`. The scroll folds those behind one line and shows Loudon
+the rest. Leave unmarked only the pictures he needs to see to understand what
+you made: usually one or two.
+
 **What you keep leaving rough comes back to you.** Your scroll's Now lists the
 left-rough notes that recur across cycles, oldest first — "rough since cycle
 22: nobody has heard it" — read from the trail's own notes, matched loosely on
