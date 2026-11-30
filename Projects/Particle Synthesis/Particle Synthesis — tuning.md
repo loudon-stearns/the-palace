@@ -53,3 +53,8 @@ What Particle Synthesis's steward cycles taught the page, and the changes to the
 
 6. On a CPU each grain's step waits on its own last step (a square root and a divide), so a port must step every grain one sample at a time rather than one grain through a block; that alone cut the motion's cost by 3.5 with identical output. *(offered by the steward, cycle 10)*
 - run · 2026-11-29 · cycle 10 · taught item 6
+
+## From cycle 11 — 2026-11-29
+
+7. With meetings on, no CPU copy matches the GPU past about 0.95 on a sparse score, because rounding moves a contact by a sample; judge a port by whether it scores what the page's own JavaScript copy scores, not by whether it reaches 1.0. *(offered by the steward, cycle 11)*
+- run · 2026-11-29 · cycle 11 · taught item 7

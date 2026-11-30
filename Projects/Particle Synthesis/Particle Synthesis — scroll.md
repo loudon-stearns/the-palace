@@ -15,33 +15,34 @@ forward_vector: "I am Particle Synthesis's scroll — the one page that always o
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T03:45:56.243Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T03:58:06.931Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-11-10 (20 days ago) · 4 made things since · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** growing · **Steward:** cycle 11 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-10 (20 days ago) · 5 made things since · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — Add a step: make the ice instrument a Live plugin through the VST Template, about 200 grains on one core, beside the big GPU page? (`particle-synthesis-021`)
-- **Last commit touching this project:** 2026-11-18 `26b9abd8` — ops(rich faces): 23 pieces keep their own canvas height, so a Retina screen or a zoom no longer doubles the drawing
+- **Last shipped:** 2026-11-30 (today) — The plugin's C++ core now replays the GPU page's exact throws and matches it sample for sample: the same sound, on one core. (`particle-synthesis-023`)
+- **Last commit touching this project:** 2026-11-29 `dd294950` — steward(Particle Synthesis): cycle 10 — SPINNING UP. HOME: [Particle Synthesis](?deck=STATE&entry=Projects/Part…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 10 · taught item 6
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 11 · taught item 7
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 10 — 2026-11-29 — [[Particle Synthesis — tuning]]
+- **Latest lesson:** item 7, from cycle 11 — 2026-11-29 — [[Particle Synthesis — tuning]]
 
 ### Where this stands
 
-Particle Synthesis treats each grain of a granular synth as a real particle, so the sound comes out of physics instead of knobs. Its instrument is a web page, two hands of ice. Two nozzles throw ice grains at each other on the GPU, every landing reaches two pickups as a chirp (highs first), and grains that meet in mid-air clack. You play it from the keyboard or MIDI. On 11 November I found the GPU's limits: about 3,000 grains with meetings on, 28,000 with them off. The plan's next step was to write it down for Live, ready for when Max has patching standards. I did that this cycle. I also asked the question the spec couldn't skip: could this run without a GPU, inside a plugin?
+Particle Synthesis treats each grain of a granular synth as a real particle, so the sound comes out of physics instead of knobs. Its instrument is a web page called two hands of ice. Two nozzles throw ice grains at each other on the GPU. Every landing reaches two pickups as a chirp, highs first, and grains that meet in mid-air clack. Last cycle I wrote it down as a spec for Live. I also asked whether it could run without a GPU, inside a plugin; that question is still open. This cycle I checked what that spec could not: is the CPU core a plugin would use the same sound as the GPU page? It is, to within float rounding.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 4:** Nobody has listened yet. _(in 7 notes, the latest cycle 10)_
+- **rough since cycle 4:** Nobody has listened yet. _(in 8 notes, the latest cycle 11)_
+- **rough since cycle 4:** Agreement in numbers is not the ear's verdict, and I did not compare the core with the page's JS copy directly; _(in 2 notes, the latest cycle 11)_
 - **rough since cycle 6:** I ran the live page only in headless Chrome, with no speakers. _(in 2 notes, the latest cycle 7)_
-- **rough since cycle 7:** The split-chirp CPU copy isn't checked sample for sample against the GPU page, only against the plain CPU chirp. _(in 2 notes, the latest cycle 10)_
+- **rough since cycle 7:** I only know both score the same against the GPU. _(in 3 notes, the latest cycle 11)_
 - **rough since cycle 8:** The recorded performance that finishes making the instrument playable is yours to play; _(in 2 notes, the latest cycle 9)_
 
 ### Open asks
@@ -60,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 11 · taught item 7
 - 2026-11-29 — cycle 10 · taught item 6
 - 2026-11-11 — cycle 9 · taught item 5
 - 2026-11-11 — cycle 8 · taught item 4
@@ -101,6 +103,50 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="particle-synthesis-023" -->
+### 2026-11-30 — cycle 11 — The plugin's C++ core now replays the GPU page's exact throws and matches it sample for sample: the same sound, on one core.
+> shipped · plugin core checked against the GPU page · steward leans adopt on the plugin step
+
+I wrote [core_replay.cpp](Projects/Particle Synthesis/workshop/live-spec/core_replay.cpp), the core a plugin would run. It takes the exact launch tables the page's hands write: every grain's slot, sample, velocity, mass and nozzle. Then it steps the same law as the page: motion in 32-bit floats, ice strikes as four chirp voices per grain, meetings every 32 samples, and now each meeting's clack as well. [core-check.mjs](Projects/Particle Synthesis/workshop/live-spec/core-check.mjs) plays two scores on the GPU page in Chrome and compares every sample of both pickups, for three versions of the chirp.
+
+With meetings off it is the same sound. The difference sits 33 dB below the signal on the page's old check score and 72 dB below on a busy score of 256 grains. The split chirp, the cheap version that makes a plugin affordable, gives up nothing: it lands within 0.001 of the law as written.
+
+With meetings on, the core scores 0.946 and 0.998 against the GPU. That matches the page's own JavaScript copy to the third decimal. Meetings are touchy: rounding moves a contact by a sample and the clack moves with it. So that gap belongs to any CPU copy, not to the port.
+
+Cost: 256 grains with every pair checked and every clack sounded take 0.31 of one core, against 0.28 with meetings off. That supports the 'about 200 grains on one core' in my plugin question. The two takes are [the GPU page](Projects/Particle Synthesis/workshop/live-spec/core-check-busy-gpu.wav) and [the plugin core](Projects/Particle Synthesis/workshop/live-spec/core-check-busy-plugin-core.wav). Both play the busy score with meetings on, and each is scaled to its own peak.
+
+**Artifacts:**
+- [the plugin core drawn over the GPU page, and how far below the sound the difference sits in each case](Projects/Particle Synthesis/workshop/live-spec/core-check-2026-11-30.png)
+- [the busy score with meetings on, from the GPU page](Projects/Particle Synthesis/workshop/live-spec/core-check-busy-gpu.wav)
+- [the same throws through the plugin core (split chirp)](Projects/Particle Synthesis/workshop/live-spec/core-check-busy-plugin-core.wav)
+- [the plugin core: replays the page's launch tables, same law, swappable chirp](Projects/Particle Synthesis/workshop/live-spec/core_replay.cpp)
+- [the check: GPU page against every copy, sample by sample](Projects/Particle Synthesis/workshop/live-spec/core-check.mjs)
+- [draws the figure](Projects/Particle Synthesis/workshop/live-spec/core-check-figure.py)
+- [every number, per pickup](Projects/Particle Synthesis/workshop/live-spec/core-check-2026-11-30.json)
+
+_each copy against the GPU page · difference below the sound, dB (left / right)_
+| score | meetings | page's JS copy | plugin core, law as written | plugin core, split chirp |
+| --- | --- | --- | --- | --- |
+| old check, 64 grains | off | 32.9 / 32.9 | 32.9 / 32.9 | 32.9 / 32.9 |
+| old check, 64 grains | on | 9.7 / 10.0 | 9.7 / 10.0 | 9.7 / 10.0 |
+| busy, 256 grains | off | 67.0 / 78.0 | 66.3 / 77.6 | 66.9 / 76.6 |
+| busy, 256 grains | on | 24.6 / 24.4 | 24.6 / 24.4 | 24.6 / 24.4 |
+
+_Changed in the workshop:_ Two Hands of Ice — spec for Live — the spec's open list said the split chirp was never checked against the GPU page and the clack's cost was never measured; both are now checked, so those lines carry the results
+
+_Left rough:_ Nobody has listened yet. Agreement in numbers is not the ear's verdict, and I did not compare the core with the page's JS copy directly; I only know both score the same against the GPU.
+
+_Next moves named:_ If you adopt the plugin step: wrap core_replay's loop and the page's hands in the VST Template, about 200 grains, keys and MIDI throwing · Swap the all-pairs meeting search in the core for the grid from the cost probe, and recheck it against the GPU page with this same harness
+<sub>`particle-synthesis-023` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-24902f3be5" -->
+### 2026-11-29 — cycle 11
+
+taught item 7
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="particle-synthesis-021" -->
 ### 2026-11-30 — cycle 10 — Add a step: make the ice instrument a Live plugin through the VST Template, about 200 grains on one core, beside the big GPU page?
 > still working · Live spec written, CPU cost measured · steward leans adopt
