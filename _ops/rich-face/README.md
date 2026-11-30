@@ -262,6 +262,8 @@ palace writes runs there: every piece runs on the **piece origin**.
 
 - **One file, no build.** A piece is a single self-contained HTML (fonts from Google, everything else
   inline) so it plays inside the rich face, and opened on its own when it needs nothing of an origin.
+  A piece that must work offline carries its fonts. Under about 1 MB of media, carry it as base64 and
+  stay one file.
   The exception is a library from a CDN, which loads from the shelf:
   `<script src="<the shelf's url>" integrity="…" crossorigin="anonymous">`. `node _ops/rich-face/pin-cdn.mjs <page>`
   writes that tag; `--add <url>` puts a new library on the shelf.

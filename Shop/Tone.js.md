@@ -145,6 +145,8 @@ What building browser instruments with Tone.js has taught, as it stands today. W
 
 ## Recipes
 
+**Samples** (2026-11-17, ledger). Sampler is for one-shots. A looped or tuned multisample is built from `ToneBufferSource` + Filter + Gain; pass offset 0, and set `lookAhead` to 0 for a played instrument.
+
 **2026-05-26 — Two-oscillator audio coupling explorer** (Study tier, standalone HTML, ~5 KB script). Two `Tone.Oscillator` sines driven by Kuramoto's two-oscillator dynamics. Sliders: f<sub>A</sub>, f<sub>B</sub> (120–320 Hz), K (0–6 Hz), output volume. A `Tone.Analyser('waveform')` feeds a `requestAnimationFrame`-driven oscilloscope below the controls. Lock criterion exposed in a HUD: K_c = |f_B − f_A|/2, state reads `drift` / `pulling in` / `lock`. Palette matches the Kuramoto arc's `#6366F1` / `#F59E0B` / `#0B0B10`. Source = output: [Kuramoto Coupling/two-oscillators-coupling-explorer-audio.html](../Kuramoto Coupling/two-oscillators-coupling-explorer-audio.html). Tone.js loaded from CDN (`tone@15.0.4`). Pairs with the existing p5.js visual coupling explorer; the same K_c threshold can be felt both ways. Open question from the entry — Tone-clock vs UI-clock reconciliation — resolved as the first gotcha above (item 1 in [[Tone.js — tuning]]).
 
 The Specialist's Self-Check explicitly requires Chrome-minimum verification before claiming a Piece tier; this is a Study and the smoke test is "audio context unlocks, both sliders affect the heard tone, beating slows visibly on the oscilloscope as K crosses K_c."
