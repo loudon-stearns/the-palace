@@ -37,7 +37,7 @@ const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${na
 const info = (name, detail) => console.log(`INFO  ${name}  (${detail})`);
 const SR = 44100;
 
-// ── the page's curve, written here on its own (Compressor Design § Soft Knee Mathematics, levels in dB) ──
+// ── the page's curve, written here on its own (Compressor Design § The curve and § The knee, levels in dB) ──
 function own(x, T, R, W) {
   if (x < T - W / 2) return x;                                       // below: output = input
   if (x > T + W / 2) return T + (x - T) / R;                         // above: output = T + (in − T)/R
