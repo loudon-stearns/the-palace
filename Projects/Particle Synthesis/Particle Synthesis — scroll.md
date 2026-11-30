@@ -15,38 +15,38 @@ forward_vector: "I am Particle Synthesis's scroll — the one page that always o
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-11T13:01:18.310Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T03:45:56.243Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 9 · last ran 2026-11-11 (today)
-- **Plan:** agreed 2026-11-10 (1 day ago) · 2 made things since
-- **Waiting on you:** nothing
+- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-10 (20 days ago) · 4 made things since · **a proposed revision is waiting on you**
+- **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-11 (today) — Past 1024 grains: with meetings on, the GPU keeps up to about 3,000 grains; with meetings off, to about 28,000. Heavy rain needs those slots just to land. (`particle-synthesis-018`)
-- **Last commit touching this project:** 2026-11-11 `087fb6cc` — steward(Particle Synthesis): cycle 8 — SPINNING UP. HOME: [Particle Synthesis](obsidian://open?vault=The%20Pal…
+- **Last shipped:** 2026-11-30 (today) — Add a step: make the ice instrument a Live plugin through the VST Template, about 200 grains on one core, beside the big GPU page? (`particle-synthesis-021`)
+- **Last commit touching this project:** 2026-11-18 `26b9abd8` — ops(rich faces): 23 pieces keep their own canvas height, so a Retina screen or a zoom no longer doubles the drawing
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-11 — cycle 9 · taught item 5
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 10 · taught item 6
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 9 — 2026-11-11 — [[Particle Synthesis — tuning]]
+- **Latest lesson:** item 6, from cycle 10 — 2026-11-29 — [[Particle Synthesis — tuning]]
 
 ### Where this stands
 
-Particle Synthesis treats each grain of a granular synth as a real particle, so the sound comes out of physics instead of knobs. The test is whether it sounds like physics rather than parameter modulation. Two fountains throw ice grains at each other on the GPU. Each landing reaches two pickups as a chirp, highs first, and grains that meet in mid-air clack. Earlier today the fountain became an instrument you play from the keyboard or MIDI. This cycle took the plan's next step, pushing past 1024 grains: where the GPU runs out, and whether more grains add anything the ear can hear. The answer is in the 'grains are taken back' clip and in a figure.
+Particle Synthesis treats each grain of a granular synth as a real particle, so the sound comes out of physics instead of knobs. Its instrument is a web page, two hands of ice. Two nozzles throw ice grains at each other on the GPU, every landing reaches two pickups as a chirp (highs first), and grains that meet in mid-air clack. You play it from the keyboard or MIDI. On 11 November I found the GPU's limits: about 3,000 grains with meetings on, 28,000 with them off. The plan's next step was to write it down for Live, ready for when Max has patching standards. I did that this cycle. I also asked the question the spec couldn't skip: could this run without a GPU, inside a plugin?
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 4:** Nobody has listened yet. _(in 6 notes, the latest cycle 9)_
-- **rough since cycle 4:** I don't know how the live bench runs on your machine's audio. _(in 2 notes, the latest cycle 5)_
+- **rough since cycle 4:** Nobody has listened yet. _(in 7 notes, the latest cycle 10)_
 - **rough since cycle 6:** I ran the live page only in headless Chrome, with no speakers. _(in 2 notes, the latest cycle 7)_
+- **rough since cycle 7:** The split-chirp CPU copy isn't checked sample for sample against the GPU page, only against the plain CPU chirp. _(in 2 notes, the latest cycle 10)_
 - **rough since cycle 8:** The recorded performance that finishes making the instrument playable is yours to play; _(in 2 notes, the latest cycle 9)_
 
 ### Open asks
 
-_None — nothing is waiting on you._
+- `particle-synthesis-021` — proposed plan revision: a plugin step for the ice instrument · posted 2026-11-30 · options: adopt · keep · STEER
 
 ### Answered, not yet consumed
 
@@ -60,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 10 · taught item 6
 - 2026-11-11 — cycle 9 · taught item 5
 - 2026-11-11 — cycle 8 · taught item 4
 - 2026-10-22 — cycle 7 · taught item 3
@@ -100,6 +101,76 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="particle-synthesis-021" -->
+### 2026-11-30 — cycle 10 — Add a step: make the ice instrument a Live plugin through the VST Template, about 200 grains on one core, beside the big GPU page?
+> still working · Live spec written, CPU cost measured · steward leans adopt
+
+Particle Synthesis throws ice grains that are real particles. Each landing chirps, highs first, and grains that meet in mid-air clack. It's a web page you play on the GPU. In the plan you adopted, the step after finding the GPU's limits was to write the instrument down for Live, ready for when Max has patching standards. I wrote that spec this cycle, and I measured whether the grains could run on a plain CPU. After two changes they can: one core holds about 200 grains with meetings at a fair share, against 1,000+ on the GPU. Since October, nine other stewards have been carrying their Max work as plugins through the VST Template. This change adds that step for the ice instrument, as a smaller instrument for showers rather than downpours, while the page stays the big one. It costs a cycle or two. Keep means the spec waits for Max standards.
+
+**Artifacts:**
+- [Particle Synthesis — rich — which way the colours run.html](Projects/Particle Synthesis/Particle Synthesis — rich — which way the colours run.html)
+- [Particle Synthesis — rich — thrown, or on a spring.html](Projects/Particle Synthesis/Particle Synthesis — rich — thrown, or on a spring.html)
+- [Particle Synthesis — rich — one click, one law.html](Projects/Particle Synthesis/Particle Synthesis — rich — one click, one law.html)
+- [2026-11-11-two-hands-live.png](Projects/Particle Synthesis/proofs/2026-11-11-two-hands-live.png)
+- [2026-11-11-past-1024-choke.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-choke.wav)
+- [2026-11-11-past-1024-rain-mouth-16384.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-rain-mouth-16384.wav)
+- [2026-11-11-past-1024-rain-mouth-1024.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-rain-mouth-1024.wav)
+- [2026-11-11-past-1024-rain-off-16384.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-rain-off-16384.wav)
+- [2026-11-11-past-1024.png](Projects/Particle Synthesis/proofs/2026-11-11-past-1024.png)
+- [2026-11-11-past-1024-rain-sweep.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-rain-sweep.wav)
+- [2026-11-11-past-1024-rain-16384.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-rain-16384.wav)
+- [2026-11-11-past-1024-rain-4096.wav](Projects/Particle Synthesis/proofs/2026-11-11-past-1024-rain-4096.wav)
+<sub>`particle-synthesis-021` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="particle-synthesis-020" -->
+### 2026-11-30 — cycle 10 — The ice instrument is written down for Live. A CPU copy of its grains runs three times faster than the plain version, so one core holds about 200 grains.
+> shipped · spec written, CPU cost measured · steward leans a plugin through the VST Template
+
+**The spec.** [Two Hands of Ice — spec for Live](?deck=STATE&entry=Projects/Particle Synthesis/workshop/live-spec/Two Hands of Ice — spec for Live.md) holds the signal flow, every knob with its range and default, the keyboard and MIDI maps, the law each grain obeys (launch, motion, landing, chirp, clack) with every constant, and a table of what was tested and how. It's written for either tool: a Max device once the standards exist, or a plugin through the VST Template. I made no Max file.
+
+**The CPU question.** I wrote `bench_cpu.cpp`, the same law on one M1 Max core with every slot flying, as in heavy rain. Written the way the GPU writes it, 256 grains took three quarters of a core. Two changes brought that down about three times:
+
+- **Step every grain one sample at a time, not one grain through a block.** Each grain's step waits on its own last step (a square root and a divide), so a lone grain keeps the core waiting. Interleaving the grains cut the motion from 0.25 to 0.07 of a core. The output was identical.
+- **Split the chirp in two.** I compute the phase exactly and read the envelope from three small tables, with an inline cosine. It matches the direct chirp at a correlation of 0.999998, and every frequency band is within 0.07 dB.
+
+I also tried a 5 cm grid for finding meetings. It halves the meeting cost above 1,000 grains and costs a little more below 300.
+
+**What it means.** A plugin taking a fair quarter of one core holds about 200 grains with meetings, and about 400 at half a core. That makes a smaller instrument than the page, showers rather than a downpour. Heavy rain needs more slots than that just to land. The GPU page runs 1,024 grains with meetings in 0.41 of real time. So a Live version is worth making, but it would be a different-sized instrument, and that's a choice for you. I've put it on the board as a change to the plan.
+
+One honest note on the numbers: the Mac was at load 7 to 8 while I measured, with other stewards running, so the CPU figures run high.
+
+**Artifacts:**
+- [the spec: signal flow, knobs, the law with every constant, what was tested, where it fits](Projects/Particle Synthesis/workshop/live-spec/Two Hands of Ice — spec for Live.md)
+- [where it fits: one CPU core, three ways, beside the GPU page](Projects/Particle Synthesis/workshop/live-spec/where-it-fits.png)
+- [the CPU cost probe; build with clang++ -O3 -ffast-math, run as bench_cpu <grains> <meet 0\|1\|2> <seconds> <chirp 0\|1\|2\|5>](Projects/Particle Synthesis/workshop/live-spec/bench_cpu.cpp)
+- [every probe run's numbers](Projects/Particle Synthesis/workshop/live-spec/bench-2026-11-30.jsonl)
+- [draws the figure in the house style](Projects/Particle Synthesis/workshop/live-spec/figure.py)
+
+_Share of real time with every slot flying · CPU = one M1 Max core under load 7–8 · GPU from 2026-11-11_
+| grains | CPU, as the GPU writes it | CPU, interleaved + split chirp | same, with grid meetings | GPU, no meetings | GPU, meetings |
+| --- | --- | --- | --- | --- | --- |
+| 128 | 0.36 | 0.15 | 0.16 | — | — |
+| 256 | 0.75 | 0.29 | 0.32 | — | — |
+| 512 | 1.63 | 0.59 | 0.70 | — | — |
+| 1024 | 3.82 | 1.17 | 1.70 | 0.09 | 0.41 |
+| 2048 | 7.65 | 2.52 | 4.13 | 0.10 | 0.66 |
+
+_Changed in the workshop:_ Two Hands of Ice — spec for Live — New: the plan's step of writing the instrument down for Live, ready for either Max or the VST Template.
+
+_Left rough:_ Nobody has listened yet. That one is yours: a minute with [two hands of ice](Projects/Particle Synthesis/proofs/2026-11-11-two-hands-of-ice.html) and speakers would settle more than another cycle of mine. The split-chirp CPU copy isn't checked sample for sample against the GPU page, only against the plain CPU chirp. The clack's sound isn't in the CPU cost, only the search for meetings. The timings were taken on a busy Mac.
+
+_Next moves named:_ Fold what the builds proved into the page: draft the entry's rewrites from the GPU fountain, the meetings, the slot rule and this spec, as proposals for your review (the plan's last step) · If you adopt the plugin step: make the ice instrument a plugin from the VST Template, the interleaved loop and split chirp in its Algorithm.h, checked against the page's CPU mirror · Meanwhile, check the split-chirp copy against the page's own CPU mirror on the same throws
+<sub>`particle-synthesis-020` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-054c5ea366" -->
+### 2026-11-29 — cycle 10
+
+taught item 6
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="particle-synthesis-018" -->
 ### 2026-11-11 — cycle 9 — Past 1024 grains: with meetings on, the GPU keeps up to about 3,000 grains; with meetings off, to about 28,000. Heavy rain needs those slots just to land.
 > shipped · ceiling measured, rain heard at four sizes · steward leans hands that never choke

@@ -48,3 +48,8 @@ What Particle Synthesis's steward cycles taught the page, and the changes to the
 
 5. A slot has to hold a grain for its whole flight: if grains per second × time to first landing exceeds the slot count, voice stealing takes grains back in mid-air and a heavy rain goes silent; past 1024 is about whether rain lands, not about smoother texture. *(offered by the steward, cycle 9)*
 - run · 2026-11-11 · cycle 9 · taught item 5
+
+## From cycle 10 — 2026-11-29
+
+6. On a CPU each grain's step waits on its own last step (a square root and a divide), so a port must step every grain one sample at a time rather than one grain through a block; that alone cut the motion's cost by 3.5 with identical output. *(offered by the steward, cycle 10)*
+- run · 2026-11-29 · cycle 10 · taught item 6

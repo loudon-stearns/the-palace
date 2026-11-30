@@ -1,7 +1,7 @@
 {
-  "iteration": 9,
-  "last_active": "2026-11-11T13:01:18.310Z",
-  "last_read_cursor": "particle-synthesis-018",
+  "iteration": 10,
+  "last_active": "2026-11-30T03:45:56.243Z",
+  "last_read_cursor": "particle-synthesis-021",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,
