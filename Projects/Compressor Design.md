@@ -143,7 +143,7 @@ Where the smoother sits is a design choice you can hear. It can smooth the level
 
 ## Makeup and mix
 
-Compression only turns down. Makeup gain turns the whole result back up by a fixed amount, so what was loud ends up where it started and what was quiet ends up louder. Auto makeup takes the amount from the curve: the gain that brings a 0 dB input back out at 0 dB, which for a hard knee is −T × (1 − 1/R). At a −18 dB threshold and 4:1 that is 13.5 dB. Makeup also decides every comparison, because turned up, the compressed version is simply louder.
+Compression only turns down. Makeup gain turns the whole result back up by a fixed amount, so what was loud ends up where it started and what was quiet ends up louder. Auto makeup takes the amount from the curve: the gain that brings a 0 dB input back out at 0 dB, which for a hard knee is −T × (1 − 1/R). At a −18 dB threshold and 4:1 that is 13.5 dB. Makeup also tilts every comparison, because turned up, the compressed version is simply louder.
 
 Mix blends the compressed signal with the dry one: parallel compression. The dry path keeps the peaks and the wet one lifts what is under them. If the wet path is late, as it is after lookahead, the dry path has to be delayed to match or the two will comb.
 
@@ -159,7 +159,7 @@ The detector does not have to hear what the audio path carries. A filter in the 
 
 A compressor can only react to a peak that has already arrived, so a fast transient slips through while the gain is still on its way down. Lookahead delays the audio by L samples and leaves the sidechain alone, so the gain is already down when the peak gets there. The price is L samples of latency, which the host has to be told about.
 
-A limiter is this taken to its end: the ratio at infinity, and a gain that has finished falling inside the lookahead time. The one-pole smoother of The ballistics never quite finishes, so a limiter shapes its gain with one that does, such as an average over the lookahead window. One more step makes a ceiling you can trust. The waveform between two samples can rise above both of them, so a true-peak limiter measures an oversampled copy of the signal; ITU-R BS.1770's true-peak meter oversamples four times at 48 kHz.
+A limiter is this taken to its end: the ratio at infinity, and a gain that has finished falling inside the lookahead time. The one-pole smoother of The ballistics never quite finishes, so a limiter that must hold its ceiling uses one that does: the lowest gain wanted in the lookahead window, held, then averaged over it. One more step makes a ceiling you can trust. The waveform between two samples can rise above both of them, so a true-peak limiter measures an oversampled copy of the signal; ITU-R BS.1770's true-peak meter oversamples four times at 48 kHz.
 
 *Back a section:* lookahead at zero. *The claim:* without lookahead a limiter overshoots its ceiling on a fast transient; with it, and a gain that settles inside L, the sample peaks stay under the ceiling, and the cost is exactly L samples of delay.
 
