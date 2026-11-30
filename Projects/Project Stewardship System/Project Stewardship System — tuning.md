@@ -46,3 +46,8 @@ What running the stewards has taught the machinery that builds them. A run is on
 
 5. A fleet Set can be made from the stewards' own Sets without touching their folders: the Shop's writer makes one track at a time, and a merge that renumbers every automation target and moves the clips makes them one Set. *(offered by the steward, cycle 2)*
 - run · 2026-11-29 · cycle 2 · taught item 5
+
+## From cycle 3 — 2026-11-29
+
+6. Whisper on a long recording that is mostly silence hears 'you' in the gaps and drifts its times by tens of seconds, so a note filed by time has to be cut at the silences first and transcribed piece by piece. *(offered by the steward, cycle 3)*
+- run · 2026-11-29 · cycle 3 · taught item 6

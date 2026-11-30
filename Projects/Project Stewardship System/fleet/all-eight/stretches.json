@@ -1,0 +1,128 @@
+{
+ "set": "All eight plugins.als",
+ "tempo": 100,
+ "beats_per_bar": 4,
+ "stretches": [
+  {
+   "plugin": "Shepard Tone",
+   "steward": "Shepard Tone Synthesizer",
+   "start_beat": 0.0,
+   "end_beat": 260.0,
+   "start_s": 0.0,
+   "end_s": 156.0,
+   "bar": 1,
+   "sections": [
+    "1 Twelve keys, round and round: the keys fall back, the ear keeps climbing",
+    "2 Hold one note, turn Climb up then down: the endless glissando",
+    "3 Break it, the first way: a scale up the keys with Drift rising, and the octaves stop agreeing",
+    "4 Break it, the second way: Track the note, and the brightness steps once an octave",
+    "5 Mend it: Track the note off, and the steps smooth away",
+    "6 Move the window: the same climb, lit low, then high, then low"
+   ]
+  },
+  {
+   "plugin": "Neural Granular",
+   "steward": "Neural Granular Synthesis",
+   "start_beat": 268.0,
+   "end_beat": 332.0,
+   "start_s": 160.8,
+   "end_s": 199.2,
+   "bar": 68,
+   "sections": [
+    "Neural Granular 1 Hold one note: a loose crowd of spikes",
+    "Neural Granular 2 Tighten the crowd until it sings one note",
+    "Neural Granular 3 Give it life: the crowd wanders off the note and back"
+   ]
+  },
+  {
+   "plugin": "Action Potential",
+   "steward": "Action Potential Oscillator",
+   "start_beat": 340.0,
+   "end_beat": 412.0,
+   "start_s": 204.0,
+   "end_s": 247.2,
+   "bar": 86,
+   "sections": [
+    "Action Potential 1 Coupling low: a crowd of neurons firing apart",
+    "Action Potential 2 Ride coupling up through the edge of the lock, halfway",
+    "Action Potential 3 Spread their rates and hear the lock strain"
+   ]
+  },
+  {
+   "plugin": "Belief Cloud",
+   "steward": "Bayesian Granular Synthesizer",
+   "start_beat": 420.0,
+   "end_beat": 508.0,
+   "start_s": 252.0,
+   "end_s": 304.8,
+   "bar": 106,
+   "sections": [
+    "Belief Cloud 1 Hold a note and wait: the cloud comes to believe it",
+    "Belief Cloud 2 Doubt rises and the belief smears, then settles",
+    "Belief Cloud 3 Change the note: hear it change its mind"
+   ]
+  },
+  {
+   "plugin": "Crystal Synthesizer",
+   "steward": "Crystal Synthesizer",
+   "start_beat": 516.0,
+   "end_beat": 588.0,
+   "start_s": 309.6,
+   "end_s": 352.8,
+   "bar": 130,
+   "sections": [
+    "Crystal Synthesizer 1 Strikes, the light along the axis",
+    "Crystal Synthesizer 2 Turn the axis: the light splits in two",
+    "Crystal Synthesizer 3 Fire: the colours flash out of each strike"
+   ]
+  },
+  {
+   "plugin": "Blood Compressor",
+   "steward": "Blood Compressor",
+   "start_beat": 596.0,
+   "end_beat": 868.0,
+   "start_s": 357.6,
+   "end_s": 520.8,
+   "bar": 150,
+   "sections": [
+    "1 Bypass: the beat as it arrives",
+    "2 Attack at its floor, 5 ms: the front of each hit slips past the nerve, then the vessel clamps and the beat goes flat behind it",
+    "3 Attack 80 ms: the body notices, then acts, and the kick's weight comes back",
+    "4 Release 40 ms: the muscle lets go before the next hit, and the vessel pumps with the beat",
+    "5 Attack ridden 5 to 200 ms and back: hear the punch open and close",
+    "6 A stressed body: Sympathetic rises, the systolic line drops and the reflex quickens",
+    "7 Breathing: heart-rate variability on, the squeeze swells and ebbs across the bars",
+    "8 An old wall: Vessel age rises, the ratio climbs and the knee loses its give",
+    "9 Your turn: the lesson's settings, the lanes let go when you grab a knob"
+   ]
+  },
+  {
+   "plugin": "Slime Mold Delay",
+   "steward": "Slime Mold Delay",
+   "start_beat": 876.0,
+   "end_beat": 956.0,
+   "start_s": 525.6,
+   "end_s": 573.6,
+   "bar": 220,
+   "sections": [
+    "Slime Mold Delay 1 The beat, the mold barely fed",
+    "Slime Mold Delay 2 Feed the mold: the echoes find their paths",
+    "Slime Mold Delay 3 Speed the flow up and back"
+   ]
+  },
+  {
+   "plugin": "Retrospective Delay",
+   "steward": "Retrospective Delay",
+   "start_beat": 964.0,
+   "end_beat": 1036.0,
+   "start_s": 578.4,
+   "end_s": 621.6,
+   "bar": 242,
+   "sections": [
+    "Retrospective Delay 1 The beat alone, nothing summoned",
+    "Retrospective Delay 2 Summon: the beat's own past comes back",
+    "Retrospective Delay 3 Wear it: the past comes back worn"
+   ]
+  }
+ ]
+}

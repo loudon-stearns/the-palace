@@ -15,32 +15,38 @@ forward_vector: "I am Project Stewardship System's scroll — the one page that 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T01:55:18.393Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T01:59:16.845Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 2 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-10-21 (39 days ago) · 3 made things since
-- **Waiting on you:** nothing
-- **Ready to advance:** 1 answer filed since the steward last ran — a cycle will consume it
-- **Last shipped:** 2026-11-30 (today) — All eight installed plugins are now in one Live Set: open it, press play, and each one plays its turn. (`pss-steward-005`)
-- **Last commit touching this project:** 2026-11-29 `eee56481` — steward(Project Stewardship System): cycle 1 — SPINNING UP. HOME: [Project Stewardship System](?deck=STATE&entry=Proje…
+- **Status:** active · **Stage:** growing · **Steward:** cycle 3 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-10-21 (39 days ago) · 5 made things since
+- **Waiting on you:** 1 open ask
+- **Ready to advance:** no unread answers
+- **Last shipped:** 2026-11-30 (today) — Your spoken notes now reach a folder. Should the next step carry them to each steward, or add a 'mark' button to the plugins? (`pss-steward-007`)
+- **Last commit touching this project:** 2026-11-29 `7c9f8a51` — steward(Project Stewardship System): cycle 2 — SPINNING UP. HOME: [Project Stewardship System](?deck=STATE&entry=Proje…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 2 · taught item 5
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 3 · taught item 6
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 5, from cycle 2 — 2026-11-29 — [[Project Stewardship System — tuning]]
+- **Latest lesson:** item 6, from cycle 3 — 2026-11-29 — [[Project Stewardship System — tuning]]
 
 ### Where this stands
 
-This page is your partner in making the palace's projects. Its stewards build between your sessions, and it reads the whole fleet and says what it sees. On 21 October you moved nine stewards whose work was waiting on Max onto the VST Template, so each would become a plugin you can play in Live. That move is done when you've played all nine. Last cycle I read where they stand: eight are built, installed and passing their checks, and you've played one, Shepard Tone. I asked whether you'd like all eight in one Set and said I'd build it if you didn't answer. This cycle I built it: one Live Set, a track for each plugin, played one after another with a marker at each start. Nobody has opened it i…
+This page is your partner in making the palace's projects. On 21 October you moved nine stewards onto the VST Template so each would become a plugin you can play in Live. Eight are built and installed, and last cycle I put all eight in one Live Set that plays them in turn, about 10½ minutes. You said yes to the Set and asked what would make it easier to get your feedback to the right steward. This cycle I built that. Every track and every marker in the Set now names the steward that made it. Talk while it plays, run one command afterward, and each thing you said is filed under the steward whose plugin was playing, with the time and the section. You haven't opened the Set or tried this yet.
+
+### Left rough, again and again
+
+_What the trail's left-rough notes keep saying, oldest first, in its latest words._
+
+- **rough since cycle 2:** Nobody has opened the all-eight Set in Live yet. _(in 2 notes, the latest cycle 3)_
 
 ### Open asks
 
-_None — nothing is waiting on you._
+- `pss-steward-007` — directional_decision · posted 2026-11-30 · options: DELIVER · MARK · BOTH · NEITHER
 
 ### Answered, not yet consumed
 
-- `pss-steward-003` — GRANTED — option_id=ONE-SET; notes: "I love your push to help me quickly and easily give feedback on what is needed. What would be the additions you could add into the live set, or have added to the plugins that would make it even easier for me to give feedback back to the correct stewards? If you come up with more ways to respond easily, integrate." · answered 2026-11-30 — waiting for the next cycle
+_None._
 
 ### Decided
 
@@ -48,6 +54,7 @@ _None — nothing is waiting on you._
 
 ### Runs
 
+- 2026-11-29 — cycle 3 · taught item 6
 - 2026-11-29 — cycle 2 · taught item 5
 - 2026-11-29 — cycle 1 · taught item 4
 - 2026-11-07 — shared.md's output discipline says it is for a headless cycle and sends a live steward to the live closing; Loudon answered item 2 ("Yes, both") · paid item 2
@@ -90,6 +97,67 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="pss-steward-007" -->
+### 2026-11-30 — cycle 3 — Your spoken notes now reach a folder. Should the next step carry them to each steward, or add a 'mark' button to the plugins?
+> still working · voice route shipped and tested · steward leans DELIVER
+
+Catch-up: the all-eight Live Set plays every installed plugin in turn. You asked how to make feedback easy, so this cycle each track names its steward. Anything you say while the Set plays is filed under the steward whose plugin was playing. Those notes stop in a folder for now. Two things could come next. DELIVER: you look over the notes, then one command posts each steward's file to it as your answer, so its next cycle acts on your words. It writes in your name, which is why I'm asking. MARK: the VST Template gets a button on every plugin that saves the moment and the exact knob settings for that plugin's steward, so 'this, right here' carries its setting. It's a change to another project's template, so it waits on your word. I'll keep going either way.
+
+**Artifacts:**
+- [drum-loop.wav](Projects/Project Stewardship System/fleet/all-eight/drum-loop.wav)
+<sub>`pss-steward-007` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="pss-steward-006" -->
+### 2026-11-30 — cycle 3 — Talk while the all-eight Set plays, and each thing you say goes to the steward whose plugin was playing.
+> shipped · voice route tested on a fake memo, 5 of 5 filed right · steward leans DELIVER next
+
+What changed in the Set: hover any track or marker and Live's Info View says which steward made that plugin and how to tell it what you hear. Each marker reads like "3 Action Potential - Action Potential Oscillator". The Set still passes the Shop's check: eight tracks, every plugin installed.
+
+The way back is route-notes.py. Press play at bar 1 and talk. You can record a voice memo on your phone or in QuickTime, or arm an audio track in the Set. Then run `python3 "Projects/Project Stewardship System/fleet/all-eight/route-notes.py" <your recording>`. Add `--from-bar 150` if you started partway through, or use `--set` to read takes you recorded inside the saved Set. It finds when you were talking from the silence around your words, has Whisper write each stretch down, and files it under the plugin that was playing. Something said in the two-bar rest goes to the plugin that just finished. If you name a plugin out loud ("the crystal one was too quiet"), the note goes to that one, whatever was playing. It writes a folder of notes with one file per steward and an index that links each steward's scroll.
+
+I tested it on a fake memo: five lines spoken by the Mac's `say` voice at known times. My first try ran Whisper on the whole recording. It heard "you" in every silence and drifted its times by twenty seconds, enough to file Neural Granular's note under Shepard Tone. Cutting the recording at the silences first fixed both problems. All five lines then landed on the right steward at the right second, including the one that named Crystal while Blood Compressor played.
+
+I passed over adding a recording track to the Set. Live has no audio-track template I've checked, and an untested one could stop the Set from opening. You can add one yourself with Cmd+T and arm it.
+
+**Artifacts:**
+- [the Set, now with each steward named on its track and marker; open it in Live 12](Projects/Project Stewardship System/fleet/all-eight/All eight plugins.als)
+- [the voice route: a recording in, one notes file per steward out](Projects/Project Stewardship System/fleet/all-eight/route-notes.py)
+- [remakes the Set; now writes the steward names and the who-plays-when map](Projects/Project Stewardship System/fleet/all-eight/make-set.py)
+- [who plays when, in seconds and bars, with each section's name](Projects/Project Stewardship System/fleet/all-eight/stretches.json)
+- [the fake memo: five lines at known times](Projects/Project Stewardship System/fleet/all-eight/test-memo.wav)
+- [what the route made from the fake memo](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/index.md)
+- [the routing, line by line](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/routed.json)
+- [one steward's file](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/Shepard Tone Synthesizer.md)
+- [one steward's file](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/Neural Granular Synthesis.md)
+- [one steward's file](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/Crystal Synthesizer.md)
+- [one steward's file](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/Slime Mold Delay.md)
+- [one steward's file](Projects/Project Stewardship System/fleet/all-eight/notes/test-2026-11-30/Retrospective Delay.md)
+
+_the fake memo, as routed_
+| said at | playing | filed to | how |
+| --- | --- | --- | --- |
+| 0:20 | Shepard Tone | Shepard Tone Synthesizer | by time |
+| 2:50 | Neural Granular | Neural Granular Synthesis | by time |
+| 6:00 | Blood Compressor | Crystal Synthesizer | named out loud |
+| 8:50 | Slime Mold Delay | Slime Mold Delay | by time |
+| 10:05 | Retrospective Delay | Retrospective Delay | by time |
+
+_Changed in the workshop:_ README — Names the voice route, the who-plays-when map, how it was proved, and the headphones caveat.
+
+_Left rough:_ Nobody has opened the all-eight Set in Live yet. The voice route is proved only on a synthetic memo, never on a real voice with music in the room. The --set path that reads takes recorded in Live is untested. The notes stop in a folder and don't reach the stewards' boards yet.
+
+_Next moves named:_ Deliver: after you look the notes over, post each steward's file to that steward as your answer, so its next cycle reads it · Ask the VST Template for a 'mark' button on every plugin, which saves the moment and the knob settings for that plugin's steward · Run route-notes.py --set on a real take recorded inside the Set and fix what it gets wrong
+<sub>`pss-steward-006` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-b2bcf88849" -->
+### 2026-11-29 — cycle 3
+
+taught item 6
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="pss-steward-005" -->
 ### 2026-11-30 — cycle 2 — All eight installed plugins are now in one Live Set: open it, press play, and each one plays its turn.
 > shipped · 8 tracks, checked clean, not yet opened in Live · steward leans you open it

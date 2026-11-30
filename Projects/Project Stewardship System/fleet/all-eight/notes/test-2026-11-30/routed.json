@@ -1,0 +1,52 @@
+[
+ {
+  "steward": "Shepard Tone Synthesizer",
+  "plugin": "Shepard Tone",
+  "set_s": 20.0,
+  "bar": 9,
+  "section": "1 Twelve keys, round and round: the keys fall back, the ear keeps climbing",
+  "how": "time",
+  "text": "The climbing really works, but the top gets shrill.",
+  "take": "test-memo.wav"
+ },
+ {
+  "steward": "Neural Granular Synthesis",
+  "plugin": "Neural Granular",
+  "set_s": 170.0,
+  "bar": 71,
+  "section": "Neural Granular 1 Hold one note: a loose crowd of spikes",
+  "how": "time",
+  "text": "This one sounds like rain on a tin roof. I love it.",
+  "take": "test-memo.wav"
+ },
+ {
+  "steward": "Crystal Synthesizer",
+  "plugin": "Crystal Synthesizer",
+  "set_s": 360.0,
+  "bar": 151,
+  "section": "",
+  "how": "named",
+  "text": "Going back, the crystal one was too quiet.",
+  "take": "test-memo.wav"
+ },
+ {
+  "steward": "Slime Mold Delay",
+  "plugin": "Slime Mold Delay",
+  "set_s": 530.0,
+  "bar": 221,
+  "section": "Slime Mold Delay 1 The beat, the mold barely fed",
+  "how": "time",
+  "text": "The Echo smear too much here.",
+  "take": "test-memo.wav"
+ },
+ {
+  "steward": "Retrospective Delay",
+  "plugin": "Retrospective Delay",
+  "set_s": 605.0,
+  "bar": 253,
+  "section": "Retrospective Delay 2 Summon: the beat's own past comes back",
+  "how": "time",
+  "text": "I want to hear more of the summon past.",
+  "take": "test-memo.wav"
+ }
+]

@@ -19,10 +19,15 @@ Then every track is renumbered into one Set: each pointee id (and every envelope
 points at it) gets a fresh id from the Set's counter, since Live refuses a repeated id;
 its clips and lanes are moved to its stretch of the arrangement.
 
+Each track's Info Text and each locator name the steward that made it, so a note can find
+its way back: say what you hear while the Set plays, and route-notes.py sends each
+stretch of what you said to that steward's folder (stretches.json is the map).
+
 Run from anywhere:  python3 "Projects/Project Stewardship System/fleet/all-eight/make-set.py"
 Torus Singer is left out: it is built but not installed, by its own order.
 """
 import gzip
+import json
 import re
 import shutil
 import subprocess
@@ -35,6 +40,8 @@ WRITER = PALACE / "Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mj
 DRUMS_IN = P / "Blood Compressor/plugin/live/drums-into-plugin.mjs"
 DRUM_LOOP = P / "Blood Compressor/plugin/live/drum-loop.wav"
 OUT = HERE / "All eight plugins.als"
+STRETCHES = HERE / "stretches.json"   # who plays when: route-notes.py reads it
+TEMPO = 100
 TMP = HERE / "_tmp"
 BEGINNING = -63072000
 BPB = 4
@@ -43,14 +50,14 @@ DRUM_PITCH = 60
 
 # In play order: instruments first, then the effects on the drum loop.
 TRACKS = [
-    dict(name="Shepard Tone", lift=P / "Shepard Tone Synthesizer/plugin/live/Shepard Tone play-through.als"),
-    dict(name="Neural Granular", folder=P / "Neural Granular Synthesis/plugin", notes="held"),
-    dict(name="Action Potential", folder=P / "Action Potential Oscillator/plugin", notes="held"),
-    dict(name="Belief Cloud", folder=P / "Bayesian Granular Synthesizer/plugin", notes="belief"),
-    dict(name="Crystal Synthesizer", folder=P / "Crystal Synthesizer/plugin", notes="strikes"),
-    dict(name="Blood Compressor", lift=P / "Blood Compressor/plugin/live/Blood Compressor ear check.als"),
-    dict(name="Slime Mold Delay", folder=P / "Slime Mold Delay/plugin", drums=True),
-    dict(name="Retrospective Delay", folder=P / "Retrospective Delay/plugin", drums=True),
+    dict(name="Shepard Tone", page="Shepard Tone Synthesizer", lift=P / "Shepard Tone Synthesizer/plugin/live/Shepard Tone play-through.als"),
+    dict(name="Neural Granular", page="Neural Granular Synthesis", folder=P / "Neural Granular Synthesis/plugin", notes="held"),
+    dict(name="Action Potential", page="Action Potential Oscillator", folder=P / "Action Potential Oscillator/plugin", notes="held"),
+    dict(name="Belief Cloud", page="Bayesian Granular Synthesizer", folder=P / "Bayesian Granular Synthesizer/plugin", notes="belief"),
+    dict(name="Crystal Synthesizer", page="Crystal Synthesizer", folder=P / "Crystal Synthesizer/plugin", notes="strikes"),
+    dict(name="Blood Compressor", page="Blood Compressor", lift=P / "Blood Compressor/plugin/live/Blood Compressor ear check.als"),
+    dict(name="Slime Mold Delay", page="Slime Mold Delay", folder=P / "Slime Mold Delay/plugin", drums=True),
+    dict(name="Retrospective Delay", page="Retrospective Delay", folder=P / "Retrospective Delay/plugin", drums=True),
 ]
 
 POINTEES = re.compile(r'<(AutomationTarget|[A-Za-z]*ModulationTarget|Pointee|ControllerTargets\.\d+) Id="(\d+)"')
@@ -177,11 +184,18 @@ def renumber(track, counter):
     return re.sub(r'<PointeeId Value="(\d+)" />', point, track)
 
 
+def info_text(t):
+    """What Live's Info View shows on hovering the track or its locator: who to tell."""
+    return (f"{t['name']} was made by the {t['page']} steward. To tell it what you hear: say it out loud "
+            f"while this plays (record from the top), then run route-notes.py; or answer on its scroll, "
+            f"STIGMERGY ?scroll={t['page']}").replace("&", "and").replace('"', "'")
+
+
 def main():
     TMP.mkdir(exist_ok=True)
     base = None
     counter = None
-    tracks, locators, offset = [], [], 0.0
+    tracks, locators, stretches, offset = [], [], [], 0.0
     for i, t in enumerate(TRACKS):
         xml = read(write_one(t))
         if base is None:
@@ -192,10 +206,16 @@ def main():
             tr = repitch_clips(tr, t["notes"])
         tr = renumber(tr, counter)
         tr = re.sub(r'^<MidiTrack Id="\d+"', f'<MidiTrack Id="{20 + i}"', tr)
+        tr = re.sub(r'(<UserName Value="[^"]*" />\s*)<Annotation Value="[^"]*" />',
+                    lambda m: m.group(1) + f'<Annotation Value="{info_text(t)}" />', tr, count=1)
         length = length_beats(tr)
+        sections = re.findall(r'<MidiClip Id="\d+" Time="[^"]+">[\s\S]*?<Name Value="([^"]*)" />', tr)
+        stretches.append(dict(plugin=t["name"], steward=t["page"], start_beat=offset, end_beat=offset + length,
+                              start_s=round(offset * 60 / TEMPO, 2), end_s=round((offset + length) * 60 / TEMPO, 2),
+                              bar=int(offset / BPB + 1), sections=sections))
         tracks.append(shift(tr, offset))
-        locators.append(f'<Locator Id="{i}">\n<LomId Value="0" />\n<Time Value="{offset:g}" />\n<Name Value="{t["name"]}" />\n'
-                        f'<Annotation Value="" />\n<IsSongStart Value="false" />\n</Locator>')
+        locators.append(f'<Locator Id="{i}">\n<LomId Value="0" />\n<Time Value="{offset:g}" />\n<Name Value="{i + 1} {t["name"]} - {t["page"]}" />\n'
+                        f'<Annotation Value="{info_text(t)}" />\n<IsSongStart Value="false" />\n</Locator>')
         print(f"  bar {offset / BPB + 1:5.0f}  {t['name']}  ({length / BPB:g} bars)")
         offset += length + GAP_BARS * BPB
     s, e = element(base, "Tracks")
@@ -205,6 +225,7 @@ def main():
     base = re.sub(r'<NextPointeeId Value="\d+" />', f'<NextPointeeId Value="{counter[0]}" />', base)
     OUT.write_bytes(gzip.compress(base.encode("utf-8")))
     shutil.rmtree(TMP)
+    STRETCHES.write_text(json.dumps(dict(set=OUT.name, tempo=TEMPO, beats_per_bar=BPB, stretches=stretches), indent=1) + "\n")
     print(f"wrote {OUT.relative_to(PALACE)}: {len(tracks)} tracks, {offset / BPB:g} bars at 100 bpm")
     subprocess.run(["node", str(WRITER), "check", str(OUT)], check=False)
 
