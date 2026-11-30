@@ -67,6 +67,10 @@ Nobody has seen these but the agent that made them.
 - [the squat redrawn, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_frame_squat_new/redraw_D2.png)
 - [the seated figure redrawn, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_frame_seated_new/redraw_D2.png)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T03:16:03.607Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Fredraw-new-plates.png=948a6dec3026;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_frame_squat_new%2Fredraw_D2.png=b597cb7e5c01;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_frame_seated_new%2Fredraw_D2.png=07acd180adfd" -->
+**Seen.** Loudon, 2026-11-29: "it is good. in the future we need to be more specific with basic human details: age, sex, build, race, etc..."
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, SDXL base with the canny, depth and openpose ControlNets, seed 4242, 26 steps, BLUELINE's D2 recipe and prompt unchanged · one seed each: a look, not a measure · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
