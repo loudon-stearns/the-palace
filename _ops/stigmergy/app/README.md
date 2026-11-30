@@ -186,7 +186,11 @@ keyed on a board message plays the message's `artifacts`; any section plays the
 palace files its markdown links name (`palacePathOf` + `liftArtifacts`,
 `src/lib/scroll-view.js`), in every form the palace writes: a plain path with
 spaces, `<angle brackets>`, `%20`, `open:<path>`, an `obsidian://open?…&file=`
-link, or a palace-absolute `/path`. A web address is never lifted.
+link, or a palace-absolute `/path`. A web address is never lifted. A card folds
+pictures behind one line (`src/lib/card-pictures.js`): those a steward marked
+`evidence: true`, or, on a card with no marks and more than three pictures, all
+but the first two. Sound never folds. The mark is read from the board message,
+so a section with no message behind it folds by count alone.
 
 - `GET /api/projects` — the rows (`projects`, `services`, `ceremonies`, `pages`) + the lane's worker status.
 - `GET /api/projects/scroll?home=<Title>[&write=1]` — any page's scroll with a live Now

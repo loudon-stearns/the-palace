@@ -460,7 +460,7 @@ GENERAL. Use it for every made thing, with all of these fields:
   "ground": "shipped · one line of state · steward leans X",
   "catchup": "one paragraph a cold reader needs: what this project is, what is settled, what this cycle did — this becomes the scroll's 'Where this stands'",
   "content": "the fuller account — what you built, what you measured, why",
-  "artifacts": [ { "path": "Projects/…/thing.wav", "caption": "one line" } ],
+  "artifacts": [ { "path": "Projects/…/thing.wav", "caption": "one line" }, { "path": "Projects/…/check-390.png", "caption": "the page at 390 wide", "evidence": true } ],
   "left_rough": "one honest line: what you didn't reach, couldn't verify, or left loose",
   "next_moves": [ "the next concrete thing", "the one after" ],
   "lesson": "optional — one sentence: what this cycle taught the page about how it works",
@@ -648,7 +648,9 @@ did not declare is *invisible* to the human making the call. If you used a
 backstop scans your bundle and injects media you forgot, but it is the net, not
 the plan: declaring every rendered file is your job. Then refer to each file in
 your `headline` / `ground` / `rationale` so the words and the players agree —
-the finalize lint warns when a declared artifact is never mentioned.
+the finalize lint warns when a declared artifact is never mentioned. A picture
+marked `evidence` needs no mention of its own; one phrase for the set is
+enough.
 
 **Equations — show the math twice.** Always render an equation in BOTH a
 symbolic form and a worded (named-variable) form, keeping the operator symbols
