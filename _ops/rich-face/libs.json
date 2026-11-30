@@ -5,16 +5,16 @@
       "name": "@observablehq/plot",
       "version": "0.6.17",
       "url": "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js",
-      "integrity": "sha384-JUpn2GgRr0gxU0xOBd8D8P634jhRCwobtG8G2MMEkX1RnGJ7/FJNnuukpfT+H2w1",
-      "from": [
-        "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/dist/plot.umd.min.js"
-      ]
+      "integrity": "sha384-JUpn2GgRr0gxU0xOBd8D8P634jhRCwobtG8G2MMEkX1RnGJ7/FJNnuukpfT+H2w1"
     },
     {
       "name": "@observablehq/plot",
       "version": "0.6.19",
       "url": "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.19/dist/plot.umd.min.js",
-      "integrity": "sha384-oSrbEzGlxR3UPW38YN678j8grQ0aSZjwvA8kBxHdv09D4qTPDbptkmF9eND5PviV"
+      "integrity": "sha384-oSrbEzGlxR3UPW38YN678j8grQ0aSZjwvA8kBxHdv09D4qTPDbptkmF9eND5PviV",
+      "from": [
+        "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/dist/plot.umd.min.js"
+      ]
     },
     {
       "name": "d3-dispatch",
