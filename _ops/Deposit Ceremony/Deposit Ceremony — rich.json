@@ -1,0 +1,83 @@
+{
+  "title": "Deposit Ceremony — rich",
+  "born": "2026-11-29",
+  "links": [
+    {
+      "target": "[[Deposit Ceremony]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Deposit Ceremony's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Deposit Ceremony",
+  "tier": "sketch",
+  "made": "2026-11-17",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made on 2026-11-17 as if it were the only page: one maker who read the page whole, one challenger who was given nothing of the maker's reasoning, one remake, and a second verdict by the same challenger, a keep once one line changed; the maker changed it. Made in Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/, where the scripts, the jobs and their provenance stay; held there until 2026-11-29 because its line says how one deposit met its read, and placed here that day by the Concierge, with what made it copied from that provenance and not guessed. The working session sent Loudon the picture on 2026-11-29 and asked whether to place it as it is; his answer covered that and five other recommendations at once (\"agreed on all your recommendations, start the next five\", relayed by the working session). The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Steps",
+      "made_against": "9274554ba8fb",
+      "made": "2026-11-17",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-29",
+        "by": "maker · the deposit maker, a dispatched child · second light round, made 2026-11-17; placed by the Concierge on 2026-11-29",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-17",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/challenge.md",
+        "verdicts": [
+          {
+            "file": "Deposit Ceremony — rich — placed before the read.png",
+            "verdict": "remake",
+            "why": "Of the first version, \"Words wait on a branch\", which stays in the workshop: a small remake. The drawing was sound and every number held on a recount with git. But one label, \"1 fix, flagged on 4 Nov\", put a date on the record that the record does not give; that this deposit is the exception was said only in the maker's lines, nowhere a reader looks; \"that is the ceremony's design\" claimed too much; and the caveat that carries the honesty was the smallest text while \"3 days 22 h\" was the loudest."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Deposit Ceremony — rich — placed before the read.png",
+            "date": "2026-11-17",
+            "what": "A new picture in its place, \"Placed before the read\": the title carries the claim, the exception is said where the eye lands, the last fix is labelled in its commit's own words, the caption names what step 5 and step 6 each ask, and the wait is set smaller than the claim. After the second verdict the maker changed the one line it asked for: the exception line now counts 1 + 4 + 1, the four attributed to their commits and the sixth to the tuning ledger's correction.",
+            "by": "the deposit maker, the same maker",
+            "second_verdict": "keep, once one line changes: It reads much better; no one is named or judged. Checked against the files and holding: the last fix, the six v2.8 and v2.9 run lines, the title-change reason word for word, \"read first\" for each of the four against its commit body (two say \"yes to the final text/words\", which implies a read and does not say one), the caption's step 5 and 6 bridge. What still stood was one line: \"In 4 of the 6, the read came first\" added up to five, and a stranger fills in the sixth as also read first, when the sixth went to main before it was read."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Deposit Ceremony — rich — placed before the read.png",
+          "origin": "made",
+          "by": "hand: the same record as words-wait (deposit-record.json, checked against git), plus the six v2.8/v2.9 runs from the tuning ledger, each row citing its commit or ledger line; the script checks the six against the ledger's run lines and the repeat's origin against the diffs → Drawn SVG → hand: headless Chrome rasterises the SVG to PNG at 2x · bench job placed-before-read, 2026-11-17, by the deposit maker · copied from Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/provenance.json, which records no one as having seen it · the working session sent the picture to Loudon on 2026-11-29",
+          "title": "Placed before they were read",
+          "caption": "This is one deposit, drawn from its commits, and it is the exception among recent ones.\n\nStep 5 asks that every word be read before anything is written. Step 6 says canon is main, and that what waits on the read waits on a branch. Here the map's yes came as a change of title, not a read of the words (the tuning ledger). So the words were placed on a branch: made, but not yet canon. They were written there and then fixed three times, all within 13 minutes 25 seconds: three factual fixes, a cold reader's 21, and a second reader's 6. Then they sat with no new commit for 3 days 22 hours. They reached main in a single merge, whose message records that every word was read (\"Read it, land it\").\n\nThe record does not show when the words were put in front of their reader. So the wait measures how long the words were held, not how long the reading took. Of the six deposits run under v2.8 and v2.9, this is the only one placed on a branch before its read. By their own commits, four were read before they were placed. By the tuning ledger's correction of 2026-11-08, one landed on main before its words were read.",
+          "near": "waits in a worktree of its own, on a branch",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/",
+            "job": "placed-before-read",
+            "output": "Deposit Ceremony — placed before the read.png",
+            "hash": "842e44b7bca4c940",
+            "commit_at_run": "b67afdbf"
+          }
+        },
+        {
+          "file": "Deposit Ceremony — rich — placed before the read — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Deposit Ceremony/lines.md; workshop-only paragraphs left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "waits in a worktree of its own, on a branch",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-11-29"
+    }
+  ]
+}
