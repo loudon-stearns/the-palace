@@ -15,31 +15,31 @@ forward_vector: "I am Reverb Design's scroll — the one page that always opens 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T03:13:19.076Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T03:34:14.384Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 2 · last ran 2026-11-30 (today)
+- **Status:** active · **Stage:** growing · **Steward:** cycle 3 · last ran 2026-11-30 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — I tied a knot inside every thread of the dish. It still can't blow up, and it becomes a wash in 45 ms instead of 300. (`reverb-design-steward-004`)
-- **Last commit touching this project:** 2026-11-29 `6de428da` — steward(Reverb Design): cycle 1 — SPINNING UP. HOME: [Reverb Design](?deck=STATE&entry=Projects/Reverb De…
+- **Last shipped:** 2026-11-30 (today) — I built Dattorro's plate from the page's own knots: knots inside a loop stop it repeating, which knots outside never could. (`reverb-design-steward-006`)
+- **Last commit touching this project:** 2026-11-29 `9609e7e3` — steward(Reverb Design): cycle 2 — SPINNING UP. HOME: [Reverb Design](?deck=STATE&entry=Projects/Reverb De…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 2 · taught item 5, proposed items 6, 7, 8 for canon
+- **Runs:** 3 runs on 1 day, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 3 · taught item 9, proposed items 10, 11, 12, 13 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 6 — items 2, 3, 4, 6, 7, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 2 — 2026-11-29 — [[Reverb Design — tuning]]
+- **Proposed for canon:** 10 — items 2, 3, 4, 6, 7, 8, 10, 11, 12, 13; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 13, from cycle 3 — 2026-11-29 — [[Reverb Design — tuning]]
 
 ### Where this stands
 
-Reverb Design teaches you to build a reverb, starting from the one you can grow in the dish (Mycelial Reverb). Its rich face has 'tie a knot', which shows the allpass: a little loop that smears a sound in time without colouring it. It also has 'the colony is a matrix', which shows the dish is a textbook feedback delay network. Last cycle added 'combs then knots', Schroeder's 1962 plan and Freeverb built from those parts. The page named three places a knot could go: in front of the dish, behind it, or inside its threads. The inside one was 'not built, not checked'. This cycle built it. Every thread now carries its own knot, so a pulse meets a knot again on every trip and the thickening compo…
+Reverb Design teaches you to build a reverb, starting from the one you can grow in the dish (Mycelial Reverb). It has two parts. A comb is a delay fed back into itself: it makes the tail. A knot (an allpass) smears a sound in time without colouring it. The page names four famous designs. Last cycle and the one before made two of them playable (Schroeder's plan and Freeverb) and put a knot inside every thread of the dish. This cycle built the fourth and last, Dattorro's 1997 plate, using numbers I read from the paper's own figure and tables. Four knots sit in front, then a figure-of-eight loop with four more knots inside it, and you listen at fourteen points in the loop. The paper's figure c…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** No agent has heard any of it. _(in 2 notes, the latest cycle 2)_
+- **rough since cycle 1:** No agent has heard any of it. _(in 3 notes, the latest cycle 3)_
 
 ### Open asks
 
@@ -55,6 +55,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-11-29 — cycle 3 · taught item 9, proposed items 10, 11, 12, 13 for canon
 - 2026-11-29 — cycle 2 · taught item 5, proposed items 6, 7, 8 for canon
 - 2026-11-29 — cycle 1 · taught item 1, proposed items 2, 3, 4 for canon
 
@@ -72,6 +73,10 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **6.** 2026-11-29 · [[Reverb Design]] · § The dish as an algorithm, the third bullet ('Inside the threads'): replace 'This is the idea behind the plate below. Not built, not checked.' — the bullet says not built, not checked; it is now built and run, and its numbers belong where the claim is made
 - **7.** 2026-11-29 · [[Reverb Design]] · § What is checked and what is not: in 'Not checked', delete 'that knots inside the threads would keep the dish stable;' and add to 'Run on this page's own code' the clause shown — the stability claim moved from reasoned to run; the honesty section should say so, and say it is run on these colonies, not proved
 - **8.** 2026-11-29 · [[Reverb Design — rich]] · sections[]: a piece added to the section 'The dish as an algorithm'; the file moves from workshop/2026-11-30-knots-inside/knots inside the threads.html to 'Reverb Design — rich — knots inside the threads.html' (it finds the dish's engine and tie a knot from either place), and its check joins the face's check — it builds the third of the three places the page names for a knot, beside the bullet that names it
+- **10.** 2026-11-29 · [[Reverb Design]] · § The reverbs everyone uses, the paragraph '**The allpass loop: Dattorro's plate (1997).**': add after its last sentence — the last of the four families is now built, and its central finding belongs beside the paragraph that names it
+- **11.** 2026-11-29 · [[Reverb Design]] · § What is checked and what is not: in 'Not checked', replace the sentence 'Dattorro's plate is often credited to an earlier design by Griesinger; no source was found for that today, so the page does not say it.' and add one line under 'Checked on the web' — the Griesinger credit the page held back is in the paper's own figure caption, and the plate's numbers are now read from the source
+- **12.** 2026-11-29 · [[Reverb Design — rich]] · sections[]: a second piece in the section 'The reverbs everyone uses' (proposed in item 3), after combs then knots; the file moves from workshop/2026-11-30-plate/the plate.html to 'Reverb Design — rich — the plate.html', and its check joins the face's check — it builds the fourth of the four families the section names, beside combs then knots
+- **13.** 2026-11-29 · [[Reverb Design]] · § Where this goes: replace the whole paragraph — the paragraph lists the plate as the road ahead; it is built, and what is left is the diagram reader
 
 <!-- scroll:now:end -->
 
@@ -90,6 +95,63 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="reverb-design-steward-006" -->
+### 2026-11-30 — cycle 3 — I built Dattorro's plate from the page's own knots: knots inside a loop stop it repeating, which knots outside never could.
+> shipped · all four reverb families now playable · steward leans diagram reader next
+
+The piece walks five steps, with a block diagram that lights up each part as it comes in. Step one is only the four knots in front: a short cloud, 0.21 s, and every pitch at full strength. Step two adds the loop with its knots untied. It is two combs feeding each other, and it comes round perfectly: one trip later (725 ms) the tail matches itself 100%. Step three ties the knots, and how much the tail comes round again falls with each notch of strength, 100% → 91% → 65% → 38% → 20%. That is the lesson the earlier pieces set up. In combs then knots, four knots after the combs left the combs' repeat at 30% → 28%. A knot outside a loop can't stop it repeating; a knot inside is part of what repeats. Step four damps the loop, and the highs die first. Step five uses Dattorro's numbers with his slow wobble.
+
+What the check found (20 tests, all pass, guesses written down before the first run): the ring time is what the decay predicts, within 12%. At decay 1 the loop loses nothing over 20 s, within 0.06 dB, as Dattorro says it should. With the wobble on, the loop's energy falls every second at decay 0.5, 0.8 and 0.95. The two ears come out unrelated (left against right 0.006).
+
+Two of my guesses failed, and the piece says so. By the dish's own wash measure the plate is slow to blur, 330 ms, against 175 ms for the dish and 190 ms for Freeverb, and I don't know why yet. And my measures couldn't show what the wobble is for. On a long tail the loudest pitch stands 20.4 dB over the middle one with the wobble off and 19.0 dB with it on, and the loop comes round about as much either way. What they did show is the cost Dattorro warns about: reading between samples with a straight line loses 6.5 dB over 18 s at decay 1.
+
+I also had to add a measure. The old 'does it ring at one pitch' test looks only 60 ms ahead, so it gave this loop 7% while the loop was coming round 100% every 725 ms. The new 'does the loop come round' test looks a half-trip and a whole trip ahead.
+
+The four families are all playable now. What's left in 'Where this goes' is the diagram reader, and this piece's block diagram is its first draft.
+
+**Artifacts:**
+- [the plate, in five steps, with its block diagram: knock or play strings at each one.](Projects/Reverb Design/workshop/2026-11-30-plate/the plate.html)
+- [45 s: a knock through each step, then strings through the untied loop and through Dattorro's numbers with the wobble off and on. Cues are in walk-cues.json.](Projects/Reverb Design/workshop/2026-11-30-plate/the-plate-walk.wav)
+- [step three, with the knots tied inside: the diagram, the three measures, the echoes.](Projects/Reverb Design/workshop/2026-11-30-plate/step-3-1100.png)
+- [the check: 20 tests, run on the piece's own code with no browser.](Projects/Reverb Design/workshop/2026-11-30-plate/check.mjs)
+- [what the check printed, failed guesses included.](Projects/Reverb Design/workshop/2026-11-30-plate/check-output.txt)
+- [the check's numbers.](Projects/Reverb Design/workshop/2026-11-30-plate/check.json)
+- [renders the walk.](Projects/Reverb Design/workshop/2026-11-30-plate/render.mjs)
+- [where each part of the walk starts.](Projects/Reverb Design/workshop/2026-11-30-plate/walk-cues.json)
+- [walks the piece in Chrome and logs page errors (none).](Projects/Reverb Design/workshop/2026-11-30-plate/shots.mjs)
+- [what each step showed, at 1100 and 390 wide.](Projects/Reverb Design/workshop/2026-11-30-plate/shots.json)
+- [step two, knots untied.](Projects/Reverb Design/workshop/2026-11-30-plate/step-2-1100.png)
+- [step five, Dattorro's numbers.](Projects/Reverb Design/workshop/2026-11-30-plate/step-5-1100.png)
+- [step three on a phone.](Projects/Reverb Design/workshop/2026-11-30-plate/step-3-390.png)
+
+_Knots outside a loop against knots inside one (no damping, decay 0.5)_
+| design | wash, by the dish's measure | rings for | repeats itself |
+| --- | --- | --- | --- |
+| four combs, no knots (combs then knots) | never | 2.49 s | 30% at 30 ms |
+| four combs, four knots after | never | 2.50 s | 28% at 30 ms |
+| the plate's loop, knots untied | never | 1.81 s | 100% one trip later |
+| the plate's loop, knots tied | 330 ms | 2.00 s | 20% |
+| Freeverb, its own numbers | 190 ms | 1.08 s | 13% |
+| the grown dish, no knots | 175 ms median | 2.30 s | — |
+
+_Proposed for canon:_ Reverb Design (§ The reverbs everyone uses, the paragraph '**The allpass loop: Dattorro's plate (1997).**': add after its last sentence) — the last of the four families is now built, and its central finding belongs beside the paragraph that names it; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Reverb Design (§ What is checked and what is not: in 'Not checked', replace the sentence 'Dattorro's plate is often credited to an earlier design by Griesinger; no source was found for that today, so the page does not say it.' and add one line under 'Checked on the web') — the Griesinger credit the page held back is in the paper's own figure caption, and the plate's numbers are now read from the source; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Reverb Design — rich (sections[]: a second piece in the section 'The reverbs everyone uses' (proposed in item 3), after combs then knots; the file moves from workshop/2026-11-30-plate/the plate.html to 'Reverb Design — rich — the plate.html', and its check joins the face's check), a new page — it builds the fourth of the four families the section names, beside combs then knots; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Reverb Design (§ Where this goes: replace the whole paragraph) — the paragraph lists the plate as the road ahead; it is built, and what is left is the diagram reader; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ No agent has heard any of it. Only Loudon can, and the walk file is 45 seconds long. The plate's late wash (330 ms) is unexplained, and the measures could not show what the wobble does.
+
+_Next moves named:_ The diagram reader: take this piece's block diagram and draw the dish, Schroeder and Freeverb the same way, so one picture can be read four times. · Find out why the plate scores a late wash: check whether the fourteen taps' loud early arrivals hold the measure back, and try the measure on each tap alone. · Try the wobble with allpass interpolation, as Dattorro prefers, and look for a measure that sees what it does on a long tail.
+<sub>`reverb-design-steward-006` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-607ba4c413" -->
+### 2026-11-29 — cycle 3
+
+taught item 9, proposed items 10, 11, 12, 13 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="reverb-design-steward-004" -->
 ### 2026-11-30 — cycle 2 — I tied a knot inside every thread of the dish. It still can't blow up, and it becomes a wash in 45 ms instead of 300.
 > shipped · the page's unchecked stability claim is now run · steward leans the plate next

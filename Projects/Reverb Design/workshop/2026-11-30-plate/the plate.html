@@ -1,0 +1,431 @@
+<!doctype html>
+<!--
+  title: Reverb Design — the plate (draft piece, in the workshop)
+  born: 2026-11-30
+  links: [[Reverb Design]] (offered to its rich face under "The reverbs everyone uses", beside "combs then knots") · its knots are the page's knot, its measures are combs then knots' own, text for text · the numbers are Dattorro's, read from Figure 1 and Tables 1 and 2 of "Effect Design, Part 1" (1997) on 2026-11-30 · checked by "check.mjs" beside it
+  forward_vector: I am the last of the four families, built from the page's two parts: knots in front to break up the knock, then a loop of two halves feeding each other with knots inside it. I show by measuring that a knot inside a loop does what a knot outside could not, and that the loop with its knots tied loses nothing until you ask it to. I am the block diagram and the sound at once.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverb Design — the plate</title>
+<meta name="theme-color" content="#0a0a0f">
+<meta name="piece:needs" content="">
+<style>
+  /* Dressed as "tie a knot" and "combs then knots" are (dark soil, amber sound): the same face, the same section as combs then knots. */
+  :root { --bg:#0a0a0f; --e1:#12121a; --border:#4a4a5e; --soft:rgba(255,255,255,.07); --fg1:#e8e8f0; --fg2:#c8c8d8; --fg3:#8a8aa0; --fg4:#4a4a5a;
+    --amber:#e8b84a; --amberline:rgba(232,184,74,.5); --vein:#9c84ff;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace; --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --serif:Georgia,'Times New Roman',serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg2); font-family: var(--sans); }
+  .piece { padding: 22px 22px 26px; max-width: 1100px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg3); margin-bottom: 6px; }
+  h1 { font-family: var(--serif); font-size: 29px; font-weight: 400; color: var(--fg1); margin: 0 0 8px; }
+  p { font-size: 14.5px; line-height: 1.6; max-width: 74ch; margin: 0 0 12px; }
+  .lead { font-size: 16px; color: var(--fg1); }
+  button { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg2); background: var(--bg); border: 1px solid var(--border); border-radius: 2px; padding: 9px 12px; cursor: pointer; min-height: 36px; }
+  button:hover { border-color: var(--amberline); color: var(--fg1); }
+  button.on { border-color: var(--amber); color: var(--amber); background: rgba(232,184,74,.08); }
+  button.big { font-size: 12px; padding: 11px 16px; border-color: var(--amberline); color: var(--amber); }
+  .rail { display: flex; flex-wrap: wrap; align-items: center; margin: 14px 0 0; }
+  .rail button { border-radius: 0; margin-right: -1px; margin-bottom: -1px; }
+  .lab { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); margin-right: 8px; min-width: 62px; }
+  .panel { border: 1px solid var(--soft); background: var(--e1); padding: 14px 18px 8px; margin-bottom: 12px; }
+  .words { font-size: 13.5px; color: var(--fg3); max-width: 74ch; line-height: 1.55; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 4px 0 6px; }
+  .count { display: inline-flex; }
+  .count button { border-radius: 0; margin-right: -1px; padding: 7px 10px; min-height: 32px; }
+  .wrap { border: 1px solid var(--soft); background: #07070b; margin: 8px 0 0; }
+  canvas { display: block; width: 100%; }
+  .cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); margin: 12px 0 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--soft); border: 1px solid var(--soft); margin: 12px 0 4px; }
+  .three div { background: var(--e1); padding: 10px 12px; }
+  .three .k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); }
+  .three .v { font-family: var(--serif); font-size: 21px; color: var(--amber); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .three .w { font-size: 12px; color: var(--fg3); line-height: 1.45; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 220px; height: 3px; background: var(--fg4); margin: 10px 0; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  label { font-size: 13px; color: var(--fg2); }
+  label b { font-family: var(--mono); font-weight: 400; color: var(--amber); font-size: 12px; margin-left: 6px; }
+  .note { font-size: 12.5px; color: var(--fg3); }
+  /* the block diagram: one group per part, dimmed when this step leaves it out */
+  .dia { border: 1px solid var(--soft); background: #07070b; margin: 10px 0 0; overflow-x: auto; }
+  .dia svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .dia text { font-family: ui-monospace, Menlo, monospace; font-size: 12px; fill: #c8c8d8; }
+  .dia .t { font-size: 10px; fill: #8a8aa0; letter-spacing: .08em; }
+  .dia rect, .dia circle { fill: #12121a; stroke: #4a4a5e; stroke-width: 1.2; }
+  .dia .knot rect { stroke: #e8b84a; }
+  .dia path, .dia line { fill: none; stroke: #6a6a80; stroke-width: 1.3; }
+  .dia .ret { stroke: #9c84ff; }
+  .dia .tap { fill: #e8b84a; stroke: none; }
+  .dia g { transition: opacity .25s; }
+  .dia g.off { opacity: .18; }
+  .dia .wob { stroke: #9c84ff; stroke-width: 1.5; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .piece { padding: 16px 12px 22px; } h1 { font-size: 24px; } .three { grid-template-columns: 1fr; } input[type=range] { width: 100%; } button { min-height: 40px; } }
+</style>
+</head>
+<body>
+<div class="piece">
+  <div class="eyebrow">Reverb Design · the reverbs everyone uses</div>
+  <h1>The plate: knots in front, then knots inside a loop</h1>
+  <p class="lead">Dattorro's plate, from 1997, drawn as he says in the style of Griesinger, is the page's two parts arranged a third way. Four knots in front break the knock into a cloud. Then a loop of two halves, each feeding the other, carries the cloud round and round, and inside the loop sit four more knots, so every trip thickens the tail again. You listen at fourteen points inside the loop, seven for each ear.</p>
+
+  <div class="rail" id="rail">
+    <span class="lab">walk</span>
+    <button data-step="1" class="on">1 · knots in front</button>
+    <button data-step="2">2 · a loop of two halves</button>
+    <button data-step="3">3 · tie the knots inside</button>
+    <button data-step="4">4 · damp the loop</button>
+    <button data-step="5">5 · Dattorro's numbers</button>
+  </div>
+
+  <div class="dia"><svg id="dia" viewBox="0 0 1100 300" role="img" aria-label="The plate as a block diagram: four knots in front, then a figure-of-eight loop of two halves, each a knot, a delay, a lowpass, a gain, a knot, a delay and a gain, crossing to the other half.">
+    <g id="gIn">
+      <text x="8" y="154">in</text><line x1="26" y1="150" x2="48" y2="150"/>
+      <rect x="48" y="134" width="62" height="32"/><text x="56" y="154">lowpass</text><text class="t" x="48" y="182">bandwidth</text>
+      <line x1="110" y1="150" x2="128" y2="150"/>
+    </g>
+    <g id="gDiff" class="knot">
+      <rect x="128" y="134" width="50" height="32"/><text x="140" y="154">142</text>
+      <line x1="178" y1="150" x2="188" y2="150"/><rect x="188" y="134" width="50" height="32"/><text x="200" y="154">107</text>
+      <line x1="238" y1="150" x2="248" y2="150"/><rect x="248" y="134" width="50" height="32"/><text x="260" y="154">379</text>
+      <line x1="298" y1="150" x2="308" y2="150"/><rect x="308" y="134" width="50" height="32"/><text x="320" y="154">277</text>
+      <text class="t" x="128" y="182">four knots in front</text>
+    </g>
+    <g id="gSplit"><path d="M358 150 L380 150 L380 70 L400 70 M380 150 L380 220 L400 220"/></g>
+    <g id="gTank">
+      <circle cx="410" cy="70" r="10"/><text x="404" y="74">+</text><circle cx="410" cy="220" r="10"/><text x="404" y="224">+</text>
+      <line x1="420" y1="70" x2="436" y2="70"/><line x1="420" y1="220" x2="436" y2="220"/>
+      <line x1="496" y1="70" x2="512" y2="70"/><rect x="512" y="54" width="86" height="32"/><text x="526" y="74">z⁻⁴⁴⁵³</text>
+      <line x1="496" y1="220" x2="512" y2="220"/><rect x="512" y="204" width="86" height="32"/><text x="526" y="224">z⁻⁴²¹⁷</text>
+      <line x1="598" y1="70" x2="614" y2="70"/><line x1="598" y1="220" x2="614" y2="220"/>
+      <line x1="666" y1="70" x2="680" y2="70"/><circle cx="692" cy="70" r="12"/><text x="686" y="74">×</text><text class="t" x="676" y="46">decay</text>
+      <line x1="666" y1="220" x2="680" y2="220"/><circle cx="692" cy="220" r="12"/><text x="686" y="224">×</text><text class="t" x="676" y="258">decay</text>
+      <line x1="704" y1="70" x2="720" y2="70"/><line x1="704" y1="220" x2="720" y2="220"/>
+      <line x1="780" y1="70" x2="796" y2="70"/><rect x="796" y="54" width="86" height="32"/><text x="810" y="74">z⁻³⁷²⁰</text>
+      <line x1="780" y1="220" x2="796" y2="220"/><rect x="796" y="204" width="86" height="32"/><text x="810" y="224">z⁻³¹⁶³</text>
+      <line x1="882" y1="70" x2="898" y2="70"/><circle cx="910" cy="70" r="12"/><text x="904" y="74">×</text>
+      <line x1="882" y1="220" x2="898" y2="220"/><circle cx="910" cy="220" r="12"/><text x="904" y="224">×</text>
+      <path class="ret" d="M922 70 L960 70 L960 286 L410 286 L410 230"/>
+      <path class="ret" d="M922 220 L975 220 L975 14 L410 14 L410 60"/>
+      <text class="t" x="985" y="40">each half</text><text class="t" x="985" y="54">feeds the</text><text class="t" x="985" y="68">other</text>
+      <circle class="tap" cx="540" cy="92" r="3"/><circle class="tap" cx="570" cy="92" r="3"/><circle class="tap" cx="836" cy="92" r="3"/><circle class="tap" cx="856" cy="92" r="3"/>
+      <circle class="tap" cx="540" cy="242" r="3"/><circle class="tap" cx="570" cy="242" r="3"/><circle class="tap" cx="836" cy="242" r="3"/><circle class="tap" cx="856" cy="242" r="3"/>
+      <text class="t" x="1000" y="150">• = where</text><text class="t" x="1000" y="164">you listen</text>
+    </g>
+    <g id="gKnots" class="knot">
+      <rect x="436" y="54" width="60" height="32"/><text x="448" y="74">672</text>
+      <rect x="436" y="204" width="60" height="32"/><text x="448" y="224">908</text>
+      <rect x="720" y="54" width="60" height="32"/><text x="730" y="74">1800</text>
+      <rect x="720" y="204" width="60" height="32"/><text x="730" y="224">2656</text>
+      <circle class="tap" cx="760" cy="92" r="3"/><circle class="tap" cx="760" cy="242" r="3"/>
+      <text class="t" x="436" y="110">knots inside</text>
+    </g>
+    <g id="gDamp">
+      <rect x="614" y="54" width="52" height="32"/><text x="619" y="74">damp</text>
+      <rect x="614" y="204" width="52" height="32"/><text x="619" y="224">damp</text>
+    </g>
+    <g id="gMod"><path class="wob" d="M440 46 q6 -8 12 0 t12 0 t12 0 t12 0"/><path class="wob" d="M440 196 q6 -8 12 0 t12 0 t12 0 t12 0"/><text class="t" x="492" y="44">wobble</text></g>
+  </svg></div>
+
+  <div class="panel">
+    <div id="t1">
+      <p class="words">First only the front: Dattorro's four input diffusers, which are four of the page's knots in a row, 142, 107, 379 and 277 samples long at his 29,761 samples a second (here scaled to 48,000), the first two at 0.75 and the last two at 0.625. A knot makes no tail of its own beyond a short ring, and four make a cloud that has fallen 60 dB in about a fifth of a second, a tenth of what the loop will hold. Count them up from none. The cloud thickens and the click softens, and every pitch still comes out as loud as it went in. Dattorro's word for the job is decorrelating: the knock arrives at the loop already broken up, so the loop has no sharp edge to keep repeating.</p>
+      <div class="ctl"><span class="lab">knots</span><span class="count" id="nDiff"></span></div>
+    </div>
+    <div id="t2" hidden>
+      <p class="words">Now the loop. Two halves, each a long delay, then a gain, then another long delay and a gain, and each half's end is the other half's start: a figure of eight, about three quarters of a second all the way round. The cloud is fed in at both halves. The knots inside are still untied here: each is set to zero, which leaves only its delay, so the loop has its full length but nothing in it thickens. This is two combs feeding each other. Listen to it ring, and look at the third box: the tail matches itself, trip after trip.</p>
+    </div>
+    <div id="t3" hidden>
+      <p class="words">Tie the knots inside. Each half gets two: one where it begins (672 and 908 samples, at −0.70: Dattorro notes the sign, which changes the character of the knot and keeps it a knot) and one in the middle (1800 and 2656, at 0.50). Pull the strength up from nothing. Now a pulse meets four knots on every trip round, and each trip's cloud is a cloud of the last one. That is what <i>combs then knots</i> could not do: there, knots after the combs left the combs' repeat where it was. Here the repeat falls, because the knots are inside the thing that repeats. Watch the ring time too. A knot passes every pitch at full strength, so tying them lengthens the ring by only about a tenth. One surprise: by the dish's measure this plate is slow to blur, about 330 ms, where the grown dish took 175 ms and Freeverb 190. The measure was made for rooms; why a plate scores late on it the page does not yet know.</p>
+      <div class="ctl"><label>knot strength <b id="vKnots"></b><br><input type="range" id="sKnots" min="0" max="1" step="0.01" value="1"></label></div>
+    </div>
+    <div id="t4" hidden>
+      <p class="words">Put a lowpass in each half, after the long delay, as Dattorro does: every trip the highs are dulled a little more than the lows, so the tail darkens as it dies, the way a real room does. Turn the damping up and compare the highs against the lows. As in <i>combs then knots</i>, the first box will jump with damping on. A lowpass smears every echo over a few samples, and the dish's measure counts that smear as density; read it as the earliest the wash could be.</p>
+      <div class="ctl"><label>damping <b id="vDamp"></b><br><input type="range" id="sDamp" min="0" max="0.8" step="0.01" value="0.3"></label></div>
+    </div>
+    <div id="t5" hidden>
+      <p class="words">Dattorro's own numbers, from his Table 1: decay 0.50, decay diffusion 0.70 and 0.50 (the second follows the decay, 0.15 above it, between 0.25 and 0.50), input diffusion 0.75 and 0.625, bandwidth 0.9995, damping 0.0005. And one more thing: the first knot in each half has its length wobble slowly, about once a second by up to 8 samples (his footnote; his table allows 16), the two halves a quarter-turn apart. His reason: a loop that holds still has fixed pitches it favours, however well knotted, and a wobble keeps it from settling on them. He says plainly there is nothing like this in a real room, unless the walls are moving. This piece's measures could not show it: on a long tail the loudest pitch stands about 20 dB over the middle one with the wobble off and about 19 with it on, and the loop comes round as faintly either way. What they did show is a cost: the straight-line reading loses a little every trip, as he warns. Switch the wobble off and on with the strings, and judge by ear.</p>
+      <div class="ctl">
+        <label>damping <b id="vDamp5"></b><br><input type="range" id="sDamp5" min="0" max="0.6" step="0.0005" value="0.0005"></label>
+        <span class="count" id="modKind"><button data-k="on" class="on">wobble on</button><button data-k="off">wobble off</button></span>
+      </div>
+    </div>
+    <div class="ctl" id="ctlDecay"><label>decay <b id="vDecay"></b><br><input type="range" id="sDecay" min="0.1" max="0.95" step="0.01" value="0.5"></label></div>
+  </div>
+
+  <div class="three">
+    <div><div class="k">how near a wash</div><div class="v" id="mWash">–</div><div class="w" id="wWash">&nbsp;</div></div>
+    <div><div class="k">how long it rings</div><div class="v" id="mRt">–</div><div class="w" id="wRt">&nbsp;</div></div>
+    <div><div class="k" id="kRep">does it ring at one pitch</div><div class="v" id="mRep">–</div><div class="w" id="wRep">&nbsp;</div></div>
+  </div>
+
+  <div class="cap">what arrives at the left ear after one knock, the first <span id="winTxt">half second</span></div>
+  <div class="wrap"><canvas id="strip" height="150" aria-label="Every echo that arrives after one knock."></canvas></div>
+  <div class="cap">its teeth: how loud each pitch from 40 to 300 Hz comes out</div>
+  <div class="wrap"><canvas id="teeth" height="130" aria-label="The response against pitch from 40 to 300 Hz."></canvas></div>
+  <div class="row">
+    <button class="big" id="bKnock">knock</button>
+    <button class="big" id="bStrings">strings</button>
+    <button id="bBack">back</button><button id="bNext">next</button>
+  </div>
+  <p class="note" id="msg">Nothing sounds until you click.</p>
+  <p class="note">The lengths, coefficients and output taps are Dattorro's, read from Figure 1 and Tables 1 and 2 of "Effect Design, Part 1" (J. Audio Eng. Soc. 45(9), 1997) on 2026-11-30, and scaled from 29,761 to 48,000 samples a second. Four things here are this piece's own: the wobble reads between samples by straight-line interpolation (he prefers an allpass interpolator, and says the straight line damps the tank a little); there is no predelay; the knots are written in the page's one-multiplier form, not his two-multiplier lattice (the same filter); and steps two to four leave bandwidth fully open. The first two boxes and the pitch line are the measures of <i>combs then knots</i>, unchanged. "Does the loop come round" is this piece's own: how closely the tail, from 0.8 to 1.6 s, matches itself one half-trip or one whole trip later, because this loop comes round after about 360 ms and the older measure looks only 60 ms ahead.</p>
+</div>
+
+<script id="rd-dsp">
+// ───────────────────────────────────────────────────────────────────────────
+// No DOM, no AudioContext. check.mjs runs this same block in Node.
+// ───────────────────────────────────────────────────────────────────────────
+// Dattorro 1997, Fig. 1 and Tables 1–2, at 29,761 Hz. Taps: [line, samples after its input, sign]; every tap × 0.6.
+var DP = { from: 29761, bw: 0.9995, damp: 0.0005, decay: 0.5, dd1: 0.70, dd2: 0.50, exc: 8, rate: 1.0, out: 0.6,
+  diff: [[142, 0.75], [107, 0.75], [379, 0.625], [277, 0.625]],
+  ap1: [672, 908], d1: [4453, 4217], ap2: [1800, 2656], d2: [3720, 3163],
+  tapsL: [['d1R', 266, 1], ['d1R', 2974, 1], ['ap2R', 1913, -1], ['d2R', 1996, 1], ['d1L', 1990, -1], ['ap2L', 187, -1], ['d2L', 1066, -1]],
+  tapsR: [['d1L', 353, 1], ['d1L', 3627, 1], ['ap2L', 1228, -1], ['d2L', 2673, 1], ['d1R', 2111, -1], ['ap2R', 335, -1], ['d2R', 121, -1]] };
+function scImpulse(N) { var x = new Float64Array(N); x[0] = 1; return x; }
+function dpLen(n, sr) { return Math.max(1, Math.round(n * sr / DP.from)); }
+function dpLine(D) { return { b: new Float64Array(Math.max(1, D)), w: 0, D: Math.max(1, D) }; }
+function dpTap(l, k) { return l.b[(l.w - k + l.D * 4) % l.D]; }                   // what entered k samples ago, 1 ≤ k ≤ D
+function dpDelay(l, x) { var o = l.b[l.w]; l.b[l.w] = x; l.w = (l.w + 1) % l.D; return o; }
+// A knot, the page's own: y = −g·x + x(t−d) + g·y(t−d), kept as one line v = x + g·v(t−d), y = −g·v + v(t−d).
+// d may fall between samples (the wobble); then v(t−d) is read by straight-line interpolation. Whole d is exactly the fixed knot.
+function dpKnot(l, x, g, d) {
+  var i = Math.floor(d), f = d - i, a = dpTap(l, i), o = f ? a + f * (dpTap(l, i + 1) - a) : a, v = x + g * o;
+  l.b[l.w] = v; l.w = (l.w + 1) % l.D; return -g * v + o;
+}
+function dpDd2(decay) { return Math.min(0.5, Math.max(0.25, decay + 0.15)); }      // Table 1: decay diffusion 2 follows the decay
+// The plate. o: diffusers (0–4), tank, knots (0–1, strength of the four inside), decay, damp, bw, mod (peak samples at 29,761), dd2 (optional).
+// Returns { L, R }; with o.trace, also the energy entering the two halves, summed per 10 ms.
+function dpPlate(x, o, sr, N) {
+  var s = sr / DP.from, i, n, yL = new Float64Array(N), yR = new Float64Array(N);
+  var diff = DP.diff.map(function (p) { return dpLine(dpLen(p[0], sr)); }), nd = o.diffusers == null ? 4 : o.diffusers;
+  var exc = (o.mod || 0) * s, A1 = [dpLen(DP.ap1[0], sr), dpLen(DP.ap1[1], sr)];
+  var ap1 = [dpLine(A1[0] + Math.ceil(exc) + 2), dpLine(A1[1] + Math.ceil(exc) + 2)];
+  var L = { d1L: dpLine(dpLen(DP.d1[0], sr)), d1R: dpLine(dpLen(DP.d1[1], sr)), ap2L: dpLine(dpLen(DP.ap2[0], sr)), ap2R: dpLine(dpLen(DP.ap2[1], sr)), d2L: dpLine(dpLen(DP.d2[0], sr)), d2R: dpLine(dpLen(DP.d2[1], sr)) };
+  var tl = DP.tapsL.map(function (t) { return [L[t[0]], Math.max(1, Math.round(t[1] * s)), t[2] * DP.out]; }), tr = DP.tapsR.map(function (t) { return [L[t[0]], Math.max(1, Math.round(t[1] * s)), t[2] * DP.out]; });
+  var bw = o.bw == null ? 1 : o.bw, dmp = o.damp || 0, dec = o.decay, k = o.knots == null ? 1 : o.knots;
+  var g1 = -DP.dd1 * k, g2 = (o.dd2 == null ? DP.dd2 : o.dd2) * k, bwS = 0, sL = 0, sR = 0, endL = 0, endR = 0, w = 2 * Math.PI * (o.rate || DP.rate) / sr;
+  var trace = o.trace ? [] : null, blk = Math.round(0.01 * sr), acc = 0, v, inL, inR, a, yl, yr;
+  for (n = 0; n < N; n++) {
+    bwS = bw * (n < x.length ? x[n] : 0) + (1 - bw) * bwS; v = bwS;
+    for (i = 0; i < nd; i++) v = dpKnot(diff[i], v, DP.diff[i][1], diff[i].D);
+    if (!o.tank) { yL[n] = v; yR[n] = v; continue; }
+    inL = v + dec * endR; inR = v + dec * endL;
+    if (trace) { acc += inL * inL + inR * inR; if ((n + 1) % blk === 0) { trace.push(acc); acc = 0; } }
+    a = dpKnot(ap1[0], inL, g1, A1[0] + exc * Math.sin(w * n)); a = dpDelay(L.d1L, a); sL = (1 - dmp) * a + dmp * sL; a = dpKnot(L.ap2L, dec * sL, g2, L.ap2L.D); a = dpDelay(L.d2L, a);
+    var b = dpKnot(ap1[1], inR, g1, A1[1] + exc * Math.cos(w * n)); b = dpDelay(L.d1R, b); sR = (1 - dmp) * b + dmp * sR; b = dpKnot(L.ap2R, dec * sR, g2, L.ap2R.D); b = dpDelay(L.d2R, b);
+    endL = a; endR = b;
+    yl = 0; yr = 0; for (i = 0; i < 7; i++) { yl += tl[i][2] * dpTap(tl[i][0], tl[i][1]); yr += tr[i][2] * dpTap(tr[i][0], tr[i][1]); }
+    yL[n] = yl; yR[n] = yr;
+  }
+  return trace ? { L: yL, R: yR, trace: trace } : { L: yL, R: yR };
+}
+// How long one full trip round the figure of eight is, in seconds: every delay and every knot's own delay (a knot delays by d on average over pitch).
+function dpTrip(sr) { var t = 0; [DP.ap1, DP.d1, DP.ap2, DP.d2].forEach(function (p) { t += dpLen(p[0], sr) + dpLen(p[1], sr); }); return t / sr; }
+// The ring time the loop's gains predict: decay is met four times a trip, so a trip loses 4 · 20·log10(decay) dB.
+function dpRtPredicted(decay, sr) { return 60 / (-80 * Math.log10(decay)) * dpTrip(sr); }
+// ── the three measures ──
+// 1 · a wash: the dish's measure, unchanged (tie a knot's rdMixing): echo density in 20 ms windows; "at" is the first window at 0.9 of what noise gives.
+function scWash(x, sr) {
+  var W = Math.round(0.02 * sr), N = x.length, first = 0, i, k, sd, c, ned, peak = 0, at = NaN, sq = new Float64Array(N + 1);
+  for (i = 0; i < N; i++) if (x[i] !== 0) { first = i; break; }
+  for (i = 0; i < N; i++) sq[i + 1] = sq[i] + x[i] * x[i];
+  for (i = first; i + W < N; i += Math.round(W / 4)) {
+    sd = Math.sqrt((sq[i + W] - sq[i]) / W); if (sd < 1e-7) break; c = 0; for (k = i; k < i + W; k++) if (Math.abs(x[k]) > sd) c++;
+    ned = c / W / 0.3173; if (ned > peak) peak = ned; if (isNaN(at) && ned >= 0.9) at = (i - first) / sr;
+  }
+  return { at: at, peak: peak };
+}
+// 2 · how long it rings: RT60 from the backward-integrated energy, fitted from −5 to −35 dB. lo/hi: the same below about 500 Hz and above about 4 kHz.
+function scRt60(x, sr) {
+  var N = x.length, e = new Float64Array(N + 1), i, a = -1, b = -1, db;
+  for (i = N - 1; i >= 0; i--) e[i] = e[i + 1] + x[i] * x[i];
+  for (i = 0; i < N; i++) { db = 10 * Math.log10(e[i] / e[0] + 1e-30); if (a < 0 && db <= -5) a = i; if (db <= -35) { b = i; break; } }
+  return a < 0 || b < 0 ? NaN : 2 * (b - a) / sr;
+}
+function scOnePole(x, fc, sr) { var a = Math.exp(-2 * Math.PI * fc / sr), y = new Float64Array(x.length), s = 0, n; for (n = 0; n < x.length; n++) { s = (1 - a) * x[n] + a * s; y[n] = s; } return y; }
+function scBands(x, sr) {
+  var lo = scOnePole(scOnePole(x, 500, sr), 500, sr), l4 = scOnePole(scOnePole(x, 4000, sr), 4000, sr), hi = new Float64Array(x.length), n;
+  for (n = 0; n < x.length; n++) hi[n] = x[n] - l4[n];
+  return { lo: scRt60(lo, sr), hi: scRt60(hi, sr) };
+}
+// 3 · does it ring at one pitch: how closely the tail (50–450 ms) matches itself shifted by 1–60 ms. 1 = a perfect repeat.
+function scRepeat(x, sr) {
+  var a = Math.round(0.05 * sr), b = Math.round(0.45 * sr), L, n, s, e0, e1, r, best = 0, bestL = 0, lo = Math.round(0.001 * sr), hi = Math.round(0.06 * sr);
+  if (x.length < b + hi) return { r: NaN, ms: NaN };
+  for (L = lo; L <= hi; L++) {
+    s = 0; e0 = 0; e1 = 0;
+    for (n = a; n < b; n++) { s += x[n] * x[n + L]; e0 += x[n] * x[n]; e1 += x[n + L] * x[n + L]; }
+    r = e0 && e1 ? s / Math.sqrt(e0 * e1) : 0; if (r > best) { best = r; bestL = L; }
+  }
+  return { r: best, ms: 1000 * bestL / sr };
+}
+// The teeth: magnitude, in dB, at n pitches from f0 to f1, over the first T seconds.
+function scTeeth(x, sr, f0, f1, n, T) {
+  var M = Math.min(x.length, Math.round(T * sr)), out = new Float64Array(n), idx = [], i, k, w, re, im, cw, sw;
+  for (i = 0; i < M; i++) if (Math.abs(x[i]) > 1e-9) idx.push(i);
+  for (k = 0; k < n; k++) {
+    w = 2 * Math.PI * (f0 + (f1 - f0) * k / (n - 1)) / sr; re = 0; im = 0;
+    for (i = 0; i < idx.length; i++) { cw = w * idx[i]; re += x[idx[i]] * Math.cos(cw); im -= x[idx[i]] * Math.sin(cw); }
+    out[k] = 10 * Math.log10(re * re + im * im + 1e-20);
+  }
+  return out;
+}
+// Plucked strings with gaps (tie a knot's recipe, its own small generator so this needs nothing from the dish).
+function scRng(a) { a = a % 2147483647; if (a <= 0) a += 2147483646; return function () { a = (a * 16807) % 2147483647; return (a - 1) / 2147483646; }; }
+function scPhrase(seconds, seed, sr) {
+  var N = Math.round(seconds * sr), x = new Float64Array(N), r = scRng(seed), notes = [146.8, 174.6, 196, 220, 261.6, 293.7], t, f, P, d, i, o, p, prev, n, v;
+  for (t = 0; t < seconds - 0.8; t += 0.6) {
+    f = notes[Math.floor(r() * notes.length)]; P = Math.round(sr / f); d = new Float64Array(P); for (i = 0; i < P; i++) d[i] = r() * 2 - 1;
+    o = Math.round(t * sr); p = 0; prev = 0; n = Math.min(N - o, Math.round(0.5 * sr));
+    for (i = 0; i < n; i++) { v = d[p]; d[p] = 0.996 * 0.5 * (v + prev); prev = v; p = (p + 1) % P; x[o + i] += 0.4 * v; }
+  }
+  return x;
+}
+function scKnock(sr) {
+  var n = Math.round(0.09 * sr), d = new Float64Array(n), i, t, r = scRng(3);
+  for (i = 0; i < n; i++) { t = i / sr; d[i] = 0.55 * Math.sin(6.283 * 640 * t) * Math.exp(-t * 70) + 0.3 * Math.sin(6.283 * 1510 * t) * Math.exp(-t * 110) + (i < 96 ? (r() * 2 - 1) * 0.5 * (1 - i / 96) : 0); }
+  return d;
+}
+
+// Does the loop come round: how closely the tail (0.8–1.6 s) matches itself one half-trip or one whole trip later, searched ±10 ms
+// around each. The measures of combs then knots look only 1–60 ms ahead, and this loop comes round after about 360 ms.
+function dpLoopRepeat(x, sr) {
+  var a = Math.round(0.8 * sr), b = Math.round(1.6 * sr), half = [0, 1], best = 0, bestL = 0, c, L, n, s, e0, e1, r, j, lens = [];
+  half[0] = dpLen(DP.ap1[0], sr) + dpLen(DP.d1[0], sr) + dpLen(DP.ap2[0], sr) + dpLen(DP.d2[0], sr) + 1;
+  half[1] = dpLen(DP.ap1[1], sr) + dpLen(DP.d1[1], sr) + dpLen(DP.ap2[1], sr) + dpLen(DP.d2[1], sr) + 1;
+  lens = [half[0], half[1], half[0] + half[1]];
+  for (j = 0; j < lens.length; j++) for (L = lens[j] - Math.round(0.01 * sr); L <= lens[j] + Math.round(0.01 * sr); L++) {
+    if (b + L > x.length) continue; s = 0; e0 = 0; e1 = 0;
+    for (n = a; n < b; n += 2) { c = x[n + L]; s += x[n] * c; e0 += x[n] * x[n]; e1 += c * c; }
+    r = e0 && e1 ? s / Math.sqrt(e0 * e1) : 0; if (Math.abs(r) > Math.abs(best)) { best = r; bestL = L; }
+  }
+  return { r: Math.abs(best), ms: 1000 * bestL / sr };
+}
+// One setting of the walk → the plate's options. Shared by the page and the check.
+function dpSetting(step, ui) {
+  if (step === 1) return { diffusers: ui.diff, tank: false };
+  var o = { diffusers: 4, tank: true, knots: step === 2 ? 0 : step === 3 ? ui.knots : 1, decay: ui.decay, damp: step === 4 ? ui.damp : 0, bw: 1, mod: 0, dd2: dpDd2(ui.decay) };
+  if (step === 5) { o.damp = ui.damp5; o.bw = DP.bw; o.mod = ui.mod ? DP.exc : 0; }
+  return o;
+}
+function dpRender(x, set, sr, N) { return dpPlate(x, set, sr, N); }
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var SR = 48000, step = 1, ui = { diff: 4, knots: 1, decay: 0.5, damp: 0.3, damp5: DP.damp, mod: true };
+  var ir = null, m = null, teeth = null, ac = null, comp = null, voice = [], playing = false, t0 = -1, playLen = 0, win = 0.5, dpr = 1;
+
+  (function () {
+    var el = $('nDiff'), h = '', i; for (i = 0; i <= 4; i++) h += '<button data-n="' + i + '">' + i + '</button>'; el.innerHTML = h;
+    el.addEventListener('click', function (ev) { var v = ev.target.getAttribute && ev.target.getAttribute('data-n'); if (v === null || v === undefined) return; ui.diff = +v; build(); if (ac) play('knock'); });
+  })();
+  function mark() {
+    Array.prototype.forEach.call($('nDiff').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === ui.diff); });
+    Array.prototype.forEach.call($('modKind').children, function (b) { b.classList.toggle('on', (b.getAttribute('data-k') === 'on') === ui.mod); });
+    $('vKnots').textContent = ui.knots.toFixed(2) + ' → ' + (-DP.dd1 * ui.knots).toFixed(2) + ' and ' + (dpDd2(ui.decay) * ui.knots).toFixed(2);
+    $('vDecay').textContent = ui.decay.toFixed(2) + ' → predicted ' + dpRtPredicted(ui.decay, SR).toFixed(2) + ' s';
+    $('vDamp').textContent = ui.damp.toFixed(2); $('vDamp5').textContent = ui.damp5.toFixed(4);
+  }
+  function diagram() {
+    var s = dpSetting(step, ui);
+    $('gDiff').classList.toggle('off', step === 1 && ui.diff === 0);
+    ['gTank', 'gSplit'].forEach(function (id) { $(id).classList.toggle('off', !s.tank); });
+    $('gKnots').classList.toggle('off', !s.tank || !s.knots);
+    $('gDamp').classList.toggle('off', !s.tank || !s.damp);
+    $('gMod').classList.toggle('off', !s.tank || !s.mod);
+  }
+
+  function ms(v) { return isNaN(v) ? 'never' : Math.round(v * 1000) + ' ms'; }
+  function build() {
+    stop(); var set = dpSetting(step, ui), N = Math.round((step === 1 ? 1.0 : 4.5) * SR);
+    ir = dpRender(scImpulse(8), set, SR, N);
+    var wa = scWash(ir.L, SR), rt = scRt60(ir.L, SR), bands = scBands(ir.L, SR), rep = scRepeat(ir.L, SR);
+    m = { wash: wa.at, peak: wa.peak, rt: rt, lo: bands.lo, hi: bands.hi, rep: rep };
+    teeth = scTeeth(ir.L, SR, 40, 300, 520, 1.2);
+    var echoes = 0, i; for (i = 0; i < Math.round(0.1 * SR); i++) if (Math.abs(ir.L[i]) > 1e-6) echoes++;
+    $('mWash').textContent = Math.round(m.peak * 100) + '% of noise';
+    $('wWash').textContent = (isNaN(m.wash) ? 'never crosses 90%, the line for a wash' : 'a wash from ' + ms(m.wash)) + ' · ' + echoes + ' echoes in the first 100 ms';
+    if (step === 1) { $('mRt').textContent = ui.diff ? 'a cloud, ' + rt.toFixed(2) + ' s' : 'nothing'; $('wRt').textContent = ui.diff ? 'the knots\' own short ring, all there is with no loop; the loop at its starting decay holds about ' + dpRtPredicted(0.5, SR).toFixed(1) + ' s' : 'the knock passes straight through'; }
+    else { $('mRt').textContent = isNaN(rt) ? '–' : rt.toFixed(2) + ' s'; $('wRt').textContent = 'lows (under ~500 Hz) ' + (isNaN(m.lo) ? '–' : m.lo.toFixed(2) + ' s') + ' · highs (over ~4 kHz) ' + (isNaN(m.hi) ? '–' : m.hi.toFixed(2) + ' s'); }
+    var pitch = isNaN(rep.r) ? '' : 'within 60 ms it matches itself ' + Math.round(rep.r * 100) + '% (' + rep.ms.toFixed(1) + ' ms later)' + (rep.r > 0.5 ? ', a pitch near ' + Math.round(1000 / rep.ms) + ' Hz' : rep.r > 0.25 ? ', a faint pitch' : ', no pitch to speak of');
+    if (step === 1) { $('kRep').textContent = 'does it ring at one pitch'; $('mRep').textContent = isNaN(rep.r) ? '–' : Math.round(rep.r * 100) + '%'; $('wRep').textContent = pitch; }
+    else { var lr = dpLoopRepeat(ir.L, SR); m.loop = lr; $('kRep').textContent = 'does the loop come round'; $('mRep').textContent = Math.round(lr.r * 100) + '%';
+      $('wRep').textContent = 'one ' + (lr.ms > 500 ? 'whole trip' : 'half-trip') + ' (' + Math.round(lr.ms) + ' ms) later the tail matches itself this much' + (lr.r > 0.5 ? ': you can hear it come round' : lr.r > 0.3 ? ': faintly' : '') + ' · ' + pitch; }
+    win = step === 1 ? 0.06 : 0.5; $('winTxt').textContent = Math.round(win * 1000) + ' ms';
+    $('ctlDecay').hidden = step === 1;
+    mark(); diagram(); drawAll();
+  }
+
+  function stop() { voice.forEach(function (v) { try { v.stop(); } catch (e) {} }); voice = []; playing = false; t0 = -1; }
+  function play(what) {
+    if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { $('msg').textContent = 'This browser has no Web Audio, so nothing can sound here.'; return; }
+      ac = new AC({ sampleRate: SR }); comp = ac.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 12; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(ac.destination);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); }); }
+    if (ac.state !== 'running') ac.resume();
+    stop();
+    var dry = what === 'strings' ? scPhrase(6, 3, SR) : scKnock(SR), N = dry.length + Math.round((step === 1 ? 0.6 : 4.0) * SR), set = dpSetting(step, ui), wet = dpRender(dry, set, SR, N), i, pk = 0;
+    for (i = 0; i < N; i++) pk = Math.max(pk, Math.abs(wet.L[i]), Math.abs(wet.R[i]));
+    var g = pk ? 0.5 / pk : 0, dg = what === 'strings' ? 0.6 : 0.5, b = ac.createBuffer(2, N, SR), L = b.getChannelData(0), R = b.getChannelData(1);
+    for (i = 0; i < N; i++) { var d = i < dry.length ? dg * dry[i] : 0; L[i] = g * wet.L[i] + d; R[i] = g * wet.R[i] + d; }
+    var s = ac.createBufferSource(); s.buffer = b; s.connect(comp); s.start(); voice.push(s); t0 = ac.currentTime; playLen = what === 'knock' ? win : 0; playing = true;
+    s.onended = function () { if (voice.indexOf(s) >= 0) playing = false; };
+    $('msg').textContent = 'Rendered before it plays, by the same code the check runs, then set to one loudness so each step can be compared. A compressor sits after it, for your ears.';
+  }
+
+  function fit(cv, hCss) { var w = cv.parentNode.clientWidth; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.height = hCss + 'px'; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hCss * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hCss * dpr); } return cv.getContext('2d'); }
+  function drawStrip() {
+    var cv = $('strip'), g = fit(cv, 150), W = cv.width, H = cv.height, i, j, mid = H * 0.5, mx = 0, a, b, v, x, tick = win < 0.1 ? 0.01 : 0.05;
+    g.fillStyle = '#08080c'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+    g.font = 10 * dpr + 'px ui-monospace, Menlo, monospace';
+    for (v = 0; v < win + 1e-9; v += tick) { x = v / win * W; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, H); g.fillStyle = 'rgba(138,138,160,.8)'; g.fillText(Math.round(v * 1000) + (v === 0 ? ' ms' : ''), x + 3 * dpr, H - 5 * dpr); }
+    if (!ir) return;
+    var n = Math.round(win * SR), y = ir.L; for (i = 0; i < n; i++) mx = Math.max(mx, Math.abs(y[i])); if (!mx) return;
+    if (m && !isNaN(m.wash) && m.wash < win) { x = m.wash / win * W; g.fillStyle = 'rgba(232,184,74,.07)'; g.fillRect(0, 0, x, H); g.fillStyle = 'rgba(232,184,74,.9)'; g.fillRect(x, 0, 1.5 * dpr, H); g.fillText('a wash from ' + Math.round(m.wash * 1000) + ' ms', x + 5 * dpr, 12 * dpr); }
+    for (j = 0; j < W; j++) {
+      a = Math.floor(j / W * n); b = Math.max(a + 1, Math.floor((j + 1) / W * n)); v = 0; for (i = a; i < b; i++) if (Math.abs(y[i]) > Math.abs(v)) v = y[i];
+      if (!v) continue; var h = Math.sqrt(Math.abs(v) / mx) * (mid - 16 * dpr); g.fillStyle = v < 0 ? 'rgba(156,132,255,.9)' : 'rgba(232,184,74,.9)'; g.fillRect(j, v < 0 ? mid : mid - h, 1, h);
+    }
+    if (playing && ac && playLen) { x = (ac.currentTime - t0) / win * W; if (x < W) { g.fillStyle = 'rgba(232,232,240,.9)'; g.fillRect(x, 0, 1.5 * dpr, H); } }
+  }
+  function drawTeeth() {
+    var cv = $('teeth'), g = fit(cv, 130), W = cv.width, H = cv.height, i, f, x, top = -1e9, span = 40;
+    g.fillStyle = '#08080c'; g.fillRect(0, 0, W, H); g.font = 10 * dpr + 'px ui-monospace, Menlo, monospace';
+    for (f = 50; f <= 300; f += 50) { x = (f - 40) / 260 * W; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, H); g.fillStyle = 'rgba(138,138,160,.8)'; g.fillText(f + (f === 50 ? ' Hz' : ''), x + 3 * dpr, H - 5 * dpr); }
+    if (!teeth) return;
+    for (i = 0; i < teeth.length; i++) top = Math.max(top, teeth[i]);
+    g.strokeStyle = 'rgba(232,184,74,.9)'; g.lineWidth = 1.2 * dpr; g.beginPath();
+    for (i = 0; i < teeth.length; i++) { x = i / (teeth.length - 1) * W; var yv = 8 * dpr + (top - teeth[i]) / span * (H - 26 * dpr); if (yv > H - 18 * dpr) yv = H - 18 * dpr; if (i) g.lineTo(x, yv); else g.moveTo(x, yv); }
+    g.stroke(); g.fillStyle = 'rgba(138,138,160,.8)'; g.textAlign = 'right'; g.fillText('loudest at top · 40 dB tall', W - 5 * dpr, 12 * dpr); g.textAlign = 'left';
+  }
+  function drawAll() { drawStrip(); drawTeeth(); }
+  (function loop() { requestAnimationFrame(loop); if (playing) { drawStrip(); if (ac && playLen && ac.currentTime - t0 > win + 0.1) playing = false; } })();
+
+  function setStep(n) {
+    step = Math.max(1, Math.min(5, n));
+    for (var i = 1; i <= 5; i++) $('t' + i).hidden = i !== step;
+    Array.prototype.forEach.call($('rail').querySelectorAll('button'), function (b) { b.classList.toggle('on', +b.getAttribute('data-step') === step); });
+    build();
+  }
+  $('rail').addEventListener('click', function (ev) { var s = ev.target.getAttribute && ev.target.getAttribute('data-step'); if (s) setStep(+s); });
+  $('bBack').onclick = function () { setStep(step - 1); }; $('bNext').onclick = function () { setStep(step + 1); };
+  $('bKnock').onclick = function () { play('knock'); }; $('bStrings').onclick = function () { play('strings'); };
+  $('modKind').addEventListener('click', function (ev) { var k = ev.target.getAttribute && ev.target.getAttribute('data-k'); if (!k) return; ui.mod = k === 'on'; build(); if (ac) play('strings'); });
+  function slider(id, key) { var t = 0; $(id).addEventListener('input', function () { ui[key] = +$(id).value; mark(); clearTimeout(t); t = setTimeout(build, 150); }); }
+  slider('sKnots', 'knots'); slider('sDecay', 'decay'); slider('sDamp', 'damp'); slider('sDamp5', 'damp5');
+  var rs = 0; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(drawAll, 120); });
+  window.__dp = { state: function () { return { step: step, ui: ui, m: m }; }, setStep: setStep, set: function (k, v) { ui[k] = v; build(); } };
+  build();
+})();
+</script>
+</body>
+</html>

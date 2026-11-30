@@ -1,0 +1,155 @@
+{
+ "errors": [],
+ "states": [
+  {
+   "width": 1100,
+   "step": 1,
+   "wash": "91% of noise",
+   "washWords": "a wash from 270 ms · 2150 echoes in the first 100 ms",
+   "rt": "a cloud, 0.21 s",
+   "rtWords": "the knots' own short ring, all there is with no loop; the loop at its starting decay holds about 1.8 s",
+   "repKey": "does it ring at one pitch",
+   "rep": "73%",
+   "repWords": "within 60 ms it matches itself 73% (12.7 ms later), a pitch near 79 Hz",
+   "off": [
+    "gSplit",
+    "gTank",
+    "gKnots",
+    "gDamp",
+    "gMod"
+   ]
+  },
+  {
+   "width": 1100,
+   "step": 2,
+   "wash": "73% of noise",
+   "washWords": "never crosses 90%, the line for a wash · 593 echoes in the first 100 ms",
+   "rt": "1.81 s",
+   "rtWords": "lows (under ~500 Hz) 1.81 s · highs (over ~4 kHz) 1.81 s",
+   "repKey": "does the loop come round",
+   "rep": "100%",
+   "repWords": "one whole trip (725 ms) later the tail matches itself this much: you can hear it come round · within 60 ms it matches itself 7% (58.0 ms later), no pitch to speak of",
+   "off": [
+    "gKnots",
+    "gDamp",
+    "gMod"
+   ]
+  },
+  {
+   "width": 1100,
+   "step": 3,
+   "wash": "110% of noise",
+   "washWords": "a wash from 330 ms · 1884 echoes in the first 100 ms",
+   "rt": "2.00 s",
+   "rtWords": "lows (under ~500 Hz) 2.08 s · highs (over ~4 kHz) 2.00 s",
+   "repKey": "does the loop come round",
+   "rep": "20%",
+   "repWords": "one half-trip (368 ms) later the tail matches itself this much · within 60 ms it matches itself 7% (3.1 ms later), no pitch to speak of",
+   "off": [
+    "gDamp",
+    "gMod"
+   ]
+  },
+  {
+   "width": 1100,
+   "step": 4,
+   "wash": "111% of noise",
+   "washWords": "a wash from 330 ms · 1884 echoes in the first 100 ms",
+   "rt": "1.74 s",
+   "rtWords": "lows (under ~500 Hz) 2.08 s · highs (over ~4 kHz) 1.66 s",
+   "repKey": "does the loop come round",
+   "rep": "19%",
+   "repWords": "one half-trip (358 ms) later the tail matches itself this much · within 60 ms it matches itself 8% (12.1 ms later), no pitch to speak of",
+   "off": [
+    "gMod"
+   ]
+  },
+  {
+   "width": 1100,
+   "step": 5,
+   "wash": "113% of noise",
+   "washWords": "a wash from 350 ms · 2480 echoes in the first 100 ms",
+   "rt": "1.80 s",
+   "rtWords": "lows (under ~500 Hz) 2.05 s · highs (over ~4 kHz) 1.77 s",
+   "repKey": "does the loop come round",
+   "rep": "23%",
+   "repWords": "one whole trip (733 ms) later the tail matches itself this much · within 60 ms it matches itself 10% (30.8 ms later), no pitch to speak of",
+   "off": []
+  },
+  {
+   "width": 390,
+   "step": 1,
+   "wash": "91% of noise",
+   "washWords": "a wash from 270 ms · 2150 echoes in the first 100 ms",
+   "rt": "a cloud, 0.21 s",
+   "rtWords": "the knots' own short ring, all there is with no loop; the loop at its starting decay holds about 1.8 s",
+   "repKey": "does it ring at one pitch",
+   "rep": "73%",
+   "repWords": "within 60 ms it matches itself 73% (12.7 ms later), a pitch near 79 Hz",
+   "off": [
+    "gSplit",
+    "gTank",
+    "gKnots",
+    "gDamp",
+    "gMod"
+   ]
+  },
+  {
+   "width": 390,
+   "step": 2,
+   "wash": "73% of noise",
+   "washWords": "never crosses 90%, the line for a wash · 593 echoes in the first 100 ms",
+   "rt": "1.81 s",
+   "rtWords": "lows (under ~500 Hz) 1.81 s · highs (over ~4 kHz) 1.81 s",
+   "repKey": "does the loop come round",
+   "rep": "100%",
+   "repWords": "one whole trip (725 ms) later the tail matches itself this much: you can hear it come round · within 60 ms it matches itself 7% (58.0 ms later), no pitch to speak of",
+   "off": [
+    "gKnots",
+    "gDamp",
+    "gMod"
+   ]
+  },
+  {
+   "width": 390,
+   "step": 3,
+   "wash": "110% of noise",
+   "washWords": "a wash from 330 ms · 1884 echoes in the first 100 ms",
+   "rt": "2.00 s",
+   "rtWords": "lows (under ~500 Hz) 2.08 s · highs (over ~4 kHz) 2.00 s",
+   "repKey": "does the loop come round",
+   "rep": "20%",
+   "repWords": "one half-trip (368 ms) later the tail matches itself this much · within 60 ms it matches itself 7% (3.1 ms later), no pitch to speak of",
+   "off": [
+    "gDamp",
+    "gMod"
+   ]
+  },
+  {
+   "width": 390,
+   "step": 4,
+   "wash": "111% of noise",
+   "washWords": "a wash from 330 ms · 1884 echoes in the first 100 ms",
+   "rt": "1.74 s",
+   "rtWords": "lows (under ~500 Hz) 2.08 s · highs (over ~4 kHz) 1.66 s",
+   "repKey": "does the loop come round",
+   "rep": "19%",
+   "repWords": "one half-trip (358 ms) later the tail matches itself this much · within 60 ms it matches itself 8% (12.1 ms later), no pitch to speak of",
+   "off": [
+    "gMod"
+   ]
+  },
+  {
+   "width": 390,
+   "step": 5,
+   "wash": "113% of noise",
+   "washWords": "a wash from 350 ms · 2480 echoes in the first 100 ms",
+   "rt": "1.80 s",
+   "rtWords": "lows (under ~500 Hz) 2.05 s · highs (over ~4 kHz) 1.77 s",
+   "repKey": "does the loop come round",
+   "rep": "23%",
+   "repWords": "one whole trip (733 ms) later the tail matches itself this much · within 60 ms it matches itself 10% (30.8 ms later), no pitch to speak of",
+   "off": []
+  }
+ ]
+}

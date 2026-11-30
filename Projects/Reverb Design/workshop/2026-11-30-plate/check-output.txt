@@ -1,0 +1,88 @@
+the code is the piece's own rd-dsp block; the knot is compared with tie a knot's, the measures with combs then knots'
+
+pass · the wash, ring-time, pitch and sound helpers are combs then knots' own, text for text
+       got: 9 functions identical
+       failure would have been: any one differing
+pass · the plate's knot, at a whole-sample length, is tie a knot's, for g of either sign
+       got: largest difference on 20,000 samples 4.4e-16
+       failure would have been: over 1e-12
+  0 knots in front · colour 0.0e+0 dB · left after 50 ms -300.0 dB · best of noise 0%
+  1 knots in front · colour 7.0e-13 dB · left after 50 ms -28.6 dB · best of noise 2%
+  2 knots in front · colour 8.7e-13 dB · left after 50 ms -24.1 dB · best of noise 33%
+  3 knots in front · colour 2.6e-12 dB · left after 50 ms -11.6 dB · best of noise 49%
+  4 knots in front · colour 2.1e-12 dB · left after 50 ms -8.1 dB · best of noise 91%
+pass · up to four knots in front pass all 64 pitches equally
+       got: 0e+0 · 7e-13 · 9e-13 · 3e-12 · 2e-12 dB
+       failure would have been: more than 1e-4 dB anywhere
+found · written first: "four knots in front make no tail: under 1% of the cloud is left after 50 ms"
+       -8.1 dB is left after 50 ms
+       the guess did not hold: knots at 0.75 and 0.625 ring for a while; the piece now says how long
+pass · the four knots' cloud dies in under 0.3 s, under a sixth of the loop's ring
+       got: the cloud's RT60 0.21 s
+       failure would have been: 0.3 s or more
+pass · with its knots untied, the loop comes round: the tail matches itself one trip later
+       got: 100% at 725.4 ms (one whole trip is 725.4 ms)
+       failure would have been: under 95%
+pass · and it never becomes a wash
+       got: best 73% of noise
+       failure would have been: crossing 90%
+  knot strength · wash · RT60 · comes round · within 60 ms
+  0 · never (73%) · 1.81 s · 100% · 7%
+  0.25 · 1290 ms (103%) · 1.82 s · 91% · 7%
+  0.5 · 560 ms (106%) · 1.86 s · 65% · 7%
+  0.75 · 515 ms (109%) · 1.91 s · 38% · 7%
+  1 · 330 ms (110%) · 2.00 s · 20% · 7%
+pass · each step of knot strength makes the loop come round less
+       got: 100% → 91% → 65% → 38% → 20%
+       failure would have been: any step that did not
+pass · with Dattorro's knots tied, the loop comes round faintly at most
+       got: 20%
+       failure would have been: 35% or more
+found · knots outside a loop against knots inside one
+       outside (combs then knots, four combs): the combs' repeat 30% → 28% with four knots · inside (here): the loop's 100% → 20%
+       a knot outside the loop cannot stop it repeating; a knot inside is part of what repeats
+pass · tying the knots moves the ring time by under 15%
+       got: 1.81 · 1.82 · 1.86 · 1.91 · 2.00 s
+       failure would have been: 15% or more anywhere
+found · the guess written first: with the knots tied, a wash in under 100 ms
+       330 ms
+       the guess did not hold: this plate takes longer to blur, by the dish's measure, than the dish (175 ms median) or Freeverb (190 ms)
+  decay 0.3, knots untied · RT60 1.07 s · predicted 1.04 s (3%)
+  decay 0.3, knots tied · RT60 1.16 s · predicted 1.04 s (12%)
+  decay 0.5, knots untied · RT60 1.81 s · predicted 1.81 s (0%)
+  decay 0.5, knots tied · RT60 2.00 s · predicted 1.81 s (11%)
+  decay 0.7, knots untied · RT60 3.52 s · predicted 3.51 s (0%)
+  decay 0.7, knots tied · RT60 3.88 s · predicted 3.51 s (11%)
+  decay 0.85, knots untied · RT60 7.72 s · predicted 7.71 s (0%)
+  decay 0.85, knots tied · RT60 8.50 s · predicted 7.71 s (10%)
+pass · the ring time is what four meetings with the decay per trip predict, within 15%
+       got: worst 12%
+       failure would have been: 15% or more anywhere
+pass · at decay 1, no damping and no wobble, the energy going round holds for 20 s: every second within 0.5 dB of the others
+       got: worst 0.057 dB; second 2 to second 20 -0.002 dB
+       failure would have been: 0.5 dB or more
+found · the same with the wobble on, read between samples by a straight line
+       second 2 to second 20: -6.52 dB; the largest rise from one second to the next -0.101 dB
+       Dattorro says straight-line reading damps the tank a little; a loss here is that
+pass · with the wobble on and Dattorro's damping, at decay 0.5, 0.8 and 0.95, the energy going round falls every second from the second second on (20 s each)
+       got: the smallest fall 2.403 dB a second
+       failure would have been: any second louder than the one before
+  damping 0 · lows 2.08 s · highs 2.00 s · wash 330 ms
+  damping 0.15 · lows 2.08 s · highs 1.82 s · wash 340 ms
+  damping 0.3 · lows 2.08 s · highs 1.66 s · wash 330 ms
+  damping 0.5 · lows 2.08 s · highs 1.47 s · wash 270 ms
+pass · each step of damping shortens the highs against the lows
+       got: 0: 0.96 · 0.15: 0.87 · 0.3: 0.80 · 0.5: 0.70 (highs ÷ lows)
+       failure would have been: a step that did not
+  Dattorro's numbers, wobble on · wash 350 ms · RT60 1.80 s (lows 2.05, highs 1.77) · comes round 23% · within 60 ms 10% · left against right 0.006
+pass · fourteen taps make the two ears nearly unrelated from one input
+       got: left against right 0.006
+       failure would have been: above 0.2
+pass · at his decay of 0.50 it rings for what the loop predicts
+       got: 1.80 s against 1.81 s
+       failure would have been: 15% or more off
+found · decay 0.9: the loop coming round from 3 to 4 s, and the loudest pitch against the middle one, 100–400 Hz, from 2 to 4 s
+       wobble off: comes round 15%, loudest pitch 20.4 dB over the middle · wobble on: comes round 17%, loudest pitch 19.0 dB over the middle
+       the guess did not hold by this measure
+
+all checks pass

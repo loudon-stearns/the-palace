@@ -1,0 +1,38 @@
+{
+ "seconds": 44.85,
+ "peak_dbfs": -1,
+ "cues": [
+  {
+   "at_s": 0,
+   "name": "knock · 1 · four knots in front, no loop"
+  },
+  {
+   "at_s": 1.29,
+   "name": "knock · 2 · the loop, knots untied"
+  },
+  {
+   "at_s": 4.98,
+   "name": "knock · 3 · knots tied inside"
+  },
+  {
+   "at_s": 8.67,
+   "name": "knock · 4 · the loop damped 0.3"
+  },
+  {
+   "at_s": 12.36,
+   "name": "knock · 5 · Dattorro's numbers, wobble on"
+  },
+  {
+   "at_s": 16.05,
+   "name": "strings · 2 · the loop, knots untied"
+  },
+  {
+   "at_s": 25.65,
+   "name": "strings · 5 · Dattorro's numbers, decay 0.85, wobble off"
+  },
+  {
+   "at_s": 35.25,
+   "name": "strings · 5 · Dattorro's numbers, decay 0.85, wobble on"
+  }
+ ]
+}
