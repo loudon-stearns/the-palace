@@ -92,5 +92,34 @@ Next here:
   `writer.hpp` as LTC Writer, with offset, rate, deadband and trim as parameters, and `check-writer.mjs`
   runs again through the harness instead of `writer-cli`.
 - The reader in Live: on the TIMECODE track beside GoButton, reading what GoButton sends.
-- gen~ stays paused (Loudon, 2026-10-16); the Build stop's side-by-side can show JavaScript and C++ now
-  and take the codebox when the patching standards exist.
+- gen~ stays paused (Loudon, 2026-10-16); the codebox is held to ltc.js below without Max, and the Build
+  stop can take that record when the patching standards exist.
+
+## The gen~ copy, held without Max (`gen/`), 2026-11-30
+
+Max work is paused, but reading a codebox is not Max work. `gen/genexpr.mjs` is a small translator for the
+part of GenExpr GoButton's two codeboxes use (Param, History, Data, if, for, peek and poke, floor, pow,
+max, the ternary, in1, out1..outN, samplerate): it reads `ltc-encoder.genexpr` and `ltc-decoder.genexpr`
+from `GoButton Local/v2/timecode/` and rewrites each into one JavaScript function that runs one sample in
+64-bit floating point, as gen~ does. The copy held to ltc.js is the codebox text itself, not a port of it.
+Anything outside the subset throws by name rather than guessing.
+
+- `gen/check-gen.mjs` — 44 claims, all holding on 2026-11-30, on the first run: the encoder codebox gives
+  the same sample as ltc.js on every sample, and the same end state, over the same 38 runs the C++ check
+  uses (six rates, five sample rates, three speeds, a start below zero, from/to, a nudge and a set; the
+  codebox has no speed, so a speed is given to it as fps × speed, the same inc). The reader codebox names
+  every frame ltc.js's reader names in all 26 hostile files (2594), on the same sample, with the same time,
+  time now, fps and drop flag; its eighth outlet is packTime of the time now on every frame; and its
+  "hearing timecode" outlet equals ltc.js's locked() on all 4,659,809 samples of the 26 files. Broken on
+  purpose three ways (TINY 1e-9 → 1e-12, the polarity bit always at 27, the half-bit flip dropped), the
+  encoder parts from ltc.js each time: in 9, 6 and 38 of the 38 runs.
+- `gen/gen-reader.mjs` — the reader codebox as a gauntlet reader. Through the gauntlet and its six sweeps,
+  `../hostile/results-gen-reader.json` and `sweeps-gen-reader.json` are byte-equal to GoButton's own
+  `results.json` and `sweeps.json`: 22 of 26.
+- Measured: 38 encoder runs in 0.23 s, the 26 files read twice in 0.41 s.
+
+What this does not say: that Max compiles the codebox, or that gen~'s own peek, poke, `%` and Param
+timing behave as the translator assumes. Those are the questions the first working block with the
+device answers (`Projects/Project Stewardship System/fleet/max-blocks.md`). What it does say is that the
+codebox's logic has no slip against the specification: when the device is opened, a disagreement is
+gen~'s semantics or the patch around the box, not the lines inside it.

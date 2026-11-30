@@ -141,3 +141,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > Count and Bits are built into the rich face. Wave, Read, Break it and Build are built in the workshop (`room/`), each on GoButton's own ltc.js: Break it on the hostile gauntlet's own recipes and readers, Build on the three copies' own source and the compiled C++ encoder's record, and all four wait to join the face through [[Enrichment]].
 
 - run · 2026-11-29 · cycle 13 · taught item 21, proposed item 22 for canon
+
+## From cycle 14 — 2026-11-29
+
+23. A codebox can be held to its specification without its host: run the codebox text itself through a translator for the subset it uses, and the open question moves from the lines inside the box to the host's own semantics, which is a much smaller thing to check when the host is finally opened. *(offered by the steward, cycle 14)*
+24. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'A gen~ encoder and reader in a Max for Live device', appended after its last sentence · canon change owed *(proposed by the steward, cycle 14)*
+    Why: The gen~ bullet says the device ran once in Live and nothing about whether its copies agree with the specification; now they are shown to, and the page's rule that every copy is held to the first should name it.
+    Path: `Projects/SMPTE LTC.md`
+    > The two codeboxes are held to ltc.js without Max: a small translator runs their text in Node one sample at a time, and the encoder agrees with ltc.js on every sample of 38 runs, the reader on every frame of the 26 hostile files and on its lock at every sample. What remains open about them is gen~'s own semantics, not the lines.
+
+- run · 2026-11-29 · cycle 14 · taught item 23, proposed item 24 for canon

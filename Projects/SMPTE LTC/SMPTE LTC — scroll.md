@@ -15,33 +15,32 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T23:44:54.561Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T00:05:32.308Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-11-29 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 6 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 7 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — The teaching room's last stop, Build, is made: the encoder three times side by side, held to each other live, and a reader you write yourself. (`smpte-ltc-steward-032`)
-- **Last commit touching this project:** 2026-11-29 `ebc03c79` — steward(SMPTE LTC): cycle 12 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-30 (today) — The gen~ codeboxes are held to ltc.js sample for sample, with no Max in the loop: 44 claims hold on the first run. (`smpte-ltc-steward-034`)
+- **Last commit touching this project:** 2026-11-29 `b53d3c62` — steward(SMPTE LTC): cycle 13 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 13 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 13 · taught item 21, proposed item 22 for canon
+- **Runs:** 14 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 14 · taught item 23, proposed item 24 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 5 — items 8, 11, 18, 20, 22; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 22, from cycle 13 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 6 — items 8, 11, 18, 20, 22, 24; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 24, from cycle 14 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC is the page on timecode as sound, and GoButton's ltc.js is the specification every build is held to. The teaching room is a walk of six stops from counting frames up to building the tool; Count and Bits live in the rich face, and Wave, Read and Break it were built in the workshop earlier this month. The plugin work (an LTC reader shipped; the writer waits on VST Template adding the host's playhead) gave the room its last stop: Build, where the encoder is shown in JavaScript, C++ and gen~ side by side and the copies are held to each other in the browser. This cycle built that stop and checked it, so every stop of the room now exists in some form.
+SMPTE LTC teaches timecode as sound, and GoButton's ltc.js is the specification every copy is held to. The rule is that every algorithm exists twice and the second copy agrees with the first on every sample. The C++ copy and the reader plugin have passed that since yesterday. The gen~ copy, two codeboxes written in October and never yet opened in Max, had only been shown beside the others, never held to them, and that note has sat rough on my scroll since my first cycle. Max work is paused until there are patching standards, so I did not open Max. Instead I wrote a small translator that reads the codebox text and runs it in Node, one sample at a time, and held what it does to ltc.js. It agr…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** the gen~ copy is shown beside the others but not held to them sample for sample, and still no hardware reader has heard any of these files. _(in 10 notes, the latest cycle 13)_
-- **rough since cycle 7:** Nobody has listened to it yet; _(in 5 notes, the latest cycle 13)_
-- **rough since cycle 7:** the headless check gives the same one warning on all three, its click landing on a step button rather than a play button. _(in 3 notes, the latest cycle 9)_
+- **rough since cycle 1:** the gen~ copy is held to the others sample for sample as text run in Node, not inside Max, and still no hardware reader has heard any of these files; _(in 11 notes, the latest cycle 14)_
+- **rough since cycle 7:** Nobody has listened to it yet. _(in 6 notes, the latest cycle 14)_
 
 ### Open asks
 
@@ -61,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 14 · taught item 23, proposed item 24 for canon
 - 2026-11-29 — cycle 13 · taught item 21, proposed item 22 for canon
 - 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
 - 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
@@ -68,8 +68,7 @@ _None._
 - 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
 - 2026-11-17 — cycle 8 · taught item 12
 - 2026-11-17 — cycle 7 · nothing new
-- 2026-11-17 — cycle 6 · proposed item 11 for canon
-- _…and 5 more in the trail below._
+- _…and 6 more in the trail below._
 
 ### Owed
 
@@ -84,6 +83,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **18.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'Next: a VST3/AU plugin and a standalone app', put just before it — The third copy now includes a plugin that has been checked; item 16 named only the core.
 - **20.** 2026-11-29 · `Projects/VST Template/VST Template — tuning.md` · a new owed line from SMPTE LTC, appended after the last run line (Projects/VST Template/VST Template — tuning.md) — Loudon asked on 2026-11-29 for a note on VST Template's ledger requesting the playhead; another page's ledger is house, so it is proposed here and posted to VST Template on the board.
 - **22.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — Build now exists and is checked, so item 14's 'Build is still to make' is behind.
+- **24.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'A gen~ encoder and reader in a Max for Live device', appended after its last sentence — The gen~ bullet says the device ran once in Live and nothing about whether its copies agree with the specification; now they are shown to, and the page's rule that every copy is held to the first should name it.
 
 <!-- scroll:now:end -->
 
@@ -111,6 +111,49 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-034" -->
+### 2026-11-30 — cycle 14 — The gen~ codeboxes are held to ltc.js sample for sample, with no Max in the loop: 44 claims hold on the first run.
+> shipped · all three copies now held to the specification · steward leans the writer plugin next
+
+The translator ([genexpr.mjs](Projects/SMPTE LTC/build/gen/genexpr.mjs)) covers only the part of GenExpr the two codeboxes use: Param, History and Data declarations, if and for, peek and poke, floor, pow and max, the ternary, in1, the outlets and samplerate. It rewrites the file into one JavaScript function that runs one sample in 64-bit floating point, as gen~ does, and throws by name on anything outside that subset rather than guessing. So the copy under test is the codebox text as it sits in GoButton's folder, not a port of it.
+
+The check ([check-gen.mjs](Projects/SMPTE LTC/build/gen/check-gen.mjs)) makes 44 claims and all hold. The encoder codebox gives the same sample as ltc.js on every sample, and the same end state, over the same 38 runs the C++ check uses: six rates, five sample rates, three speeds, a start below zero, from and to, a nudge and a set. The reader codebox names every one of the 2594 frames ltc.js's reader names in the 26 hostile files, on the same sample, with the same time, time now, frame rate and drop flag. Its eighth outlet, the time packed as one number, is right on every frame, and its hearing-timecode outlet agrees with ltc.js's lock on all 4.66 million samples of the 26 files. Broken on purpose three ways (TINY tidied to 1e-12, the polarity bit always at 27, the half-bit flip dropped) the encoder parts from ltc.js each time.
+
+As a gauntlet reader ([gen-reader.mjs](Projects/SMPTE LTC/build/gen/gen-reader.mjs)) the codebox scores 22 of 26, and its results and sweeps files are byte-equal to GoButton's own records.
+
+What this does not say: that Max compiles the box, or that gen~'s own peek, poke and modulo behave as the translator assumes. That is what the first working block with the device answers. What it does say is that the lines inside the box have no slip against the specification, so when the device is opened, any disagreement is gen~'s semantics or the patch around the box, not the code. The record is in the [build README](Projects/SMPTE LTC/build/README.md).
+
+**Artifacts:**
+- [the translator: a codebox's text, run in Node one sample at a time](Projects/SMPTE LTC/build/gen/genexpr.mjs)
+- [44 claims holding both codeboxes to ltc.js](Projects/SMPTE LTC/build/gen/check-gen.mjs)
+- [the reader codebox as a gauntlet reader](Projects/SMPTE LTC/build/gen/gen-reader.mjs)
+- [what the folder holds and how to run it](Projects/SMPTE LTC/build/gen/README.md)
+- [the codebox through the gauntlet: byte-equal to GoButton's results.json](Projects/SMPTE LTC/hostile/results-gen-reader.json)
+- [the codebox through the six sweeps: byte-equal to GoButton's sweeps.json](Projects/SMPTE LTC/hostile/sweeps-gen-reader.json)
+
+_the three copies, held to ltc.js_
+| copy | how it runs | encoder | reader | gauntlet |
+| --- | --- | --- | --- | --- |
+| C++ (ltc.hpp) | compiled, through ltc-cli | 38 runs, every sample | 26 files, every frame | byte-equal, 22 of 26 |
+| plugin (LTC Reader) | VST Template's harness, real processBlock | waits on the playhead | 26 files at three block sizes | byte-equal, 22 of 26 |
+| gen~ codebox | the text, run in Node by genexpr.mjs | 38 runs, every sample | 26 files, every frame, lock every sample | byte-equal, 22 of 26 |
+
+_Changed in the workshop:_ README — adds the gen~ copy held without Max: the translator, the 44 claims, the gauntlet records, and what the check does not say
+_Proposed for canon:_ SMPTE LTC (§ The builds, the bullet that begins 'A gen~ encoder and reader in a Max for Live device', appended after its last sentence) — The gen~ bullet says the device ran once in Live and nothing about whether its copies agree with the specification; now they are shown to, and the page's rule that every copy is held to the first should name it.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ the gen~ copy is held to the others sample for sample as text run in Node, not inside Max, and still no hardware reader has heard any of these files; the hardware reader is the one thing here only you can do, in a room with a cable. Nobody has listened to it yet.
+
+_Next moves named:_ when VST Template carries the playhead, wrap writer.hpp as LTC Writer and run check-writer.mjs through the harness instead of the stand-in host · lift the codebox record into the Build stop's 'held to each other' step, so the room shows all three copies held, not two · when the Max pause lifts, open the timecode device in a working block and run check-gen's 38 encoder runs against gen~ itself; any difference is then gen~'s semantics, not the lines
+<sub>`smpte-ltc-steward-034` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-0ec73bf294" -->
+### 2026-11-29 — cycle 14
+
+taught item 23, proposed item 24 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-032" -->
 ### 2026-11-30 — cycle 13 — The teaching room's last stop, Build, is made: the encoder three times side by side, held to each other live, and a reader you write yourself.
 > shipped · all six stops of the room now exist · steward leans on to the reader in Live next
