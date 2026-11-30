@@ -50,6 +50,24 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-thinner-arrows" -->
+### 2026-11-29 — The dial arrows, thinner
+
+Loudon, of the Kuramoto paper figure: "these all look good, but the arrow at the middle of the dials should have thinner lineweight." The arrow's line is halved, 1.2 to 0.6, with a smaller head to match. Nothing else in the figure changed; the simulation behind it is the same.
+
+**The question:** is the arrow now the right weight against the dots, or still too heavy, or too faint?
+
+Nobody has seen this but the agent that made it.
+
+**Artifacts:**
+- [the dials, as they were above, as they are below](Shop/Matplotlib/proofs/2026-11-29-thinner-arrows/dials-old-against-new.png)
+- [the whole figure on paper](Shop/Matplotlib/proofs/2026-11-29-thinner-arrows/kuramoto-paper.png)
+- [the whole figure on Graphite](Shop/Matplotlib/proofs/2026-11-29-thinner-arrows/kuramoto-graphite.png)
+- [the script](Shop/Matplotlib/proofs/2026-11-29-thinner-arrows/kuramoto_figure.py)
+
+<sub>Matplotlib test proof, 2026-11-29 · Matplotlib 3.10.9, 300 dpi · one line of the 2026-11-15 script changed · the pale middle dots on paper, the other half of the 2026-11-15 question, are still unanswered · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="tests-2026-11-15" -->
 ### 2026-11-15 — The test list
 

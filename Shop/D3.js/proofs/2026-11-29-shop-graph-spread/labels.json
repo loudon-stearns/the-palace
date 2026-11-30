@@ -1,0 +1,27 @@
+{
+ "checked": "2026-11-30T00:12:50.322Z",
+ "2026-11-15": {
+  "names_shown": 50,
+  "name_pairs_overlapping": 7,
+  "names_cut_by_the_frame": 0,
+  "examples": [
+   "Animate the Background × LaMa",
+   "ComfyUI × Image-to-3D Smith",
+   "Depth Anything × SAM",
+   "Diversity of Thought in Many-Agent Systems × ffmpeg",
+   "Diversity of Thought in Many-Agent Systems × Rich-face Kit",
+   "Hero and Avatar Maker × Maker",
+   "p5.js × Web Audio Worklet"
+  ]
+ },
+ "2026-11-29-spread": {
+  "names_shown": 50,
+  "name_pairs_overlapping": 3,
+  "names_cut_by_the_frame": 0,
+  "examples": [
+   "Kokoro × Loudon Live Design System",
+   "Kuramoto Coupling × Web Audio Worklet",
+   "p5.js × Stable Audio Open"
+  ]
+ }
+}
