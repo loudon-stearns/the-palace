@@ -1,0 +1,43 @@
+the engine is the dish's, read from its page; 12 colonies grown to 170 threads on the dish's own food
+
+pass · with no knots, the knotted network is the dish: a knock through each, three grown colonies, one second
+       got: largest difference 0
+       failure would have been: any difference at all: the copied loop would not be the engine's
+pass · one knot, written the way the piece writes it, gives back exactly what it holds (g from −0.9 to 0.9, 20 000 samples of noise each)
+       got: largest imbalance in one sample 1.3e-15
+       failure would have been: any sample off by more than 1e-12
+pass · with knots in every thread, from −0.9 to 0.9, the energy the dish holds never rises once the knock has gone in (4 colonies, two settings, 20 s each, read every 512 samples)
+       got: largest rise from one reading to the next 0; the most any run kept to the end 1.1e-6 of what it held at first (carry 12 s, no damping, tips giving all back)
+       failure would have been: any rise above a billionth: something in the loop would be adding sound
+found · guess A: no strength of knot lets the energy rise, at the dish's most lossless settings (carry 12 s, no damping, tips give all back)
+       the guess held
+       this is the page's "not checked" line about stability; it is now knocked on, by running, for these colonies
+  damping off · median over 12 colonies (wash · RT60 · loudest pitch in the late tail over the median)
+  no knots                            303 ms · 2.62 s · 16.9 dB
+  four knots in front                 100 ms · 2.63 s · 16.7 dB
+  knots inside at 0.3                 100 ms · 2.68 s · 14.9 dB
+  knots inside at 0.6                  45 ms · 2.70 s · 15.6 dB
+  inside at 0.6, loss not counted      45 ms · 3.36 s · 15.7 dB
+  inside at 0.6 and four in front      30 ms · 2.71 s · 15.5 dB
+pass · knots inside at 0.6 bring the wash sooner than no knots, damping off
+       got: sooner in 12 of 12
+       failure would have been: sooner in half the colonies or fewer
+found · guess B: knots inside at 0.6 bring the wash sooner than four knots in front, in most colonies, damping off
+       sooner in 12 of 12: the guess held
+found · guess C: counting the knot's length in the loss keeps the ring time within a tenth
+       counted 1.032 of the dish's, not counted 1.283: the guess held
+  the dish's house settings, damping 0.25 · median over 12 colonies (wash · RT60 · loudest pitch in the late tail over the median)
+  no knots                            175 ms · 2.30 s · 22.5 dB
+  four knots in front                  55 ms · 2.28 s · 22.1 dB
+  knots inside at 0.3                  73 ms · 2.33 s · 19.0 dB
+  knots inside at 0.6                  33 ms · 2.40 s · 19.2 dB
+  inside at 0.6, loss not counted      30 ms · 2.98 s · 19.2 dB
+  inside at 0.6 and four in front      20 ms · 2.42 s · 19.7 dB
+found · the last column's yardstick: noise dying away, which has no pitch
+       loudest band over the median 10.0 dB (median of five)
+       a tail near this has no pitch of its own; one well above it rings
+found · the knot lengths
+       shortest 30, longest 209 samples at 48 kHz (0.6–4.4 ms), one per thread, 115 different among 170
+
+all checks pass
+exit 0

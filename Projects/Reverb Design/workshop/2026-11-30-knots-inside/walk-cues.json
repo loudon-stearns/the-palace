@@ -1,0 +1,42 @@
+{
+ "seconds": 53.16,
+ "colony": {
+  "seed": 11,
+  "threads": 170
+ },
+ "settings": "carry 3 s, no damping, tips keep 20%, knot loss counted",
+ "cues": [
+  {
+   "at_s": 0,
+   "name": "knock · no knots"
+  },
+  {
+   "at_s": 3.69,
+   "name": "knock · four knots in front"
+  },
+  {
+   "at_s": 7.38,
+   "name": "knock · knots inside every thread, 0.6"
+  },
+  {
+   "at_s": 11.07,
+   "name": "knock · inside, and four in front"
+  },
+  {
+   "at_s": 14.76,
+   "name": "strings · no knots"
+  },
+  {
+   "at_s": 24.36,
+   "name": "strings · four knots in front"
+  },
+  {
+   "at_s": 33.96,
+   "name": "strings · knots inside every thread, 0.6"
+  },
+  {
+   "at_s": 43.56,
+   "name": "strings · inside, and four in front"
+  }
+ ]
+}

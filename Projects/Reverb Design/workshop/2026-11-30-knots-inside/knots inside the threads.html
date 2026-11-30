@@ -1,0 +1,347 @@
+<!doctype html>
+<!--
+  title: Reverb Design — knots inside the threads (draft piece, in the workshop)
+  born: 2026-11-30
+  links: [[Reverb Design]] (offered to its rich face under "The dish as an algorithm", the third place a knot could go) · runs the dish's engine, read from "Projects/Biomechanical Synthesis/Biomechanical Synthesis — rich — mycelial reverb.html", and tie a knot's helpers, read from "Reverb Design — rich — tie a knot.html" · checked by "check.mjs" beside it
+  forward_vector: I am the third place a knot can go: inside the threads, where a pulse meets it again on every trip. I show that the dish still cannot blow up, by drawing what it holds falling and never rising, and I let you hear what knots inside buy against knots in front. I am the step between the dish and Dattorro's plate.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverb Design — knots inside the threads</title>
+<meta name="theme-color" content="#0a0a0f">
+<meta name="piece:needs" content="">
+<meta name="piece:files" content="/Projects/Biomechanical%20Synthesis/Biomechanical%20Synthesis%20%E2%80%94%20rich%20%E2%80%94%20mycelial%20reverb.html /Projects/Reverb%20Design/Reverb%20Design%20%E2%80%94%20rich%20%E2%80%94%20tie%20a%20knot.html">
+<style>
+  /* Dressed as "tie a knot" and "combs then knots" are (dark soil, amber sound): the same face, one section further down. */
+  :root { --bg:#0a0a0f; --e1:#12121a; --border:#4a4a5e; --soft:rgba(255,255,255,.07); --fg1:#e8e8f0; --fg2:#c8c8d8; --fg3:#8a8aa0; --fg4:#4a4a5a;
+    --amber:#e8b84a; --amberline:rgba(232,184,74,.5); --vein:#9c84ff;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace; --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --serif:Georgia,'Times New Roman',serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg2); font-family: var(--sans); }
+  .piece { padding: 22px 22px 26px; max-width: 1100px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg3); margin-bottom: 6px; }
+  h1 { font-family: var(--serif); font-size: 29px; font-weight: 400; color: var(--fg1); margin: 0 0 8px; }
+  p { font-size: 14.5px; line-height: 1.6; max-width: 74ch; margin: 0 0 12px; }
+  .lead { font-size: 16px; color: var(--fg1); }
+  button { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg2); background: var(--bg); border: 1px solid var(--border); border-radius: 2px; padding: 9px 12px; cursor: pointer; min-height: 36px; }
+  button:hover { border-color: var(--amberline); color: var(--fg1); }
+  button.on { border-color: var(--amber); color: var(--amber); background: rgba(232,184,74,.08); }
+  button.big { font-size: 12px; padding: 11px 16px; border-color: var(--amberline); color: var(--amber); }
+  .rail { display: flex; flex-wrap: wrap; align-items: center; margin: 14px 0 0; }
+  .rail button { border-radius: 0; margin-right: -1px; margin-bottom: -1px; }
+  .lab { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); margin-right: 8px; min-width: 62px; }
+  .panel { border: 1px solid var(--soft); background: var(--e1); padding: 14px 18px 8px; margin-bottom: 12px; }
+  .eq { font-family: var(--serif); font-size: 18px; color: var(--fg1); margin: 2px 0 6px; overflow-x: auto; white-space: nowrap; }
+  .words { font-size: 13.5px; color: var(--fg3); max-width: 74ch; line-height: 1.55; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 4px 0 6px; }
+  .count { display: inline-flex; }
+  .count button { border-radius: 0; margin-right: -1px; padding: 7px 10px; min-height: 32px; }
+  .wrap { border: 1px solid var(--soft); background: #07070b; margin: 8px 0 0; }
+  canvas { display: block; width: 100%; }
+  .cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); margin: 12px 0 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--soft); border: 1px solid var(--soft); margin: 12px 0 4px; }
+  .three div { background: var(--e1); padding: 10px 12px; }
+  .three .k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); }
+  .three .v { font-family: var(--serif); font-size: 21px; color: var(--amber); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .three .w { font-size: 12px; color: var(--fg3); line-height: 1.45; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 220px; height: 3px; background: var(--fg4); margin: 10px 0; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  label { font-size: 13px; color: var(--fg2); }
+  label b { font-family: var(--mono); font-weight: 400; color: var(--amber); font-size: 12px; margin-left: 6px; }
+  .note { font-size: 12.5px; color: var(--fg3); }
+  .way { display: inline-flex; flex-wrap: wrap; }
+  .way button { border-radius: 0; margin-right: -1px; margin-bottom: -1px; }
+  .toggle { display: inline-flex; }
+  .toggle button { border-radius: 0; margin-right: -1px; padding: 7px 10px; min-height: 32px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .piece { padding: 16px 12px 22px; } h1 { font-size: 24px; } .three { grid-template-columns: 1fr; } input[type=range] { width: 100%; } button { min-height: 40px; } }
+</style>
+</head>
+<body>
+<div class="piece">
+  <div class="eyebrow">Reverb Design · the dish as an algorithm · the third place for a knot</div>
+  <h1>Knots inside the threads</h1>
+  <p class="lead">A knot in front of the dish thickens the knock once, on its way in. Tie one inside every thread instead, and a pulse meets a knot again on every trip it makes, so the thickening compounds the longer the sound goes round. The page said this should be safe, because a knot gives back exactly what it holds and never adds any. That was reasoned, not run. Here it is run: the line under the boxes is everything the dish is holding, and it only ever falls.</p>
+
+  <div class="panel">
+    <div class="eq">v = x + g · m ;&nbsp; y = −g · v + m</div>
+    <p class="words">The knot from <i>tie a knot</i>, written so you can see what it keeps. What arrives at the end of a thread (x) goes into the knot's loop with a share (g) of what it took in a few milliseconds ago (m); what leaves (y) is that old sound less a share of the new. Every thread gets its own knot, 0.6 to 4.4 ms long. Out squared, plus what it now keeps, is always what came in plus what it held: a knot is a cupboard, not a pump. Pick a way below, then knock.</p>
+    <div class="ctl">
+      <span class="lab">knots</span>
+      <span class="way" id="way">
+        <button data-w="none">none</button><button data-w="front">four in front</button><button data-w="inside" class="on">inside every thread</button><button data-w="both">inside, and four in front</button>
+      </span>
+    </div>
+    <div class="ctl">
+      <label id="cG">each knot keeps <b id="vG"></b><br><input type="range" id="sG" min="-0.85" max="0.85" step="0.05" value="0.6"></label>
+      <label>damping <b id="vD"></b><br><input type="range" id="sD" min="0" max="0.6" step="0.05" value="0"></label>
+      <span id="cFair"><span class="lab">loss</span><span class="toggle" id="fair"><button data-f="1" class="on">count the knot's length</button><button data-f="0">ignore it</button></span></span>
+    </div>
+    <p class="words" id="fairWords">A knot holds the sound back by its own length, on average, so a trip down a knotted thread takes longer. Counting that in the thread's loss keeps the ring time where the dish set it; ignoring it lets the tail grow longer.</p>
+  </div>
+
+  <div class="three">
+    <div><div class="k">how soon a wash</div><div class="v" id="mWash">–</div><div class="w" id="wWash">&nbsp;</div></div>
+    <div><div class="k">how long it rings</div><div class="v" id="mRt">–</div><div class="w" id="wRt">&nbsp;</div></div>
+    <div><div class="k">can it blow up</div><div class="v" id="mE">–</div><div class="w" id="wE">&nbsp;</div></div>
+  </div>
+
+  <div class="cap">what the dish holds after one knock, in dB, over <span id="eTxt">four seconds</span> · it may only fall</div>
+  <div class="wrap"><canvas id="energy" height="120" aria-label="The energy held in the dish after a knock, falling over time."></canvas></div>
+  <div class="cap">what arrives after one knock, the first 350 ms</div>
+  <div class="wrap"><canvas id="strip" height="150" aria-label="Every echo that arrives after one knock."></canvas></div>
+  <div class="row">
+    <button class="big" id="bKnock">knock</button>
+    <button class="big" id="bStrings">strings</button>
+    <button id="bNew">grow another</button>
+  </div>
+  <p class="note" id="msg">Reading the dish's engine…</p>
+  <p class="note">The colony is grown by the dish's own engine, on the plucked strings its check feeds it. The knot lengths are this piece's own, one per thread, picked from 0.6 to 4.4 ms; no published design is copied. "A wash" is the dish's measure: in each 20 ms window, the share of samples louder than the window's own average, against the share noise would give. With damping on it reads early, because a lowpass smears each echo and the measure counts smear as density; that is why damping starts at zero here. What the dish holds is the sum of every sample in every thread, every damping filter's memory, and (1 − g²) times every sample a knot is keeping.</p>
+</div>
+<script id="ki-dsp">// ───────────────────────────────────────────────────────────────────────────
+// Knots inside the threads. No DOM, no AudioContext: the piece and check.mjs run this same block.
+// Needs MycelNet (the dish's engine) in scope; it is the dish's, not copied. What is copied is the
+// one loop that reads every line, with a knot added at the far end of each line.
+//
+// A knot is tie a knot's allpass, y[n] = −g·x[n] + x[n−D] + g·y[n−D], written so its memory can be
+// counted: v = x + g·m, y = −g·v + m, where m is what entered the knot D samples ago. Then
+// y² + (1−g²)·v² = x² + (1−g²)·m², every sample: what comes out plus what it keeps is what went in
+// plus what it held. A knot holds sound and gives it back; it never adds any. That is the whole
+// argument that a dish full of knots cannot blow up, and check.mjs knocks on it.
+// ───────────────────────────────────────────────────────────────────────────
+var KI_MIN = 29, KI_MAX = 211;                       // knot lengths at 48 kHz: 0.6 to 4.4 ms. This piece's own numbers.
+function kiRng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// Every thread gets its own knot length, the same each time for the same thread number.
+function kiLen(s, sr) { var r = kiRng(1000 + s * 7919), i; for (i = 0; i < 3; i++) r(); return Math.max(1, Math.round((KI_MIN + (KI_MAX - KI_MIN) * r()) * sr / 48000)); }
+// o: { g: what each knot keeps (0 = no knots), fair: count the knot's length in the thread's loss }
+function KnotNet(sr, maxSegs, o) {
+  var net = new MycelNet(sr, maxSegs), base = net.msg;
+  net.kg = o.g || 0; net.fair = o.fair !== false;
+  net.kAP = Math.ceil(KI_MAX * sr / 48000) + 1;
+  net.kD = new Int32Array(maxSegs); net.kPos = new Int32Array(2 * maxSegs); net.kBuf = new Float64Array(2 * maxSegs * net.kAP);
+  net.lineGainOf = function (s) { return this.lineGain(this.len[s] + (this.kg && this.fair ? this.kD[s] : 0)); };
+  net.msg = function (m) {
+    var s;
+    base.call(this, m);
+    if (m.t === 'add') { s = m.s; this.kD[s] = kiLen(s, this.sr); this.kPos[2 * s] = 0; this.kPos[2 * s + 1] = 0; this.kBuf.fill(0, 2 * s * this.kAP, (2 * s + 2) * this.kAP); }
+    if (m.t === 'knots') { if (m.g != null) this.kg = Math.max(-0.9, Math.min(0.9, m.g)); if (m.fair != null) this.fair = m.fair; }
+    if (m.t === 'add' || m.t === 'par' || m.t === 'knots') for (s = 0; s < this.maxSegs; s++) if (this.alive[s]) this.g[s] = this.lineGainOf(s);
+  };
+  net.process = kiProcess;
+  net.storedAll = function () {
+    var E = this.stored(), g = this.kg, j, s, h, b, i;
+    if (!g) return E;
+    for (j = 0; j < this.ns; j++) { s = this.list[j]; for (h = 2 * s; h < 2 * s + 2; h++) { b = h * this.kAP; for (i = 0; i < this.kD[s]; i++) E += (1 - g * g) * this.kBuf[b + i] * this.kBuf[b + i]; } }
+    return E;
+  };
+  return net;
+}
+// The dish's process, with the knot at the end of every line. Everything else is the engine's, line for line.
+function kiProcess(x, oL, oR, N) {
+  var list = this.list, ns = this.ns, nodes = this.nodes, nn = this.nn, off = this.off, CH = 32;
+  var pool = this.pool, slot = this.slot, pos = this.pos, len = this.len, lp = this.lp, inB = this.inB, g = this.g, en = this.en;
+  var qW = this.qW, qOut = this.qOut, qSeg = this.qSeg, qIn = this.half, rootY = this.rootY, invY = this.invY, acc = this.acc, kkA = this.kkA;
+  var tapL = this.tapL, tapR = this.tapR, inNode = this.inNode, tip = this.tip, hasX = !!x;
+  var kg = this.kg, kD = this.kD, kPos = this.kPos, kBuf = this.kBuf, kAP = this.kAP, kb = 0, kp = 0, kd = 0, km = 0, kv = 0;
+  var d = this.damp, omd = 1 - d, i = 0, j = 0, k = 0, q = 0, s = 0, p = 0, h = 0, c = 0, f = 0, v = 0, e = 0, st = 0, end = 0, ws = 0, n = 0, gs = 0, L = 0, B = 0, o = 0, base = 0, ib = 0, iy = 0, ry = 0, tl = 0, tr = 0;
+  for (i = 0; i < N; i++) { oL[i] = 0; oR[i] = 0; }
+  while (o < N) {
+    B = N - o; if (B > CH) B = CH;
+    for (j = 0; j < ns; j++) {
+      s = list[j]; L = len[s]; gs = g[s]; e = 0; kd = kD[s];
+      for (c = 0; c < 2; c++) {
+        h = 2 * s + c; base = h * slot; p = pos[s]; f = lp[h]; ib = h * CH;
+        if (kg === 0) {
+          for (i = 0; i < B; i++) { f = omd * pool[base + p] + d * f; if (f < 1e-18 && f > -1e-18) f = 0; v = gs * f; inB[ib + i] = v; e += v * v; if (++p === L) p = 0; }
+        } else {
+          kb = h * kAP; kp = kPos[h];
+          for (i = 0; i < B; i++) {
+            f = omd * pool[base + p] + d * f; if (f < 1e-18 && f > -1e-18) f = 0; v = gs * f;
+            km = kBuf[kb + kp]; kv = v + kg * km; if (kv < 1e-18 && kv > -1e-18) kv = 0; kBuf[kb + kp] = kv; if (++kp === kd) kp = 0;   // the knot
+            v = km - kg * kv;
+            inB[ib + i] = v; e += v * v; if (++p === L) p = 0;
+          }
+          kPos[h] = kp;
+        }
+        lp[h] = f;
+      }
+      en[s] += e;
+    }
+    for (k = 0; k < nn; k++) {
+      n = nodes[k]; st = off[k]; end = off[k + 1];
+      if (end - st === 1) {
+        ib = qIn[st] * CH; base = qOut[st]; s = qSeg[st]; p = pos[s]; L = len[s];
+        if (n === inNode && hasX) for (i = 0; i < B; i++) { v = inB[ib + i]; acc[i] = v; pool[base + p] = tip * v + x[o + i]; if (++p === L) p = 0; }
+        else for (i = 0; i < B; i++) { v = inB[ib + i]; acc[i] = v; pool[base + p] = tip * v; if (++p === L) p = 0; }
+      } else {
+        for (i = 0; i < B; i++) acc[i] = 0;
+        for (q = st; q < end; q++) { ws = qW[q]; ib = qIn[q] * CH; for (i = 0; i < B; i++) acc[i] += ws * inB[ib + i]; }
+        iy = 2 * invY[k]; ry = rootY[k];
+        if (n === inNode && hasX) for (i = 0; i < B; i++) kkA[i] = acc[i] * iy + x[o + i] * ry;
+        else for (i = 0; i < B; i++) kkA[i] = acc[i] * iy;
+        for (q = st; q < end; q++) {
+          ws = qW[q]; ib = qIn[q] * CH; base = qOut[q]; s = qSeg[q]; p = pos[s]; L = len[s];
+          for (i = 0; i < B; i++) { pool[base + p] = kkA[i] * ws - inB[ib + i]; if (++p === L) p = 0; }
+        }
+        for (i = 0; i < B; i++) acc[i] *= ry;
+      }
+      tl = tapL[n]; tr = tapR[n];
+      if (tl !== 0 || tr !== 0) for (i = 0; i < B; i++) { oL[o + i] += acc[i] * tl; oR[o + i] += acc[i] * tr; }
+    }
+    for (j = 0; j < ns; j++) { s = list[j]; p = pos[s] + B; L = len[s]; pos[s] = p >= L ? p - L : p; }
+    o += B;
+  }
+}
+// The same colony, silent, as a knotted network: tie a knot's rdClone, with knots.
+function kiClone(col, par, ko, sr, maxSegs) {
+  var net = KnotNet(sr, maxSegs, ko), ys = [], i, s, save;
+  if (par) net.msg({ t: 'par', rt: par.rt, damp: par.damp, tip: par.tip });
+  for (i = 0; i < col.segs.length; i++) { s = col.segs[i]; if (s) { net.msg({ t: 'add', s: i, a: s.a, b: s.b, L: s.L }); ys.push(i, s.y); } }
+  net.msg({ t: 'ys', list: ys }); net.msg({ t: 'in', n: col.inNode });
+  save = col.emit; col.emit = function (m) { net.msg(m); }; col.sendTaps(); col.emit = save;
+  return net;
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var SR = 48000, MAXS = 170, BLK = 512;
+  var ui = { way: 'inside', g: 0.6, damp: 0, fair: true };
+  var ready = false, grow = null, seed = 11, ir = null, m = null, curve = null, ac = null, comp = null, voice = [], playing = false, t0 = -1, dpr = 1;
+  var WIN = 0.35, ESEC = 4;
+
+  // ── the dish's engine and tie a knot's helpers, read from their pages (this piece sits in the workshop or on the face) ──
+  var SOURCES = [
+    ['../../../Biomechanical%20Synthesis/Biomechanical%20Synthesis%20%E2%80%94%20rich%20%E2%80%94%20mycelial%20reverb.html', '../Biomechanical%20Synthesis/Biomechanical%20Synthesis%20%E2%80%94%20rich%20%E2%80%94%20mycelial%20reverb.html', 'mycel-engine'],
+    ['../../Reverb%20Design%20%E2%80%94%20rich%20%E2%80%94%20tie%20a%20knot.html', 'Reverb%20Design%20%E2%80%94%20rich%20%E2%80%94%20tie%20a%20knot.html', 'rd-dsp']
+  ];
+  function read(src) {
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.text(); }); };
+    return get(src[0]).catch(function () { return get(src[1]); }).then(function (html) {
+      var mm = html.match(new RegExp('<script id="' + src[2] + '">([\\s\\S]*?)<\\/script>')); if (!mm) throw 0;
+      var s = document.createElement('script'); s.textContent = mm[1]; document.head.appendChild(s);
+    });
+  }
+  read(SOURCES[0]).then(function () { return read(SOURCES[1]); }).then(function () {
+    if (typeof MycelNet !== 'function' || typeof rdFeed !== 'function') throw 0;
+    ready = true; startGrow();
+  }).catch(function () { $('msg').textContent = 'This piece runs the dish\u2019s own engine and could not read it. Open it inside Reverb Design\u2019s rich face, where the dish\u2019s page is served beside it.'; });
+
+  function startGrow() {
+    var rg = rdRig(SR, seed, MAXS), target = document.body.clientWidth < 560 ? 110 : MAXS;
+    grow = { rg: rg, st: { o: 0, t: 0 }, food: rdPhrase(40, 3, SR), done: false, target: target }; ir = null; m = null; curve = null; drawAll();
+    (function tick() {
+      if (!grow || grow.rg !== rg) return;
+      var full = rdFeed(rg, grow.food, grow.st, 40, grow.target);
+      $('msg').textContent = 'Growing a colony on the dish\u2019s engine\u2026 ' + rg.col.nseg + ' threads';
+      if (full || grow.st.t > 240) { grow.done = true; $('msg').textContent = 'Grown: ' + rg.col.nseg + ' threads, fed for ' + Math.round(grow.st.t) + ' s of strings. Knock on it.'; build(); return; }
+      setTimeout(tick, 0);
+    })();
+  }
+  var HOUSE = function () { return { rt: 3, damp: ui.damp, tip: 0.8 }; };
+  function net() { var gk = ui.way === 'inside' || ui.way === 'both' ? ui.g : 0; return kiClone(grow.rg.col, HOUSE(), { g: gk, fair: ui.fair }, SR, MAXS); }
+  function front(x) { return ui.way === 'front' || ui.way === 'both' ? rdTie(x, 4, SR) : x; }
+  // one pass: the sound, and what the dish holds every 512 samples
+  function render(x, N, withCurve) {
+    var n = net(), L = new Float32Array(N), R = new Float32Array(N), l = new Float32Array(BLK), r = new Float32Array(BLK), xb = new Float32Array(BLK), o, k, i, E = [], ev = 0, pk = 0, last = 0;
+    for (i = 0; i < x.length; i++) pk = Math.max(pk, Math.abs(x[i]));
+    for (i = 0; i < x.length; i++) if (Math.abs(x[i]) > 1e-7 * pk) last = i;      // the knock has gone in once what is left of it is ten millionths of its peak
+    for (o = 0; o < N; o += BLK) {
+      k = Math.min(BLK, N - o); for (i = 0; i < BLK; i++) xb[i] = o + i < x.length && i < k ? x[o + i] : 0;
+      n.process(xb, l, r, k); L.set(l.subarray(0, k), o); R.set(r.subarray(0, k), o);
+      if (withCurve && o + k > last) { if (++ev % 4 === 1 || o + BLK >= N) E.push([(o + k) / SR, n.storedAll()]); }
+    }
+    return { L: L, R: R, E: E };
+  }
+  function rt60(x) { var N = x.length, e = new Float64Array(N + 1), i, a = -1, b = -1, db; for (i = N - 1; i >= 0; i--) e[i] = e[i + 1] + x[i] * x[i]; for (i = 0; i < N; i++) { db = 10 * Math.log10(e[i] / e[0] + 1e-30); if (a < 0 && db <= -5) a = i; if (db <= -35) { b = i; break; } } return a < 0 || b < 0 ? NaN : 2 * (b - a) / SR; }
+  function ms(v) { return isNaN(v) ? 'never' : Math.round(v * 1000) + ' ms'; }
+  var base = null;     // the same colony with no knots, damping as set: what every number is measured against
+  function build() {
+    if (!ready || !grow || !grow.done) return;
+    stop(); var N = Math.round(ESEC * SR), x = front(rdImpulse(N)), i, rise = 0;
+    ir = render(x, N, true); curve = ir.E;
+    for (i = 1; i < curve.length; i++) rise = Math.max(rise, curve[i][1] / curve[i - 1][1] - 1);
+    var key = ui.damp + '|' + grow.rg.col.nseg + '|' + seed;
+    if (!base || base.key !== key) { var b = rdRun(rdClone(grow.rg.col, HOUSE(), SR, MAXS), rdImpulse(N), N).L; base = { key: key, wash: rdMixing(b.subarray(0, Math.round(1.5 * SR)), SR).at, rt: rt60(b) }; }
+    m = { wash: rdMixing(ir.L.subarray(0, Math.round(1.5 * SR)), SR).at, rt: rt60(ir.L), rise: rise, fell: 10 * Math.log10(curve[curve.length - 1][1] / curve[0][1]) };
+    $('mWash').textContent = isNaN(m.wash) ? 'not yet' : ms(m.wash);
+    $('wWash').textContent = ui.way === 'none' ? 'the dish as it grew, the line every other way is measured against' : 'the same colony with no knots: ' + ms(base.wash);
+    $('mRt').textContent = isNaN(m.rt) ? '–' : m.rt.toFixed(2) + ' s';
+    $('wRt').textContent = ui.way === 'none' ? 'set by the dish: 60 dB lost over 3 s of travel, less at its tips' : 'with no knots: ' + base.rt.toFixed(2) + ' s' + (isNaN(m.rt) ? '' : ' (' + (m.rt / base.rt).toFixed(2) + ' as long)');
+    $('mE').textContent = m.rise > 1e-9 ? 'it rose' : 'no';
+    $('wE').textContent = (m.rise > 1e-9 ? 'largest rise ' + (m.rise * 100).toFixed(4) + '% — something is adding sound' : 'it never once rose after the knock') + ' · fell ' + Math.round(-m.fell) + ' dB in ' + ESEC + ' s';
+    mark(); drawAll();
+  }
+  function mark() {
+    Array.prototype.forEach.call($('way').children, function (b) { b.classList.toggle('on', b.getAttribute('data-w') === ui.way); });
+    Array.prototype.forEach.call($('fair').children, function (b) { b.classList.toggle('on', (b.getAttribute('data-f') === '1') === ui.fair); });
+    var inside = ui.way === 'inside' || ui.way === 'both'; $('cG').style.opacity = inside ? 1 : 0.35; $('cFair').style.opacity = inside ? 1 : 0.35;
+    $('vG').textContent = ui.g.toFixed(2) + (ui.g < 0 ? ' (upside down)' : ''); $('vD').textContent = ui.damp.toFixed(2);
+  }
+
+  function knockSig() { var n = Math.round(0.09 * SR), d = new Float64Array(n), i, t, r = mycelRng(3); for (i = 0; i < n; i++) { t = i / SR; d[i] = 0.55 * Math.sin(6.283 * 640 * t) * Math.exp(-t * 70) + 0.3 * Math.sin(6.283 * 1510 * t) * Math.exp(-t * 110) + (i < 96 ? (r() * 2 - 1) * 0.5 * (1 - i / 96) : 0); } return d; }
+  function stop() { voice.forEach(function (v) { try { v.stop(); } catch (e) {} }); voice = []; playing = false; t0 = -1; }
+  function play(what) {
+    if (!ready || !grow || !grow.done) return;
+    if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { $('msg').textContent = 'This browser has no Web Audio, so nothing can sound here.'; return; }
+      ac = new AC({ sampleRate: SR }); comp = ac.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 12; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(ac.destination);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); }); }
+    if (ac.state !== 'running') ac.resume();
+    stop();
+    var dry = what === 'strings' ? rdPhrase(6, 3, SR) : knockSig(), N = dry.length + Math.round(3.2 * SR), wet = render(front(dry), N, false), i, pk = 0;
+    for (i = 0; i < N; i++) pk = Math.max(pk, Math.abs(wet.L[i]), Math.abs(wet.R[i]));
+    var g = pk ? 0.5 / pk : 0, dg = what === 'strings' ? 0.6 : 0.5, b = ac.createBuffer(2, N, SR), L = b.getChannelData(0), R = b.getChannelData(1);
+    for (i = 0; i < N; i++) { var d = i < dry.length ? dg * dry[i] : 0; L[i] = g * wet.L[i] + d; R[i] = g * wet.R[i] + d; }
+    var s = ac.createBufferSource(); s.buffer = b; s.connect(comp); s.start(); voice.push(s); t0 = ac.currentTime; playing = what === 'knock';
+    s.onended = function () { if (voice.indexOf(s) >= 0) playing = false; };
+    $('msg').textContent = 'Rendered before it plays, by the same code the check runs, then set to one loudness so each way can be compared. A compressor sits after it, for your ears.';
+  }
+
+  function fit(cv, hCss) { var w = cv.parentNode.clientWidth; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.height = hCss + 'px'; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hCss * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hCss * dpr); } return cv.getContext('2d'); }
+  function drawEnergy() {
+    var cv = $('energy'), g = fit(cv, 120), W = cv.width, H = cv.height, i, x, y, top = 0, span = 90, v;
+    g.fillStyle = '#08080c'; g.fillRect(0, 0, W, H); g.font = 10 * dpr + 'px ui-monospace, Menlo, monospace';
+    for (v = 0; v <= ESEC; v++) { x = v / ESEC * W; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, H); g.fillStyle = 'rgba(138,138,160,.8)'; g.fillText(v + (v === 0 ? ' s' : ''), x + 3 * dpr, H - 5 * dpr); }
+    for (v = 0; v >= -span; v -= 30) { y = 8 * dpr + (-v) / span * (H - 26 * dpr); g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(0, y, W, 1); g.fillStyle = 'rgba(138,138,160,.7)'; g.textAlign = 'right'; g.fillText(v + ' dB', W - 4 * dpr, v === 0 ? y + 11 * dpr : y - 3 * dpr); g.textAlign = 'left'; }
+    if (!curve || !curve.length) return;
+    top = 10 * Math.log10(curve[0][1]);
+    g.strokeStyle = m && m.rise > 1e-9 ? 'rgba(255,110,110,.95)' : 'rgba(232,184,74,.95)'; g.lineWidth = 1.5 * dpr; g.beginPath();
+    for (i = 0; i < curve.length; i++) { x = curve[i][0] / ESEC * W; y = 8 * dpr + (top - 10 * Math.log10(curve[i][1] + 1e-30)) / span * (H - 26 * dpr); if (y > H - 18 * dpr) y = H - 18 * dpr; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.stroke();
+  }
+  function drawStrip() {
+    var cv = $('strip'), g = fit(cv, 150), W = cv.width, H = cv.height, i, j, mid = H * 0.5, mx = 0, a, b, v, x;
+    g.fillStyle = '#08080c'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+    g.font = 10 * dpr + 'px ui-monospace, Menlo, monospace';
+    for (v = 0; v < WIN + 1e-9; v += 0.05) { x = v / WIN * W; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, H); g.fillStyle = 'rgba(138,138,160,.8)'; g.fillText(Math.round(v * 1000) + (v === 0 ? ' ms' : ''), x + 3 * dpr, H - 5 * dpr); }
+    if (!ir) { if (grow && !grow.done) { g.fillStyle = 'rgba(232,232,240,.9)'; g.font = 15 * dpr + 'px Georgia, serif'; g.textAlign = 'center'; g.fillText('growing\u2026 ' + grow.rg.col.nseg + ' threads', W / 2, mid); g.textAlign = 'left'; } return; }
+    var n = Math.round(WIN * SR), y = ir.L; for (i = 0; i < n; i++) mx = Math.max(mx, Math.abs(y[i])); if (!mx) return;
+    if (m && !isNaN(m.wash) && m.wash < WIN) { x = m.wash / WIN * W; g.fillStyle = 'rgba(232,184,74,.07)'; g.fillRect(0, 0, x, H); g.fillStyle = 'rgba(232,184,74,.9)'; g.fillRect(x, 0, 1.5 * dpr, H); g.fillText('a wash from ' + Math.round(m.wash * 1000) + ' ms', x + 5 * dpr, 12 * dpr); }
+    for (j = 0; j < W; j++) {
+      a = Math.floor(j / W * n); b = Math.max(a + 1, Math.floor((j + 1) / W * n)); v = 0; for (i = a; i < b; i++) if (Math.abs(y[i]) > Math.abs(v)) v = y[i];
+      if (!v) continue; var h = Math.sqrt(Math.abs(v) / mx) * (mid - 16 * dpr); g.fillStyle = v < 0 ? 'rgba(156,132,255,.9)' : 'rgba(232,184,74,.9)'; g.fillRect(j, v < 0 ? mid : mid - h, 1, h);
+    }
+    if (playing && ac) { x = (ac.currentTime - t0) / WIN * W; if (x < W) { g.fillStyle = 'rgba(232,232,240,.9)'; g.fillRect(x, 0, 1.5 * dpr, H); } }
+  }
+  function drawAll() { drawEnergy(); drawStrip(); }
+  (function loop() { requestAnimationFrame(loop); if (playing || (grow && !grow.done)) { drawStrip(); if (playing && ac && ac.currentTime - t0 > WIN + 0.1) playing = false; } })();
+
+  $('way').addEventListener('click', function (ev) { var w = ev.target.getAttribute && ev.target.getAttribute('data-w'); if (!w) return; ui.way = w; build(); if (ac) play('knock'); });
+  $('fair').addEventListener('click', function (ev) { var f = ev.target.getAttribute && ev.target.getAttribute('data-f'); if (f === null || f === undefined) return; ui.fair = f === '1'; build(); if (ac) play('knock'); });
+  function slider(id, key) { var t = 0; $(id).addEventListener('input', function () { ui[key] = +$(id).value; mark(); clearTimeout(t); t = setTimeout(build, 150); }); }
+  slider('sG', 'g'); slider('sD', 'damp');
+  $('bKnock').onclick = function () { play('knock'); }; $('bStrings').onclick = function () { play('strings'); };
+  $('bNew').onclick = function () { seed = 11 + Math.floor(Math.random() * 9000); base = null; startGrow(); };
+  var rs = 0; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(drawAll, 120); });
+  window.__ki = { state: function () { return { ready: ready, grown: !!(grow && grow.done), threads: grow ? grow.rg.col.nseg : 0, ui: ui, m: m, base: base, wash: $('mWash').textContent, rt: $('mRt').textContent, e: $('wE').textContent }; }, set: function (k, v) { ui[k] = v; build(); } };
+  mark(); drawAll();
+})();
+</script>
+</body>
+</html>

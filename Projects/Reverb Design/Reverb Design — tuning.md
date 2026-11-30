@@ -39,3 +39,21 @@ What Reverb Design's steward cycles taught the page, and the changes to the hous
    > Checked on the web, 2026-11-29: Freeverb's tuning.h and revmodel.cpp (Jezar at Dreampoint, June 2000, public domain; github.com/sinshu/freeverb): combs of 1116, 1188, 1277, 1356, 1422, 1491, 1557 and 1617 samples at 44.1 kHz, allpasses of 556, 441, 341 and 225 at feedback 0.5, the right channel 23 samples longer, feedback 0.28 × room + 0.7, damping 0.4 × damp, input gain 0.015; and J. O. Smith's note that its allpass is true only at g = (√5 − 1)/2. Still not checked: that Freeverb 'went everywhere'.
 
 - run · 2026-11-29 · cycle 1 · taught item 1, proposed items 2, 3, 4 for canon
+
+## From cycle 2 — 2026-11-29
+
+5. A stored-energy check that divides one reading by the last has to stop once the energy reaches exactly zero. The engine flushes tiny values to nothing, and 0/0 turns the worst rise into NaN, which fails the check falsely. *(offered by the steward, cycle 2)*
+6. **Proposed for canon** · 2026-11-29 · [[Reverb Design]] · § The dish as an algorithm, the third bullet ('Inside the threads'): replace 'This is the idea behind the plate below. Not built, not checked.' · canon change owed *(proposed by the steward, cycle 2)*
+   Why: the bullet says not built, not checked; it is now built and run, and its numbers belong where the claim is made
+   Path: `Projects/Reverb Design.md`
+   > This is the idea behind the plate below. The piece *knots inside the threads* builds it: every thread carries its own knot, 0.6 to 4.4 ms long. On twelve colonies of 170 threads, knots from −0.9 to 0.9 never once let the energy the dish holds rise. With damping off, the wash came at a median 45 ms with knots inside at 0.6, against 100 ms with four in front and 303 ms with none. The tail rang 1.03 times as long once each knot's length was counted in its thread's loss, and 1.28 times as long when it was not. The knots thicken the tail but barely change its colour: it still rings faintly at a pitch.
+7. **Proposed for canon** · 2026-11-29 · [[Reverb Design]] · § What is checked and what is not: in 'Not checked', delete 'that knots inside the threads would keep the dish stable;' and add to 'Run on this page's own code' the clause shown · canon change owed *(proposed by the steward, cycle 2)*
+   Why: the stability claim moved from reasoned to run; the honesty section should say so, and say it is run on these colonies, not proved
+   Path: `Projects/Reverb Design.md`
+   > that knots inside every thread, from −0.9 to 0.9, never let the dish's stored energy rise (twelve colonies, 20 s each, by running, not proof; workshop/2026-11-30-knots-inside/check.mjs, 2026-11-30)
+8. **Proposed for canon** · 2026-11-29 · [[Reverb Design — rich]] · sections[]: a piece added to the section 'The dish as an algorithm'; the file moves from workshop/2026-11-30-knots-inside/knots inside the threads.html to 'Reverb Design — rich — knots inside the threads.html' (it finds the dish's engine and tie a knot from either place), and its check joins the face's check · canon change owed *(proposed by the steward, cycle 2)*
+   Why: it builds the third of the three places the page names for a knot, beside the bullet that names it
+   Path: none yet (a new page)
+   > { "file": "Reverb Design — rich — knots inside the threads.html", "origin": "made", "by": "Reverb Design's steward · the dish's engine with a knot in every thread, rendered before it plays · sketch", "place": "band", "height": 1320, "near": "**Inside the threads**", "title": "knots inside the threads · the third place a knot can go", "caption": "**A knot in every thread.** Knock on a grown colony with no knots, four in front, a knot inside every thread, or both, and watch the line of everything the dish holds: it only falls. Inside, the wash comes in about 45 ms. No agent has heard it." }
+
+- run · 2026-11-29 · cycle 2 · taught item 5, proposed items 6, 7, 8 for canon

@@ -1,0 +1,275 @@
+{
+ "sr": 48000,
+ "guesses": {
+  "A": true,
+  "B": true,
+  "C": true
+ },
+ "rows": [
+  {
+   "settings": "damping off",
+   "way": "no knots",
+   "wash_ms": 303,
+   "never": 0,
+   "rt60": 2.62,
+   "ring_db": 16.9,
+   "wash_each_ms": [
+    225,
+    345,
+    300,
+    305,
+    250,
+    375,
+    330,
+    200,
+    340,
+    220,
+    500,
+    205
+   ]
+  },
+  {
+   "settings": "damping off",
+   "way": "four knots in front",
+   "wash_ms": 100,
+   "never": 0,
+   "rt60": 2.63,
+   "ring_db": 16.7,
+   "wash_each_ms": [
+    125,
+    110,
+    125,
+    100,
+    50,
+    175,
+    90,
+    70,
+    90,
+    55,
+    115,
+    100
+   ]
+  },
+  {
+   "settings": "damping off",
+   "way": "knots inside at 0.3",
+   "wash_ms": 100,
+   "never": 0,
+   "rt60": 2.68,
+   "ring_db": 14.9,
+   "wash_each_ms": [
+    80,
+    100,
+    110,
+    90,
+    90,
+    110,
+    100,
+    100,
+    100,
+    90,
+    110,
+    75
+   ]
+  },
+  {
+   "settings": "damping off",
+   "way": "knots inside at 0.6",
+   "wash_ms": 45,
+   "never": 0,
+   "rt60": 2.7,
+   "ring_db": 15.6,
+   "wash_each_ms": [
+    40,
+    50,
+    40,
+    35,
+    45,
+    50,
+    45,
+    45,
+    35,
+    30,
+    45,
+    55
+   ]
+  },
+  {
+   "settings": "damping off",
+   "way": "inside at 0.6, loss not counted",
+   "wash_ms": 45,
+   "never": 0,
+   "rt60": 3.36,
+   "ring_db": 15.7,
+   "wash_each_ms": [
+    50,
+    50,
+    40,
+    35,
+    45,
+    50,
+    45,
+    45,
+    35,
+    30,
+    50,
+    55
+   ]
+  },
+  {
+   "settings": "damping off",
+   "way": "inside at 0.6 and four in front",
+   "wash_ms": 30,
+   "never": 0,
+   "rt60": 2.71,
+   "ring_db": 15.5,
+   "wash_each_ms": [
+    25,
+    30,
+    30,
+    35,
+    30,
+    35,
+    25,
+    25,
+    35,
+    20,
+    40,
+    30
+   ]
+  },
+  {
+   "settings": "the dish's house settings, damping 0.25",
+   "way": "no knots",
+   "wash_ms": 175,
+   "never": 0,
+   "rt60": 2.3,
+   "ring_db": 22.5,
+   "wash_each_ms": [
+    150,
+    165,
+    230,
+    200,
+    150,
+    205,
+    185,
+    115,
+    225,
+    125,
+    240,
+    150
+   ]
+  },
+  {
+   "settings": "the dish's house settings, damping 0.25",
+   "way": "four knots in front",
+   "wash_ms": 55,
+   "never": 0,
+   "rt60": 2.28,
+   "ring_db": 22.1,
+   "wash_each_ms": [
+    70,
+    40,
+    45,
+    55,
+    50,
+    55,
+    75,
+    50,
+    60,
+    45,
+    75,
+    55
+   ]
+  },
+  {
+   "settings": "the dish's house settings, damping 0.25",
+   "way": "knots inside at 0.3",
+   "wash_ms": 73,
+   "never": 0,
+   "rt60": 2.33,
+   "ring_db": 19,
+   "wash_each_ms": [
+    75,
+    75,
+    70,
+    70,
+    90,
+    70,
+    80,
+    60,
+    100,
+    65,
+    75,
+    70
+   ]
+  },
+  {
+   "settings": "the dish's house settings, damping 0.25",
+   "way": "knots inside at 0.6",
+   "wash_ms": 33,
+   "never": 0,
+   "rt60": 2.4,
+   "ring_db": 19.2,
+   "wash_each_ms": [
+    30,
+    40,
+    35,
+    25,
+    25,
+    45,
+    45,
+    35,
+    20,
+    15,
+    70,
+    20
+   ]
+  },
+  {
+   "settings": "the dish's house settings, damping 0.25",
+   "way": "inside at 0.6, loss not counted",
+   "wash_ms": 30,
+   "never": 0,
+   "rt60": 2.98,
+   "ring_db": 19.2,
+   "wash_each_ms": [
+    30,
+    40,
+    35,
+    25,
+    25,
+    45,
+    45,
+    30,
+    20,
+    15,
+    70,
+    20
+   ]
+  },
+  {
+   "settings": "the dish's house settings, damping 0.25",
+   "way": "inside at 0.6 and four in front",
+   "wash_ms": 20,
+   "never": 0,
+   "rt60": 2.42,
+   "ring_db": 19.7,
+   "wash_each_ms": [
+    20,
+    35,
+    20,
+    35,
+    20,
+    25,
+    15,
+    20,
+    20,
+    15,
+    35,
+    30
+   ]
+  }
+ ],
+ "noise_ring_db": 10
+}

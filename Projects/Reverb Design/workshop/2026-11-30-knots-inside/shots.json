@@ -1,0 +1,79 @@
+{
+ "errors": [
+  "1100 console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "states": [
+  {
+   "width": 1100,
+   "way": "none",
+   "ms_to_build": 1237,
+   "threads": 170,
+   "wash": "225 ms",
+   "rt": "2.40 s",
+   "e": "it never once rose after the knock · fell 97 dB in 4 s"
+  },
+  {
+   "width": 1100,
+   "way": "front",
+   "ms_to_build": 1214,
+   "threads": 170,
+   "wash": "125 ms",
+   "rt": "2.39 s",
+   "e": "it never once rose after the knock · fell 86 dB in 4 s"
+  },
+  {
+   "width": 1100,
+   "way": "inside",
+   "ms_to_build": 1449,
+   "threads": 170,
+   "wash": "40 ms",
+   "rt": "2.49 s",
+   "e": "it never once rose after the knock · fell 90 dB in 4 s"
+  },
+  {
+   "width": 1100,
+   "way": "both",
+   "ms_to_build": 1429,
+   "threads": 170,
+   "wash": "25 ms",
+   "rt": "2.50 s",
+   "e": "it never once rose after the knock · fell 80 dB in 4 s"
+  },
+  {
+   "width": 390,
+   "way": "none",
+   "ms_to_build": 917,
+   "threads": 110,
+   "wash": "250 ms",
+   "rt": "2.29 s",
+   "e": "it never once rose after the knock · fell 99 dB in 4 s"
+  },
+  {
+   "width": 390,
+   "way": "front",
+   "ms_to_build": 888,
+   "threads": 110,
+   "wash": "130 ms",
+   "rt": "2.29 s",
+   "e": "it never once rose after the knock · fell 88 dB in 4 s"
+  },
+  {
+   "width": 390,
+   "way": "inside",
+   "ms_to_build": 1010,
+   "threads": 110,
+   "wash": "40 ms",
+   "rt": "2.40 s",
+   "e": "it never once rose after the knock · fell 92 dB in 4 s"
+  },
+  {
+   "width": 390,
+   "way": "both",
+   "ms_to_build": 1021,
+   "threads": 110,
+   "wash": "30 ms",
+   "rt": "2.40 s",
+   "e": "it never once rose after the knock · fell 81 dB in 4 s"
+  }
+ ]
+}
