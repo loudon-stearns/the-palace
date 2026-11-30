@@ -49,6 +49,32 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-real-poses" -->
+### 2026-11-29 — Poses from recorded human movement
+
+Loudon, of the five typed-in arms: "they are all awkward", and then: "lets work from real human poses". Five clips of motion capture from Carnegie Mellon's free collection, real people recorded in a studio: a stride, a reach up, a reach forward, a sit, a squat. For one frame of each, every part of the recorded body's turn away from its T-pose is carried onto my body's own T-pose. The rig is unchanged, so the stick-figure plate is read exactly as before.
+
+It ran on the first real file. The check that could have sunk it passed by eye: frame 0, the clip's own T-pose, comes out as a T on my body. All six poses kept 18 of 18 keypoints in view. Along the way the research found that my rig rests with its arms down and elbows bent, not in the T my script claimed, so every arm typed in before today was reasoned from the wrong start.
+
+What is not right yet: the seated figure sits on air, because the stool was not recorded and I drew none; a planted foot can float or sink a little, since my legs are not the recorded person's legs; the capture has no collarbones, hands or fingers, so shoulders do not shrug and hands stay as they rest; each figure faces the camera unless turned, which hides a forward reach (the fourth shows it turned).
+
+**The question:** do these stand, reach and crouch like people, where the typed-in poses did not? And which one is still wrong?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [six poses: ink above, fitted depth below](Shop/Figure Rig/proofs/2026-11-29-real-poses/real-poses.png)
+- [the T-pose check](Shop/Figure Rig/proofs/2026-11-29-real-poses/tpose-check.png)
+- [the squat, ink, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_squat/ink_plate.png)
+- [the reach up, ink, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_reach_up/ink_plate.png)
+- [the code that carries a recorded pose onto the body](Shop/Figure Rig/proofs/2026-11-29-real-poses/mocap_pose.py)
+- [the run, with each clip and frame](Shop/Figure Rig/proofs/2026-11-29-real-poses/run.sh)
+- [where the recorded files came from, and their licence](Shop/Figure Rig/proofs/2026-11-29-real-poses/manifest.json)
+- [the research behind the choice](Shop/Figure Rig/proofs/2026-11-29-real-poses/research.md)
+
+<sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 2.0.17 · CMU motion capture in cgspeed's BVH conversion, seven files, 9.1 MB, fetched on Loudon's yes and kept out of the repository · "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." · frames chosen by a scan of the recorded joints, then by the maker's eye · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-redraw-on-fitted-depth" -->
 ### 2026-11-29 — Does the generator draw better from the fitted depth?
 

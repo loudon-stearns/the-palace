@@ -1,0 +1,56 @@
+{
+ "what": "CMU motion capture, cgspeed's BVH conversion, fetched 2026-11-29 on Loudon's yes. The files live in _tools/mocap/cmu/ (gitignored) and are not committed: the palace's repository is public. Fetch each url into that folder to restore them.",
+ "licence_as_shipped": "READMEFIRST.txt quotes mocap.cs.cmu.edu: \"Use this data!  This data is free for use in research and commercial projects worldwide.\" It asks for this acknowledgment in published results.",
+ "acknowledgment": "The data used in this project was obtained from mocap.cs.cmu.edu.  The database was created with funding from NSF EIA-0196217.",
+ "not_checked": "CMU's own terms page could not be opened on 2026-11-29 (certificate error); the terms are read from the release's readme.",
+ "fetch": "mkdir -p _tools/mocap/cmu && curl -fsSL --output-dir _tools/mocap/cmu -O <url>",
+ "files": [
+  {
+   "file": "08_05.bvh",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/008/08_05.bvh",
+   "bytes": 228281,
+   "sha256": "b77577ba28fb1772f381caf02082d53030cbfd53de802a113b151f37a8f87eca",
+   "motion": "walk/stride"
+  },
+  {
+   "file": "14_07.bvh",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/014/14_07.bvh",
+   "bytes": 1686657,
+   "sha256": "031d088d502663eb82dec1fde19599837b43675b078b64bd90cf7e9d2d2dafe5",
+   "motion": "jump up to grab, reach for, tiptoe"
+  },
+  {
+   "file": "15_06.bvh",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/015/15_06.bvh",
+   "bytes": 2718191,
+   "sha256": "171b1c9dabe0d044f1da669f1e00c7aeac17493b4a3eda1f89ebc1bf8b4f07cc",
+   "motion": "lean forward, reach for"
+  },
+  {
+   "file": "13_04.bvh",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/013/13_04.bvh",
+   "bytes": 3598126,
+   "sha256": "e3170b370d5615604448ed7b5caa2e9f3733a323d71ae383fe5f8f9ad6d4c8b1",
+   "motion": "sit on stepstool, chin in hand"
+  },
+  {
+   "file": "69_70.bvh",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/069/69_70.bvh",
+   "bytes": 790351,
+   "sha256": "fac827b41e02faeaa68ed6b24b6470e00db22be252805d9b3724c0cc97cfffb5",
+   "motion": "walk up to object, squat, pick up object, set down in another place."
+  },
+  {
+   "file": "READMEFIRST.txt",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/READMEFIRST.txt",
+   "bytes": 13248,
+   "sha256": "8e6fe2e640b3728ef2e43e722cb5ae9cdf0010028c0517c4226ed165f9037930"
+  },
+  {
+   "file": "cmu-mocap-index-text.txt",
+   "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/cmu-mocap-index-text.txt",
+   "bytes": 68400,
+   "sha256": "b611669b7e8e4cb653cbda3b47ebc42c4151d019e4d28f2ed3e052e4e240ffbd"
+  }
+ ]
+}
