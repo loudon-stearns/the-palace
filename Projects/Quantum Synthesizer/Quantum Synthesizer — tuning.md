@@ -70,3 +70,4 @@ What Quantum Synthesizer's steward cycles taught the page, and the changes to th
 
 8. Headless Chromium runs Web Audio for real: tapping every connection to ctx.destination with a ScriptProcessor records the page's output to the sample, so a browser instrument's sound path can be verified without speakers. *(offered by the steward, cycle 22)*
 - run · 2026-11-19 · cycle 22 · taught item 8
+- from Loudon · 2026-11-29 · revise plan to remove RNBO and focus on creating a fully capable VST plugin using the VST template and the interfaces we are already developing. · owed
