@@ -53,6 +53,9 @@ links:
   - target: "[[Adopt the Craft, Author the Seam]]"
     type: mirrors
     label: the-seam-with-a-standard
+  - target: "[[Drafting Table Design System — tuning]]"
+    type: connects-to
+    label: tuning-ledger
 ---
 
 # Drafting Table Design System
