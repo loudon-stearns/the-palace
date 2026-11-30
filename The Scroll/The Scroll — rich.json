@@ -1,0 +1,83 @@
+{
+  "title": "The Scroll — rich",
+  "born": "2026-11-30",
+  "links": [
+    {
+      "target": "[[The Scroll]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of The Scroll's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "The Scroll",
+  "tier": "sketch",
+  "made": "2026-11-29",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made on 2026-11-29 as if it were the only page: one maker who read the page whole, one challenger who was given nothing of the maker's reasoning, one remake, and a second verdict by the same challenger. Made in Enrichment/light-round-2026-11-2/pieces/The Scroll/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The picture holds 56 words, over the fifty the round aims for; the three additions that took it past fifty were asked for by the working session after the second verdict, and the maker's account says so. Placed on 2026-11-30 by the Concierge. The working session sent Loudon the round's page showing the five waiting pieces and asked whether they go to their pages as they are; his answer, relayed: \"place them all\". That is a yes to placing. He did not say he had looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "The project scroll — the front door",
+      "made_against": "572824cbbdfe",
+      "made": "2026-11-29",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-30",
+        "by": "maker · the scroll maker, a dispatched child · second light round, made 2026-11-29; placed by the Concierge on 2026-11-30",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-29",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/The Scroll/challenge.md",
+        "verdicts": [
+          {
+            "file": "The Scroll — rich — four zones, version by version.png",
+            "verdict": "remake",
+            "why": "Of the first \"four zones\" (four-zones.png), which stays in the workshop: Remake. The drawing is true for this one scroll and fills a real gap: the page describes four zones and has no picture of them. But the headline stated the rule for every scroll, in the present tense; the subtitle's \"unchanged\" is not the page's rule and is false across the palace, where 70 sections in 41 scrolls changed text under the same id; and that this scroll was chosen, and chosen so the rule would hold, sat only in a small footer and the notes. \"Standing Orders changed\" pointed at a change too small to see, and nothing said the columns are versions, not days."
+          }
+        ],
+        "remade": [
+          {
+            "file": "The Scroll — rich — four zones, version by version.png",
+            "date": "2026-11-29",
+            "what": "A new face, scoped to this scroll and in the past tense: \"Chosen\" is on the second line in bold with the median beside it; Plan and Standing Orders are drawn at a fixed height so all four zones can be seen, dashed while a zone holds only its placeholder; the column where the Plan changed is joined to the section that logged it at the top of the trail, the page's own rule in § The Plan; the caption says that elsewhere sections take answers and fixes in place. The maker verified the challenger's counts with its own script first. After the second verdict the maker applied its one small fix, the note under Now to \"grew in steps, not with the trail\", and two additions the working session asked for: what the median is a median of, and \"both not to scale\".",
+            "by": "the scroll maker, the same maker",
+            "second_verdict": "keep, with one small fix: The eye lands on the headline and the red at the top of the trail, and the claim is scoped where the eye lands. All four zones can be seen, and the bracket at version 5 joins the page's § The Plan to the trail. On the medians the maker was right: the challenger had read a tree 104 commits later. \"Older sections stayed unchanged\" is scoped well enough; the challenger sampled 40 of the 70 in-place edits itself. What stood: \"Now grew on its own\" could read as growing without cause, when it grew because the scroll's builder gained kinds of block and the project gained data for them. The fix asked for was that one note."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "The Scroll — rich — four zones, version by version.png",
+          "origin": "made",
+          "by": "hand: make2.py gather reads git only, pinned at 64710f35 (adds the zones' placeholder state; counts every tracked scroll there by opening marker) → Drawn SVG: make2.py draws the four zones in sixteen columns from versions-v2.json, Plan and Standing Orders at a fixed 13 px, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x · bench job four-zones-v2, 2026-11-29, by the scroll maker · copied from Enrichment/light-round-2026-11-2/pieces/The Scroll/provenance.json, which records no one as having seen it",
+          "title": "One scroll's four zones, version by version",
+          "caption": "This is one scroll, chosen: Haptic Handwheel's. It is drawn as it stood after each of its 16 versions, oldest on the left. The Plan zone was filled once. In that same version, the change was logged as a new section at the top of the trail, which is the rule in \"The Plan\". Standing Orders were set once. Now grew in steps of its own. The trail took each new section at its top, and older sections stayed in order with their text unchanged. That last part is true of this scroll. Elsewhere in the palace, sections take answers and fixes in place.",
+          "near": "Four zones, delimited by HTML-comment markers",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/The Scroll/",
+            "job": "four-zones-v2",
+            "output": "four-zones-v2.png",
+            "hash": "9e9d43d2e0640c41",
+            "commit_at_run": "dcbe9d53"
+          }
+        },
+        {
+          "file": "The Scroll — rich — four zones, version by version — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/The Scroll/lines.md; workshop-only paragraphs left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "Four zones, delimited by HTML-comment markers",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-11-30"
+    }
+  ]
+}

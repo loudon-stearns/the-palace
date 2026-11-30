@@ -1,0 +1,83 @@
+{
+  "title": "Blocked, Not Prompted — rich",
+  "born": "2026-11-30",
+  "links": [
+    {
+      "target": "[[Blocked, Not Prompted]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Blocked, Not Prompted's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Blocked, Not Prompted",
+  "tier": "sketch",
+  "made": "2026-11-29",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made on 2026-11-29 as if it were the only page: one maker who read the page whole, one challenger who was given nothing of the maker's reasoning, one remake, and a second verdict by the same challenger. Made in Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The caption is the one the maker corrected after the second verdict; that fix was to words only, and the picture is the file the challenger read. Placed on 2026-11-30 by the Concierge. The working session sent Loudon the round's page showing the five waiting pieces and asked whether they go to their pages as they are; his answer, relayed: \"place them all\". That is a yes to placing. He did not say he had looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Blocked, Not Prompted",
+      "made_against": "bce65f6c7baf",
+      "made": "2026-11-29",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-30",
+        "by": "maker · the Blocked, Not Prompted maker, a dispatched child · second light round, made 2026-11-29; placed by the Concierge on 2026-11-30",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-29",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/challenge.md",
+        "verdicts": [
+          {
+            "file": "Blocked, Not Prompted — rich — what the block held.png",
+            "verdict": "remake",
+            "why": "Of the first strip (blocked-not-prompted.png), which stays in the workshop: Remake. The gap is real, since the page asserts and never shows either side, and the strip is the right thing to fill it. But the picture credited the block with something the block never asked for. By the June scene's own script and keypoints, the block authored a figure facing the camera, seen from below and in front; the fill turned it around. So \"behind\" was a departure from the block, like the sword, and the labels made the contrast about facing, which cannot separate words from block. The one contrast the block really made is that the figure is seen from beneath. The large red words set up a test the words-only frame beside them visibly passed. The scope sat in the notes, not the caption."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Blocked, Not Prompted — rich — what the block held.png",
+            "date": "2026-11-29",
+            "what": "A new strip whose contrast is what the block did: seen from beneath, in red; the words-only frame beside it is named \"a mild low angle\"; the clay is shown cropped as the model was given it; a side view drawn from the scene's own numbers shows the camera at shin height, looking up 20 degrees; and the face says the block faces the camera and the fill turned it away. The maker rebuilt the evidence first: it re-ran copies of the June scripts in Blender and read the camera back from the saved scene. After the second verdict the maker fixed the caption's words only: the camera is what matters here, not the only thing the fill kept, since the silhouette and its placement held too.",
+            "by": "the Blocked, Not Prompted maker, the same maker",
+            "second_verdict": "keep, with one small fix to the caption: Read cold, the eye lands on the red \"seen from beneath\", which is now the claim. The re-emitted Blender scene is the June scene, pass for pass; the side view is drawn truly, though read alone it suggests a dead-on front view where the block is a three-quarter one, which the notes say. \"None from beneath\" is a judgement by a rule written before rendering, and the challenger's separate judging agreed. Every hash in the provenance matches. What stood: \"the one thing the block authored that the fill kept\" was too strong."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Blocked, Not Prompted — rich — what the block held.png",
+          "origin": "made",
+          "by": "Blender → ComfyUI → Drawn SVG → hand: make2.py crops Blender's clay pass as ComfyUI's ControlNet crops a hint (centre, to 3:4), draws a side view of the authored camera from authored_camera.json, lays the strip out as SVG and rasterises it through headless Chrome · bench job what-the-block-held, 2026-11-29, by the Blocked, Not Prompted maker · copied from Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/provenance.json, which records no one as having seen it",
+          "title": "What the block held",
+          "caption": "In one test (one prompt, one model, one block, one pose), every frame's prompt already asked for a \"dramatic low angle\". The negative prompt asked for no \"centered front-facing portrait\". With the words alone, ten seeds gave ten figures facing the camera. Three of them (seeds 1, 4 and 7, by a rule written before rendering) came from a mildly low camera, and none was seen from beneath. The ten are eight new seeds plus seeds 7 and 42 rendered again; all ten are shown.\n\nWith the same prompt, seed and steps over a block made in Blender, the fill was seen from beneath, looking up. What matters here is the camera: the block put it at shin height, pitched up 20°, and the fill kept it. The fill also kept the block's silhouette and its place in the frame. But the block authored a figure facing that camera, and the fill turned it away. It also drew one of the clay's legs as a sword blade; the clay has no sword. The block set where the camera was. It did not hold everything it set.",
+          "near": "you put the camera at the worm's-eye and the model renders the drama you built",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/",
+            "job": "what-the-block-held",
+            "output": "blocked-not-prompted-v2.png",
+            "hash": "0317636a74766098",
+            "commit_at_run": "dcbe9d53"
+          }
+        },
+        {
+          "file": "Blocked, Not Prompted — rich — what the block held — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/lines.md; workshop-only paragraphs left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "you put the camera at the worm's-eye and the model renders the drama you built",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-11-30"
+    }
+  ]
+}

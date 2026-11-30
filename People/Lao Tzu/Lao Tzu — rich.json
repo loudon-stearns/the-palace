@@ -1,0 +1,83 @@
+{
+  "title": "Lao Tzu — rich",
+  "born": "2026-11-30",
+  "links": [
+    {
+      "target": "[[Lao Tzu]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Lao Tzu's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Lao Tzu",
+  "tier": "sketch",
+  "made": "2026-11-29",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made on 2026-11-29 as if it were the only page: one maker who read the page whole, one challenger who was given nothing of the maker's reasoning, one remake, and a second verdict by the same challenger. Made in Enrichment/light-round-2026-11-2/pieces/Lao Tzu/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The bench's provenance entry for this job carries the claim as it was worded when the job ran, ending \"at a different place\"; the maker's small fix after the second verdict changed that clause, and jobs.json was corrected after the run. The outputs and their hashes are unaffected, and the caption here is the corrected one. Placed on 2026-11-30 by the Concierge. The working session sent Loudon the round's page showing the five waiting pieces and asked whether they go to their pages as they are; his answer, relayed: \"place them all\". That is a yes to placing. He did not say he had looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "How his mind moves",
+      "made_against": "9b557203e6ab",
+      "made": "2026-11-29",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-30",
+        "by": "maker · the Lao Tzu maker, a dispatched child · second light round, made 2026-11-29; placed by the Concierge on 2026-11-30",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-29",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Lao Tzu/challenge.md",
+        "verdicts": [
+          {
+            "file": "Lao Tzu — rich — one character, three times.png",
+            "verdict": "remake",
+            "why": "Of the first \"One character, three times\" (lao-tzu.png), which stays in the workshop: Remake. The scholarship is sound and every quoted line checked out in the scans. But the face tilted toward the page's own reading: its subtitle gave 道 as a verb one sense, \"to say\", when Carus's own introduction lists three, so \"trodden\" and \"reasoned\" looked like departures; its group labels were contradicted by its own first row; and it showed one of Chalmers's three glosses, which made a finding his page does not show. The notes called 867 a number Carus gives the character; it is a page in Williams's dictionary. The caption said \"four translations\" of a wording whose source no scan confirms, and did not say that three in six is true of the received text only."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Lao Tzu — rich — one character, three times.png",
+            "date": "2026-11-29",
+            "what": "A new face: the subtitle quotes Carus's list of verb senses whole, with its credit; each middle word carries the sense it takes; the groups are gone; the caption says \"in the received text\" and \"this page's wording\"; 867 is corrected. The maker verified each point in page images first, and corrected the challenger once: the words on \"road\" that it gave to Legge are Balfour's, quoted by Legge. After the second verdict the maker applied its one small fix, verified again in the page image: Chalmers's tag now reads coined, glossed \"reasoned\"; the caption's last sentences say that Chalmers and Carus make the trade at the same place; and the notes say that \"to reason\" rests on Carus alone, the translator whose rendering it supports.",
+            "by": "the Lao Tzu maker, the same maker",
+            "second_verdict": "keep, with one small fix: The eye still lands on the three red 道, the claim, and the senses line carries its credit. Checked and holding: the subtitle word for word, 867, the caption's changes, the silk text as recorded, the render checks. The challenger said it had been wrong about Legge. What stood: Carus is credited but is an advocate, and \"to reason\" has only his word behind it; and \"coined\" in place of Chalmers's gloss hid that he read the word as \"reason\" thirty years before Carus, so \"each rendering makes the trade at a different place\" was not quite true. The fix asked for was the tag, the caption's last clause, and one sentence in the notes."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Lao Tzu — rich — one character, three times.png",
+          "origin": "made",
+          "by": "Drawn SVG → hand: make-v2.py reads sources-v2.json (every word, and Carus's list of senses, checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns with the sense each middle word takes, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG · bench job one-character-three-times-v2, 2026-11-29, by the Lao Tzu maker · copied from Enrichment/light-round-2026-11-2/pieces/Lao Tzu/provenance.json, which records no one as having seen it",
+          "title": "One character, three times",
+          "caption": "In the received text, the line this page keeps quoting writes one character, 道, three times in six. As a verb it has more than one sense: Carus, in 1898, lists \"to walk, or to tread; to speak or to declare; to argue or to reason\". For the middle 道, Legge takes \"trodden\", this page's wording \"told\", Carus \"reasoned\", and Chalmers coins \"tau-ed\". Only Carus and Chalmers give the middle the same root as the outer two, and Chalmers glosses his \"tau-ed\" as \"(reasoned)\", the reading Carus printed thirty years later. The moment you name it you've traded it for a pointer: Legge makes the trade at \"trodden\", this page at \"told\", and Chalmers and Carus both at \"reason\".",
+          "near": "the moment you name it you've traded it for a pointer",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Lao Tzu/",
+            "job": "one-character-three-times-v2",
+            "output": "lao-tzu-v2.png",
+            "hash": "4abb47ffa47e8d73",
+            "commit_at_run": "dcbe9d53"
+          }
+        },
+        {
+          "file": "Lao Tzu — rich — one character, three times — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lines.md; workshop-only paragraphs left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "the moment you name it you've traded it for a pointer",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-11-30"
+    }
+  ]
+}

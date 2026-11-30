@@ -1,0 +1,83 @@
+{
+  "title": "Comic and Cinema — Two Ways of Seeing — rich",
+  "born": "2026-11-30",
+  "links": [
+    {
+      "target": "[[Comic and Cinema — Two Ways of Seeing]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Comic and Cinema — Two Ways of Seeing's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Comic and Cinema — Two Ways of Seeing",
+  "tier": "sketch",
+  "made": "2026-11-29",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made on 2026-11-29 as if it were the only page: one maker who read the page whole, one challenger who was given nothing of the maker's reasoning, one remake, and a second verdict by the same challenger. Made in Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The picture shows BLUELINE's six animatic boards, two of which show a woman's body and her face; Loudon agreed to their use on 2026-11-29 (the second of six recommendations, relayed), and no audio of the project is in the piece or its workshop. Placed on 2026-11-30 by the Concierge. The working session sent Loudon the round's page showing the five waiting pieces and asked whether they go to their pages as they are; his answer, relayed: \"place them all\". That is a yes to placing. He did not say he had looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Comic and Cinema — Two Ways of Seeing",
+      "made_against": "b83c41de2f06",
+      "made": "2026-11-29",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-30",
+        "by": "maker · the comic-cinema maker, a dispatched child · second light round, made 2026-11-29; placed by the Concierge on 2026-11-30",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-29",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/challenge.md",
+        "verdicts": [
+          {
+            "file": "Comic and Cinema — Two Ways of Seeing — rich — the clock, not motion.png",
+            "verdict": "remake",
+            "why": "Of \"What crossed into the cut was time, not motion\" (time-not-motion), which stays in the workshop: Remake the words; the picture can stay. The drawing is true to the project's script and reproduces byte for byte, and every frame and hold was recomputed and matched. But the caption's \"only time has crossed so far\" is false of the project: motion had already met the song's clock elsewhere in it, and time had reached these six boards before this cut. \"The song sets each hold\" said too much, since someone chose the run lengths on the song's grid. The notes understated the crops, did not say the real cut showed every board pillarboxed, called a 13 ms gap 12, and said a rule was not written down that is on BLUELINE's baton. The loudest thing was board 06's face, not the claim."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Comic and Cinema — Two Ways of Seeing — rich — the clock, not motion.png",
+            "date": "2026-11-29",
+            "what": "Words and weight. The claim is scoped to this cut, the project's animatic rung, where the clock crosses without motion; the title says \"clock\" where it said \"time\"; the caption says BLUELINE is a music video told in comic panels, that the holds were chosen on the song's grid, and that the changes quicken and then hold a bar into the drop. The honest line now owns the crop shares, the pillarboxing, what the board's prompt asked for, and what the neighbour's sentence meant in its own place. The boards are muted further (30% paper, from 18%) so the widths and the title lead. The cut is placed a second way, through the project's own tempo-map instrument, and the two routes agree frame for frame; both read their beats from one script, so it is one witness. The maker checked each of the challenger's claims in the project's files first, and corrected one: all six boards were pillarboxed, not four.",
+            "by": "the comic-cinema maker, the same maker",
+            "second_verdict": "keep, no fix needed: Read cold, the eye goes to the title, with \"clock\" in red; board 06's face is still the strongest picture and no longer louder than the claim. Keeping the centre crop is sound, and the honest line states what the prompt asked for and what a reader may see. The frames, the tempo-map route, the word count and a byte-identical rerun all check. On the pillarboxing the challenger was wrong and the maker right. Still true and owned: at phone width only the title and the widths survive; 55 words and numbers is a little over fifty. Not verified by anyone: the rendered cut itself."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Comic and Cinema — Two Ways of Seeing — rich — the clock, not motion.png",
+          "origin": "made",
+          "by": "hand: BLUELINE (the six animatic boards; the beats and rule of make_cuts.py, read by make_v2.py and checked frame for frame against plan() in the project's tempo-map/cut.py, both copied into project/; nothing rerun with the song, which is unreleased) → Drawn SVG: make_v2.py draws the two tiers, the film strip and the seconds ruler, and rasterize.mjs sets them in IBM Plex Mono through Playwright's Chromium at 2x · bench job clock-not-motion, 2026-11-29, by the comic-cinema maker · copied from Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/provenance.json, which records no one as having seen it",
+          "title": "In the animatic, the clock crossed alone",
+          "caption": "BLUELINE is a music video told in comic panels, so its boards end up cut to a song. Read as storyboards, the six boards have no clock, and each lasts as long as the reader looks. In the project's first cut with sound, each board is held for a counted run of the song's beats: 16, 8, 4, 8, 16 and 16, chosen on the song's grid. The changes quicken, the fourth board holds one bar into the drop, and the fifth lands on it. No board moves. This is the project's animatic rung, between storyboard and motion, and there the clock crosses the seam without motion. A comic already draws time, as width; what changed in the cut is who holds the clock. The seam is the page's own idea. Reading this cut as \"the clock, not motion\" is mine, from how the cut was made.",
+          "near": "storyboards in the comic way",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/",
+            "job": "clock-not-motion",
+            "output": "clock-not-motion.png",
+            "hash": "e3c69c6f7cf0b58d",
+            "commit_at_run": "dcbe9d53"
+          }
+        },
+        {
+          "file": "Comic and Cinema — Two Ways of Seeing — rich — the clock, not motion — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/lines-v2.md; workshop-only paragraphs left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "storyboards in the comic way",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-11-30"
+    }
+  ]
+}

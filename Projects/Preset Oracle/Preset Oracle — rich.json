@@ -1,0 +1,83 @@
+{
+  "title": "Preset Oracle — rich",
+  "born": "2026-11-30",
+  "links": [
+    {
+      "target": "[[Preset Oracle]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Preset Oracle's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Preset Oracle",
+  "tier": "sketch",
+  "made": "2026-11-29",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made on 2026-11-29 as if it were the only page: one maker who read the page whole, one challenger who was given nothing of the maker's reasoning, one remake, and a second verdict by the same challenger. Made in Enrichment/light-round-2026-11-2/pieces/Preset Oracle/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. No card's Hidden Transmission is in the picture, this manifest or the account beside it: the card's own is under the instrument's static, and the picture was tested for it by the challenger with controls that could fail. The workshop's byte copy of the instrument, which carries the whole deck, stays in the workshop and is not in git from there. One input hash in the bench's provenance, capture.mjs's, no longer matches the file, because a comment in it was corrected after the run; nothing that runs changed. Placed on 2026-11-30 by the Concierge. The working session sent Loudon the round's page showing the five waiting pieces and asked whether they go to their pages as they are; his answer, relayed: \"place them all\". That is a yes to placing. He did not say he had looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Architecture",
+      "made_against": "a16fd30afdf8",
+      "made": "2026-11-29",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-11-30",
+        "by": "maker · the preset-oracle maker, a dispatched child · second light round, made 2026-11-29; placed by the Concierge on 2026-11-30",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-29",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Preset Oracle/challenge.md",
+        "verdicts": [
+          {
+            "file": "Preset Oracle — rich — one card, whole.png",
+            "verdict": "remake",
+            "why": "Of the first \"One card, whole\" (one-card-whole.png), which stays in the workshop: The picture is kept; the caption and the honest line need remaking. Nothing of the card's Hidden Transmission could be recovered from the picture, by the challenger's own tests, each with a control that could fail. The caption's first sentence was false: it said the page's six parts are each drawn from a different card, where the page gives examples for four of the six, from five cards. \"Typical\" sat in the same red sentence as the page's own claim with no mark that it is the maker's reading. One figure was wrong (0.92 of the instrument's size where the maker's own file gives 0.885), and a comment in the capture script said a seeded run repeats, which it does not."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Preset Oracle — rich — one card, whole.png",
+            "date": "2026-11-29",
+            "what": "The annotations were redrawn over the same captured plate, the image the challenger had tested, with its hash checked in the file and in the SVG. The caption's first sentence now says what the page does; \"typical\" is attributed to the maker's reading of a seeded sample of 20 cards, in the caption and on the face, apart from the page's claim; the figure is 0.885; the comment is corrected; a margin note names the arcs and rings as the oracle's eye.",
+            "by": "the preset-oracle maker, the same maker",
+            "second_verdict": "keep: The hard rule was tested again on the file to be placed: the plate is the plate first tested, the SVG's text is all annotation, and the leak tests found nothing on the new picture while finding the text on the challenger's own unmodified capture. Read cold, the eye lands on the name, then on \"theme seeds\" with its thread, which reads as one move; the red line carries only the page's claim and says so, and the grey line gives \"typical\" to the maker. One small thing, needing no third verdict: the provenance's recorded hash for the capture script no longer matches, because of the comment edit alone. Not verified: that a card opened by its link can also repeat."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Preset Oracle — rich — one card, whole.png",
+          "origin": "made",
+          "by": "hand: Preset Oracle — the kept plate.png from the job one-card-whole, the instrument's own screen, not recaptured → Drawn SVG: the remade annotations over the kept plate; PNG through headless Chrome at 2x · bench job one-card-whole-remake, 2026-11-29, by the preset-oracle maker · copied from Enrichment/light-round-2026-11-2/pieces/Preset Oracle/provenance.json, which records no one as having seen it",
+          "title": "One card, whole",
+          "caption": "The page names a card's six parts and gives examples for four of them, taken from five cards. A reader never sees one card hold together. This is one card, HERACLITUS_FLUX.wav, as the oracle deals it. Its theme seeds its constraint, as the page says: \"You cannot step into the same oscillator twice\" becomes \"Modulate everything.\" The card is shown because the page already quotes its name and theme. That it is typical of the deck is the maker's reading of a seeded sample of 20 cards, in which every card's guidance follows its theme and two restate it more than they constrain it. A second reader, the challenger, read a different 20 and agreed.",
+          "near": "Each card has six parts:",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Preset Oracle/",
+            "job": "one-card-whole-remake",
+            "output": "one-card-whole-2.png",
+            "hash": "4f09ff5bb4f61c43",
+            "commit_at_run": "dcbe9d53"
+          }
+        },
+        {
+          "file": "Preset Oracle — rich — one card, whole — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Preset Oracle/lines.md; workshop-only paragraphs left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "Each card has six parts:",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-11-30"
+    }
+  ]
+}
