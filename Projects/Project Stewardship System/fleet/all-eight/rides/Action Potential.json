@@ -1,0 +1,5 @@
+{ "tempo": 100, "configure": ["couple", "spread", "level"], "silentOnOpen": true, "set": { "level": -8 },
+  "sections": [
+    { "name": "Action Potential 1 Coupling low: a crowd of neurons firing apart", "bars": 4, "couple": 0.1, "spread": 0.1 },
+    { "name": "Action Potential 2 Ride coupling up through the edge of the lock, halfway", "bars": 8, "couple": [0.1, 1.0], "spread": 0.1 },
+    { "name": "Action Potential 3 Spread their rates and hear the lock strain", "bars": 6, "couple": 0.8, "spread": [0.1, 0.5, 0.1] } ] }

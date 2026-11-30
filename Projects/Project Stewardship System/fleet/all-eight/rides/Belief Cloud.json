@@ -1,0 +1,5 @@
+{ "tempo": 100, "configure": ["doubt", "time_to_believe", "level"], "silentOnOpen": true, "set": { "level": -6 },
+  "sections": [
+    { "name": "Belief Cloud 1 Hold a note and wait: the cloud comes to believe it", "bars": 6, "doubt": 0.25, "time_to_believe": 1.6 },
+    { "name": "Belief Cloud 2 Doubt rises and the belief smears, then settles", "bars": 8, "doubt": [0.25, 4.0, 0.25], "time_to_believe": 1.6 },
+    { "name": "Belief Cloud 3 Change the note: hear it change its mind", "bars": 8, "doubt": 0.25, "time_to_believe": [0.3, 6.0] } ] }

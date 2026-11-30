@@ -1,0 +1,5 @@
+{ "tempo": 100, "configure": ["feed", "flow", "wet"], "silentOnOpen": true,
+  "sections": [
+    { "name": "Slime Mold Delay 1 The beat, the mold barely fed", "bars": 4, "feed": 0.05, "flow": 0.9 },
+    { "name": "Slime Mold Delay 2 Feed the mold: the echoes find their paths", "bars": 8, "feed": [0.05, 1.0], "flow": 0.9 },
+    { "name": "Slime Mold Delay 3 Speed the flow up and back", "bars": 8, "feed": 1.0, "flow": [0.3, 2.5, 0.3] } ] }

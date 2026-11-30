@@ -1,0 +1,5 @@
+{ "tempo": 100, "configure": ["gain", "wear"], "silentOnOpen": true, "set": { "bpm": 100 },
+  "sections": [
+    { "name": "Retrospective Delay 1 The beat alone, nothing summoned", "bars": 4, "gain": 0.0, "wear": 0.0 },
+    { "name": "Retrospective Delay 2 Summon: the beat's own past comes back", "bars": 8, "gain": [0.0, 1.0], "wear": 0.0 },
+    { "name": "Retrospective Delay 3 Wear it: the past comes back worn", "bars": 6, "gain": 0.8, "wear": [0.0, 1.0] } ] }

@@ -41,3 +41,8 @@ What running the stewards has taught the machinery that builds them. A run is on
 
 4. Nothing in the fleet records whether Loudon has played a plugin in a form a script can read; it lives in the wording of his grants, so the VST path reading keeps those verdicts by hand, by board id. *(offered by the steward, cycle 1)*
 - run · 2026-11-29 · cycle 1 · taught item 4
+
+## From cycle 2 — 2026-11-29
+
+5. A fleet Set can be made from the stewards' own Sets without touching their folders: the Shop's writer makes one track at a time, and a merge that renumbers every automation target and moves the clips makes them one Set. *(offered by the steward, cycle 2)*
+- run · 2026-11-29 · cycle 2 · taught item 5

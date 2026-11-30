@@ -1,0 +1,5 @@
+{ "tempo": 100, "configure": ["angle", "fire", "lifetime", "level"], "silentOnOpen": true, "set": { "level": -8 },
+  "sections": [
+    { "name": "Crystal Synthesizer 1 Strikes, the light along the axis", "bars": 4, "angle": 90, "fire": 40 },
+    { "name": "Crystal Synthesizer 2 Turn the axis: the light splits in two", "bars": 8, "angle": [90, 0, 90], "fire": 40 },
+    { "name": "Crystal Synthesizer 3 Fire: the colours flash out of each strike", "bars": 6, "angle": 45, "fire": [0, 400] } ] }

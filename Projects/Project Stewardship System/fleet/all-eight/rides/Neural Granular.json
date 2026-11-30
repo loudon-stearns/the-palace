@@ -1,0 +1,5 @@
+{ "tempo": 100, "configure": ["tight", "life", "spread", "level"], "silentOnOpen": true, "set": { "level": -8 },
+  "sections": [
+    { "name": "Neural Granular 1 Hold one note: a loose crowd of spikes", "bars": 4, "tight": 0.3, "life": 0.2 },
+    { "name": "Neural Granular 2 Tighten the crowd until it sings one note", "bars": 6, "tight": [0.3, 3.0], "life": 0.2 },
+    { "name": "Neural Granular 3 Give it life: the crowd wanders off the note and back", "bars": 6, "tight": 2.0, "life": [0.2, 0.75, 0.2] } ] }

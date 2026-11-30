@@ -15,39 +15,40 @@ forward_vector: "I am Project Stewardship System's scroll — the one page that 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T01:52:14.934Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T01:55:18.393Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 1 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-10-21 (39 days ago) · 2 made things since
-- **Waiting on you:** 1 open ask
-- **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — Eight plugins are ready for your hands. Shall I put all eight in one Live Set you open with one click? (`pss-steward-003`)
-- **Last commit touching this project:** 2026-11-11 `33ef88b8` — enrich(light round 2026-11): thirty more light pieces on thirty pages, challenged before commit: 7 kept, 22 remade, 1 kept with its retire verdict; six sounds in m4a, unheard; every section a proposal; on Loudon's "Commit all three" of 2026-11-11 — sketch · proposal
+- **Status:** active · **Stage:** growing · **Steward:** cycle 2 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-10-21 (39 days ago) · 3 made things since
+- **Waiting on you:** nothing
+- **Ready to advance:** 1 answer filed since the steward last ran — a cycle will consume it
+- **Last shipped:** 2026-11-30 (today) — All eight installed plugins are now in one Live Set: open it, press play, and each one plays its turn. (`pss-steward-005`)
+- **Last commit touching this project:** 2026-11-29 `eee56481` — steward(Project Stewardship System): cycle 1 — SPINNING UP. HOME: [Project Stewardship System](?deck=STATE&entry=Proje…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 1 · taught item 4
+- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 2 · taught item 5
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 4, from cycle 1 — 2026-11-29 — [[Project Stewardship System — tuning]]
+- **Latest lesson:** item 5, from cycle 2 — 2026-11-29 — [[Project Stewardship System — tuning]]
 
 ### Where this stands
 
-This page is your partner in making the palace's projects. Its stewards build between your sessions, and it reads the whole fleet and says what it sees. On 21 October you moved nine stewards whose work was waiting on Max onto the VST Template, so each would become a plugin you can play in Live. That move is done when you've played all nine. This cycle, the page's first with a steward of its own, read where each one stands. Eight plugins are built, installed and pass every check against their sketches. One, Shepard Tone, has been played: on 17 November you said it climbs forever and both breaks read. Torus Singer is built but not installed, as your order to make the web instruments first ask…
+This page is your partner in making the palace's projects. Its stewards build between your sessions, and it reads the whole fleet and says what it sees. On 21 October you moved nine stewards whose work was waiting on Max onto the VST Template, so each would become a plugin you can play in Live. That move is done when you've played all nine. Last cycle I read where they stand: eight are built, installed and passing their checks, and you've played one, Shepard Tone. I asked whether you'd like all eight in one Set and said I'd build it if you didn't answer. This cycle I built it: one Live Set, a track for each plugin, played one after another with a marker at each start. Nobody has opened it i…
 
 ### Open asks
 
-- `pss-steward-003` — directional_decision · posted 2026-11-30 · options: ONE-SET · PER-STEWARD · NO-SET
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
-_None._
+- `pss-steward-003` — GRANTED — option_id=ONE-SET; notes: "I love your push to help me quickly and easily give feedback on what is needed. What would be the additions you could add into the live set, or have added to the plugins that would make it even easier for me to give feedback back to the correct stewards? If you come up with more ways to respond easily, integrate." · answered 2026-11-30 — waiting for the next cycle
 
 ### Decided
 
-_Nothing decided on the board yet._
+- `pss-steward-003` — directional_decision → GRANTED — option_id=ONE-SET; notes: "I love your push to help me quickly and easily give feedback on what is needed. What would be the additions you could add into the live set, or have added to the plugins that would make it even easier for me to give feedback back to the correct stewards? If you come up with more ways to respond easily, integrate." (2026-11-30)
 
 ### Runs
 
+- 2026-11-29 — cycle 2 · taught item 5
 - 2026-11-29 — cycle 1 · taught item 4
 - 2026-11-07 — shared.md's output discipline says it is for a headless cycle and sends a live steward to the live closing; Loudon answered item 2 ("Yes, both") · paid item 2
 - 2026-10-25 — the urgent ask offers PLACE-NOW for the rite's step, and an old LAND-NOW answer reads as PLACE-NOW (`cycle-commit.js`, `ledger-review.js`); `settle-proposal.mjs` pays only with a commit in the settled checkout's history · taught item 3
@@ -89,6 +90,54 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="pss-steward-005" -->
+### 2026-11-30 — cycle 2 — All eight installed plugins are now in one Live Set: open it, press play, and each one plays its turn.
+> shipped · 8 tracks, checked clean, not yet opened in Live · steward leans you open it
+
+[All eight plugins.als](open:Projects/Project Stewardship System/fleet/all-eight/All eight plugins.als) opens in Live 12. Press play and it runs about 10½ minutes, 261 bars at 100 bpm. Each plugin turns itself on one beat into its own stretch and off at the end of it, so only one plays at a time. Nothing sounds when the Set opens. Every clip is named for what to listen for. There's a marker at each plugin's start, so you can jump straight to one.
+
+Shepard Tone's and Blood Compressor's tracks are lifted whole from the Sets their own stewards wrote, so they keep the rides those stewards designed. I wrote short rides for the other six (`fleet/all-eight/rides/`). Each holds or plays a few notes and moves the one or two knobs that are the instrument's headline. These rides are my guesses, not their stewards'. The two delays have nothing to process on their own, so each gets Blood Compressor's drum loop in front of it, put there by that steward's own `drums-into-plugin.mjs`.
+
+The Set is written by the Shop's Live Set writer, one plugin at a time. Then `make-set.py` merges the tracks into one Set. It gives every automation target a fresh id, since Live refuses a Set with a repeated id, and moves each track's clips and automation to its stretch. The writer's own check read it back: 1,856 ids, all unique; every plugin installed; the drum loop on disk; every device off until played; Arrangement view on open; nothing to look at.
+
+**Artifacts:**
+- [The Set: eight plugins in turn, a marker at each.](Projects/Project Stewardship System/fleet/all-eight/All eight plugins.als)
+- [Remakes the Set from the stewards' plugins and the rides.](Projects/Project Stewardship System/fleet/all-eight/make-set.py)
+- [My ride for Neural Granular.](Projects/Project Stewardship System/fleet/all-eight/rides/Neural Granular.json)
+- [My ride for Action Potential.](Projects/Project Stewardship System/fleet/all-eight/rides/Action Potential.json)
+- [My ride for Belief Cloud.](Projects/Project Stewardship System/fleet/all-eight/rides/Belief Cloud.json)
+- [My ride for Crystal Synthesizer.](Projects/Project Stewardship System/fleet/all-eight/rides/Crystal Synthesizer.json)
+- [My ride for Slime Mold Delay.](Projects/Project Stewardship System/fleet/all-eight/rides/Slime Mold Delay.json)
+- [My ride for Retrospective Delay.](Projects/Project Stewardship System/fleet/all-eight/rides/Retrospective Delay.json)
+- [Blood Compressor's drum loop, copied beside the Set for the two delays (stays on this Mac).](Projects/Project Stewardship System/fleet/all-eight/drum-loop.wav)
+
+_The running order_
+| bar | plugin | bars | ride from |
+| --- | --- | --- | --- |
+| 1 | Shepard Tone | 65 | its steward's play-through |
+| 68 | Neural Granular | 16 | mine: Tightness, then Life |
+| 86 | Action Potential | 18 | mine: Coupling through the lock, then Rate spread |
+| 106 | Belief Cloud | 22 | mine: Doubt, then the note changes under Time to believe |
+| 130 | Crystal Synthesizer | 18 | mine: struck notes, Axis angle, then Fire |
+| 150 | Blood Compressor | 68 | its steward's ear check |
+| 220 | Slime Mold Delay | 20 | mine, on the drum loop: Feed, then Flow speed |
+| 242 | Retrospective Delay | 18 | mine, on the drum loop: Summon, then Wear |
+
+_Changed in the workshop:_ README — Names the new all-eight folder, what it holds, and how to remake it.
+
+_Left rough:_ Nobody has opened the Set in Live, so whether Live 12 loads the merged file is untested. The six rides I wrote haven't been heard, by me or anyone. Crystal Synthesizer's installed copy is older than its newest build, so the Set plays the older one. A delay's tail is cut when its stretch ends.
+
+_Next moves named:_ When you've played the Set, I add your verdict for each plugin to the play sheet's list of what you've heard, by its board id. · Ask Crystal Synthesizer's steward to reinstall, so the Set plays its newest build. · Add Torus Singer as a ninth track once its steward installs it.
+<sub>`pss-steward-005` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-0f56a59abd" -->
+### 2026-11-29 — cycle 2
+
+taught item 5
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="pss-steward-003" -->
 ### 2026-11-30 — cycle 1 — Eight plugins are ready for your hands. Shall I put all eight in one Live Set you open with one click?
 > still working · 8 of 9 installed, 1 played · steward leans ONE-SET
