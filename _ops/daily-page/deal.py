@@ -50,6 +50,7 @@ Usage
   python3 _ops/daily-page/deal.py --closed "Entry" --landed <commit>   # after the landing: the board's close
   python3 _ops/daily-page/deal.py --closed "Entry" --let-go            # on Loudon's word: a morning let go by name
   python3 _ops/daily-page/deal.py --undone [--all]                     # the close's list of undone mornings
+  python3 _ops/daily-page/deal.py --mornings [--all]                   # every morning and where it stands: the navigator
 Options: --date YYYY-MM-DD (pretend it is another day), --state DIR, --root DIR, --board FILE,
 --sessions DIR.
 
@@ -78,6 +79,21 @@ and a reused folder's count may include an earlier morning's roughs. A morning's
 folder and branch come from its start on the board, else from its session's record; its session
 from the app's own records on this Mac (title "Daily Page · <Entry>", which the scheduled task
 sets), read and never written. Today's morning is not listed. The brief counts the list.
+
+The navigator (Loudon, 2026-11-30: "I need a 'daily pages navigator'"). The app shows a morning's
+session only under its scheduled task, and refuses to group, pin or mark a scheduled run in its
+sidebar (tried 2026-11-30). `--mornings` is the way round: every morning, today's too, newest
+first, each with where it stands and a link that opens its session. Open mornings are listed: a
+session not archived, or a branch or folder still holding work he has not let go. The rest are
+counted, and `--all` lists them. Done is `--undone`'s done, and a morning can be done and still
+open, sat with its session not yet archived. To `--undone`'s reading it adds what the app's record
+of a run knows: whether Loudon spoke in it (`scheduledRunContinued`, checked against four
+transcripts on 2026-11-30; a turn count cannot say it, since a background task's return is a turn
+as well), whether its prep finished a turn at all (the two runs that had not, on 2026-11-30, were
+both cut short on an error), and the run's own closing words, which are its claim and no more.
+Runs the dealer cannot match to a deal are listed too: a second run of one morning, and a run that
+never took a page's name, which most often means its prep never reached the deal. It reads and
+never writes, and it changes nothing about who `--undone` lists.
 
 The board is advisory: a deal never fails because the board cannot be reached, and the brief says
 what was not posted. Every git read of another folder runs with GIT_OPTIONAL_LOCKS=0, so it takes
@@ -419,6 +435,7 @@ BOARD_SESSION = "the-daily-page"    # one slug for every morning
 SESSION_KIND = "daily_page"
 TITLE = "Daily Page · "             # the scheduled task names each morning's session so (scheduled-task/SKILL.md)
 LIST_CAP = 10                       # the list at the close shows the newest ten and counts the rest
+TASK_ID = "daily-page"              # the scheduled task's id in the app; every run's record carries it
 APP_SESSIONS = Path.home() / "Library" / "Application Support" / "Claude" / "claude-code-sessions"
 
 
@@ -601,6 +618,123 @@ def undone_lines(rows: list, every: bool) -> list:
     return out
 
 
+def task_runs(sessions_dir: Path) -> list:
+    """Every session the morning's task started, and any session named for a morning by hand, from the
+    app's own records, read and never written: the untitled runs too, whose prep never reached the
+    deal. `spoke` is the app's flag that a person carried a scheduled run on; for a session started by
+    hand, any finished turn. `last` and `needs` are the run's own closing words."""
+    out = []
+    for f in sessions_dir.glob("*/*/local_*.json"):
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        t = r.get("title") or ""
+        task = r.get("scheduledTaskId") == TASK_ID
+        if not r.get("sessionId") or not (task or t.startswith(TITLE)):
+            continue
+        word = r.get("postTurnSummary") if isinstance(r.get("postTurnSummary"), dict) else {}
+        turns = r.get("completedTurns") or 0
+        out.append({"id": r["sessionId"], "title": t,
+                    "created": datetime.datetime.fromtimestamp((r.get("createdAt") or 0) / 1000).date().isoformat(),
+                    "archived": bool(r.get("isArchived")), "turns": turns,
+                    "spoke": bool(r.get("scheduledRunContinued")) if task else turns > 0,
+                    "last": word.get("status_detail") or None, "needs": word.get("needs_action") or None})
+    return out
+
+
+def greeted(run, todays: bool) -> str:
+    """Where a morning with no verdict and no held work stands, by its run's record."""
+    if run is None:
+        return "dealt, no session found"
+    if run["spoke"]:
+        return "in the sit" if todays else "talked, no verdict"
+    if not run["turns"]:
+        return "prep not finished yet" if todays else "prep did not finish"
+    return "prepared, waiting for you" if todays else "prepared, never opened"
+
+
+def mornings(trunk: Path, s: dict, today: str, board, board_file, sessions_dir: Path) -> list:
+    """Every morning and where it stands, newest first: the navigator (see the header). `open` is a
+    session not archived, or a branch or folder still holding work he has not let go; `done` is
+    `--undone`'s done, so a morning let go by name is done whatever it left, and says what it left."""
+    starts, closes = marks(board, board_file)
+    records = session_records(sessions_dir)
+    runs = {r["id"]: r for r in task_runs(sessions_dir)}
+    unmerged = unmerged_branches(trunk)
+    out, claimed = [], set()
+    for d, entry in sorted({(v["date"], v["entry"]) for v in s["visits"] if v.get("event") == "dealt"}):
+        if d > today:
+            continue
+        after = [o for d2, o in answers(closes, entry) if d2 >= d]
+        sits = sorted((v for v in s["visits"] if v.get("event") == "sat" and v["entry"] == entry
+                       and v.get("date", "") >= d), key=lambda v: v["date"])
+        sess, h = morning_where(trunk, s, d, entry, starts, records, unmerged)
+        run = runs.get(sess["id"]) if sess else None
+        if sess:
+            claimed.add(sess["id"])
+        work, closed, sit = h["commits"] or h["unsaved"], "closed" in after, (sits[-1] if sits else {})
+        archived = bool(sess and sess["archived"])
+        if "let go" in after:               # first, as in undone(): his word ends a morning whatever it left
+            standing, done = "let go" + (f", leaving {where_held(h)}" if work else ""), True
+        elif work:
+            standing, done = ("closed, then more work" if closed else "close stopped" if sits
+                              else "sat, close owed") + ": " + where_held(h), False
+        elif sits or closed:
+            standing, done = ("sat: " + sit.get("verdict", "") + (f" into {sit['into']}" if sit.get("into") else "")
+                              if sits else "closed"), True
+        elif archived:
+            standing, done = f"let go by archiving ({greeted(run, False)})", True
+        else:
+            standing, done = greeted(run, d == today), False
+        out.append({"date": d, "entry": entry, "standing": standing, "done": done,
+                    "open": bool((work and not done) or (sess and not archived)), "made": sit.get("made"),
+                    "session": sess["id"] if sess else None, "archived": archived, "roughs": h["roughs"],
+                    "last": (run or {}).get("last"), "needs": (run or {}).get("needs")})
+    lost = {r["date"] for r in out if not r["session"]}     # deals whose session was not found
+    for r in runs.values():                 # runs no deal claims: a second run of a morning, or no deal at all
+        if r["id"] in claimed:
+            continue
+        named = r["title"].startswith(TITLE)
+        # A run that kept the task's own title: its prep stopped before the deal, unless that day has a
+        # deal with no session, where the rename is what failed (the shim lets a declined rename pass).
+        unnamed = ("never named for its page; this day's deal has no session" if r["created"] in lost
+                   else "prep never reached the deal")
+        out.append({"date": r["created"], "entry": r["title"][len(TITLE):] if named else r["title"],
+                    "standing": "another run: " + greeted(r, r["created"] == today) if named else unnamed,
+                    "done": False, "open": not r["archived"], "made": None, "session": r["id"],
+                    "archived": r["archived"], "roughs": 0, "last": r["last"], "needs": r["needs"]})
+    return sorted(out, key=lambda r: r["date"], reverse=True)
+
+
+def short_day(d: str, today: str) -> str:
+    x = datetime.date.fromisoformat(d)
+    return f"{x:%b} {x.day}" + ("" if d[:4] == today[:4] else f", {x.year}")
+
+
+def mornings_lines(rows: list, every: bool, today: str) -> list:
+    """The navigator, one line a morning, the page's name a link that opens its session."""
+    def line(r):
+        name = f"[{r['entry']}](#{r['session']})" if r["session"] else r["entry"]
+        bits = [r["standing"]]
+        if r.get("made"):
+            bits.append("made: " + (r["made"] if len(r["made"]) <= 90 else r["made"][:89] + "…"))
+        if r.get("roughs"):
+            bits.append(f"{r['roughs']} rough file(s) in its folder")
+        if r["open"] and not r["done"] and (r.get("needs") or r.get("last")):
+            bits.append("it asks: " + r["needs"] if r.get("needs") else "its last word: " + r["last"])
+        return f"- {short_day(r['date'], today)} · {name} — " + " · ".join(bits)
+    opened, away = [r for r in rows if r["open"]], [r for r in rows if not r["open"]]
+    out = ([f"Daily Page mornings still open: {len(opened)}, newest first."] + [line(r) for r in opened]
+           if opened else ["No Daily Page morning is open."])
+    if away and every:
+        out += ["", f"Put away: {len(away)}, newest first."] + [line(r) for r in away]
+    elif away:
+        sat = len([r for r in away if r["standing"].startswith("sat: ")])
+        out += ["", f"Put away: {len(away)}, {sat} of them sat with a verdict. `deal.py --mornings --all` lists them."]
+    return out
+
+
 def board_post(board, board_file, typ: str, payload: dict, suffix: str, re_id=None) -> dict:
     """Post one mark through the validator; never raises (the board is advisory)."""
     try:
@@ -727,7 +861,10 @@ def main():
     ap.add_argument("--board", type=Path, help="a board file to use instead of the persistent board (tests)")
     ap.add_argument("--undone", action="store_true",
                     help="the list of undone mornings, with a link to each one's session (the close's last step)")
-    ap.add_argument("--all", action="store_true", help=f"with --undone: every line, not the newest {LIST_CAP}")
+    ap.add_argument("--mornings", action="store_true",
+                    help="the navigator: every morning and where it stands, a link to each one's session")
+    ap.add_argument("--all", action="store_true",
+                    help=f"with --undone: every line, not the newest {LIST_CAP}; with --mornings: the put-away ones too")
     ap.add_argument("--sessions", type=Path, help="a folder of app session records to read instead (tests)")
     a = ap.parse_args()
 
@@ -736,7 +873,7 @@ def main():
     root = (a.root or trunk).resolve()
     state = a.state or (trunk / HERE.relative_to(here_root))
     today = a.date or datetime.date.today().isoformat()
-    read_only = a.peek or a.status or a.undone
+    read_only = a.peek or a.status or a.undone or a.mornings
 
     if a.state is None:
         branch = current_branch(trunk)
@@ -768,17 +905,23 @@ def main():
               else "\n".join(undone_lines(rows, a.all)))
         return
 
+    if a.mornings:
+        rows = mornings(trunk, s, today, board_bridge() if use_board else None, board_file, sessions_dir)
+        print(json.dumps(rows, indent=2, ensure_ascii=False) if a.json
+              else "\n".join(mornings_lines(rows, a.all, today)))
+        return
+
     if a.closed:
         board = board_bridge()
         starts, closes = marks(board, board_file)
         done = [d for d, _o in answers(closes, a.closed)]
-        mornings = sorted(v["date"] for v in s["visits"] if v.get("event") == "dealt"
+        deals = sorted(v["date"] for v in s["visits"] if v.get("event") == "dealt"
                           and v["entry"] == a.closed and v.get("date", "") <= today
                           and not any(d >= v["date"] for d in done))
-        if not mornings:
+        if not deals:
             print(f"deal.py: no open morning for {a.closed!r}: nothing posted.")
             return
-        d = mornings[-1]
+        d = deals[-1]
         if a.landed and git_read(trunk, "merge-base", "--is-ancestor", a.landed, "main") is None:
             sys.exit(f"deal.py: {a.landed} is not a commit on main, and closed means on main. "
                      "Nothing was posted.")
