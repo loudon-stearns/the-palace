@@ -16,7 +16,7 @@ turns up in pages nobody tagged is a pattern the palace actually keeps.
 So each room also records how concentrated its finds are in one origin room.
 Read-only on canon; writes rooms.json beside itself.
 
-  python3 "Projects/Swarm Weave/deep-structure/rooms.py" [--probes 6] [--seed 20261130]
+  python3 "Projects/Swarm Weave/deep-structure/rooms.py" [--probes 6] [--seed 20261130] [--out rooms.json]
 """
 import argparse, collections, glob, json, os, random, re
 
@@ -27,6 +27,7 @@ PROBE_TYPES = {'concept', 'project', 'practice', 'specialist', 'person', 'source
 ap = argparse.ArgumentParser()
 ap.add_argument('--probes', type=int, default=6)
 ap.add_argument('--seed', type=int, default=20261130)
+ap.add_argument('--out', default=os.path.join(HERE, 'rooms.json'))
 args = ap.parse_args()
 
 idx = json.load(open(os.path.join(HERE, 'deep-structure-index.json')))
@@ -82,7 +83,7 @@ for f in idx['families']:
         'one_room': top[0]})
 
 json.dump({'map': idx['map'], 'seed': args.seed, 'rooms': rooms},
-          open(os.path.join(HERE, 'rooms.json'), 'w'), indent=1, ensure_ascii=False)
+          open(args.out, 'w'), indent=1, ensure_ascii=False)
 for r in rooms:
     print(f"{r['family']:38} pages {len(r['pages']):2}  pairs {len(r['pairs']):2}  "
           f"probes {len(r['probes'])}  from one room {r['one_room_share']:.0%} ({r['one_room']})")

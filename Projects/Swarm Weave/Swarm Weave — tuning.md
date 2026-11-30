@@ -40,3 +40,8 @@ What Swarm Weave's steward cycles taught the page, and the changes to the house 
 
 4. A Deep-Structure family fails when its name is broad enough to be the palace's own method, not when its finds came from one room; so the test of a family is whether a worker inside it can split it, and a split that two rooms draw out independently is a key. *(offered by the steward, cycle 2)*
 - run · 2026-11-29 · cycle 2 · taught item 4
+
+## From cycle 3 — 2026-11-29
+
+5. Two rooms agreeing on a narrower shape is not enough to make it a key, because both can be rediscovering a page the palace already has (Dissolutions); check a candidate key against the existing hub and dissolution pages before calling it new. *(offered by the steward, cycle 3)*
+- run · 2026-11-29 · cycle 3 · taught item 5

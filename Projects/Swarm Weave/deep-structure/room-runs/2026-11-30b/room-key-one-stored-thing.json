@@ -1,0 +1,108 @@
+{
+ "family": "key: one-stored-thing-several-readers",
+ "gloss": "One stored thing — a curve, a buffer, a field, a self — has several true readings at once, and the reader (the context, the floor of description, the sense) picks which one appears. Not the same as a thing changing over time.",
+ "finds": [
+  {
+   "pattern": "context picks the reading",
+   "entries": [
+    "Exponential Decay Curvature",
+    "Douglas Hofstadter",
+    "The Multilinear Self",
+    "Three.js"
+   ],
+   "structure": "room one-thing-many-true-readings, 2026-11-30"
+  },
+  {
+   "pattern": "one object, two readings",
+   "entries": [
+    "Exponential Decay Curvature",
+    "Rank-N Lattice Analysis",
+    "Three.js",
+    "Striatum"
+   ],
+   "structure": "room structural-identity-is-the-finding, 2026-11-30"
+  }
+ ],
+ "pages": {
+  "Exponential Decay Curvature": "Exponential Decay Curvature.md",
+  "Douglas Hofstadter": "People/Douglas Hofstadter.md",
+  "The Multilinear Self": "The Multilinear Self.md",
+  "Three.js": "Shop/Three.js.md",
+  "Rank-N Lattice Analysis": "Rank-N Lattice Analysis.md",
+  "Striatum": "Striatum.md"
+ },
+ "reference": {
+  "Dissolutions": "Dissolutions.md"
+ },
+ "pairs": [
+  [
+   "Exponential Decay Curvature",
+   "Douglas Hofstadter"
+  ],
+  [
+   "Exponential Decay Curvature",
+   "The Multilinear Self"
+  ],
+  [
+   "Exponential Decay Curvature",
+   "Three.js"
+  ],
+  [
+   "Exponential Decay Curvature",
+   "Rank-N Lattice Analysis"
+  ],
+  [
+   "Exponential Decay Curvature",
+   "Striatum"
+  ],
+  [
+   "Douglas Hofstadter",
+   "The Multilinear Self"
+  ],
+  [
+   "Douglas Hofstadter",
+   "Three.js"
+  ],
+  [
+   "Douglas Hofstadter",
+   "Rank-N Lattice Analysis"
+  ],
+  [
+   "Douglas Hofstadter",
+   "Striatum"
+  ],
+  [
+   "The Multilinear Self",
+   "Three.js"
+  ],
+  [
+   "The Multilinear Self",
+   "Rank-N Lattice Analysis"
+  ],
+  [
+   "The Multilinear Self",
+   "Striatum"
+  ],
+  [
+   "Three.js",
+   "Rank-N Lattice Analysis"
+  ],
+  [
+   "Three.js",
+   "Striatum"
+  ],
+  [
+   "Rank-N Lattice Analysis",
+   "Striatum"
+  ]
+ ],
+ "probes": {
+  "Revival Ceremony": "_ops/Revival Ceremony.md",
+  "Harmonicity and Inharmonicity": "Harmonicity and Inharmonicity.md",
+  "Brian Eno": "People/Brian Eno.md",
+  "Mermaid": "Shop/Mermaid.md",
+  "ControlNet as Topology": "ControlNet as Topology.md",
+  "Ableton Session Writer": "Shop/Ableton Session Writer.md"
+ },
+ "note": "A replication room. The key was drawn out independently by two rooms on 2026-11-30; this room tests it with a fresh draw of probes no earlier worker saw, and with the pages the key claims."
+}

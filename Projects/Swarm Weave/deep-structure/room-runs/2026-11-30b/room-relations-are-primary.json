@@ -1,0 +1,133 @@
+{
+ "family": "relations-are-primary",
+ "gloss": "The parts mean nothing alone; the behaviour lives in the coupling.",
+ "continues_july": null,
+ "finds": [
+  {
+   "pattern": "The palace's own 'relations are primary' claim (Spinoza, the 2014 semantic-web paper) recurring independently in DSP architecture and Aboriginal cosmology.",
+   "entries": [
+    "Projects/Neural Granular Synthesis.md",
+    "Songlines.md"
+   ],
+   "structure": "Neither entry locates meaning/timbre/place in any single constituent unit — both claim it is constituted relationally, only legible as an aggregate pattern or a traversal, never at a point."
+  },
+  {
+   "pattern": "elementary units are meaningless alone; meaning is constituted only at the level of the whole/relation",
+   "entries": [
+    "Martin Buber",
+    "Neural Granular Synthesis"
+   ],
+   "structure": "Both independently locate meaning at the level of relation/population, never in the isolated unit."
+  },
+  {
+   "pattern": "integration, not addition, is the non-arbitrary measure of good design — named twice, in engineering and in philosophy",
+   "entries": [
+    "Buckminster Fuller",
+    "Simondon"
+   ],
+   "structure": "Fuller's synergy (whole-system behavior no single part predicts — the dome holds loads no single strut could, because the behavior lives in the coupling) is structurally identical to Simondon's concretization (a design becomes more itself as separate functions converge into one resonant whole). Same claim about what makes a design genuinely good, arrived at independently from engineering and from philosophy of technology."
+  },
+  {
+   "pattern": "relations-are-primary, in struts and in resonant modes",
+   "entries": [
+    "Buckminster Fuller",
+    "Projects/Portamento and Physical Pitch Modeling"
+   ],
+   "structure": "Portamento's coupled-mode string physics and Fuller's synergetics both locate the real behavior in the coupling, not the parts — confirmed by both already independently linking to Kuramoto Coupling."
+  },
+  {
+   "pattern": "relations-are-primary, said once in load-bearing struts and once in resonant modes",
+   "entries": [
+    "People/Buckminster Fuller.md — \"synergy (whole-system behavior unpredicted by the parts — the dome holds loads no single strut could, because the behavior lives in the coupling, not the components)\"",
+    "Projects/Portamento and Physical Pitch Modeling.md — \"the modes do not settle independently; they are coupled via the acoustic boundary... the system is a coupled oscillator network.\""
+   ],
+   "structure": "Both locate the real behavior in the coupling between parts, not in any part alone — architecture's synergetics and DSP's multi-modal portamento independently landing on the same claim."
+  },
+  {
+   "pattern": "Same coupling mathematics recognized in two unrelated physical substrates.",
+   "entries": [
+    "Projects/Portamento and Physical Pitch Modeling",
+    "Striatum"
+   ],
+   "structure": "Both entries independently reach for phase-locking / coupled-oscillator vocabulary (and both cite Kuramoto Coupling) to explain their own domain — vibrating-mode coupling in strings/voice on one side, basal-ganglia beat-timing on the other."
+  },
+  {
+   "pattern": "emergent whole-behavior from weak coupling of parts, named independently in two vocabularies",
+   "entries": [
+    "People/Buckminster Fuller.md",
+    "Projects/Portamento and Physical Pitch Modeling.md"
+   ],
+   "structure": "Fuller's synergetics and Portamento's coupled-mode section both locate the system's behavior in the coupling, not any single part — and Fuller already mirrors Kuramoto Coupling under this exact label."
+  }
+ ],
+ "pages": {
+  "Neural Granular Synthesis": "Projects/Neural Granular Synthesis.md",
+  "Songlines": "Songlines.md",
+  "Martin Buber": "People/Martin Buber.md",
+  "Buckminster Fuller": "People/Buckminster Fuller.md",
+  "Simondon": "Simondon.md",
+  "Portamento and Physical Pitch Modeling": "Projects/Portamento and Physical Pitch Modeling.md",
+  "Striatum": "Striatum.md"
+ },
+ "pairs": [
+  [
+   "Buckminster Fuller",
+   "Neural Granular Synthesis"
+  ],
+  [
+   "Buckminster Fuller",
+   "Songlines"
+  ],
+  [
+   "Buckminster Fuller",
+   "Striatum"
+  ],
+  [
+   "Martin Buber",
+   "Portamento and Physical Pitch Modeling"
+  ],
+  [
+   "Martin Buber",
+   "Simondon"
+  ],
+  [
+   "Martin Buber",
+   "Songlines"
+  ],
+  [
+   "Martin Buber",
+   "Striatum"
+  ],
+  [
+   "Neural Granular Synthesis",
+   "Simondon"
+  ],
+  [
+   "Neural Granular Synthesis",
+   "Striatum"
+  ],
+  [
+   "Portamento and Physical Pitch Modeling",
+   "Simondon"
+  ],
+  [
+   "Portamento and Physical Pitch Modeling",
+   "Songlines"
+  ]
+ ],
+ "probes": {
+  "Flocking": "Flocking.md",
+  "Tract Mirror": "Projects/Tract Mirror.md",
+  "Brian Eno": "People/Brian Eno.md",
+  "Mermaid": "Shop/Mermaid.md",
+  "Resonant Link Labels": "Palace development/Resonant Link Labels.md",
+  "VST Template": "Projects/VST Template.md"
+ },
+ "origin_rooms": {
+  "B9": 2,
+  "C4.1": 1,
+  "B1": 4
+ },
+ "one_room_share": 0.57,
+ "one_room": "B1"
+}

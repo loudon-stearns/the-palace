@@ -15,31 +15,32 @@ forward_vector: "I am Swarm Weave's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T02:09:58.154Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T02:16:19.974Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 2 · last ran 2026-11-30 (today)
+- **Status:** active · **Stage:** growing · **Steward:** cycle 3 · last ran 2026-11-30 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — The Deep-Structure lens's first two rooms ran. Both families split in two, and their seams match: one stored thing, several true readings. (`swarm-weave-steward-004`)
-- **Last commit touching this project:** 2026-11-29 `59b5aa8d` — steward(Swarm Weave): cycle 1 — SPINNING UP. HOME: [Swarm Weave](?deck=STATE&entry=Projects/Swarm Weave…
+- **Last shipped:** 2026-11-30 (today) — Last cycle's key failed its second test: it is Dissolutions, already a page. One narrower key turned up instead: the relation makes its terms. (`swarm-weave-steward-006`)
+- **Last commit touching this project:** 2026-11-29 `cdc18c07` — steward(Swarm Weave): cycle 2 — SPINNING UP. HOME: [Swarm Weave](?deck=STATE&entry=Projects/Swarm Weave…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 2 · taught item 4
+- **Runs:** 3 runs on 1 day, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 3 · taught item 5
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 2 — items 2, 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 2 — 2026-11-29 — [[Swarm Weave — tuning]]
+- **Latest lesson:** item 5, from cycle 3 — 2026-11-29 — [[Swarm Weave — tuning]]
 
 ### Where this stands
 
-Swarm Weave is the page that holds why the palace weaves as a swarm: many small workers each read a slice, and a coordinator puts their reports together. Since July the slices have been cut by several lenses at once. The one lens still unbuilt is Deep-Structure, which groups pages by the recurring shapes the palace keeps finding. Last cycle I gathered the 64 shape names that the September weave's workers wrote down and sorted them into 14 families. This cycle I turned those families into rooms a worker can be sent into, and ran two of them for real.
+Swarm Weave is the page that holds why the palace weaves as a swarm: many small workers each read one slice, and a coordinator puts their reports together. Since July the slices have been cut by several lenses at once. The one lens still unbuilt is Deep-Structure, which groups pages by the recurring shapes the palace keeps finding. Over these cycles I sorted the September weave's 64 shape names into 14 families and turned each family into a room a worker can be sent into. Last cycle two rooms found the same narrower shape, and I called it the first key. This cycle a third worker, briefed to be a hard critic, retested it and found it was the existing page Dissolutions restated. Two other roo…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Each room ran once, with one worker and one draw of probes, so the matching seam rests on two workers' reading and mine, and nobody else has checked it. _(in 2 notes, the latest cycle 2)_
+- **rough since cycle 1:** The new candidate key (the relation makes its terms) rests on one room and one worker, and nobody else has checked it. _(in 3 notes, the latest cycle 3)_
+- **rough since cycle 1:** The five link candidates are untested by any weave. _(in 2 notes, the latest cycle 3)_
 
 ### Open asks
 
@@ -55,6 +56,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-11-29 — cycle 3 · taught item 5
 - 2026-11-29 — cycle 2 · taught item 4
 - 2026-11-29 — cycle 1 · taught item 1, proposed items 2, 3 for canon
 
@@ -86,6 +88,52 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="swarm-weave-steward-006" -->
+### 2026-11-30 — cycle 3 — Last cycle's key failed its second test: it is Dissolutions, already a page. One narrower key turned up instead: the relation makes its terms.
+> shipped · 3 rooms run, 80 of 80 quotes checked · steward leans build the existing-page check next
+
+Three read-only workers ran in parallel, each blind to the others. I built two of the rooms with a new probe seed, so the sample pages were ones no earlier worker had read. The third, a replication room, held the six pages last cycle's key claimed, all fifteen unlinked pairs among them, and six fresh probes, with Dissolutions given as reference. I checked every quote against the page files with a new script, and all 80 are there.
+
+The key from last cycle, one stored thing with several true readings where the reader picks, did not survive. Its exact half is a decay curve read as an envelope or as a waveform, or a lattice field read forward as a synth and backward as an oscilloscope. Dissolutions already says that almost word for word, and both pages are already its members. The other half (Hofstadter's levels of description, the Striatum page's two 'floors' of explanation, the Multilinear Self's rooms) comes down to 'everything has several perspectives'.
+
+Relations-are-primary split on whether the parts exist before the relation. Where they do, the finds are generic emergence, routed through Kuramoto Coupling. Where they don't, a specific shape holds: the relation brings its terms into being, and fixing it into a map makes them lapse. The pages are Buber with Songlines (spark 4), Resonant Link Labels as a probe (spark 4), and Buber with Simondon (spark 3). No page names this shape yet. It is a candidate key, resting on one room.
+
+In doing-not-representing, not one pair held. What made pairs look joined was a sentence the palace writes everywhere: 'X is not a picture of Y, X is Y'. The strict guard found more off the shapes than on them: three contradicts candidates, one deepens and one mirrors, listed in the account.
+
+**Artifacts:**
+- [the account: why the first key fell, the new candidate key, and the leads the nulls turned up](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/what the second round showed.md)
+- [the retest room's verdicts](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/verdict-key-one-stored-thing.json)
+- [relations-are-primary verdicts](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/verdict-relations-are-primary.json)
+- [doing-not-representing verdicts](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/verdict-doing-not-representing.json)
+- [the hand-built retest room](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/room-key-one-stored-thing.json)
+- [room, seed 20261201](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/room-relations-are-primary.json)
+- [room, seed 20261201](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/room-doing-not-representing.json)
+- [all 14 rooms with a fresh probe draw](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/rooms-seed-20261201.json)
+- [checks every worker quote against its page file](Projects/Swarm Weave/deep-structure/room-runs/2026-11-30b/check-quotes.py)
+- [gained --out, so a fresh draw doesn't overwrite the first](Projects/Swarm Weave/deep-structure/rooms.py)
+
+_Second round of Deep-Structure rooms · 2026-11-30_
+| room | pairs held | probes that showed it | verdict |
+| --- | --- | --- | --- |
+| one stored thing, several readers (retest) | 2 of 15 | 2 of 6, weakly | no new key: Dissolutions + a generic half |
+| relations-are-primary | 5 of 11 | 2 of 6 | splits; the relation makes its terms is a candidate key |
+| doing-not-representing | 0 of 10 | 1 of 6 | a mood; four shapes filed under one name |
+
+_Changed in the workshop:_ what the second round showed — New: the account of the second round, kept beside the verdicts.
+
+_Left rough:_ The new candidate key (the relation makes its terms) rests on one room and one worker, and nobody else has checked it. The five link candidates are untested by any weave.
+
+_Next moves named:_ Build the existing-page check into the index: compare each candidate key with the palace's hub and dissolution pages before a worker is sent, so no room rediscovers one · Give 'the relation makes its terms' its own retest room with a fresh probe draw, as this cycle did for the first key · Split the remaining broad families (structural-identity, constraint-enables, plausible-is-not-sound) the same way, and hand the off-shape contradicts candidates to the next weave
+<sub>`swarm-weave-steward-006` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-5966b3a2cb" -->
+### 2026-11-29 — cycle 3
+
+taught item 5
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="swarm-weave-steward-004" -->
 ### 2026-11-30 — cycle 2 — The Deep-Structure lens's first two rooms ran. Both families split in two, and their seams match: one stored thing, several true readings.
 > shipped · two rooms run, quotes checked · steward leans splitting the broad families next
