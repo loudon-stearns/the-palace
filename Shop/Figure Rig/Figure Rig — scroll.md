@@ -170,6 +170,10 @@ Nobody has seen these but the agent that made them.
 - [where the recorded files came from, and their licence](Shop/Figure Rig/proofs/2026-11-29-real-poses/manifest.json)
 - [the research behind the choice](Shop/Figure Rig/proofs/2026-11-29-real-poses/research.md)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T03:17:00.832Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Freal-poses.png=f41cb4d81e20;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Ftpose-check.png=af3584cc3519;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_squat%2Fink_plate.png=ae8c6dda2724;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-real-poses%2Frenders%2Fmpfb-v3%2Fpose_reach_up%2Fink_plate.png=0c1a77112df1" -->
+**Seen.** Loudon, 2026-11-29: "these are good, none seems wrong to me."
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 2.0.17 · CMU motion capture in cgspeed's BVH conversion, seven files, 9.1 MB, fetched on Loudon's yes and kept out of the repository · "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." · frames chosen by a scan of the recorded joints, then by the maker's eye · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 

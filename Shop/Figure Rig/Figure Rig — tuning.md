@@ -80,3 +80,4 @@ What each job taught the Figure Rig page. Opened on 2026-11-14 with the first ru
 - run · 2026-11-29 · D2 redraw of the squat and the sit from the new plates, probe · taught item 13 · unseen
 
 - seen by Loudon · 2026-11-29 · `test-2026-11-29-redraw-from-new-plates` · "it is good. in the future we need to be more specific with basic human details: age, sex, build, race, etc..." · owed a review
+- seen by Loudon · 2026-11-29 · `test-2026-11-29-real-poses` · "these are good, none seems wrong to me." · owed a review
