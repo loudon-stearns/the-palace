@@ -220,6 +220,12 @@ Nobody has seen these but the agent that made them.
 - [the run, with each setting](Shop/Figure Rig/proofs/2026-11-29-reach-arm/run.sh)
 - [the script](Shop/Figure Rig/proofs/2026-11-29-reach-arm/pose_rig_mpfb_v3.py)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T03:17:44.886Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-reach-arm%2Farm-variants-close.png=aa39d9c641d3;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-reach-arm%2Farm-variants.png=71ac36b309a5" -->
+**Seen.** Loudon, 2026-11-29, marks only
+- flag · `arm-variants-close.png`
+- flag · `arm-variants.png`
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2, depth fitted · bone names and rest directions read from the rig by `bones.py` · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 
