@@ -173,3 +173,8 @@ A fold across twelve pages from a draft deposit in [[The Shop]]'s bundle. Loudon
 A mint from the Daily Page's sit on [[Dispersion Table]]: [[Tuning the Partials]], the craft of moving an object's partials to a standard. Two cold reads by readers that did not write the page; Loudon read both files whole before "Read it, land it". The first read's own timpani fix was wrong, and the second read caught it and reverted it. A cold reader's fix is itself a rewrite and needs the re-read. Item 33 held again, now for a mint without figures; no spec change.
 - run · 2026-11-25 · v2.9 · D-2026-11-19-TUNEPARTIALS · bears on item 33
 - run · 2026-11-25 · v2.9 · D-2026-11-25-ZEN · nothing new
+
+## From the compressor fold — 2026-11-30
+
+A fold that rewrote [[Compressor Design]] whole, from one Gen~ compressor to ten fundamentals in the order they are taught, on Loudon's own request for the revision. The ceremony was entered at step 6. No map in the card's form was shown: the working session showed him the proposed entry whole, with a list of what it changed, and relayed his "Yes, write it". The Concierge gathered the ground before the draft and placed the words, so it could not be their cold reader, and the commit says unverified for that reason. Three claims and one derivation were checked against primary sources before placing; two sentences and one link moved from what he was shown, and each is named in the commit body for him to read.
+- run · 2026-11-30 · v2.9 · D-2026-11-30-COMPRESSOR · nothing new
