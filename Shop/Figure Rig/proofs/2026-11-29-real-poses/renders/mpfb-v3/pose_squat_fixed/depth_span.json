@@ -1,0 +1,7 @@
+{
+ "near_m": 2.348,
+ "far_m": 3.3245,
+ "depth_range": "fixed",
+ "fixed_grey_near": 0.9006,
+ "fixed_grey_far": 0.6216
+}

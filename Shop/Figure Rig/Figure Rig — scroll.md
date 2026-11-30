@@ -49,6 +49,28 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-squat-redraw" -->
+### 2026-11-29 — A recorded squat, redrawn
+
+The first drawing made from a recorded pose, and the test the depth work was waiting for: a pose where limbs cross. The squat from the motion capture, through BLUELINE's redraw recipe, once on the old fixed depth plate and once on the fitted one. Same ink, same stick figure, same seed.
+
+What a look shows: the generator kept the squat both times, one knee up, one leg folded under, a hand on the floor. It reads as a person crouching, which no typed-in pose did. Between the two depths the pose is the same; the drawing differs. On the old plate, where this figure happens to sit nearly as bright as the floor, the line is bold and the ink spatters. On the fitted plate the generator drew more inside the body, a face, and two hard lines across the ground where the plate's floor begins. To the agent that made them the old plate's drawing is the stronger one. So the fitted depth is plainly better to look at as a plate, and has now twice failed to give a better drawing.
+
+About two and a half minutes a frame (174 and 156 s).
+
+**The question:** does the redrawn squat read as a person, and which of the two drawings would you keep?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [the squat: plates and both redraws](Shop/Figure Rig/proofs/2026-11-29-real-poses/squat-redraw.png)
+- [redraw on the old depth, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_squat/redraw_D2_depth_fixed.png)
+- [redraw on the fitted depth, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_squat/redraw_D2_depth_fit.png)
+- [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/redraw.sh)
+
+<sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, SDXL base with the canny, depth and openpose ControlNets, seed 4242, 26 steps · one seed, one pose: a look, not a measure · CMU clip 69_70, frame 362 · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-real-poses" -->
 ### 2026-11-29 — Poses from recorded human movement
 
