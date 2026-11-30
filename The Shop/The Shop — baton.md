@@ -288,7 +288,7 @@ Meant to be complete. Strike a line when it lands, with the commit.
 
 **B. Waiting on a word from Loudon**
 4. The redraw's look, new tonight: the generator drew the figures unclothed, put a female chest on a male-dialled body, and moved from spare ink toward a fuller figure drawing. Clothe it? Name the sex? Keep the fuller look?
-5. Whether his conversation verdicts may be written onto the three Figure Rig sections as answers, as he allowed once for the beats clip.
+5. ~~Whether his conversation verdicts may be written onto the three Figure Rig sections as answers.~~ Done 2026-11-29 on his yes: four quotations on three sections, each marked as said in conversation.
 6. The six questions from the card reviews: CAD Drafter (which label), Mermaid ("straight"), Depth Anything ("Mono large"), Web Audio Worklet (did Chrome honour the blocks; which browser heard 702), AuK (did the voice hold), Sound from Code (what "only wetter" judged).
 7. The hum-lowered Oliveros room onto Pauline Oliveros's rich face.
 8. D3 pieces: modules by import map, or the whole library.
