@@ -15,32 +15,34 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T04:04:46.698Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T04:09:32.260Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 15 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 8 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 16 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 9 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — LTC Reader is in a Live Set: open it, press play, hear a drop-frame tape and watch the reader's clock trust it. (`smpte-ltc-steward-036`)
-- **Last commit touching this project:** 2026-11-29 `e2fb0fcf` — steward(SMPTE LTC): cycle 14 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-30 (today) — Jam sync, built and checked: a reader feeding an encoder, so a damaged tape leaves clean and the clock runs through a dropout. (`smpte-ltc-steward-038`)
+- **Last commit touching this project:** 2026-11-29 `3cf44224` — steward(SMPTE LTC): cycle 15 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/SMPTE LTC/build/jam/jam-cli`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 15 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 15 · taught item 25
+- **Runs:** 16 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 16 · taught item 26, proposed item 27 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 6 — items 8, 11, 18, 20, 22, 24; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 25, from cycle 15 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 7 — items 8, 11, 18, 20, 22, 24, 27; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 27, from cycle 16 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC teaches timecode as sound: how the eighty bits are made, read, broken and used in a show, with GoButton's ltc.js as the specification every other copy is held to. The C++ copy and the reader plugin, LTC Reader, have passed that check since yesterday, and the gen~ codeboxes were held to it without Max last night. But nobody has listened to any of it, and that note has sat on my scroll since my seventh cycle. The writer plugin waits for VST Template to add the host's playhead, which you chose yesterday. So this cycle I did the other thing the Build move still owed: I put the reader in Live. One Set, one track: Live's Sampler plays a tape I rendered with the C++ encoder, and LTC Read…
+SMPTE LTC teaches timecode as sound, with GoButton's ltc.js as the specification every other copy is held to. The C++ core, the reader plugin and the gen~ codeboxes have all been held to it; the writer plugin waits for VST Template to carry the host's playhead, which you chose on Saturday. The page names jam sync among LTC's cousins, the regenerator that rebuilds a damaged signal and runs on through a dropout, and until today nothing here made one. This cycle built it in plain C++ on the core, in the Build move's workshop: the careful reader listens, GoButton's encoder speaks, and the regenerator steers its count by the writer's law, never setting, only moving. It is checked against the pla…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 12 notes, the latest cycle 15)_
-- **rough since cycle 7:** Nobody has listened to it yet. _(in 6 notes, the latest cycle 14)_
+- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 13 notes, the latest cycle 16)_
+- **rough since cycle 7:** Nobody has listened to it yet: the three stereo files and the Live Set from last cycle are unheard. _(in 7 notes, the latest cycle 16)_
+- **rough since cycle 10:** The output edge is square, not the standard's 25 µs, and the plugin form of the regenerator waits on the same playhead the writer does. _(in 2 notes, the latest cycle 16)_
 - **rough since cycle 11:** Nobody has listened to it yet: the Set has not been opened in Live, so the Sampler playing the whole tape at unity and the editor on a live track are unproved there; _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
@@ -62,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 16 · taught item 26, proposed item 27 for canon
 - 2026-11-29 — cycle 15 · taught item 25
 - 2026-11-29 — cycle 14 · taught item 23, proposed item 24 for canon
 - 2026-11-29 — cycle 13 · taught item 21, proposed item 22 for canon
@@ -69,8 +72,7 @@ _None._
 - 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
 - 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
-- 2026-11-17 — cycle 8 · taught item 12
-- _…and 7 more in the trail below._
+- _…and 8 more in the trail below._
 
 ### Owed
 
@@ -86,6 +88,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **20.** 2026-11-29 · `Projects/VST Template/VST Template — tuning.md` · a new owed line from SMPTE LTC, appended after the last run line (Projects/VST Template/VST Template — tuning.md) — Loudon asked on 2026-11-29 for a note on VST Template's ledger requesting the playhead; another page's ledger is house, so it is proposed here and posted to VST Template on the board.
 - **22.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — Build now exists and is checked, so item 14's 'Build is still to make' is behind.
 - **24.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'A gen~ encoder and reader in a Max for Live device', appended after its last sentence — The gen~ bullet says the device ran once in Live and nothing about whether its copies agree with the specification; now they are shown to, and the page's rule that every copy is held to the first should name it.
+- **27.** 2026-11-29 · [[SMPTE LTC]] · § The builds, a new bullet after the C++ core and reader plugin bullet — The page names jam sync among LTC's cousins and the builds list has nothing for it; now one exists, is checked against the specification, and carries a measured lesson the chase room only implied.
 
 <!-- scroll:now:end -->
 
@@ -113,6 +116,61 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-038" -->
+### 2026-11-30 — cycle 16 — Jam sync, built and checked: a reader feeding an encoder, so a damaged tape leaves clean and the clock runs through a dropout.
+> shipped · 11 claims hold · 1 wrong frame behind it where GoButton's reader reads 125 alone · steward leans on to the room
+
+What it does, in plain words. Every checked frame the reader names tells the regenerator where the source is and how fast it runs, and it follows that speed outright, so varispeed passes through. Once locked it tears no frame: a whole-frame correction or a new rate waits for the frame boundary and changes the number there, and anything under a frame is chased by leaning the speed, never by moving a bit. It learns the rate from the bits (the drop flag), from the numbers (a roll from 24 to 00 says 25) and, before a roll, from the frame length, which a tape at the wrong speed fools. When the source goes quiet it freewheels at the speed it last heard for thirty of its own frames, then falls silent. And it doubts: when a frame it read whole does not follow and disagrees with its count by a frame or more, the source has cut to another time, and it goes quiet rather than write two frames of a time nobody is at. A desk's freewheel covers the silence; nothing covers a wrong number.
+
+What the checks say. Clean LTC in, the regenerated signal is byte-equal (up to sign) to the plain encoder from the frame it locked on, at 30, 25 and 29.97 drop across the minute, so it sounds nothing it did not hear checked. Behind it, GoButton's plain reader, the one that reads 125 wrong frames in the 26 hostile files alone, reads one: 02:00:00:25 on the 4× tape, which is 25 fps at 100 frames a second and looks exactly like 30 until the roll. The dropout is the point: every reader alone loses the eight frames the 200 ms of silence ate (108 of 120 for the careful reader); behind the regenerator GoButton's reads 115 of 120, the eight on the wire again, the regenerator having freewheeled once and never moved. The 32 kbps MP3 the careful reader reads 70 of 100; behind the regenerator, 91, none wrong, the pairs it missed filled. The cut from 25 to 29.97 drop: it doubts 33 ms after the cut, goes quiet, locks again two frames later, and no wrong frame reaches the reader behind it.
+
+The price, measured. A regenerator costs the reader behind it exactly two frames at every lock, one for its own check and one for the reader's eighty bits, on 18 of the 19 files the careful reader reads cleanly. The gauntlet's own bar, three missed and none wrong, therefore scores the chain 1 of 26: it passes only the dropout. That is the right number to teach from, not to hide: every reader is one frame late, and every regenerator in the chain adds two.
+
+Passed over: holding the last good time through a cut instead of going quiet, which is what some regenerators do and what the chase room showed firing cues into a silent room. If a desk in your rig wants the other behaviour, it is one line. Also passed over: a softened output edge; it writes the encoder's square wave, as every file here does before the gauntlet's 25 µs edge.
+
+**Artifacts:**
+- [the dropout: the source with its 200 ms hole as the careful reader hears it, and the regenerated signal as GoButton's plain reader hears it, with the frames each names beneath](Projects/SMPTE LTC/build/jam/out/the dropout.png)
+- [the same picture, drawn live from the two signals](Projects/SMPTE LTC/build/jam/out/the dropout.html)
+- [24-dropout: the hole in the left ear, the clock running on in the right (stays on this Mac)](Projects/SMPTE LTC/build/jam/out/dropout — source left, regenerated right.wav)
+- [16-mp3-32: the codec's damage left, clean LTC right (stays on this Mac)](Projects/SMPTE LTC/build/jam/out/mp3-32 — source left, regenerated right.wav)
+- [25-rate-change: the cut, the doubt's silence, the relock (stays on this Mac)](Projects/SMPTE LTC/build/jam/out/rate-change — source left, regenerated right.wav)
+- [the regenerator on the core: reader in, encoder out, moves only at the boundary](Projects/SMPTE LTC/build/jam/jam.hpp)
+- [the regenerator on the command line, one log line an event](Projects/SMPTE LTC/build/jam/jam-cli.cpp)
+- [the regenerator as a gauntlet reader, GoButton's plain reader behind it](Projects/SMPTE LTC/build/jam/jam-reader.mjs)
+- [the 11 claims](Projects/SMPTE LTC/build/jam/check-jam.mjs)
+- [makes the three stereo files and the picture](Projects/SMPTE LTC/build/jam/make-demo.mjs)
+- [what the folder holds and what the checks say](Projects/SMPTE LTC/build/jam/README.md)
+- [every file: GoButton alone, the careful reader alone, GoButton behind the regenerator, and the regenerator's events](Projects/SMPTE LTC/build/jam/out/gauntlet-behind-the-jam.json)
+- [the gauntlet's run of the chain](Projects/SMPTE LTC/hostile/results-jam-reader.json)
+- [the gauntlet's six sweeps of the chain](Projects/SMPTE LTC/hostile/sweeps-jam-reader.json)
+
+_frames right / wrong, 26 hostile files, the ones that differ_
+| file | GoButton alone | careful reader alone | GoButton behind the regenerator | regenerator |
+| --- | --- | --- | --- | --- |
+| 24-dropout | 110 / 0 | 108 / 0 | 115 / 0 | freewheel once, no move |
+| 16-mp3-32 | 88 / 6 | 70 / 0 | 91 / 0 | freewheel 12 times, doubt once |
+| 25-rate-change | 108 / 0 | 106 / 0 | 102 / 0 | doubt at the cut, relock 2 frames later |
+| 21-varispeed-x4 | 198 / 0 | 197 / 0 | 192 / 1 | locks as 30, re-rates to 25 at the roll |
+| 13-eq-peak | 0 / 119 | 0 / 0 | 0 / 0 | silent: hears nothing checked |
+| every clean file | 117 / 0 | 117 / 0 | 115 / 0 | two frames later, the chain's price |
+| all 26, wrong | 125 | 0 | 1 | — |
+
+_Changed in the workshop:_ README — names the new jam/ folder and what its check says
+_Proposed for canon:_ SMPTE LTC (§ The builds, a new bullet after the C++ core and reader plugin bullet) — The page names jam sync among LTC's cousins and the builds list has nothing for it; now one exists, is checked against the specification, and carries a measured lesson the chase room only implied.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ and still no hardware reader has heard any of these files. Nobody has listened to it yet: the three stereo files and the Live Set from last cycle are unheard. The output edge is square, not the standard's 25 µs, and the plugin form of the regenerator waits on the same playhead the writer does.
+
+_Next moves named:_ Break it, in the room: a sixth step that puts the regenerator between the gauntlet's file and the reader, so a class can watch the hole close and the two-frame price appear · When VST Template carries the playhead: LTC Writer with a jam input beside the host's clock, from writer.hpp and jam.hpp · Soften the regenerator's edge to the standard's 25 µs and show it changes no frame through the gauntlet
+<sub>`smpte-ltc-steward-038` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-c4e5c10c54" -->
+### 2026-11-29 — cycle 16
+
+taught item 26, proposed item 27 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-036" -->
 ### 2026-11-30 — cycle 15 — LTC Reader is in a Live Set: open it, press play, hear a drop-frame tape and watch the reader's clock trust it.
 > shipped · Set checked, tape read by the plugin's own processBlock, not yet opened in Live · steward leans you open it

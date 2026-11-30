@@ -156,3 +156,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
 
 25. The Shop's Live Set writer rides only continuous parameters, so a plugin's toggles and choices reach a Set as a starting state, never a lane; design the ride around the one knob that can move. *(offered by the steward, cycle 15)*
 - run · 2026-11-29 · cycle 15 · taught item 25
+
+## From cycle 16 — 2026-11-29
+
+26. A regenerator may change a frame's number only at a frame boundary and its phase only by speed: a correction applied mid-frame tears the frame it lands in, and the reader behind reads the torn frame as a wrong one, so the rate-change file read one wrong frame when the move was immediate and none when it waited for the boundary. *(offered by the steward, cycle 16)*
+27. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The builds, a new bullet after the C++ core and reader plugin bullet · canon change owed *(proposed by the steward, cycle 16)*
+    Why: The page names jam sync among LTC's cousins and the builds list has nothing for it; now one exists, is checked against the specification, and carries a measured lesson the chase room only implied.
+    Path: `Projects/SMPTE LTC.md`
+    > - **A jam sync** (`build/jam/`): the careful reader feeding GoButton's encoder, so a damaged signal leaves clean and the clock runs on through a dropout. Once locked it tears no frame: a number changes only at a frame boundary, and anything under a frame is chased by speed. It learns the rate from the drop flag and the roll, freewheels thirty frames and then falls silent, and when the source cuts to another time it goes quiet rather than write a time nobody is at. Behind it, GoButton's plain reader reads one wrong frame in the 26 hostile files where it reads 125 alone, and the dropout 115 of 120 where every reader reads 108. The price is two frames at every lock: every reader is one frame late, and every regenerator in the chain adds two.
+
+- run · 2026-11-29 · cycle 16 · taught item 26, proposed item 27 for canon

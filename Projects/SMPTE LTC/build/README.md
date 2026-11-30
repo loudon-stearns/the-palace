@@ -95,6 +95,15 @@ Next here:
 - gen~ stays paused (Loudon, 2026-10-16); the codebox is held to ltc.js below without Max, and the Build
   stop can take that record when the patching standards exist.
 
+## Jam sync (`jam/`), 2026-11-30
+
+The regenerator: the careful reader feeding GoButton's encoder, so a damaged signal leaves clean and the
+clock runs on through a dropout. Once locked it tears no frame (whole frames and a new rate change at the
+boundary, the fraction is leaned away), it follows varispeed, it learns the rate from the bits and the roll,
+it freewheels and then falls silent, and it doubts rather than write a time nobody is at. Eleven claims
+(`jam/check-jam.mjs`); through the gauntlet, GoButton's plain reader behind it reads 1 wrong frame where it
+reads 125 alone, and the dropout 115 of 120 where every reader reads 108. The whole of it is `jam/README.md`.
+
 ## The gen~ copy, held without Max (`gen/`), 2026-11-30
 
 Max work is paused, but reading a codebox is not Max work. `gen/genexpr.mjs` is a small translator for the
