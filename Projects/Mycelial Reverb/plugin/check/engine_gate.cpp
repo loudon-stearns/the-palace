@@ -12,13 +12,14 @@
 #include "Algorithm.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <string>
 #include <vector>
 
 using namespace algo;
 
-static const double SR = 48000.0;
+static const double SR = std::getenv ("MYCEL_SR") ? std::atof (std::getenv ("MYCEL_SR")) : 48000.0;   // gate.mjs --sr sets it
 static const int BLOCK = 512;
 static std::string outDir;
 

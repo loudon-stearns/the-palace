@@ -1,0 +1,185 @@
+{
+ "date": "2026-11-29",
+ "quick": false,
+ "sr": 96000,
+ "piece": "Projects/Biomechanical Synthesis/Biomechanical Synthesis — rich — mycelial reverb.html",
+ "cppMs": 292837,
+ "gates": {
+  "thread": {
+   "L": 9610,
+   "cppL": 9610,
+   "dL": {
+    "n": 48000,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 0.3567487597465515,
+    "same": 48000
+   },
+   "dR": {
+    "n": 48000,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 0.3567487597465515,
+    "same": 48000
+   },
+   "e1": 0.5045237727995355,
+   "w1": 0.5045237948232142,
+   "e2": 0.2036353786836974,
+   "w2": 0.20363540763425345,
+   "stray": 0,
+   "gainDiff": 0
+  },
+  "fork": {
+   "L": 6720,
+   "dL": {
+    "n": 19200,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 0.17074955999851227,
+    "same": 19200
+   },
+   "dR": {
+    "n": 19200,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 0.17074955999851227,
+    "same": 19200
+   },
+   "e1": -0.24147865931058166,
+   "w1": -0.24147865335833
+  },
+  "junction": {
+   "worstJs": 1.2212453270876722e-15,
+   "worstCpp": 1.2212453270876722e-15,
+   "d": {
+    "n": 2000,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 1.000000000000001,
+    "same": 2000
+   },
+   "engineWorst": 4.0441494375542675e-8
+  },
+  "passive": {
+   "runs": 160,
+   "colonies": 10,
+   "food": {
+    "n": 3840000,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 0.3999735116958618,
+    "same": 3840000
+   },
+   "graph": {
+    "n": 14007,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 1767,
+    "same": 14007
+   },
+   "energy": {
+    "n": 1440160,
+    "max": 0,
+    "same": 1440160
+   },
+   "worstStepJs": 1,
+   "worstStepCpp": 1
+  },
+  "torture": {
+   "seconds": 60,
+   "dL": {
+    "n": 5760512,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 2.644623041152954,
+    "same": 5760512
+   },
+   "dR": {
+    "n": 5760512,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 2.644623041152954,
+    "same": 5760512
+   },
+   "graph": {
+    "n": 312,
+    "max": 0,
+    "rel": 0,
+    "at": -1,
+    "peak": 1748,
+    "same": 312
+   },
+   "energy": {
+    "n": 3751,
+    "max": 0,
+    "same": 3751
+   },
+   "peakJs": 2.644623041152954,
+   "peakCpp": 2.644623041152954,
+   "threads": 60,
+   "threadsCpp": 60,
+   "afterDbCpp": -99.9997241623401,
+   "riseCpp": 0.9939899796012097
+  },
+  "state": {
+   "loads": true,
+   "textSame": true,
+   "bytes": 12361,
+   "threadsAfter": [
+    170,
+    170
+   ],
+   "maxDiff": 0,
+   "refusesDamaged": true
+  },
+  "block": {
+   "held": 0,
+   "growing": 7.450580596923828e-9,
+   "growingThreads": [
+    54,
+    54
+   ]
+  }
+ },
+ "cpp": {
+  "threadL": 9610,
+  "threadGain": 0.7941377358676628,
+  "forkL": 6720,
+  "forkGain": 0.8511380382023764,
+  "junctionWorst": 1.2212453270876722e-15,
+  "junctionEngineWorst": 4.0441494375542675e-8,
+  "passiveRuns": 160,
+  "passiveWorstStep": 1,
+  "torturePeak": 2.644623041152954,
+  "tortureFinite": true,
+  "tortureThreads": 60,
+  "tortureAfterDb": -99.9997241623401,
+  "tortureRise": 0.9939899796012097,
+  "stateLoads": true,
+  "stateTextSame": true,
+  "stateBytes": 12361,
+  "stateThreadsAtSave": 60,
+  "stateThreadsAfter20s": [
+   170,
+   170
+  ],
+  "stateMaxDiffAfterReload": 0,
+  "stateRefusesDamaged": true,
+  "blockHeldMaxDiff": 0,
+  "blockGrowingMaxDiff": 7.450580596923828e-9,
+  "blockGrowingThreads": [
+   54,
+   54
+  ]
+ },
+ "failed": 0
+}

@@ -1,8 +1,9 @@
 {
- "date": "2026-11-10",
+ "date": "2026-11-29",
  "quick": false,
+ "sr": 48000,
  "piece": "Projects/Biomechanical Synthesis/Biomechanical Synthesis — rich — mycelial reverb.html",
- "cppMs": 87101,
+ "cppMs": 89264,
  "gates": {
   "thread": {
    "L": 4805,

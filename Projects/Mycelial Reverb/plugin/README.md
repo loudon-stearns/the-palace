@@ -49,7 +49,7 @@ Not parameters, because they are acts and not values: **knock** (the page's knoc
 
 ## The gate
 
-`./plugin.sh gate` (or `node check/gate.mjs`, `--quick` for a short one). It compiles `check/engine_gate.cpp` with no JUCE, runs it, runs the JavaScript engine on the same cases, and compares the numbers. The cases are the piece's own check script's.
+`./plugin.sh gate` (or `node check/gate.mjs`, `--quick` for a short one, `--sr=44100` or any rate to run every case there). It compiles `check/engine_gate.cpp` with no JUCE, runs it, runs the JavaScript engine on the same cases, and compares the numbers. The cases are the piece's own check script's.
 
 Full run, 2026-11-10, on the code as committed (`out/gate-output.txt`, `out/gate-report.json`). **The largest difference between the C++ and the JavaScript was 0 on every case.**
 
@@ -60,6 +60,8 @@ Full run, 2026-11-10, on the code as committed (`out/gate-output.txt`, `out/gate
 | Junction energy | 2,000 random junctions, the rule as arithmetic | 0 (the rule's own error 1.22e-15 on both sides) |
 | Energy never rises | 10 colonies grown in both engines to 3, 20, 80 and 170 threads, thread for thread (13,998 numbers); then 160 impulse runs, 720,160 readings of held energy | 0 and 0; largest step ratio 1.000000000 |
 | The torture | 60 s of full-scale noise with growth, frosts and jumping controls: 5,761,024 output samples; both colonies ended with 87 threads | 0 |
+
+**Other rates, 2026-11-30.** The same full run at 44.1 kHz and 96 kHz (`out/gate-output-44100.txt`, `out/gate-output-96000.txt` and their reports): every case passes, and the largest difference is again 0 everywhere, down to 11,521,024 torture samples at 96 kHz. The 48 kHz run was repeated the same day and came out number for number as on 2026-11-10. What the rate does to the room, as opposed to the port, is in `../workshop/2026-11-30-rates/`.
 
 The template expects a faithful port near 5e-8, float32 rounding. This one lands on zero because the port keeps float32 exactly where the JavaScript has it, and because every `sin`, `exp`, `log` and `pow` happened to round the same way in V8 and in this Mac's C library on these runs. That second part is luck that held, not a law: on another machine or compiler one of them could differ in the last bit, and then a colony could branch differently. The gate would say so.
 
@@ -86,7 +88,7 @@ On this Mac, 2026-11-10:
 - `./plugin.sh hostcheck`: it loaded, listed the five parameters as automatable, and every move changed the sound. **It reports FAILED, on one line: the defaults rendered twice differ.** The check expects a plugin to sound the same twice from a fresh start. This one grew during the first second, so the second render went through a bigger dish. That is the instrument, and the template's check has no way to be told so.
 - `./plugin.sh editor`: the installed VST3's editor opened at 720 × 560 and 1000 × 760 and was photographed (`out/editor-*.png`). Both show a newborn dish, drawn from the processor's frames.
 
-**Not verified.** Nobody has heard it. It has not been opened in Live or any DAW; Live's scanner has not been asked. The editor has only been seen with a newborn dish, never a grown one, and no one has clicked it. Saving and reopening a real session has not been tried (the state round trip is tested in the engine, and pluginval exercises state, but not a Set). Only 48 kHz is gated; other rates rebuild every thread at its length in milliseconds, untested by ear or number. Not built or tried on Windows or Intel.
+**Not verified.** Nobody has heard it. It has not been opened in Live or any DAW; Live's scanner has not been asked. The editor has only been seen with a newborn dish, never a grown one, and no one has clicked it. Saving and reopening a real session has not been tried (the state round trip is tested in the engine, and pluginval exercises state, but not a Set). 44.1, 48 and 96 kHz are gated (2026-11-30); a room saved at one rate and reopened at another keeps its threads to within half a sample, and the same spore grown fresh at another rate grows a different room of the same kind (`../workshop/2026-11-30-rates/`). Not heard at any rate. Not built or tried on Windows or Intel.
 
 ## Not done, on purpose
 

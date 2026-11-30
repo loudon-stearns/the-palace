@@ -41,3 +41,13 @@ What Mycelial Reverb's steward cycles taught the page, and the changes to the ho
    > Two of those three gaps, state beyond the knobs and acts, are written up as an offer to the template: a patch with opt-in hooks, built and checked in a copy on a toy plugin, with the template itself untouched (`workshop/2026-11-30-template-offer/`). The editor gap is still open.
 
 - run · 2026-11-29 · cycle 2 · taught item 3, proposed item 4 for canon
+
+## From cycle 3 — 2026-11-29
+
+5. Echo density compared across sample rates must be counted in echoes per second, since a per-sample threshold such as half the samples in a window moves later at a higher rate even for the identical room. *(offered by the steward, cycle 3)*
+6. **Proposed for canon** · 2026-11-29 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'Only 48 kHz is gated.' replaced · canon change owed *(proposed by the steward, cycle 3)*
+   Why: the page says only 48 kHz is gated; three rates now are, and what a rate change does to a grown room is measured
+   Path: `Projects/Mycelial Reverb.md`
+   > The port is gated at 44.1, 48 and 96 kHz, exact at each. A room saved at one rate and reopened at another keeps its threads to within half a sample. The same spore grown fresh at another rate grows a different room of the same kind (`workshop/2026-11-30-rates/`).
+
+- run · 2026-11-29 · cycle 3 · taught item 5, proposed item 6 for canon

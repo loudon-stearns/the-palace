@@ -20,4 +20,4 @@ pass · plugin only: the host's block size. The same 10 s through the dish in bl
        got: held still (40 threads): largest difference 0. Growing: largest difference 9.31e-9, ending with 47 and 47 threads (reported, not gated: a ragged block changes how each thread's energy is rounded on its way to the colony, which may or may not move a growth decision)
        failure would have been: a held dish sounding different because the host cut its blocks differently
 
-C++ side ran in 87.1 s · all gates pass
+C++ side ran in 89.3 s · all gates pass · 48000 Hz

@@ -1,0 +1,9 @@
+grown 44100 threads [152, 125, 167, 170, 170, 105, 170, 147] rt60 mean 2.120 range 1.962-2.345 meanThreadMs 9.47
+grown 48000 threads [111, 148, 170, 170, 170, 88, 170, 159] rt60 mean 2.192 range 2.076-2.312 meanThreadMs 9.53
+grown 96000 threads [140, 170, 170, 170, 170, 110, 115, 130] rt60 mean 2.266 range 1.984-2.460 meanThreadMs 9.52
+reopened 44100 threads [111, 148, 170, 170, 170, 88, 170, 159] rt60 mean 2.189 range 2.052-2.312 meanThreadMs 9.53
+reopened 48000 threads [111, 148, 170, 170, 170, 88, 170, 159] rt60 mean 2.192 range 2.076-2.312 meanThreadMs 9.53
+reopened 96000 threads [111, 148, 170, 170, 170, 88, 170, 159] rt60 mean 2.203 range 2.090-2.325 meanThreadMs 9.53
+seeds growing the same thread count at all three rates: 2 of 8 (all three at the 170 cap: 2 )
+reopened: RT60 largest change from 48k 1.36% ; thread and loop counts identical: True
+reopened: worst thread length off its drawn length: 0.5 samples

@@ -8,7 +8,8 @@
 // the junction rule, energy never rising, the torture run. Both engines run every case and
 // this prints the largest difference between them, and what would have meant failure.
 // MYCEL_SRC=<folder> gates another copy of Algorithm.h (used once to see the gate fail: see the README).
-// It writes ../out/gate-report.json. Exit code 1 if any gate fails.
+// --sr=<rate> runs every case at another sample rate (default 48000), for both engines.
+// It writes ../out/gate-report.json (gate-report-<rate>.json at another rate). Exit code 1 if any gate fails.
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +19,10 @@ import { tmpdir } from 'node:os';
 const here = dirname(fileURLToPath(import.meta.url));
 const plugin = join(here, '..');
 const quick = process.argv.includes('--quick');
+const srArg = process.argv.find((a) => a.startsWith('--sr='));
+const SR = srArg ? Number(srArg.slice(5)) : 48000;
+if (!(SR > 0)) { console.error('bad --sr'); process.exit(1); }
+process.env.MYCEL_SR = String(SR);
 const piece = process.env.MYCEL_PIECE || join(plugin, '..', '..', 'Biomechanical Synthesis', 'Biomechanical Synthesis — rich — mycelial reverb.html');
 const m = readFileSync(piece, 'utf8').match(/<script id="mycel-engine">([\s\S]*?)<\/script>/);
 if (!m) { console.error('no engine block in ' + piece); process.exit(1); }
@@ -37,7 +42,7 @@ const f32 = (n) => { const b = readFileSync(join(tmp, n)); return new Float32Arr
 const f64 = (n) => { const b = readFileSync(join(tmp, n)); return new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
 
 // ── the check script's rig, as it has it ─────────────────────────────────────
-const SR = 48000, MAXS = 170, BLOCK = 512;
+const MAXS = 170, BLOCK = 512;
 function rig(seed, preset, arg) {
   const net = new MycelNet(SR, MAXS);
   const col = new MycelColony({ sr: SR, maxSegs: MAXS, block: BLOCK, seed, emit: (mm) => net.msg(mm) });
@@ -81,7 +86,7 @@ function graph(c, g) {
 }
 
 // ── comparing ────────────────────────────────────────────────────────────────
-let failed = 0; const report = { date: new Date().toLocaleDateString('sv'), quick, piece: piece.replace(/^.*Projects\//, 'Projects/'), cppMs, gates: {}, cpp };
+let failed = 0; const report = { date: new Date().toLocaleDateString('sv'), quick, sr: SR, piece: piece.replace(/^.*Projects\//, 'Projects/'), cppMs, gates: {}, cpp };
 function diff(a, b) {
   if (a.length !== b.length) return { n: a.length, nB: b.length, max: Infinity, rel: Infinity, at: -1, peak: 0, same: 0 };
   let max = 0, at = -1, peak = 0, same = 0;
@@ -190,7 +195,7 @@ say(cpp.blockHeldMaxDiff === 0, 'plugin only: the host\'s block size. The same 1
 
 mkdirSync(join(plugin, 'out'), { recursive: true });
 report.failed = failed;
-if (!process.env.MYCEL_SRC) writeFileSync(join(plugin, 'out', 'gate-report.json'), JSON.stringify(report, (k, v) => (typeof v === 'number' && !isFinite(v) ? String(v) : v), 1));
+if (!process.env.MYCEL_SRC) writeFileSync(join(plugin, 'out', SR === 48000 ? 'gate-report.json' : 'gate-report-' + SR + '.json'), JSON.stringify(report, (k, v) => (typeof v === 'number' && !isFinite(v) ? String(v) : v), 1));
 rmSync(tmp, { recursive: true, force: true });
-console.log('\nC++ side ran in ' + (cppMs / 1000).toFixed(1) + ' s · ' + (failed ? failed + ' gate(s) FAILED' : 'all gates pass') + (quick ? ' (quick)' : ''));
+console.log('\nC++ side ran in ' + (cppMs / 1000).toFixed(1) + ' s · ' + (failed ? failed + ' gate(s) FAILED' : 'all gates pass') + (quick ? ' (quick)' : '') + ' · ' + SR + ' Hz');
 process.exit(failed ? 1 : 0);

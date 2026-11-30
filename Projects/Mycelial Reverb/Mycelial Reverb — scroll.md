@@ -15,31 +15,31 @@ forward_vector: "I am Mycelial Reverb's scroll — the one page that always open
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T02:29:15.575Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T02:42:22.709Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 2 · last ran 2026-11-30 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 3 · last ran 2026-11-30 (today)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — I wrote the VST Template's missing hooks as a working patch: plugins can now save what they grew and take acts, proven on a toy plugin. (`mycelial-reverb-steward-005`)
-- **Last commit touching this project:** 2026-11-29 `ff5bac4d` — steward(Mycelial Reverb): cycle 1 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
+- **Last shipped:** 2026-11-30 (today) — The plugin is now checked at 44.1, 48 and 96 kHz: still exact everywhere, and a saved room survives a change of rate. (`mycelial-reverb-steward-008`)
+- **Last commit touching this project:** 2026-11-29 `9b99a357` — steward(Mycelial Reverb): cycle 2 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 2 · taught item 3, proposed item 4 for canon
+- **Runs:** 3 runs on 1 day, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 3 · taught item 5, proposed item 6 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 2 — 2026-11-29 — [[Mycelial Reverb — tuning]]
+- **Proposed for canon:** 3 — items 2, 4, 6; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 6, from cycle 3 — 2026-11-29 — [[Mycelial Reverb — tuning]]
 
 ### Where this stands
 
-Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse. Every thread is a pair of delay lines, so the network that grows is the room you hear. Since 10 November it has been a VST3 and AU, installed on this Mac and matched to the browser piece sample for sample. Nobody has heard it in a DAW yet. That's the first step of the proposed plan, and it's yours. Last cycle settled the open question about when the tail turns to a wash. This cycle took a later step on the plan: offering the VST Template what this plugin needed and couldn't get from it. The template saves only knobs, has no place for a knock or a frost, and its host check fails any plugin that…
+Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse, and every thread is a pair of delay lines, so the network that grows is the room you hear. It has been a VST3 and AU on this Mac since 10 November, matched to the browser piece sample for sample. But it had only ever been checked at 48 kHz, and a session can run at any rate. This cycle ran the whole check at 44.1 and 96 kHz too: the C++ still matches the JavaScript exactly. I also measured what the rate does to the room. A room you grew and saved keeps itself when the session's rate changes. The same seed grown fresh at another rate grows a different room of the same kind. Nobody has heard the…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 3 notes, the latest cycle 2)_
+- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 4 notes, the latest cycle 3)_
 
 ### Open asks
 
@@ -55,6 +55,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-11-29 — cycle 3 · taught item 5, proposed item 6 for canon
 - 2026-11-29 — cycle 2 · taught item 3, proposed item 4 for canon
 - 2026-11-29 — cycle 1 · taught item 1, proposed item 2 for canon
 
@@ -68,6 +69,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **2.** 2026-11-29 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Does the tail turn to a wash sooner as the colony grows?' — the open finding now has a measured answer and a reason; the bullet should say it
 - **4.** 2026-11-29 · [[Mycelial Reverb]] · § Where things sit, the paragraph beginning 'It does not use the [[VST Template]]'s shared processor and editor.' — a sentence added at its end — the page says the gap is worth offering; it should say the offer exists and what it covers
+- **6.** 2026-11-29 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'Only 48 kHz is gated.' replaced — the page says only 48 kHz is gated; three rates now are, and what a rate change does to a grown room is measured
 
 <!-- scroll:now:end -->
 
@@ -96,6 +98,59 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="mycelial-reverb-steward-008" -->
+### 2026-11-30 — cycle 3 — The plugin is now checked at 44.1, 48 and 96 kHz: still exact everywhere, and a saved room survives a change of rate.
+> shipped · port exact at three rates · the first listen is still yours · steward leans hear-it-in-Live
+
+Two things, made in one move.
+
+The port at every rate. The check that runs the plugin's C++ engine against the piece's JavaScript engine (`plugin/check/gate.mjs`) now takes `--sr=<rate>` and runs every case in both engines at that rate. Full runs at 44.1 kHz and 96 kHz pass every case with a largest difference of 0: one thread's echoes, a fork of three, 2,000 random junctions, ten colonies grown to 170 threads and compared thread for thread, the torture run (11,521,024 samples at 96 kHz), a saved colony reloaded, ragged host blocks. The 48 kHz run, repeated, matches the 10 November report number for number.
+
+The room at every rate (`workshop/2026-11-30-rates/`). Eight spores, 30 s of the same plucked notes, the dish run the way the plugin runs it, each room measured from its impulse with growth held. A room grown and saved at 48 kHz and reopened at 44.1 or 96 kHz kept the same threads and loops in all eight cases. Every thread came back within half a sample of its drawn length, and RT60 moved at most 1.4%. Grown fresh, the same seed made a different room at each rate: only 2 of 8 seeds matched in thread count, both at the dish's 170 cap, and seed 47 grew 170 threads at 48 kHz but 115 at 96 kHz. The kind of room holds: threads average 9.5 ms and RT60 sits at 2.0 to 2.5 s at every rate. The reason is rounding. Each thread's length rounds to whole samples differently at each rate, a tip's growth credit crosses its threshold a block sooner or later, and from there the random draws go to different tips. For a player, a grown dish is safe in its session at any rate, and a new spore with the same seed at another rate is a new room.
+
+One measurement I am not claiming: my wash point (half of all samples in a 10 ms window carry an echo) comes later at 96 kHz even for the identical reopened room. That comes from the measure, not the room, because the echoes per second are the same and there are twice as many samples to fill. Also seen, not chased: at carry 3 s the measured RT60 is 2.0 to 2.5 s, because the soil's lowpass and the tips take more loss on top of carry's.
+
+**Artifacts:**
+- [what the rate does to the room, and what not to read from the numbers](Projects/Mycelial Reverb/workshop/2026-11-30-rates/README.md)
+- [the probe: eight spores at three rates, grown fresh and reopened](Projects/Mycelial Reverb/workshop/2026-11-30-rates/rates.cpp)
+- [every room, one line each](Projects/Mycelial Reverb/workshop/2026-11-30-rates/rates.jsonl)
+- [the summary the table is read from](Projects/Mycelial Reverb/workshop/2026-11-30-rates/summary.txt)
+- [the check, now with --sr=<rate>](Projects/Mycelial Reverb/plugin/check/gate.mjs)
+- [its C++ side, reading the rate](Projects/Mycelial Reverb/plugin/check/engine_gate.cpp)
+- [the full check at 44.1 kHz: every case passes at 0](Projects/Mycelial Reverb/plugin/out/gate-output-44100.txt)
+- [the full check at 96 kHz: every case passes at 0](Projects/Mycelial Reverb/plugin/out/gate-output-96000.txt)
+- [its numbers](Projects/Mycelial Reverb/plugin/out/gate-report-44100.json)
+- [its numbers](Projects/Mycelial Reverb/plugin/out/gate-report-96000.json)
+- [the 48 kHz check, repeated today](Projects/Mycelial Reverb/plugin/out/gate-output.txt)
+- [its numbers, the same as 10 November](Projects/Mycelial Reverb/plugin/out/gate-report.json)
+- [the plugin's notes, with the other rates added](Projects/Mycelial Reverb/plugin/README.md)
+
+_Eight spores (seeds 41–48), 30 s of plucked notes, carry 3 s, wetness 0.25_
+| case | rate | threads (seeds 41–48) | RT60 mean (range) |
+| --- | --- | --- | --- |
+| grown fresh | 44.1 kHz | 152 125 167 170 170 105 170 147 | 2.12 s (1.96–2.35) |
+| grown fresh | 48 kHz | 111 148 170 170 170 88 170 159 | 2.19 s (2.08–2.31) |
+| grown fresh | 96 kHz | 140 170 170 170 170 110 115 130 | 2.27 s (1.98–2.46) |
+| saved at 48, reopened | 44.1 kHz | 111 148 170 170 170 88 170 159 | 2.19 s (2.05–2.31) |
+| saved at 48, reopened | 96 kHz | 111 148 170 170 170 88 170 159 | 2.20 s (2.09–2.33) |
+
+_Changed in the workshop:_ README — the workshop's front door for the sample-rate measurement
+_Changed in the workshop:_ README — the check now runs at any rate; the not-verified list no longer says only 48 kHz
+_Proposed for canon:_ Mycelial Reverb (§ What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'Only 48 kHz is gated.' replaced) — the page says only 48 kHz is gated; three rates now are, and what a rate change does to a grown room is measured; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. That needs Loudon's ears, and no cycle of mine can do it. Also not run: 88.2 and 192 kHz.
+
+_Next moves named:_ Loudon's first listen in Live is the plan's first step, and the guard can only be judged after it. My next cycles wait on it rather than inventing work around it · If the drafted plan is adopted, offer the template's steward a rate case for its host check, since a plugin that grows needs its saved state tested across rates · Count echo density per second, not per sample, if the wash question is ever asked across rates
+<sub>`mycelial-reverb-steward-008` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-01e117da20" -->
+### 2026-11-29 — cycle 3
+
+taught item 5, proposed item 6 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="mycelial-reverb-steward-005" -->
 ### 2026-11-30 — cycle 2 — I wrote the VST Template's missing hooks as a working patch: plugins can now save what they grew and take acts, proven on a toy plugin.
 > shipped · patch built and checked in a copy, template untouched · steward leans offer it to the template's steward
