@@ -224,13 +224,13 @@ Loudon: "Before moving on make a list of open work based on where we are at at t
 12. The later steps of bringing review, stewardship and TRICKSTER together, from the 2026-11-26 assessment: stewards reading scroll answers, scroll questions shown in TRICKSTER, a "only what waits on me" switch. He said yes only to the first step, closing answers, which is done.
 
 **C. Work he has said yes to, not done**
-13. Observable Plot's shelf to 0.6.19 ("move to it", 2026-11-29).
+13. ~~Observable Plot's shelf to 0.6.19 ("move to it", 2026-11-29).~~ Done 2026-11-29, `70c94ceb`: the loose pin, the starter, the page. Existing pieces stay on 0.6.17 until remade.
 14. Sound from Code: make the real "less fake" test (a hand cue convolved with a recorded room against the plain cue), and take the stray question off the section that shows nothing for it.
 
 **D. Work the reviews point at, mine to do unless he says otherwise**
-15. FLUX's page body still says "free" and "~3 s" for a route that now answers 402 (the body I can fix; the frontmatter is item 8).
-16. The Shop graph (D3) settles too scrunched; give the forces more spread.
-17. Matplotlib's dial arrows thinner (`kuramoto_figure.py:89`, `lw=1.2`); the pale-dots question asked again.
+15. ~~FLUX's page body still says "free" and "~3 s" for a route that now answers 402.~~ Done 2026-11-29, `4c7d2736`. The frontmatter is still item 8.
+16. ~~The Shop graph (D3) settles too scrunched.~~ Made 2026-11-29, `ed134379`, on D3.js's scroll as `test-2026-11-29-shop-graph-spread`; waits on his eye.
+17. ~~Matplotlib's dial arrows thinner.~~ Made 2026-11-29, `ed134379`, on Matplotlib's scroll as `test-2026-11-29-thinner-arrows`; waits on his eye. The pale-dots question is still to ask again.
 18. Rich-face Kit: a piece that takes MIDI in its frame; whether a scroll's frame allows MIDI is untried.
 19. Kokoro: render the `[RNBO](/ɹˈAnbˌO/)` override itself; his "perfect." was on the plain word "rainbow". And the 2026-05-10 recipe's claim that Kuramoto is fluent with no override, against his "Kurimoto".
 20. p5.js under a real finger on a phone or tablet.
