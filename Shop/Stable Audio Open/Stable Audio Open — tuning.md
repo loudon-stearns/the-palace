@@ -111,3 +111,4 @@ Written by the session giving the sound Specialists their test scrolls; reviewed
 - taken up · 2026-11-26 · `Shop/Stable Audio Open/proofs/2026-11-15-noise-fault/` · 3fb8bd56 · ledger: noise reduction helps material with transients and gaps, not pads; proposed for the card's review · by the session holding the Shop baton
 - taken up · 2026-11-26 · `Shop/Stable Audio Open/proofs/2026-11-15-twenty-steps/` · 5082c4e1 · ledger: the twenty-step walk he picked is far better; proposed for the card's review · by the session holding the Shop baton
 - taken up · 2026-11-26 · `test-2026-11-15-oliveros-hum-lowered` · 5082c4e1 · ledger: the hum-lowered third take is his pick; placing it on Pauline Oliveros's rich face still waits on his yes · by the session holding the Shop baton
+- run · 2026-11-29 · One walk through the palace, a 54 s film for the Walk Ceremony page (1 job: steps; `Enrichment/shop-round-2026-11/pieces/walk/`), study · nothing new · by the bench
