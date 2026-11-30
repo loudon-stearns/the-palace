@@ -75,7 +75,11 @@ OPENPOSE_BONE_MAP = {
 # ---- pose definitions (local XYZ-Euler degrees on MPFB default-rig bones) --------
 # Verified convention on this rig: upperleg/lowerleg local-X = sagittal swing
 # (negative = forward), local-Z = abduction (spread). Arms local-Z swings the arm
-# up/down from the T-rest. Kept deliberately simple; legs are the load-bearing proof.
+# up/down from the rest pose. Kept deliberately simple; legs are the load-bearing proof.
+# 2026-11-29: the rest pose is NOT a T. The default rig rests in an A-pose, upper arm about
+# 45 to 49 degrees below level, with the forearm already bent forward at the elbow; MPFB's own
+# data/poses/default_fk/t-pose.json lifts and straightens it to reach a T. This comment said
+# "from the T-rest" until then, so typed arm angles were reasoned from a rest the rig lacks.
 POSE_A = {  # action crouch — weight forward, knees bent, both arms raised
     "spine03": (8, 0, 0), "spine02": (6, 0, 0),
     "upperleg01.L": (-48, 0, 9),  "lowerleg01.L": (72, 0, 0), "foot.L": (-18, 0, 0),
