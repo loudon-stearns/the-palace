@@ -15,13 +15,13 @@ forward_vector: "I am Compressor Design's scroll — the one page that always op
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T04:27:01.124Z from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T11:00:29-05:00 from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** complete · **Stage:** mature · **Steward:** none — this project has ended (complete) and takes no steward
-- **Plan:** none agreed yet — the work leans on the forward vector
+- **Status:** active · **Stage:** growing · **Steward:** none — this project has no permanent steward yet
+- **Plan:** agreed 2026-11-30 (today) · 0 made things since
 - **Waiting on you:** nothing
 - **Last shipped:** nothing on the board yet — but the bundle holds 3 media files (see the making trail)
-- **Last commit touching this project:** 2026-11-10 `0ca3db91` — enrich(Compressor Design): the face opens on the Blood Compressor's vessel as its hook, pointed at and not copied, and the page links back to Blood Compressor; on Loudon's "I agree on the entire thing, make it happen." of 2026-11-10 — sketch · proposal
+- **Last commit touching this project:** 2026-11-30 `6683c1c9` — deposit(D-2026-11-30-COMPRESSOR): the re-read's two fixes to Compressor Design, and the ledger's line on the cold read
 
 ### Where this stands
 
@@ -40,7 +40,23 @@ _Nothing decided on the board yet._
 ## Plan
 
 <!-- scroll:plan:start -->
-_No plan agreed yet. Until there is one, the work leans on the page's forward vector. A plan is agreed with Loudon — he writes it here, or a steward proposes one as an ask and it lands here when he says yes._
+**Where this is going.** A full set of lessons on the digital compressor: one move per section of the entry, in the entry's order and under the entry's names, so a heading on the page, a move on the scroll and a lesson on the rich face are the same thing called the same thing. Each move makes one lesson: a whole compressor you can play, walked up in steps to a test of that section's claim, with a setting that returns it to the lesson before. The checks pile up, so a change made for a later lesson that breaks an earlier one fails. Three lessons already exist, for the knee and the detector.
+
+**The moves ahead**
+
+1. **Hear the curve alone.** A compressor with no memory, threshold and ratio only, played as the distortion it is. Test: harmonics appear and the dynamics don't change.
+2. **Round the corner.** The knee. The lesson exists (the knee in the spectrum, sent back once and remade); this move is Loudon's verdict on it and re-basing it on the first lesson.
+3. **Give it a memory.** The detector: peak against RMS, the ring against the one-pole. Two lessons exist (the window you can hear; one ring, two clocks); this move adds peak against RMS and takes Loudon's verdict on the two.
+4. **Split rise from fall.** Attack and release, with a switch that moves the smoother from before the curve to after it. Test: same times, different envelope.
+5. **Give back what was taken.** Makeup, auto makeup and mix. Test: a blind comparison, first unmatched and then matched by ear.
+6. **Choose what it listens to.** Sidechain filter, key solo, external key, stereo link. Test: the soloed key is a different performance.
+7. **Let it see the peak coming.** Lookahead and the limiter, with the overshoot measured and the latency counted. True peak last.
+8. **Turn the arrow round.** Feedback against feedforward on the same blocks. Test: the measured ratio against 2 − 1/R.
+9. **Count what a moving gain costs.** Ripple on a low note, aliasing from a fast gain, with and without oversampling.
+10. **Re-aim the blocks.** Limiter, expander, gate, de-esser, ducker, multiband, dynamic EQ, each made from the earlier lessons' compressor. The analog characters are researched here before anything is claimed about them.
+11. **Bind the sequence.** One index in this order, one check that runs every lesson's tests, and a challenge round, after the model of Dissolutions' learning sequences.
+
+**Open before the first move:** the tool. The three lessons that exist are Web Audio pages. Max work is paused on six sibling scrolls until there are Max patching standards, and this scroll doesn't say either way.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -52,6 +68,13 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-2026-11-30T11-00-29-05-00" -->
+### 2026-11-30 — Plan agreed: eleven moves, one lesson per section of the entry and one that binds them
+
+The first plan for this page, answering the standing order above. Loudon was sent it as a file beside the proposed entry and answered "Yes, write the Plan" on 2026-11-30, as the working session relays it. The eleven moves are the ones he was sent, word for word. The opening paragraph is compressed from the note that came with them, and the tool is left open at the foot, not decided.
+<sub>`plan-2026-11-30T11-00-29-05-00` · plan agreed · agreed 2026-11-30T11:00:29-05:00 · the Concierge, on Loudon's yes</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="backfill-2026-11-30" -->
 ### 2026-11-30 — backfilled from the bundle
 
