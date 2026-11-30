@@ -55,3 +55,14 @@ Kept in `pauses/pause-N.md`. In order:
 - Makers cannot hear. Every sound is measured, and waits for an ear.
 - Five makers at once share one Mac. Heavy tools (ComfyUI, Lettering, Manim at Piece) run one at a time; a maker that needs one says so in its line.
 - The bench appends to a Specialist's ledger and scroll in this checkout. Whether five makers doing that at the same hour collide is not tested; makers run the bench with `--no-present`, and the session presents each pause's five together.
+
+## Changed on 2026-11-29, at the restart
+
+Loudon, 2026-11-29, to six recommendations the session put to him after the Return: "agreed on all your recommendations, start the next five". What that changes here:
+
+- **A finished piece waits in the workshop until Loudon has looked at it.** The Return found that a proposal is published by the next push, because the public build does not filter on a section's status; the first eight were public before he had seen them. So step 7 (place) now comes after his look, in groups. The round's page (`all pieces.html`, built by `make-page.py`) is where he looks and listens; it must show workshop pieces as well as placed ones. This reverses, for this round, his 2026-11-10 word about reviewing in the palace itself, and he agreed to that.
+- **The depth stays**: one maker and one challenger per piece, one remake, a second verdict.
+- **A keep with one small fix needs no third verdict.** The maker verifies and applies it; the session looks. (Pause 2.)
+- **The session's own look is a step**, taken before the challenger reports and recorded in the piece's `challenge.md` where it found something. (Pause 2.)
+- **A reader says in its line when a piece would show a person's own conduct or a project's unreleased work**, and the session stops for Loudon there. (Pause 2; in `brief-v3.md`.)
+- **A second remake** for a kept piece whose challenger saw a better one is held case by case. Walk Ceremony's is held until another session's piece for that page exists.

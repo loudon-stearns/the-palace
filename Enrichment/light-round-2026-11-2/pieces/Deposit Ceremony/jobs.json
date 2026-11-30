@@ -47,5 +47,5 @@
       "heard_by": null
     }
   ],
-  "notes": "placed-before-read is the remake, after the challenge in challenge.md; words-wait is the first version, kept and not for placing. deposit-record.json is written once by `python3 make.py gather`; both scripts check it against git."
+  "notes": "The job placed-before-read is the piece: placed on 2026-11-29 as a proposal in Deposit Ceremony's rich face, after a second verdict of keep once one line changed, which the maker changed. It was finished on 2026-11-17 and held in the workshop until Loudon's word, because its line says how one deposit met its read. The working session sent him the picture on 2026-11-29 before he agreed to its placing; the bench records no words of his on it. The job words-wait is the first version; its challenger sent it back for a small remake and it is kept here, not placed. See challenge.md beside this file. deposit-record.json is written once by `python3 make.py gather`; both scripts check it against git."
 }
