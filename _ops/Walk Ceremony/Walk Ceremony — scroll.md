@@ -50,6 +50,67 @@ _Loudon's standing direction for this ceremony — never regenerated. It holds u
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-round-2026-11-walk" -->
+### 2026-11-29 — One walk through the palace, second cut. 59 s: four notes first, then the walk they came from (five pages, four typed links, footsteps across each), what the walk turned up, and the four notes again.
+
+Made for this page through the Shop, beside: A songline is a route that is also a song: walking it activates what it holds.. Nothing here is wired into the page; that is still the page's call.
+
+The whole round, with what each piece claims and who has heard or seen it, is on [D3.js's scroll](Shop/D3.js/D3.js — scroll.md) and [Kokoro's scroll](Shop/Kokoro/Kokoro — scroll.md) and [ffmpeg's scroll](Shop/ffmpeg/ffmpeg — scroll.md) and [Stable Audio Open's scroll](Shop/Stable Audio Open/Stable Audio Open — scroll.md) and [Sound from Code's scroll](Shop/Sound from Code/Sound from Code — scroll.md) and [Remotion's scroll](Shop/Remotion/Remotion — scroll.md) and [Whisper's scroll](Shop/Whisper/Whisper — scroll.md). Nobody has heard or seen any of these yet.
+
+**Artifacts:** (the sound and array files each job made are on this Mac and not in git, so they are not linked; the Concierge took their links out by hand)
+- [the film, second cut (the first is v1/one-walk-through-the-palace.mp4)](Enrichment/shop-round-2026-11/pieces/walk/one-walk-through-the-palace.mp4)
+- [its subtitles, one cue per spoken phrase](Enrichment/shop-round-2026-11/pieces/walk/walk-film.srt)
+- [the walk: each link taken, why, and what was noticed](Enrichment/shop-round-2026-11/pieces/walk/walk.json)
+- [D3: the Shop graph's forces on this data, then one change at a time, with room measured after each](Enrichment/shop-round-2026-11/pieces/walk/layout-measured.json)
+- [neighbourhood: graph.json](Enrichment/shop-round-2026-11/pieces/walk/graph.json)
+- [neighbourhood: layout.json](Enrichment/shop-round-2026-11/pieces/walk/layout.json)
+- [neighbourhood: stills/layout-A.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-A.svg)
+- [neighbourhood: stills/layout-B.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-B.svg)
+- [neighbourhood: stills/layout-C.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-C.svg)
+- [neighbourhood: stills/layout-D.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-D.svg)
+- [neighbourhood: stills/layout-E.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-E.svg)
+- [neighbourhood: stills/layout-F.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-F.svg)
+- [neighbourhood: stills/layout-G.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-G.svg)
+- [neighbourhood: extract-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/extract-stdout.txt)
+- [neighbourhood: layout-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/layout-stdout.txt)
+- [narration: narration.json](Enrichment/shop-round-2026-11/pieces/walk/narration.json)
+- [narration: narrate-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/narrate-stdout.txt)
+- [steps: steps.json](Enrichment/shop-round-2026-11/pieces/walk/steps.json)
+- [steps: steps-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/steps-stdout.txt)
+- [sounds: sounds.json](Enrichment/shop-round-2026-11/pieces/walk/sounds.json)
+- [sounds: cues.json](Enrichment/shop-round-2026-11/pieces/walk/cues.json)
+- [sounds: staged.json](Enrichment/shop-round-2026-11/pieces/walk/staged.json)
+- [sounds: sound-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/sound-stdout.txt)
+- [sounds: timeline-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/timeline-stdout.txt)
+- [sounds: stage-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/stage-stdout.txt)
+- [sounds: film/public/icons/page-1.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-1.png)
+- [sounds: film/public/icons/page-2.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-2.png)
+- [sounds: film/public/icons/page-3.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-3.png)
+- [sounds: film/public/icons/page-4.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-4.png)
+- [sounds: film/public/icons/page-5.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-5.png)
+- [sounds: film/public/cues.json](Enrichment/shop-round-2026-11/pieces/walk/film/public/cues.json)
+- [sounds: film/public/layout.json](Enrichment/shop-round-2026-11/pieces/walk/film/public/layout.json)
+- [sounds: film/public/fonts/IBMPlexMono-Regular.woff2](Enrichment/shop-round-2026-11/pieces/walk/film/public/fonts/IBMPlexMono-Regular.woff2)
+- [sounds: film/public/fonts/IBMPlexMono-SemiBold.woff2](Enrichment/shop-round-2026-11/pieces/walk/film/public/fonts/IBMPlexMono-SemiBold.woff2)
+- [One walk through the palace: join.json](Enrichment/shop-round-2026-11/pieces/walk/join.json)
+- [One walk through the palace: render-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/render-stdout.txt)
+- [One walk through the palace: join-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/join-stdout.txt)
+- [check: check-report.json](Enrichment/shop-round-2026-11/pieces/walk/check-report.json)
+- [check: readback/track.json](Enrichment/shop-round-2026-11/pieces/walk/readback/track.json)
+- [check: check-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/check-stdout.txt)
+- [check: stills/film-hook-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-hook-1280.png)
+- [check: stills/film-hook-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-hook-640.png)
+- [check: stills/film-walk-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-walk-1280.png)
+- [check: stills/film-walk-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-walk-640.png)
+- [check: stills/film-turned-up-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-turned-up-1280.png)
+- [check: stills/film-turned-up-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-turned-up-640.png)
+- [check: stills/film-end-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-end-1280.png)
+- [check: stills/film-end-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-end-640.png)
+- [check: stills-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/stills-stdout.txt)
+
+<sub>a link from the Shop · 6 pieces for Walk Ceremony · folder Enrichment/shop-round-2026-11/pieces/walk/ · presented 2026-11-29 by the bench (Shop/shop.mjs present)</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-walk-ceremony" -->
 ### 2026-11-17 — the second light enrichment round
 

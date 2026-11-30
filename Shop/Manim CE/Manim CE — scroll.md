@@ -53,6 +53,44 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-round-2026-11-wavetable" -->
+### 2026-11-17 — Can a loop hold a bell? 44 s: a bell, one slice of it looped, the same bell with four tones moved onto the lines (heard back to back, twice), and one way back by FM.
+
+Can a loop hold a bell, second cut. A narrated film for Wavetable Synthesis, Part IV, remade after a challenge so that one thing changes at a time
+
+Nobody has heard or watched this. It was challenged, remade once and kept on a second verdict; the first cut is in v1/. One gap is known and held: the ending changes two things and names one, since the pushed loop is also given a strike and a decay. The voice is synthetic (Kokoro) and the tones are computed. Made beside the sentence 'you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.' It is not placed on that page.
+
+What only an ear or an eye can say: Back to back, do the bell and the moved bell sound different, and does the difference read as less bell? Does the pushed loop sound like a way back? Is the voice sitting right against the tones?
+
+**What each piece claims, written before it was made:**
+- narration: Five sentences read by Kokoro (af_heart), each levelled alone to -16 LUFS, with Kokoro's own word times kept for cues and subtitles.
+- tones: Five sounds, each one change from the last: a bell by the page's rule (six partials at 187.5 Hz x n^1.5); 256 samples of it looped; the same bell with only the four off-line partials moved to the whole multiples the loop's FFT put them on (same strike, levels, decays); and the loop read by an FM-pushed phase ramp at 2.83 : 1, whose measured spectrum has 15 of its 21 strongest peaks between the lines.
+- film: The picture changes within one frame of every change of sound; the bell and the moved bell are heard back to back twice at identical level; the film ends on a sound, not a caption.
+- readback: Whisper (base) reads the final track back and the words match the script; every source sound is found in the final track where the scene logged it; the picture first changes within a frame of each tone.
+
+**Each piece, and who has heard or seen it:**
+- **narration**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Kokoro · nobody has heard this yet
+- **tones**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Sound from Code · nobody has heard this yet
+- **film**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Manim CE → Sound from Code → ffmpeg · nobody has heard or seen this yet
+- **readback**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Whisper → ffmpeg · nobody has heard this yet
+
+Nobody has heard or seen any of these yet.
+
+**Artifacts:** (the sound and array files each job made are on this Mac and not in git, so they are not linked; the Concierge took their links out by hand)
+- [the second cut (the first is in v1/)](Enrichment/shop-round-2026-11/pieces/wavetable/can-a-loop-hold-a-bell.mp4)
+- [its subtitles, one cue per spoken phrase](Enrichment/shop-round-2026-11/pieces/wavetable/can-a-loop-hold-a-bell.srt)
+- [narration: narration.json](Enrichment/shop-round-2026-11/pieces/wavetable/narration.json)
+- [tones: numbers.json](Enrichment/shop-round-2026-11/pieces/wavetable/numbers.json)
+- [Can a loop hold a bell? (second cut): cues.json](Enrichment/shop-round-2026-11/pieces/wavetable/cues.json)
+- [Can a loop hold a bell? (second cut): join.json](Enrichment/shop-round-2026-11/pieces/wavetable/join.json)
+- [readback: check-report.json](Enrichment/shop-round-2026-11/pieces/wavetable/check-report.json)
+- [readback: readback/final.json](Enrichment/shop-round-2026-11/pieces/wavetable/readback/final.json)
+- [what made each file, and who has heard or seen it](Enrichment/shop-round-2026-11/pieces/wavetable/provenance.json)
+- [the jobs as written](Enrichment/shop-round-2026-11/pieces/wavetable/jobs.json)
+
+<sub>study, 4 jobs · every job made through the bench, 2 batches from 2026-11-17 by wavetable maker at 694ea27e · folder Enrichment/shop-round-2026-11/pieces/wavetable/ · presented 2026-11-29 by the bench (Shop/shop.mjs present) on Manim CE's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="run-09223691c6" -->
 ### 2026-11-15 — 0.20.1 against 0.22.1, MathTex against MathTypst, probe
 

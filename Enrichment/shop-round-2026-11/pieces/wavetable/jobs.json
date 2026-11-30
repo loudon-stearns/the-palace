@@ -2,7 +2,9 @@
   "made_for": "Can a loop hold a bell, second cut. A narrated film for Wavetable Synthesis, Part IV, remade after a challenge so that one thing changes at a time",
   "tier": "study",
   "headline": "Can a loop hold a bell? 44 s: a bell, one slice of it looped, the same bell with four tones moved onto the lines (heard back to back, twice), and one way back by FM.",
-  "question": "Back to back, do the bell and the moved bell sound different, and is the difference the one the film names? Is the pushed loop a way back to your ear? Nobody has heard this file.",
+  "scroll_id": "shop-round-2026-11-wavetable",
+  "question": "Back to back, do the bell and the moved bell sound different, and does the difference read as less bell? Does the pushed loop sound like a way back? Is the voice sitting right against the tones?",
+  "notes": "Nobody has heard or watched this. It was challenged, remade once and kept on a second verdict; the first cut is in v1/. One gap is known and held: the ending changes two things and names one, since the pushed loop is also given a strike and a decay. The voice is synthetic (Kokoro) and the tones are computed. Made beside the sentence 'you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.' It is not placed on that page.",
   "artifacts": [
     { "path": "can-a-loop-hold-a-bell.mp4", "caption": "the second cut (the first is in v1/)" },
     { "path": "can-a-loop-hold-a-bell.srt", "caption": "its subtitles, one cue per spoken phrase" }

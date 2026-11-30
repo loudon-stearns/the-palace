@@ -53,6 +53,127 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-round-2026-11-walk" -->
+### 2026-11-29 — One walk through the palace, second cut. 59 s: four notes first, then the walk they came from (five pages, four typed links, footsteps across each), what the walk turned up, and the four notes again.
+
+One walk through the palace, a 59 s film, second cut after a challenge (the first is in v1/) for the Walk Ceremony page: a real path through the Palace Map, each kind of link heard as it is crossed, and the route played back as a song
+
+Nobody has heard or watched this. It was challenged, remade once and kept on a second verdict; the first cut is in v1/. Walked for this film on 2026-11-29 by its maker, by the page's own rules; not a ceremony run, and nothing in the palace was changed. The footsteps are model-made (Stable Audio Open) and the voice is synthetic (Kokoro). The walk's record, with why each link was taken, is walk.json. Made beside the sentence 'A songline is a route that is also a song: walking it activates what it holds.' It is not placed on that page.
+
+What only an ear or an eye can say: Do the four link sounds read as four different things, or as fake? Do the footsteps read as footsteps, and is the first step of the last crossing lost under the ring? Is "route" said as "root"? Are three lines of caption at each crossing too much to read?
+
+**What each piece claims, written before it was made:**
+- neighbourhood: The five pages of the walk and every page one typed link from them (86 pages, 107 links) from the Palace Map build of 2026-11-29, each step checked against the map and against the source page's frontmatter; settled by d3-force with room: pages use 83% of the frame against 65% under the Shop graph's forces, the walk's pages at least 283 px apart against 146, link crossings 21 against 305.
+- narration: Five sentences read by Kokoro (af_heart, seed 1129), no page title spoken; each levelled alone to -16 LUFS by one fixed gain and a peak limiter, after ffmpeg's loudnorm ran dynamic on all five when asked for linear.
+- steps: Sixteen footsteps, one generated take each (small-sfx, seeds 2001 to 2024, the sixteen that stand cleanest), by the recipe of the Shop's twenty-steps proof. Mood, not measurement: they say walking and nothing about the links.
+- sounds: One plucked-string sound for each kind of link the walk crosses, shaped after the attention that link type asks for, at the pitches claimed within 4 cents; the footsteps panned left and right; every sound laid on a whole frame.
+- film: Remotion carries a mix: 33 sounds (5 spoken sentences, 12 notes, 16 footsteps), each in its own Sequence, mono voice with stereo notes and steps, at 1920x1080 and 30 fps. ffmpeg brings the whole to -16 LUFS with one fixed gain and copies the picture.
+- check: Measured on the saved film: every source sound is found in the track at its planned place; the track matches a second mix built apart from Remotion; the picture changes on the frame of every sound; Whisper (base) reads the words back.
+
+**Each piece, and who has heard or seen it:**
+- **neighbourhood**, for Walk Ceremony, A songline is a route that is also a song: walking it activates what it holds. · hand: extract.mjs reads the Palace Map build and checks the walk against frontmatter → D3.js · nobody has seen this yet
+- **narration**, for Walk Ceremony, A songline is a route that is also a song: walking it activates what it holds. · Kokoro → ffmpeg · nobody has heard this yet
+- **steps**, for Walk Ceremony, A songline is a route that is also a song: walking it activates what it holds. · Stable Audio Open · nobody has heard this yet
+- **sounds**, for Walk Ceremony, A songline is a route that is also a song: walking it activates what it holds. · Sound from Code → hand: timeline.py lays every sound and change of picture on a frame; stage.py copies the pages' icons and the design system's fonts · nobody has heard or seen this yet
+- **film**, for Walk Ceremony, A songline is a route that is also a song: walking it activates what it holds. · Remotion → ffmpeg · nobody has seen this yet
+- **check**, for Walk Ceremony, A songline is a route that is also a song: walking it activates what it holds. · Whisper → ffmpeg · nobody has seen this yet
+
+Nobody has heard or seen any of these yet.
+
+**Artifacts:** (the sound and array files each job made are on this Mac and not in git, so they are not linked; the Concierge took their links out by hand)
+- [the film, second cut (the first is v1/one-walk-through-the-palace.mp4)](Enrichment/shop-round-2026-11/pieces/walk/one-walk-through-the-palace.mp4)
+- [its subtitles, one cue per spoken phrase](Enrichment/shop-round-2026-11/pieces/walk/walk-film.srt)
+- [the walk: each link taken, why, and what was noticed](Enrichment/shop-round-2026-11/pieces/walk/walk.json)
+- [D3: the Shop graph's forces on this data, then one change at a time, with room measured after each](Enrichment/shop-round-2026-11/pieces/walk/layout-measured.json)
+- [neighbourhood: graph.json](Enrichment/shop-round-2026-11/pieces/walk/graph.json)
+- [neighbourhood: layout.json](Enrichment/shop-round-2026-11/pieces/walk/layout.json)
+- [neighbourhood: stills/layout-A.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-A.svg)
+- [neighbourhood: stills/layout-B.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-B.svg)
+- [neighbourhood: stills/layout-C.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-C.svg)
+- [neighbourhood: stills/layout-D.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-D.svg)
+- [neighbourhood: stills/layout-E.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-E.svg)
+- [neighbourhood: stills/layout-F.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-F.svg)
+- [neighbourhood: stills/layout-G.svg](Enrichment/shop-round-2026-11/pieces/walk/stills/layout-G.svg)
+- [neighbourhood: extract-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/extract-stdout.txt)
+- [neighbourhood: layout-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/layout-stdout.txt)
+- [narration: narration.json](Enrichment/shop-round-2026-11/pieces/walk/narration.json)
+- [narration: narrate-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/narrate-stdout.txt)
+- [steps: steps.json](Enrichment/shop-round-2026-11/pieces/walk/steps.json)
+- [steps: steps-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/steps-stdout.txt)
+- [sounds: sounds.json](Enrichment/shop-round-2026-11/pieces/walk/sounds.json)
+- [sounds: cues.json](Enrichment/shop-round-2026-11/pieces/walk/cues.json)
+- [sounds: staged.json](Enrichment/shop-round-2026-11/pieces/walk/staged.json)
+- [sounds: sound-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/sound-stdout.txt)
+- [sounds: timeline-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/timeline-stdout.txt)
+- [sounds: stage-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/stage-stdout.txt)
+- [sounds: film/public/icons/page-1.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-1.png)
+- [sounds: film/public/icons/page-2.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-2.png)
+- [sounds: film/public/icons/page-3.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-3.png)
+- [sounds: film/public/icons/page-4.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-4.png)
+- [sounds: film/public/icons/page-5.png](Enrichment/shop-round-2026-11/pieces/walk/film/public/icons/page-5.png)
+- [sounds: film/public/cues.json](Enrichment/shop-round-2026-11/pieces/walk/film/public/cues.json)
+- [sounds: film/public/layout.json](Enrichment/shop-round-2026-11/pieces/walk/film/public/layout.json)
+- [sounds: film/public/fonts/IBMPlexMono-Regular.woff2](Enrichment/shop-round-2026-11/pieces/walk/film/public/fonts/IBMPlexMono-Regular.woff2)
+- [sounds: film/public/fonts/IBMPlexMono-SemiBold.woff2](Enrichment/shop-round-2026-11/pieces/walk/film/public/fonts/IBMPlexMono-SemiBold.woff2)
+- [One walk through the palace: join.json](Enrichment/shop-round-2026-11/pieces/walk/join.json)
+- [One walk through the palace: render-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/render-stdout.txt)
+- [One walk through the palace: join-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/join-stdout.txt)
+- [check: check-report.json](Enrichment/shop-round-2026-11/pieces/walk/check-report.json)
+- [check: readback/track.json](Enrichment/shop-round-2026-11/pieces/walk/readback/track.json)
+- [check: check-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/check-stdout.txt)
+- [check: stills/film-hook-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-hook-1280.png)
+- [check: stills/film-hook-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-hook-640.png)
+- [check: stills/film-walk-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-walk-1280.png)
+- [check: stills/film-walk-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-walk-640.png)
+- [check: stills/film-turned-up-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-turned-up-1280.png)
+- [check: stills/film-turned-up-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-turned-up-640.png)
+- [check: stills/film-end-1280.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-end-1280.png)
+- [check: stills/film-end-640.png](Enrichment/shop-round-2026-11/pieces/walk/stills/film-end-640.png)
+- [check: stills-stdout.txt](Enrichment/shop-round-2026-11/pieces/walk/stills-stdout.txt)
+- [what made each file, and who has heard or seen it](Enrichment/shop-round-2026-11/pieces/walk/provenance.json)
+- [the jobs as written](Enrichment/shop-round-2026-11/pieces/walk/jobs.json)
+
+<sub>study, 6 jobs · every job made through the bench, 5 batches from 2026-11-29 by walk maker at 5efed1f2, ab235f4b · folder Enrichment/shop-round-2026-11/pieces/walk/ · presented 2026-11-29 by the bench (Shop/shop.mjs present) on ffmpeg's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-round-2026-11-wavetable" -->
+### 2026-11-17 — Can a loop hold a bell? 44 s: a bell, one slice of it looped, the same bell with four tones moved onto the lines (heard back to back, twice), and one way back by FM.
+
+Can a loop hold a bell, second cut. A narrated film for Wavetable Synthesis, Part IV, remade after a challenge so that one thing changes at a time
+
+Nobody has heard or watched this. It was challenged, remade once and kept on a second verdict; the first cut is in v1/. One gap is known and held: the ending changes two things and names one, since the pushed loop is also given a strike and a decay. The voice is synthetic (Kokoro) and the tones are computed. Made beside the sentence 'you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.' It is not placed on that page.
+
+What only an ear or an eye can say: Back to back, do the bell and the moved bell sound different, and does the difference read as less bell? Does the pushed loop sound like a way back? Is the voice sitting right against the tones?
+
+**What each piece claims, written before it was made:**
+- narration: Five sentences read by Kokoro (af_heart), each levelled alone to -16 LUFS, with Kokoro's own word times kept for cues and subtitles.
+- tones: Five sounds, each one change from the last: a bell by the page's rule (six partials at 187.5 Hz x n^1.5); 256 samples of it looped; the same bell with only the four off-line partials moved to the whole multiples the loop's FFT put them on (same strike, levels, decays); and the loop read by an FM-pushed phase ramp at 2.83 : 1, whose measured spectrum has 15 of its 21 strongest peaks between the lines.
+- film: The picture changes within one frame of every change of sound; the bell and the moved bell are heard back to back twice at identical level; the film ends on a sound, not a caption.
+- readback: Whisper (base) reads the final track back and the words match the script; every source sound is found in the final track where the scene logged it; the picture first changes within a frame of each tone.
+
+**Each piece, and who has heard or seen it:**
+- **narration**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Kokoro · nobody has heard this yet
+- **tones**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Sound from Code · nobody has heard this yet
+- **film**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Manim CE → Sound from Code → ffmpeg · nobody has heard or seen this yet
+- **readback**, for Wavetable Synthesis — Deep Research & Higher-Dimensional Design, you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback. · Whisper → ffmpeg · nobody has heard this yet
+
+Nobody has heard or seen any of these yet.
+
+**Artifacts:** (the sound and array files each job made are on this Mac and not in git, so they are not linked; the Concierge took their links out by hand)
+- [the second cut (the first is in v1/)](Enrichment/shop-round-2026-11/pieces/wavetable/can-a-loop-hold-a-bell.mp4)
+- [its subtitles, one cue per spoken phrase](Enrichment/shop-round-2026-11/pieces/wavetable/can-a-loop-hold-a-bell.srt)
+- [narration: narration.json](Enrichment/shop-round-2026-11/pieces/wavetable/narration.json)
+- [tones: numbers.json](Enrichment/shop-round-2026-11/pieces/wavetable/numbers.json)
+- [Can a loop hold a bell? (second cut): cues.json](Enrichment/shop-round-2026-11/pieces/wavetable/cues.json)
+- [Can a loop hold a bell? (second cut): join.json](Enrichment/shop-round-2026-11/pieces/wavetable/join.json)
+- [readback: check-report.json](Enrichment/shop-round-2026-11/pieces/wavetable/check-report.json)
+- [readback: readback/final.json](Enrichment/shop-round-2026-11/pieces/wavetable/readback/final.json)
+- [what made each file, and who has heard or seen it](Enrichment/shop-round-2026-11/pieces/wavetable/provenance.json)
+- [the jobs as written](Enrichment/shop-round-2026-11/pieces/wavetable/jobs.json)
+
+<sub>study, 4 jobs · every job made through the bench, 2 batches from 2026-11-17 by wavetable maker at 694ea27e · folder Enrichment/shop-round-2026-11/pieces/wavetable/ · presented 2026-11-29 by the bench (Shop/shop.mjs present) on ffmpeg's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-kokoro" -->
 ### 2026-11-17 — the second light enrichment round
 

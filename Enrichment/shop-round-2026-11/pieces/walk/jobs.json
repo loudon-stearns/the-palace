@@ -2,8 +2,9 @@
   "made_for": "One walk through the palace, a 59 s film, second cut after a challenge (the first is in v1/) for the Walk Ceremony page: a real path through the Palace Map, each kind of link heard as it is crossed, and the route played back as a song",
   "tier": "study",
   "headline": "One walk through the palace, second cut. 59 s: four notes first, then the walk they came from (five pages, four typed links, footsteps across each), what the walk turned up, and the four notes again.",
-  "question": "Do the four link sounds read as four different things, and as less fake than the Shop's earlier synthesized cues? Do the footsteps land with the walker? Is the map roomy enough to follow at the size of a page embed? Nobody has heard or watched this file.",
-  "notes": "Walked for this film on 2026-11-29 by its maker, by the page's own rules; not a ceremony run, and nothing in the palace was changed. The walk's record, with why each link was taken, is walk.json. Made beside the sentence 'A songline is a route that is also a song: walking it activates what it holds.'",
+  "scroll_id": "shop-round-2026-11-walk",
+  "question": "Do the four link sounds read as four different things, or as fake? Do the footsteps read as footsteps, and is the first step of the last crossing lost under the ring? Is \"route\" said as \"root\"? Are three lines of caption at each crossing too much to read?",
+  "notes": "Nobody has heard or watched this. It was challenged, remade once and kept on a second verdict; the first cut is in v1/. Walked for this film on 2026-11-29 by its maker, by the page's own rules; not a ceremony run, and nothing in the palace was changed. The footsteps are model-made (Stable Audio Open) and the voice is synthetic (Kokoro). The walk's record, with why each link was taken, is walk.json. Made beside the sentence 'A songline is a route that is also a song: walking it activates what it holds.' It is not placed on that page.",
   "artifacts": [
     {
       "path": "one-walk-through-the-palace.mp4",
