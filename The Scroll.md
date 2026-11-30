@@ -74,6 +74,9 @@ on the present. Four zones, delimited by HTML-comment markers so machinery can t
   written by hand (`[caption](Dissolutions/proofs/x.html)`). A web page runs sandboxed on the piece
   origin and gets only what it declares in its own `<head>` (`piece:needs`, `piece:files`, `piece:net`,
   `piece:size`); the palace sizes it and quiets it for you (`_ops/rich-face/README.md` § What the page lets run).
+  A card with many pictures shows the first two and folds the rest behind one line, opened in place;
+  where a steward has marked its own checking pictures (`"evidence": true` on the artifact), exactly
+  those fold. Nothing leaves the trail: the fold is how a card is drawn.
 
 The source is **markdown** — a steward's output lands as one appended section, git diffs it
 cleanly, and STIGMERGY renders it natively in the phosphor register (the [[STIGMERGY#The look|STIGMERGY look]]
