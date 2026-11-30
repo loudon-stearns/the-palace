@@ -205,6 +205,8 @@ A pickup has two beats: **claim** it when you catch it, **close** it when the mo
 
 ## Open work, the whole list, 2026-11-29 evening
 
+*Superseded the same night by § Open work, revisited, at the end of this file. Kept for its commits and its numbering, which the struck lines cite.*
+
 Loudon: "Before moving on make a list of open work based on where we are at at the moment, I don't want to loose anything." This list is meant to be complete. It gathers the lists above; where it and an older section disagree, this is newer. Strike a line here when it lands, with the commit.
 
 **A. In flight today**
@@ -260,4 +262,84 @@ Loudon: "Before moving on make a list of open work based on where we are at at t
 40. The standing goal itself, not a task: "the constant use and development of the shop". Every item above is in service of it; the next maker should make through the Shop and leave both on the scroll.
 
 **Ruling, 2026-11-29, late.** Loudon, of the recorded squat and its redraws: "I think the fitted depth did give a better drawing, also, using a real pose made a really big difference, the pose feels natural. We should regularly be using real poses and getting the depth fitted, from there we can try more optimizations and tweaks." Figure Rig's card was reviewed on it the same hour: recorded poses and the fitted depth are its normal way, the hook is in the script its Run line names, and the Maker's pose branch says the same. The session's own eye had preferred the fixed plate's drawing; his overrules it. Next on Figure Rig, in his order ("from there"): the tweaks, which are other seeds, the fitted depth at lower strength, the ground left out of the depth plate, a seat under the seated figure, planted feet, the hand that inks as a knot, the figure small in the frame, and BLUELINE's own copy of the script, which is that project's call.
+
+## Partial close, 2026-11-29 night
+
+Loudon: "this was great progress, we have done much, lets do a partial closing of what we still needs to be placed into the palace, and revisit our open work." Not the Closing Well ceremony; the session stays open and the baton stays claimed.
+
+**Placed tonight.** The brief the review agents worked from, as `The Shop/The Shop — sketch — card review brief.md`. Everything else this session made was already committed: an audit found no file of its own outside git. The scratchpad's helper scripts were not kept; `node _ops/loudon-eval/read-answers.mjs` and the app's own count do their job.
+
+**What this session learned about working, for whoever holds this next.**
+- A review drafted by one agent per Specialist, each confined to its own page and ledger and told to quote exactly, is a real check on the elder. Four of the elder's readings of Loudon's answers were wrong, and the drafts found them. Read the drafts' own questions before the changes.
+- Loudon's answer on a scroll is an answer to what the section played, not to what its prose asked. Check the answer's own file list before reading meaning into it ("only wetter").
+- When the picture and the number disagree, the number is usually measuring something else: the soft edge of a silhouette read as depth; a page's own prose matching the word a script waited for. Look before trusting either.
+- On taste his eye decides, and the ledger should say when it overruled the maker's (the fitted depth's drawing). Say the disagreement once, then follow.
+- Tools get better fastest when his eye is on a thing within the hour. Figure Rig went from "odd" to recorded poses, fitted depth, planted feet, a seat and readable hands in one evening of small proofs, each put in front of him.
+- Another session ran a Shop round the same night (`shop-round-2026-11`, walk and wavetable pieces). Its ledger lines and scroll sections are not this session's; three ledgers it touched sat uncommitted at this close.
+
+## Open work, revisited, 2026-11-29 night
+
+Meant to be complete. Strike a line when it lands, with the commit.
+
+**A. On a scroll, waiting for Loudon's eye**
+1. Figure Rig, seven sections of 2026-11-29. Spoken to in conversation and on the ledger, but not answered on the scroll: the fitted depth ("great! big difference."), the five arms ("4th is best, but they are all awkward"), the squat redraw (his ruling). No word yet: the first reach redraw on three depths, the six recorded poses, planted feet and the seat, the figure filling the frame with fine-line hands, the redraws from the new plates.
+2. D3.js, the Shop graph given more room (`test-2026-11-29-shop-graph-spread`).
+3. Matplotlib, the thinner dial arrows (`test-2026-11-29-thinner-arrows`).
+
+**B. Waiting on a word from Loudon**
+4. The redraw's look, new tonight: the generator drew the figures unclothed, put a female chest on a male-dialled body, and moved from spare ink toward a fuller figure drawing. Clothe it? Name the sex? Keep the fuller look?
+5. Whether his conversation verdicts may be written onto the three Figure Rig sections as answers, as he allowed once for the beats clip.
+6. The six questions from the card reviews: CAD Drafter (which label), Mermaid ("straight"), Depth Anything ("Mono large"), Web Audio Worklet (did Chrome honour the blocks; which browser heard 702), AuK (did the voice hold), Sound from Code (what "only wetter" judged).
+7. The hum-lowered Oliveros room onto Pauline Oliveros's rich face.
+8. D3 pieces: modules by import map, or the whole library.
+9. Version and model moves, each "tried once, not adopted": p5.js to 2.x, Three.js to r187, Tone.js to 15.5.72, Matplotlib to 3.11.2; SAM 2.1 large into SAM's Run line; Depth Anything 3 for V2-Small; the model that spells as a second Lettering route; Typst beside LaTeX in Manim.
+10. Three frontmatter lines: FLUX's `tool` and forward vector (the route named now asks for payment), ComfyUI's and Blender's forward vectors. Figure Rig's forward vector may want a word too, now that poses come from recordings.
+11. BLUELINE's own copy of the rig script still makes the old plates: fixed depth, half-frame figure, one brush, typed poses. A project's call.
+12. His read of the marks behind the Maker's decision tree; the Maker's ledger owes two lines.
+13. The rule for settling "owed a review" lines against append-only ledgers (the two-forms trap); not in SCHEMA — Reference.
+14. Whether the bench may make a scroll on a page a piece is for.
+15. The later steps of bringing scroll review, stewardship and TRICKSTER together.
+
+**C. Figure Rig, the next tweaks** (his order: "from there we can try more optimizations and tweaks")
+16. Clothing and sex in the redraw, by the prompt first, then MPFB's own clothes on the body.
+17. Other seeds; the fitted depth at lower strength; the ground left out of the depth plate.
+18. The squat's floor hand sinks 6 cm since the feet were planted: the same IK on an arm.
+19. Recordings carry no collarbones, hands or fingers: shoulders that shrug, and the hands rig joined to a recorded pose.
+20. More poses: the index of every clip is in `_tools/mocap/cmu/`; `mocap_pose.py --scan` finds frames.
+21. A second body judged: the body with every dial at its end is made and unspoken to.
+22. A review of ledger items 11 to 13 once he has looked; the card's Not yet shown still lists the seat and planted feet as unshown.
+23. Why a redraw took 4.5 minutes late in the evening against 2.5 earlier.
+
+**D. He said yes, not done**
+24. Sound from Code: make the real "less fake" test, and take the stray question off the section that shows nothing for it.
+
+**E. Work the card reviews point at**
+25. Rich-face Kit: a piece that takes MIDI in its frame.
+26. Kokoro: render the `[RNBO](/ɹˈAnbˌO/)` override itself; the 2026-05-10 recipe's claim about Kuramoto against his "Kurimoto".
+27. p5.js under a real finger.
+28. AuK's Run script: `HF_HUB_DISABLE_IMPLICIT_TOKEN=1`.
+29. LightOnOCR-3: a general Mac runner.
+30. Whisper: listen to the wav; bring Capabilities and Strengths up to date.
+31. Stable Audio Open: the medium model heard again, level-matched.
+32. LaMa: the soft shape asked again; Moebius explained or dropped.
+33. Tone.js: a delay with its own character.
+34. Matplotlib: the pale-dots question asked again. Observable Plot: remake the Flocking pages on 0.6.19 if wanted.
+35. Each Specialist's own follow-ups, inside `The Shop/reviews/card-reviews-2026-11-29.html`.
+
+**F. Faults in the tools**
+36. The app serves mp4 with no video type.
+37. Rich-face Kit's checker and declared files; `web-smoke` reads an import map as script.
+38. `shop.mjs` logs nothing for a chain's `hand:` step and refuses a project's own instrument.
+39. App comments still call `obsidian://` canonical.
+40. Depth Anything's test photo has an unchecked licence.
+41. Scrolls saying "Owed in the ledger: nothing" on pages that owed a line.
+42. Remotion's version drift; Run lines naming venvs that may be gone.
+
+**G. Housekeeping**
+43. Five steward queue items dropped on 2026-11-17 and never re-queued: Rational Hearing, Splice Instrument Forge, Shepard Tone Synthesizer, Shimmer Cloud, Haptic Handwheel.
+44. Four WEAVE flags from the Obsidian deposit.
+45. Main is 244 commits ahead of origin; pushing is Loudon's.
+46. Merged app worktrees under `.claude/worktrees/` for Loudon to remove.
+47. This baton: claimed, long, and now mostly a log. When the goal's first loop is judged done, close with `close-handoff.mjs --partial --remainder`, carrying this list.
+48. The goal itself: the Shop gets used and gets better by use. Tonight is what that looks like when it works.
 
