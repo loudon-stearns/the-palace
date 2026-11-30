@@ -251,6 +251,12 @@ Nobody has seen these but the agent that made them.
 - [the script, with the fit](Shop/Figure Rig/proofs/2026-11-29-depth-fit/pose_rig_mpfb_v3.py)
 - [the run](Shop/Figure Rig/proofs/2026-11-29-depth-fit/run.sh)
 
+<!-- scroll:answer by="Loudon" date="2026-11-29" at="2026-11-30T03:17:58.178Z" files="Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-depth-fit%2Fdepth-old-against-new.png=3c9a4fc1442b;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-depth-fit%2Fthree-bodies.png=7ee5c869bcb3;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-depth-fit%2Frenders%2Fmpfb-v3%2Fpose_reach_male_fit%2Fdepth_plate.png=725612fb77c2;Shop%2FFigure%20Rig%2Fproofs%2F2026-11-29-depth-fit%2Frenders%2Fmpfb-v3%2Fpose_reach_female_old_heavy_short_fit%2Fdepth_plate.png=5122f4c9a3af" -->
+**Seen.** Loudon, 2026-11-29, marks only
+- flag · `three-bodies.png`
+- flag · `depth-old-against-new.png`
+<!-- /scroll:answer -->
+
 <sub>Figure Rig test proof, 2026-11-29 · Blender 5.1.2 headless, MPFB2 · `--depth-range fit` is the default in this folder's copy of the script and, since later the same day on Loudon's "great! big difference.", in the copy the card's Run line names; BLUELINE's own copy still maps 2.0 to 5.5 m · the OpenPose draw was not rerun · by the session holding the Shop baton</sub>
 <!-- /scroll:entry -->
 

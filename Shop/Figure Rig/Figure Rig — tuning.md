@@ -82,3 +82,4 @@ What each job taught the Figure Rig page. Opened on 2026-11-14 with the first ru
 - seen by Loudon · 2026-11-29 · `test-2026-11-29-redraw-from-new-plates` · "it is good. in the future we need to be more specific with basic human details: age, sex, build, race, etc..." · owed a review
 - seen by Loudon · 2026-11-29 · `test-2026-11-29-real-poses` · "these are good, none seems wrong to me." · owed a review
 - seen by Loudon · 2026-11-29 · `Shop/Figure Rig/proofs/2026-11-29-reach-arm/` · "flag arm-variants-close.png · flag arm-variants.png" · owed a review
+- seen by Loudon · 2026-11-29 · `test-2026-11-29-depth-fit` · "flag three-bodies.png · flag depth-old-against-new.png" · owed a review
