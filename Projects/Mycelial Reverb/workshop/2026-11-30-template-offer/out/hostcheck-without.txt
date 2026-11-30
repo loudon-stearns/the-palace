@@ -1,0 +1,4 @@
+  defaults again             rms  -21.2 dBFS  peak  -12.5 dBFS  centroid   6152 Hz  
+  the two renders of the defaults differ by 0.95 of peak: not deterministic
+  mix -> 0.00                rms  -16.8 dBFS  peak  -12.0 dBFS  centroid   4745 Hz  differs from defaults by 1.2 of peak
+HOST CHECK FAILED

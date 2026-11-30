@@ -1,0 +1,11 @@
+loaded Grower Test (VST3, Loudon Live) from /tmp/mycl-offer/tpl/plugins/Grower/build/GrowerTest_artefacts/Release/VST3/Grower Test.vst3
+parameters:
+  Feedback           0.60             automatable
+  Mix                0.50             automatable
+  Bypass             Off              automatable
+render (one second each, from a fresh start):
+  defaults                   rms  -21.1 dBFS  peak  -11.8 dBFS  centroid   6167 Hz  
+  defaults again             rms  -21.2 dBFS  peak  -12.5 dBFS  centroid   6147 Hz  
+  the two renders of the defaults differ by 0.95 of peak: it grows, as it says
+  mix -> 0.00                rms  -16.8 dBFS  peak  -12.0 dBFS  centroid   4745 Hz  differs from defaults by 1.2 of peak
+HOST CHECK PASSED

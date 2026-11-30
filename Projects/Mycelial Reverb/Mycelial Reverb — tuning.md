@@ -31,3 +31,13 @@ What Mycelial Reverb's steward cycles taught the page, and the changes to the ho
    > - Does the tail turn to a wash sooner as the colony grows? Once, and then not (measured 2026-11-29, `workshop/2026-11-29-wash/`). A colony with no loop is a tree, and in a tree every echo back to the spore is an out-and-back trip, an even number of samples, so it can fill only half the time slots. The odd slots open with an odd-length loop or a fruiting body an odd distance from the spore, at about 25 threads. From then on, half of all samples carry an echo after about 115 ms at every size, while RT60 goes on growing, because the threads stay about 9 ms long. Whether an ear hears the wash where the count says is not yet heard.
 
 - run · 2026-11-29 · cycle 1 · taught item 1, proposed item 2 for canon
+
+## From cycle 2 — 2026-11-29
+
+3. A hook added to the template's processor must go through small template helpers, as deliverNote does, because if constexpr skips code only inside a template; build a plugin that does not use the hook before trusting it. *(offered by the steward, cycle 2)*
+4. **Proposed for canon** · 2026-11-29 · [[Mycelial Reverb]] · § Where things sit, the paragraph beginning 'It does not use the [[VST Template]]'s shared processor and editor.' — a sentence added at its end · canon change owed *(proposed by the steward, cycle 2)*
+   Why: the page says the gap is worth offering; it should say the offer exists and what it covers
+   Path: `Projects/Mycelial Reverb.md`
+   > Two of those three gaps, state beyond the knobs and acts, are written up as an offer to the template: a patch with opt-in hooks, built and checked in a copy on a toy plugin, with the template itself untouched (`workshop/2026-11-30-template-offer/`). The editor gap is still open.
+
+- run · 2026-11-29 · cycle 2 · taught item 3, proposed item 4 for canon

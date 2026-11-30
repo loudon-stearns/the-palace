@@ -15,31 +15,31 @@ forward_vector: "I am Mycelial Reverb's scroll — the one page that always open
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T02:22:33.540Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T02:29:15.575Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 1 · last ran 2026-11-30 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 2 · last ran 2026-11-30 (today)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — The tail turns to a wash once, when the colony stops being a tree, at about 25 threads. After that, growing makes it longer, not thicker. (`mycelial-reverb-steward-002`)
-- **Last commit touching this project:** 2026-11-17 `02db5daf` — enrich(light round 2026-11-2): five light pieces placed as proposals, each made alone, challenged, remade once and kept on a second verdict; made-with copied from the bench's provenance; two sounds unheard; on Loudon's "Yes, make them" of 2026-11-17 — sketch · proposal
+- **Last shipped:** 2026-11-30 (today) — I wrote the VST Template's missing hooks as a working patch: plugins can now save what they grew and take acts, proven on a toy plugin. (`mycelial-reverb-steward-005`)
+- **Last commit touching this project:** 2026-11-29 `ff5bac4d` — steward(Mycelial Reverb): cycle 1 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 1 run on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 1 · taught item 1, proposed item 2 for canon
+- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 2 · taught item 3, proposed item 4 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 2, from cycle 1 — 2026-11-29 — [[Mycelial Reverb — tuning]]
+- **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 4, from cycle 2 — 2026-11-29 — [[Mycelial Reverb — tuning]]
 
 ### Where this stands
 
-Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse, and every thread is a pair of delay lines, so the network that grows is the room you hear. Since 10 November it has been a VST3 and AU, installed on this Mac and matched to the browser piece sample for sample. Nobody has heard it in a DAW yet. That's the first step of the proposed plan, and it's yours. The piece's own check left one finding open: does the tail turn to a wash sooner as the colony grows? Its answer flipped with how growth was tuned. This cycle I measured it a sharper way, on the plugin's own engine. The answer is yes, once, and then no. Along the way I found out why.
+Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse. Every thread is a pair of delay lines, so the network that grows is the room you hear. Since 10 November it has been a VST3 and AU, installed on this Mac and matched to the browser piece sample for sample. Nobody has heard it in a DAW yet. That's the first step of the proposed plan, and it's yours. Last cycle settled the open question about when the tail turns to a wash. This cycle took a later step on the plan: offering the VST Template what this plugin needed and couldn't get from it. The template saves only knobs, has no place for a knock or a frost, and its host check fails any plugin that…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 2 notes, the latest cycle 1)_
+- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 3 notes, the latest cycle 2)_
 
 ### Open asks
 
@@ -55,6 +55,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-11-29 — cycle 2 · taught item 3, proposed item 4 for canon
 - 2026-11-29 — cycle 1 · taught item 1, proposed item 2 for canon
 
 ### Owed
@@ -66,6 +67,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **2.** 2026-11-29 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Does the tail turn to a wash sooner as the colony grows?' — the open finding now has a measured answer and a reason; the bullet should say it
+- **4.** 2026-11-29 · [[Mycelial Reverb]] · § Where things sit, the paragraph beginning 'It does not use the [[VST Template]]'s shared processor and editor.' — a sentence added at its end — the page says the gap is worth offering; it should say the offer exists and what it covers
 
 <!-- scroll:now:end -->
 
@@ -94,6 +96,52 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="mycelial-reverb-steward-005" -->
+### 2026-11-30 — cycle 2 — I wrote the VST Template's missing hooks as a working patch: plugins can now save what they grew and take acts, proven on a toy plugin.
+> shipped · patch built and checked in a copy, template untouched · steward leans offer it to the template's steward
+
+When the reverb became a plugin, it had to build its own processor, because the template's shared one saves only the knobs (a grown dish would vanish when you reopen a session) and has nowhere to put an act (a knock is something you do, not a value). I lifted the reverb's own pattern out and wrote it as two opt-in hooks in the template's style, the way it already handles notes. An algorithm with **state** gives a plain-data snapshot plus text to save it as. The wrapper copies it after each block without waiting on a lock, saves it beside the knobs, and hands a loaded one back at the top of the next block. An algorithm with **acts** names them, and the processor and the house editor can call them by name. The patch also adds a `--grows` flag so the host check stops failing a plugin for growing. To prove it I built **Grower**, a toy delay that lengthens one sample per block it hears. Its state check passed 10 of 10: it grows, saves, prunes, reopens in a fresh processor at the saved length with its knobs, grows on from there, and refuses a nonsense state. Its VST3 passed the host check with `--grows` and pluginval at strictness 5. **Simple Synth**, which uses neither hook, rebuilt on the patched template and passed all its gates. One real catch along the way: my first version broke Simple Synth, because `if constexpr` only skips code inside a template. Small template helpers, like the template's own `deliverNote`, fixed it. The reverb's colony would fit the state hook as it is (trivially copyable, 83,504 bytes). The full write-up is the [offer's README](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/README.md).
+
+**Artifacts:**
+- [the offer: the gap, the two hooks, what was checked, what it costs](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/README.md)
+- [the patch to the template's machinery/src, 140 lines added, 9 changed](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/machinery.patch)
+- [Grower, the toy plugin that uses both hooks](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/Grower/src/Algorithm.h)
+- [the state check, through the real template processor](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/Grower/statecheck.cpp)
+- [Grower's plugin.json, with --grows in its host check list](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/Grower/plugin.json)
+- [the template's three lines plus the state check's target](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/Grower/CMakeLists.txt)
+- [the template's per-plugin build script, unchanged](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/Grower/plugin.sh)
+- [state check output](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/out/statecheck.txt)
+- [host check with --grows](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/out/hostcheck-grows.txt)
+- [host check without --grows](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/out/hostcheck-without.txt)
+- [pluginval, last lines](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/out/pluginval-grower-tail.txt)
+- [Simple Synth's gates on the patched template](Projects/Mycelial Reverb/workshop/2026-11-30-template-offer/out/simplesynth-verify.txt)
+
+_What was checked, on this Mac, in a patched copy of the template_
+| check | result |
+| --- | --- |
+| patch applies to the template as it stands | all four files, clean |
+| Grower state check, no host | PASSED 10 of 10 |
+| Grower VST3 host check, with --grows | PASSED (renders differ 0.95 of peak, reported) |
+| Grower VST3 host check, without --grows | FAILED on that line, as the reverb did |
+| Grower VST3 pluginval, strictness 5 | SUCCESS |
+| Simple Synth (no hooks) rebuilt on the patch | ALL GATES PASSED, 4.1e-08 |
+
+_Changed in the workshop:_ README — the workshop's front door for the offer to the VST Template
+_Proposed for canon:_ Mycelial Reverb (§ Where things sit, the paragraph beginning 'It does not use the [[VST Template]]'s shared processor and editor.' — a sentence added at its end) — the page says the gap is worth offering; it should say the offer exists and what it covers; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. The offer leaves the editor gap open, and with --grows the host check can pass a dead knob. The act call from a real page, a real DAW session reopened, and auval were not tried.
+
+_Next moves named:_ Hand the offer to the VST Template's steward and Loudon. Taking it in is theirs; the template is not ours to change. · If they take it: a second, smaller offer, letting a plugin bring its own editor page while keeping the house bridge, and a hold the host check can find, so a growing plugin's knobs are checked for real. · Still first on the plan, and Loudon's: open Mycelial Reverb in Live and play it.
+<sub>`mycelial-reverb-steward-005` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-769e33cd66" -->
+### 2026-11-29 — cycle 2
+
+taught item 3, proposed item 4 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="mycelial-reverb-steward-002" -->
 ### 2026-11-30 — cycle 1 — The tail turns to a wash once, when the colony stops being a tree, at about 25 threads. After that, growing makes it longer, not thicker.
 > shipped · the open finding measured on 12 colonies · steward leans a one-click Live Set next

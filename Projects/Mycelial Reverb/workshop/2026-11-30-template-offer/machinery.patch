@@ -1,0 +1,246 @@
+diff -ru a/machinery/src/HostCheck.cpp tpl/machinery/src/HostCheck.cpp
+--- a/machinery/src/HostCheck.cpp	2026-10-21 10:41:41
++++ tpl/machinery/src/HostCheck.cpp	2026-11-29 21:31:30
+@@ -16,7 +16,10 @@
+ // sound evolves on its own (Frustration) would pass a before-and-after check
+ // with a dead knob; comparing two renders from the same start does not.
+ //
+-// Exit 0 when the plugin loaded, its defaults rendered the same twice, every
++// A plugin that grows by design (its sound changes the dish it plays through) says
++// --grows: the two renders are reported, and their drift is not a failure.
++//
++// Exit 0 when the plugin loaded, its defaults rendered the same twice (or it grows), every
+ // named parameter was found and automatable, every render was finite, and
+ // every move changed the sound.
+ //
+@@ -213,6 +216,9 @@
+     }
+     if (midiProxies > 0) std::printf ("  (and %d MIDI CC proxies the VST3 wrapper adds)\n", midiProxies);
+ 
++    bool grows = false;
++    for (int a = 2; a < argc; ++a) if (juce::String (argv[a]) == "--grows") grows = true;
++
+     std::vector<float> defaults;
+     for (auto* p : plugin->getParameters()) defaults.push_back (p->getValue());
+     auto restoreDefaults = [&]
+@@ -231,12 +237,14 @@
+     const double drift = distance (base, again);
+     const bool deterministic = drift < 1e-6;
+     report ("defaults again", again, deterministic ? "(same as the first)" : "");
+-    if (! deterministic) std::printf ("  the two renders of the defaults differ by %.2g of peak: not deterministic\n", drift);
+-    ok = ok && base.finite && base.rms > 1e-5 && deterministic;
++    if (! deterministic) std::printf (grows ? "  the two renders of the defaults differ by %.2g of peak: it grows, as it says\n"
++                                            : "  the two renders of the defaults differ by %.2g of peak: not deterministic\n", drift);
++    ok = ok && base.finite && base.rms > 1e-5 && (deterministic || grows);
+ 
+     for (int a = 2; a < argc; ++a)
+     {
+         const juce::String arg (argv[a]);
++        if (arg == "--grows") continue;
+         const auto id = arg.upToFirstOccurrenceOf ("=", false, false);
+         const auto text = arg.fromFirstOccurrenceOf ("=", false, false);
+         auto* p = findParam (id);
+diff -ru a/machinery/src/PluginEditor.cpp tpl/machinery/src/PluginEditor.cpp
+--- a/machinery/src/PluginEditor.cpp	2026-10-28 18:23:39
++++ tpl/machinery/src/PluginEditor.cpp	2026-11-29 21:31:30
+@@ -42,7 +42,10 @@
+         .withResourceProvider ([this] (const juce::String& url) { return provide (url); })
+         .withNativeFunction ("pluginInfo",
+             [this] (const juce::Array<juce::var>&, juce::WebBrowserComponent::NativeFunctionCompletion done)
+-            { done (pluginInfo()); });
++            { done (pluginInfo()); })
++        .withNativeFunction ("act",   // act (name): an act from algo::Algorithm::kActs; answers whether there is one
++            [this] (const juce::Array<juce::var>& args, juce::WebBrowserComponent::NativeFunctionCompletion done)
++            { done (args.size() > 0 && proc.requestAct (args[0].toString())); });
+ 
+     for (const auto& s : algo::kParams)
+     {
+diff -ru a/machinery/src/PluginProcessor.cpp tpl/machinery/src/PluginProcessor.cpp
+--- a/machinery/src/PluginProcessor.cpp	2026-10-28 18:22:57
++++ tpl/machinery/src/PluginProcessor.cpp	2026-11-29 21:38:26
+@@ -155,6 +155,19 @@
+         alg.reset (values.data());
+     }
+ 
++    if constexpr (tpl::HasState<algo::Algorithm>)
++        if (hasPending.load (std::memory_order_acquire))
++            if (const juce::SpinLock::ScopedTryLockType l (stateLock); l.isLocked())
++            {
++                tpl::restoreTo (alg, *shared);
++                hasPending.store (false, std::memory_order_release);
++            }
++
++    if constexpr (tpl::HasActs<algo::Algorithm>)
++        for (int a = 0; a < kNumActs; ++a)
++            for (int k = actReq[(size_t) a].exchange (0); k > 0; --k)
++                tpl::actOn (alg, a);
++
+     // Targets are read once per block; the smoothing runs per sample.
+     std::array<double, algo::kNumParams> target {}, plain {};
+     for (int i = 0; i < algo::kNumParams; ++i)
+@@ -217,8 +230,31 @@
+             }
+         }
+     }
++
++    if constexpr (tpl::HasState<algo::Algorithm>)
++        if (! hasPending.load (std::memory_order_acquire))
++            if (const juce::SpinLock::ScopedTryLockType l (stateLock); l.isLocked())
++            {
++                tpl::snapshotOf (alg, *shared);
++                hasSnapshot.store (true, std::memory_order_release);
++            }
+ }
+ 
++bool Processor::requestAct (int index)
++{
++    if (index < 0 || index >= kNumActs) return false;
++    actReq[(size_t) index].fetch_add (1);
++    return true;
++}
++
++bool Processor::requestAct (const juce::String& name)
++{
++    if constexpr (tpl::HasActs<algo::Algorithm>)
++        for (int a = 0; a < kNumActs; ++a)
++            if (name == tpl::actName<algo::Algorithm> (a)) return requestAct (a);
++    return false;
++}
++
+ int Processor::readFeed (float* dest, int maxFrames)
+ {
+     const auto r = feed.read (juce::jmin (maxFrames, feed.getNumReady()));
+@@ -240,17 +276,43 @@
+    #endif
+ }
+ 
++// The knobs as before. An algorithm with state adds its last snapshot as text, in one
++// child, ALGORITHM; a plugin without state saves exactly what it always did.
+ void Processor::getStateInformation (juce::MemoryBlock& dest)
+ {
+-    if (auto xml = apvts.copyState().createXml())
+-        copyXmlToBinary (*xml, dest);
++    auto xml = apvts.copyState().createXml();
++    if (xml == nullptr) return;
++
++    if constexpr (tpl::HasState<algo::Algorithm>)
++        if (hasSnapshot.load (std::memory_order_acquire))
++        {
++            auto copy = std::make_unique<Snapshot>();
++            { const juce::SpinLock::ScopedLockType l (stateLock); *copy = *shared; }
++            xml->createNewChildElement ("ALGORITHM")->addTextElement (juce::String (tpl::encodeOf<algo::Algorithm> (*copy)));
++        }
++    copyXmlToBinary (*xml, dest);
+ }
+ 
++// A state that is cut off or not sane is refused by decode(), and the algorithm stays as it was.
+ void Processor::setStateInformation (const void* data, int size)
+ {
+-    if (auto xml = getXmlFromBinary (data, size))
+-        if (xml->hasTagName (apvts.state.getType()))
+-            apvts.replaceState (juce::ValueTree::fromXml (*xml));
++    auto xml = getXmlFromBinary (data, size);
++    if (xml == nullptr || ! xml->hasTagName (apvts.state.getType())) return;
++
++    if constexpr (tpl::HasState<algo::Algorithm>)
++        if (auto* a = xml->getChildByName ("ALGORITHM"))
++        {
++            auto loaded = std::make_unique<Snapshot>();
++            if (tpl::decodeTo<algo::Algorithm> (a->getAllSubText().toStdString(), *loaded))
++            {
++                const juce::SpinLock::ScopedLockType l (stateLock);
++                *shared = *loaded;
++                hasSnapshot.store (true, std::memory_order_release);
++                hasPending.store (true, std::memory_order_release);
++            }
++        }
++    if (auto* a = xml->getChildByName ("ALGORITHM")) xml->removeChildElement (a, true);
++    apvts.replaceState (juce::ValueTree::fromXml (*xml));
+ }
+ 
+ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
+diff -ru a/machinery/src/PluginProcessor.h tpl/machinery/src/PluginProcessor.h
+--- a/machinery/src/PluginProcessor.h	2026-10-28 18:22:57
++++ tpl/machinery/src/PluginProcessor.h	2026-11-29 21:38:26
+@@ -8,6 +8,11 @@
+ 
+ #include <array>
+ #include <atomic>
++#include <concepts>
++#include <iterator>
++#include <memory>
++#include <string>
++#include <type_traits>
+ 
+ namespace tpl
+ {
+@@ -26,6 +31,42 @@
+             else    alg.noteOff (note);
+         }
+     }
++
++    // An algorithm whose state is more than its knobs (a grown network, a learned table)
++    // gives itself a Snapshot: plain copyable data the audio thread can copy without
++    // allocating, and text for the host's save. The wrapper copies a snapshot out after
++    // every block if it can take the lock without waiting, saves the last one beside the
++    // knobs, and hands a loaded one back at the top of the next block. reset() must then
++    // clear what is sounding and keep what was grown.
++    template <typename A>
++    concept HasState = std::is_trivially_copyable_v<typename A::Snapshot>
++        && requires (A a, const A ca, typename A::Snapshot s, const typename A::Snapshot cs, std::string t)
++        {
++            ca.snapshot (s);
++            a.restore (cs);
++            { A::encode (cs) } -> std::convertible_to<std::string>;
++            { A::decode (t, s) } -> std::same_as<bool>;
++        };
++
++    template <typename A> struct SnapshotOf { struct type {}; };
++    template <HasState A> struct SnapshotOf<A> { using type = typename A::Snapshot; };
++
++    // An algorithm that takes acts, things a player does that are not values (a knock,
++    // a frost, a new seed), names them in kActs and gives itself act (index). They are
++    // not host parameters, so nothing automates them; the editor calls them by name and
++    // the wrapper delivers each at the top of the next block.
++    template <typename A>
++    concept HasActs = requires (A a) { { A::kActs[0] } -> std::convertible_to<const char*>; a.act (0); };
++
++    template <typename A> constexpr int numActs() { if constexpr (HasActs<A>) return (int) std::size (A::kActs); else return 0; }
++
++    // Templates, as deliverNote is, so an algorithm without the hooks never compiles the calls.
++    template <typename A, typename S> void snapshotOf (const A& a, S& s) { if constexpr (HasState<A>) a.snapshot (s); }
++    template <typename A, typename S> void restoreTo (A& a, const S& s)  { if constexpr (HasState<A>) a.restore (s); }
++    template <typename A, typename S> std::string encodeOf (const S& s)  { if constexpr (HasState<A>) return A::encode (s); else return {}; }
++    template <typename A, typename S> bool decodeTo (const std::string& t, S& s) { if constexpr (HasState<A>) return A::decode (t, s); else return false; }
++    template <typename A> void actOn (A& a, int i) { if constexpr (HasActs<A>) a.act (i); }
++    template <typename A> const char* actName (int i) { if constexpr (HasActs<A>) return A::kActs[i]; else return ""; }
+ }
+ 
+ class Processor : public juce::AudioProcessor
+@@ -59,6 +100,12 @@
+ 
+     juce::AudioProcessorValueTreeState apvts;
+ 
++    // Acts (message thread): by index into algo::Algorithm::kActs, or by name. False if
++    // there is no such act. Each request is delivered once, at the top of the next block.
++    static constexpr int kNumActs = tpl::numActs<algo::Algorithm>();
++    bool requestAct (int index);
++    bool requestAct (const juce::String& name);
++
+     // Harness only: when set, processBlock writes every probe of every sample
+     // here, probe-major (probe j, sample i at data[j * steps + i]).
+     struct ProbeSink { double* data = nullptr; long steps = 0; long pos = 0; };
+@@ -89,6 +136,13 @@
+     std::array<Smoother, algo::kNumParams> smooth {};
+     std::array<double, algo::kNumParams> values {};
+     std::atomic<bool> needsReset { true };
++
++    using Snapshot = typename tpl::SnapshotOf<algo::Algorithm>::type;
++    juce::SpinLock stateLock;
++    std::unique_ptr<Snapshot> shared = std::make_unique<Snapshot>();   // guarded by stateLock
++    std::atomic<bool> hasSnapshot { false };   // shared holds a copy of the algorithm, or a loaded state
++    std::atomic<bool> hasPending { false };    // shared holds a loaded state the audio thread has not taken
++    std::array<std::atomic<int>, (size_t) (kNumActs > 0 ? kNumActs : 1)> actReq {};
+ 
+     juce::AbstractFifo feed { kFeedFrames };
+     std::array<float, (size_t) kFeedFrames * kFeedWidth> feedRing {};

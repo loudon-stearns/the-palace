@@ -1,0 +1,12 @@
+Grower through the patched template Processor:
+  200 blocks of sound grow 48 -> 248: grower 1 248 200       ok
+  requestAct("prune") is known                               ok
+  requestAct("frost") is refused: Grower has no frost        ok
+  prune, then one block: back to 48, grown to 49: grower 1 49 201 ok
+  a fresh Processor reopens to the saved growth: grower 1 248 200 ok
+  and the knobs came back beside it (mix 0.2)                ok
+  and it goes on growing from there: grower 1 249 201        ok
+  an insane state is refused; the growth stays: grower 1 249 201 ok
+  requestAct("knock") is known                               ok
+  the knock reached the sound, into silence (sum |y| = 6.323) ok
+STATE CHECK PASSED
