@@ -50,6 +50,203 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-blocked-not-prompted" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Blocked, Not Prompted
+
+The job what-the-block-held is the piece (blocked-not-prompted-v2.*): placed on 2026-11-30 as a proposal in the page's rich face, after a second verdict of keep and a fix to the caption's words. The job words-already-there is the first version (blocked-not-prompted.*); its challenger sent it back and it is kept here, not placed. The job authored-block re-emits the June block in Blender. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it ("place them all"), and the bench records no words of his on the piece. See challenge.md beside this file.
+
+**What each piece claims, written before it was made:**
+- prompt-only-seeds: The control arm, widened from two seeds to ten: the kept prompt-only workflow, unchanged but for the seed, at the seeds written in preregistration.md before any render, plus seed 7 again on a freshly started server.
+- blocked-rerun: The kept blocked fill at seed 7, re-rendered today from the kept passes and workflow, gives June's frame pixel for pixel; prompt-only seed 7 straight after it on the same server gives today's seed 7, not June's.
+- words-already-there: The adjectives were already in the prompt. With one prompt that says "dramatic low angle", ten prompt-only seeds all put the figure facing the camera and none is seen from below; the same prompt, seed and steps over a Blender block put the camera below and behind the figure.
+- authored-block: The June block, re-emitted headless from copies of its own scripts, gives the kept passes pixel for pixel; read back from the scene, its camera sits 0.436 m up, in front of and to the left of a figure facing it, pitched up 20.41 degrees.
+- what-the-block-held: What the block authored and the fill kept is the camera beneath the figure, looking up: zero of ten words-only frames are seen from beneath, and the blocked fill is. The block also authored a figure facing the camera; the fill turned it away and drew one leg as a blade.
+
+**Each piece, and who has seen it:**
+- **prompt-only-seeds**, for Blocked, Not Prompted, You don't write "dramatic low angle, intense" and hope; you put the camera at the worm's-eye and the model renders the drama you built. · ComfyUI → hand: render.py drives the ComfyUI card's comfy_run.py once per seed; it skips a seed whose PNG exists, so a bench run over existing renders hashes them and does not re-render (the renders were made 2026-11-29, 61 to 102 s each) · nobody has seen this yet
+- **blocked-rerun**, for Blocked, Not Prompted, You don't write "dramatic low angle, intense" and hope; you put the camera at the worm's-eye and the model renders the drama you built. · ComfyUI → hand: rerun_blocked.py uploads the kept pose, depth and canny passes under their own names, queues the kept two-pass workflow, then prompt-only seed 7; it skips if all four outputs exist, so a bench run over them hashes and does not re-render (the render took 567.9 s on 2026-11-29) · nobody has seen this yet
+- **words-already-there**, for Blocked, Not Prompted, You don't write "dramatic low angle, intense" and hope; you put the camera at the worm's-eye and the model renders the drama you built. · hand: the kept Blender clay and passes of 2026-06-13 (Shop/Blender/tests, commit d571eb7f), copied and read, not rerun → ComfyUI → Drawn SVG → hand: render.py renders the nine preregistered prompt-only seeds and seed 7 through the ComfyUI card's comfy_run.py; rerun_blocked.py re-renders the kept blocked fill and checks it against June's; make.py lays out the strip as SVG, rasterises it through headless Chrome and counts judgments.json into the check file · nobody has seen this yet
+- **authored-block**, for Blocked, Not Prompted, You don't write "dramatic low angle, intense" and hope; you put the camera at the worm's-eye and the model renders the drama you built. · Blender → hand: copies of Shop/Blender/tests/blocking/pose_and_emit.py and draw_passes.py, unchanged, run in blender/blocking/; cam_info.py reads the camera and the rig's bones out of the saved .blend · nobody has seen this yet
+- **what-the-block-held**, for Blocked, Not Prompted, You don't write "dramatic low angle, intense" and hope; you put the camera at the worm's-eye and the model renders the drama you built. · Blender → ComfyUI → Drawn SVG → hand: make2.py crops Blender's clay pass as ComfyUI's ControlNet crops a hint (centre, to 3:4), draws a side view of the authored camera from authored_camera.json, lays the strip out as SVG and rasterises it through headless Chrome · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [prompt-only-seeds: renders/prompt_only_seed1.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed1.png)
+- [prompt-only-seeds: renders/prompt_only_seed2.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed2.png)
+- [prompt-only-seeds: renders/prompt_only_seed3.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed3.png)
+- [prompt-only-seeds: renders/prompt_only_seed4.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed4.png)
+- [prompt-only-seeds: renders/prompt_only_seed5.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed5.png)
+- [prompt-only-seeds: renders/prompt_only_seed6.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed6.png)
+- [prompt-only-seeds: renders/prompt_only_seed7.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed7.png)
+- [prompt-only-seeds: renders/prompt_only_seed8.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed8.png)
+- [prompt-only-seeds: renders/prompt_only_seed9.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed9.png)
+- [prompt-only-seeds: renders/prompt_only_seed42.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed42.png)
+- [prompt-only-seeds: renders/prompt_only_seed1.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed1.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed2.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed2.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed3.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed3.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed4.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed4.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed5.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed5.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed6.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed6.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed7.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed7.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed8.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed8.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed9.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed9.report.json)
+- [prompt-only-seeds: renders/prompt_only_seed42.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/prompt_only_seed42.report.json)
+- [prompt-only-seeds: renders/check/prompt_only_seed7_fresh-server.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/check/prompt_only_seed7_fresh-server.png)
+- [prompt-only-seeds: renders/check/prompt_only_seed7_fresh-server.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/check/prompt_only_seed7_fresh-server.report.json)
+- [blocked-rerun: renders/check/blocked_seed7_fill_today.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/check/blocked_seed7_fill_today.png)
+- [blocked-rerun: renders/check/blocked_seed7_refined_today.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/check/blocked_seed7_refined_today.png)
+- [blocked-rerun: renders/check/prompt_only_seed7_after-blocked.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/check/prompt_only_seed7_after-blocked.png)
+- [blocked-rerun: renders/check/rerun_blocked.report.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/renders/check/rerun_blocked.report.json)
+- [words-already-there: blocked-not-prompted.svg](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blocked-not-prompted.svg)
+- [words-already-there: blocked-not-prompted.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blocked-not-prompted.png)
+- [words-already-there: blocked-not-prompted-check.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blocked-not-prompted-check.json)
+- [authored-block: blender/passes/rgb.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/rgb.png)
+- [authored-block: blender/passes/depth.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/depth.png)
+- [authored-block: blender/passes/normal.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/normal.png)
+- [authored-block: blender/passes/openpose.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/openpose.png)
+- [authored-block: blender/passes/canny.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/canny.png)
+- [authored-block: blender/passes/lineart.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/lineart.png)
+- [authored-block: blender/passes/pose_keypoints.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/passes/pose_keypoints.json)
+- [authored-block: blender/blocking/dramatic-lunge.blend](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/blocking/dramatic-lunge.blend)
+- [authored-block: blender/authored_camera.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/authored_camera.json)
+- [what-the-block-held: blocked-not-prompted-v2.svg](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blocked-not-prompted-v2.svg)
+- [what-the-block-held: blocked-not-prompted-v2.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blocked-not-prompted-v2.png)
+- [what-the-block-held: blocked-not-prompted-v2-check.json](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blocked-not-prompted-v2-check.json)
+- [what-the-block-held: blender/rgb_as_controlnet_saw_it.png](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/blender/rgb_as_controlnet_saw_it.png)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/jobs.json)
+
+<sub>sketch, 5 jobs · every job made through the bench, 4 batches from 2026-11-30 by BNP maker at dcbe9d53 · folder Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/ · presented 2026-11-30 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-the-scroll" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: The Scroll
+
+The job four-zones-v2 is the piece: placed on 2026-11-30 as a proposal in The Scroll's rich face, after a second verdict of keep and one small fix it asked for. The job four-zones is the first version; its challenger sent it back and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it ("place them all"), and the bench records no words of his on the piece. See challenge.md beside this file. offer-v2.py/.txt are offers for the page (offer-lost-ids.* is the first, superseded count). second-count.txt is the section count a second way.
+
+**What each piece claims, written before it was made:**
+- four-zones: In one real scroll (Haptic Handwheel — scroll, all 16 versions in git to 64710f35), each new trail section entered at the top of the trail, and every older section was still there in the next version, in its order, with its body unchanged; the Plan zone changed in one version (2026-10-13), the Standing Orders zone in one (2026-10-16), and Now grew in steps as new blocks appeared in it, not with the trail. The rules are the page's; this instance and its test are the maker's.
+- four-zones-v2: In one chosen scroll (Haptic Handwheel — scroll, its 16 versions in git to 64710f35; the median tracked scroll has 5 at that commit), each new trail section entered at the top of the trail, and every older section was still there in the next version, in order, with its text unchanged. The Plan zone changed in one version (2026-10-13) and its change was logged in that same version as the new section at the top of the trail, as § The Plan says; the Standing Orders zone changed in one version (2026-10-16); Now grew in steps of its own, not with the trail. The instance and its test are the maker's; elsewhere in the palace sections are edited in place.
+
+**Each piece, and who has seen it:**
+- **four-zones**, for The Scroll, Four zones, delimited by HTML-comment markers so machinery can tell them apart: · hand: make.py gather reads git only (git log and git show at 64710f35) into versions.json and neighbours.json, and copies the pinned scroll beside them → Drawn SVG: make.py draws sixteen columns and their joining bands from versions.json alone, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x · nobody has seen this yet
+- **four-zones-v2**, for The Scroll, Four zones, delimited by HTML-comment markers so machinery can tell them apart: · hand: make2.py gather reads git only, pinned at 64710f35 (adds the zones' placeholder state; counts every tracked scroll there by opening marker) → Drawn SVG: make2.py draws the four zones in sixteen columns from versions-v2.json, Plan and Standing Orders at a fixed 13 px, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [four-zones: four-zones.svg](Enrichment/light-round-2026-11-2/pieces/The Scroll/four-zones.svg)
+- [four-zones: four-zones.png](Enrichment/light-round-2026-11-2/pieces/The Scroll/four-zones.png)
+- [four-zones: facts.json](Enrichment/light-round-2026-11-2/pieces/The Scroll/facts.json)
+- [four-zones-v2: four-zones-v2.svg](Enrichment/light-round-2026-11-2/pieces/The Scroll/four-zones-v2.svg)
+- [four-zones-v2: four-zones-v2.png](Enrichment/light-round-2026-11-2/pieces/The Scroll/four-zones-v2.png)
+- [four-zones-v2: facts-v2.json](Enrichment/light-round-2026-11-2/pieces/The Scroll/facts-v2.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/The Scroll/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/The Scroll/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 3 batches from 2026-11-30 by scroll maker at dcbe9d53 · folder Enrichment/light-round-2026-11-2/pieces/The Scroll/ · presented 2026-11-30 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-preset-oracle" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Preset Oracle's one piece
+
+The job one-card-whole-remake is the piece: placed on 2026-11-30 as a proposal in Preset Oracle's rich face, after a second verdict of keep. The job one-card-whole is the first version; its challenger kept the picture and sent the words back, and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it ("place them all"), and the bench records no words of his on the piece. See challenge.md beside this file. No card's Hidden Transmission is in the picture or in any file here that git tracks; the byte copy of the instrument, which carries the deck, is ignored by the round's .gitignore.
+
+**What each piece claims, written before it was made:**
+- one-card-whole: One card, whole, as the oracle deals it: the six parts the page lists on a single card, and its theme seeding its constraint. On the page: 'The philosophy is not window dressing; it is the seed of the constraint.' The red thread between theme and guidance is the maker's reading. In a seeded sample of 20 of the 170 cards, all 20 tie guidance to theme, 2 by restating it more than constraining it; this card is shown because the page already quotes its name and theme, not because it is the strongest tie.
+- one-card-whole-remake: The remake after the challenge, drawn over the same kept plate (sha256 478d18a7…14f0, checked in the file and in the SVG's embedded copy), never recaptured. The page's claim and the maker's reading now stand on separate lines: 'The theme seeds the constraint: the page's claim.' and 'Typical, by the maker's reading of 20 cards; shown because the page quotes it.' 'seeds' sits on the theme's row so the thread reads theme to guidance; the instrument's eye is named in the margin.
+
+**Each piece, and who has seen it:**
+- **one-card-whole**, for Preset Oracle, Each card has six parts: · hand: Preset Oracle — the instrument itself, a byte copy of 'Preset Oracle — the oracle.html' at 1315454d, driven in headless Chrome over CDP: HERACLITUS typed, which deals the card with two hints face-up; Math.random seeded (mulberry32, seed 7); the pointer parked below the card so the eye's pupil sits low; the transmission's text made transparent under the static, which is otherwise the instrument's own → Drawn SVG: the plate on Drafting Table paper, the six parts numbered in the page's order, red boxes on the theme's and the guidance's words and one red thread between them; PNG through headless Chrome at 2x · nobody has seen this yet
+- **one-card-whole-remake**, for Preset Oracle, Each card has six parts: · hand: Preset Oracle — the kept plate.png from the job one-card-whole, the instrument's own screen, not recaptured → Drawn SVG: the remade annotations over the kept plate; PNG through headless Chrome at 2x · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [one-card-whole: one-card-whole.svg](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole.svg)
+- [one-card-whole: one-card-whole.png](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole.png)
+- [one-card-whole: plate.png](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/plate.png)
+- [one-card-whole: plate.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/plate.json)
+- [one-card-whole: drawing.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/drawing.json)
+- [one-card-whole: deck.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/deck.json)
+- [one-card-whole: sample.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/sample.json)
+- [one-card-whole: chords.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/chords.json)
+- [one-card-whole-remake: one-card-whole-2.svg](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole-2.svg)
+- [one-card-whole-remake: one-card-whole-2.png](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole-2.png)
+- [one-card-whole-remake: drawing-2.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/drawing-2.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 2 batches from 2026-11-30 by preset-oracle maker at dcbe9d53 · folder Enrichment/light-round-2026-11-2/pieces/Preset Oracle/ · presented 2026-11-30 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-lao-tzu" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Lao Tzu
+
+The job one-character-three-times-v2 is the piece: placed on 2026-11-30 as a proposal in Lao Tzu's rich face, after a second verdict of keep and one small fix it asked for. The job one-character-three-times is the first version; its challenger sent it back and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it ("place them all"), and the bench records no words of his on the piece. See challenge.md beside this file.
+
+**What each piece claims, written before it was made:**
+- one-character-three-times: In the received text the Way and the telling are one character, 道, written three times in 道可道非常道. English has to choose: to keep one word all through, Chalmers (1868) coins a verb and Carus (1898) calls the Way Reason; to keep the name Tao, Legge (1891) and this page's wording let the middle word split off. The translation has already traded the character for a pointer.
+- one-character-three-times-v2: In the received text the line writes one character, 道, three times in six. As a verb it has several senses (Carus 1898: to walk or tread, to speak or declare, to argue or reason). For the middle 道, Legge takes 'trodden', this page's wording 'told', Carus 'reasoned', and Chalmers coins 'tau-ed'; only Carus and Chalmers give the middle the same root as the outer two. Chalmers glossed his coinage '(reasoned)', so he and Carus make the trade at the same place, 'reason'; Legge makes it at 'trodden' and this page at 'told'.
+
+**Each piece, and who has seen it:**
+- **one-character-three-times**, for Lao Tzu, The thing itself can't be captured in words; the moment you name it you've traded it for a pointer. · Drawn SVG → hand: make.py reads sources.json (every word checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns as SVG, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG · nobody has seen this yet
+- **one-character-three-times-v2**, for Lao Tzu, The thing itself can't be captured in words; the moment you name it you've traded it for a pointer. · Drawn SVG → hand: make-v2.py reads sources-v2.json (every word, and Carus's list of senses, checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns with the sense each middle word takes, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [one-character-three-times: lao-tzu.svg](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lao-tzu.svg)
+- [one-character-three-times: lao-tzu.png](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lao-tzu.png)
+- [one-character-three-times: lao-tzu-check.json](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lao-tzu-check.json)
+- [one-character-three-times-v2: lao-tzu-v2.svg](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lao-tzu-v2.svg)
+- [one-character-three-times-v2: lao-tzu-v2.png](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lao-tzu-v2.png)
+- [one-character-three-times-v2: lao-tzu-v2-check.json](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/lao-tzu-v2-check.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Lao Tzu/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 3 batches from 2026-11-30 by Lao Tzu maker at dcbe9d53 · folder Enrichment/light-round-2026-11-2/pieces/Lao Tzu/ · presented 2026-11-30 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-comic-and-cinema-two-ways-of-seeing" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Comic and Cinema — Two Ways of Seeing
+
+The job clock-not-motion is the piece: placed on 2026-11-30 as a proposal in the page's rich face, after a second verdict of keep with no fix. The job time-not-motion is the first version; its challenger sent its words back, and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it ("place them all"), and the bench records no words of his on the piece. See challenge.md beside this file. No sound: BLUELINE's baton (line 73): 'Unreleased music stays off the palace. The repo is public: no song audio'. The files under project/ are byte copies of BLUELINE's tracked files (boards @ 2dbd5172, make_cuts.py and the timing table @ 4588d2d6, tempo-map/cut.py and tempo_map.py @ 5426e608).
+
+**What each piece claims, written before it was made:**
+- time-not-motion: BLUELINE's six animatic boards, laid as a comic strip, last as long as the reader looks; in its first cut with sound (cut 1 of 2, 2026-10-29, the one picked) the song sets each board's hold, 16, 8, 4, 8, 16 and 16 beats at 127 BPM, quickening into the drop at beat 132, while each board stays a still. What crossed the seam in that cut was time, not motion. The seam is on the page; 'time, not motion' is the maker's reading of the project's make_cuts.py.
+- clock-not-motion: The remake after challenge. BLUELINE's six boards as storyboards have no clock: each lasts as long as the reader looks. In its animatic cut of 2026-10-29 (cut 1 of 2, the one picked), each board is held for a counted number of the song's beats, 16, 8, 4, 8, 16 and 16 at 127 BPM, chosen on the song's grid, and no board moves. At this rung, the animatic, the clock crosses the seam and motion does not; the project's own ladder is storyboard, animatic, motion. The seam is on the page; 'the clock, not motion' for this cut is the maker's reading of make_cuts.py, with the frames read a second way through the project's tempo-map/cut.py.
+
+**Each piece, and who has seen it:**
+- **time-not-motion**, for Comic and Cinema — Two Ways of Seeing, [[BLUELINE]] is built across this divide: it storyboards in the comic way (compressed, abstract, a panel that asks the reader to finish it) and then renders toward the cinematic (it moves, it embodies). · hand: BLUELINE (the six animatic boards, and the beats and rule of make_cuts.py, copied into project/ and read by make.py, not rerun: the song is unreleased and stays out) → Drawn SVG: make.py draws the two tiers, the film strip and the seconds ruler, and rasterize.mjs sets them in IBM Plex Mono through Playwright's Chromium at 2x · nobody has seen this yet
+- **clock-not-motion**, for Comic and Cinema — Two Ways of Seeing, [[BLUELINE]] is built across this divide: it storyboards in the comic way (compressed, abstract, a panel that asks the reader to finish it) and then renders toward the cinematic (it moves, it embodies). · hand: BLUELINE (the six animatic boards; the beats and rule of make_cuts.py, read by make_v2.py and checked frame for frame against plan() in the project's tempo-map/cut.py, both copied into project/; nothing rerun with the song, which is unreleased) → Drawn SVG: make_v2.py draws the two tiers, the film strip and the seconds ruler, and rasterize.mjs sets them in IBM Plex Mono through Playwright's Chromium at 2x · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [time-not-motion: time-not-motion.png](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/time-not-motion.png)
+- [time-not-motion: time-not-motion.svg](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/time-not-motion.svg)
+- [time-not-motion: timing.json](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/timing.json)
+- [clock-not-motion: clock-not-motion.png](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/clock-not-motion.png)
+- [clock-not-motion: clock-not-motion.svg](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/clock-not-motion.svg)
+- [clock-not-motion: timing-v2.json](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/timing-v2.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 2 batches from 2026-11-30 by comic-cinema maker at 815f8198, dcbe9d53 · folder Enrichment/light-round-2026-11-2/pieces/Comic and Cinema — Two Ways of Seeing/ · presented 2026-11-30 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-deposit-ceremony" -->
 ### 2026-11-17 — the second light enrichment round
 

@@ -85,6 +85,29 @@ _No plan agreed yet. Until there is one, the work leans on the page's forward ve
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-preset-oracle" -->
+### 2026-11-30 — the second light enrichment round
+
+Made for this page through the Shop, beside: Each card has six parts:. Nothing here is wired into the page; that is still the page's call.
+
+The whole round, with what each piece claims and who has seen it, is on [Drawn SVG's scroll](Shop/Drawn SVG/Drawn SVG — scroll.md). Nobody has seen any of these yet.
+
+**Artifacts:**
+- [one-card-whole: one-card-whole.svg](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole.svg)
+- [one-card-whole: one-card-whole.png](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole.png)
+- [one-card-whole: plate.png](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/plate.png)
+- [one-card-whole: plate.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/plate.json)
+- [one-card-whole: drawing.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/drawing.json)
+- [one-card-whole: deck.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/deck.json)
+- [one-card-whole: sample.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/sample.json)
+- [one-card-whole: chords.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/chords.json)
+- [one-card-whole-remake: one-card-whole-2.svg](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole-2.svg)
+- [one-card-whole-remake: one-card-whole-2.png](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/one-card-whole-2.png)
+- [one-card-whole-remake: drawing-2.json](Enrichment/light-round-2026-11-2/pieces/Preset Oracle/drawing-2.json)
+
+<sub>a link from the Shop · 2 pieces for Preset Oracle · folder Enrichment/light-round-2026-11-2/pieces/Preset Oracle/ · presented 2026-11-30 by the bench (Shop/shop.mjs present)</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="preset-oracle-018" -->
 ### 2026-11-07 — My eye now floats huge over the whole page, the pointer is a star of light, and what that taught went into Playful Interface Design and Merleau-Ponty.
 > shipped · the eye, the cursor, the transparency · click-through 15/15 headless · driven live with Loudon · canon edits on his word
