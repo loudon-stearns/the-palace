@@ -484,3 +484,9 @@ Item 51 again: seven of the room's outgoing messages are cut in the arc. The co-
 - run · 2026-11-11 · v1.19 · close-2026-11-11-hook-pilot (signed 2026-11-11 "Yes, close it"; placed the same day, the baton row held for his read before it is written) · taught item 91
 
 - run · 2026-11-17 · v1.19 · close-461ef644-ledger-column (signed 2026-11-17, "keep the run line, just not the long note"; its drafted lesson let go on his word) · nothing new
+
+## From the daily-pages-navigator close — 2026-11-30
+
+92. **Items 90 and 91 seen a third time, a shortened question reached canon by relay, and a cold read's "no check" was wrong where the arc cut the tool output.** In session 76f62b48 the working session built the navigator and, with the Concierge, wrote the house writes; the moderator read the day back. Item 90's stake (no second reader of the placement) and item 91's (the room's own part in house work) stood again, and the room named them at the panel. A shortened version of Loudon's question reached canon by relay (item 88's family): the ledger's item 133 held "Build the 'daily pages' list as a tool any session can print?", while the question as he was asked was either/or, "Should I build the "daily pages" list as a tool any session can print, or would you rather go for mornings as real sidebar rows?". It is corrected in the Daily Page's ledger at placing. And the moderator's "no check behind 'slept'" was wrong where the arc had cut the tool output (item 86 seen again): the app's error strings were in the room's `list_task_runs` read. Data, not a spec change; the version stays v1.19.
+
+- run · 2026-11-30 · v1.19 · close-2026-11-30-daily-pages-navigator (signed 2026-11-30 "Yes, as written"; placed the same day) · taught item 92
