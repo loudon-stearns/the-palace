@@ -1,14 +1,14 @@
 {
-  "date": "2026-10-25",
-  "measured": "2026-10-25T21:10:35.662Z",
-  "commit": "17d80be6699991475a1c02082d4aae3306b18c85",
+  "date": "2026-11-30",
+  "measured": "2026-11-30T19:36:16.566Z",
+  "commit": "6dc28d008e78d8115e01b7893cab62938b82ceff",
   "dirty": [],
-  "claude_code": "2.1.308",
+  "claude_code": "2.1.330",
   "probe": "claude -p /context (no model call, $0)",
   "cost_usd": 0,
   "jewel": "v1.3",
-  "total": 9756,
-  "palace_total": 8845,
+  "total": 11045,
+  "palace_total": 9045,
   "before_jewel": 658,
   "missing": [],
   "files": [
@@ -81,8 +81,8 @@
       "loaded_as": "CHILD.md",
       "type": "Project",
       "kind": "child",
-      "shown": "2k",
-      "tokens": 2000
+      "shown": "2.2k",
+      "tokens": 2200
     },
     {
       "order": 9,
@@ -90,15 +90,15 @@
       "loaded_as": "~/.claude/projects/-Users-loudonstearns-Documents-The-Palace/memory/MEMORY.md",
       "type": "AutoMem",
       "kind": "operator memory",
-      "shown": "911",
-      "tokens": 911
+      "shown": "2k",
+      "tokens": 2000
     }
   ],
   "harness": {
-    "System prompt": 2500,
-    "System tools": 2800,
-    "System tools (deferred)": 13500,
-    "Custom agents": 191,
-    "Skills": 7700
+    "System prompt": 4100,
+    "System tools": 988,
+    "System tools (deferred)": 14400,
+    "Custom agents": 282,
+    "Skills": 10000
   }
 }
