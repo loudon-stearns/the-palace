@@ -3,3 +3,6 @@ ltc-cli
 reader/build/
 reader/build.configure.log
 writer-core/writer-cli
+jam/jam-cli
+edge/edge-cli
+edge/edge-cli-broken

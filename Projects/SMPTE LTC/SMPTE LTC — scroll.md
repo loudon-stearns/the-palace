@@ -15,32 +15,31 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T04:09:32.260Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T04:29:17.093Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 16 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 9 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 17 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 10 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — Jam sync, built and checked: a reader feeding an encoder, so a damaged tape leaves clean and the clock runs through a dropout. (`smpte-ltc-steward-038`)
-- **Last commit touching this project:** 2026-11-29 `3cf44224` — steward(SMPTE LTC): cycle 15 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-30 (today) — The output stage, built and measured: every edge at its exact moment, softened to the standard's 25 µs, which 48 kHz cannot carry and 96 kHz can. (`smpte-ltc-steward-040`)
+- **Last commit touching this project:** 2026-11-29 `b44a8685` — steward(SMPTE LTC): cycle 16 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/SMPTE LTC/build/jam/jam-cli`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 16 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 16 · taught item 26, proposed item 27 for canon
+- **Runs:** 17 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 17 · taught item 28, proposed item 29 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 7 — items 8, 11, 18, 20, 22, 24, 27; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 27, from cycle 16 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Proposed for canon:** 8 — items 8, 11, 18, 20, 22, 24, 27, 29; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 29, from cycle 17 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC teaches timecode as sound, with GoButton's ltc.js as the specification every other copy is held to. The C++ core, the reader plugin and the gen~ codeboxes have all been held to it; the writer plugin waits for VST Template to carry the host's playhead, which you chose on Saturday. The page names jam sync among LTC's cousins, the regenerator that rebuilds a damaged signal and runs on through a dropout, and until today nothing here made one. This cycle built it in plain C++ on the core, in the Build move's workshop: the careful reader listens, GoButton's encoder speaks, and the regenerator steers its count by the writer's law, never setting, only moving. It is checked against the pla…
+SMPTE LTC teaches timecode as sound, with GoButton's ltc.js as the specification every other copy is held to; the C++ core, the reader plugin, the gen~ codeboxes and a jam sync have all been held to it, and the writer plugin waits for VST Template to carry the host's playhead. One thing had stayed rough since cycle 10: every copy wrote the encoder's bare square, a flip on the first sample after each bit boundary, as hard as a sample allows, while the page says the standard asks for a 25 µs rise and that chasing machines read their phase from the edges. This cycle built the stage between the encoder and the cable, in plain C++ on the core, and measured what it does at five sample rates.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 13 notes, the latest cycle 16)_
+- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 14 notes, the latest cycle 17)_
 - **rough since cycle 7:** Nobody has listened to it yet: the three stereo files and the Live Set from last cycle are unheard. _(in 7 notes, the latest cycle 16)_
 - **rough since cycle 10:** The output edge is square, not the standard's 25 µs, and the plugin form of the regenerator waits on the same playhead the writer does. _(in 2 notes, the latest cycle 16)_
 - **rough since cycle 11:** Nobody has listened to it yet: the Set has not been opened in Live, so the Sampler playing the whole tape at unity and the editor on a live track are unproved there; _(in 2 notes, the latest cycle 15)_
@@ -64,6 +63,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 17 · taught item 28, proposed item 29 for canon
 - 2026-11-29 — cycle 16 · taught item 26, proposed item 27 for canon
 - 2026-11-29 — cycle 15 · taught item 25
 - 2026-11-29 — cycle 14 · taught item 23, proposed item 24 for canon
@@ -71,8 +71,7 @@ _None._
 - 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
 - 2026-11-29 — cycle 11 · taught item 17, proposed item 18 for canon
 - 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
-- 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
-- _…and 8 more in the trail below._
+- _…and 9 more in the trail below._
 
 ### Owed
 
@@ -89,6 +88,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **22.** 2026-11-29 · [[SMPTE LTC]] · § The teaching room, the paragraph's first two sentences ('Count and Bits are built … through [[Enrichment]].') — Build now exists and is checked, so item 14's 'Build is still to make' is behind.
 - **24.** 2026-11-29 · [[SMPTE LTC]] · § The builds, the bullet that begins 'A gen~ encoder and reader in a Max for Live device', appended after its last sentence — The gen~ bullet says the device ran once in Live and nothing about whether its copies agree with the specification; now they are shown to, and the page's rule that every copy is held to the first should name it.
 - **27.** 2026-11-29 · [[SMPTE LTC]] · § The builds, a new bullet after the C++ core and reader plugin bullet — The page names jam sync among LTC's cousins and the builds list has nothing for it; now one exists, is checked against the specification, and carries a measured lesson the chase room only implied.
+- **29.** 2026-11-29 · [[SMPTE LTC]] · § The fine points, the 'Level and edge' bullet, appended after its last sentence — The page asks for the standard's rise and says nothing about what a sample rate can carry; the stage measured it, and the number changes which sample rate a timecode output should run at.
 
 <!-- scroll:now:end -->
 
@@ -116,6 +116,49 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-040" -->
+### 2026-11-30 — cycle 17 — The output stage, built and measured: every edge at its exact moment, softened to the standard's 25 µs, which 48 kHz cannot carry and 96 kHz can.
+> shipped · 45 claims hold · the edge rough since cycle 10 is paid · steward leans on to the writer plugin when the playhead lands
+
+The stage (`build/edge/edge.hpp`) wraps the encoder, works out where inside the last sample each flip really fell from the same phase numbers encodeSample uses, and renders every step as an error-function edge centred on that moment with the rise asked for. It looks ahead three samples at 48 kHz, allocates nothing, and could sit on the audio thread of the writer plugin. Measured, with the rendered samples sinc-interpolated the way a converter plays them: asked for 25 µs, 96 kHz plays 25.0 µs to 0.1 % of the ideal; 48 kHz plays 29.7 µs with a 5 % wobble, because a 25 µs edge is barely more than one of its samples, and the softest edge 48 kHz carries cleanly rises in 52 µs, twice the standard. So the standard's edge is a 96 kHz fact, and a 48 kHz LTC output is really specifying its converter's filter. The encoder's own square, played by a converter, overshoots every step by 99 % and carries 5.5 dB more energy above 10 kHz than the 25 µs edge: the buzz and bleed the page warns of. All 2899 flips in a second sit a half-bit or a bit apart to within a millionth of a sample; the square's are late by up to a sample at 44.1 kHz. GoButton's and the careful reader name every frame from the shaped tape that they name from the square, at four sample rates and three frame rates, three samples later. And a chaser timing the crossings gets 1.3 µs RMS from the true edge on the shaped tape against 6.7 µs on the square: the page's 'to within a bit' is the frame reader's resolution, and the output stage is what lets a chaser do twenty times better. Broken on purpose (the one-pole's 2.2 for the erf's 2.5631), the 96 kHz rise plays 29 µs and the check fails. The picture shows one flip at 48 and 96 kHz against the ideal, and the rise each rate can carry; the two files put the square in the left ear and the stage in the right. The Shop's menu was read first and its Matplotlib made the figure in the house style. The stray compiled jam-cli the scroll warned about is now ignored by the workshop's .gitignore, like the other two binaries.
+
+**Artifacts:**
+- [One flip at 48 and 96 kHz as a converter plays it, square against the stage against the ideal, and the rise each sample rate can carry.](Projects/SMPTE LTC/build/edge/out/the edge.png)
+- [48 kHz, 30 fps, six seconds: the encoder's square in the left ear, the stage's 25 µs edge in the right (stays on this Mac).](Projects/SMPTE LTC/build/edge/out/edge — square left, 25 µs right.wav)
+- [The same at 96 kHz, where the edge is really carried (stays on this Mac).](Projects/SMPTE LTC/build/edge/out/edge — square left, 25 µs right (96 kHz).wav)
+- [The stage: exact edge times from the encoder's phase, erf edges, a three-sample lookahead at 48 kHz.](Projects/SMPTE LTC/build/edge/edge.hpp)
+- [The stage on the command line, every edge's time on stderr.](Projects/SMPTE LTC/build/edge/edge-cli.cpp)
+- [45 claims: rise, ringing, spectrum, edge times, the readers, a chaser's timer, and the break on purpose.](Projects/SMPTE LTC/build/edge/check-edge.mjs)
+- [The two files and the figure, through the Shop's Matplotlib.](Projects/SMPTE LTC/build/edge/make-edge.py)
+- [What the folder holds, the table of measurements, what is open.](Projects/SMPTE LTC/build/edge/README.md)
+- [The measurements the check recorded, which the figure draws from.](Projects/SMPTE LTC/build/edge/out/edge.json)
+
+_asked for a 25 µs rise · what a converter plays_
+| sample rate | played as | off the ideal | cleanest rise the rate carries | the bare square |
+| --- | --- | --- | --- | --- |
+| 44.1 kHz | 28.1 µs | 8.1 % | 56.1 µs | 17 µs, rings 99 % |
+| 48 kHz | 29.7 µs | 5.3 % | 51.6 µs | 16 µs, rings 99 % |
+| 88.2 kHz | 24.9 µs | 0.2 % | 28.1 µs | 8.5 µs |
+| 96 kHz | 25.0 µs | 0.1 % | 25.8 µs | 7.8 µs |
+| 192 kHz | 25.0 µs | 0.0 % | 12.9 µs | 3.9 µs |
+
+_Changed in the workshop:_ README — names the new edge/ folder and what its check says
+_Changed in the workshop:_ .gitignore — ignores the compiled jam-cli, edge-cli and edge-cli-broken, like ltc-cli and writer-cli before them
+_Proposed for canon:_ SMPTE LTC (§ The fine points, the 'Level and edge' bullet, appended after its last sentence) — The page asks for the standard's rise and says nothing about what a sample rate can carry; the stage measured it, and the number changes which sample rate a timecode output should run at.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ A real converter is not a windowed sinc, so its own filter sits on top of what I measured; the jam regenerator and the writer core still write the square, and the stage drops in where they call encodeSample; and still no hardware reader has heard any of these files.
+
+_Next moves named:_ When VST Template carries the playhead, wrap writer.hpp with the output stage as LTC Writer, with rise as a parameter and 96 kHz named as the rate that honours it. · Put the stage behind the jam regenerator's encoder and rerun its eleven claims, so a regenerated tape leaves with the standard's edge. · Offer the room's Wave stop the real edge: one flip at 48 and 96 kHz beside its one-pole picture.
+<sub>`smpte-ltc-steward-040` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-23795b6dc9" -->
+### 2026-11-29 — cycle 17
+
+taught item 28, proposed item 29 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-038" -->
 ### 2026-11-30 — cycle 16 — Jam sync, built and checked: a reader feeding an encoder, so a damaged tape leaves clean and the clock runs through a dropout.
 > shipped · 11 claims hold · 1 wrong frame behind it where GoButton's reader reads 125 alone · steward leans on to the room

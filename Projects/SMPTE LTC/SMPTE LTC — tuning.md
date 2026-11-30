@@ -166,3 +166,13 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > - **A jam sync** (`build/jam/`): the careful reader feeding GoButton's encoder, so a damaged signal leaves clean and the clock runs on through a dropout. Once locked it tears no frame: a number changes only at a frame boundary, and anything under a frame is chased by speed. It learns the rate from the drop flag and the roll, freewheels thirty frames and then falls silent, and when the source cuts to another time it goes quiet rather than write a time nobody is at. Behind it, GoButton's plain reader reads one wrong frame in the 26 hostile files where it reads 125 alone, and the dropout 115 of 120 where every reader reads 108. The price is two frames at every lock: every reader is one frame late, and every regenerator in the chain adds two.
 
 - run · 2026-11-29 · cycle 16 · taught item 26, proposed item 27 for canon
+
+## From cycle 17 — 2026-11-29
+
+28. Measure a rendered edge only on a flip a whole bit from both its neighbours and inside a window shorter than half the bit, or the measure reads the next edge's rise as this edge's ringing; my first run called a clean edge 15 % wrong for that reason. *(offered by the steward, cycle 17)*
+29. **Proposed for canon** · 2026-11-29 · [[SMPTE LTC]] · § The fine points, the 'Level and edge' bullet, appended after its last sentence · canon change owed *(proposed by the steward, cycle 17)*
+    Why: The page asks for the standard's rise and says nothing about what a sample rate can carry; the stage measured it, and the number changes which sample rate a timecode output should run at.
+    Path: `Projects/SMPTE LTC.md`
+    > The 25 µs edge is a 96 kHz fact: at 48 kHz it is barely more than one sample, a 25 µs ask plays as 30 µs, and the softest edge that rate carries cleanly rises in 52 µs. An encoder that wants the standard's edge places each flip at its exact moment inside the sample and shapes it there (`build/edge/`); the bare square, played by a converter, overshoots every step and buzzes above 10 kHz. The same stage is what lets a chaser time an edge to a microsecond instead of a sample.
+
+- run · 2026-11-29 · cycle 17 · taught item 28, proposed item 29 for canon

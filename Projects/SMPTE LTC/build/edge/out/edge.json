@@ -1,0 +1,339 @@
+{
+ "made": "2026-11-30",
+ "rates": {
+  "44100": {
+   "asked25": {
+    "riseMicros": 28.085468826272965,
+    "peakErr": 0.08104888024198209,
+    "delay": 3,
+    "sigma": 0.4301431859857204,
+    "n": 24
+   },
+   "clean": {
+    "askedMicros": 56.1455,
+    "riseMicros": 56.07728384565744,
+    "peakErr": 0.000662032019645542,
+    "delay": 5,
+    "sigma": 0.9660241699504505,
+    "n": 24
+   },
+   "square": {
+    "riseMicros": 16.950820700196232,
+    "peakErr": 0.9894715939895085
+   }
+  },
+  "48000": {
+   "asked25": {
+    "riseMicros": 29.6820850059532,
+    "peakErr": 0.05331233172261496,
+    "delay": 3,
+    "sigma": 0.4681830595762943,
+    "n": 24
+   },
+   "clean": {
+    "askedMicros": 51.5837,
+    "riseMicros": 51.50707364145547,
+    "peakErr": 0.0005512357583900007,
+    "delay": 5,
+    "sigma": 0.9660245796106278,
+    "n": 24
+   },
+   "square": {
+    "riseMicros": 15.579421394154421,
+    "peakErr": 0.9889548693987658
+   }
+  },
+  "88200": {
+   "asked25": {
+    "riseMicros": 24.941489524580323,
+    "peakErr": 0.0018354483547947664,
+    "delay": 5,
+    "sigma": 0.8602863719714408,
+    "n": 24
+   },
+   "clean": {
+    "askedMicros": 28.0727,
+    "riseMicros": 28.042302086378985,
+    "peakErr": 0.0005909774165832049,
+    "delay": 5,
+    "sigma": 0.9660224493777066,
+    "n": 24
+   },
+   "square": {
+    "riseMicros": 8.475122556275723,
+    "peakErr": 0.9890020427480062
+   }
+  },
+  "96000": {
+   "asked25": {
+    "riseMicros": 24.95299448025258,
+    "peakErr": 0.0008075633877926425,
+    "delay": 5,
+    "sigma": 0.9363661191525886,
+    "n": 24
+   },
+   "clean": {
+    "askedMicros": 25.7918,
+    "riseMicros": 25.750818105499384,
+    "peakErr": 0.0005815082119368098,
+    "delay": 5,
+    "sigma": 0.9660227068783893,
+    "n": 24
+   },
+   "square": {
+    "riseMicros": 7.786901713502677,
+    "peakErr": 0.9889748542742041
+   }
+  },
+  "192000": {
+   "asked25": {
+    "riseMicros": 25.000236896619025,
+    "peakErr": 7.716226430032336e-7,
+    "delay": 9,
+    "sigma": 1.8727322383051772,
+    "n": 24
+   },
+   "clean": {
+    "askedMicros": 12.8959,
+    "riseMicros": 12.875309413903974,
+    "peakErr": 0.0005840529088108615,
+    "delay": 5,
+    "sigma": 0.9660227068783893,
+    "n": 24
+   },
+   "square": {
+    "riseMicros": 3.8933445917829586,
+    "peakErr": 0.9889763586685376
+   }
+  }
+ },
+ "square": {
+  "above10k": {
+   "square": -12.818491215131395,
+   "asked25": -18.28689752915895,
+   "clean": -25.659419357989385
+  }
+ },
+ "readers": [
+  {
+   "sr": 44100,
+   "rate": "30",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 44100,
+   "rate": "30",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 44100,
+   "rate": "29.97 drop",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 44100,
+   "rate": "29.97 drop",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 44100,
+   "rate": "25",
+   "which": "careful",
+   "frames": 97,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 44100,
+   "rate": "25",
+   "which": "gobutton",
+   "frames": 98,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 48000,
+   "rate": "30",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 48000,
+   "rate": "30",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 48000,
+   "rate": "29.97 drop",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 48000,
+   "rate": "29.97 drop",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 48000,
+   "rate": "25",
+   "which": "careful",
+   "frames": 97,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 48000,
+   "rate": "25",
+   "which": "gobutton",
+   "frames": 98,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 96000,
+   "rate": "30",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 96000,
+   "rate": "30",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 96000,
+   "rate": "29.97 drop",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 96000,
+   "rate": "29.97 drop",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 96000,
+   "rate": "25",
+   "which": "careful",
+   "frames": 97,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 96000,
+   "rate": "25",
+   "which": "gobutton",
+   "frames": 98,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 192000,
+   "rate": "30",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 192000,
+   "rate": "30",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 192000,
+   "rate": "29.97 drop",
+   "which": "careful",
+   "frames": 117,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 192000,
+   "rate": "29.97 drop",
+   "which": "gobutton",
+   "frames": 118,
+   "same": true,
+   "worstSampleOff": 0
+  },
+  {
+   "sr": 192000,
+   "rate": "25",
+   "which": "careful",
+   "frames": 97,
+   "same": true,
+   "worstSampleOff": 1
+  },
+  {
+   "sr": 192000,
+   "rate": "25",
+   "which": "gobutton",
+   "frames": 98,
+   "same": true,
+   "worstSampleOff": 0
+  }
+ ],
+ "timing": {
+  "44100": {
+   "square": {
+    "rmsMicros": 6.671629951309149,
+    "maxMicros": 11.33786806426573,
+    "counted": 5829
+   },
+   "shaped": {
+    "rmsMicros": 1.2542511062916017,
+    "maxMicros": 1.728489652146961,
+    "counted": 5829
+   }
+  },
+  "48000": {
+   "square": {
+    "rmsMicros": 10.416666250306871,
+    "maxMicros": 10.416666251027587,
+    "counted": 5829
+   },
+   "shaped": {
+    "rmsMicros": 3.171694459573011e-7,
+    "maxMicros": 3.1756523336904746e-7,
+    "counted": 5829
+   }
+  },
+  "squareLateMean": 0.4501983629361681,
+  "squareLateMax": 0.9375000189902494
+ }
+}

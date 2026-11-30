@@ -104,6 +104,14 @@ it freewheels and then falls silent, and it doubts rather than write a time nobo
 (`jam/check-jam.mjs`); through the gauntlet, GoButton's plain reader behind it reads 1 wrong frame where it
 reads 125 alone, and the dropout 115 of 120 where every reader reads 108. The whole of it is `jam/README.md`.
 
+## The output stage (`edge/`), 2026-11-30
+
+The encoder's square, flipping on the sample after each boundary, is not what goes down a cable. `edge/edge.hpp`
+places every edge at its exact sub-sample moment and renders it as an erf step with the standard's 25 µs rise,
+`delay` samples behind (three at 48 kHz). 45 claims (`edge/check-edge.mjs`): the readers hear the same tape; a
+crossing timer gets five times closer to the true edge; and the standard's edge needs 96 kHz, since 48 kHz plays
+a 25 µs ask as 29.7 µs and carries cleanly only a 52 µs one. The whole of it is `edge/README.md`.
+
 ## The gen~ copy, held without Max (`gen/`), 2026-11-30
 
 Max work is paused, but reading a codebox is not Max work. `gen/genexpr.mjs` is a small translator for the
