@@ -1,0 +1,28 @@
+tree dcbe9d53; 111 tracked scrolls
+ids gone: 54, in 16 scrolls, in 5 commits
+861367a1 2026-09-25 ops(scrolls): the twelve ceremony scrolls read their ledgers
+      4  _ops/Baton Ceremony/Baton Ceremony — scroll.md
+     10  _ops/Map Build Ceremony/Map Build Ceremony — scroll.md
+      1  _ops/Return Ceremony/Return Ceremony — scroll.md
+2790c42e 2026-09-25 edit(scroll plans): the Concierge's after-write review — accurate plans, honest trail
+      1  Projects/Crystal Synthesizer/Crystal Synthesizer — scroll.md
+      1  Projects/Retrospective Delay/Retrospective Delay — scroll.md
+      1  Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer — scroll.md
+6975e346 2026-09-25 edit(stewardship): Max, Gen~ and RNBO wait for Loudon; stewards keep going
+      1  Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer — scroll.md
+ce99d82d 2026-09-25 edit(stewardship): stewards make Ableton, Max, Gen~ and RNBO assets and demo them
+      1  Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer — scroll.md
+57f7c67e 2026-09-25 ops(history): cited commit hashes follow the rewritten history
+      3  Closing Well/Closing Well — scroll.md
+      4  Enrichment/Enrichment — scroll.md
+      5  Palace development/Sentry/Sentry — scroll.md
+      2  _ops/Baton Ceremony/Baton Ceremony — scroll.md
+      3  _ops/Deposit Ceremony/Deposit Ceremony — scroll.md
+      2  _ops/Harvest Ceremony/Harvest Ceremony — scroll.md
+      2  _ops/Map Build Ceremony/Map Build Ceremony — scroll.md
+      2  _ops/Return Ceremony/Return Ceremony — scroll.md
+      2  _ops/Revival Ceremony/Revival Ceremony — scroll.md
+      2  _ops/Self-Model Update Ceremony/Self-Model Update Ceremony — scroll.md
+      2  _ops/Spore Check Ceremony/Spore Check Ceremony — scroll.md
+      2  _ops/Walk Ceremony/Walk Ceremony — scroll.md
+      3  _ops/Weave Ceremony/Weave Ceremony — scroll.md

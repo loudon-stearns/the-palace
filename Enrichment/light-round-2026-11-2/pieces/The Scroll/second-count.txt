@@ -1,0 +1,17 @@
+# git show <commit>:<path> | grep -c '<!-- /scroll:entry -->'   (the closing marker, not the opening one the script reads)
+4aec9d1f 0
+5220fc25 1
+e7287cbf 2
+1131b293 3
+32f41142 4
+9e2ac59e 6
+788d0ae0 7
+f16f2ac5 8
+929de8c5 8
+5093dadc 10
+36d6b1f3 12
+50f72c6d 14
+60184a7a 16
+82642e35 18
+4d5f473d 20
+64710f35 22

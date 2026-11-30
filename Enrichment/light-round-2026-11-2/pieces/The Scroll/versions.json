@@ -1,0 +1,1338 @@
+{
+ "path": "Projects/Haptic Handwheel/Haptic Handwheel \u2014 scroll.md",
+ "pin": "64710f35",
+ "wrap": 80,
+ "versions": [
+  {
+   "commit": "4aec9d1f",
+   "date": "2026-10-06",
+   "parents": [
+    "71a6ba5c3f1db72be1c9d3a97a1640fe0124420e"
+   ],
+   "h": {
+    "now": 26,
+    "plan": 3,
+    "orders": 4,
+    "making": 1
+   },
+   "hash": {
+    "now": "6f1e471af06b",
+    "plan": "4e8899f9e1bc",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [],
+   "grep_count": 0
+  },
+  {
+   "commit": "5220fc25",
+   "date": "2026-10-13",
+   "parents": [
+    "1442da17766231fc3704031094077dbc9bbab8a0"
+   ],
+   "h": {
+    "now": 47,
+    "plan": 3,
+    "orders": 4,
+    "making": 121
+   },
+   "hash": {
+    "now": "a847cb02539a",
+    "plan": "4e8899f9e1bc",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 0,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 1,
+   "vs_parent": {
+    "parent": "1442da17",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "e7287cbf",
+   "date": "2026-10-13",
+   "parents": [
+    "5220fc2591398c1a58553a97281ed5b11552aa77"
+   ],
+   "h": {
+    "now": 47,
+    "plan": 3,
+    "orders": 4,
+    "making": 223
+   },
+   "hash": {
+    "now": "d36368d1682e",
+    "plan": "4e8899f9e1bc",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 0,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 103,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 2,
+   "vs_parent": {
+    "parent": "5220fc25",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "1131b293",
+   "date": "2026-10-13",
+   "parents": [
+    "e7287cbf12666129eda6c49534c7f404dc173c91"
+   ],
+   "h": {
+    "now": 46,
+    "plan": 3,
+    "orders": 4,
+    "making": 305
+   },
+   "hash": {
+    "now": "c9f4246daeb3",
+    "plan": "4e8899f9e1bc",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 0,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 83,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 185,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 3,
+   "vs_parent": {
+    "parent": "e7287cbf",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "32f41142",
+   "date": "2026-10-13",
+   "parents": [
+    "98cc36454d3944e3e755804aa13d9181f440b5ad"
+   ],
+   "h": {
+    "now": 45,
+    "plan": 25,
+    "orders": 4,
+    "making": 324
+   },
+   "hash": {
+    "now": "9c1e518ce940",
+    "plan": "3a7f374bfe48",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 0,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 20,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 102,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 204,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 4,
+   "vs_parent": {
+    "parent": "98cc3645",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "9e2ac59e",
+   "date": "2026-10-13",
+   "parents": [
+    "c7cc78aaf194605a6aa574c0600bc8de344452ed"
+   ],
+   "h": {
+    "now": 44,
+    "plan": 25,
+    "orders": 4,
+    "making": 440
+   },
+   "hash": {
+    "now": "c5d13726368e",
+    "plan": "3a7f374bfe48",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 0,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 27,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 117,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 136,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 218,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 320,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 6,
+   "vs_parent": {
+    "parent": "c7cc78aa",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "788d0ae0",
+   "date": "2026-10-13",
+   "parents": [
+    "9e2ac59ee3cb6da33d39b25b7f67625a9e01a22b"
+   ],
+   "h": {
+    "now": 45,
+    "plan": 25,
+    "orders": 4,
+    "making": 543
+   },
+   "hash": {
+    "now": "5827d6ffd483",
+    "plan": "3a7f374bfe48",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 0,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 104,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 130,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 220,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 239,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 321,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 423,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 7,
+   "vs_parent": {
+    "parent": "9e2ac59e",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "f16f2ac5",
+   "date": "2026-10-13",
+   "parents": [
+    "788d0ae0b716cbb8f92d3a384bc866239691967a"
+   ],
+   "h": {
+    "now": 45,
+    "plan": 25,
+    "orders": 4,
+    "making": 666
+   },
+   "hash": {
+    "now": "552761514c14",
+    "plan": "3a7f374bfe48",
+    "orders": "0e560ae63f03"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 0,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 124,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 227,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 253,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 343,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 362,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 444,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 546,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 8,
+   "vs_parent": {
+    "parent": "788d0ae0",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "929de8c5",
+   "date": "2026-10-16",
+   "parents": [
+    "7caad7b28c9fe97af630add44a395b91695522a5"
+   ],
+   "h": {
+    "now": 45,
+    "plan": 25,
+    "orders": 5,
+    "making": 666
+   },
+   "hash": {
+    "now": "552761514c14",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 0,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 124,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 227,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 253,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 343,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 362,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 444,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 546,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 8,
+   "vs_parent": {
+    "parent": "7caad7b2",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "5093dadc",
+   "date": "2026-10-20",
+   "parents": [
+    "7ec9c14e322eea43fe2c5d0ca1bd6fcafa3df91c"
+   ],
+   "h": {
+    "now": 79,
+    "plan": 25,
+    "orders": 5,
+    "making": 782
+   },
+   "hash": {
+    "now": "7826dc4cfbda",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 0,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 110,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 117,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 240,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 343,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 369,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 459,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 478,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 560,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 662,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 10,
+   "vs_parent": {
+    "parent": "7ec9c14e",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "36d6b1f3",
+   "date": "2026-10-20",
+   "parents": [
+    "5093dadcd329d0d1b453a3eca04c3b40e1085f92"
+   ],
+   "h": {
+    "now": 80,
+    "plan": 25,
+    "orders": 5,
+    "making": 899
+   },
+   "hash": {
+    "now": "3d60f28da926",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-018",
+     "top": 0,
+     "h": 109,
+     "body": "95efe502e68c"
+    },
+    {
+     "id": "run-8ae6522845",
+     "top": 111,
+     "h": 6,
+     "body": "6f7afbeab89b"
+    },
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 118,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 227,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 234,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 357,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 460,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 486,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 576,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 595,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 677,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 779,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 12,
+   "vs_parent": {
+    "parent": "5093dadc",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "50f72c6d",
+   "date": "2026-11-07",
+   "parents": [
+    "19eb072856257f68ad7705b2733ef5ad35d97318"
+   ],
+   "h": {
+    "now": 80,
+    "plan": 25,
+    "orders": 5,
+    "making": 999
+   },
+   "hash": {
+    "now": "c75c38be36d0",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-020",
+     "top": 0,
+     "h": 92,
+     "body": "b906c8bdf105"
+    },
+    {
+     "id": "run-f9ac906b26",
+     "top": 94,
+     "h": 6,
+     "body": "3c43a1d30ee3"
+    },
+    {
+     "id": "haptic-handwheel-steward-018",
+     "top": 101,
+     "h": 109,
+     "body": "95efe502e68c"
+    },
+    {
+     "id": "run-8ae6522845",
+     "top": 211,
+     "h": 6,
+     "body": "6f7afbeab89b"
+    },
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 218,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 327,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 334,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 457,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 560,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 586,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 676,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 695,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 777,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 879,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 14,
+   "vs_parent": {
+    "parent": "19eb0728",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "60184a7a",
+   "date": "2026-11-07",
+   "parents": [
+    "d77cfef2337f63cd2ec70e23ff8b10efdc8851e2"
+   ],
+   "h": {
+    "now": 95,
+    "plan": 25,
+    "orders": 5,
+    "making": 1104
+   },
+   "hash": {
+    "now": "77324840b0c1",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-022",
+     "top": 0,
+     "h": 97,
+     "body": "59d0c3f43395"
+    },
+    {
+     "id": "run-1a482bc9e1",
+     "top": 99,
+     "h": 6,
+     "body": "94eacc205d9a"
+    },
+    {
+     "id": "haptic-handwheel-steward-020",
+     "top": 106,
+     "h": 92,
+     "body": "b906c8bdf105"
+    },
+    {
+     "id": "run-f9ac906b26",
+     "top": 199,
+     "h": 6,
+     "body": "3c43a1d30ee3"
+    },
+    {
+     "id": "haptic-handwheel-steward-018",
+     "top": 206,
+     "h": 109,
+     "body": "95efe502e68c"
+    },
+    {
+     "id": "run-8ae6522845",
+     "top": 316,
+     "h": 6,
+     "body": "6f7afbeab89b"
+    },
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 323,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 432,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 439,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 562,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 665,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 691,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 781,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 800,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 882,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 984,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 16,
+   "vs_parent": {
+    "parent": "d77cfef2",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "82642e35",
+   "date": "2026-11-29",
+   "parents": [
+    "557ce6fa468a9dab3ba5e1d10c1131f73f00d645"
+   ],
+   "h": {
+    "now": 105,
+    "plan": 25,
+    "orders": 5,
+    "making": 1207
+   },
+   "hash": {
+    "now": "ca56dafa1b0e",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-024",
+     "top": 0,
+     "h": 95,
+     "body": "97476df37867"
+    },
+    {
+     "id": "run-dc10c0522c",
+     "top": 97,
+     "h": 6,
+     "body": "bd406f9ca6ab"
+    },
+    {
+     "id": "haptic-handwheel-steward-022",
+     "top": 104,
+     "h": 97,
+     "body": "59d0c3f43395"
+    },
+    {
+     "id": "run-1a482bc9e1",
+     "top": 202,
+     "h": 6,
+     "body": "94eacc205d9a"
+    },
+    {
+     "id": "haptic-handwheel-steward-020",
+     "top": 209,
+     "h": 92,
+     "body": "b906c8bdf105"
+    },
+    {
+     "id": "run-f9ac906b26",
+     "top": 302,
+     "h": 6,
+     "body": "3c43a1d30ee3"
+    },
+    {
+     "id": "haptic-handwheel-steward-018",
+     "top": 309,
+     "h": 109,
+     "body": "95efe502e68c"
+    },
+    {
+     "id": "run-8ae6522845",
+     "top": 419,
+     "h": 6,
+     "body": "6f7afbeab89b"
+    },
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 426,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 535,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 542,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 665,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 768,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 794,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 884,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 903,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 985,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 1087,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 18,
+   "vs_parent": {
+    "parent": "557ce6fa",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "4d5f473d",
+   "date": "2026-11-29",
+   "parents": [
+    "82642e35b3df39f12eb5ca754ac1523eafa59ce7"
+   ],
+   "h": {
+    "now": 101,
+    "plan": 25,
+    "orders": 5,
+    "making": 1280
+   },
+   "hash": {
+    "now": "060fafb61907",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-027",
+     "top": 0,
+     "h": 65,
+     "body": "be09baa24e4b"
+    },
+    {
+     "id": "run-fd898e2da1",
+     "top": 67,
+     "h": 6,
+     "body": "2f6b16683532"
+    },
+    {
+     "id": "haptic-handwheel-steward-024",
+     "top": 74,
+     "h": 95,
+     "body": "97476df37867"
+    },
+    {
+     "id": "run-dc10c0522c",
+     "top": 170,
+     "h": 6,
+     "body": "bd406f9ca6ab"
+    },
+    {
+     "id": "haptic-handwheel-steward-022",
+     "top": 177,
+     "h": 97,
+     "body": "59d0c3f43395"
+    },
+    {
+     "id": "run-1a482bc9e1",
+     "top": 275,
+     "h": 6,
+     "body": "94eacc205d9a"
+    },
+    {
+     "id": "haptic-handwheel-steward-020",
+     "top": 282,
+     "h": 92,
+     "body": "b906c8bdf105"
+    },
+    {
+     "id": "run-f9ac906b26",
+     "top": 375,
+     "h": 6,
+     "body": "3c43a1d30ee3"
+    },
+    {
+     "id": "haptic-handwheel-steward-018",
+     "top": 382,
+     "h": 109,
+     "body": "95efe502e68c"
+    },
+    {
+     "id": "run-8ae6522845",
+     "top": 492,
+     "h": 6,
+     "body": "6f7afbeab89b"
+    },
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 499,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 608,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 615,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 738,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 841,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 867,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 957,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 976,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 1058,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 1160,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 20,
+   "vs_parent": {
+    "parent": "82642e35",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  },
+  {
+   "commit": "64710f35",
+   "date": "2026-11-29",
+   "parents": [
+    "4d5f473d8e597a67743e5d57bb05f0b763699575"
+   ],
+   "h": {
+    "now": 103,
+    "plan": 25,
+    "orders": 5,
+    "making": 1346
+   },
+   "hash": {
+    "now": "d63ca8469aca",
+    "plan": "3a7f374bfe48",
+    "orders": "991ff91f9198"
+   },
+   "sections": [
+    {
+     "id": "haptic-handwheel-steward-029",
+     "top": 0,
+     "h": 58,
+     "body": "39868803e6e4"
+    },
+    {
+     "id": "run-58beb7f5c1",
+     "top": 60,
+     "h": 6,
+     "body": "36edb89a0f29"
+    },
+    {
+     "id": "haptic-handwheel-steward-027",
+     "top": 67,
+     "h": 65,
+     "body": "be09baa24e4b"
+    },
+    {
+     "id": "run-fd898e2da1",
+     "top": 133,
+     "h": 6,
+     "body": "2f6b16683532"
+    },
+    {
+     "id": "haptic-handwheel-steward-024",
+     "top": 140,
+     "h": 95,
+     "body": "97476df37867"
+    },
+    {
+     "id": "run-dc10c0522c",
+     "top": 236,
+     "h": 6,
+     "body": "bd406f9ca6ab"
+    },
+    {
+     "id": "haptic-handwheel-steward-022",
+     "top": 243,
+     "h": 97,
+     "body": "59d0c3f43395"
+    },
+    {
+     "id": "run-1a482bc9e1",
+     "top": 341,
+     "h": 6,
+     "body": "94eacc205d9a"
+    },
+    {
+     "id": "haptic-handwheel-steward-020",
+     "top": 348,
+     "h": 92,
+     "body": "b906c8bdf105"
+    },
+    {
+     "id": "run-f9ac906b26",
+     "top": 441,
+     "h": 6,
+     "body": "3c43a1d30ee3"
+    },
+    {
+     "id": "haptic-handwheel-steward-018",
+     "top": 448,
+     "h": 109,
+     "body": "95efe502e68c"
+    },
+    {
+     "id": "run-8ae6522845",
+     "top": 558,
+     "h": 6,
+     "body": "6f7afbeab89b"
+    },
+    {
+     "id": "haptic-handwheel-steward-016",
+     "top": 565,
+     "h": 108,
+     "body": "8ded5cfe2a2f"
+    },
+    {
+     "id": "run-51f41f178d",
+     "top": 674,
+     "h": 6,
+     "body": "7948552abad4"
+    },
+    {
+     "id": "haptic-handwheel-steward-014",
+     "top": 681,
+     "h": 122,
+     "body": "1c3d5afba10e"
+    },
+    {
+     "id": "haptic-handwheel-steward-012",
+     "top": 804,
+     "h": 102,
+     "body": "e3586f5d7e2d"
+    },
+    {
+     "id": "haptic-handwheel-steward-010",
+     "top": 907,
+     "h": 25,
+     "body": "fcf412955b13"
+    },
+    {
+     "id": "haptic-handwheel-steward-009",
+     "top": 933,
+     "h": 89,
+     "body": "4c14556f9621"
+    },
+    {
+     "id": "plan-haptic-handwheel-steward-003",
+     "top": 1023,
+     "h": 18,
+     "body": "81fba48ad99c"
+    },
+    {
+     "id": "haptic-handwheel-steward-007",
+     "top": 1042,
+     "h": 81,
+     "body": "b2842a1e8cf6"
+    },
+    {
+     "id": "haptic-handwheel-steward-005",
+     "top": 1124,
+     "h": 101,
+     "body": "3c91cbab97de"
+    },
+    {
+     "id": "haptic-handwheel-steward-002",
+     "top": 1226,
+     "h": 119,
+     "body": "f64686857ffe"
+    }
+   ],
+   "grep_count": 22,
+   "vs_parent": {
+    "parent": "4d5f473d",
+    "ids_missing": [],
+    "bodies_changed": [],
+    "old_order_kept": true
+   }
+  }
+ ]
+}

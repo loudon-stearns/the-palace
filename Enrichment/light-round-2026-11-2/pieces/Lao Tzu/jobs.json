@@ -1,0 +1,61 @@
+{
+  "made_for": "the second light enrichment round: Lao Tzu",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "one-character-three-times",
+      "page": "Lao Tzu",
+      "sentence": "The thing itself can't be captured in words; the moment you name it you've traded it for a pointer.",
+      "claim": "In the received text the Way and the telling are one character, 道, written three times in 道可道非常道. English has to choose: to keep one word all through, Chalmers (1868) coins a verb and Carus (1898) calls the Way Reason; to keep the name Tao, Legge (1891) and this page's wording let the middle word split off. The translation has already traded the character for a pointer.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make.py reads sources.json (every word checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns as SVG, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG"
+      ],
+      "seed": 0,
+      "run": "python3 make.py",
+      "outputs": [
+        "lao-tzu.svg",
+        "lao-tzu.png",
+        "lao-tzu-check.json"
+      ],
+      "inputs": [
+        "sources.json",
+        "evidence/wangbi-received-ch1-wikisource.txt",
+        "evidence/carus-1898-gloss-leaf0157.jpg",
+        "evidence/carus-1898-translation-leaf0107.jpg",
+        "evidence/chalmers-1868-p1-leaf0025.jpg",
+        "evidence/legge-1891-leaf0075.jpg"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "one-character-three-times-v2",
+      "page": "Lao Tzu",
+      "sentence": "The thing itself can't be captured in words; the moment you name it you've traded it for a pointer.",
+      "claim": "In the received text the line writes one character, 道, three times in six. As a verb it has several senses (Carus 1898: to walk or tread, to speak or declare, to argue or reason). For the middle 道, Legge takes 'trodden', this page's wording 'told', Carus 'reasoned', and Chalmers coins 'tau-ed'; only Carus and Chalmers give the middle the same root as the outer two. Chalmers glossed his coinage '(reasoned)', so he and Carus make the trade at the same place, 'reason'; Legge makes it at 'trodden' and this page at 'told'.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make-v2.py reads sources-v2.json (every word, and Carus's list of senses, checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns with the sense each middle word takes, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG"
+      ],
+      "seed": 0,
+      "run": "python3 make-v2.py",
+      "outputs": [
+        "lao-tzu-v2.svg",
+        "lao-tzu-v2.png",
+        "lao-tzu-v2-check.json"
+      ],
+      "inputs": [
+        "sources-v2.json",
+        "evidence/wangbi-received-ch1-wikisource.txt",
+        "evidence/carus-1898-gloss-leaf0157.jpg",
+        "evidence/carus-1898-translation-leaf0107.jpg",
+        "evidence/carus-1898-intro-tao-leaf0019.jpg",
+        "evidence/chalmers-1868-p1-leaf0025.jpg",
+        "evidence/legge-1891-leaf0075.jpg",
+        "evidence/legge-1891-intro-p14-leaf0042.jpg"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job one-character-three-times-v2 is the piece: placed on 2026-11-30 as a proposal in Lao Tzu's rich face, after a second verdict of keep and one small fix it asked for. The job one-character-three-times is the first version; its challenger sent it back and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it (\"place them all\"), and the bench records no words of his on the piece. See challenge.md beside this file."
+}

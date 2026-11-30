@@ -1,0 +1,15 @@
+{
+ "width": 1000,
+ "height": 945,
+ "plate_px": [
+  1776,
+  1724
+ ],
+ "plate_sha256": "478d18a74c457b2b3f9f37ca7b8a28d9bd1d8dfb444997f27b08404d9b9f14f0",
+ "embedded_plate_sha256": "478d18a74c457b2b3f9f37ca7b8a28d9bd1d8dfb444997f27b08404d9b9f14f0",
+ "plate_scale_svg_per_px": 0.4426,
+ "card_css_scale": 0.8851,
+ "words_added": 50,
+ "card_words": 63,
+ "card_words_with_buttons": 65
+}

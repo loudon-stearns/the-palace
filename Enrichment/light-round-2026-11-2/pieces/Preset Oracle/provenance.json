@@ -1,0 +1,94 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "one-card-whole": {
+      "page": "Preset Oracle",
+      "sentence": "Each card has six parts:",
+      "claim": "One card, whole, as the oracle deals it: the six parts the page lists on a single card, and its theme seeding its constraint. On the page: 'The philosophy is not window dressing; it is the seed of the constraint.' The red thread between theme and guidance is the maker's reading. In a seeded sample of 20 of the 170 cards, all 20 tie guidance to theme, 2 by restating it more than constraining it; this card is shown because the page already quotes its name and theme, not because it is the strongest tie.",
+      "chain": [
+        "hand: Preset Oracle — the instrument itself, a byte copy of 'Preset Oracle — the oracle.html' at 1315454d, driven in headless Chrome over CDP: HERACLITUS typed, which deals the card with two hints face-up; Math.random seeded (mulberry32, seed 7); the pointer parked below the card so the eye's pupil sits low; the transmission's text made transparent under the static, which is otherwise the instrument's own",
+        "Drawn SVG: the plate on Drafting Table paper, the six parts numbered in the page's order, red boxes on the theme's and the guidance's words and one red thread between them; PNG through headless Chrome at 2x"
+      ],
+      "run": "python3 -I extract.py && python3 -I sample.py && node chords.mjs && node capture.mjs && node draw.mjs",
+      "seed": 7,
+      "inputs": {
+        "oracle-copy-1315454d.html": "c324ac11a839956f",
+        "extract.py": "ce99b77006c20480",
+        "sample.py": "8aad06e4bac7b81a",
+        "chords.mjs": "8c416b7bdc802b0d",
+        "capture.mjs": "3bf477b163f6be3c",
+        "draw.mjs": "a60240a60a785693"
+      },
+      "outputs": {
+        "one-card-whole.svg": "07b5eee29d1aa432",
+        "one-card-whole.png": "9d4dcc945c3dcf1b",
+        "plate.png": "478d18a74c457b2b",
+        "plate.json": "10f1477f2a547a92",
+        "drawing.json": "6934be1d48bebb38",
+        "deck.json": "6a45c118ce0d4518",
+        "sample.json": "e73975ae635ec313",
+        "chords.json": "ec6298b5945f820e"
+      },
+      "made": "2026-11-30T00:45:45.038Z",
+      "seconds": 13.1,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "preset-oracle maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "one-card-whole-remake": {
+      "page": "Preset Oracle",
+      "sentence": "Each card has six parts:",
+      "claim": "The remake after the challenge, drawn over the same kept plate (sha256 478d18a7…14f0, checked in the file and in the SVG's embedded copy), never recaptured. The page's claim and the maker's reading now stand on separate lines: 'The theme seeds the constraint: the page's claim.' and 'Typical, by the maker's reading of 20 cards; shown because the page quotes it.' 'seeds' sits on the theme's row so the thread reads theme to guidance; the instrument's eye is named in the margin.",
+      "chain": [
+        "hand: Preset Oracle — the kept plate.png from the job one-card-whole, the instrument's own screen, not recaptured",
+        "Drawn SVG: the remade annotations over the kept plate; PNG through headless Chrome at 2x"
+      ],
+      "run": "node draw2.mjs",
+      "seed": 7,
+      "inputs": {
+        "draw2.mjs": "17123262cf63f456",
+        "plate.png": "478d18a74c457b2b",
+        "plate.json": "10f1477f2a547a92",
+        "oracle-copy-1315454d.html": "c324ac11a839956f"
+      },
+      "outputs": {
+        "one-card-whole-2.svg": "ec183f1ce76e3e8c",
+        "one-card-whole-2.png": "4f09ff5bb4f61c43",
+        "drawing-2.json": "f072591c3ac8de4e"
+      },
+      "made": "2026-11-30T01:01:29.101Z",
+      "seconds": 4.8,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "preset-oracle maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T00:45:45.043Z",
+      "jobs": [
+        "one-card-whole"
+      ],
+      "by": "preset-oracle maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T01:01:29.105Z",
+      "jobs": [
+        "one-card-whole-remake"
+      ],
+      "by": "preset-oracle maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

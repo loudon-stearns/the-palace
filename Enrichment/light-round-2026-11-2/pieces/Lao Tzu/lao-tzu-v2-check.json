@@ -1,0 +1,74 @@
+{
+ "font": "Songti TC Regular (/System/Library/Fonts/Supplemental/Songti.ttc)",
+ "glyphs": {
+  "可": {
+   "glyph": "uni53EF",
+   "bounds": [
+    38,
+    -153,
+    962.0,
+    755
+   ],
+   "path_sha": "92be702b79b7"
+  },
+  "常": {
+   "glyph": "uni5E38",
+   "bounds": [
+    53.0,
+    -182.0,
+    966.0,
+    771
+   ],
+   "path_sha": "c0ecda3c4b1e"
+  },
+  "非": {
+   "glyph": "uni975E",
+   "bounds": [
+    75,
+    -157.3448275862069,
+    964.1111111111111,
+    765
+   ],
+   "path_sha": "7231c878d33e"
+  },
+  "道": {
+   "glyph": "uni9053",
+   "bounds": [
+    62,
+    -147,
+    990,
+    753
+   ],
+   "path_sha": "00b4de86d687"
+  }
+ },
+ "dao_outlines_identical": true,
+ "others_differ_from_dao": true,
+ "six_distinct_outlines_for_four_characters": true,
+ "frame_height": 584,
+ "senses_in_carus": true,
+ "png_size": [
+  2000,
+  1168
+ ],
+ "png_dao_mean_diff": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "png_other_vs_dao_mean_diff": {
+  "可": 56.29,
+  "非": 67.89,
+  "常": 57.26
+ },
+ "png_ink_share": {
+  "0:道": 0.2,
+  "1:可": 0.13,
+  "2:道": 0.2,
+  "3:非": 0.144,
+  "4:常": 0.169,
+  "5:道": 0.2
+ },
+ "words_in_picture": 57,
+ "words": "ONE CHARACTER, THREE TIMES as a verb: \"to walk, or to tread; to speak or to declare; to argue or to reason\" Carus, 1898 the same character Legge 1891 Tâo trodden Tâo to tread this page's wording Tao told Tao to speak Carus 1898 Reason reasoned Reason to reason Chalmers 1868 tau tau-ed Tau coined, glossed \"reasoned\""
+}

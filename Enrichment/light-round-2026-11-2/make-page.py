@@ -65,6 +65,26 @@ for page in order:
                      + (f'<details><summary>What is real and what is a choice (the maker\'s account, whole)</summary><div class="acc">{account(os.path.join(base, acc["file"]))}</div></details>' if acc else "") + '</section>')
         toc.append(f'<a href="#p{n}">{html.escape(page)}{" ♪" if snd else ""}</a>')
 
+
+# Pieces finished and waiting in the workshop for Loudon's look (process.md, changed 2026-11-29): not placed, not public.
+def field(text, name):
+    m = re.search(r"\*\*%s[:.]?\*\*[:.]?\s*(.+)" % name, text) or re.search(r"^## %s\s*\n+(.+?)(?=\n## |\Z)" % name, text, re.S | re.M)
+    return re.sub(r"\s*\n\s*\n\s*", " ", m.group(1).strip()) if m else ""
+
+placed_n = n
+wpath = os.path.join(HERE, "waiting.json")
+for w in (json.load(open(wpath)) if os.path.exists(wpath) else []):
+    folder = os.path.join(HERE, "pieces", w["folder"]); lt = open(os.path.join(folder, w["lines"])).read()
+    ch = os.path.join(folder, "challenge.md"); n += 1
+    title = field(lt, "Title") or lt.split("\n")[0].lstrip("# "); anchor = field(lt, "Anchor")
+    cards.append(f'<section class="piece waiting" id="p{n}"><header><span class="num">{n:02d}</span><h2>{html.escape(w["page"])}</h2><span class="state wait">waiting in the workshop · not placed · kept on its second verdict</span></header>'
+                 f'<h3>{html.escape(title)}</h3><p class="near">beside: {prose(anchor)}</p>{media(os.path.join(folder, w["picture"]))}'
+                 f'<p class="cap">{prose(field(lt, "Caption"))}</p><p class="made"><b>Made with</b> {html.escape(w["made_with"])}</p>'
+                 + (f'<details><summary>The challenge: both verdicts, as recorded in the workshop</summary><div class="acc">{account(ch)}</div></details>' if os.path.exists(ch) else "")
+                 + f'<details><summary>What is real and what is a choice (the maker\'s notes, whole)</summary><div class="acc">{account(os.path.join(folder, w["lines"]))}</div></details></section>')
+    toc.append(f'<a href="#p{n}" class="wait">{html.escape(w["page"])} ◦</a>')
+waiting_n = n - placed_n
+
 css = open(os.path.join(DS, "colors_and_type.css")).read() + open(os.path.join(DS, "bundle.css")).read(); js = open(os.path.join(DS, "transport.js")).read()
 doc = f"""<!doctype html><html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light round two — all pieces</title>
 <style>{css}
@@ -72,7 +92,7 @@ html,body{{margin:0;background:var(--ground-000);color:var(--ink);font-family:va
 html{{scroll-behavior:smooth}}main{{max-width:1000px;margin:0 auto;padding:28px 16px 80px}}
 .top{{border:1.5px solid var(--ink);padding:16px 18px;margin-bottom:22px}}.top h1{{font-size:19px;letter-spacing:.22em;margin:0 0 8px;text-transform:uppercase}}
 .top p{{margin:0 0 4px;font-size:12.5px;line-height:19px;color:var(--ink-2);max-width:86ch}}
-.toc{{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 30px}}.toc a{{font-size:11px;line-height:16px;padding:3px 7px;border:1px solid var(--rule);color:var(--ink-2);text-decoration:none}}.toc a:hover{{border-color:var(--ink);color:var(--ink)}}
+.toc{{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 30px}}.toc a{{font-size:11px;line-height:16px;padding:3px 7px;border:1px solid var(--rule);color:var(--ink-2);text-decoration:none}}.toc a:hover{{border-color:var(--ink);color:var(--ink)}}.toc a.wait{{border-style:dashed;border-color:var(--accent)}}.state.wait{{color:var(--accent)}}.piece.waiting{{border-top-style:dashed}}
 .piece{{border-top:1.5px solid var(--ink);padding:14px 0 34px;scroll-margin-top:8px}}.piece header{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}}
 .num{{font-size:12px;color:var(--accent);font-weight:700}}.piece h2{{font-size:16px;margin:0;letter-spacing:.03em}}.state{{font-size:10.5px;margin-left:auto;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}}
 .piece h3{{font-size:13px;font-weight:400;color:var(--ink-2);margin:4px 0 4px}}.piece h3 a{{font-size:11px;color:var(--ink-3);margin-left:10px}}
@@ -82,8 +102,8 @@ html{{scroll-behavior:smooth}}main{{max-width:1000px;margin:0 auto;padding:28px 
 details{{margin:6px 0;font-size:12px;line-height:19px;color:var(--ink-2);max-width:86ch}}summary{{cursor:pointer;color:var(--ink)}}details ul{{padding-left:18px;margin:6px 0}}.acc h4{{font-size:12px;margin:12px 0 2px}}.acc p{{margin:4px 0}}code{{font-size:11px}}
 </style></head><body><main>
 <div class="top"><h1>Light round two — all pieces</h1>
-<p>{n} pieces placed so far, {sounds} of them sounds with a picture. Each was made by its own maker from its own reading of one page, read by its own challenger, remade once, and given a second verdict. Every one is a proposal: none is approved.</p>
-<p>No sound here has been heard by anyone. Each was checked by measurement only.</p>
+<p>{placed_n} pieces placed as proposals, {sounds} of them sounds with a picture, and {waiting_n} more finished and waiting in the workshop for a look before they are placed (dashed, marked ◦). Each was made by its own maker from its own reading of one page, read by its own challenger, remade once, and given a second verdict. Every placed one is a proposal: none is approved. A placed proposal is public at the next push; a waiting one is not placed.</p>
+<p>Of the three sounds, Kokoro's was heard on 25 November 2026; the other two have been checked by measurement only.</p>
 <p>Built from the rich faces as they stand. The round's process is in process.md beside this file; what each group of five taught is in pauses/.</p></div>
 <nav class="toc">{''.join(toc)}</nav>
 {''.join(cards)}

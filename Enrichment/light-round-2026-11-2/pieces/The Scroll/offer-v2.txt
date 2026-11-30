@@ -1,0 +1,31 @@
+tree dcbe9d53; 111 tracked scrolls
+
+(a) ids gone: 54, in 16 scrolls, in 5 commits, days ['2026-09-25']
+     34  same text once hashes set aside, new id
+     15  same text, new id
+      5  text not found under any new id
+      2026-09-25 2790c42e  Projects/Crystal Synthesizer/Crystal Synthesizer — scroll.md  plan-2026-09-25T20-26-51-04-00
+      2026-09-25 2790c42e  Projects/Retrospective Delay/Retrospective Delay — scroll.md  plan-2026-09-25T20-28-29-04-00
+      2026-09-25 ce99d82d  Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer — scroll.md  plan-2026-09-25T20-47-19-04-00
+      2026-09-25 6975e346  Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer — scroll.md  plan-2026-09-25T20-42-23-04-00
+      2026-09-25 2790c42e  Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer — scroll.md  plan-2026-09-25T20-28-29-04-00
+
+(b) sections edited in place: 70, in 41 scrolls, in 59 commits
+     54  under Shop/
+      8  under Projects/
+      7  under _ops/
+      1  under Graphic Storytelling/
+      9  on 2026-09-25
+      1  on 2026-09-26
+      1  on 2026-10-12
+      1  on 2026-10-18
+      1  on 2026-10-21
+      1  on 2026-10-24
+      1  on 2026-10-28
+      1  on 2026-11-03
+      2  on 2026-11-15
+      4  on 2026-11-17
+      6  on 2026-11-25
+      7  on 2026-11-26
+     35  on 2026-11-29
+    of which in Haptic Handwheel — scroll: 0

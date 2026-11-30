@@ -1,0 +1,272 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "words-already-there": {
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The adjectives were already in the prompt. With one prompt that says \"dramatic low angle\", ten prompt-only seeds all put the figure facing the camera and none is seen from below; the same prompt, seed and steps over a Blender block put the camera below and behind the figure.",
+      "chain": [
+        "hand: the kept Blender clay and passes of 2026-06-13 (Shop/Blender/tests, commit d571eb7f), copied and read, not rerun",
+        "ComfyUI",
+        "Drawn SVG",
+        "hand: render.py renders the nine preregistered prompt-only seeds and seed 7 through the ComfyUI card's comfy_run.py; rerun_blocked.py re-renders the kept blocked fill and checks it against June's; make.py lays out the strip as SVG, rasterises it through headless Chrome and counts judgments.json into the check file"
+      ],
+      "run": "python3 make.py",
+      "seed": 7,
+      "inputs": {
+        "preregistration.md": "0151655f9ff54854",
+        "judgments.json": "fcef32e6366796d6",
+        "render.py": "5748707f98c31476",
+        "rerun_blocked.py": "0586a01620f39255",
+        "kept/control-prompt-only-s7.json": "b3891bf3a7c4babf",
+        "kept/blocked-two-pass.json": "1094a14e3c5b8e89",
+        "kept/prompt_only_sdxl_seed7.png": "52068d09310fb891",
+        "kept/prompt_only_sdxl_seed42.png": "d8e26f02bc0241f6",
+        "kept/blocked_sdxl_fill.png": "96e41b320be19bc1",
+        "kept/rgb.png": "e4c43981ed51d851",
+        "kept/openpose.png": "c47fe62770fbe1fc",
+        "kept/depth.png": "a8c2005e3cdabd87",
+        "kept/canny.png": "afe29440225a0483",
+        "renders/prompt_only_seed1.png": "c5c764760b9bcfe4",
+        "renders/prompt_only_seed2.png": "8cbf2d132e964fa7",
+        "renders/prompt_only_seed3.png": "081ea32b0b5cf7a7",
+        "renders/prompt_only_seed4.png": "83bdc64b238eb827",
+        "renders/prompt_only_seed5.png": "1ceddaacfc69e00a",
+        "renders/prompt_only_seed6.png": "7944662a6e397a00",
+        "renders/prompt_only_seed7.png": "7c321da453f692d4",
+        "renders/prompt_only_seed8.png": "e0f1d19de941aa68",
+        "renders/prompt_only_seed9.png": "33513455aeb54aa1",
+        "renders/prompt_only_seed42.png": "d8e26f02bc0241f6",
+        "renders/check/blocked_seed7_fill_today.png": "9be8d62df3b54869",
+        "renders/check/prompt_only_seed7_fresh-server.png": "7c321da453f692d4",
+        "renders/check/prompt_only_seed7_after-blocked.png": "7c321da453f692d4"
+      },
+      "outputs": {
+        "blocked-not-prompted.svg": "3aca7581da03c82a",
+        "blocked-not-prompted.png": "dbda344ca38b7410",
+        "blocked-not-prompted-check.json": "d9145c5a02150402"
+      },
+      "made": "2026-11-30T01:18:45.038Z",
+      "seconds": 2.6,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "BNP maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "prompt-only-seeds": {
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The control arm, widened from two seeds to ten: the kept prompt-only workflow, unchanged but for the seed, at the seeds written in preregistration.md before any render, plus seed 7 again on a freshly started server.",
+      "chain": [
+        "ComfyUI",
+        "hand: render.py drives the ComfyUI card's comfy_run.py once per seed; it skips a seed whose PNG exists, so a bench run over existing renders hashes them and does not re-render (the renders were made 2026-11-29, 61 to 102 s each)"
+      ],
+      "run": "../../../../_tools/ComfyUI/venv/bin/python render.py",
+      "seed": null,
+      "inputs": {
+        "preregistration.md": "0151655f9ff54854",
+        "kept/control-prompt-only-s7.json": "b3891bf3a7c4babf"
+      },
+      "outputs": {
+        "renders/prompt_only_seed1.png": "c5c764760b9bcfe4",
+        "renders/prompt_only_seed2.png": "8cbf2d132e964fa7",
+        "renders/prompt_only_seed3.png": "081ea32b0b5cf7a7",
+        "renders/prompt_only_seed4.png": "83bdc64b238eb827",
+        "renders/prompt_only_seed5.png": "1ceddaacfc69e00a",
+        "renders/prompt_only_seed6.png": "7944662a6e397a00",
+        "renders/prompt_only_seed7.png": "7c321da453f692d4",
+        "renders/prompt_only_seed8.png": "e0f1d19de941aa68",
+        "renders/prompt_only_seed9.png": "33513455aeb54aa1",
+        "renders/prompt_only_seed42.png": "d8e26f02bc0241f6",
+        "renders/prompt_only_seed1.report.json": "c98694fd1707ac3e",
+        "renders/prompt_only_seed2.report.json": "00eef4b78f470c0d",
+        "renders/prompt_only_seed3.report.json": "4000a389504d1453",
+        "renders/prompt_only_seed4.report.json": "98b30ff956ff0b88",
+        "renders/prompt_only_seed5.report.json": "244d48bdb5a9fdd5",
+        "renders/prompt_only_seed6.report.json": "650e28064ce274cc",
+        "renders/prompt_only_seed7.report.json": "1c7305ed6cb6df66",
+        "renders/prompt_only_seed8.report.json": "705e14726f5abe02",
+        "renders/prompt_only_seed9.report.json": "33f86f7532eee01f",
+        "renders/prompt_only_seed42.report.json": "b137b199121b46d5",
+        "renders/check/prompt_only_seed7_fresh-server.png": "7c321da453f692d4",
+        "renders/check/prompt_only_seed7_fresh-server.report.json": "2631b77475c0b604"
+      },
+      "made": "2026-11-30T01:18:36.960Z",
+      "seconds": 0.1,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "BNP maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "blocked-rerun": {
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The kept blocked fill at seed 7, re-rendered today from the kept passes and workflow, gives June's frame pixel for pixel; prompt-only seed 7 straight after it on the same server gives today's seed 7, not June's.",
+      "chain": [
+        "ComfyUI",
+        "hand: rerun_blocked.py uploads the kept pose, depth and canny passes under their own names, queues the kept two-pass workflow, then prompt-only seed 7; it skips if all four outputs exist, so a bench run over them hashes and does not re-render (the render took 567.9 s on 2026-11-29)"
+      ],
+      "run": "../../../../_tools/ComfyUI/venv/bin/python rerun_blocked.py",
+      "seed": 7,
+      "inputs": {
+        "kept/blocked-two-pass.json": "1094a14e3c5b8e89",
+        "kept/control-prompt-only-s7.json": "b3891bf3a7c4babf",
+        "kept/openpose.png": "c47fe62770fbe1fc",
+        "kept/depth.png": "a8c2005e3cdabd87",
+        "kept/canny.png": "afe29440225a0483"
+      },
+      "outputs": {
+        "renders/check/blocked_seed7_fill_today.png": "9be8d62df3b54869",
+        "renders/check/blocked_seed7_refined_today.png": "cc6b96eed8c795e5",
+        "renders/check/prompt_only_seed7_after-blocked.png": "7c321da453f692d4",
+        "renders/check/rerun_blocked.report.json": "73f1dc85d8580bbd"
+      },
+      "made": "2026-11-30T01:18:37.074Z",
+      "seconds": 0.1,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "BNP maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "authored-block": {
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The June block, re-emitted headless from copies of its own scripts, gives the kept passes pixel for pixel; read back from the scene, its camera sits 0.436 m up, in front of and to the left of a figure facing it, pitched up 20.41 degrees.",
+      "chain": [
+        "Blender",
+        "hand: copies of Shop/Blender/tests/blocking/pose_and_emit.py and draw_passes.py, unchanged, run in blender/blocking/; cam_info.py reads the camera and the rig's bones out of the saved .blend"
+      ],
+      "run": "cd blender/blocking && /opt/homebrew/bin/blender --background --python pose_and_emit.py && ../../../../../../_tools/ComfyUI/venv/bin/python draw_passes.py && cd .. && /opt/homebrew/bin/blender -b blocking/dramatic-lunge.blend -P cam_info.py",
+      "seed": null,
+      "inputs": {
+        "blender/blocking/pose_and_emit.py": "c6132445f77f7c89",
+        "blender/blocking/draw_passes.py": "ce0a00186d0744df",
+        "blender/cam_info.py": "7d1908e63359ed63"
+      },
+      "outputs": {
+        "blender/passes/rgb.png": "fa8764f181fa969b",
+        "blender/passes/depth.png": "730c91bd56ef7474",
+        "blender/passes/normal.png": "342b39ad3a772530",
+        "blender/passes/openpose.png": "c47fe62770fbe1fc",
+        "blender/passes/canny.png": "afe29440225a0483",
+        "blender/passes/lineart.png": "473fa3a7fcc6318c",
+        "blender/passes/pose_keypoints.json": "df41dc6f0a21d166",
+        "blender/blocking/dramatic-lunge.blend": "8e3768c5fd217032",
+        "blender/authored_camera.json": "ca183e89d8028a08"
+      },
+      "made": "2026-11-30T01:18:50.353Z",
+      "seconds": 5.3,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "BNP maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "what-the-block-held": {
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "What the block authored and the fill kept is the camera beneath the figure, looking up: zero of ten words-only frames are seen from beneath, and the blocked fill is. The block also authored a figure facing the camera; the fill turned it away and drew one leg as a blade.",
+      "chain": [
+        "Blender",
+        "ComfyUI",
+        "Drawn SVG",
+        "hand: make2.py crops Blender's clay pass as ComfyUI's ControlNet crops a hint (centre, to 3:4), draws a side view of the authored camera from authored_camera.json, lays the strip out as SVG and rasterises it through headless Chrome"
+      ],
+      "run": "python3 make2.py",
+      "seed": 7,
+      "inputs": {
+        "make2.py": "63ceb4119cfa249d",
+        "make.py": "db1f944f760f9b87",
+        "judgments.json": "fcef32e6366796d6",
+        "blender/authored_camera.json": "ca183e89d8028a08",
+        "blender/passes/rgb.png": "fa8764f181fa969b",
+        "renders/prompt_only_seed7.png": "7c321da453f692d4",
+        "renders/check/blocked_seed7_fill_today.png": "9be8d62df3b54869",
+        "renders/prompt_only_seed1.png": "c5c764760b9bcfe4",
+        "renders/prompt_only_seed2.png": "8cbf2d132e964fa7",
+        "renders/prompt_only_seed3.png": "081ea32b0b5cf7a7",
+        "renders/prompt_only_seed4.png": "83bdc64b238eb827",
+        "renders/prompt_only_seed5.png": "1ceddaacfc69e00a",
+        "renders/prompt_only_seed6.png": "7944662a6e397a00",
+        "renders/prompt_only_seed8.png": "e0f1d19de941aa68",
+        "renders/prompt_only_seed9.png": "33513455aeb54aa1",
+        "renders/prompt_only_seed42.png": "d8e26f02bc0241f6",
+        "kept/rgb.png": "e4c43981ed51d851",
+        "kept/depth.png": "a8c2005e3cdabd87",
+        "kept/openpose.png": "c47fe62770fbe1fc",
+        "kept/canny.png": "afe29440225a0483",
+        "kept/blocked_sdxl_fill.png": "96e41b320be19bc1"
+      },
+      "outputs": {
+        "blocked-not-prompted-v2.svg": "b0fc48e4cdf9d72f",
+        "blocked-not-prompted-v2.png": "0317636a74766098",
+        "blocked-not-prompted-v2-check.json": "f6003ef2e3e2dce0",
+        "blender/rgb_as_controlnet_saw_it.png": "aa7248c73c2c8115"
+      },
+      "made": "2026-11-30T01:18:52.558Z",
+      "seconds": 2.2,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "BNP maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T01:05:09.547Z",
+      "jobs": [
+        "words-already-there"
+      ],
+      "by": "BNP maker",
+      "ledgers": {
+        "ComfyUI": "one line on Shop/ComfyUI/ComfyUI — tuning.md",
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T01:05:49.481Z",
+      "jobs": [
+        "prompt-only-seeds",
+        "blocked-rerun"
+      ],
+      "by": "BNP maker",
+      "ledgers": {
+        "ComfyUI": "one line on Shop/ComfyUI/ComfyUI — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T01:18:37.075Z",
+      "jobs": [
+        "prompt-only-seeds",
+        "blocked-rerun"
+      ],
+      "by": "BNP maker",
+      "ledgers": {
+        "ComfyUI": "one line on Shop/ComfyUI/ComfyUI — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T01:18:52.560Z",
+      "jobs": [
+        "words-already-there",
+        "authored-block",
+        "what-the-block-held"
+      ],
+      "by": "BNP maker",
+      "ledgers": {
+        "ComfyUI": "one line on Shop/ComfyUI/ComfyUI — tuning.md",
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md",
+        "Blender": "one line on Shop/Blender/Blender — tuning.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+ "copy": "oracle-copy-1315454d.html",
+ "copy_sha256": "c324ac11a839956f143e9ef6d5d86672510b60fde7c25163833f24a4e16f82c0",
+ "seed": 7,
+ "typed": "heraclitus",
+ "pointer_css": [
+  700,
+  1100
+ ],
+ "window_css": [
+  1400,
+  1400
+ ],
+ "device_scale": 2,
+ "crop_pad_css": 10,
+ "dealt": "heraclitus-flux-wav",
+ "ok": true,
+ "errors": [],
+ "box": {
+  "x": 266,
+  "y": 179.3125,
+  "w": 868,
+  "h": 842.140625
+ },
+ "parts": {
+  "name": {
+   "x": 42,
+   "y": 42,
+   "w": 784,
+   "h": 48
+  },
+  "theme": {
+   "x": 42,
+   "y": 110,
+   "w": 784,
+   "h": 84.546875
+  },
+  "quote": {
+   "x": 42,
+   "y": 216.546875,
+   "w": 784,
+   "h": 81.1875
+  },
+  "guidance": {
+   "x": 42,
+   "y": 317.734375,
+   "w": 784,
+   "h": 115.09375
+  },
+  "hints": {
+   "x": 42,
+   "y": 454.828125,
+   "w": 784,
+   "h": 136
+  },
+  "transmission": {
+   "x": 42,
+   "y": 612.828125,
+   "w": 784,
+   "h": 123.3125
+  },
+  "themeText": {
+   "x": 60,
+   "y": 151,
+   "w": 751,
+   "h": 28.546875
+  },
+  "guidanceText": {
+   "x": 60,
+   "y": 360.734375,
+   "w": 751,
+   "h": 57.09375
+  }
+ },
+ "name": "HERACLITUS_FLUX.wav",
+ "theme": "You cannot step into the same oscillator twice",
+ "guidance": "Modulate everything. The filter cutoff desires change. Each note birth contains its own dissolution.",
+ "hintsUp": 2,
+ "hintsDown": 2,
+ "hintAside": "2 still face-down",
+ "staticClear": false,
+ "staticOpacity": "1",
+ "eyeDozing": false,
+ "mood": "It has been dreaming of sine waves.",
+ "visibleWords": 68
+}

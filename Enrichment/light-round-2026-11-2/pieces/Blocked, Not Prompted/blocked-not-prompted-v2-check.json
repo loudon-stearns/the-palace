@@ -1,0 +1,39 @@
+{
+ "prompt_only_frames": "seeds 1-9 and 42 rendered 2026-11-29: eight new seeds, plus 7 and 42 re-rendering the June seeds (42 reproduced June's frame, 7 did not)",
+ "prompt_only_seen_from_below": 0,
+ "prompt_only_frontal": 10,
+ "prompt_only_camera_low_by_maker": 3,
+ "blocked_fill_seen_from_below": true,
+ "authored": {
+  "camera_height_m": 0.436,
+  "pitch_up_deg": 20.41,
+  "vfov_deg": 61.9,
+  "facing_share_toward_camera": 0.707,
+  "head_height_m": 1.55
+ },
+ "controlnet_crop": {
+  "x": 0,
+  "y": 53,
+  "kept": [
+   832,
+   1110
+  ]
+ },
+ "blender_passes_equal_kept": {
+  "rgb.png": true,
+  "depth.png": true,
+  "openpose.png": true,
+  "canny.png": true
+ },
+ "blocked_fill_today_equals_june_pixels": true,
+ "sha256": {
+  "prompt_only_seed7.png": "7c321da453f692d43bf94f16e635aad0110a23e15ca3f6e7243dc28daa16a81b",
+  "blocked_seed7_fill_today.png": "9be8d62df3b54869764e65cbc4e6973f65a9f9871c87ff6fe56c44be799a6390",
+  "rgb.png": "fa8764f181fa969bdb7f82880a6b2e81752c2b67ac9c6647de6d9937c87d8cfe",
+  "authored_camera.json": "ca183e89d8028a08e3b9a3fc596348838e02182c31785e8054e4a72ad289d5e4"
+ },
+ "size": [
+  1000,
+  717
+ ]
+}

@@ -1,0 +1,1210 @@
+{
+ "source": "12e50a2a:Projects/Preset Oracle/deck/Preset Oracle — deck.json",
+ "version": "oracle-2",
+ "cards": 170,
+ "pools": {
+  "original": 122,
+  "new": 48
+ },
+ "oracle_copy_names_match": true,
+ "oracle_copy_cards": 170,
+ "fields_kept": [
+  "id",
+  "pool",
+  "name",
+  "theme",
+  "technical"
+ ],
+ "card_list": [
+  {
+   "id": "heraclitus-flux-wav",
+   "pool": "original",
+   "name": "HERACLITUS_FLUX.wav",
+   "theme": "You cannot step into the same oscillator twice",
+   "technical": "Modulate everything. The filter cutoff desires change. Each note birth contains its own dissolution."
+  },
+  {
+   "id": "rothko-field",
+   "pool": "original",
+   "name": "ROTHKO.FIELD",
+   "theme": "Color as emotion, waveform as color, silence as presence",
+   "technical": "Build vertical blocks of sound. Layer three distinct timbral regions that bleed into each other without clear boundaries."
+  },
+  {
+   "id": "eros-circuit-03",
+   "pool": "original",
+   "name": "EROS_CIRCUIT.03",
+   "theme": "The sensuality of voltage, desire encoded in harmonics",
+   "technical": "Warm distortion that breathes. Oscillators that caress rather than attack. The envelope should feel like skin."
+  },
+  {
+   "id": "void-temple-syx",
+   "pool": "original",
+   "name": "VOID_TEMPLE.syx",
+   "theme": "Sunyata—the pregnant emptiness from which all sound emerges",
+   "technical": "Negative space is the instrument. What you don't play matters more. Build anticipation through absence."
+  },
+  {
+   "id": "blake-naturalis",
+   "pool": "original",
+   "name": "BLAKE_NATURALIS",
+   "theme": "To see infinity in a waveform, eternity in an oscillation",
+   "technical": "Organic meets synthetic. Bird-like FM textures filtered through digital mysticism. Natural chaos, mathematical precision."
+  },
+  {
+   "id": "epictetus-control",
+   "pool": "original",
+   "name": "EPICTETUS.CONTROL",
+   "theme": "Agency over waveform—what is in your power vs. what is not",
+   "technical": "Parameters you can control vs. parameters that control themselves. Some knobs should deliberately do nothing."
+  },
+  {
+   "id": "sugimoto-seascape",
+   "pool": "original",
+   "name": "SUGIMOTO_SEASCAPE",
+   "theme": "Time exposure for synthesizers—the long view of frequency",
+   "technical": "Imagine photographing a sound over 30 seconds. Evolving drones that reveal different layers as time passes."
+  },
+  {
+   "id": "koan-bass-zen",
+   "pool": "original",
+   "name": "KOAN_BASS.zen",
+   "theme": "What is the sound of one sub oscillator?",
+   "technical": "A bass sound that questions its own nature. Low enough to be felt, philosophical enough to be contemplated."
+  },
+  {
+   "id": "turrell-aperture",
+   "pool": "original",
+   "name": "TURRELL_APERTURE",
+   "theme": "Light through waveform, perception as synthesis",
+   "technical": "Bright, but not harsh. The preset should feel like looking into a James Turrell skyspace—pure, transformative, meditative."
+  },
+  {
+   "id": "amor-fati-808",
+   "pool": "original",
+   "name": "AMOR_FATI.808",
+   "theme": "Love of fate—even the mistakes are perfect",
+   "technical": "Embrace the glitches. Bit-crushing as acceptance. Sample rate reduction as loving what is."
+  },
+  {
+   "id": "ufan-relation",
+   "pool": "original",
+   "name": "UFAN_RELATION",
+   "theme": "Lee Ufan's Relatum—the relationship between objects creates meaning",
+   "technical": "A preset that exists only in relationship to other sounds. Useless alone, transcendent in context."
+  },
+  {
+   "id": "mycelia-network",
+   "pool": "original",
+   "name": "MYCELIA_NETWORK",
+   "theme": "Fungal intelligence—distributed processing, no center, all connection",
+   "technical": "Many small voices instead of one lead. Granular textures that communicate horizontally not vertically."
+  },
+  {
+   "id": "bergson-duration",
+   "pool": "original",
+   "name": "BERGSON_DURATION",
+   "theme": "Durée—time as experienced, not time as measured",
+   "technical": "Clock time vs. human time. The preset should make five seconds feel like fifty or fifty feel like five."
+  },
+  {
+   "id": "saudade-synth",
+   "pool": "original",
+   "name": "SAUDADE_SYNTH",
+   "theme": "Portuguese saudade—longing for something that may never return (or never existed)",
+   "technical": "Nostalgia encoded. Warm but melancholic. Analog modeling that remembers synthesizers that never were."
+  },
+  {
+   "id": "quantum-superposition",
+   "pool": "original",
+   "name": "QUANTUM_SUPERPOSITION",
+   "theme": "The preset exists in multiple states until observed (played)",
+   "technical": "Velocity determines which preset it actually is. Heavy velocity = one sound, light velocity = another, medium velocity = superposition of both."
+  },
+  {
+   "id": "seneca-evening",
+   "pool": "original",
+   "name": "SENECA_EVENING",
+   "theme": "Stoic preparation for sleep—reflecting on the day's waveforms",
+   "technical": "A patch for winding down. Frequencies that slow the breath. The opposite of morning."
+  },
+  {
+   "id": "goldsworthy-decay",
+   "pool": "original",
+   "name": "GOLDSWORTHY_DECAY",
+   "theme": "Andy Goldsworthy's temporary sculptures—beauty designed to disappear",
+   "technical": "A preset that deliberately degrades over the course of a note. By the release, it's something else entirely."
+  },
+  {
+   "id": "beginner-mind-001",
+   "pool": "original",
+   "name": "BEGINNER_MIND.001",
+   "theme": "Shoshin—approaching synthesis as if for the first time",
+   "technical": "Use only basic waveforms. No effects. One oscillator. What can you discover in simplicity?"
+  },
+  {
+   "id": "martin-grid-03",
+   "pool": "original",
+   "name": "MARTIN_GRID.03",
+   "theme": "Agnes Martin's grids—structure containing infinity",
+   "technical": "Precise, geometric, minimal. Arpeggiations that feel like hand-drawn lines. Repetition as meditation."
+  },
+  {
+   "id": "desire-machine",
+   "pool": "original",
+   "name": "DESIRE_MACHINE",
+   "theme": "Deleuze & Guattari—the productive force of want",
+   "technical": "Aggressive but not violent. Sensual but not soft. The preset wants to be played—it has agency."
+  },
+  {
+   "id": "parmenides-static",
+   "pool": "original",
+   "name": "PARMENIDES_STATIC",
+   "theme": "All is one—change is illusion, being is eternal",
+   "technical": "A drone that refuses to move. Harmonics shift but the fundamental is absolute. Variation within constancy."
+  },
+  {
+   "id": "merleau-ponty-flesh",
+   "pool": "original",
+   "name": "MERLEAU_PONTY_FLESH",
+   "theme": "The body as instrument—phenomenology of touch through sound",
+   "technical": "Haptic feedback through audio. Bass you can feel in your chest. High frequencies that prickle the skin."
+  },
+  {
+   "id": "rumi-intoxication",
+   "pool": "original",
+   "name": "RUMI_INTOXICATION",
+   "theme": "Drunk on the divine—ecstatic surrender through sound",
+   "technical": "Wavering pitch like a Sufi spinning. Dizzy modulations. Let go of control, let the preset lead."
+  },
+  {
+   "id": "cage-4-33",
+   "pool": "original",
+   "name": "CAGE_4'33\"",
+   "theme": "The sounds around silence—what emerges when you stop trying",
+   "technical": "Extreme dynamics. The preset is mostly silent, but what little sound exists is precious."
+  },
+  {
+   "id": "zarathustra-dance",
+   "pool": "original",
+   "name": "ZARATHUSTRA_DANCE",
+   "theme": "Nietzsche's dancing philosopher—thought that moves",
+   "technical": "Rhythmic but not metronomic. Syncopation as philosophy. Steps that surprise."
+  },
+  {
+   "id": "basho-frog-pond",
+   "pool": "original",
+   "name": "BASHO_FROG.pond",
+   "theme": "The sound of water entering water—moment of haiku",
+   "technical": "Pluck that creates ripples. Initial transient followed by expanding harmonics. One sound containing multitudes."
+  },
+  {
+   "id": "lovecraft-geometry",
+   "pool": "original",
+   "name": "LOVECRAFT_GEOMETRY",
+   "theme": "Non-Euclidean synthesis—angles that don't add up",
+   "technical": "Impossible intervals. Microtonality that feels wrong. Harmonic relationships that shouldn't exist."
+  },
+  {
+   "id": "aurelius-morning",
+   "pool": "original",
+   "name": "AURELIUS_MORNING",
+   "theme": "Marcus Aurelius waking—stoic clarity at dawn",
+   "technical": "Clean, purposeful, no excess. Every parameter serves a function. No decoration."
+  },
+  {
+   "id": "hildegard-vision",
+   "pool": "original",
+   "name": "HILDEGARD_VISION",
+   "theme": "Hildegard von Bingen's divine music—medieval mysticism meets synthesis",
+   "technical": "Modal scales, not major/minor. Open fifths. Angelic voices through oscillators."
+  },
+  {
+   "id": "bataille-excess",
+   "pool": "original",
+   "name": "BATAILLE_EXCESS",
+   "theme": "Georges Bataille's transgressive surplus—sound beyond utility",
+   "technical": "Too much of everything. Overdriven, oversaturated, over-modulated. Excess as philosophy."
+  },
+  {
+   "id": "borges-library",
+   "pool": "original",
+   "name": "BORGES_LIBRARY",
+   "theme": "Infinite library—every possible sound exists somewhere in the noise",
+   "technical": "White noise as starting point. Filter as librarian, finding signals in chaos."
+  },
+  {
+   "id": "spinoza-substance",
+   "pool": "original",
+   "name": "SPINOZA_SUBSTANCE",
+   "theme": "God or Nature—no dualism, only one substance expressing itself",
+   "technical": "All sounds come from one source oscillator. Everything else is modulation of that one thing."
+  },
+  {
+   "id": "yayoi-infinity",
+   "pool": "original",
+   "name": "YAYOI_INFINITY",
+   "theme": "Kusama's infinity rooms—endless multiplication of self",
+   "technical": "Stereo delays that create infinite copies. Each reflection slightly different."
+  },
+  {
+   "id": "leibniz-monad",
+   "pool": "original",
+   "name": "LEIBNIZ_MONAD",
+   "theme": "Windowless monads—self-contained universes that don't interact but harmonize",
+   "technical": "Multiple independent voices that never cross-modulate but sound unified."
+  },
+  {
+   "id": "tarkovsky-zone",
+   "pool": "original",
+   "name": "TARKOVSKY_ZONE",
+   "theme": "The Zone from Stalker—space where normal rules don't apply",
+   "technical": "Unpredictable resonances. Space that changes the sound. Environmental strangeness."
+  },
+  {
+   "id": "pessoa-heteronym",
+   "pool": "original",
+   "name": "PESSOA_HETERONYM",
+   "theme": "Fernando Pessoa's multiple selves—one synthesizer, many identities",
+   "technical": "Preset contains 3-4 completely different sounds accessible through different velocity layers."
+  },
+  {
+   "id": "aurora-borealis",
+   "pool": "original",
+   "name": "AURORA_BOREALIS",
+   "theme": "Northern lights—solar wind made visible, here made audible",
+   "technical": "Shimmering, shifting colors. Slow movements. High frequency content that dances."
+  },
+  {
+   "id": "bataille-sun",
+   "pool": "original",
+   "name": "BATAILLE_SUN",
+   "theme": "Bataille's solar anus—the sun as cosmic waste, energy as excess",
+   "technical": "Harsh, bright, violent. Too much energy. The preset should feel dangerous."
+  },
+  {
+   "id": "zhuangzi-butterfly",
+   "pool": "original",
+   "name": "ZHUANGZI_BUTTERFLY",
+   "theme": "Am I dreaming I'm a synthesizer, or is the synthesizer dreaming it's me?",
+   "technical": "Player and instrument become confused. Is the sound following you or are you following it?"
+  },
+  {
+   "id": "munch-scream",
+   "pool": "original",
+   "name": "MUNCH_SCREAM",
+   "theme": "The Scream—nature's anxiety made audible",
+   "technical": "Distortion that sounds like psychological pain. Filters that express dread."
+  },
+  {
+   "id": "pascal-abyss",
+   "pool": "original",
+   "name": "PASCAL_ABYSS",
+   "theme": "Pascal's infinite spaces—the terror of cosmological scale",
+   "technical": "Reverb so deep it feels like the void. Long decay times. Sounds lost in space."
+  },
+  {
+   "id": "basquiat-crown",
+   "pool": "original",
+   "name": "BASQUIAT_CROWN",
+   "theme": "Basquiat's crowns—raw expression, street wisdom, divine kings",
+   "technical": "Rough textures. No polish. Analog grunge meets digital noise. Royalty in rags."
+  },
+  {
+   "id": "camus-sisyphus",
+   "pool": "original",
+   "name": "CAMUS_SISYPHUS",
+   "theme": "One must imagine Sisyphus happy—repetition as defiance",
+   "technical": "Looping element that never quite resolves. The joy is in the pushing, not the arrival."
+  },
+  {
+   "id": "klein-void",
+   "pool": "original",
+   "name": "KLEIN_VOID",
+   "theme": "Yves Klein's void—emptiness as artistic material",
+   "technical": "Almost nothing. A preset that's 90% silence, 10% suggestion. Presence through absence."
+  },
+  {
+   "id": "heidegger-dasein",
+   "pool": "original",
+   "name": "HEIDEGGER_DASEIN",
+   "theme": "Being-there—the synthesizer's existence as being-in-the-world",
+   "technical": "Contextual synthesis. The preset responds to what came before it. Memory matters."
+  },
+  {
+   "id": "rauschenberg-white",
+   "pool": "original",
+   "name": "RAUSCHENBERG_WHITE",
+   "theme": "White Paintings—surfaces that catch shadows, presets that catch room tone",
+   "technical": "Extremely clean, extremely sensitive. The preset amplifies the noise floor, making the room audible."
+  },
+  {
+   "id": "fibonacci-spiral",
+   "pool": "original",
+   "name": "FIBONACCI_SPIRAL",
+   "theme": "The golden spiral—growth pattern found in nature and now in modulation",
+   "technical": "Modulation rates in Fibonacci ratios. 1:1, 1:2, 2:3, 3:5, 5:8, 8:13..."
+  },
+  {
+   "id": "lacan-mirror",
+   "pool": "original",
+   "name": "LACAN_MIRROR",
+   "theme": "The mirror stage—the synthesizer recognizes itself",
+   "technical": "Audio feedback loops. The preset hears itself and responds. Self-recognition through recursion."
+  },
+  {
+   "id": "tesla-resonance",
+   "pool": "original",
+   "name": "TESLA_RESONANCE",
+   "theme": "Tesla's resonant frequency—the pitch that could destroy a building",
+   "technical": "Find the resonant frequency of your room (use a sweep) and build the preset around it."
+  },
+  {
+   "id": "wabi-sabi-dsp",
+   "pool": "original",
+   "name": "WABI_SABI.dsp",
+   "theme": "Japanese aesthetic—beauty in imperfection, impermanence, incompleteness",
+   "technical": "Asymmetric waveforms. Slight detuning. Parameters that drift slowly. Age as beauty."
+  },
+  {
+   "id": "fourier-truth",
+   "pool": "original",
+   "name": "FOURIER_TRUTH",
+   "theme": "Fourier's theorem—all sounds are just sines in disguise",
+   "technical": "Build complex timbres exclusively from sine waves. Additive synthesis as philosophical statement."
+  },
+  {
+   "id": "kafka-castle",
+   "pool": "original",
+   "name": "KAFKA_CASTLE",
+   "theme": "The unreachable castle—a preset that always feels incomplete",
+   "technical": "Never resolves harmonically. Always implies a resolution that doesn't come."
+  },
+  {
+   "id": "sappho-fragment",
+   "pool": "original",
+   "name": "SAPPHO_FRAGMENT",
+   "theme": "Ancient poetry in pieces—beauty in incompleteness",
+   "technical": "Deliberately incomplete preset. Some parameters undefined. Gaps are features."
+  },
+  {
+   "id": "mandelbrot-coast",
+   "pool": "original",
+   "name": "MANDELBROT_COAST",
+   "theme": "Fractal coastline—infinite detail at every scale",
+   "technical": "Self-similar modulation at multiple time scales. Zoom in, find the same pattern."
+  },
+  {
+   "id": "shinto-gate-torii",
+   "pool": "original",
+   "name": "SHINTO_GATE.torii",
+   "theme": "Torii gates—threshold between mundane and sacred",
+   "technical": "The preset marks a transition. Use it between sections. It's a sonic doorway."
+  },
+  {
+   "id": "bacon-flesh",
+   "pool": "original",
+   "name": "BACON_FLESH",
+   "theme": "Francis Bacon's meat—the body as raw material",
+   "technical": "Visceral textures. Sounds that feel organic and uncomfortable. Beautiful ugliness."
+  },
+  {
+   "id": "pythagoras-harmony",
+   "pool": "original",
+   "name": "PYTHAGORAS_HARMONY",
+   "theme": "The music of the spheres—celestial ratios",
+   "technical": "Only pure integer ratios: 2:1, 3:2, 4:3. No equal temperament—tuning from before the keyboard learned to compromise."
+  },
+  {
+   "id": "barthes-death",
+   "pool": "original",
+   "name": "BARTHES_DEATH",
+   "theme": "Death of the Author—the preset means what the player makes it mean",
+   "technical": "Extremely flexible routing. The player's choices define what it is. No default sound."
+  },
+  {
+   "id": "reich-phasing",
+   "pool": "original",
+   "name": "REICH_PHASING",
+   "theme": "Steve Reich's phase music—identical patterns drifting apart",
+   "technical": "Two identical sequences, one slightly faster. They phase in and out of sync."
+  },
+  {
+   "id": "celan-silence",
+   "pool": "original",
+   "name": "CELAN_SILENCE",
+   "theme": "Paul Celan's poetry after Auschwitz—speaking the unspeakable",
+   "technical": "Sounds that struggle to exist. Choked, filtered, barely audible. Trauma in waveform."
+  },
+  {
+   "id": "mobius-strip",
+   "pool": "original",
+   "name": "MOBIUS_STRIP",
+   "theme": "One-sided surface—where does the preset begin and end?",
+   "technical": "Circular routing where it's unclear what's modulating what. No clear start or end."
+  },
+  {
+   "id": "dickinson-dash",
+   "pool": "original",
+   "name": "DICKINSON_DASH",
+   "theme": "Emily Dickinson's dashes—interruptions as meaning",
+   "technical": "Sudden cuts, gaps, stutters. The pauses communicate as much as the sound."
+  },
+  {
+   "id": "magritte-pipe",
+   "pool": "original",
+   "name": "MAGRITTE_PIPE",
+   "theme": "This is not a synthesizer preset",
+   "technical": "A preset that sounds like it's something else. What you hear is not what it is."
+  },
+  {
+   "id": "chomsky-grammar",
+   "pool": "original",
+   "name": "CHOMSKY_GRAMMAR",
+   "theme": "Universal grammar—deep structure beneath surface variation",
+   "technical": "All patches share one core oscillator structure, but surface varies wildly through modulation."
+  },
+  {
+   "id": "tantric-union",
+   "pool": "original",
+   "name": "TANTRIC_UNION",
+   "theme": "Sacred sexuality—opposition united through sound",
+   "technical": "Male/female, yin/yang, opposing elements that create unity through balance."
+  },
+  {
+   "id": "neural-synapse",
+   "pool": "original",
+   "name": "NEURAL_SYNAPSE",
+   "theme": "Firing neurons—digital consciousness emerging",
+   "technical": "Stochastic triggers. Probability-based synthesis. The preset thinks."
+  },
+  {
+   "id": "morrison-beloved",
+   "pool": "original",
+   "name": "MORRISON_BELOVED",
+   "theme": "Toni Morrison's ghost—memory that won't die",
+   "technical": "Feedback that refuses to decay. Sounds that haunt. Historical memory encoded."
+  },
+  {
+   "id": "galileo-moons",
+   "pool": "original",
+   "name": "GALILEO_MOONS",
+   "theme": "Jupiter's moons—orbital resonance as rhythm, and one moon that stays free",
+   "technical": "Three oscillators in orbital lock—Io : Europa : Ganymede = 1 : 2 : 4, the Laplace resonance. Callisto, the fourth, is in no lock at all."
+  },
+  {
+   "id": "lorca-duende",
+   "pool": "original",
+   "name": "LORCA_DUENDE",
+   "theme": "Duende—the demon of authentic expression",
+   "technical": "Expressive, raw, almost out of control. The preset has soul because it risks failure."
+  },
+  {
+   "id": "golem-clay",
+   "pool": "original",
+   "name": "GOLEM_CLAY",
+   "theme": "The Golem—animated matter, synthetic life",
+   "technical": "Preset that sounds increasingly alive as it plays. Starts mechanical, becomes organic."
+  },
+  {
+   "id": "plato-cave",
+   "pool": "original",
+   "name": "PLATO_CAVE",
+   "theme": "Shadows on the wall—synthesis as illusion of reality",
+   "technical": "Lo-fi representation of high-fidelity sounds. Deliberately degraded."
+  },
+  {
+   "id": "banksy-shredder",
+   "pool": "original",
+   "name": "BANKSY_SHREDDER",
+   "theme": "Art that destroys itself—preset that degrades on purpose",
+   "technical": "Self-destructive modulation. The longer you hold a note, the more it falls apart."
+  },
+  {
+   "id": "turing-machine",
+   "pool": "original",
+   "name": "TURING_MACHINE",
+   "theme": "Computing before computers—mechanical logic as music",
+   "technical": "Step sequencer as Turing Machine. Each step reads and writes state."
+  },
+  {
+   "id": "basho-cicada",
+   "pool": "original",
+   "name": "BASHO_CICADA",
+   "theme": "Cicada haiku—the sound of summer's brevity",
+   "technical": "High-pitched, short-lived, seasonal. Tinnitus as beauty. Transience encoded."
+  },
+  {
+   "id": "watts-flow",
+   "pool": "original",
+   "name": "WATTS_FLOW",
+   "theme": "Alan Watts' water—being the flow, not forcing it",
+   "technical": "Everything on auto. Minimal player control. The preset plays itself, you're just there."
+  },
+  {
+   "id": "cortazar-hopscotch",
+   "pool": "original",
+   "name": "CORTAZAR_HOPSCOTCH",
+   "theme": "Rayuela—play the preset in any order, every path works",
+   "technical": "Non-linear structure. The preset works regardless of playing order. No wrong notes."
+  },
+  {
+   "id": "standing-wave",
+   "pool": "original",
+   "name": "STANDING_WAVE",
+   "theme": "Physics of resonance—nodes and antinodes in acoustic space",
+   "technical": "Frequency tuned to room dimensions. Standing waves intentionally created."
+  },
+  {
+   "id": "murder-ballad",
+   "pool": "original",
+   "name": "MURDER_BALLAD",
+   "theme": "Appalachian murder ballads—dark narrative in drone",
+   "technical": "Drone with storytelling. Dark harmonies. The preset has a narrative even without words."
+  },
+  {
+   "id": "tarkovsky-mirror",
+   "pool": "original",
+   "name": "TARKOVSKY_MIRROR",
+   "theme": "Memories reflecting memories—non-linear time in sound",
+   "technical": "Multiple delays at unsynced times create a hall of temporal mirrors."
+  },
+  {
+   "id": "mushishi-liminal",
+   "pool": "original",
+   "name": "MUSHISHI_LIMINAL",
+   "theme": "Between worlds—the liminal space where strange things live",
+   "technical": "Ambiguous tonality. Neither major nor minor, neither tonal nor atonal. Between states."
+  },
+  {
+   "id": "last-question",
+   "pool": "original",
+   "name": "LAST_QUESTION",
+   "theme": "Asimov's Last Question—entropy reversal, the heat death of sound",
+   "technical": "Preset starts chaotic and energetic, ends in pure order and silence. Entropy reversal."
+  },
+  {
+   "id": "matrix-choice",
+   "pool": "original",
+   "name": "MATRIX_CHOICE",
+   "theme": "Red pill, blue pill—two realities in one preset",
+   "technical": "Morpheus offers a choice. Left hand plays the illusion (blue), right hand plays the truth (red). Split keyboard."
+  },
+  {
+   "id": "spoon-none",
+   "pool": "original",
+   "name": "SPOON.NONE",
+   "theme": "There is no spoon—the preset bends, not you",
+   "technical": "Pitch bend range of ±2 octaves. Extreme mod wheel assignments. The sound is more flexible than reality."
+  },
+  {
+   "id": "lebowski-abide",
+   "pool": "original",
+   "name": "LEBOWSKI_ABIDE",
+   "theme": "The Dude abides—a preset that takes it easy",
+   "technical": "Lazy envelopes. Slow attacks. No urgency. The preset is in no hurry to be anywhere."
+  },
+  {
+   "id": "rug-tied-room",
+   "pool": "original",
+   "name": "RUG_TIED_ROOM",
+   "theme": "The rug that really tied the room together—a sound that completes the mix",
+   "technical": "This preset exists to make other sounds work. It's the glue, not the statement."
+  },
+  {
+   "id": "fight-club-soap",
+   "pool": "original",
+   "name": "FIGHT_CLUB_SOAP",
+   "theme": "Tyler Durden—the shadow self speaks through oscillators",
+   "technical": "Hidden second voice that occasionally emerges. Most of the time it's subliminal."
+  },
+  {
+   "id": "project-mayhem",
+   "pool": "original",
+   "name": "PROJECT_MAYHEM",
+   "theme": "Chaos as liberation—destroy the preset to free it",
+   "technical": "Destructive processing. The sound gets better as it gets worse."
+  },
+  {
+   "id": "princess-bride-true",
+   "pool": "original",
+   "name": "PRINCESS_BRIDE_TRUE",
+   "theme": "True love—you keep using that preset, I do not think it means what you think it means",
+   "technical": "Misleading interface. The knobs do unexpected things. Trust nothing."
+  },
+  {
+   "id": "as-you-wish",
+   "pool": "original",
+   "name": "AS_YOU_WISH",
+   "theme": "As you wish (I love you)—a preset that serves the player",
+   "technical": "Highly responsive to playing dynamics. It reads your intention and amplifies it."
+  },
+  {
+   "id": "bill-ted-excellent",
+   "pool": "original",
+   "name": "BILL_TED_EXCELLENT",
+   "theme": "Be excellent to each other—harmony above all",
+   "technical": "Lush intervals. Parallel harmonies. Everything agrees. No discord allowed."
+  },
+  {
+   "id": "wyld-stallyns",
+   "pool": "original",
+   "name": "WYLD_STALLYNS",
+   "theme": "The music that unites the future—a preset destined for greatness",
+   "technical": "80s cheese meets cosmic significance. Cheesy but transcendent."
+  },
+  {
+   "id": "blade-runner-rain",
+   "pool": "original",
+   "name": "BLADE_RUNNER_RAIN",
+   "theme": "Tears in rain—memory dissolving into atmosphere",
+   "technical": "Granular rainfall texture with melodic memories emerging and dissolving."
+  },
+  {
+   "id": "replicant-memory",
+   "pool": "original",
+   "name": "REPLICANT_MEMORY",
+   "theme": "Are the memories real if the feelings are?",
+   "technical": "Samples that might be synthesized, synthesis that sounds sampled. Blurred lines."
+  },
+  {
+   "id": "eternal-sunshine",
+   "pool": "original",
+   "name": "ETERNAL_SUNSHINE",
+   "theme": "Meet me in Montauk—erased memories haunting the waveform",
+   "technical": "Preset with memory buffer that erases itself. What you played before influences what happens now, then disappears."
+  },
+  {
+   "id": "truman-wall",
+   "pool": "original",
+   "name": "TRUMAN_WALL",
+   "theme": "The edge of the world—hitting the limit of the simulation",
+   "technical": "Preset that sounds normal until you reach the edge of its range, then it glitches."
+  },
+  {
+   "id": "good-morning-fiji",
+   "pool": "original",
+   "name": "GOOD_MORNING_FIJI",
+   "theme": "Truman's perfect routine—synthetic perfection revealed as prison",
+   "technical": "Preset that's TOO perfect. Quantized to inhuman precision. Uncanny valley of synthesis."
+  },
+  {
+   "id": "donnie-darko-wormhole",
+   "pool": "original",
+   "name": "DONNIE_DARKO_WORMHOLE",
+   "theme": "Tangent universe—28 days until the preset collapses",
+   "technical": "Unstable by design. The preset slowly becomes more chaotic, destined to fail."
+  },
+  {
+   "id": "mad-hatter-clock",
+   "pool": "original",
+   "name": "MAD_HATTER_CLOCK",
+   "theme": "Stuck at tea time—the arpeggio that never moves forward",
+   "technical": "Arpeggio frozen at one moment, variations happening within stasis."
+  },
+  {
+   "id": "spirited-away-name",
+   "pool": "original",
+   "name": "SPIRITED_AWAY_NAME",
+   "theme": "Chihiro/Sen—losing your name, finding your sound",
+   "technical": "Preset that evolves identity. Start as one thing, become another, remember what you were."
+  },
+  {
+   "id": "no-face-consumption",
+   "pool": "original",
+   "name": "NO_FACE_CONSUMPTION",
+   "theme": "No-Face consuming—the preset that absorbs other sounds",
+   "technical": "Vocoder or heavy sidechain. The preset only exists by consuming other audio."
+  },
+  {
+   "id": "office-space-decimals",
+   "pool": "original",
+   "name": "OFFICE_SPACE_DECIMALS",
+   "theme": "Stealing fractions of a cent—micro-tonal embezzlement",
+   "technical": "Microtonality so subtle it's almost theft. Intervals slightly wrong on purpose."
+  },
+  {
+   "id": "stapler-swingline",
+   "pool": "original",
+   "name": "STAPLER_SWINGLINE",
+   "theme": "I could burn the building down—repressed rage in suburban beige",
+   "technical": "Smooth surface with violence underneath. Filter automation reveals anger."
+  },
+  {
+   "id": "fargo-woodchipper",
+   "pool": "original",
+   "name": "FARGO_WOODCHIPPER",
+   "theme": "The efficiency of violence—clean brutality",
+   "technical": "Pristine sound processing applied to brutal source material. Midwestern politeness meets horror."
+  },
+  {
+   "id": "winter-parking-lot",
+   "pool": "original",
+   "name": "WINTER_PARKING_LOT",
+   "theme": "Fargo snow—isolation rendered in white noise",
+   "technical": "Filtered white noise as desolate landscape. Warmth is a distant memory."
+  },
+  {
+   "id": "mulholland-dream",
+   "pool": "original",
+   "name": "MULHOLLAND_DREAM",
+   "theme": "Lynch's box—what's inside changes everything",
+   "technical": "Preset that sounds one way, then suddenly shifts to its nightmare mirror."
+  },
+  {
+   "id": "blue-velvet-curtain",
+   "pool": "original",
+   "name": "BLUE_VELVET_CURTAIN",
+   "theme": "Behind the curtain—suburban darkness revealed",
+   "technical": "Clean tone that opens to reveal disturbing undertones. Innocence as thin veneer."
+  },
+  {
+   "id": "shawshank-hope",
+   "pool": "original",
+   "name": "SHAWSHANK_HOPE",
+   "theme": "Hope is a good thing—perseverance encoded in slow builds",
+   "technical": "Preset that takes minutes to fully develop. Patience rewarded."
+  },
+  {
+   "id": "get-busy-living",
+   "pool": "original",
+   "name": "GET_BUSY_LIVING",
+   "theme": "Get busy living or get busy dying—the preset that demands action",
+   "technical": "Only sounds good when played actively. Silence is death, playing is life."
+  },
+  {
+   "id": "wachowski-bullet-time",
+   "pool": "original",
+   "name": "WACHOWSKI_BULLET_TIME",
+   "theme": "Bullet time—temporal manipulation of the waveform",
+   "technical": "Time-stretch effect that can slow down or speed up dramatically mid-note."
+  },
+  {
+   "id": "groundhog-loop",
+   "pool": "original",
+   "name": "GROUNDHOG_LOOP",
+   "theme": "Living the same day—perfect repetition with subtle variations",
+   "technical": "Looping sequence where each iteration has one small change. Eventually transcendence."
+  },
+  {
+   "id": "wizard-oz-curtain",
+   "pool": "original",
+   "name": "WIZARD_OZ_CURTAIN",
+   "theme": "Pay no attention to the man behind the curtain—revealing the mechanism",
+   "technical": "Preset where the modulation sources are obviously audible. The wizard is exposed."
+  },
+  {
+   "id": "alien-isolation",
+   "pool": "original",
+   "name": "ALIEN_ISOLATION",
+   "theme": "In space no one can hear you scream—vacuum synthesis",
+   "technical": "Preset that feels absent of air. No reverb, dead space, claustrophobic."
+  },
+  {
+   "id": "thing-paranoia",
+   "pool": "original",
+   "name": "THING_PARANOIA",
+   "theme": "The Thing—trust no timbre, any sound could be the monster",
+   "technical": "Preset that occasionally glitches into something alien. You never know when."
+  },
+  {
+   "id": "2001-stargate",
+   "pool": "original",
+   "name": "2001_STARGATE",
+   "theme": "Beyond the infinite—Kubrick's cosmic trip",
+   "technical": "Overwhelming sensory experience. Too much of everything. Transcendence through excess."
+  },
+  {
+   "id": "hal-9000",
+   "pool": "original",
+   "name": "HAL_9000",
+   "theme": "I'm sorry Dave—the preset that refuses to obey",
+   "technical": "Some parameters don't respond to input. The preset has its own agenda."
+  },
+  {
+   "id": "fifth-element-diva",
+   "pool": "original",
+   "name": "FIFTH_ELEMENT_DIVA",
+   "theme": "The Diva's impossible voice—synthesis beyond human capability",
+   "technical": "Intervals and speed impossible for organic voice. Digital diva transcends limitation."
+  },
+  {
+   "id": "mononoke-forest",
+   "pool": "original",
+   "name": "MONONOKE_FOREST",
+   "theme": "The forest spirit—ancient presence, digital rendering",
+   "technical": "Natural textures through synthesis. Wood, wind, and spirits as waveforms."
+  },
+  {
+   "id": "akira-pills",
+   "pool": "original",
+   "name": "AKIRA_PILLS",
+   "theme": "Tetsuo's mutation—the sound consuming itself",
+   "technical": "Preset that self-modulates into increasing chaos. Transformation as horror."
+  },
+  {
+   "id": "ghibli-soot-sprites",
+   "pool": "original",
+   "name": "GHIBLI_SOOT_SPRITES",
+   "theme": "Susuwatari—tiny spirits in the corners",
+   "technical": "Many tiny sounds instead of one big one. Swarm synthesis."
+  },
+  {
+   "id": "interstellar-tesseract",
+   "pool": "original",
+   "name": "INTERSTELLAR_TESSERACT",
+   "theme": "Time as a physical dimension—all moments accessible",
+   "technical": "Delay with no decay—all past notes remain present. Time collapsed into space."
+  },
+  {
+   "id": "tenet-inversion",
+   "pool": "original",
+   "name": "TENET_INVERSION",
+   "theme": "Temporal inversion—the preset plays backwards while going forward",
+   "technical": "Reverse envelope applied forward, or actual reverse playback. Time paradox."
+  },
+  {
+   "id": "synecdoche-ny",
+   "pool": "original",
+   "name": "SYNECDOCHE_NY",
+   "theme": "The play contains itself—recursive synthesis",
+   "technical": "Preset that references itself. The sound of the sound of the sound."
+  },
+  {
+   "id": "kuramoto-fireflies",
+   "pool": "new",
+   "name": "KURAMOTO_FIREFLIES",
+   "theme": "Ten thousand fireflies, no conductor—coherence nobody commands",
+   "technical": "Several slightly detuned oscillators or LFOs that pull on each other until they share a pulse. Start scattered; let them find each other."
+  },
+  {
+   "id": "oblique-error-eno",
+   "pool": "new",
+   "name": "OBLIQUE_ERROR.eno",
+   "theme": "Honour thy error as a hidden intention",
+   "technical": "Make a mistake on purpose in the first minute—wrong waveform, wrong octave, wrong routing—and build the whole preset around keeping it."
+  },
+  {
+   "id": "simondon-concrete",
+   "pool": "new",
+   "name": "SIMONDON_CONCRETE",
+   "theme": "The technical object grows up by making each part do more than one job",
+   "technical": "Every module must serve at least two functions. The filter is also an oscillator. The envelope is also the LFO. The delay is also the reverb."
+  },
+  {
+   "id": "whitehead-occasion",
+   "pool": "new",
+   "name": "WHITEHEAD_OCCASION",
+   "theme": "Reality is made of drops of experience, not of things",
+   "technical": "No sustained tones. The preset is built from short events, and each one inherits something from the event before it."
+  },
+  {
+   "id": "stigmergy-trace",
+   "pool": "new",
+   "name": "STIGMERGY.trace",
+   "theme": "Coordination by trace—the mark left behind tells the next one what to do",
+   "technical": "Each note leaves a trace—a held modulation value, a delay tap, a filter position—that shapes what the next note does. No plan. Only marks."
+  },
+  {
+   "id": "margulis-merger",
+   "pool": "new",
+   "name": "MARGULIS_MERGER",
+   "theme": "Endosymbiosis—one cell swallowed another, and both lived",
+   "technical": "Two complete and different patches fused into one. Neither may dominate; each keeps its own character inside the other."
+  },
+  {
+   "id": "meadows-lever",
+   "pool": "new",
+   "name": "MEADOWS_LEVER",
+   "theme": "Leverage points—the smallest knob that moves the whole system",
+   "technical": "Build a full, complex patch. Then route nearly everything to one macro. The preset's soul lives in a single control."
+  },
+  {
+   "id": "cook-ding-blade",
+   "pool": "new",
+   "name": "COOK_DING.blade",
+   "theme": "Zhuangzi's cook carves the ox without effort—the knife finds the spaces",
+   "technical": "Find the preset by subtraction. Start with everything on and take things away until the sound carves itself."
+  },
+  {
+   "id": "confucius-li",
+   "pool": "new",
+   "name": "CONFUCIUS_LI",
+   "theme": "Ritual as the shape that makes feeling possible",
+   "technical": "A strictly fixed structure—same envelope, same filter, same routing—where only the performance changes. Velocity and touch carry everything."
+  },
+  {
+   "id": "spinoza-conatus",
+   "pool": "new",
+   "name": "SPINOZA_CONATUS",
+   "theme": "Each thing strives to persevere in its being",
+   "technical": "Feedback routing only; no filter envelopes. The sound must keep itself alive."
+  },
+  {
+   "id": "parmenides-warehouse-wav",
+   "pool": "new",
+   "name": "PARMENIDES_WAREHOUSE.wav",
+   "theme": "Parmenides dying alone in a warehouse—being does not change, but the building rusts around it",
+   "technical": "One unmoving fundamental inside a decaying industrial space. Metallic resonance, machinery, feedback hum."
+  },
+  {
+   "id": "glassblower-argument",
+   "pool": "new",
+   "name": "GLASSBLOWER_ARGUMENT",
+   "theme": "A glassblower remembering an argument with their teacher, twenty years gone",
+   "technical": "One timbre heavy enough to be molten. It must be shaped before it cools."
+  },
+  {
+   "id": "lucier-room",
+   "pool": "new",
+   "name": "LUCIER_ROOM",
+   "theme": "I am sitting in a room—speech dissolving into the resonance of the space",
+   "technical": "Feedback re-recording. Each pass through the space strips more of the source until only the room's resonances are left."
+  },
+  {
+   "id": "oliveros-cistern",
+   "pool": "new",
+   "name": "OLIVEROS_CISTERN",
+   "theme": "Deep Listening—attending to everything, including what you aren't playing",
+   "technical": "A reverb so long that every note is still sounding when you play the next ten. The space plays as much as you do."
+  },
+  {
+   "id": "derbyshire-tape",
+   "pool": "new",
+   "name": "DERBYSHIRE_TAPE",
+   "theme": "Delia Derbyshire—a theme built by hand from oscillators, tape and razor blades",
+   "technical": "No sequencer. Every note is a separately made object: shaped, cut and placed by hand."
+  },
+  {
+   "id": "russolo-noises",
+   "pool": "new",
+   "name": "RUSSOLO_NOISES",
+   "theme": "The Art of Noises—machine sound as the orchestra of the future",
+   "technical": "Pitched noise, cranked by hand. Noise sources tuned through resonant filters and played like an instrument."
+  },
+  {
+   "id": "sun-ra-saturn",
+   "pool": "new",
+   "name": "SUN_RA_SATURN",
+   "theme": "Space is the place—Sun Ra arrived from Saturn",
+   "technical": "Cosmic keyboard: wild portamento, ring modulation, organ swells that feel like a ship arriving."
+  },
+  {
+   "id": "af-klint-sealed",
+   "pool": "new",
+   "name": "AF_KLINT_SEALED",
+   "theme": "Hilma af Klint's paintings for the future—art held back until the world was ready",
+   "technical": "A preset made for an audience that doesn't exist yet. Too strange for now, built anyway."
+  },
+  {
+   "id": "abramovic-present",
+   "pool": "new",
+   "name": "ABRAMOVIC_PRESENT",
+   "theme": "The Artist Is Present—a gaze held until it becomes unbearable",
+   "technical": "A drone that holds your attention without moving. Constant, demanding, almost nothing changing."
+  },
+  {
+   "id": "beuys-felt",
+   "pool": "new",
+   "name": "BEUYS_FELT",
+   "theme": "Joseph Beuys's fat and felt—warmth, insulation, healing",
+   "technical": "A fragile core wrapped in thick, warm insulation. Saturation and low-pass as felt around something that might break."
+  },
+  {
+   "id": "zeno-arrow",
+   "pool": "new",
+   "name": "ZENO_ARROW",
+   "theme": "At every instant the arrow is motionless—so when does it move?",
+   "technical": "Granular freeze. Each grain is a frozen instant; motion exists only in the succession."
+  },
+  {
+   "id": "hume-billiards",
+   "pool": "new",
+   "name": "HUME_BILLIARDS",
+   "theme": "We never see causation—only one thing after another",
+   "technical": "Random modulation that seems caused: events land just after your notes, but nothing you play triggers them."
+  },
+  {
+   "id": "wittgenstein-beetle",
+   "pool": "new",
+   "name": "WITTGENSTEIN_BEETLE",
+   "theme": "Everyone has a beetle in a box, and no one can look in anyone else's",
+   "technical": "A sound hidden entirely inside a resonant body. Only its effect on the box is heard."
+  },
+  {
+   "id": "kierkegaard-leap",
+   "pool": "new",
+   "name": "KIERKEGAARD_LEAP",
+   "theme": "The leap—no ramp, no reasons, just the jump",
+   "technical": "A preset that jumps between two states with no transition at all, at a moment you can't predict."
+  },
+  {
+   "id": "weil-attention",
+   "pool": "new",
+   "name": "WEIL_ATTENTION",
+   "theme": "Attention is the rarest and purest form of generosity",
+   "technical": "A preset that rewards only careful listening: almost nothing on the surface, a world in the detail."
+  },
+  {
+   "id": "laozi-water",
+   "pool": "new",
+   "name": "LAOZI_WATER",
+   "theme": "Nothing is softer than water, yet nothing is better at wearing down the hard",
+   "technical": "A soft, almost sine-like voice that slowly wears through a hard, distorted layer over the length of a held note."
+  },
+  {
+   "id": "bachelard-house",
+   "pool": "new",
+   "name": "BACHELARD_HOUSE",
+   "theme": "The Poetics of Space—a house with an attic of reason and a cellar of dreams",
+   "technical": "A preset with rooms. The mod wheel climbs from the dark, damp cellar to the bright, dry attic."
+  },
+  {
+   "id": "chladni-sand",
+   "pool": "new",
+   "name": "CHLADNI_SAND",
+   "theme": "Sand on a bowed plate—sound drawing its own geometry",
+   "technical": "Resonant modes. A sound whose partials sit at the inharmonic ratios of a vibrating plate, not the harmonic series."
+  },
+  {
+   "id": "perseus-b-flat",
+   "pool": "new",
+   "name": "PERSEUS_B_FLAT",
+   "theme": "The lowest note in the universe—a black hole humming fifty-seven octaves below middle C",
+   "technical": "Take a pitch and transpose it down until it is no longer a pitch but a pulse. Sound you feel as rhythm."
+  },
+  {
+   "id": "whale-52hz",
+   "pool": "new",
+   "name": "WHALE_52HZ",
+   "theme": "The loneliest whale—a voice at a frequency no other whale answers",
+   "technical": "A single voice living at a frequency no other sound in your mix uses. Everything else gets out of its way."
+  },
+  {
+   "id": "octopus-arms",
+   "pool": "new",
+   "name": "OCTOPUS_ARMS",
+   "theme": "Two-thirds of an octopus's neurons are in its arms—eight bodies thinking at once",
+   "technical": "Eight semi-independent modulators, each with its own small logic, only loosely coordinated by a center."
+  },
+  {
+   "id": "tardigrade-survive",
+   "pool": "new",
+   "name": "TARDIGRADE.survive",
+   "theme": "The water bear survives vacuum, radiation, freezing and drying out",
+   "technical": "A preset that survives anything. Push any parameter to its extreme and it still sounds like itself."
+  },
+  {
+   "id": "spherical-cow",
+   "pool": "new",
+   "name": "SPHERICAL_COW",
+   "theme": "Assume a spherical cow—physics by deliberate oversimplification",
+   "technical": "Choose a real sound and reduce it to the simplest patch that is still recognizably that sound."
+  },
+  {
+   "id": "maxwell-demon",
+   "pool": "new",
+   "name": "MAXWELL_DEMON",
+   "theme": "A tiny demon sorting fast molecules from slow, cheating entropy",
+   "technical": "A filter that sorts: highs to one side, lows to the other, separating further the longer you hold."
+  },
+  {
+   "id": "solaris-ocean",
+   "pool": "new",
+   "name": "SOLARIS_OCEAN",
+   "theme": "A thinking ocean that answers your memories",
+   "technical": "A preset that responds to what you play by playing back something you didn't play, but should have."
+  },
+  {
+   "id": "koyaanisqatsi",
+   "pool": "new",
+   "name": "KOYAANISQATSI",
+   "theme": "Life out of balance—a city in time-lapse, a pulse that won't stop",
+   "technical": "Arpeggios that accelerate until they become texture. Time-lapse synthesis."
+  },
+  {
+   "id": "paris-texas-slide",
+   "pool": "new",
+   "name": "PARIS_TEXAS.slide",
+   "theme": "One slide guitar standing in for an entire desert",
+   "technical": "One monophonic voice with glide everywhere. Loneliness as portamento."
+  },
+  {
+   "id": "malkovich-portal",
+   "pool": "new",
+   "name": "MALKOVICH_PORTAL",
+   "theme": "A small door behind a filing cabinet, leading into someone else's head",
+   "technical": "A preset that sounds like hearing from inside a body: muffled, resonant, bone-conducted."
+  },
+  {
+   "id": "life-finds-a-way",
+   "pool": "new",
+   "name": "LIFE_FINDS_A_WAY",
+   "theme": "Containment always fails",
+   "technical": "Build strict limits—tight envelope, narrow filter, low gain—then add one modulation that slowly escapes them."
+  },
+  {
+   "id": "brazil-ductwork",
+   "pool": "new",
+   "name": "BRAZIL_DUCTWORK",
+   "theme": "Bureaucracy as plumbing—Terry Gilliam's endless ducts",
+   "technical": "Route the sound through a long chain of absurd processing. Every effect does almost nothing, and every one is required."
+  },
+  {
+   "id": "heptapod-circle",
+   "pool": "new",
+   "name": "HEPTAPOD_CIRCLE",
+   "theme": "Arrival's circular language—a sentence written all at once, beginning and end together",
+   "technical": "A sound whose attack and release are the same gesture. Palindromic envelopes; reversed tails meeting forward heads."
+  },
+  {
+   "id": "memento-polaroid",
+   "pool": "new",
+   "name": "MEMENTO_POLAROID",
+   "theme": "Memory that won't hold, so you write it on your skin",
+   "technical": "Modulation that forgets. Every few seconds the patch loses its state and must rebuild from what it wrote down."
+  },
+  {
+   "id": "inception-kick",
+   "pool": "new",
+   "name": "INCEPTION_KICK",
+   "theme": "Dreams within dreams—each level runs slower than the one above",
+   "technical": "Three layers of the same sound nested beneath each other, each one slower than the layer above."
+  },
+  {
+   "id": "persona-faces",
+   "pool": "new",
+   "name": "PERSONA_FACES",
+   "theme": "Two faces merging into one—Bergman's actress and her nurse",
+   "technical": "Two distinct voices that crossfade their formants until neither can be told apart."
+  },
+  {
+   "id": "seventh-seal-chess",
+   "pool": "new",
+   "name": "SEVENTH_SEAL.chess",
+   "theme": "A knight playing chess with Death on the shore",
+   "technical": "Call and response between two voices that take turns. One of them always wins."
+  },
+  {
+   "id": "her-641",
+   "pool": "new",
+   "name": "HER_641",
+   "theme": "An operating system in love with you—and with six hundred and forty others",
+   "technical": "A voice that's intimate and close, with a cloud of the same voice behind it talking to everyone else."
+  },
+  {
+   "id": "wall-e-hello-dolly",
+   "pool": "new",
+   "name": "WALL_E_HELLO_DOLLY",
+   "theme": "A small robot alone on Earth, cleaning, falling in love with an old musical",
+   "technical": "A small, lonely, mechanical sound that wants to be loved."
+  },
+  {
+   "id": "everything-bagel",
+   "pool": "new",
+   "name": "EVERYTHING_BAGEL",
+   "theme": "Everything, everywhere, all at once—then a googly eye",
+   "technical": "Pile in every timbre, effect and modulation you have. Then rescue the preset with one simple, silly element."
+  }
+ ]
+}

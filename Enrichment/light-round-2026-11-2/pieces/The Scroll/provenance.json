@@ -1,0 +1,96 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "four-zones": {
+      "page": "The Scroll",
+      "sentence": "Four zones, delimited by HTML-comment markers so machinery can tell them apart:",
+      "claim": "In one real scroll (Haptic Handwheel — scroll, all 16 versions in git to 64710f35), each new trail section entered at the top of the trail, and every older section was still there in the next version, in its order, with its body unchanged; the Plan zone changed in one version (2026-10-13), the Standing Orders zone in one (2026-10-16), and Now grew in steps as new blocks appeared in it, not with the trail. The rules are the page's; this instance and its test are the maker's.",
+      "chain": [
+        "hand: make.py gather reads git only (git log and git show at 64710f35) into versions.json and neighbours.json, and copies the pinned scroll beside them",
+        "Drawn SVG: make.py draws sixteen columns and their joining bands from versions.json alone, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x"
+      ],
+      "run": "python3 make.py",
+      "seed": 0,
+      "inputs": {
+        "make.py": "d0286634624cba63",
+        "versions.json": "95bf75df0d9aaf46",
+        "neighbours.json": "0982d6baa130781a"
+      },
+      "outputs": {
+        "four-zones.svg": "0d965b622775eb7e",
+        "four-zones.png": "6e1dc22dc4a08ab5",
+        "facts.json": "0596eb813f3f5e02"
+      },
+      "made": "2026-11-30T00:42:50.336Z",
+      "seconds": 1.6,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "scroll maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "four-zones-v2": {
+      "page": "The Scroll",
+      "sentence": "Four zones, delimited by HTML-comment markers so machinery can tell them apart:",
+      "claim": "In one chosen scroll (Haptic Handwheel — scroll, its 16 versions in git to 64710f35; the median tracked scroll has 5 at that commit), each new trail section entered at the top of the trail, and every older section was still there in the next version, in order, with its text unchanged. The Plan zone changed in one version (2026-10-13) and its change was logged in that same version as the new section at the top of the trail, as § The Plan says; the Standing Orders zone changed in one version (2026-10-16); Now grew in steps of its own, not with the trail. The instance and its test are the maker's; elsewhere in the palace sections are edited in place.",
+      "chain": [
+        "hand: make2.py gather reads git only, pinned at 64710f35 (adds the zones' placeholder state; counts every tracked scroll there by opening marker)",
+        "Drawn SVG: make2.py draws the four zones in sixteen columns from versions-v2.json, Plan and Standing Orders at a fixed 13 px, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x"
+      ],
+      "run": "python3 make2.py",
+      "seed": 0,
+      "inputs": {
+        "make2.py": "d6e27aaf6f6b8729",
+        "make.py": "d0286634624cba63",
+        "versions-v2.json": "9aa7bcb025a2bbbd",
+        "neighbours-v2.json": "d28c6c2c471c7ba3"
+      },
+      "outputs": {
+        "four-zones-v2.svg": "95dc8169c52cbef2",
+        "four-zones-v2.png": "9e9d43d2e0640c41",
+        "facts-v2.json": "b73f346b34169d96"
+      },
+      "made": "2026-11-30T01:06:05.582Z",
+      "seconds": 1.5,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "scroll maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T00:42:50.341Z",
+      "jobs": [
+        "four-zones"
+      ],
+      "by": "scroll maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T01:02:45.506Z",
+      "jobs": [
+        "four-zones-v2"
+      ],
+      "by": "scroll maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T01:06:05.585Z",
+      "jobs": [
+        "four-zones-v2"
+      ],
+      "by": "scroll maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

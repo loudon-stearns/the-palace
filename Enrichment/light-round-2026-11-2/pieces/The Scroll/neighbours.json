@@ -1,0 +1,560 @@
+{
+ "head": "ac00fe19",
+ "scrolls": [
+  {
+   "path": "Adopt the Craft, Author the Seam/Adopt the Craft, Author the Seam \u2014 scroll.md",
+   "sections": 2,
+   "commits": 2
+  },
+  {
+   "path": "Closing Well/Closing Well \u2014 scroll.md",
+   "sections": 23,
+   "commits": 7
+  },
+  {
+   "path": "Creative Coach/Creative Coach \u2014 scroll.md",
+   "sections": 9,
+   "commits": 4
+  },
+  {
+   "path": "Cross-Domain Resonances/Compression \u2194 Intimacy/Compression \u2194 Intimacy \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Cross-Domain Resonances/Quantization \u2194 Precision vs Flow/Quantization \u2194 Precision vs Flow \u2014 scroll.md",
+   "sections": 3,
+   "commits": 1
+  },
+  {
+   "path": "DSP in Looping Dimensions/DSP in Looping Dimensions \u2014 scroll.md",
+   "sections": 4,
+   "commits": 1
+  },
+  {
+   "path": "Dispersion Table/Dispersion Table \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Dissolutions/Dissolutions \u2014 scroll.md",
+   "sections": 15,
+   "commits": 10
+  },
+  {
+   "path": "Enrichment/Enrichment \u2014 scroll.md",
+   "sections": 7,
+   "commits": 11
+  },
+  {
+   "path": "Graphic Storytelling/Graphic Storytelling \u2014 scroll.md",
+   "sections": 4,
+   "commits": 3
+  },
+  {
+   "path": "Harmonicity and Inharmonicity/Harmonicity and Inharmonicity \u2014 scroll.md",
+   "sections": 12,
+   "commits": 1
+  },
+  {
+   "path": "Lateral Access/Lateral Access \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Modes of Collaboration/Oblique Portrait/Oblique Portrait \u2014 scroll.md",
+   "sections": 3,
+   "commits": 2
+  },
+  {
+   "path": "Palace development/Agent Wellbeing/Agent Wellbeing \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Palace development/Loudon Live Design System/Loudon Live Design System \u2014 scroll.md",
+   "sections": 10,
+   "commits": 4
+  },
+  {
+   "path": "Palace development/Palace as Context Injection System/Palace as Context Injection System \u2014 scroll.md",
+   "sections": 12,
+   "commits": 5
+  },
+  {
+   "path": "Palace development/Sentry/Sentry \u2014 scroll.md",
+   "sections": 23,
+   "commits": 18
+  },
+  {
+   "path": "Projects/1 from 2/1 from 2 \u2014 scroll.md",
+   "sections": 0,
+   "commits": 2
+  },
+  {
+   "path": "Projects/2D Torus Wavetable Synthesizer/2D Torus Wavetable Synthesizer \u2014 scroll.md",
+   "sections": 46,
+   "commits": 29
+  },
+  {
+   "path": "Projects/Action Potential Oscillator/Action Potential Oscillator \u2014 scroll.md",
+   "sections": 28,
+   "commits": 17
+  },
+  {
+   "path": "Projects/BLUELINE/BLUELINE \u2014 scroll.md",
+   "sections": 14,
+   "commits": 11
+  },
+  {
+   "path": "Projects/Bayesian Granular Synthesizer/Bayesian Granular Synthesizer \u2014 scroll.md",
+   "sections": 17,
+   "commits": 10
+  },
+  {
+   "path": "Projects/Blood Compressor/Blood Compressor \u2014 scroll.md",
+   "sections": 19,
+   "commits": 10
+  },
+  {
+   "path": "Projects/Crystal Synthesizer/Crystal Synthesizer \u2014 scroll.md",
+   "sections": 21,
+   "commits": 14
+  },
+  {
+   "path": "Projects/Cycle 5 Explorer/Cycle 5 Explorer \u2014 scroll.md",
+   "sections": 18,
+   "commits": 11
+  },
+  {
+   "path": "Projects/Floquet Time-Modulated Loops/Floquet Time-Modulated Loops \u2014 scroll.md",
+   "sections": 28,
+   "commits": 16
+  },
+  {
+   "path": "Projects/Frequency-Time Duality/Frequency-Time Duality \u2014 scroll.md",
+   "sections": 7,
+   "commits": 3
+  },
+  {
+   "path": "Projects/Generative Audio Devices/Generative Audio Devices \u2014 scroll.md",
+   "sections": 20,
+   "commits": 10
+  },
+  {
+   "path": "Projects/Generative Preset Development/Generative Preset Development \u2014 scroll.md",
+   "sections": 10,
+   "commits": 11
+  },
+  {
+   "path": "Projects/Generative Sample Libraries/Generative Sample Libraries \u2014 scroll.md",
+   "sections": 37,
+   "commits": 17
+  },
+  {
+   "path": "Projects/Generative Wavetable Libraries/Generative Wavetable Libraries \u2014 scroll.md",
+   "sections": 21,
+   "commits": 11
+  },
+  {
+   "path": "Projects/Haptic Handwheel/Haptic Handwheel \u2014 scroll.md",
+   "sections": 22,
+   "commits": 16
+  },
+  {
+   "path": "Projects/Inharmonic Wavetable Synthesis/Inharmonic Wavetable Synthesis \u2014 scroll.md",
+   "sections": 19,
+   "commits": 9
+  },
+  {
+   "path": "Projects/LDN RTM/LDN RTM \u2014 scroll.md",
+   "sections": 1,
+   "commits": 3
+  },
+  {
+   "path": "Projects/Loudon Live/Loudon Live \u2014 scroll.md",
+   "sections": 2,
+   "commits": 4
+  },
+  {
+   "path": "Projects/Meadows and an Artist's Career/Meadows and an Artist's Career \u2014 scroll.md",
+   "sections": 15,
+   "commits": 10
+  },
+  {
+   "path": "Projects/Murmuration/Murmuration \u2014 scroll.md",
+   "sections": 16,
+   "commits": 9
+  },
+  {
+   "path": "Projects/Mycelial Reverb/Mycelial Reverb \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Projects/Neural Granular Synthesis/Neural Granular Synthesis \u2014 scroll.md",
+   "sections": 26,
+   "commits": 14
+  },
+  {
+   "path": "Projects/Palace Enchantment/Palace Enchantment \u2014 scroll.md",
+   "sections": 1,
+   "commits": 2
+  },
+  {
+   "path": "Projects/Particle Synthesis/Particle Synthesis \u2014 scroll.md",
+   "sections": 16,
+   "commits": 11
+  },
+  {
+   "path": "Projects/Portamento and Physical Pitch Modeling/Portamento and Physical Pitch Modeling \u2014 scroll.md",
+   "sections": 19,
+   "commits": 12
+  },
+  {
+   "path": "Projects/Preset Oracle/Preset Oracle \u2014 scroll.md",
+   "sections": 18,
+   "commits": 9
+  },
+  {
+   "path": "Projects/Project Stewardship System/Project Stewardship System \u2014 scroll.md",
+   "sections": 27,
+   "commits": 7
+  },
+  {
+   "path": "Projects/Quantum Synthesizer/Quantum Synthesizer \u2014 scroll.md",
+   "sections": 36,
+   "commits": 23
+  },
+  {
+   "path": "Projects/Rational Hearing/Rational Hearing \u2014 scroll.md",
+   "sections": 16,
+   "commits": 8
+  },
+  {
+   "path": "Projects/Retrospective Delay/Retrospective Delay \u2014 scroll.md",
+   "sections": 34,
+   "commits": 18
+  },
+  {
+   "path": "Projects/SMPTE LTC/SMPTE LTC \u2014 scroll.md",
+   "sections": 33,
+   "commits": 18
+  },
+  {
+   "path": "Projects/Semantic Delay/Semantic Delay \u2014 scroll.md",
+   "sections": 20,
+   "commits": 12
+  },
+  {
+   "path": "Projects/Semantic Webcam/Semantic Webcam \u2014 scroll.md",
+   "sections": 14,
+   "commits": 9
+  },
+  {
+   "path": "Projects/Shepard Tone Synthesizer/Shepard Tone Synthesizer \u2014 scroll.md",
+   "sections": 21,
+   "commits": 15
+  },
+  {
+   "path": "Projects/Shimmer Cloud/Shimmer Cloud \u2014 scroll.md",
+   "sections": 21,
+   "commits": 9
+  },
+  {
+   "path": "Projects/Slime Mold Delay/Slime Mold Delay \u2014 scroll.md",
+   "sections": 21,
+   "commits": 13
+  },
+  {
+   "path": "Projects/Splice Instrument Forge/Splice Instrument Forge \u2014 scroll.md",
+   "sections": 16,
+   "commits": 24
+  },
+  {
+   "path": "Projects/Swarm Weave/Swarm Weave \u2014 scroll.md",
+   "sections": 0,
+   "commits": 2
+  },
+  {
+   "path": "Projects/Synth Templates/Synth Templates \u2014 scroll.md",
+   "sections": 64,
+   "commits": 46
+  },
+  {
+   "path": "Projects/The Gallery/The Gallery \u2014 scroll.md",
+   "sections": 15,
+   "commits": 7
+  },
+  {
+   "path": "Projects/Tract Mirror/Tract Mirror \u2014 scroll.md",
+   "sections": 13,
+   "commits": 7
+  },
+  {
+   "path": "Projects/VST Template/VST Template \u2014 scroll.md",
+   "sections": 24,
+   "commits": 13
+  },
+  {
+   "path": "Projects/Waveguide Synthesizer/Waveguide Synthesizer \u2014 scroll.md",
+   "sections": 34,
+   "commits": 21
+  },
+  {
+   "path": "Projects/Wavetable Scanner/Wavetable Scanner \u2014 scroll.md",
+   "sections": 29,
+   "commits": 14
+  },
+  {
+   "path": "README - The Palace Guide/README - The Palace Guide \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Shop/Ableton Session Writer/Ableton Session Writer \u2014 scroll.md",
+   "sections": 2,
+   "commits": 1
+  },
+  {
+   "path": "Shop/AuK/AuK \u2014 scroll.md",
+   "sections": 3,
+   "commits": 2
+  },
+  {
+   "path": "Shop/Blender/Blender \u2014 scroll.md",
+   "sections": 4,
+   "commits": 2
+  },
+  {
+   "path": "Shop/CAD Drafter/CAD Drafter \u2014 scroll.md",
+   "sections": 3,
+   "commits": 2
+  },
+  {
+   "path": "Shop/ComfyUI/ComfyUI \u2014 scroll.md",
+   "sections": 4,
+   "commits": 2
+  },
+  {
+   "path": "Shop/D3.js/D3.js \u2014 scroll.md",
+   "sections": 9,
+   "commits": 5
+  },
+  {
+   "path": "Shop/Depth Anything/Depth Anything \u2014 scroll.md",
+   "sections": 4,
+   "commits": 2
+  },
+  {
+   "path": "Shop/Drawn SVG/Drawn SVG \u2014 scroll.md",
+   "sections": 13,
+   "commits": 6
+  },
+  {
+   "path": "Shop/FLUX (Hugging Face)/FLUX (Hugging Face) \u2014 scroll.md",
+   "sections": 2,
+   "commits": 2
+  },
+  {
+   "path": "Shop/Figure Rig/Figure Rig \u2014 scroll.md",
+   "sections": 8,
+   "commits": 7
+  },
+  {
+   "path": "Shop/Image-to-3D Smith/Image-to-3D Smith \u2014 scroll.md",
+   "sections": 2,
+   "commits": 1
+  },
+  {
+   "path": "Shop/Kokoro/Kokoro \u2014 scroll.md",
+   "sections": 10,
+   "commits": 9
+  },
+  {
+   "path": "Shop/LaMa/LaMa \u2014 scroll.md",
+   "sections": 5,
+   "commits": 3
+  },
+  {
+   "path": "Shop/LaTeX/LaTeX \u2014 scroll.md",
+   "sections": 5,
+   "commits": 2
+  },
+  {
+   "path": "Shop/Lettering/Lettering \u2014 scroll.md",
+   "sections": 3,
+   "commits": 3
+  },
+  {
+   "path": "Shop/LightOnOCR-3/LightOnOCR-3 \u2014 scroll.md",
+   "sections": 3,
+   "commits": 2
+  },
+  {
+   "path": "Shop/LoRA Trainer/LoRA Trainer \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Shop/Manim CE/Manim CE \u2014 scroll.md",
+   "sections": 10,
+   "commits": 5
+  },
+  {
+   "path": "Shop/Matplotlib/Matplotlib \u2014 scroll.md",
+   "sections": 5,
+   "commits": 3
+  },
+  {
+   "path": "Shop/Mermaid/Mermaid \u2014 scroll.md",
+   "sections": 4,
+   "commits": 2
+  },
+  {
+   "path": "Shop/OBS/OBS \u2014 scroll.md",
+   "sections": 2,
+   "commits": 1
+  },
+  {
+   "path": "Shop/Observable Plot/Observable Plot \u2014 scroll.md",
+   "sections": 7,
+   "commits": 3
+  },
+  {
+   "path": "Shop/RNBO codebox~ smith/RNBO codebox~ smith \u2014 scroll.md",
+   "sections": 1,
+   "commits": 1
+  },
+  {
+   "path": "Shop/Remotion/Remotion \u2014 scroll.md",
+   "sections": 8,
+   "commits": 4
+  },
+  {
+   "path": "Shop/Rich-face Kit/Rich-face Kit \u2014 scroll.md",
+   "sections": 5,
+   "commits": 3
+  },
+  {
+   "path": "Shop/SAM/SAM \u2014 scroll.md",
+   "sections": 4,
+   "commits": 2
+  },
+  {
+   "path": "Shop/Shopkeeper/Shopkeeper \u2014 scroll.md",
+   "sections": 29,
+   "commits": 19
+  },
+  {
+   "path": "Shop/Sound from Code/Sound from Code \u2014 scroll.md",
+   "sections": 6,
+   "commits": 4
+  },
+  {
+   "path": "Shop/Stable Audio Open/Stable Audio Open \u2014 scroll.md",
+   "sections": 19,
+   "commits": 11
+  },
+  {
+   "path": "Shop/Three.js/Three.js \u2014 scroll.md",
+   "sections": 7,
+   "commits": 4
+  },
+  {
+   "path": "Shop/Tone.js/Tone.js \u2014 scroll.md",
+   "sections": 7,
+   "commits": 3
+  },
+  {
+   "path": "Shop/VCV Patch Generator/VCV Patch Generator \u2014 scroll.md",
+   "sections": 2,
+   "commits": 1
+  },
+  {
+   "path": "Shop/Web Audio Worklet/Web Audio Worklet \u2014 scroll.md",
+   "sections": 7,
+   "commits": 4
+  },
+  {
+   "path": "Shop/Whisper/Whisper \u2014 scroll.md",
+   "sections": 7,
+   "commits": 3
+  },
+  {
+   "path": "Shop/ffmpeg/ffmpeg \u2014 scroll.md",
+   "sections": 12,
+   "commits": 6
+  },
+  {
+   "path": "Shop/p5.js/p5.js \u2014 scroll.md",
+   "sections": 7,
+   "commits": 3
+  },
+  {
+   "path": "The Lens/The Lens \u2014 scroll.md",
+   "sections": 3,
+   "commits": 2
+  },
+  {
+   "path": "Typography as Meaning/Typography as Meaning \u2014 scroll.md",
+   "sections": 6,
+   "commits": 1
+  },
+  {
+   "path": "_ops/Baton Ceremony/Baton Ceremony \u2014 scroll.md",
+   "sections": 19,
+   "commits": 8
+  },
+  {
+   "path": "_ops/Deposit Ceremony/Deposit Ceremony \u2014 scroll.md",
+   "sections": 11,
+   "commits": 7
+  },
+  {
+   "path": "_ops/Harvest Ceremony/Harvest Ceremony \u2014 scroll.md",
+   "sections": 4,
+   "commits": 6
+  },
+  {
+   "path": "_ops/Map Build Ceremony/Map Build Ceremony \u2014 scroll.md",
+   "sections": 21,
+   "commits": 6
+  },
+  {
+   "path": "_ops/Palace Map/Palace Map \u2014 scroll.md",
+   "sections": 12,
+   "commits": 12
+  },
+  {
+   "path": "_ops/Return Ceremony/Return Ceremony \u2014 scroll.md",
+   "sections": 5,
+   "commits": 6
+  },
+  {
+   "path": "_ops/Revival Ceremony/Revival Ceremony \u2014 scroll.md",
+   "sections": 3,
+   "commits": 6
+  },
+  {
+   "path": "_ops/Self-Model Update Ceremony/Self-Model Update Ceremony \u2014 scroll.md",
+   "sections": 3,
+   "commits": 6
+  },
+  {
+   "path": "_ops/Spore Check Ceremony/Spore Check Ceremony \u2014 scroll.md",
+   "sections": 3,
+   "commits": 6
+  },
+  {
+   "path": "_ops/Walk Ceremony/Walk Ceremony \u2014 scroll.md",
+   "sections": 6,
+   "commits": 8
+  },
+  {
+   "path": "_ops/Weave Ceremony/Weave Ceremony \u2014 scroll.md",
+   "sections": 15,
+   "commits": 10
+  }
+ ]
+}

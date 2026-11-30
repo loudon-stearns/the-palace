@@ -1,0 +1,41 @@
+{
+ "cards": 170,
+ "roots_possible": 14,
+ "shapes": 7,
+ "chords_possible": 98,
+ "distinct_root_and_shape": 75,
+ "cards_sharing_root_and_shape": 145,
+ "largest_group": 7,
+ "distinct_exact": 163,
+ "exact_pairs": [
+  [
+   "VOID_TEMPLE.syx",
+   "SOLARIS_OCEAN"
+  ],
+  [
+   "BERGSON_DURATION",
+   "MARTIN_GRID.03"
+  ],
+  [
+   "BEGINNER_MIND.001",
+   "TARKOVSKY_MIRROR"
+  ],
+  [
+   "CAGE_4'33\"",
+   "AS_YOU_WISH"
+  ],
+  [
+   "SHINTO_GATE.torii",
+   "INTERSTELLAR_TESSERACT"
+  ],
+  [
+   "BEUYS_FELT",
+   "ZENO_ARROW"
+  ],
+  [
+   "BRAZIL_DUCTWORK",
+   "HEPTAPOD_CIRCLE"
+  ]
+ ],
+ "heraclitus_shares_root_and_shape_with": []
+}

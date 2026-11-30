@@ -1,0 +1,54 @@
+{
+  "made_for": "the second light enrichment round: The Scroll",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "four-zones",
+      "page": "The Scroll",
+      "sentence": "Four zones, delimited by HTML-comment markers so machinery can tell them apart:",
+      "claim": "In one real scroll (Haptic Handwheel — scroll, all 16 versions in git to 64710f35), each new trail section entered at the top of the trail, and every older section was still there in the next version, in its order, with its body unchanged; the Plan zone changed in one version (2026-10-13), the Standing Orders zone in one (2026-10-16), and Now grew in steps as new blocks appeared in it, not with the trail. The rules are the page's; this instance and its test are the maker's.",
+      "chain": [
+        "hand: make.py gather reads git only (git log and git show at 64710f35) into versions.json and neighbours.json, and copies the pinned scroll beside them",
+        "Drawn SVG: make.py draws sixteen columns and their joining bands from versions.json alone, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x"
+      ],
+      "seed": 0,
+      "run": "python3 make.py",
+      "outputs": [
+        "four-zones.svg",
+        "four-zones.png",
+        "facts.json"
+      ],
+      "inputs": [
+        "make.py",
+        "versions.json",
+        "neighbours.json"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "four-zones-v2",
+      "page": "The Scroll",
+      "sentence": "Four zones, delimited by HTML-comment markers so machinery can tell them apart:",
+      "claim": "In one chosen scroll (Haptic Handwheel — scroll, its 16 versions in git to 64710f35; the median tracked scroll has 5 at that commit), each new trail section entered at the top of the trail, and every older section was still there in the next version, in order, with its text unchanged. The Plan zone changed in one version (2026-10-13) and its change was logged in that same version as the new section at the top of the trail, as § The Plan says; the Standing Orders zone changed in one version (2026-10-16); Now grew in steps of its own, not with the trail. The instance and its test are the maker's; elsewhere in the palace sections are edited in place.",
+      "chain": [
+        "hand: make2.py gather reads git only, pinned at 64710f35 (adds the zones' placeholder state; counts every tracked scroll there by opening marker)",
+        "Drawn SVG: make2.py draws the four zones in sixteen columns from versions-v2.json, Plan and Standing Orders at a fixed 13 px, wearing the Drafting Table Design System's copied values, rasterised by headless Chrome at 2x"
+      ],
+      "seed": 0,
+      "run": "python3 make2.py",
+      "outputs": [
+        "four-zones-v2.svg",
+        "four-zones-v2.png",
+        "facts-v2.json"
+      ],
+      "inputs": [
+        "make2.py",
+        "make.py",
+        "versions-v2.json",
+        "neighbours-v2.json"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job four-zones-v2 is the piece: placed on 2026-11-30 as a proposal in The Scroll's rich face, after a second verdict of keep and one small fix it asked for. The job four-zones is the first version; its challenger sent it back and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it (\"place them all\"), and the bench records no words of his on the piece. See challenge.md beside this file. offer-v2.py/.txt are offers for the page (offer-lost-ids.* is the first, superseded count). second-count.txt is the section count a second way."
+}

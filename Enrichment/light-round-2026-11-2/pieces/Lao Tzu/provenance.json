@@ -1,0 +1,103 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "one-character-three-times": {
+      "page": "Lao Tzu",
+      "sentence": "The thing itself can't be captured in words; the moment you name it you've traded it for a pointer.",
+      "claim": "In the received text the Way and the telling are one character, 道, written three times in 道可道非常道. English has to choose: to keep one word all through, Chalmers (1868) coins a verb and Carus (1898) calls the Way Reason; to keep the name Tao, Legge (1891) and this page's wording let the middle word split off. The translation has already traded the character for a pointer.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make.py reads sources.json (every word checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns as SVG, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG"
+      ],
+      "run": "python3 make.py",
+      "seed": 0,
+      "inputs": {
+        "sources.json": "ed3fdf18df67d403",
+        "evidence/wangbi-received-ch1-wikisource.txt": "7157af26c5e3d871",
+        "evidence/carus-1898-gloss-leaf0157.jpg": "f158a6485944e0cf",
+        "evidence/carus-1898-translation-leaf0107.jpg": "97452973d08d0b62",
+        "evidence/chalmers-1868-p1-leaf0025.jpg": "82fd4a1843f4c411",
+        "evidence/legge-1891-leaf0075.jpg": "6ac9707cb134f341"
+      },
+      "outputs": {
+        "lao-tzu.svg": "db7de219dfc9e1c9",
+        "lao-tzu.png": "ad6b9e2b1217e751",
+        "lao-tzu-check.json": "8cd8ca7fb1e267de"
+      },
+      "made": "2026-11-30T00:40:39.039Z",
+      "seconds": 2.6,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "Lao Tzu maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "one-character-three-times-v2": {
+      "page": "Lao Tzu",
+      "sentence": "The thing itself can't be captured in words; the moment you name it you've traded it for a pointer.",
+      "claim": "In the received text the line writes one character, 道, three times in six. As a verb it has several senses (Carus 1898: to walk or tread, to speak or declare, to argue or reason). For the middle 道, Legge takes 'trodden', this page's wording 'told', Carus 'reasoned', and Chalmers coins 'tau-ed'; only Carus and Chalmers give the middle the same root as the outer two. Each rendering trades the character for a pointer at a different place.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make-v2.py reads sources-v2.json (every word, and Carus's list of senses, checked in the scans kept in evidence/), draws the six characters as outlines from Songti TC Regular through fontTools, lays the four renderings under the three 道 columns with the sense each middle word takes, rasterises the PNG at 2x through headless Chrome, and checks the glyphs in the font and in the PNG"
+      ],
+      "run": "python3 make-v2.py",
+      "seed": 0,
+      "inputs": {
+        "sources-v2.json": "c28ed0c8cce91c15",
+        "evidence/wangbi-received-ch1-wikisource.txt": "7157af26c5e3d871",
+        "evidence/carus-1898-gloss-leaf0157.jpg": "f158a6485944e0cf",
+        "evidence/carus-1898-translation-leaf0107.jpg": "97452973d08d0b62",
+        "evidence/carus-1898-intro-tao-leaf0019.jpg": "973d4a6e21eb42e7",
+        "evidence/chalmers-1868-p1-leaf0025.jpg": "82fd4a1843f4c411",
+        "evidence/legge-1891-leaf0075.jpg": "6ac9707cb134f341",
+        "evidence/legge-1891-intro-p14-leaf0042.jpg": "43a331f633343266"
+      },
+      "outputs": {
+        "lao-tzu-v2.svg": "fe79921d315ae57c",
+        "lao-tzu-v2.png": "4abb47ffa47e8d73",
+        "lao-tzu-v2-check.json": "66babb519e87f8fa"
+      },
+      "made": "2026-11-30T00:55:06.365Z",
+      "seconds": 3,
+      "host": "mac",
+      "commit_at_run": "dcbe9d53",
+      "by": "Lao Tzu maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T00:40:39.065Z",
+      "jobs": [
+        "one-character-three-times"
+      ],
+      "by": "Lao Tzu maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T00:52:24.272Z",
+      "jobs": [
+        "one-character-three-times-v2"
+      ],
+      "by": "Lao Tzu maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T00:55:06.369Z",
+      "jobs": [
+        "one-character-three-times-v2"
+      ],
+      "by": "Lao Tzu maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

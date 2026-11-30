@@ -1,0 +1,195 @@
+{
+  "made_for": "the second light enrichment round: Blocked, Not Prompted",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "prompt-only-seeds",
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The control arm, widened from two seeds to ten: the kept prompt-only workflow, unchanged but for the seed, at the seeds written in preregistration.md before any render, plus seed 7 again on a freshly started server.",
+      "chain": [
+        "ComfyUI",
+        "hand: render.py drives the ComfyUI card's comfy_run.py once per seed; it skips a seed whose PNG exists, so a bench run over existing renders hashes them and does not re-render (the renders were made 2026-11-29, 61 to 102 s each)"
+      ],
+      "seed": null,
+      "run": "../../../../_tools/ComfyUI/venv/bin/python render.py",
+      "outputs": [
+        "renders/prompt_only_seed1.png",
+        "renders/prompt_only_seed2.png",
+        "renders/prompt_only_seed3.png",
+        "renders/prompt_only_seed4.png",
+        "renders/prompt_only_seed5.png",
+        "renders/prompt_only_seed6.png",
+        "renders/prompt_only_seed7.png",
+        "renders/prompt_only_seed8.png",
+        "renders/prompt_only_seed9.png",
+        "renders/prompt_only_seed42.png",
+        "renders/prompt_only_seed1.report.json",
+        "renders/prompt_only_seed2.report.json",
+        "renders/prompt_only_seed3.report.json",
+        "renders/prompt_only_seed4.report.json",
+        "renders/prompt_only_seed5.report.json",
+        "renders/prompt_only_seed6.report.json",
+        "renders/prompt_only_seed7.report.json",
+        "renders/prompt_only_seed8.report.json",
+        "renders/prompt_only_seed9.report.json",
+        "renders/prompt_only_seed42.report.json",
+        "renders/check/prompt_only_seed7_fresh-server.png",
+        "renders/check/prompt_only_seed7_fresh-server.report.json"
+      ],
+      "inputs": [
+        "preregistration.md",
+        "kept/control-prompt-only-s7.json"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "blocked-rerun",
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The kept blocked fill at seed 7, re-rendered today from the kept passes and workflow, gives June's frame pixel for pixel; prompt-only seed 7 straight after it on the same server gives today's seed 7, not June's.",
+      "chain": [
+        "ComfyUI",
+        "hand: rerun_blocked.py uploads the kept pose, depth and canny passes under their own names, queues the kept two-pass workflow, then prompt-only seed 7; it skips if all four outputs exist, so a bench run over them hashes and does not re-render (the render took 567.9 s on 2026-11-29)"
+      ],
+      "seed": 7,
+      "run": "../../../../_tools/ComfyUI/venv/bin/python rerun_blocked.py",
+      "outputs": [
+        "renders/check/blocked_seed7_fill_today.png",
+        "renders/check/blocked_seed7_refined_today.png",
+        "renders/check/prompt_only_seed7_after-blocked.png",
+        "renders/check/rerun_blocked.report.json"
+      ],
+      "inputs": [
+        "kept/blocked-two-pass.json",
+        "kept/control-prompt-only-s7.json",
+        "kept/openpose.png",
+        "kept/depth.png",
+        "kept/canny.png"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "words-already-there",
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The adjectives were already in the prompt. With one prompt that says \"dramatic low angle\", ten prompt-only seeds all put the figure facing the camera and none is seen from below; the same prompt, seed and steps over a Blender block put the camera below and behind the figure.",
+      "chain": [
+        "hand: the kept Blender clay and passes of 2026-06-13 (Shop/Blender/tests, commit d571eb7f), copied and read, not rerun",
+        "ComfyUI",
+        "Drawn SVG",
+        "hand: render.py renders the nine preregistered prompt-only seeds and seed 7 through the ComfyUI card's comfy_run.py; rerun_blocked.py re-renders the kept blocked fill and checks it against June's; make.py lays out the strip as SVG, rasterises it through headless Chrome and counts judgments.json into the check file"
+      ],
+      "seed": 7,
+      "run": "python3 make.py",
+      "outputs": [
+        "blocked-not-prompted.svg",
+        "blocked-not-prompted.png",
+        "blocked-not-prompted-check.json"
+      ],
+      "inputs": [
+        "preregistration.md",
+        "judgments.json",
+        "render.py",
+        "rerun_blocked.py",
+        "kept/control-prompt-only-s7.json",
+        "kept/blocked-two-pass.json",
+        "kept/prompt_only_sdxl_seed7.png",
+        "kept/prompt_only_sdxl_seed42.png",
+        "kept/blocked_sdxl_fill.png",
+        "kept/rgb.png",
+        "kept/openpose.png",
+        "kept/depth.png",
+        "kept/canny.png",
+        "renders/prompt_only_seed1.png",
+        "renders/prompt_only_seed2.png",
+        "renders/prompt_only_seed3.png",
+        "renders/prompt_only_seed4.png",
+        "renders/prompt_only_seed5.png",
+        "renders/prompt_only_seed6.png",
+        "renders/prompt_only_seed7.png",
+        "renders/prompt_only_seed8.png",
+        "renders/prompt_only_seed9.png",
+        "renders/prompt_only_seed42.png",
+        "renders/check/blocked_seed7_fill_today.png",
+        "renders/check/prompt_only_seed7_fresh-server.png",
+        "renders/check/prompt_only_seed7_after-blocked.png"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "authored-block",
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "The June block, re-emitted headless from copies of its own scripts, gives the kept passes pixel for pixel; read back from the scene, its camera sits 0.436 m up, in front of and to the left of a figure facing it, pitched up 20.41 degrees.",
+      "chain": [
+        "Blender",
+        "hand: copies of Shop/Blender/tests/blocking/pose_and_emit.py and draw_passes.py, unchanged, run in blender/blocking/; cam_info.py reads the camera and the rig's bones out of the saved .blend"
+      ],
+      "seed": null,
+      "run": "cd blender/blocking && /opt/homebrew/bin/blender --background --python pose_and_emit.py && ../../../../../../_tools/ComfyUI/venv/bin/python draw_passes.py && cd .. && /opt/homebrew/bin/blender -b blocking/dramatic-lunge.blend -P cam_info.py",
+      "outputs": [
+        "blender/passes/rgb.png",
+        "blender/passes/depth.png",
+        "blender/passes/normal.png",
+        "blender/passes/openpose.png",
+        "blender/passes/canny.png",
+        "blender/passes/lineart.png",
+        "blender/passes/pose_keypoints.json",
+        "blender/blocking/dramatic-lunge.blend",
+        "blender/authored_camera.json"
+      ],
+      "inputs": [
+        "blender/blocking/pose_and_emit.py",
+        "blender/blocking/draw_passes.py",
+        "blender/cam_info.py"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "what-the-block-held",
+      "page": "Blocked, Not Prompted",
+      "sentence": "You don't write \"dramatic low angle, intense\" and hope; you put the camera at the worm's-eye and the model renders the drama you built.",
+      "claim": "What the block authored and the fill kept is the camera beneath the figure, looking up: zero of ten words-only frames are seen from beneath, and the blocked fill is. The block also authored a figure facing the camera; the fill turned it away and drew one leg as a blade.",
+      "chain": [
+        "Blender",
+        "ComfyUI",
+        "Drawn SVG",
+        "hand: make2.py crops Blender's clay pass as ComfyUI's ControlNet crops a hint (centre, to 3:4), draws a side view of the authored camera from authored_camera.json, lays the strip out as SVG and rasterises it through headless Chrome"
+      ],
+      "seed": 7,
+      "run": "python3 make2.py",
+      "outputs": [
+        "blocked-not-prompted-v2.svg",
+        "blocked-not-prompted-v2.png",
+        "blocked-not-prompted-v2-check.json",
+        "blender/rgb_as_controlnet_saw_it.png"
+      ],
+      "inputs": [
+        "make2.py",
+        "make.py",
+        "judgments.json",
+        "blender/authored_camera.json",
+        "blender/passes/rgb.png",
+        "renders/prompt_only_seed7.png",
+        "renders/check/blocked_seed7_fill_today.png",
+        "renders/prompt_only_seed1.png",
+        "renders/prompt_only_seed2.png",
+        "renders/prompt_only_seed3.png",
+        "renders/prompt_only_seed4.png",
+        "renders/prompt_only_seed5.png",
+        "renders/prompt_only_seed6.png",
+        "renders/prompt_only_seed8.png",
+        "renders/prompt_only_seed9.png",
+        "renders/prompt_only_seed42.png",
+        "kept/rgb.png",
+        "kept/depth.png",
+        "kept/openpose.png",
+        "kept/canny.png",
+        "kept/blocked_sdxl_fill.png"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job what-the-block-held is the piece (blocked-not-prompted-v2.*): placed on 2026-11-30 as a proposal in the page's rich face, after a second verdict of keep and a fix to the caption's words. The job words-already-there is the first version (blocked-not-prompted.*); its challenger sent it back and it is kept here, not placed. The job authored-block re-emits the June block in Blender. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it (\"place them all\"), and the bench records no words of his on the piece. See challenge.md beside this file."
+}

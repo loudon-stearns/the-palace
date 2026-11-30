@@ -1,0 +1,11 @@
+{
+ "note": "The pointer positions tried before the final capture, written down after the challenge. The trial stills were made in the session scratchpad before the transmission fix, so they were not kept and must not travel. Three of the five wrote a record (dealt heraclitus-flux-wav, ok); the first two runs' records failed to write on a path bug, and only their PNGs were made. The choice was by eye, not by measure.",
+ "window_css": [1400, 1400],
+ "tried": [
+  {"pointer_css": [1080, 560], "record": true,  "seen": "pupil and star cursor on the guidance's right end; the iris covers the guidance and hints"},
+  {"pointer_css": [700, 450],  "record": false, "seen": "made, not looked at"},
+  {"pointer_css": [700, 1100], "record": true,  "seen": "pupil on the static, iris over hints and transmission; name, theme, quote and guidance clear of the iris", "chosen": true},
+  {"pointer_css": [1350, 150], "record": true,  "seen": "pupil over the quote's right half; iris over the guidance"},
+  {"pointer_css": [150, 1300], "record": false, "seen": "made, not looked at"}
+ ]
+}

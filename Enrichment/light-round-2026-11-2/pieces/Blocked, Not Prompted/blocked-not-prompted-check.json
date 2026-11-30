@@ -1,0 +1,57 @@
+{
+ "prompt": "a lone warrior drawing a sword, dynamic lunging action pose, dramatic low angle, cinematic rim light, weathered leather armor and torn cloak, gritty fantasy concept art, volumetric haze, intricate detail, artstation",
+ "prompt_only_frames_drawn": 10,
+ "camera_counts_prompt_only": {
+  "eye-level": 0,
+  "low": 3,
+  "worm's-eye": 0,
+  "unreadable": 7
+ },
+ "reached_low_angle_prompt_only": 3,
+ "default_all_three_prompt_only": 0,
+ "seen_from_beneath_prompt_only": 0,
+ "frontal_prompt_only": 10,
+ "centred_prompt_only": 10,
+ "camera_strict_counts_prompt_only": {
+  "eye-level": 0,
+  "low": 10,
+  "worm's-eye": 0,
+  "unreadable": 0
+ },
+ "blocked_seed7_fill": {
+  "camera": "worm's-eye",
+  "camera_strict": "worm's-eye",
+  "centred": true,
+  "bbox_centre_x": 420,
+  "frontal": false,
+  "seen_from_beneath": true,
+  "default": false,
+  "note": "seen from below and behind, overhang filling the top of the frame. One of the clay's two legs was filled as a sword blade: the clay has no sword."
+ },
+ "blocked_fill_today_equals_june_pixels": true,
+ "prompt_only_seed7_today_equals_june_pixels": false,
+ "prompt_only_seed7_today_vs_june_share_of_pixels_changed_over_16": 0.886,
+ "prompt_only_seed7_today_same_bytes_on_three_servers": true,
+ "prompt_only_seed42_today_equals_june_pixels": true,
+ "sha256": {
+  "prompt_only_sdxl_seed7.png": "52068d09310fb891ac652053a3bf2cba9aea182d39c0a84b4176a7e3ee45ba50",
+  "blocked_sdxl_fill.png": "96e41b320be19bc1ce4f1528e81419e71839d35f03e102588026ddfe89075195",
+  "blocked_seed7_fill_today.png": "9be8d62df3b54869764e65cbc4e6973f65a9f9871c87ff6fe56c44be799a6390",
+  "rgb.png": "e4c43981ed51d851a3b83790e2b7a36678b0d63a2ba667608bd45756d4bc68d7",
+  "openpose.png": "c47fe62770fbe1fcd0439923271de36c4bf1b7d3cfc38ba4f3cdf673598e037f",
+  "prompt_only_seed1.png": "c5c764760b9bcfe4c47f518bd6afd9c9c02add18f58f6fa9c7fc285098651e2d",
+  "prompt_only_seed2.png": "8cbf2d132e964fa7faca406dd020546af7195359cf62a4abbdac4cbb48eee4b0",
+  "prompt_only_seed3.png": "081ea32b0b5cf7a773a03e2b0ec09d6c2bf098113528c460fb69af6ba206b079",
+  "prompt_only_seed4.png": "83bdc64b238eb827eeb68c54ccb6932113fd7dd458d3f73fbc3a777dbe650be0",
+  "prompt_only_seed5.png": "1ceddaacfc69e00a215e5344ddd13371bc8ac3187ccdd7486686abb3fa328399",
+  "prompt_only_seed6.png": "7944662a6e397a00612c91604c71f34d172dbf24bbe02e9e237eee1ce10139e0",
+  "prompt_only_seed7.png": "7c321da453f692d43bf94f16e635aad0110a23e15ca3f6e7243dc28daa16a81b",
+  "prompt_only_seed8.png": "e0f1d19de941aa68cf86b745ae5eed89408750e1526d9efa5df422492129abdd",
+  "prompt_only_seed9.png": "33513455aeb54aa10d57b66610d13191ea3d00bd1e1efb30cc5d9af0dbc5273c",
+  "prompt_only_seed42.png": "d8e26f02bc0241f6aae13400f2bcec53d1f0ff2a16da4a9d2c768c8290930282"
+ },
+ "size": [
+  1000,
+  755
+ ]
+}

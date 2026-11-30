@@ -1,6 +1,6 @@
 # Where this round stands
 
-Written by the working session. First written 2026-11-17 at the pause; rewritten 2026-11-29 after the Return (`a119f385`). The round is paused at its second pause. Nothing is in flight.
+Written by the working session. First written 2026-11-17 at the pause; rewritten 2026-11-29 after the Return (`a119f385`). The round restarted on 2026-11-29 at Loudon's word.
 
 ## Done
 
@@ -19,21 +19,24 @@ Written by the working session. First written 2026-11-17 at the pause; rewritten
 - Another session ("Palace enrichment with shop capabilities") started a Walk Ceremony maker on 2026-11-29 in `Enrichment/shop-round-2026-11/pieces/walk/`. Walk Ceremony already carries this round's piece.
 - The first round's workshop, `Enrichment/light-round-2026-11/`, still has 94 uncommitted paths.
 
+## Answered on 2026-11-29
+
+Loudon, to six recommendations: "agreed on all your recommendations, start the next five". They are written into `process.md` § Changed on 2026-11-29. In short: Deposit Ceremony's piece placed as it is (`ca2907c7`); Comic and Cinema may use BLUELINE's six boards (being made); the other session was told about Walk Ceremony, replied that its film does not overlap, and our second remake waits on his word; finished pieces wait in the workshop until he has looked; Kokoro's caption fixed (`47bc480f`, two clauses, since the picture's caption carried the same false sentence); the depth stays.
+
 ## Waiting on Loudon
 
-1. **Deposit Ceremony's line**: the picture says, from the tuning ledger's correction, that one of six deposits "landed on main before its words were read". Place as is, change the line, or leave the piece out. Placing it now also publishes it at the next push.
-2. **Comic and Cinema**: whether it may use BLUELINE's six animatic boards (two show a woman's body and her dying face). It would use no audio.
-3. **Walk Ceremony**: a second remake when a challenger keeps a piece and sees a better one; and the overlap with the other session's maker.
-4. **Depth**: about 465 thousand Opus tokens a made piece in the second five. Forty remain.
-5. **Whether proposals should be public before he has seen them**, for this round's remaining pieces.
-6. **Kokoro's caption**, now out of date in public.
+1. **Harvest Ceremony**: the reader's piece would show one real card from the March harvest game, a verbatim fragment of a past chat. The real card, a card with the fragment blanked, or no piece. (The student's name in that archive is answered, 2026-11-30: the session read the files and told Loudon it is her name in twelve tracked files, with about 430 characters of her own draft pitch in `oblique-harvest-round2.html`. His words: "if it is just their names, not a problem." and "the draft pitch is fine too. all good." No Sentry look; nothing changed.)
+2. **Preset Oracle**: the reader's piece would show one original card whole, with its Hidden Transmission. Recommended: show it with the transmission left hidden.
+3. **Walk Ceremony's second remake** (The Cooperation Path's own question beside each stop), now that the other session's piece exists and does not overlap.
+4. **Kokoro**: `shop heard` would record his 2026-11-25 words in the bench so the `by` lines stop saying nobody has heard it. Offered by the Concierge, not run.
+5. Stable Audio Open's and Mycelial Reverb's sounds and the Animate the Background loop wait for his ear and eye.
 
-## To restart
+## In flight, 2026-11-30
 
-1. Take Loudon's answers to the questions above.
-2. Next five, proposed in `pauses/pause-2.md`: Lao Tzu, The Scroll, Preset Oracle, Blocked Not Prompted, Harvest Ceremony. One reader per page from `brief-v3.md`; one challenger per piece from `challenge-v3.md`; the process is `process.md`.
+Nothing is being made. The third five are finished and placed as proposals (`f5dc18b9`), on Loudon's "place them all" of 2026-11-30: Comic and Cinema (carried from the second five), Lao Tzu, Preset Oracle, The Scroll and Blocked, Not Prompted. He was sent the round's page showing the five and did not say he looked at each; it is a yes to placing and approves no piece. The next push publishes them. Harvest Ceremony has a line and no piece, held for his word. `waiting.json` is empty again, so the round's page needs rebuilding to show the five as placed. What the group taught is in `pauses/pause-3.md`; the offers it found for the pages are in `offers for the pages.md`. Fourteen pieces are placed in all, every one still a proposal.
+
+## To pick this up cold
+
+1. Read `process.md`, then this file, then the newest file in `pauses/`.
+2. One reader per page from `brief-v3.md`; one challenger per piece from `challenge-v3.md`. A finished piece waits in the workshop for Loudon's look before it is placed.
 3. Makers and challengers ran on Opus. The working session and the Concierge are the Fable cost. A fresh Concierge was summoned for the Return on 2026-11-29; the one that placed the eight pieces has a window nearly two-thirds full.
-
-## Not yet written into `process.md`
-
-From pause 2: a "keep, with one fix" needs no third verdict (the maker applies it, the session looks); the session's own look is a step; a reader says in its line when a piece would show a person's conduct or a project's unreleased work, and the session stops for Loudon there. From the Return: placing a proposal publishes it at the next push.

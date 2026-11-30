@@ -1,0 +1,71 @@
+{
+  "made_for": "the second light enrichment round: Comic and Cinema — Two Ways of Seeing",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "time-not-motion",
+      "page": "Comic and Cinema — Two Ways of Seeing",
+      "sentence": "[[BLUELINE]] is built across this divide: it storyboards in the comic way (compressed, abstract, a panel that asks the reader to finish it) and then renders toward the cinematic (it moves, it embodies).",
+      "claim": "BLUELINE's six animatic boards, laid as a comic strip, last as long as the reader looks; in its first cut with sound (cut 1 of 2, 2026-10-29, the one picked) the song sets each board's hold, 16, 8, 4, 8, 16 and 16 beats at 127 BPM, quickening into the drop at beat 132, while each board stays a still. What crossed the seam in that cut was time, not motion. The seam is on the page; 'time, not motion' is the maker's reading of the project's make_cuts.py.",
+      "chain": [
+        "hand: BLUELINE (the six animatic boards, and the beats and rule of make_cuts.py, copied into project/ and read by make.py, not rerun: the song is unreleased and stays out)",
+        "Drawn SVG: make.py draws the two tiers, the film strip and the seconds ruler, and rasterize.mjs sets them in IBM Plex Mono through Playwright's Chromium at 2x"
+      ],
+      "seed": 0,
+      "run": "python3 make.py",
+      "outputs": [
+        "time-not-motion.png",
+        "time-not-motion.svg",
+        "timing.json"
+      ],
+      "inputs": [
+        "make.py",
+        "rasterize.mjs",
+        "project/make_cuts.py",
+        "project/BLUELINE — proof — 2026-10-29 timing.md",
+        "project/board-records.json",
+        "project/boards/01.png",
+        "project/boards/02.png",
+        "project/boards/03.png",
+        "project/boards/04.png",
+        "project/boards/05.png",
+        "project/boards/06.png"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "clock-not-motion",
+      "page": "Comic and Cinema — Two Ways of Seeing",
+      "sentence": "[[BLUELINE]] is built across this divide: it storyboards in the comic way (compressed, abstract, a panel that asks the reader to finish it) and then renders toward the cinematic (it moves, it embodies).",
+      "claim": "The remake after challenge. BLUELINE's six boards as storyboards have no clock: each lasts as long as the reader looks. In its animatic cut of 2026-10-29 (cut 1 of 2, the one picked), each board is held for a counted number of the song's beats, 16, 8, 4, 8, 16 and 16 at 127 BPM, chosen on the song's grid, and no board moves. At this rung, the animatic, the clock crosses the seam and motion does not; the project's own ladder is storyboard, animatic, motion. The seam is on the page; 'the clock, not motion' for this cut is the maker's reading of make_cuts.py, with the frames read a second way through the project's tempo-map/cut.py.",
+      "chain": [
+        "hand: BLUELINE (the six animatic boards; the beats and rule of make_cuts.py, read by make_v2.py and checked frame for frame against plan() in the project's tempo-map/cut.py, both copied into project/; nothing rerun with the song, which is unreleased)",
+        "Drawn SVG: make_v2.py draws the two tiers, the film strip and the seconds ruler, and rasterize.mjs sets them in IBM Plex Mono through Playwright's Chromium at 2x"
+      ],
+      "seed": 0,
+      "run": "python3 make_v2.py",
+      "outputs": [
+        "clock-not-motion.png",
+        "clock-not-motion.svg",
+        "timing-v2.json"
+      ],
+      "inputs": [
+        "make_v2.py",
+        "rasterize.mjs",
+        "project/make_cuts.py",
+        "project/BLUELINE — proof — 2026-10-29 timing.md",
+        "project/board-records.json",
+        "project/tempo-map/cut.py",
+        "project/tempo-map/tempo_map.py",
+        "project/boards/01.png",
+        "project/boards/02.png",
+        "project/boards/03.png",
+        "project/boards/04.png",
+        "project/boards/05.png",
+        "project/boards/06.png"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job clock-not-motion is the piece: placed on 2026-11-30 as a proposal in the page's rich face, after a second verdict of keep with no fix. The job time-not-motion is the first version; its challenger sent its words back, and it is kept here, not placed. The working session sent Loudon the round's page showing it; his word of 2026-11-30 was to place it (\"place them all\"), and the bench records no words of his on the piece. See challenge.md beside this file. No sound: BLUELINE's baton (line 73): 'Unreleased music stays off the palace. The repo is public: no song audio'. The files under project/ are byte copies of BLUELINE's tracked files (boards @ 2dbd5172, make_cuts.py and the timing table @ 4588d2d6, tempo-map/cut.py and tempo_map.py @ 5426e608)."
+}

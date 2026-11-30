@@ -1,0 +1,194 @@
+{
+ "seed": 7,
+ "of": 170,
+ "n": 20,
+ "ties": 18,
+ "restates": 2,
+ "unrelated": 0,
+ "pools": {
+  "original": 16,
+  "new": 4
+ },
+ "rows": [
+  {
+   "index": 82,
+   "id": "spoon-none",
+   "pool": "original",
+   "name": "SPOON.NONE",
+   "theme": "There is no spoon—the preset bends, not you",
+   "technical": "Pitch bend range of ±2 octaves. Extreme mod wheel assignments. The sound is more flexible than reality.",
+   "reading": "ties"
+  },
+  {
+   "index": 38,
+   "id": "zhuangzi-butterfly",
+   "pool": "original",
+   "name": "ZHUANGZI_BUTTERFLY",
+   "theme": "Am I dreaming I'm a synthesizer, or is the synthesizer dreaming it's me?",
+   "technical": "Player and instrument become confused. Is the sound following you or are you following it?",
+   "reading": "restates"
+  },
+  {
+   "index": 101,
+   "id": "stapler-swingline",
+   "pool": "original",
+   "name": "STAPLER_SWINGLINE",
+   "theme": "I could burn the building down—repressed rage in suburban beige",
+   "technical": "Smooth surface with violence underneath. Filter automation reveals anger.",
+   "reading": "ties"
+  },
+  {
+   "index": 166,
+   "id": "seventh-seal-chess",
+   "pool": "new",
+   "name": "SEVENTH_SEAL.chess",
+   "theme": "A knight playing chess with Death on the shore",
+   "technical": "Call and response between two voices that take turns. One of them always wins.",
+   "reading": "ties"
+  },
+  {
+   "index": 12,
+   "id": "bergson-duration",
+   "pool": "original",
+   "name": "BERGSON_DURATION",
+   "theme": "Durée—time as experienced, not time as measured",
+   "technical": "Clock time vs. human time. The preset should make five seconds feel like fifty or fifty feel like five.",
+   "reading": "ties"
+  },
+  {
+   "index": 18,
+   "id": "martin-grid-03",
+   "pool": "original",
+   "name": "MARTIN_GRID.03",
+   "theme": "Agnes Martin's grids—structure containing infinity",
+   "technical": "Precise, geometric, minimal. Arpeggiations that feel like hand-drawn lines. Repetition as meditation.",
+   "reading": "ties"
+  },
+  {
+   "index": 137,
+   "id": "russolo-noises",
+   "pool": "new",
+   "name": "RUSSOLO_NOISES",
+   "theme": "The Art of Noises—machine sound as the orchestra of the future",
+   "technical": "Pitched noise, cranked by hand. Noise sources tuned through resonant filters and played like an instrument.",
+   "reading": "ties"
+  },
+  {
+   "index": 24,
+   "id": "zarathustra-dance",
+   "pool": "original",
+   "name": "ZARATHUSTRA_DANCE",
+   "theme": "Nietzsche's dancing philosopher—thought that moves",
+   "technical": "Rhythmic but not metronomic. Syncopation as philosophy. Steps that surprise.",
+   "reading": "ties"
+  },
+  {
+   "index": 93,
+   "id": "eternal-sunshine",
+   "pool": "original",
+   "name": "ETERNAL_SUNSHINE",
+   "theme": "Meet me in Montauk—erased memories haunting the waveform",
+   "technical": "Preset with memory buffer that erases itself. What you played before influences what happens now, then disappears.",
+   "reading": "ties"
+  },
+  {
+   "index": 149,
+   "id": "chladni-sand",
+   "pool": "new",
+   "name": "CHLADNI_SAND",
+   "theme": "Sand on a bowed plate—sound drawing its own geometry",
+   "technical": "Resonant modes. A sound whose partials sit at the inharmonic ratios of a vibrating plate, not the harmonic series.",
+   "reading": "ties"
+  },
+  {
+   "index": 14,
+   "id": "quantum-superposition",
+   "pool": "original",
+   "name": "QUANTUM_SUPERPOSITION",
+   "theme": "The preset exists in multiple states until observed (played)",
+   "technical": "Velocity determines which preset it actually is. Heavy velocity = one sound, light velocity = another, medium velocity = superposition of both.",
+   "reading": "ties"
+  },
+  {
+   "index": 129,
+   "id": "cook-ding-blade",
+   "pool": "new",
+   "name": "COOK_DING.blade",
+   "theme": "Zhuangzi's cook carves the ox without effort—the knife finds the spaces",
+   "technical": "Find the preset by subtraction. Start with everything on and take things away until the sound carves itself.",
+   "reading": "ties"
+  },
+  {
+   "index": 54,
+   "id": "shinto-gate-torii",
+   "pool": "original",
+   "name": "SHINTO_GATE.torii",
+   "theme": "Torii gates—threshold between mundane and sacred",
+   "technical": "The preset marks a transition. Use it between sections. It's a sonic doorway.",
+   "reading": "restates"
+  },
+  {
+   "index": 9,
+   "id": "amor-fati-808",
+   "pool": "original",
+   "name": "AMOR_FATI.808",
+   "theme": "Love of fate—even the mistakes are perfect",
+   "technical": "Embrace the glitches. Bit-crushing as acceptance. Sample rate reduction as loving what is.",
+   "reading": "ties"
+  },
+  {
+   "index": 22,
+   "id": "rumi-intoxication",
+   "pool": "original",
+   "name": "RUMI_INTOXICATION",
+   "theme": "Drunk on the divine—ecstatic surrender through sound",
+   "technical": "Wavering pitch like a Sufi spinning. Dizzy modulations. Let go of control, let the preset lead.",
+   "reading": "ties"
+  },
+  {
+   "index": 111,
+   "id": "alien-isolation",
+   "pool": "original",
+   "name": "ALIEN_ISOLATION",
+   "theme": "In space no one can hear you scream—vacuum synthesis",
+   "technical": "Preset that feels absent of air. No reverb, dead space, claustrophobic.",
+   "reading": "ties"
+  },
+  {
+   "index": 107,
+   "id": "get-busy-living",
+   "pool": "original",
+   "name": "GET_BUSY_LIVING",
+   "theme": "Get busy living or get busy dying—the preset that demands action",
+   "technical": "Only sounds good when played actively. Silence is death, playing is life.",
+   "reading": "ties"
+  },
+  {
+   "index": 17,
+   "id": "beginner-mind-001",
+   "pool": "original",
+   "name": "BEGINNER_MIND.001",
+   "theme": "Shoshin—approaching synthesis as if for the first time",
+   "technical": "Use only basic waveforms. No effects. One oscillator. What can you discover in simplicity?",
+   "reading": "ties"
+  },
+  {
+   "index": 61,
+   "id": "dickinson-dash",
+   "pool": "original",
+   "name": "DICKINSON_DASH",
+   "theme": "Emily Dickinson's dashes—interruptions as meaning",
+   "technical": "Sudden cuts, gaps, stutters. The pauses communicate as much as the sound.",
+   "reading": "ties"
+  },
+  {
+   "index": 23,
+   "id": "cage-4-33",
+   "pool": "original",
+   "name": "CAGE_4'33\"",
+   "theme": "The sounds around silence—what emerges when you stop trying",
+   "technical": "Extreme dynamics. The preset is mostly silent, but what little sound exists is precious.",
+   "reading": "ties"
+  }
+ ]
+}

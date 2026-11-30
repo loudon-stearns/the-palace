@@ -1,0 +1,248 @@
+{
+ "source": {
+  "make_cuts.py": "Projects/BLUELINE/proofs/2026-10-29-daily-page/make_cuts.py @ 4588d2d6",
+  "boards": "Projects/BLUELINE/proofs/animatic/boards/01-06.png @ 2dbd5172",
+  "rule": "frames = round((beat - B0) * 60/BPM * FPS), as make_cuts.py's frames(t - T0)"
+ },
+ "fps": 24,
+ "bpm": 127,
+ "audio_in_beat": 88,
+ "end_beat": 164,
+ "length_s": 35.917,
+ "drop_beat": 132,
+ "drop_s": 20.792,
+ "px_per_s": 25.615,
+ "cut1": [
+  {
+   "board": null,
+   "beat": 88,
+   "beats": 8,
+   "frame_in": 0,
+   "frames": 91,
+   "start_s": 0.0,
+   "hold_s": 3.792,
+   "exact_start_s": 0.0,
+   "x_px": 40.0,
+   "w_px": 97.13
+  },
+  {
+   "board": "01",
+   "beat": 96,
+   "beats": 16,
+   "frame_in": 91,
+   "frames": 181,
+   "start_s": 3.792,
+   "hold_s": 7.542,
+   "exact_start_s": 3.78,
+   "x_px": 137.13,
+   "w_px": 193.19
+  },
+  {
+   "board": "02",
+   "beat": 112,
+   "beats": 8,
+   "frame_in": 272,
+   "frames": 91,
+   "start_s": 11.333,
+   "hold_s": 3.792,
+   "exact_start_s": 11.339,
+   "x_px": 330.29,
+   "w_px": 97.13
+  },
+  {
+   "board": "03",
+   "beat": 120,
+   "beats": 4,
+   "frame_in": 363,
+   "frames": 45,
+   "start_s": 15.125,
+   "hold_s": 1.875,
+   "exact_start_s": 15.118,
+   "x_px": 427.42,
+   "w_px": 48.03
+  },
+  {
+   "board": "04",
+   "beat": 124,
+   "beats": 8,
+   "frame_in": 408,
+   "frames": 91,
+   "start_s": 17.0,
+   "hold_s": 3.792,
+   "exact_start_s": 17.008,
+   "x_px": 475.45,
+   "w_px": 97.13
+  },
+  {
+   "board": "05",
+   "beat": 132,
+   "beats": 16,
+   "frame_in": 499,
+   "frames": 181,
+   "start_s": 20.792,
+   "hold_s": 7.542,
+   "exact_start_s": 20.787,
+   "x_px": 572.58,
+   "w_px": 193.19
+  },
+  {
+   "board": "06",
+   "beat": 148,
+   "beats": 16,
+   "frame_in": 680,
+   "frames": 182,
+   "start_s": 28.333,
+   "hold_s": 7.583,
+   "exact_start_s": 28.346,
+   "x_px": 765.75,
+   "w_px": 194.24
+  }
+ ],
+ "cut2_holds_s_for_comparison": [
+  {
+   "board": "01",
+   "hold_s": 4.0
+  },
+  {
+   "board": "02",
+   "hold_s": 4.0
+  },
+  {
+   "board": "03",
+   "hold_s": 4.0
+  },
+  {
+   "board": "04",
+   "hold_s": 4.0
+  },
+  {
+   "board": "05",
+   "hold_s": 4.0
+  },
+  {
+   "board": "06",
+   "hold_s": 4.0
+  }
+ ],
+ "timing_table_check": [
+  {
+   "row": "black",
+   "table_s": 0.0,
+   "exact_s": 0.0,
+   "frame_rounded_s": 0.0,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "01",
+   "table_s": 3.78,
+   "exact_s": 3.78,
+   "frame_rounded_s": 3.792,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "02",
+   "table_s": 11.339,
+   "exact_s": 11.339,
+   "frame_rounded_s": 11.333,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "03",
+   "table_s": 15.118,
+   "exact_s": 15.118,
+   "frame_rounded_s": 15.125,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "04",
+   "table_s": 17.008,
+   "exact_s": 17.008,
+   "frame_rounded_s": 17.0,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "05",
+   "table_s": 20.787,
+   "exact_s": 20.787,
+   "frame_rounded_s": 20.792,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "06",
+   "table_s": 28.346,
+   "exact_s": 28.346,
+   "frame_rounded_s": 28.333,
+   "table_matches": "exact beat time"
+  },
+  {
+   "row": "end",
+   "table_s": 35.917,
+   "exact_s": 35.906,
+   "frame_rounded_s": 35.917,
+   "table_matches": "frame-rounded"
+  }
+ ],
+ "page_tier": {
+  "panel_w_px": 140.0,
+  "panel_h_px": 172,
+  "gutter_px": 16
+ },
+ "words_in_picture": 54,
+ "words": [
+  "What",
+  "crossed",
+  "into",
+  "the",
+  "cut",
+  "was",
+  "time",
+  "not",
+  "motion.",
+  "ON",
+  "THE",
+  "PAGE",
+  "each",
+  "board",
+  "lasts",
+  "as",
+  "long",
+  "as",
+  "you",
+  "look",
+  "IN",
+  "THE",
+  "CUT",
+  "1",
+  "OF",
+  "2",
+  "THE",
+  "ONE",
+  "PICKED",
+  "the",
+  "song",
+  "sets",
+  "each",
+  "hold",
+  "the",
+  "boards",
+  "stay",
+  "still",
+  "black",
+  "8",
+  "beats",
+  "16",
+  "8",
+  "4",
+  "8",
+  "16",
+  "16",
+  "0",
+  "10",
+  "20",
+  "30",
+  "35.9",
+  "s",
+  "drop"
+ ],
+ "seed": 0
+}

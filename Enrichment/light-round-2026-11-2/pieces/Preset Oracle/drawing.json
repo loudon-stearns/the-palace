@@ -1,0 +1,12 @@
+{
+ "width": 1000,
+ "height": 919,
+ "plate_px": [
+  1776,
+  1724
+ ],
+ "plate_scale_svg_per_px": 0.4426,
+ "card_css_scale": 0.8851,
+ "words_added": 47,
+ "card_words_visible": 68
+}

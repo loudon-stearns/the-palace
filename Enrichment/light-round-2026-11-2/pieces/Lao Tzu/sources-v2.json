@@ -1,0 +1,103 @@
+{
+  "note": "Every word the picture draws, with where it was read, checked by eye in the page images kept in evidence/. v2 of sources.json, for make-v2.py; sources.json is v1's input, with only its 867 line corrected.",
+  "chinese": {
+    "text": "道可道非常道",
+    "which": "the received text (Wang Bi recension), chapter 1, first clause; NOT the Mawangdui silk manuscripts",
+    "witness_1": {
+      "what": "Wang Bi, Laozi Daodejing zhu, Huating Zhang edition, as transcribed on Chinese Wikisource",
+      "url": "https://zh.wikisource.org/wiki/道德經_(王弼本)",
+      "line_as_printed": "道可道，非常道，名可名，非常名；",
+      "kept": "evidence/wangbi-received-ch1-wikisource.txt"
+    },
+    "witness_2": {
+      "what": "Paul Carus, Lao-Tze's Tao-Teh-King, Chinese-English (Chicago: Open Court, 1898), character-by-character gloss of chapter 1; the six characters printed, each 道 followed by the number 867, which is the page of Williams's Syllabic Dictionary where the word is found (Carus's own footnote on 道, leaf 0019: 'Williams, S. D., p. 867')",
+      "url": "https://archive.org/details/laotzestaotehkin00laot",
+      "leaf": "laotzestaotehkin00laot_0157",
+      "kept": "evidence/carus-1898-gloss-leaf0157.jpg",
+      "corrected": "2026-11-29 remake: v1 called 867 an index number; it is a dictionary page"
+    },
+    "independence": "Two printings of the received text a century apart (a modern transcription of a Qing-era Wang Bi edition; Carus's 1898 typeset text). Both are the received tradition, so they witness the received text, not the earliest one.",
+    "silk": {
+      "what": "Mawangdui silk manuscripts, chapter 1, as transcribed on Chinese Wikisource from 長沙馬王堆漢墓簡帛集成 (2014): text A 道可道也非恆道也 (three 道 in eight, 恆 for 常); text B 道可道也 then a lacuna of eight characters. One transcription, plates not read. Kept off the face.",
+      "kept": "evidence/mawangdui-ch1-wikisource.txt"
+    }
+  },
+  "readings": [
+    {
+      "who": "Legge 1891",
+      "full": "The Tâo that can be trodden is not the enduring and unchanging Tâo.",
+      "words": [
+        "Tâo",
+        "trodden",
+        "Tâo"
+      ],
+      "edition": "James Legge, The Sacred Books of China: The Texts of Taoism, Part I, Sacred Books of the East vol. XXXIX (Oxford: Clarendon, 1891), Tâo Teh King ch. 1",
+      "url": "https://archive.org/details/sacredbookschin00legggoog",
+      "leaf": "sacredbookschin00legggoog_0075",
+      "kept": "evidence/legge-1891-leaf0075.jpg",
+      "sense": "to tread"
+    },
+    {
+      "who": "this page's wording",
+      "full": "the Tao that can be told is not the eternal Tao",
+      "words": [
+        "Tao",
+        "told",
+        "Tao"
+      ],
+      "edition": "People/Lao Tzu.md, § How his mind moves (and twice more on the page). Uncredited there; whose translation it is was not confirmed in a citable scan, so the picture credits the page only.",
+      "sense": "to speak"
+    },
+    {
+      "who": "Carus 1898",
+      "full": "The Reason that can be reasoned is not the eternal Reason.",
+      "printed_as": "THE REASON that can be reasoned is not the eternal Reason. (opening words set in capitals with a drop cap)",
+      "words": [
+        "Reason",
+        "reasoned",
+        "Reason"
+      ],
+      "edition": "Paul Carus, Lao-Tze's Tao-Teh-King (Chicago: Open Court, 1898), the English translation, chapter 1",
+      "url": "https://archive.org/details/laotzestaotehkin00laot",
+      "leaf": "laotzestaotehkin00laot_0107",
+      "kept": "evidence/carus-1898-translation-leaf0107.jpg",
+      "sense": "to reason"
+    },
+    {
+      "who": "Chalmers 1868",
+      "full": "The tau (reason) which can be tau-ed (reasoned) is not the Eternal Tau (Reason).",
+      "words": [
+        "tau",
+        "tau-ed",
+        "Tau"
+      ],
+      "edition": "John Chalmers, The Speculations on Metaphysics, Polity, and Morality, of \"The Old Philosopher,\" Lau-Tsze (London: Trübner, 1868), p. 1",
+      "url": "https://archive.org/details/speculationsonm00laogoog",
+      "leaf": "speculationsonm00laogoog_0025",
+      "kept": "evidence/chalmers-1868-p1-leaf0025.jpg",
+      "sense": "coined",
+      "own_gloss": "(reasoned)",
+      "glosses_all": [
+        "(reason)",
+        "(reasoned)",
+        "(Reason)"
+      ]
+    }
+  ],
+  "glosses": {
+    "pinyin": {
+      "道": "dào",
+      "可": "kě",
+      "非": "fēi",
+      "常": "cháng"
+    },
+    "pinyin_from": "Unihan kMandarin for U+9053, U+53EF, U+975E, U+5E38 (read 2026-11-29); a modern Mandarin reading, not how the line sounded when it was written"
+  },
+  "senses": {
+    "verb": "to walk, or to tread; to speak or to declare; to argue or to reason",
+    "noun": "path, way, method, or mode of doing a thing",
+    "from": "Carus 1898, introduction, 'The Fundamental Principle of Lao-Tze's Philosophy' (archive.org laotzestaotehkin00laot, leaf 0019), checked in the page image",
+    "kept": "evidence/carus-1898-intro-tao-leaf0019.jpg",
+    "also": "Legge 1891, Introduction ch. III p. 14 (sacredbookschin00legggoog, leaf 0042): quoting Balfour, 'The primary signification of Tâo is simply \"road.\"' and adding 'Beyond question this meaning underlies the use of it by the great master of Tâoism'; kept as evidence/legge-1891-intro-p14-leaf0042.jpg"
+  }
+}

@@ -11,3 +11,13 @@ pieces/*/*.npy
 all pieces.html
 # Copies of a project's own tracked files, used as inputs; their hashes are in provenance.json.
 pieces/*/project/
+# Preset Oracle: the byte copy of the instrument carries the whole deck, every Hidden Transmission included.
+# It is identical to the project's tracked instrument and is never committed from here.
+pieces/Preset Oracle/oracle-copy-*.html
+# Preset Oracle: the SVGs embed the captured plate whole (3 MB each); draw.mjs and draw2.mjs rebuild them from plate.png.
+pieces/Preset Oracle/*.svg
+# Blocked, Not Prompted: kept/ is byte copies of files tracked under Shop/Blender/tests; renders/ is the raw
+# generator frames (17 MB), every one of which is in the placed strip. Hashes are in provenance.json.
+pieces/Blocked, Not Prompted/kept/
+pieces/Blocked, Not Prompted/renders/
+pieces/*/blender/blocking/*.blend1
