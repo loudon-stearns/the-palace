@@ -108,6 +108,10 @@ def parse_args():
     p.add_argument("--pose", default="B")
     p.add_argument("--pose-json", default=None, help='{"upperleg01.L":[-35,0,8],...}')
     p.add_argument("--label", default=None)
+    # 2026-11-29: a pose taken from recorded human movement (mocap_pose.py beside this file)
+    p.add_argument("--pose-from-bvh", default=None, help="a CMU (cgspeed) BVH; with --frame")
+    p.add_argument("--frame", type=int, default=0, help="frame of the BVH; 0 is its T-pose")
+    p.add_argument("--yaw", type=float, default=0.0, help="turn the figure, degrees, after its heading is cancelled")
     # parametric body (macro detail) — male/female/young/old come from here
     p.add_argument("--gender", type=float, default=0.5)  # 0=female 1=male (MPFB macro.json; fixed 2026-11-14)
     p.add_argument("--age",    type=float, default=0.5)  # 0=baby .25=young 1=old
@@ -414,7 +418,14 @@ def main():
     body, arm = make_human(a)
     arm.display_type = 'WIRE'
     head_frame = capture_head_frame(arm)   # capture BEFORE posing
-    apply_pose(arm, pd)
+    if a.pose_from_bvh:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import mocap_pose
+        used = mocap_pose.retarget(body, arm, a.pose_from_bvh, a.frame, a.yaw)
+        json.dump({"bvh": os.path.basename(a.pose_from_bvh), "frame": a.frame, "yaw": a.yaw, "pose": used},
+                  open(os.path.join(out, "pose_from_mocap.json"), "w"), indent=1)
+    else:
+        apply_pose(arm, pd)
 
     mt = toon_mat()
     body.data.materials.clear(); body.data.materials.append(mt)
