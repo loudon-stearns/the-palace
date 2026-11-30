@@ -84,3 +84,4 @@ What each job taught the Figure Rig page. Opened on 2026-11-14 with the first ru
 - seen by Loudon · 2026-11-29 · `Shop/Figure Rig/proofs/2026-11-29-reach-arm/` · "flag arm-variants-close.png · flag arm-variants.png" · owed a review
 - seen by Loudon · 2026-11-29 · `test-2026-11-29-depth-fit` · "flag three-bodies.png · flag depth-old-against-new.png" · owed a review
 - seen by Loudon · 2026-11-29 · `test-2026-11-29-fill-the-frame-and-hands` · "right size" · owed a review
+- seen by Loudon · 2026-11-29 · `test-2026-11-29-fill-the-frame-and-hands` · "note frame-old-against-new.png: good changes" · owed a review
