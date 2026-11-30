@@ -1,0 +1,257 @@
+{
+ "stages": [
+  {
+   "stage": "3",
+   "n": 12,
+   "threads": 3.0,
+   "loops": 0.0,
+   "thread_ms": 9.1,
+   "built_t2k": null,
+   "built_t24k": null,
+   "built_ned": null,
+   "built_dens50": 100.0,
+   "built_dens200": 100.0,
+   "built_ned_damped": null,
+   "built_never_ned": 12,
+   "built_never_t24k": 12,
+   "spore_t2k": null,
+   "spore_t24k": null,
+   "spore_ned": null,
+   "spore_dens50": 100.0,
+   "spore_dens200": 100.0,
+   "spore_ned_damped": null,
+   "spore_never_ned": 12,
+   "spore_never_t24k": 12
+  },
+  {
+   "stage": "10",
+   "n": 12,
+   "threads": 10.0,
+   "loops": 0.0,
+   "thread_ms": 9.1,
+   "built_t2k": 0.06,
+   "built_t24k": 0.24,
+   "built_ned": null,
+   "built_dens50": 1550.0,
+   "built_dens200": 23750.0,
+   "built_ned_damped": 0.2725,
+   "built_never_ned": 12,
+   "built_never_t24k": 0,
+   "spore_t2k": 0.06,
+   "spore_t24k": 0.24,
+   "spore_ned": null,
+   "spore_dens50": 1550.0,
+   "spore_dens200": 23750.0,
+   "spore_ned_damped": 0.2725,
+   "spore_never_ned": 12,
+   "spore_never_t24k": 0
+  },
+  {
+   "stage": "25",
+   "n": 12,
+   "threads": 25.0,
+   "loops": 1.0,
+   "thread_ms": 9.1,
+   "built_t2k": 0.045,
+   "built_t24k": 0.115,
+   "built_ned": 0.4125,
+   "built_dens50": 2750.0,
+   "built_dens200": 47050.0,
+   "built_ned_damped": 0.2475,
+   "built_never_ned": 2,
+   "built_never_t24k": 0,
+   "spore_t2k": 0.0525,
+   "spore_t24k": 0.1625,
+   "spore_ned": 0.41,
+   "spore_dens50": 1850.0,
+   "spore_dens200": 24000.0,
+   "spore_ned_damped": 0.3175,
+   "spore_never_ned": 6,
+   "spore_never_t24k": 0
+  },
+  {
+   "stage": "60",
+   "n": 12,
+   "threads": 60.0,
+   "loops": 4.0,
+   "thread_ms": 9.35,
+   "built_t2k": 0.045,
+   "built_t24k": 0.1075,
+   "built_ned": 0.4025,
+   "built_dens50": 3200.0,
+   "built_dens200": 47250.0,
+   "built_ned_damped": 0.2825,
+   "built_never_ned": 0,
+   "built_never_t24k": 0,
+   "spore_t2k": 0.0625,
+   "spore_t24k": 0.15,
+   "spore_ned": 0.5125,
+   "spore_dens50": 1500.0,
+   "spore_dens200": 38150.0,
+   "spore_ned_damped": 0.3225,
+   "spore_never_ned": 2,
+   "spore_never_t24k": 0
+  },
+  {
+   "stage": "110",
+   "n": 12,
+   "threads": 110.0,
+   "loops": 7.5,
+   "thread_ms": 9.365,
+   "built_t2k": 0.0475,
+   "built_t24k": 0.1225,
+   "built_ned": 0.3875,
+   "built_dens50": 2400.0,
+   "built_dens200": 47100.0,
+   "built_ned_damped": 0.3,
+   "built_never_ned": 0,
+   "built_never_t24k": 0,
+   "spore_t2k": 0.0675,
+   "spore_t24k": 0.165,
+   "spore_ned": 0.46,
+   "spore_dens50": 1300.0,
+   "spore_dens200": 35750.0,
+   "spore_ned_damped": 0.3725,
+   "spore_never_ned": 0,
+   "spore_never_t24k": 0
+  },
+  {
+   "stage": "170",
+   "n": 12,
+   "threads": 170.0,
+   "loops": 16.5,
+   "thread_ms": 9.345,
+   "built_t2k": 0.045,
+   "built_t24k": 0.115,
+   "built_ned": 0.44,
+   "built_dens50": 2800.0,
+   "built_dens200": 47050.0,
+   "built_ned_damped": 0.28,
+   "built_never_ned": 0,
+   "built_never_t24k": 0,
+   "spore_t2k": 0.065,
+   "spore_t24k": 0.16,
+   "spore_ned": 0.4975,
+   "spore_dens50": 1350.0,
+   "spore_dens200": 36400.0,
+   "spore_ned_damped": 0.3975,
+   "spore_never_ned": 0,
+   "spore_never_t24k": 0
+  },
+  {
+   "stage": "frosted",
+   "n": 12,
+   "threads": 123.0,
+   "loops": 16.5,
+   "thread_ms": 9.35,
+   "built_t2k": 0.045,
+   "built_t24k": 0.1175,
+   "built_ned": 0.46,
+   "built_dens50": 2800.0,
+   "built_dens200": 46950.0,
+   "built_ned_damped": 0.3675,
+   "built_never_ned": 0,
+   "built_never_t24k": 0,
+   "spore_t2k": 0.065,
+   "spore_t24k": 0.1625,
+   "spore_ned": 0.5475,
+   "spore_dens50": 1350.0,
+   "spore_dens200": 35250.0,
+   "spore_ned_damped": 0.4225,
+   "spore_never_ned": 0,
+   "spore_never_t24k": 0
+  }
+ ],
+ "paired": {
+  "10->170 built t24k": {
+   "sooner": 12,
+   "later": 0,
+   "same": 0
+  },
+  "10->170 built ned": {
+   "sooner": 0,
+   "later": 0,
+   "same": 0
+  },
+  "10->170 built ned_damped": {
+   "sooner": 5,
+   "later": 7,
+   "same": 0
+  },
+  "10->170 spore t24k": {
+   "sooner": 11,
+   "later": 0,
+   "same": 1
+  },
+  "10->170 spore ned": {
+   "sooner": 0,
+   "later": 0,
+   "same": 0
+  },
+  "10->170 spore ned_damped": {
+   "sooner": 3,
+   "later": 9,
+   "same": 0
+  },
+  "25->170 built t24k": {
+   "sooner": 7,
+   "later": 5,
+   "same": 0
+  },
+  "25->170 built ned": {
+   "sooner": 5,
+   "later": 5,
+   "same": 0
+  },
+  "25->170 built ned_damped": {
+   "sooner": 4,
+   "later": 8,
+   "same": 0
+  },
+  "25->170 spore t24k": {
+   "sooner": 5,
+   "later": 6,
+   "same": 1
+  },
+  "25->170 spore ned": {
+   "sooner": 1,
+   "later": 5,
+   "same": 0
+  },
+  "25->170 spore ned_damped": {
+   "sooner": 1,
+   "later": 11,
+   "same": 0
+  },
+  "170->frosted built t24k": {
+   "sooner": 0,
+   "later": 3,
+   "same": 9
+  },
+  "170->frosted built ned": {
+   "sooner": 0,
+   "later": 11,
+   "same": 1
+  },
+  "170->frosted built ned_damped": {
+   "sooner": 2,
+   "later": 10,
+   "same": 0
+  },
+  "170->frosted spore t24k": {
+   "sooner": 1,
+   "later": 2,
+   "same": 9
+  },
+  "170->frosted spore ned": {
+   "sooner": 1,
+   "later": 10,
+   "same": 1
+  },
+  "170->frosted spore ned_damped": {
+   "sooner": 4,
+   "later": 6,
+   "same": 2
+  }
+ }
+}
