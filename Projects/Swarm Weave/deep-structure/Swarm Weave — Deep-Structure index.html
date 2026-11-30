@@ -1,0 +1,139 @@
+<!doctype html><html data-theme="paper"><head><meta charset="utf-8">
+<meta name="piece:size" content="auto">
+<title>Swarm Weave — the Deep-Structure index, first cut</title>
+<style>
+:root{--paper:#f0eee5;--ink:#1a1916;--fill:#dcd9ca;--red:#c8261a;--blue:#2a5c8a;--amber:#b7791f}
+body{background:var(--paper);color:var(--ink);font:14px/1.5 ui-monospace,Menlo,monospace;margin:0;padding:32px;max-width:980px}
+h1{font-size:20px;margin:0 0 4px} .sub{margin:0 0 24px;max-width:72ch}
+svg{display:block;margin:8px 0 24px}
+.fam{border-top:1px solid var(--ink);padding:12px 0 14px;position:relative}
+.beam{height:3px;width:var(--w);background:var(--red);margin-bottom:8px}
+h2{font-size:15px;margin:0} small{font-weight:normal;color:var(--blue)} small.new{color:var(--red)}
+.gloss{margin:2px 0 6px} .ents{margin:0;color:#444} .meta{margin:4px 0;font-size:12px;color:var(--amber)}
+blockquote{margin:6px 0 0 0;padding-left:12px;border-left:1px solid var(--fill);font-size:12px} cite{color:#555}
+.legend{font-size:12px;border:1px solid var(--ink);padding:10px 12px;margin:18px 0}
+</style></head><body>
+<h1>The Deep-Structure index — first cut</h1>
+<p class="sub">Every pattern tag the September Weave’s workers left (64 finds), read by Swarm Weave into 14 families. A family is one shape the palace keeps finding in different materials. Each holds pages of different kinds, so a room built from one family is cross-domain by construction. None of the 64 tags used July’s eight pattern names; the workers named their own.</p>
+<svg viewBox="0 0 900 150" width="100%" aria-label="one light into a prism, fourteen beams out">
+<line x1="0" y1="75" x2="300" y2="75" stroke="#1a1916" stroke-width="2"/>
+<polygon points="300,20 380,130 220,130" fill="none" stroke="#1a1916" stroke-width="1.5" transform="translate(40,0)"/>
+<line x1="372" y1="75" x2="880" y2="8" stroke="#2a5c8a" stroke-width="2.35"/><line x1="372" y1="75" x2="880" y2="18" stroke="#c8261a" stroke-width="3.05"/><line x1="372" y1="75" x2="880" y2="28" stroke="#c8261a" stroke-width="3.4"/><line x1="372" y1="75" x2="880" y2="38" stroke="#c8261a" stroke-width="2.6999999999999997"/><line x1="372" y1="75" x2="880" y2="48" stroke="#2a5c8a" stroke-width="2.35"/><line x1="372" y1="75" x2="880" y2="58" stroke="#2a5c8a" stroke-width="2.35"/><line x1="372" y1="75" x2="880" y2="68" stroke="#2a5c8a" stroke-width="2.35"/><line x1="372" y1="75" x2="880" y2="78" stroke="#2a5c8a" stroke-width="2.0"/><line x1="372" y1="75" x2="880" y2="88" stroke="#c8261a" stroke-width="1.65"/><line x1="372" y1="75" x2="880" y2="98" stroke="#c8261a" stroke-width="2.0"/><line x1="372" y1="75" x2="880" y2="108" stroke="#2a5c8a" stroke-width="2.0"/><line x1="372" y1="75" x2="880" y2="118" stroke="#2a5c8a" stroke-width="0.95"/><line x1="372" y1="75" x2="880" y2="128" stroke="#c8261a" stroke-width="1.2999999999999998"/><line x1="372" y1="75" x2="880" y2="138" stroke="#c8261a" stroke-width="0.95"/>
+<text x="0" y="66" font-family="monospace" font-size="11">one page, read whole</text>
+<text x="900" y="146" text-anchor="end" font-family="monospace" font-size="11">red = new since July · blue = continues a July pattern · width = finds</text>
+</svg>
+
+<section class="fam">
+  <div class="beam" style="--w:67%"></div>
+  <h2>scope-what-is-yours <small>continues July’s <i>scope-what-is-yours</i></small></h2>
+  <p class="gloss">Sort what is under your authority from what is not, and act only on the first.</p>
+  <p class="ents">Epictetus · Worktree Practice · ComfyUI · Stoicism · RunPod GPU Backend</p>
+  <p class="meta">5 finds · 5 kinds of page (concept, hub, person, practice, specialist) · <b>1</b> unlinked pairs to test</p>
+  <blockquote>Sovereignty is scoped, not total — the discipline is knowing precisely where the boundary of your authority sits, and converging on the shared/uncontrolled outside only by deliberate choice, never by default. <cite>— Epictetus ↔ Worktree Practice, spark 5</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:89%"></div>
+  <h2>relations-are-primary <small class="new">new since July</small></h2>
+  <p class="gloss">The parts mean nothing alone; the behaviour lives in the coupling.</p>
+  <p class="ents">Neural Granular Synthesis · Songlines · Martin Buber · Buckminster Fuller · Simondon · Portamento and Physical Pitch Modeling · Striatum</p>
+  <p class="meta">7 finds · 3 kinds of page (concept, person, project) · <b>11</b> unlinked pairs to test</p>
+  <blockquote>The palace&#x27;s own &#x27;relations are primary&#x27; claim (Spinoza, the 2014 semantic-web paper) recurring independently in DSP architecture and Aboriginal cosmology. <cite>— Neural Granular Synthesis ↔ Songlines, spark 4</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:100%"></div>
+  <h2>doing-not-representing <small class="new">new since July</small></h2>
+  <p class="gloss">The process is the thing; there is no represented middle step between knowing and doing.</p>
+  <p class="ents">Merleau-Ponty · Portamento and Physical Pitch Modeling · James Turrell · Neural Granular Synthesis · Douglas Hofstadter · Manim CE · 1D Wavetable Scanning</p>
+  <p class="meta">8 finds · 4 kinds of page (concept, person, project, specialist) · <b>10</b> unlinked pairs to test</p>
+  <blockquote>Continuous embodied process as ontologically prior to discrete state — arrived at independently from acoustics/physical modeling and from phenomenology. <cite>— Merleau-Ponty ↔ Portamento and Physical Pitch Modeling, spark 4</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:78%"></div>
+  <h2>one-thing-many-true-readings <small class="new">new since July</small></h2>
+  <p class="gloss">One identity holds through many states, containers or descriptions, and context picks the reading.</p>
+  <p class="ents">Douglas Hofstadter · Exponential Decay Curvature · Identity Molting · Manim CE · The Multilinear Self · Worktree Practice · Three.js · ComfyUI</p>
+  <p class="meta">6 finds · 4 kinds of page (concept, person, practice, specialist) · <b>16</b> unlinked pairs to test</p>
+  <blockquote>levels-of-description-flip-identity <cite>— Douglas Hofstadter ↔ Exponential Decay Curvature, spark 5</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:67%"></div>
+  <h2>plausible-is-not-sound <small>continues July’s <i>show-vs-hide-the-seam</i></small></h2>
+  <p class="gloss">A convincing surface is not proof of the structure under it; check the load-bearing fact first.</p>
+  <p class="ents">Audition Gate · VCV Patch Generator · Quality Manifesto · Three.js · Buckminster Fuller · Image-to-3D Smith</p>
+  <p class="meta">5 finds · 4 kinds of page (hub, person, practice, specialist) · <b>7</b> unlinked pairs to test</p>
+  <blockquote>proof of structure is not proof of the felt result <cite>— Audition Gate ↔ VCV Patch Generator, spark 5</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:67%"></div>
+  <h2>structural-identity-is-the-finding <small>continues July’s <i>the-boundary-is-the-finding</i></small></h2>
+  <p class="gloss">A cross-domain claim is real only when the structure maps, not the surface.</p>
+  <p class="ents">Exponential Decay Curvature · Douglas Hofstadter · Portamento and Physical Pitch Modeling · Striatum · Three.js · Leverage Points Framework · Rank-N Lattice Analysis</p>
+  <p class="meta">5 finds · 4 kinds of page (concept, person, project, specialist) · <b>10</b> unlinked pairs to test</p>
+  <blockquote>isomorphism as the test of a real cross-domain claim <cite>— Exponential Decay Curvature ↔ Douglas Hofstadter, spark 5</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:67%"></div>
+  <h2>the-assembly-is-the-act <small>continues July’s <i>decouple-maker-from-critic</i></small></h2>
+  <p class="gloss">Generation is cheap and abundant; the creative act is the sorting, layering and remix after it.</p>
+  <p class="ents">Animate the Background · Dub Lineage · Julia Cameron</p>
+  <p class="meta">5 finds · 3 kinds of page (concept, person, practice) · <b>1</b> unlinked pairs to test</p>
+  <blockquote>A production philosophy — hold the substrate, transform the field around it — recurring across analog studio craft and generative-video compositing. <cite>— Animate the Background ↔ Dub Lineage, spark 4</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:56%"></div>
+  <h2>constraint-enables <small>continues July’s <i>constraint-enables</i></small></h2>
+  <p class="gloss">A closed vocabulary, a refusal or a test for what earns a place is what makes the work reliable and expressive.</p>
+  <p class="ents">Observable Plot · Source Library · Christopher Alexander · Registry Pattern · VCV Patch Generator · Yasujirō Ozu</p>
+  <p class="meta">4 finds · 4 kinds of page (concept, hub, person, specialist) · <b>8</b> unlinked pairs to test</p>
+  <blockquote>The pedagogical principle behind Source Library (depth over collecting names, a test for what earns a place) is the same principle The Shop runs on for tool citizens, arrived at independently in two very different registers. <cite>— Observable Plot ↔ Source Library, spark 4</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:45%"></div>
+  <h2>legible-and-hand-built <small class="new">new since July</small></h2>
+  <p class="gloss">Hand-built legibility is a value, bought at the cost of scale.</p>
+  <p class="ents">Douglas Hofstadter · ComfyUI · Manim CE</p>
+  <p class="meta">3 finds · 2 kinds of page (person, specialist) · <b>1</b> unlinked pairs to test</p>
+  <blockquote>legibility traded against scale/ceiling <cite>— Douglas Hofstadter ↔ ComfyUI, spark 4</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:56%"></div>
+  <h2>form-produces-the-interior <small class="new">new since July</small></h2>
+  <p class="gloss">Repeated form makes the character; the same repetition that builds reliability builds blind spots.</p>
+  <p class="ents">Songlines · The Palace Hardens Around Values · Confucianism · Search Before You Build</p>
+  <p class="meta">4 finds · 2 kinds of page (concept, practice) · <b>0</b> unlinked pairs to test</p>
+  <blockquote>repetition-as-groove: the same accumulation of use that produces reliable structure also produces blind spots — this is the palace&#x27;s own version of a well-known tension in any practice that rewards habit. <cite>— Songlines ↔ The Palace Hardens Around Values, spark 5</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:56%"></div>
+  <h2>the-gap-between-source-and-rendering <small>continues July’s <i>fill-vs-honor-the-gap</i></small></h2>
+  <p class="gloss">Meaning is lost or bitten in the gap between a source and what is made of it; naming can kill it.</p>
+  <p class="ents">Annie Dillard · Frame Designer · Martin Buber · The Scroll · RNBO codebox~ smith</p>
+  <p class="meta">4 finds · 4 kinds of page (maker, person, practice, specialist) · <b>5</b> unlinked pairs to test</p>
+  <blockquote>craft that beautifies suffering without asking whether beauty is attention or evasion <cite>— Annie Dillard ↔ Frame Designer, spark 5</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:23%"></div>
+  <h2>research-until-it-surprises <small>continues July’s <i>receptivity-is-authored</i></small></h2>
+  <p class="gloss">Study a voice until it says something you did not put there.</p>
+  <p class="ents">Dialectic · Making a Palace Citizen</p>
+  <p class="meta">1 find · 2 kinds of page (hub, practice) · <b>0</b> unlinked pairs to test</p>
+  <blockquote>Both are the same act (research a voice until it surprises you) pointed at two different palace destinations — a temporary embodiment vs. a permanent one. <cite>— Dialectic ↔ Making a Palace Citizen, spark 3</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:34%"></div>
+  <h2>compress-then-dilate <small class="new">new since July</small></h2>
+  <p class="gloss">Compression and dilation as a production rhythm.</p>
+  <p class="ents">Comic and Cinema — Two Ways of Seeing · Lettering</p>
+  <p class="meta">2 finds · 2 kinds of page (concept, specialist) · <b>0</b> unlinked pairs to test</p>
+  <blockquote>Compression and dilation as a reusable production rhythm, not just a taxonomy of viewing modes. <cite>— Comic and Cinema ↔ Lettering, spark 4</cite></blockquote>
+</section>
+<section class="fam">
+  <div class="beam" style="--w:23%"></div>
+  <h2>altitude-resizes <small class="new">new since July</small></h2>
+  <p class="gloss">Changing altitude reveals scale, in opposite directions.</p>
+  <p class="ents">Stoicism · Zoom Out to the Structure</p>
+  <p class="meta">1 find · 2 kinds of page (hub, practice) · <b>0</b> unlinked pairs to test</p>
+  <blockquote>altitude change reveals scale, but in opposite directions <cite>— Stoicism ↔ Zoom Out to the Structure, spark 4</cite></blockquote>
+</section>
+<div class="legend">70 unlinked pairs sit inside these families across graph communities. They are <b>candidates, not finds</b>: two pages that each rhymed with a third in the same shape. A Deep-Structure room would get one family and its pairs and test them with the bridge’s fidelity check (swap in another partner; if the reading holds, it was never this pair). Map: _ops/maps/palace-map-full-2026-11-29.json.</div>
+</body></html>

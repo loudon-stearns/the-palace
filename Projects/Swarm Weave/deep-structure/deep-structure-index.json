@@ -1,0 +1,739 @@
+{
+ "map": "_ops/maps/palace-map-full-2026-11-29.json",
+ "tags": 64,
+ "tags_using_a_july_name": 0,
+ "unassigned_rows": [],
+ "families": [
+  {
+   "id": "scope-what-is-yours",
+   "seed": "scope-what-is-yours",
+   "gloss": "Sort what is under your authority from what is not, and act only on the first.",
+   "finds": 5,
+   "entries": [
+    "Epictetus",
+    "Worktree Practice",
+    "ComfyUI",
+    "Stoicism",
+    "RunPod GPU Backend"
+   ],
+   "communities": [
+    "C1",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "hub",
+    "person",
+    "practice",
+    "specialist"
+   ],
+   "entry_community": {
+    "Epictetus": "C3",
+    "Worktree Practice": "C1",
+    "ComfyUI": "C1",
+    "Stoicism": "C1",
+    "RunPod GPU Backend": "C1"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Epictetus",
+     "RunPod GPU Backend"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "relations-are-primary",
+   "seed": null,
+   "gloss": "The parts mean nothing alone; the behaviour lives in the coupling.",
+   "finds": 7,
+   "entries": [
+    "Neural Granular Synthesis",
+    "Songlines",
+    "Martin Buber",
+    "Buckminster Fuller",
+    "Simondon",
+    "Portamento and Physical Pitch Modeling",
+    "Striatum"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "person",
+    "project"
+   ],
+   "entry_community": {
+    "Neural Granular Synthesis": "C2",
+    "Songlines": "C1",
+    "Martin Buber": "C3",
+    "Buckminster Fuller": "C3",
+    "Simondon": "C1",
+    "Portamento and Physical Pitch Modeling": "C2",
+    "Striatum": "C1"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Buckminster Fuller",
+     "Neural Granular Synthesis"
+    ],
+    [
+     "Buckminster Fuller",
+     "Songlines"
+    ],
+    [
+     "Buckminster Fuller",
+     "Striatum"
+    ],
+    [
+     "Martin Buber",
+     "Portamento and Physical Pitch Modeling"
+    ],
+    [
+     "Martin Buber",
+     "Simondon"
+    ],
+    [
+     "Martin Buber",
+     "Songlines"
+    ],
+    [
+     "Martin Buber",
+     "Striatum"
+    ],
+    [
+     "Neural Granular Synthesis",
+     "Simondon"
+    ],
+    [
+     "Neural Granular Synthesis",
+     "Striatum"
+    ],
+    [
+     "Portamento and Physical Pitch Modeling",
+     "Simondon"
+    ],
+    [
+     "Portamento and Physical Pitch Modeling",
+     "Songlines"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "doing-not-representing",
+   "seed": null,
+   "gloss": "The process is the thing; there is no represented middle step between knowing and doing.",
+   "finds": 8,
+   "entries": [
+    "Merleau-Ponty",
+    "Portamento and Physical Pitch Modeling",
+    "James Turrell",
+    "Neural Granular Synthesis",
+    "Douglas Hofstadter",
+    "Manim CE",
+    "1D Wavetable Scanning"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "person",
+    "project",
+    "specialist"
+   ],
+   "entry_community": {
+    "Merleau-Ponty": "C1",
+    "Portamento and Physical Pitch Modeling": "C2",
+    "James Turrell": "C3",
+    "Neural Granular Synthesis": "C2",
+    "Douglas Hofstadter": "C3",
+    "Manim CE": "C2",
+    "1D Wavetable Scanning": "C2"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "1D Wavetable Scanning",
+     "Douglas Hofstadter"
+    ],
+    [
+     "1D Wavetable Scanning",
+     "James Turrell"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Merleau-Ponty"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Neural Granular Synthesis"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Portamento and Physical Pitch Modeling"
+    ],
+    [
+     "James Turrell",
+     "Manim CE"
+    ],
+    [
+     "James Turrell",
+     "Merleau-Ponty"
+    ],
+    [
+     "James Turrell",
+     "Portamento and Physical Pitch Modeling"
+    ],
+    [
+     "Manim CE",
+     "Merleau-Ponty"
+    ],
+    [
+     "Merleau-Ponty",
+     "Neural Granular Synthesis"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "one-thing-many-true-readings",
+   "seed": null,
+   "gloss": "One identity holds through many states, containers or descriptions, and context picks the reading.",
+   "finds": 6,
+   "entries": [
+    "Douglas Hofstadter",
+    "Exponential Decay Curvature",
+    "Identity Molting",
+    "Manim CE",
+    "The Multilinear Self",
+    "Worktree Practice",
+    "Three.js",
+    "ComfyUI"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "person",
+    "practice",
+    "specialist"
+   ],
+   "entry_community": {
+    "Douglas Hofstadter": "C3",
+    "Exponential Decay Curvature": "C2",
+    "Identity Molting": "C1",
+    "Manim CE": "C2",
+    "The Multilinear Self": "C2",
+    "Worktree Practice": "C1",
+    "Three.js": "C2",
+    "ComfyUI": "C1"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "ComfyUI",
+     "Douglas Hofstadter"
+    ],
+    [
+     "ComfyUI",
+     "Exponential Decay Curvature"
+    ],
+    [
+     "ComfyUI",
+     "Manim CE"
+    ],
+    [
+     "ComfyUI",
+     "The Multilinear Self"
+    ],
+    [
+     "ComfyUI",
+     "Three.js"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Identity Molting"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Manim CE"
+    ],
+    [
+     "Douglas Hofstadter",
+     "The Multilinear Self"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Three.js"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Worktree Practice"
+    ],
+    [
+     "Exponential Decay Curvature",
+     "Identity Molting"
+    ],
+    [
+     "Exponential Decay Curvature",
+     "Worktree Practice"
+    ],
+    [
+     "Identity Molting",
+     "The Multilinear Self"
+    ],
+    [
+     "Identity Molting",
+     "Three.js"
+    ],
+    [
+     "Manim CE",
+     "Worktree Practice"
+    ],
+    [
+     "Three.js",
+     "Worktree Practice"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "plausible-is-not-sound",
+   "seed": "show-vs-hide-the-seam",
+   "gloss": "A convincing surface is not proof of the structure under it; check the load-bearing fact first.",
+   "finds": 5,
+   "entries": [
+    "Audition Gate",
+    "VCV Patch Generator",
+    "Quality Manifesto",
+    "Three.js",
+    "Buckminster Fuller",
+    "Image-to-3D Smith"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "hub",
+    "person",
+    "practice",
+    "specialist"
+   ],
+   "entry_community": {
+    "Audition Gate": "C2",
+    "VCV Patch Generator": "C2",
+    "Quality Manifesto": "C3",
+    "Three.js": "C2",
+    "Buckminster Fuller": "C3",
+    "Image-to-3D Smith": "C1"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Audition Gate",
+     "Buckminster Fuller"
+    ],
+    [
+     "Audition Gate",
+     "Image-to-3D Smith"
+    ],
+    [
+     "Buckminster Fuller",
+     "Three.js"
+    ],
+    [
+     "Buckminster Fuller",
+     "VCV Patch Generator"
+    ],
+    [
+     "Image-to-3D Smith",
+     "Quality Manifesto"
+    ],
+    [
+     "Image-to-3D Smith",
+     "VCV Patch Generator"
+    ],
+    [
+     "Quality Manifesto",
+     "VCV Patch Generator"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "structural-identity-is-the-finding",
+   "seed": "the-boundary-is-the-finding",
+   "gloss": "A cross-domain claim is real only when the structure maps, not the surface.",
+   "finds": 5,
+   "entries": [
+    "Exponential Decay Curvature",
+    "Douglas Hofstadter",
+    "Portamento and Physical Pitch Modeling",
+    "Striatum",
+    "Three.js",
+    "Leverage Points Framework",
+    "Rank-N Lattice Analysis"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "person",
+    "project",
+    "specialist"
+   ],
+   "entry_community": {
+    "Exponential Decay Curvature": "C2",
+    "Douglas Hofstadter": "C3",
+    "Portamento and Physical Pitch Modeling": "C2",
+    "Striatum": "C1",
+    "Three.js": "C2",
+    "Leverage Points Framework": "C3",
+    "Rank-N Lattice Analysis": "C2"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Douglas Hofstadter",
+     "Portamento and Physical Pitch Modeling"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Rank-N Lattice Analysis"
+    ],
+    [
+     "Douglas Hofstadter",
+     "Striatum"
+    ],
+    [
+     "Exponential Decay Curvature",
+     "Leverage Points Framework"
+    ],
+    [
+     "Exponential Decay Curvature",
+     "Striatum"
+    ],
+    [
+     "Leverage Points Framework",
+     "Portamento and Physical Pitch Modeling"
+    ],
+    [
+     "Leverage Points Framework",
+     "Striatum"
+    ],
+    [
+     "Leverage Points Framework",
+     "Three.js"
+    ],
+    [
+     "Rank-N Lattice Analysis",
+     "Striatum"
+    ],
+    [
+     "Striatum",
+     "Three.js"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "the-assembly-is-the-act",
+   "seed": "decouple-maker-from-critic",
+   "gloss": "Generation is cheap and abundant; the creative act is the sorting, layering and remix after it.",
+   "finds": 5,
+   "entries": [
+    "Animate the Background",
+    "Dub Lineage",
+    "Julia Cameron"
+   ],
+   "communities": [
+    "C1",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "person",
+    "practice"
+   ],
+   "entry_community": {
+    "Animate the Background": "C1",
+    "Dub Lineage": "C1",
+    "Julia Cameron": "C3"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Dub Lineage",
+     "Julia Cameron"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "constraint-enables",
+   "seed": "constraint-enables",
+   "gloss": "A closed vocabulary, a refusal or a test for what earns a place is what makes the work reliable and expressive.",
+   "finds": 4,
+   "entries": [
+    "Observable Plot",
+    "Source Library",
+    "Christopher Alexander",
+    "Registry Pattern",
+    "VCV Patch Generator",
+    "Yasujirō Ozu"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "concept",
+    "hub",
+    "person",
+    "specialist"
+   ],
+   "entry_community": {
+    "Observable Plot": "C1",
+    "Source Library": "C3",
+    "Christopher Alexander": "C3",
+    "Registry Pattern": "C2",
+    "VCV Patch Generator": "C2",
+    "Yasujirō Ozu": "C3"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Christopher Alexander",
+     "Observable Plot"
+    ],
+    [
+     "Christopher Alexander",
+     "VCV Patch Generator"
+    ],
+    [
+     "Observable Plot",
+     "Registry Pattern"
+    ],
+    [
+     "Observable Plot",
+     "VCV Patch Generator"
+    ],
+    [
+     "Observable Plot",
+     "Yasujirō Ozu"
+    ],
+    [
+     "Registry Pattern",
+     "Source Library"
+    ],
+    [
+     "Registry Pattern",
+     "Yasujirō Ozu"
+    ],
+    [
+     "Source Library",
+     "VCV Patch Generator"
+    ]
+   ],
+   "not_on_map": [
+    "zhuangzi-epictetus-confucius-on-the-self"
+   ]
+  },
+  {
+   "id": "legible-and-hand-built",
+   "seed": null,
+   "gloss": "Hand-built legibility is a value, bought at the cost of scale.",
+   "finds": 3,
+   "entries": [
+    "Douglas Hofstadter",
+    "ComfyUI",
+    "Manim CE"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "person",
+    "specialist"
+   ],
+   "entry_community": {
+    "Douglas Hofstadter": "C3",
+    "ComfyUI": "C1",
+    "Manim CE": "C2"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "ComfyUI",
+     "Manim CE"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "form-produces-the-interior",
+   "seed": null,
+   "gloss": "Repeated form makes the character; the same repetition that builds reliability builds blind spots.",
+   "finds": 4,
+   "entries": [
+    "Songlines",
+    "The Palace Hardens Around Values",
+    "Confucianism",
+    "Search Before You Build"
+   ],
+   "communities": [
+    "C1"
+   ],
+   "types": [
+    "concept",
+    "practice"
+   ],
+   "entry_community": {
+    "Songlines": "C1",
+    "The Palace Hardens Around Values": "C1",
+    "Confucianism": "C1",
+    "Search Before You Build": "C1"
+   },
+   "unsung_cross_community_pairs": [],
+   "not_on_map": [
+    "ELDER's tool-access ladder",
+    "none — cross-neighborhood pattern, not tool-mediated"
+   ]
+  },
+  {
+   "id": "the-gap-between-source-and-rendering",
+   "seed": "fill-vs-honor-the-gap",
+   "gloss": "Meaning is lost or bitten in the gap between a source and what is made of it; naming can kill it.",
+   "finds": 4,
+   "entries": [
+    "Annie Dillard",
+    "Frame Designer",
+    "Martin Buber",
+    "The Scroll",
+    "RNBO codebox~ smith"
+   ],
+   "communities": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "types": [
+    "maker",
+    "person",
+    "practice",
+    "specialist"
+   ],
+   "entry_community": {
+    "Annie Dillard": "C3",
+    "Frame Designer": "C1",
+    "Martin Buber": "C3",
+    "The Scroll": "C1",
+    "RNBO codebox~ smith": "C2"
+   },
+   "unsung_cross_community_pairs": [
+    [
+     "Annie Dillard",
+     "RNBO codebox~ smith"
+    ],
+    [
+     "Annie Dillard",
+     "The Scroll"
+    ],
+    [
+     "Frame Designer",
+     "Martin Buber"
+    ],
+    [
+     "Frame Designer",
+     "RNBO codebox~ smith"
+    ],
+    [
+     "RNBO codebox~ smith",
+     "The Scroll"
+    ]
+   ],
+   "not_on_map": []
+  },
+  {
+   "id": "research-until-it-surprises",
+   "seed": "receptivity-is-authored",
+   "gloss": "Study a voice until it says something you did not put there.",
+   "finds": 1,
+   "entries": [
+    "Dialectic",
+    "Making a Palace Citizen"
+   ],
+   "communities": [
+    "C1",
+    "C3"
+   ],
+   "types": [
+    "hub",
+    "practice"
+   ],
+   "entry_community": {
+    "Dialectic": "C1",
+    "Making a Palace Citizen": "C3"
+   },
+   "unsung_cross_community_pairs": [],
+   "not_on_map": []
+  },
+  {
+   "id": "compress-then-dilate",
+   "seed": null,
+   "gloss": "Compression and dilation as a production rhythm.",
+   "finds": 2,
+   "entries": [
+    "Comic and Cinema — Two Ways of Seeing",
+    "Lettering"
+   ],
+   "communities": [
+    "C1"
+   ],
+   "types": [
+    "concept",
+    "specialist"
+   ],
+   "entry_community": {
+    "Comic and Cinema — Two Ways of Seeing": "C1",
+    "Lettering": "C1"
+   },
+   "unsung_cross_community_pairs": [],
+   "not_on_map": []
+  },
+  {
+   "id": "altitude-resizes",
+   "seed": null,
+   "gloss": "Changing altitude reveals scale, in opposite directions.",
+   "finds": 1,
+   "entries": [
+    "Stoicism",
+    "Zoom Out to the Structure"
+   ],
+   "communities": [
+    "C1"
+   ],
+   "types": [
+    "hub",
+    "practice"
+   ],
+   "entry_community": {
+    "Stoicism": "C1",
+    "Zoom Out to the Structure": "C1"
+   },
+   "unsung_cross_community_pairs": [],
+   "not_on_map": []
+  }
+ ]
+}

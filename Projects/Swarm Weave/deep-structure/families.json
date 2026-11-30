@@ -1,0 +1,20 @@
+{
+ "_about": "Swarm Weave's hand reading of the 64 deep_pattern tags the 2026-09-24 Weave left (harvest.json, by row number). Each family is one recurring shape. 'seed' names the July oblique run's pattern it continues, or null when the family is new. Rows in 'not_a_pattern' are notes a worker filed in the field by mistake.",
+ "families": [
+  {"id": "scope-what-is-yours", "seed": "scope-what-is-yours", "gloss": "Sort what is under your authority from what is not, and act only on the first.", "rows": [0, 18, 35, 41, 55]},
+  {"id": "relations-are-primary", "seed": null, "gloss": "The parts mean nothing alone; the behaviour lives in the coupling.", "rows": [13, 23, 24, 33, 34, 44, 50]},
+  {"id": "doing-not-representing", "seed": null, "gloss": "The process is the thing; there is no represented middle step between knowing and doing.", "rows": [10, 28, 30, 31, 40, 51, 52, 53]},
+  {"id": "one-thing-many-true-readings", "seed": null, "gloss": "One identity holds through many states, containers or descriptions, and context picks the reading.", "rows": [3, 21, 27, 29, 32, 49]},
+  {"id": "plausible-is-not-sound", "seed": "show-vs-hide-the-seam", "gloss": "A convincing surface is not proof of the structure under it; check the load-bearing fact first.", "rows": [4, 37, 38, 60, 61]},
+  {"id": "structural-identity-is-the-finding", "seed": "the-boundary-is-the-finding", "gloss": "A cross-domain claim is real only when the structure maps, not the surface.", "rows": [2, 17, 36, 39, 45]},
+  {"id": "the-assembly-is-the-act", "seed": "decouple-maker-from-critic", "gloss": "Generation is cheap and abundant; the creative act is the sorting, layering and remix after it.", "rows": [7, 22, 48, 56, 57]},
+  {"id": "constraint-enables", "seed": "constraint-enables", "gloss": "A closed vocabulary, a refusal or a test for what earns a place is what makes the work reliable and expressive.", "rows": [14, 15, 16, 20]},
+  {"id": "legible-and-hand-built", "seed": null, "gloss": "Hand-built legibility is a value, bought at the cost of scale.", "rows": [25, 26, 54]},
+  {"id": "form-produces-the-interior", "seed": null, "gloss": "Repeated form makes the character; the same repetition that builds reliability builds blind spots.", "rows": [5, 11, 12, 47]},
+  {"id": "the-gap-between-source-and-rendering", "seed": "fill-vs-honor-the-gap", "gloss": "Meaning is lost or bitten in the gap between a source and what is made of it; naming can kill it.", "rows": [1, 6, 46, 58]},
+  {"id": "research-until-it-surprises", "seed": "receptivity-is-authored", "gloss": "Study a voice until it says something you did not put there.", "rows": [42]},
+  {"id": "compress-then-dilate", "seed": null, "gloss": "Compression and dilation as a production rhythm.", "rows": [8, 9]},
+  {"id": "altitude-resizes", "seed": null, "gloss": "Changing altitude reveals scale, in opposite directions.", "rows": [19]}
+ ],
+ "not_a_pattern": [43, 59, 62, 63]
+}

@@ -1,0 +1,866 @@
+[
+ {
+  "pattern": "Sovereignty is scoped, not total — the discipline is knowing precisely where the boundary of your authority sits, and converging on the shared/uncontrolled outside only by deliberate choice, never by default.",
+  "entries": [
+   "Epictetus",
+   "Worktree Practice"
+  ],
+  "spark": 5,
+  "lens": "bridge",
+  "structure": "Both entries locate agency in exactly one small, fully-controlled domain (own HEAD / own will), and both name the rest of the system — the shared trunk / external circumstance — as something you meet deliberately rather than command; the tool entry uses the philosopher's own coined word.",
+  "seen_in": [
+   "ab/raw/elder__B5.json"
+  ]
+ },
+ {
+  "pattern": "craft that beautifies suffering without asking whether beauty is attention or evasion",
+  "entries": [
+   "Annie Dillard",
+   "Frame Designer"
+  ],
+  "spark": 5,
+  "lens": "community",
+  "structure": "Frame Designer's field notes stage a dying woman into ink-beautiful composition with no self-question; Dillard's unresolved blindspot is precisely whether that beautification is looking or a way of not looking.",
+  "seen_in": [
+   "workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "isomorphism as the test of a real cross-domain claim",
+  "entries": [
+   "Exponential Decay Curvature.md",
+   "People/Douglas Hofstadter.md"
+  ],
+  "spark": 5,
+  "lens": "community",
+  "structure": "The entry's whole reason for existing is a structural isomorphism (envelope = oscillator waveform, same equation different rate) rather than a resemblance — exactly Hofstadter's test for what makes an analogy real rather than decorative.",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "levels-of-description-flip-identity",
+  "entries": [
+   "Douglas Hofstadter",
+   "Exponential Decay Curvature"
+  ],
+  "spark": 5,
+  "lens": "bridge",
+  "structure": "Both are the same claim: two apparently distinct phenomena are one structure read at different rates/scales, and asking which is 'really' true is the wrong question — Exponential Decay Curvature is a worked DSP proof of Hofstadter's levels-of-description thesis.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "proof of structure is not proof of the felt result",
+  "entries": [
+   "Audition Gate",
+   "VCV Patch Generator"
+  ],
+  "spark": 5,
+  "lens": "community",
+  "structure": "Both name the same seam: a system that can verify its own structure exhaustively (registry parse / code review) but cannot verify whether the result is right without a human perceiving it directly.",
+  "seen_in": [
+   "synthesis-data.json",
+   "workers/community/C4.2.json"
+  ]
+ },
+ {
+  "pattern": "repetition-as-groove: the same accumulation of use that produces reliable structure also produces blind spots — this is the palace's own version of a well-known tension in any practice that rewards habit.",
+  "entries": [
+   "Songlines",
+   "The Palace Hardens Around Values"
+  ],
+  "spark": 5,
+  "lens": "community",
+  "structure": "Both true, generative friction: Songlines asks whether the palace's own well-worn paths make adjacent country invisible; The Palace Hardens Around Values insists hardening (well-worn-ness) is the goal, not the cost. Same phenomenon (paths deepening with use), opposite verdict on whether that's healthy.",
+  "seen_in": [
+   "ab/raw/elder__C2.2.json"
+  ]
+ },
+ {
+  "pattern": "A philosophy of dialogue's central warning — that naming a relation kills it — independently re-derived as an engineering decision about why a static project-status file lied.",
+  "entries": [
+   "People/Martin Buber.md",
+   "The Scroll.md"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Both refuse to let a living, ongoing relation or process calcify into a fixed, dead description — the truth is preserved only through continual re-encounter or regeneration, never by capturing it once and treating the capture as current.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "A production philosophy — hold the substrate, transform the field around it — recurring across analog studio craft and generative-video compositing.",
+  "entries": [
+   "Animate the Background",
+   "Dub Lineage"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both name a production discipline where a stable authored core is kept fixed while a technical medium transforms only the surrounding field — dub keeps the riddim and echoes the space; the compositing practice keeps the drawn hero and animates the sky/smoke around him.",
+  "seen_in": [
+   "ab/raw/schema__B1.json"
+  ]
+ },
+ {
+  "pattern": "Compression and dilation as a reusable production rhythm, not just a taxonomy of viewing modes.",
+  "entries": [
+   "Comic and Cinema — Two Ways of Seeing",
+   "Lettering"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Lettering's own production pipeline (abstract skeleton → dilated photoreal render → compressed back to ink) physically performs the compress/dilate cycle Comic and Cinema names as BLUELINE's seam, applied to a single word instead of a frame.",
+  "seen_in": [
+   "workers/bridge/B3.json"
+  ]
+ },
+ {
+  "pattern": "Compression and dilation as a reusable two-step (or three-step, compress-dilate-compress) production rhythm, not just a viewing-mode taxonomy.",
+  "entries": [
+   "Comic and Cinema — Two Ways of Seeing",
+   "Lettering"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Lettering's actual production pipeline (abstract skeleton → dilated photoreal material → compressed back to ink) is a working, physical instance of the compress/dilate/compress cycle Comic and Cinema names as the seam BLUELINE lives on — but performed on a single letterform instead of a whole frame.",
+  "seen_in": [
+   "synthesis-data.json",
+   "workers/bridge/B3.json"
+  ]
+ },
+ {
+  "pattern": "Continuous embodied process as ontologically prior to discrete state — arrived at independently from acoustics/physical modeling and from phenomenology.",
+  "entries": [
+   "Merleau-Ponty",
+   "Projects/Portamento and Physical Pitch Modeling"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "The project's central claim — pitch is not a value that gets interpolated toward, it IS the continuous physical settling — is the DSP/physics re-derivation of Merleau-Ponty's motor intentionality: the body/system doesn't represent-then-move, the moving IS the meaning.",
+  "seen_in": [
+   "ab/raw/schema__B1.json"
+  ]
+ },
+ {
+  "pattern": "Ritual/reflex as the mechanism of character formation — form precedes and produces interior state.",
+  "entries": [
+   "Confucianism",
+   "Search Before You Build"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Both hold that a discipline becomes real character only through unprompted, repeated performance — the check/rite is the thing that produces the interior habit, not knowledge of it.",
+  "seen_in": [
+   "synthesis-data.json",
+   "workers/bridge/B3.json"
+  ]
+ },
+ {
+  "pattern": "Ritual/reflex as the mechanism of character formation.",
+  "entries": [
+   "Confucianism",
+   "Search Before You Build"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Search Before You Build's forward vector names the exact goal Confucianism's Junzi paragraph names for ritual practice — a check performed until it needs no willpower. See bridge_findings for the full quote pair and fidelity test.",
+  "seen_in": [
+   "workers/bridge/B3.json"
+  ]
+ },
+ {
+  "pattern": "The palace's own 'relations are primary' claim (Spinoza, the 2014 semantic-web paper) recurring independently in DSP architecture and Aboriginal cosmology.",
+  "entries": [
+   "Projects/Neural Granular Synthesis.md",
+   "Songlines.md"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Neither entry locates meaning/timbre/place in any single constituent unit — both claim it is constituted relationally, only legible as an aggregate pattern or a traversal, never at a point.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "The pedagogical principle behind Source Library (depth over collecting names, a test for what earns a place) is the same principle The Shop runs on for tool citizens, arrived at independently in two very different registers.",
+  "entries": [
+   "Shop/Observable Plot.md",
+   "Source Library.md"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "A curated roster where every member has an explicit test for belonging and an explicit boundary — deferring outward by name when a job/influence belongs to a neighbor instead of trying to be everything.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "a named, combinable vocabulary as the precondition for reliable generation — open for a human building a town, closed for a model that cannot yet be trusted with openness",
+  "entries": [
+   "Christopher Alexander",
+   "Registry Pattern"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both are theories of a combinable vocabulary of named, reusable units governing legal output — Alexander's pattern language and the Registry Pattern's verified component list are the same shape of knowledge object. But they run opposite on openness: Alexander's language is deliberately open-ended, generative, endlessly recombinable; the Registry Pattern deliberately closes the vocabulary to prevent hallucination. Genuinely contestable whether this is closer to a mirror or a contradiction, so connects-to with a label rather than forcing a type.",
+  "seen_in": [
+   "workers/community/C4.1.json"
+  ]
+ },
+ {
+  "pattern": "a self (or a Specialist) is constituted by what it refuses, not just what it does",
+  "entries": [
+   "Observable Plot",
+   "zhuangzi-epictetus-confucius-on-the-self"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "The Shop Specialist charter's refuse-and-route clause re-derives Epictetus's self-defined-by-boundary move; the pattern recurs in p5.js and RNBO codebox~ smith in the same room, and breaks cleanly against Confucius's relational self.",
+  "seen_in": [
+   "workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "a third-node convergence — two domains that independently found the same explanatory frame",
+  "entries": [
+   "Projects/Portamento and Physical Pitch Modeling.md",
+   "Striatum.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both independently reach for Kuramoto Coupling to explain their own domain's coupled-timing behavior, never citing each other.",
+  "seen_in": [
+   "ab/raw/child__B1.json",
+   "workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "actuation authority vs. disturbance, sorted honestly",
+  "entries": [
+   "Shop/ComfyUI.md",
+   "Stoicism.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "ComfyUI's Self-Check explicitly declines authority over what it can't verify ('those are the Maker's call'), a live instance of the agent-ethic Stoicism's own body already generalizes but never points at.",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "altitude change reveals scale, but in opposite directions",
+  "entries": [
+   "Stoicism.md",
+   "Zoom Out to the Structure.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both are literally the same 'zoom out' move, run in opposite directions: Stoic altitude shrinks a local concern to dissolve false urgency, while Zoom Out to the Structure inflates a local fix into a structure worth building. A productive inversion, not a simple mirror — flagged for whoever owns the philosophy/practice neighborhood, since it wasn't this room's assigned pairing but surfaced while checking a newcomer.",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "constraint as the source of expressive variance, not its opposite",
+  "entries": [
+   "VCV Patch Generator",
+   "Yasujirō Ozu"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "A disciplined refusal to reach outside a fixed vocabulary (registry-only modules; no dissolves, no camera movement) becomes the generator of controlled variety rather than a limitation on it.",
+  "seen_in": [
+   "synthesis-data.json",
+   "workers/community/C4.2.json"
+  ]
+ },
+ {
+  "pattern": "continuity through regeneration, not through holding the old form",
+  "entries": [
+   "Identity Molting",
+   "Manim CE"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "The renderer gotcha's fix (regenerate fresh from persistent state each frame, never mutate the old object in place) is a literal enactment of 'the self is continuous, only the container changes; holding the old form past its time is the danger.'",
+  "seen_in": [
+   "ab/raw/schema__B5.json"
+  ]
+ },
+ {
+  "pattern": "decomposition into layers/stems and their remix as the primary creative gesture, not a technical preliminary",
+  "entries": [
+   "Animate the Background.md",
+   "Dub Lineage.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both treat separating a whole into independently manipulable layers, then recombining, as the creative act itself.",
+  "seen_in": [
+   "ab/raw/child__B1.json",
+   "workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "elementary units are meaningless alone; meaning is constituted only at the level of the whole/relation",
+  "entries": [
+   "Martin Buber",
+   "Neural Granular Synthesis"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both independently locate meaning at the level of relation/population, never in the isolated unit.",
+  "seen_in": [
+   "workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "integration, not addition, is the non-arbitrary measure of good design — named twice, in engineering and in philosophy",
+  "entries": [
+   "Buckminster Fuller",
+   "Simondon"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Fuller's synergy (whole-system behavior no single part predicts — the dome holds loads no single strut could, because the behavior lives in the coupling) is structurally identical to Simondon's concretization (a design becomes more itself as separate functions converge into one resonant whole). Same claim about what makes a design genuinely good, arrived at independently from engineering and from philosophy of technology.",
+  "seen_in": [
+   "workers/community/C4.1.json"
+  ]
+ },
+ {
+  "pattern": "legibility traded against scale/ceiling",
+  "entries": [
+   "People/Douglas Hofstadter.md",
+   "Shop/ComfyUI.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "ComfyUI trades a lower aesthetic ceiling for local, legible, seed-reproducible control over Midjourney's opaque weights — the same trade Hofstadter's own life stages between hand-built legible programs and the statistical scale he distrusted.",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "legible-and-hand-built",
+  "entries": [
+   "Douglas Hofstadter",
+   "Manim CE"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Manim is the Shop's living instance of the exact aesthetic Hofstadter built his career on and then watched get outrun: small, hand-authored, fully legible, byte-reproducible — the Copycat ideal, not the GPT-4 one.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "many live states, one conserved anchor",
+  "entries": [
+   "The Multilinear Self.md",
+   "Worktree Practice.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both are architectures for genuine simultaneous multiplicity held together by one small conserved anchor (trunk / floor).",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "meaning/motion is enacted continuously, not represented then executed",
+  "entries": [
+   "Merleau-Ponty.md",
+   "Projects/Portamento and Physical Pitch Modeling.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both reject a compute-then-execute model of motion in favor of continuous, self-constituting process.",
+  "seen_in": [
+   "ab/raw/child__B1.json",
+   "workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "one entity, many true readings, context collapses to one",
+  "entries": [
+   "Exponential Decay Curvature",
+   "The Multilinear Self"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both claim a single underlying thing has no fixed essence — its identity is settled only by the rate/context at which it's read or observed, and the multiplicity precedes the asking.",
+  "seen_in": [
+   "ab/raw/schema__B5.json"
+  ]
+ },
+ {
+  "pattern": "process-not-value / doing-not-representing, said in near-identical grammar from DSP and from phenomenology",
+  "entries": [
+   "Merleau-Ponty.md — \"The reaching IS a form of intentionality... There is a knowing-how that is not a watered-down knowing-that.\"",
+   "Projects/Portamento and Physical Pitch Modeling.md — \"There is no 'jump-and-glide' duality; there is only trajectory... The glide does not happen to the pitch. The pitch IS the glide.\""
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Same grammatical move in two domains: X is not applied-to-Y after the fact, X IS Y. Both deny a target-then-interpolation (or intention-then-execution) two-step in favor of the trajectory/action being the thing itself.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "process-not-value, in DSP grammar and phenomenology grammar",
+  "entries": [
+   "Merleau-Ponty",
+   "Projects/Portamento and Physical Pitch Modeling"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Near-identical grammar: \"The pitch IS the glide\" / \"the reaching IS a form of intentionality\" — both deny a target-then-interpolation two-step.",
+  "seen_in": [
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "projection-of-a-higher-dimensional-whole",
+  "entries": [
+   "The Multilinear Self",
+   "Three.js"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Three.js's OrbitControls literally do what The Multilinear Self describes philosophically: a higher-dimensional object can only be seen one 2D projection at a time, and walking the camera around it — cycling projections — is how a viewer ever meets the whole thing.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "relations-are-primary, in struts and in resonant modes",
+  "entries": [
+   "Buckminster Fuller",
+   "Projects/Portamento and Physical Pitch Modeling"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Portamento's coupled-mode string physics and Fuller's synergetics both locate the real behavior in the coupling, not the parts — confirmed by both already independently linking to Kuramoto Coupling.",
+  "seen_in": [
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "relations-are-primary, said once in load-bearing struts and once in resonant modes",
+  "entries": [
+   "People/Buckminster Fuller.md — \"synergy (whole-system behavior unpredicted by the parts — the dome holds loads no single strut could, because the behavior lives in the coupling, not the components)\"",
+   "Projects/Portamento and Physical Pitch Modeling.md — \"the modes do not settle independently; they are coupled via the acoustic boundary... the system is a coupled oscillator network.\""
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Both locate the real behavior in the coupling between parts, not in any part alone — architecture's synergetics and DSP's multi-modal portamento independently landing on the same claim.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "sort output into up-to-me and not-up-to-me",
+  "entries": [
+   "ComfyUI",
+   "Epictetus"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "The Specialist's self-check sorts its output into what it can verify (technical fidelity) and what it explicitly declines authority over (aesthetics) — the dichotomy of control as an operational contract.",
+  "seen_in": [
+   "ab/raw/schema__B5.json"
+  ]
+ },
+ {
+  "pattern": "structural-mapping-over-surface",
+  "entries": [
+   "Douglas Hofstadter",
+   "Three.js"
+  ],
+  "spark": 4,
+  "lens": "bridge",
+  "structure": "Both insist real meaning comes from a structural correspondence to an underlying relation, not from surface resemblance — Three.js implements in code exactly the analogy/metaphor line Hofstadter draws in prose.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "surface vs binding to the real thing",
+  "entries": [
+   "Quality Manifesto",
+   "Three.js"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both name the same trap — polish decoupled from the real underlying thing is worthless however seductive; value only exists where the visible form is actually bound to ground truth.",
+  "seen_in": [
+   "ab/raw/schema__B5.json"
+  ]
+ },
+ {
+  "pattern": "the gap between visual/conceptual plausibility and structural integrity",
+  "entries": [
+   "People/Buckminster Fuller.md",
+   "Shop/Image-to-3D Smith.md"
+  ],
+  "spark": 4,
+  "lens": "community",
+  "structure": "Both name the same failure mode: geometry that looks right and isn't structurally sound underneath.",
+  "seen_in": [
+   "ab/raw/child__B1.json",
+   "workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "A cross-cutting palace epistemology — 'structural identity is the discovery, not the metaphor' — independently voiced in at least three domains and never named as its own thing.",
+  "entries": [
+   "Leverage Points Framework (and, independently, Compression ↔ Intimacy, both in this room)",
+   "Rank-N Lattice Analysis"
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "All three independently state the identical epistemic claim — that finding one structure wearing different materials is not metaphor but the actual discovery — in three unrelated domains (DSP math, systems thinking, audio pedagogy).",
+  "seen_in": [
+   "synthesis-data.json",
+   "workers/bridge/B3.json"
+  ]
+ },
+ {
+  "pattern": "A perceptual philosophy of field-over-edge, independently re-derived as a synthesis architecture of field-over-grain.",
+  "entries": [
+   "People/James Turrell.md",
+   "Projects/Neural Granular Synthesis.md"
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "Strip away the discrete, individually-meaningless signal (a spike, an edge) and what remains — an aggregate field property — becomes the actual object of perception/synthesis.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "Both are instances of 'give the concurrent-agent a durable, structural name instead of a shared default' — the same move assume-multi-agent generalizes, applied at the git layer instead of the account layer.",
+  "entries": [
+   "Shop/RunPod GPU Backend",
+   "Worktree Practice"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "This is a structural, not thematic, tie: the actual mechanism that prevents two agents' RunPod pods from colliding is keyed on the git worktree identity. I have not read Worktree Practice itself, so I can't confirm the target's own framing matches — flagging as a bridge candidate for an elder to verify rather than a settled find.",
+  "seen_in": [
+   "ab/raw/elder__F-Shop.json"
+  ]
+ },
+ {
+  "pattern": "Both are the same act (research a voice until it surprises you) pointed at two different palace destinations — a temporary embodiment vs. a permanent one.",
+  "entries": [
+   "Dialectic",
+   "Making a Palace Citizen"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Dialectic's own body already states the bridge in plain language but never turns it into a frontmatter link. The two entries describe the same research discipline (biographical/intellectual/stylistic material sufficient for faithful embodiment) aimed at two different outputs — a staged conversation vs. a permanent citizen.",
+  "seen_in": [
+   "ab/raw/schema__F-small-families.json"
+  ]
+ },
+ {
+  "pattern": "Fidelity test: swap Signal-Rate CV Architecture for State Machine (also room-adjacent, also touches the neural suite) — the reasoning collapses, since State Machine is about discrete-phase logic, not continuous performable knobs. The pairing is specific to the shared control-surface concern.",
+  "entries": [
+   "Neural Granular Synthesis — Control-Vocabulary Math (control-vocabulary-math)",
+   "Signal-Rate CV Architecture"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both entries formalize the exact same instrument's control layer (the Action Potential Oscillator / neural synthesis suite) from complementary angles: Signal-Rate CV Architecture is the architectural discipline (every input a per-sample CV jack, no control-rate parameters); control-vocabulary-math is the statistical math that turns the resulting continuous population into '4-5 smooth, performable knobs' (r, K, sigma_threshold, mean firing rate). Neither currently points at the other, though both point at Action Potential Oscillator/Kuramoto Coupling independently. control-vocabulary-math is currently reached_by 0 in this room — this is a genuine, needed inbound link, not a courtesy one.",
+  "seen_in": [
+   "v2/workers/community/C1.2.json"
+  ]
+ },
+ {
+  "pattern": "Same coupling mathematics recognized in two unrelated physical substrates.",
+  "entries": [
+   "Projects/Portamento and Physical Pitch Modeling",
+   "Striatum"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both entries independently reach for phase-locking / coupled-oscillator vocabulary (and both cite Kuramoto Coupling) to explain their own domain — vibrating-mode coupling in strings/voice on one side, basal-ganglia beat-timing on the other.",
+  "seen_in": [
+   "ab/raw/schema__B1.json"
+  ]
+ },
+ {
+  "pattern": "Structural identity across materials as the palace's own recurring epistemic stance.",
+  "entries": [
+   "Leverage Points Framework",
+   "Rank-N Lattice Analysis"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Weak/diffuse tie — see bridge_findings; recommend a deposit (a new small entry naming the cross-cutting epistemic stance) over a direct link, since the same claim also appears verbatim in Compression ↔ Intimacy.",
+  "seen_in": [
+   "workers/bridge/B3.json"
+  ]
+ },
+ {
+  "pattern": "The generative pairing Frame Designer names explicitly ('Invent vs. author — a choice my catalogue makes legible, not a contradiction to resolve') is Dillard's two-ways-of-seeing, unresolved on purpose, in a different medium.",
+  "entries": [
+   "Frame Designer.md",
+   "People/Annie Dillard.md"
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "Two modes of attention/staging held in permanent tension rather than resolved — one deliberately composed with an instrument (analytic, exact, narrow), one received from what the generator/world offers (rich, natural, harder to control).",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "Trust/investment as the gate on capability — the palace seems to reach for a three-tier structure whenever it needs to let something grow into more responsibility without granting it all at once.",
+  "entries": [
+   "ELDER's tool-access ladder (palace-reader → palace-writer → palace-orchestrator, gated by what a dispatched agent is trusted to touch) and every Shop Specialist's deliverable ladder (Sketch → Study → Piece, gated by time/review investment) are the same shape: increasing capability unlocked by increasing proof or trust, never skipped.",
+   "none — cross-neighborhood pattern, not tool-mediated"
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "a three-rung ladder where each rung costs more and is earned, not chosen",
+  "seen_in": [
+   "ab/raw/schema__C5.2+C7+C8.json"
+  ]
+ },
+ {
+  "pattern": "Two opposite answers to the same problem: what do you do with imperfect, abundant generative output before it can be trusted?",
+  "entries": [
+   "Animate the Background",
+   "Julia Cameron"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both name a discipline for handling an unruly, only-partly-controllable generative output — Cameron forbids any judgment or re-reading for weeks; the compositing practice's rule is to select the best take immediately out of many plausible generations. Productive tension on how to treat generative overflow, not a resolved question.",
+  "seen_in": [
+   "ab/raw/schema__B1.json"
+  ]
+ },
+ {
+  "pattern": "container-sheds-identity-persists",
+  "entries": [
+   "ComfyUI",
+   "Identity Molting"
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "ComfyUI's cloud-upgrade path is a working engineering instance of Identity Molting's core claim: the execution container (local vs. cloud) can shed and change while the thing that actually carries identity (the workflow JSON, the seed, the reproducibility contract) persists unchanged.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "emergent whole-behavior from weak coupling of parts, named independently in two vocabularies",
+  "entries": [
+   "People/Buckminster Fuller.md",
+   "Projects/Portamento and Physical Pitch Modeling.md"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Fuller's synergetics and Portamento's coupled-mode section both locate the system's behavior in the coupling, not any single part — and Fuller already mirrors Kuramoto Coupling under this exact label.",
+  "seen_in": [
+   "ab/raw/child__B1.json",
+   "workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "form enacts, doesn't just convey",
+  "entries": [
+   "Douglas Hofstadter",
+   "Manim CE"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both claim the representation's shape is constitutive of its meaning, not decorative packaging around it.",
+  "seen_in": [
+   "ab/raw/schema__B5.json"
+  ]
+ },
+ {
+  "pattern": "geometry-is-the-data / knowing-is-doing",
+  "entries": [
+   "1D Wavetable Scanning",
+   "Merleau-Ponty"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both refuse a represented middle step between substrate and action — the wavetable's viz reads the same array the DSP does; the body's reach is intentionality, not representation-then-execution.",
+  "seen_in": [
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "geometry-is-the-data / knowing-is-doing — reject the represented middle step",
+  "entries": [
+   "1D Wavetable Scanning.md — \"the cursor's geometry should be the same arithmetic on the same Float32Array the DSP uses. Not 'computed from the same parameters' — literally the same (a + fr_frame * (b − a)) math reading the same array.\"",
+   "Merleau-Ponty.md — \"The hand reaching for the cup does not first form a mental representation and then execute it; the reaching is a form of intentionality in its own right.\""
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "Both refuse a two-step model (represent, then act/show) in favor of one substrate doing the work directly — no parallel copy that can drift from the real thing.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "hand-built legibility as a design value",
+  "entries": [
+   "People/Douglas Hofstadter.md",
+   "Shop/Manim CE.md"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Manim is a small, fully legible, byte-deterministic hand-authored system — the positive instance of the exact aesthetic (Copycat, Metacat) Hofstadter names as both his life's commitment and his blind spot.",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "sole actuation authority over one's own state",
+  "entries": [
+   "People/Epictetus.md",
+   "Worktree Practice.md"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Worktree Practice's own prose already reasons in Epictetus's vocabulary (prohairesis, 'the Stoic line') without linking to him directly; it links only to the sub-page The Dichotomy of Control.",
+  "seen_in": [
+   "ab/raw/child__B5.json",
+   "workers/bridge/B5.json"
+  ]
+ },
+ {
+  "pattern": "the assembly stage is where the creative act happens",
+  "entries": [
+   "Animate the Background",
+   "Dub Lineage"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both build meaning through strip-then-reconstruct logic and treat the assembly board (compositor / mixing desk) as the real instrument.",
+  "seen_in": [
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "the assembly stage, not the generation stage, is where the creative act actually happens",
+  "entries": [
+   "Animate the Background.md — \"It is the half of The Flow Field is the Spine that survives — the field the compositor keeps, not the one the diffusion eats. The arrow becomes the wind by compositing, not by steering the noise.\"",
+   "Dub Lineage.md — \"Subtraction is composition. The mixing board is the instrument. The engineer plays.\""
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "Both treat a downstream assembly board (compositor / mixing desk) as the real instrument, and both build meaning by removing/separating first (cut the foreground; strip the riddim) and reconstructing rather than by adding wholesale.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "the gap between a source and its rendering is where meaning gets lost or bitten",
+  "entries": [
+   "Martin Buber",
+   "RNBO codebox~ smith"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "A canonical source distorts unpredictably once it must pass through a specific rendering/translation medium.",
+  "seen_in": [
+   "workers/bridge/B9.json"
+  ]
+ },
+ {
+  "pattern": "two optimist-architects who each believe design alone can fix the human condition, and each cannot hear the other's material as legitimate",
+  "entries": [
+   "Buckminster Fuller",
+   "Christopher Alexander"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "Both architects claim an objective, near-universal criterion for what makes a built world work — but from opposite material politics. Alexander's 'degree of life' is rooted in traditional, hand-made, small-grained materials and explicitly pre-loads a verdict against glass and steel; Fuller's ephemeralization is rooted in industrial/synthetic efficiency and treats craft slowness as waste to be designed away. Same totalizing confidence ('this is the only correct target'), same kind of blindspot (an aesthetic/political preference dressed as physical law), opposite poles.",
+  "seen_in": [
+   "workers/community/C4.1.json"
+  ]
+ },
+ {
+  "pattern": "verify the load-bearing fact before trusting the vision",
+  "entries": [
+   "Buckminster Fuller",
+   "Shop/Image-to-3D Smith"
+  ],
+  "spark": 3,
+  "lens": "community",
+  "structure": "The specialist's discipline (verify trimesh stats before trusting the render) is a direct QA answer to Fuller's own recorded blind spot (charismatic vision, domes that leaked).",
+  "seen_in": [
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "verify the load-bearing fact before you trust the render/vision",
+  "entries": [
+   "People/Buckminster Fuller.md — \"the domes leaked... a Fuller played as pure triumphant vision is hagiography, not the man.\"",
+   "Shop/Image-to-3D Smith.md — \"I know these engines can hallucinate plausible-looking geometry that breaks apart in Blender. I show the trimesh stats first, the render second.\""
+  ],
+  "spark": 3,
+  "lens": "bridge",
+  "structure": "Both name the same failure mode — a structure that looks finished and fails under real load or real geometry-checking — and both build a discipline against it: verify the structural fact before trusting the pretty picture.",
+  "seen_in": [
+   "v2/synthesis-data.json",
+   "v2/workers/bridge/B1.json"
+  ]
+ },
+ {
+  "pattern": "A precondition link pointing away from its precondition — worth a general sweep for other 'built-on'/'underpins' labels that may share the same backwards pattern.",
+  "entries": [
+   "D3.js",
+   "Observable Plot"
+  ],
+  "spark": 2,
+  "lens": "community",
+  "structure": "Observable Plot's own frontmatter records itself as enabling D3.js, labeled 'built-on' — but the body says the opposite relationship: Plot is built ON D3, so D3 is the precondition, not Plot. The enables direction should point D3.js → Observable Plot.",
+  "seen_in": [
+   "v2/workers/community/C5.2+C7+C8.json"
+  ]
+ },
+ {
+  "pattern": "ELDER states the age/tool-limit *principle*; Agent Toolbox is where that principle is actually mechanized into a roster. Fidelity test passed — this reasoning is specific to Agent Toolbox's actual profile table, not a generic 'see also.'",
+  "entries": [
+   "Agent Toolbox",
+   "ELDER"
+  ],
+  "spark": 2,
+  "lens": "community",
+  "structure": "ELDER's 'Age and its limits' section names the exact three-tier tool taxonomy (palace-reader / palace-writer / palace-orchestrator) that Agent Toolbox defines and owns, but the mention carries no frontmatter link. Agent Toolbox is also a priority newcomer (reached by only 2).",
+  "seen_in": [
+   "v2/workers/community/C5.2+C7+C8.json"
+  ]
+ }
+]
