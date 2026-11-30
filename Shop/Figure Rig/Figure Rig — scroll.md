@@ -49,6 +49,27 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-redraw-from-new-plates" -->
+### 2026-11-29 — Redraws from the new plates
+
+What the day's tweaks buy in the drawing. The squat and the seated figure, redrawn from plates where the figure fills the frame, the feet are planted, the hands have their own fine line and the depth is fitted. Same recipe and seed as before. The earlier squat redraw, the one Loudon preferred, is beside them.
+
+What a look shows: the pose held on both, and there is far more drawing. Hands have fingers, feet have toes, the seat is drawn as a box with the floor hatched under it, and the body is modelled all over where the earlier one was mostly outline. The squat's floor hand reads as a hand on the floor.
+
+Two things to know. With this much figure to work from, the generator drew the body as an unclothed life study, and put a female chest on the body I had dialled male: nothing in the prompt names clothing or sex, and the rig's body wears none. And the look has moved from spare ink toward a fuller figure drawing, which may or may not be the look wanted. Each frame took about four and a half minutes this time (281 and 259 s), not two and a half; why was not looked into.
+
+**The question:** is this the kind of drawing you want from these plates, and should the figure be clothed, by the prompt or on the body?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [the earlier squat, then the new squat and the seated figure: ink and redraw](Shop/Figure Rig/proofs/2026-11-29-real-poses/redraw-new-plates.png)
+- [the squat redrawn, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_frame_squat_new/redraw_D2.png)
+- [the seated figure redrawn, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_frame_seated_new/redraw_D2.png)
+
+<sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, SDXL base with the canny, depth and openpose ControlNets, seed 4242, 26 steps, BLUELINE's D2 recipe and prompt unchanged · one seed each: a look, not a measure · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-fill-the-frame-and-hands" -->
 ### 2026-11-29 — The figure fills the frame, and a hand has fingers
 
