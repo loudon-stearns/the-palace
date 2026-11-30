@@ -1,0 +1,53 @@
+{
+  "made_for": "One piece for Generative Sample Libraries: the MusicGen flute under Loudon's hands, so the open ask gsl-steward-082 (does it sound like one flute?) can be answered by playing it",
+  "tier": "sketch",
+  "headline": "The MusicGen flute, playable: a Live 12 Set and a browser instrument, from the steward's finished build (flute_r1), unchanged",
+  "question": "Does it sound like one flute? Which keys give it away, if any? Do the Sampler's loops in the Live Set sit where the SFZ put them? Does the browser piece play on a phone?",
+  "notes": "Unheard. The Set has not been opened in Live. No real phone has run the piece. Every number here was read by a script.",
+  "jobs": [
+    {
+      "name": "borrow",
+      "page": "Generative Sample Libraries",
+      "claim": "The steward's finished flute (finished/flute_r1: SFZ, 21 WAVs, and its per-key data) is copied into library/ bit for bit; nothing in the steward's folder changes.",
+      "chain": ["hand: copy the steward's files and check each hash"],
+      "run": "python3 make.py borrow",
+      "outputs": ["borrowed.json", "library/MusicGen Flute.sfz", "library/data/picks.json", "library/data/keycheck.json", "library/data/finishing.json"],
+      "inputs": ["Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1", "Projects/Generative Sample Libraries/ai-source-probe/instruments/redo/r1/flute"],
+      "heard_by": null
+    },
+    {
+      "name": "live-set",
+      "page": "Generative Sample Libraries",
+      "sentence": "A development plan for a chat-driven pipeline that turns a conversation into a playable, deployment-ready sampled instrument.",
+      "claim": "A Live 12 Set that opens with the flute on a Sampler: 21 zones with the SFZ's key ranges, roots, detune and sustain loops, silent until played.",
+      "caption": "The flute as a Live 12 Set (not yet opened in Live)",
+      "chain": ["Ableton Session Writer"],
+      "run": "cd \"$SHOP_PALACE\" && node \"Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs\" library \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.sfz\" --out \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.als\" --force && node \"Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs\" check \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.als\" > \"Enrichment/shop-round-2026-11/pieces/flute/live-set.check.txt\" && cat \"Enrichment/shop-round-2026-11/pieces/flute/live-set.check.txt\"",
+      "outputs": ["library/MusicGen Flute.als", "live-set.check.txt"],
+      "inputs": ["library/MusicGen Flute.sfz"],
+      "heard_by": null
+    },
+    {
+      "name": "browser-samples",
+      "page": "Generative Sample Libraries",
+      "claim": "21 mp3 files a phone can fetch (under 1 MB in all), each take with the SFZ's tuning baked in and its tail faded, measured after decoding: pitch against its key, level, and octave balance.",
+      "chain": ["Sound from Code", "ffmpeg"],
+      "run": "python3 make.py samples",
+      "outputs": ["samples.measured.json", "face/flute-samples/C4.mp3", "face/flute-samples/Cs6.mp3"],
+      "inputs": ["library/MusicGen Flute.sfz"],
+      "heard_by": null
+    },
+    {
+      "name": "one-flute",
+      "page": "Generative Sample Libraries",
+      "sentence": "A development plan for a chat-driven pipeline that turns a conversation into a playable, deployment-ready sampled instrument.",
+      "claim": "The flute as a browser instrument: 38 keys by mouse, touch and computer keyboard, each key playing the take the SFZ gives it; the 21 takes drawn as pan-flute pipes from the steward's own data. Checked headless: every key from the right take and within 20 cents, sound on a press, silence on release.",
+      "caption": "One flute, or twenty-one? Play it",
+      "chain": ["Tone.js", "Rich-face Kit"],
+      "run": "python3 make.py piece && cd \"$SHOP_PALACE\" && node --experimental-vm-modules Shop/Maker/web-smoke.mjs \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute.html\" \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute-single.html\" && node _ops/rich-face/conform.mjs \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute.html\" \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute-single.html\" --browser --out \"Enrichment/shop-round-2026-11/pieces/flute/conform.report.md\" ; cd \"Enrichment/shop-round-2026-11/pieces/flute\" && node check.mjs > check.out.txt 2>&1; tail -3 check.out.txt; python3 -c \"import json,sys; d=json.load(open('check.measured.json')); print('check pass', d['pass'], d['fails']); sys.exit(0 if d['pass'] else 1)\"",
+      "outputs": ["face/one-flute.html", "face/one-flute-single.html", "piece.data.json", "check.measured.json", "conform.report.md"],
+      "inputs": ["piece.template.html", "samples.measured.json", "library/data/picks.json"],
+      "heard_by": null
+    }
+  ]
+}

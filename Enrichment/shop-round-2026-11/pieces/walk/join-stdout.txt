@@ -1,0 +1,1 @@
+{"from": "film/out/walk-remotion.mkv", "to": "one-walk-through-the-palace.mp4", "remotion_track": {"integrated_lufs": -14.1, "true_peak_dbfs": -1.9}, "fixed_gain_db": -1.9, "ceiling_held_the_gain_back": false, "final": {"integrated_lufs": -16.0, "true_peak_dbfs": -3.8}, "video": "stream copy", "audio": "aac 192k, encoded once"}

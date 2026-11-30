@@ -1,0 +1,1355 @@
+{
+ "made": "2026-11-29",
+ "map": {
+  "file": "_ops/maps/palace-map-full-2026-11-29.json",
+  "generated": "2026-11-29",
+  "built_at_commit": "c8b7d4d2",
+  "nodes": 335,
+  "edges": 2527
+ },
+ "read_at_commit": "5efed1f2",
+ "path": [
+  "The View From Above",
+  "Hyperdimensional Prism",
+  "Compressor Design",
+  "Retrospective Delay",
+  "Frequency-Time Duality"
+ ],
+ "steps": [
+  {
+   "from": "The View From Above",
+   "type": "mirrors",
+   "to": "Hyperdimensional Prism",
+   "label": "the-altitude-that-unifies"
+  },
+  {
+   "from": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "to": "Compressor Design",
+   "label": "all-pass-origin"
+  },
+  {
+   "from": "Compressor Design",
+   "type": "couples-with",
+   "to": "Retrospective Delay",
+   "label": "shared-circular-buffer-primitive"
+  },
+  {
+   "from": "Retrospective Delay",
+   "type": "deepens",
+   "to": "Frequency-Time Duality",
+   "label": "tape-length-decides"
+  }
+ ],
+ "not_walked": {
+  "from": "Frequency-Time Duality",
+  "type": "mirrors",
+  "to": "Hyperdimensional Prism"
+ },
+ "checks": {
+  "steps_in_map": true,
+  "steps_in_frontmatter": [
+   {
+    "from": "The View From Above",
+    "type": "mirrors",
+    "to": "Hyperdimensional Prism",
+    "in_frontmatter": true,
+    "links_on_page": 6
+   },
+   {
+    "from": "Hyperdimensional Prism",
+    "type": "connects-to",
+    "to": "Compressor Design",
+    "in_frontmatter": true,
+    "links_on_page": 9
+   },
+   {
+    "from": "Compressor Design",
+    "type": "couples-with",
+    "to": "Retrospective Delay",
+    "in_frontmatter": true,
+    "links_on_page": 7
+   },
+   {
+    "from": "Retrospective Delay",
+    "type": "deepens",
+    "to": "Frequency-Time Duality",
+    "in_frontmatter": true,
+    "links_on_page": 6
+   },
+   {
+    "from": "Frequency-Time Duality",
+    "type": "mirrors",
+    "to": "Hyperdimensional Prism",
+    "in_frontmatter": true,
+    "links_on_page": 7
+   }
+  ],
+  "first_and_last_unlinked": true,
+  "first_and_last_both_mirror_the_prism": true
+ },
+ "counts": {
+  "nodes": 86,
+  "links": 107,
+  "by_type": {
+   "connects-to": 50,
+   "couples-with": 3,
+   "deepens": 11,
+   "mirrors": 20,
+   "spawned": 4,
+   "enables": 2,
+   "emerged-from": 6,
+   "contradicts": 2,
+   "contrasts-with": 1,
+   "exemplifies": 8
+  }
+ },
+ "nodes": [
+  {
+   "id": "2D Torus Wavetable Synthesizer",
+   "path": "Projects/2D Torus Wavetable Synthesizer.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "4 Pillars Framework - The Founding Conversation",
+   "path": "4 Pillars Framework - The Founding Conversation.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Action Potential Oscillator",
+   "path": "Projects/Action Potential Oscillator.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Auditory Illusions",
+   "path": "Auditory Illusions.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Autodidact Polymaths",
+   "path": "Autodidact Polymaths.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "BLUELINE",
+   "path": "Projects/BLUELINE.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Bayesian Granular Synthesizer",
+   "path": "Projects/Bayesian Granular Synthesizer.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Bessel Functions in Synthesis",
+   "path": "Projects/Bessel Functions in Synthesis.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Biomechanical Synthesis",
+   "path": "Projects/Biomechanical Synthesis.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Blood Compressor",
+   "path": "Projects/Blood Compressor.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Boundary-Crossing Instruments",
+   "path": "Boundary-Crossing Instruments.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 3
+  },
+  {
+   "id": "Can an Instrument Notice Where the Work Stops?",
+   "path": "Can an Instrument Notice Where the Work Stops?.md",
+   "kind": "question",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Categorizing Inharmonicity",
+   "path": "Projects/Categorizing Inharmonicity.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Compressor Design",
+   "path": "Projects/Compressor Design.md",
+   "kind": "project",
+   "step": 2,
+   "degree": 16
+  },
+  {
+   "id": "Crystal Synthesizer",
+   "path": "Projects/Crystal Synthesizer.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "DSP in Looping Dimensions",
+   "path": "DSP in Looping Dimensions.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Deleuze",
+   "path": "Deleuze.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Differential Equations",
+   "path": "Differential Equations.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Dispersion",
+   "path": "Dispersion.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Dissolutions",
+   "path": "Dissolutions.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Drift and Consolidation",
+   "path": "Drift and Consolidation.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Dub Lineage",
+   "path": "Dub Lineage.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Exponential Decay Curvature",
+   "path": "Exponential Decay Curvature.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "FM Synthesis",
+   "path": "FM Synthesis.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "FOUR PILLARS",
+   "path": "FOUR PILLARS.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Floquet Theory",
+   "path": "Floquet Theory.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Floquet Time-Modulated Loops",
+   "path": "Projects/Floquet Time-Modulated Loops.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Four Pillars of Enchanted Agency",
+   "path": "Palace development/Four Pillars of Enchanted Agency.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Frequency Domain ↔ Perspective Shift",
+   "path": "Cross-Domain Resonances/Frequency Domain ↔ Perspective Shift.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Frequency-Time Duality",
+   "path": "Projects/Frequency-Time Duality.md",
+   "kind": "hub",
+   "step": 4,
+   "degree": 35
+  },
+  {
+   "id": "George Nakashima",
+   "path": "People/George Nakashima.md",
+   "kind": "person",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Granular Synthesis",
+   "path": "Granular Synthesis.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Haptic Handwheel",
+   "path": "Projects/Haptic Handwheel.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Harmonicity and Inharmonicity",
+   "path": "Harmonicity and Inharmonicity.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Hero and Avatar Maker",
+   "path": "Shop/Hero and Avatar Maker.md",
+   "kind": "maker",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Hilaritas Generator",
+   "path": "Hilaritas Generator.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Hyperdimensional Prism",
+   "path": "Hyperdimensional Prism.md",
+   "kind": "hub",
+   "step": 1,
+   "degree": 34
+  },
+  {
+   "id": "JSUI",
+   "path": "JSUI.md",
+   "kind": "spore",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Kuramoto Coupling",
+   "path": "Kuramoto Coupling.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Leibniz",
+   "path": "People/Leibniz.md",
+   "kind": "person",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Loudon Live",
+   "path": "Projects/Loudon Live.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 3
+  },
+  {
+   "id": "Loudon Live Design System",
+   "path": "Palace development/Loudon Live Design System.md",
+   "kind": "source",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Manim CE",
+   "path": "Shop/Manim CE.md",
+   "kind": "specialist",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Marcus Aurelius",
+   "path": "People/Marcus Aurelius.md",
+   "kind": "person",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Meaning and the Link",
+   "path": "Meaning and the Link.md",
+   "kind": "source",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Metric Modulation",
+   "path": "Projects/Metric Modulation.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Mixture of Experts",
+   "path": "Mixture of Experts.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Objects to Think With",
+   "path": "Objects to Think With.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 3
+  },
+  {
+   "id": "Palace Map",
+   "path": "_ops/Palace Map.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Palace Philosophies",
+   "path": "Palace Philosophies.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Particle Synthesis",
+   "path": "Projects/Particle Synthesis.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Photonic Time Crystals",
+   "path": "Photonic Time Crystals.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Piano String Inharmonicity",
+   "path": "Projects/Piano String Inharmonicity.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Playful Interface Design",
+   "path": "Playful Interface Design.md",
+   "kind": "practice",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Portamento and Physical Pitch Modeling",
+   "path": "Projects/Portamento and Physical Pitch Modeling.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Progressive Staging",
+   "path": "Progressive Staging.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Quadratic Interpolation in DSP",
+   "path": "Quadratic Interpolation in DSP.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Rational Hearing",
+   "path": "Projects/Rational Hearing.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Resonance and Damping",
+   "path": "Resonance and Damping.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Retrospective Delay",
+   "path": "Projects/Retrospective Delay.md",
+   "kind": "project",
+   "step": 3,
+   "degree": 15
+  },
+  {
+   "id": "Reverb Design",
+   "path": "Projects/Reverb Design.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Reverb ↔ Space-Time",
+   "path": "Cross-Domain Resonances/Reverb ↔ Space-Time.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "SMPTE LTC",
+   "path": "Projects/SMPTE LTC.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "STIGMERGY Philosophical Lenses",
+   "path": "Projects/STIGMERGY Philosophical Lenses.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "SUBSTRATE",
+   "path": "SUBSTRATE.md",
+   "kind": "meta",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Semantic Delay",
+   "path": "Projects/Semantic Delay.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Seneca",
+   "path": "People/Seneca.md",
+   "kind": "person",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Shepard Tone Synthesizer",
+   "path": "Projects/Shepard Tone Synthesizer.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Shimmer Cloud",
+   "path": "Projects/Shimmer Cloud.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 2
+  },
+  {
+   "id": "Slime Mold Delay",
+   "path": "Projects/Slime Mold Delay.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Spinoza Conatus",
+   "path": "Spinoza Conatus.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Stoicism",
+   "path": "Stoicism.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 3
+  },
+  {
+   "id": "Swarm Weave",
+   "path": "Projects/Swarm Weave.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Synthesis Notes (Loudon)",
+   "path": "Synthesis Notes (Loudon).md",
+   "kind": "source",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "The Dichotomy of Control",
+   "path": "The Dichotomy of Control.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "The Lens",
+   "path": "The Lens.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "The Metaphor Stretch",
+   "path": "The Metaphor Stretch.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "The Multilinear Self",
+   "path": "The Multilinear Self.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "The Practice Rediscovers Its Philosophy",
+   "path": "The Practice Rediscovers Its Philosophy.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "The View From Above",
+   "path": "The View From Above.md",
+   "kind": "concept",
+   "step": 0,
+   "degree": 12
+  },
+  {
+   "id": "Trickster",
+   "path": "Trickster.md",
+   "kind": "hub",
+   "step": -1,
+   "degree": 3
+  },
+  {
+   "id": "Wallpaper Groups",
+   "path": "Projects/Wallpaper Groups.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Waveguide Synthesizer",
+   "path": "Projects/Waveguide Synthesizer.md",
+   "kind": "project",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Wavetable Oscillator",
+   "path": "Wavetable Oscillator.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+   "path": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design.md",
+   "kind": "concept",
+   "step": -1,
+   "degree": 1
+  },
+  {
+   "id": "Zoom Out to the Structure",
+   "path": "Zoom Out to the Structure.md",
+   "kind": "practice",
+   "step": -1,
+   "degree": 1
+  }
+ ],
+ "links": [
+  {
+   "source": "Can an Instrument Notice Where the Work Stops?",
+   "target": "Retrospective Delay",
+   "type": "connects-to",
+   "label": "the-witness"
+  },
+  {
+   "source": "The Dichotomy of Control",
+   "target": "The View From Above",
+   "type": "couples-with",
+   "label": "scale-partner"
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "FOUR PILLARS",
+   "type": "deepens",
+   "label": null
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "Spinoza Conatus",
+   "type": "mirrors",
+   "label": "dimensional-conatus"
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "SUBSTRATE",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "Mixture of Experts",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "Trickster",
+   "type": "connects-to",
+   "label": "prism-as-trickster"
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "Compressor Design",
+   "type": "connects-to",
+   "label": "all-pass-origin"
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "Harmonicity and Inharmonicity",
+   "type": "connects-to",
+   "label": "all-pass-inharmonic"
+  },
+  {
+   "source": "Hyperdimensional Prism",
+   "target": "The Multilinear Self",
+   "type": "mirrors",
+   "label": "self-as-prism"
+  },
+  {
+   "source": "Dissolutions",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": "higher-dim-unifies-the-separate"
+  },
+  {
+   "source": "Dissolutions",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "first-walk-across-a-boundary"
+  },
+  {
+   "source": "Quadratic Interpolation in DSP",
+   "target": "Compressor Design",
+   "type": "spawned",
+   "label": null
+  },
+  {
+   "source": "Dispersion",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "unifying-icon"
+  },
+  {
+   "source": "Differential Equations",
+   "target": "Compressor Design",
+   "type": "connects-to",
+   "label": "first-order-envelope"
+  },
+  {
+   "source": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": "n-dim-navigation"
+  },
+  {
+   "source": "JSUI",
+   "target": "Retrospective Delay",
+   "type": "spawned",
+   "label": null
+  },
+  {
+   "source": "Floquet Theory",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": "operator-level-statement"
+  },
+  {
+   "source": "The Lens",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": "pillar-lens-rotates-the-projection"
+  },
+  {
+   "source": "The Practice Rediscovers Its Philosophy",
+   "target": "Hyperdimensional Prism",
+   "type": "deepens",
+   "label": "two-shadows-one-object"
+  },
+  {
+   "source": "Playful Interface Design",
+   "target": "Retrospective Delay",
+   "type": "spawned",
+   "label": null
+  },
+  {
+   "source": "Dub Lineage",
+   "target": "Retrospective Delay",
+   "type": "enables",
+   "label": null
+  },
+  {
+   "source": "Granular Synthesis",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "duality-machine"
+  },
+  {
+   "source": "The Metaphor Stretch",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": "geometric-metaphor"
+  },
+  {
+   "source": "Synthesis Notes (Loudon)",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "lfo-rate-to-pitch"
+  },
+  {
+   "source": "Photonic Time Crystals",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": "physical-realization"
+  },
+  {
+   "source": "FM Synthesis",
+   "target": "Frequency-Time Duality",
+   "type": "emerged-from",
+   "label": "second-doorway"
+  },
+  {
+   "source": "Boundary-Crossing Instruments",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Auditory Illusions",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "risset-on-the-duality-axis"
+  },
+  {
+   "source": "4 Pillars Framework - The Founding Conversation",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "later-articulation"
+  },
+  {
+   "source": "Autodidact Polymaths",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "multi-depth-readability"
+  },
+  {
+   "source": "Palace Philosophies",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "register"
+  },
+  {
+   "source": "Palace Philosophies",
+   "target": "The View From Above",
+   "type": "connects-to",
+   "label": "stuck-concern-resized"
+  },
+  {
+   "source": "The View From Above",
+   "target": "Stoicism",
+   "type": "emerged-from",
+   "label": "memento-mori-and-cosmic-scale"
+  },
+  {
+   "source": "The View From Above",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": "the-altitude-that-unifies"
+  },
+  {
+   "source": "The View From Above",
+   "target": "Palace Map",
+   "type": "connects-to",
+   "label": "topology-as-the-zoom-out"
+  },
+  {
+   "source": "The View From Above",
+   "target": "Drift and Consolidation",
+   "type": "connects-to",
+   "label": "dormancy-as-entry-mortality"
+  },
+  {
+   "source": "The View From Above",
+   "target": "Hilaritas Generator",
+   "type": "connects-to",
+   "label": "scale-as-joy"
+  },
+  {
+   "source": "The View From Above",
+   "target": "Zoom Out to the Structure",
+   "type": "contradicts",
+   "label": "zoom-direction-inverted"
+  },
+  {
+   "source": "Resonance and Damping",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "sharp-peak-long-ring"
+  },
+  {
+   "source": "Exponential Decay Curvature",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": "same-equation-across-timescale"
+  },
+  {
+   "source": "Exponential Decay Curvature",
+   "target": "Compressor Design",
+   "type": "mirrors",
+   "label": "singularity-removed-by-coordinate-change"
+  },
+  {
+   "source": "Meaning and the Link",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "categories-as-projections"
+  },
+  {
+   "source": "Deleuze",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "virtual-projected"
+  },
+  {
+   "source": "Kuramoto Coupling",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "cross-domain-projection"
+  },
+  {
+   "source": "Stoicism",
+   "target": "The View From Above",
+   "type": "spawned",
+   "label": "memento-mori-and-cosmic-scale"
+  },
+  {
+   "source": "Stoicism",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "view-from-above"
+  },
+  {
+   "source": "DSP in Looping Dimensions",
+   "target": "Frequency-Time Duality",
+   "type": "mirrors",
+   "label": "rhymes-with"
+  },
+  {
+   "source": "Piano String Inharmonicity",
+   "target": "Frequency-Time Duality",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Particle Synthesis",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "dispersion-time-frequency"
+  },
+  {
+   "source": "Shepard Tone Synthesizer",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "time-domain-twin"
+  },
+  {
+   "source": "Shepard Tone Synthesizer",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Bessel Functions in Synthesis",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "one-geometry"
+  },
+  {
+   "source": "Slime Mold Delay",
+   "target": "Retrospective Delay",
+   "type": "contrasts-with",
+   "label": "thinking-vs-remembering"
+  },
+  {
+   "source": "Loudon Live",
+   "target": "Hyperdimensional Prism",
+   "type": "emerged-from",
+   "label": "visual-identity"
+  },
+  {
+   "source": "Loudon Live",
+   "target": "Retrospective Delay",
+   "type": "connects-to",
+   "label": "interface-mythology"
+  },
+  {
+   "source": "Rational Hearing",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "the-rhythm-of-a-fifth"
+  },
+  {
+   "source": "Wallpaper Groups",
+   "target": "Hyperdimensional Prism",
+   "type": "exemplifies",
+   "label": "prism-machine"
+  },
+  {
+   "source": "BLUELINE",
+   "target": "Retrospective Delay",
+   "type": "mirrors",
+   "label": "sibling-visual-music-pipeline"
+  },
+  {
+   "source": "Haptic Handwheel",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "wobble-becomes-buzz"
+  },
+  {
+   "source": "Swarm Weave",
+   "target": "Hyperdimensional Prism",
+   "type": "exemplifies",
+   "label": "weaving-as-projection"
+  },
+  {
+   "source": "Metric Modulation",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": null
+  },
+  {
+   "source": "Shimmer Cloud",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Shimmer Cloud",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": null
+  },
+  {
+   "source": "Categorizing Inharmonicity",
+   "target": "Compressor Design",
+   "type": "connects-to",
+   "label": "soft-knee"
+  },
+  {
+   "source": "Blood Compressor",
+   "target": "Compressor Design",
+   "type": "deepens",
+   "label": "pedagogical-mythology"
+  },
+  {
+   "source": "Reverb Design",
+   "target": "Compressor Design",
+   "type": "connects-to",
+   "label": "sibling-teaching-page"
+  },
+  {
+   "source": "Floquet Time-Modulated Loops",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": "operator-level-realization"
+  },
+  {
+   "source": "Bayesian Granular Synthesizer",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "grain-length-is-a-timescale-knob"
+  },
+  {
+   "source": "Portamento and Physical Pitch Modeling",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": null
+  },
+  {
+   "source": "2D Torus Wavetable Synthesizer",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "shares-spine"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "Objects to Think With",
+   "type": "exemplifies",
+   "label": "object-to-think-with"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "Trickster",
+   "type": "connects-to",
+   "label": "soft-knee-hides-discontinuity"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "Retrospective Delay",
+   "type": "couples-with",
+   "label": "shared-circular-buffer-primitive"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "George Nakashima",
+   "type": "contradicts",
+   "label": "reveal-the-break-vs-hide-it"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "Quadratic Interpolation in DSP",
+   "type": "emerged-from",
+   "label": "soft-knee-is-quadratic"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "Boundary-Crossing Instruments",
+   "type": "exemplifies",
+   "label": "ratio-as-slope"
+  },
+  {
+   "source": "Compressor Design",
+   "target": "Blood Compressor",
+   "type": "connects-to",
+   "label": "hook"
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Objects to Think With",
+   "type": "exemplifies",
+   "label": "object-to-think-with"
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Action Potential Oscillator",
+   "type": "connects-to",
+   "label": "single-cycle-scale"
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Wavetable Oscillator",
+   "type": "connects-to",
+   "label": "doorway"
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Bessel Functions in Synthesis",
+   "type": "connects-to",
+   "label": "doorway"
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Loudon Live",
+   "type": "connects-to",
+   "label": "introductory-tool"
+  },
+  {
+   "source": "Frequency-Time Duality",
+   "target": "Boundary-Crossing Instruments",
+   "type": "enables",
+   "label": "clearest-single-demonstration"
+  },
+  {
+   "source": "Waveguide Synthesizer",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "delay-is-spectrum"
+  },
+  {
+   "source": "Action Potential Oscillator",
+   "target": "Compressor Design",
+   "type": "connects-to",
+   "label": "shared-smoother"
+  },
+  {
+   "source": "SMPTE LTC",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "two-tones-or-two-intervals"
+  },
+  {
+   "source": "Crystal Synthesizer",
+   "target": "Hyperdimensional Prism",
+   "type": "exemplifies",
+   "label": "prism-machine"
+  },
+  {
+   "source": "Retrospective Delay",
+   "target": "Objects to Think With",
+   "type": "exemplifies",
+   "label": "object-to-think-with"
+  },
+  {
+   "source": "Retrospective Delay",
+   "target": "Semantic Delay",
+   "type": "connects-to",
+   "label": "contrasts-with"
+  },
+  {
+   "source": "Retrospective Delay",
+   "target": "Dub Lineage",
+   "type": "emerged-from",
+   "label": null
+  },
+  {
+   "source": "Retrospective Delay",
+   "target": "Frequency-Time Duality",
+   "type": "deepens",
+   "label": "tape-length-decides"
+  },
+  {
+   "source": "Retrospective Delay",
+   "target": "Progressive Staging",
+   "type": "couples-with",
+   "label": "staging-methodology"
+  },
+  {
+   "source": "Retrospective Delay",
+   "target": "Trickster",
+   "type": "exemplifies",
+   "label": "delay-line-as-trickster"
+  },
+  {
+   "source": "STIGMERGY Philosophical Lenses",
+   "target": "The View From Above",
+   "type": "connects-to",
+   "label": "the-altitude-navigation-mode"
+  },
+  {
+   "source": "Biomechanical Synthesis",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "firing-rate-crosses-into-tone"
+  },
+  {
+   "source": "Biomechanical Synthesis",
+   "target": "Compressor Design",
+   "type": "connects-to",
+   "label": "visceral-dsp"
+  },
+  {
+   "source": "Hero and Avatar Maker",
+   "target": "Retrospective Delay",
+   "type": "connects-to",
+   "label": "proving-subject"
+  },
+  {
+   "source": "Manim CE",
+   "target": "Frequency-Time Duality",
+   "type": "mirrors",
+   "label": "visual-temporal-duality"
+  },
+  {
+   "source": "Marcus Aurelius",
+   "target": "The View From Above",
+   "type": "connects-to",
+   "label": "origin"
+  },
+  {
+   "source": "Seneca",
+   "target": "The View From Above",
+   "type": "connects-to",
+   "label": "memento-mori-origin"
+  },
+  {
+   "source": "Leibniz",
+   "target": "Hyperdimensional Prism",
+   "type": "connects-to",
+   "label": "indras-net-refracts"
+  },
+  {
+   "source": "Loudon Live Design System",
+   "target": "Hyperdimensional Prism",
+   "type": "emerged-from",
+   "label": "lissajous-in-sphere"
+  },
+  {
+   "source": "Four Pillars of Enchanted Agency",
+   "target": "Hyperdimensional Prism",
+   "type": "mirrors",
+   "label": null
+  },
+  {
+   "source": "Reverb ↔ Space-Time",
+   "target": "Frequency-Time Duality",
+   "type": "mirrors",
+   "label": "distance-as-delay"
+  },
+  {
+   "source": "Frequency Domain ↔ Perspective Shift",
+   "target": "Frequency-Time Duality",
+   "type": "connects-to",
+   "label": "entry-point"
+  }
+ ]
+}

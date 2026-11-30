@@ -1,0 +1,264 @@
+{
+ "SR": 32000,
+ "R": {
+  "60": {
+   "root": 60,
+   "tune": -9,
+   "loopStart": 52320,
+   "loopEnd": 102328
+  },
+  "61": {
+   "root": 61,
+   "tune": 13,
+   "loopStart": 106720,
+   "loopEnd": 122073
+  },
+  "62": {
+   "root": 62,
+   "tune": 14,
+   "loopStart": 28480,
+   "loopEnd": 77913
+  },
+  "63": {
+   "root": 63,
+   "tune": -13,
+   "loopStart": 15200,
+   "loopEnd": 63077
+  },
+  "64": {
+   "root": 64,
+   "tune": 0,
+   "loopStart": 93120,
+   "loopEnd": 107293
+  },
+  "65": {
+   "root": 65,
+   "tune": 1,
+   "loopStart": 48800,
+   "loopEnd": 74563
+  },
+  "66": {
+   "root": 65,
+   "tune": 1,
+   "loopStart": 48800,
+   "loopEnd": 74563
+  },
+  "67": {
+   "root": 67,
+   "tune": 14,
+   "loopStart": 74720,
+   "loopEnd": 95211
+  },
+  "68": {
+   "root": 68,
+   "tune": -1,
+   "loopStart": 63040,
+   "loopEnd": 105392
+  },
+  "69": {
+   "root": 69,
+   "tune": 0,
+   "loopStart": 35040,
+   "loopEnd": 81874
+  },
+  "70": {
+   "root": 69,
+   "tune": 0,
+   "loopStart": 35040,
+   "loopEnd": 81874
+  },
+  "71": {
+   "root": 71,
+   "tune": 23,
+   "loopStart": 72640,
+   "loopEnd": 112101
+  },
+  "72": {
+   "root": 72,
+   "tune": 9,
+   "loopStart": 85280,
+   "loopEnd": 96530
+  },
+  "73": {
+   "root": 73,
+   "tune": 1,
+   "loopStart": 85280,
+   "loopEnd": 125592
+  },
+  "74": {
+   "root": 74,
+   "tune": 2,
+   "loopStart": 77120,
+   "loopEnd": 109519
+  },
+  "75": {
+   "root": 74,
+   "tune": 2,
+   "loopStart": 77120,
+   "loopEnd": 109519
+  },
+  "76": {
+   "root": 76,
+   "tune": -1,
+   "loopStart": 79360,
+   "loopEnd": 103907
+  },
+  "77": {
+   "root": 77,
+   "tune": -2,
+   "loopStart": 82880,
+   "loopEnd": 134040
+  },
+  "78": {
+   "root": 78,
+   "tune": -19,
+   "loopStart": 80800,
+   "loopEnd": 92647
+  },
+  "79": {
+   "root": 79,
+   "tune": -6,
+   "loopStart": 97600,
+   "loopEnd": 113381
+  },
+  "80": {
+   "root": 80,
+   "tune": 1,
+   "loopStart": 88640,
+   "loopEnd": 128960
+  },
+  "81": {
+   "root": 80,
+   "tune": 1,
+   "loopStart": 88640,
+   "loopEnd": 128960
+  },
+  "82": {
+   "root": 82,
+   "tune": 4,
+   "loopStart": 50400,
+   "loopEnd": 83906
+  },
+  "83": {
+   "root": 82,
+   "tune": 4,
+   "loopStart": 50400,
+   "loopEnd": 83906
+  },
+  "84": {
+   "root": 84,
+   "tune": -10,
+   "loopStart": 98080,
+   "loopEnd": 111273
+  },
+  "85": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "86": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "87": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "88": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "89": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "90": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "91": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "92": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "93": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "94": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "95": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "96": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "97": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  }
+ },
+ "ENV": {
+  "attack": 0.14,
+  "vel2attack": -0.1,
+  "release": 0.35,
+  "veltrack": 80.0,
+  "cutoff": 3000.0,
+  "fil_veltrack": 2400.0
+ },
+ "files": {
+  "60": "C4.flac",
+  "61": "Cs4.flac",
+  "62": "D4.flac",
+  "63": "Ds4.flac",
+  "64": "E4.flac",
+  "65": "F4.flac",
+  "67": "G4.flac",
+  "68": "Gs4.flac",
+  "69": "A4.flac",
+  "71": "B4.flac",
+  "72": "C5.flac",
+  "73": "Cs5.flac",
+  "74": "D5.flac",
+  "76": "E5.flac",
+  "77": "F5.flac",
+  "78": "Fs5.flac",
+  "79": "G5.flac",
+  "80": "Gs5.flac",
+  "82": "As5.flac",
+  "84": "C6.flac",
+  "85": "Cs6.flac"
+ }
+}

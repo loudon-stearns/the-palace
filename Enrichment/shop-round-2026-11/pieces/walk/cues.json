@@ -1,0 +1,822 @@
+{
+ "made": "2026-11-29",
+ "fps": 30,
+ "frames": 1770,
+ "sec": 59.0,
+ "pages": [
+  "The View From Above",
+  "Hyperdimensional Prism",
+  "Compressor Design",
+  "Retrospective Delay",
+  "Frequency-Time Duality"
+ ],
+ "gists": [
+  "zoom out until a worry is its true size",
+  "four shadows of one thing",
+  "a window of time, 11 ms long",
+  "the same window, one measure long",
+  "only the time changed"
+ ],
+ "types": [
+  "mirrors",
+  "connects-to",
+  "couples-with",
+  "deepens"
+ ],
+ "crossings": [
+  479,
+  623,
+  767,
+  911
+ ],
+ "step_at": [
+  24,
+  39,
+  54,
+  69
+ ],
+ "hook": [
+  9,
+  24,
+  39,
+  54
+ ],
+ "reprise": [
+  1554,
+  1569,
+  1584,
+  1599
+ ],
+ "audio": [
+  {
+   "kind": "note",
+   "file": "audio/note-mirrors.wav",
+   "frame": 9,
+   "sec": 0.3,
+   "volume": 1.0,
+   "link": 0,
+   "type": "mirrors",
+   "part": "hook"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-connects-to.wav",
+   "frame": 24,
+   "sec": 0.8,
+   "volume": 1.0,
+   "link": 1,
+   "type": "connects-to",
+   "part": "hook"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-couples-with.wav",
+   "frame": 39,
+   "sec": 1.3,
+   "volume": 1.0,
+   "link": 2,
+   "type": "couples-with",
+   "part": "hook"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-deepens.wav",
+   "frame": 54,
+   "sec": 1.8,
+   "volume": 1.0,
+   "link": 3,
+   "type": "deepens",
+   "part": "hook"
+  },
+  {
+   "kind": "voice",
+   "file": "audio/voice-s1.wav",
+   "frame": 119,
+   "sec": 3.9667,
+   "volume": 1.0,
+   "id": "s1",
+   "text": "That was a walk through the palace. Four links, and each kind of link has its own sound.",
+   "dur_frames": 159,
+   "heard_frame": 129,
+   "lead_frames": 10
+  },
+  {
+   "kind": "voice",
+   "file": "audio/voice-s2.wav",
+   "frame": 277,
+   "sec": 9.2333,
+   "volume": 1.0,
+   "id": "s2",
+   "text": "The door is a quiet page. The map counts no use of it in ninety days.",
+   "dur_frames": 144,
+   "heard_frame": 286,
+   "lead_frames": 9
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-mirrors.wav",
+   "frame": 479,
+   "sec": 15.9667,
+   "volume": 1.0,
+   "link": 0,
+   "type": "mirrors",
+   "part": "walk"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-01.wav",
+   "frame": 503,
+   "sec": 16.7667,
+   "volume": 0.2177,
+   "link": 0,
+   "step": 0,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-02.wav",
+   "frame": 518,
+   "sec": 17.2667,
+   "volume": 0.25,
+   "link": 0,
+   "step": 1,
+   "foot": "right"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-03.wav",
+   "frame": 533,
+   "sec": 17.7667,
+   "volume": 0.287,
+   "link": 0,
+   "step": 2,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-04.wav",
+   "frame": 548,
+   "sec": 18.2667,
+   "volume": 0.2333,
+   "link": 0,
+   "step": 3,
+   "foot": "right"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-connects-to.wav",
+   "frame": 623,
+   "sec": 20.7667,
+   "volume": 1.0,
+   "link": 1,
+   "type": "connects-to",
+   "part": "walk"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-05.wav",
+   "frame": 647,
+   "sec": 21.5667,
+   "volume": 0.2679,
+   "link": 1,
+   "step": 0,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-06.wav",
+   "frame": 662,
+   "sec": 22.0667,
+   "volume": 0.2177,
+   "link": 1,
+   "step": 1,
+   "foot": "right"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-07.wav",
+   "frame": 677,
+   "sec": 22.5667,
+   "volume": 0.25,
+   "link": 1,
+   "step": 2,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-08.wav",
+   "frame": 692,
+   "sec": 23.0667,
+   "volume": 0.287,
+   "link": 1,
+   "step": 3,
+   "foot": "right"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-couples-with.wav",
+   "frame": 767,
+   "sec": 25.5667,
+   "volume": 1.0,
+   "link": 2,
+   "type": "couples-with",
+   "part": "walk"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-09.wav",
+   "frame": 791,
+   "sec": 26.3667,
+   "volume": 0.2333,
+   "link": 2,
+   "step": 0,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-10.wav",
+   "frame": 806,
+   "sec": 26.8667,
+   "volume": 0.2679,
+   "link": 2,
+   "step": 1,
+   "foot": "right"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-11.wav",
+   "frame": 821,
+   "sec": 27.3667,
+   "volume": 0.2177,
+   "link": 2,
+   "step": 2,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-12.wav",
+   "frame": 836,
+   "sec": 27.8667,
+   "volume": 0.25,
+   "link": 2,
+   "step": 3,
+   "foot": "right"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-deepens.wav",
+   "frame": 911,
+   "sec": 30.3667,
+   "volume": 1.0,
+   "link": 3,
+   "type": "deepens",
+   "part": "walk"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-13.wav",
+   "frame": 935,
+   "sec": 31.1667,
+   "volume": 0.287,
+   "link": 3,
+   "step": 0,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-14.wav",
+   "frame": 950,
+   "sec": 31.6667,
+   "volume": 0.2333,
+   "link": 3,
+   "step": 1,
+   "foot": "right"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-15.wav",
+   "frame": 965,
+   "sec": 32.1667,
+   "volume": 0.2679,
+   "link": 3,
+   "step": 2,
+   "foot": "left"
+  },
+  {
+   "kind": "step",
+   "file": "audio/step-16.wav",
+   "frame": 980,
+   "sec": 32.6667,
+   "volume": 0.2177,
+   "link": 3,
+   "step": 3,
+   "foot": "right"
+  },
+  {
+   "kind": "voice",
+   "file": "audio/voice-s4.wav",
+   "frame": 1049,
+   "sec": 34.9667,
+   "volume": 1.0,
+   "id": "s4",
+   "text": "One of its links leads back, to a page already walked, so the walk ends.",
+   "dur_frames": 137,
+   "heard_frame": 1059,
+   "lead_frames": 10
+  },
+  {
+   "kind": "voice",
+   "file": "audio/voice-s3.wav",
+   "frame": 1187,
+   "sec": 39.5667,
+   "volume": 1.0,
+   "id": "s3",
+   "text": "The first page and the last both mirror the same page. No link joins the two. One reading: both change scale, to see what a thing is.",
+   "dur_frames": 267,
+   "heard_frame": 1196,
+   "lead_frames": 9
+  },
+  {
+   "kind": "voice",
+   "file": "audio/voice-s5.wav",
+   "frame": 1455,
+   "sec": 48.5,
+   "volume": 1.0,
+   "id": "s5",
+   "text": "Take out the walking, and the route is a song.",
+   "dur_frames": 90,
+   "heard_frame": 1464,
+   "lead_frames": 9
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-mirrors.wav",
+   "frame": 1554,
+   "sec": 51.8,
+   "volume": 1.0,
+   "link": 0,
+   "type": "mirrors",
+   "part": "reprise"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-connects-to.wav",
+   "frame": 1569,
+   "sec": 52.3,
+   "volume": 1.0,
+   "link": 1,
+   "type": "connects-to",
+   "part": "reprise"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-couples-with.wav",
+   "frame": 1584,
+   "sec": 52.8,
+   "volume": 1.0,
+   "link": 2,
+   "type": "couples-with",
+   "part": "reprise"
+  },
+  {
+   "kind": "note",
+   "file": "audio/note-deepens.wav",
+   "frame": 1599,
+   "sec": 53.3,
+   "volume": 1.0,
+   "link": 3,
+   "type": "deepens",
+   "part": "reprise"
+  }
+ ],
+ "picture": [
+  {
+   "frame": 0,
+   "what": "start"
+  },
+  {
+   "frame": 9,
+   "what": "flash",
+   "link": 0,
+   "part": "hook"
+  },
+  {
+   "frame": 24,
+   "what": "flash",
+   "link": 1,
+   "part": "hook"
+  },
+  {
+   "frame": 39,
+   "what": "flash",
+   "link": 2,
+   "part": "hook"
+  },
+  {
+   "frame": 54,
+   "what": "flash",
+   "link": 3,
+   "part": "hook"
+  },
+  {
+   "frame": 129,
+   "what": "reset"
+  },
+  {
+   "frame": 184,
+   "what": "blink_links"
+  },
+  {
+   "frame": 208,
+   "what": "colour_links"
+  },
+  {
+   "frame": 286,
+   "what": "door"
+  },
+  {
+   "frame": 338,
+   "what": "door_ring"
+  },
+  {
+   "frame": 425,
+   "what": "door_fan"
+  },
+  {
+   "frame": 479,
+   "what": "enter_link",
+   "link": 0
+  },
+  {
+   "frame": 503,
+   "what": "step",
+   "link": 0,
+   "step": 0
+  },
+  {
+   "frame": 518,
+   "what": "step",
+   "link": 0,
+   "step": 1
+  },
+  {
+   "frame": 533,
+   "what": "step",
+   "link": 0,
+   "step": 2
+  },
+  {
+   "frame": 548,
+   "what": "arrive",
+   "link": 0,
+   "step": 3
+  },
+  {
+   "frame": 623,
+   "what": "enter_link",
+   "link": 1
+  },
+  {
+   "frame": 647,
+   "what": "step",
+   "link": 1,
+   "step": 0
+  },
+  {
+   "frame": 662,
+   "what": "step",
+   "link": 1,
+   "step": 1
+  },
+  {
+   "frame": 677,
+   "what": "step",
+   "link": 1,
+   "step": 2
+  },
+  {
+   "frame": 692,
+   "what": "arrive",
+   "link": 1,
+   "step": 3
+  },
+  {
+   "frame": 767,
+   "what": "enter_link",
+   "link": 2
+  },
+  {
+   "frame": 791,
+   "what": "step",
+   "link": 2,
+   "step": 0
+  },
+  {
+   "frame": 806,
+   "what": "step",
+   "link": 2,
+   "step": 1
+  },
+  {
+   "frame": 821,
+   "what": "step",
+   "link": 2,
+   "step": 2
+  },
+  {
+   "frame": 836,
+   "what": "arrive",
+   "link": 2,
+   "step": 3
+  },
+  {
+   "frame": 911,
+   "what": "enter_link",
+   "link": 3
+  },
+  {
+   "frame": 935,
+   "what": "step",
+   "link": 3,
+   "step": 0
+  },
+  {
+   "frame": 950,
+   "what": "step",
+   "link": 3,
+   "step": 1
+  },
+  {
+   "frame": 965,
+   "what": "step",
+   "link": 3,
+   "step": 2
+  },
+  {
+   "frame": 980,
+   "what": "arrive",
+   "link": 3,
+   "step": 3
+  },
+  {
+   "frame": 1059,
+   "what": "next_link"
+  },
+  {
+   "frame": 1100,
+   "what": "pulse_page",
+   "page": 1
+  },
+  {
+   "frame": 1143,
+   "what": "walk_ends"
+  },
+  {
+   "frame": 1196,
+   "what": "turned_up"
+  },
+  {
+   "frame": 1235,
+   "what": "both_mirror"
+  },
+  {
+   "frame": 1291,
+   "what": "no_link"
+  },
+  {
+   "frame": 1343,
+   "what": "reading"
+  },
+  {
+   "frame": 1464,
+   "what": "no_walking"
+  },
+  {
+   "frame": 1496,
+   "what": "song_ready"
+  },
+  {
+   "frame": 1554,
+   "what": "flash",
+   "link": 0,
+   "part": "reprise"
+  },
+  {
+   "frame": 1569,
+   "what": "flash",
+   "link": 1,
+   "part": "reprise"
+  },
+  {
+   "frame": 1584,
+   "what": "flash",
+   "link": 2,
+   "part": "reprise"
+  },
+  {
+   "frame": 1599,
+   "what": "flash",
+   "link": 3,
+   "part": "reprise"
+  },
+  {
+   "frame": 1635,
+   "what": "credit"
+  }
+ ],
+ "captions": [
+  {
+   "frame": 0,
+   "l1": "LISTEN.",
+   "l2": "four sounds, one after another",
+   "l3": "",
+   "colour": null,
+   "why": "frame 0"
+  },
+  {
+   "frame": 129,
+   "l1": "That was a walk through the palace.",
+   "l2": "dot = a page  \u00b7  line = a link one page declares to another",
+   "l3": "",
+   "colour": null,
+   "why": "s1 starts"
+  },
+  {
+   "frame": 184,
+   "l1": "This walk: 5 pages, joined by 4 links.",
+   "l2": "dot = a page  \u00b7  line = a link one page declares to another",
+   "l3": "",
+   "colour": null,
+   "why": "s1 'Four'"
+  },
+  {
+   "frame": 208,
+   "l1": "Each link names its kind.",
+   "l2": "mirrors  \u00b7  connects-to  \u00b7  couples-with  \u00b7  deepens",
+   "l3": "",
+   "colour": "types",
+   "why": "s1 'and each kind'"
+  },
+  {
+   "frame": 286,
+   "l1": "THE DOOR  \u00b7  where a walk starts",
+   "l2": "",
+   "l3": "",
+   "colour": null,
+   "why": "s2 starts"
+  },
+  {
+   "frame": 338,
+   "l1": "THE DOOR  \u00b7  where a walk starts",
+   "l2": "first on the Palace Map's list of quiet pages: no use in 90 days",
+   "l3": "the Palace Map: a build of every page and typed link, this one made 29 Nov 2026",
+   "colour": null,
+   "why": "s2 'The map counts'"
+  },
+  {
+   "frame": 425,
+   "l1": "PAGE 1 OF 5  \u00b7  The View From Above",
+   "l2": "zoom out until a worry is its true size",
+   "l3": "",
+   "colour": null,
+   "why": "after s2, silent"
+  },
+  {
+   "frame": 479,
+   "l1": "LINK 1 OF 4  \u00b7  mirrors",
+   "l2": "Walk Ceremony: \"hold two things together\"",
+   "l3": "the sound: one note, then the same note from the other side",
+   "colour": "mirrors",
+   "why": "note 1"
+  },
+  {
+   "frame": 548,
+   "l1": "PAGE 2 OF 5  \u00b7  Hyperdimensional Prism",
+   "l2": "the walker noticed: it calls a walk \"rotating the prism\"",
+   "l3": "",
+   "colour": null,
+   "why": "step 4 of link 1"
+  },
+  {
+   "frame": 623,
+   "l1": "LINK 2 OF 4  \u00b7  connects-to",
+   "l2": "Walk Ceremony: \"follow it with curiosity\"",
+   "l3": "the sound: one plain note, in the middle",
+   "colour": "connects-to",
+   "why": "note 2"
+  },
+  {
+   "frame": 692,
+   "l1": "PAGE 3 OF 5  \u00b7  Compressor Design",
+   "l2": "a window of time, 11 ms long",
+   "l3": "",
+   "colour": null,
+   "why": "step 4 of link 2"
+  },
+  {
+   "frame": 767,
+   "l1": "LINK 3 OF 4  \u00b7  couples-with",
+   "l2": "Walk Ceremony: \"how these two things move together\"",
+   "l3": "the sound: two notes struck together, stepping up together",
+   "colour": "couples-with",
+   "why": "note 3"
+  },
+  {
+   "frame": 836,
+   "l1": "PAGE 4 OF 5  \u00b7  Retrospective Delay",
+   "l2": "the same window, one measure long",
+   "l3": "the walker noticed: the ghost here is \"dormant\", the door's word for a page left to die",
+   "colour": null,
+   "why": "step 4 of link 3"
+  },
+  {
+   "frame": 911,
+   "l1": "LINK 4 OF 4  \u00b7  deepens",
+   "l2": "Walk Ceremony gives no question for deepens",
+   "l3": "SCHEMA: \"the target is the ground\"  \u00b7  the sound: a note, then its octave below",
+   "colour": "deepens",
+   "why": "note 4"
+  },
+  {
+   "frame": 980,
+   "l1": "PAGE 5 OF 5  \u00b7  Frequency-Time Duality",
+   "l2": "only the time changed",
+   "l3": "",
+   "colour": null,
+   "why": "step 4 of link 4"
+  },
+  {
+   "frame": 1059,
+   "l1": "One of its links leads back.",
+   "l2": "mirrors  \u2192  Hyperdimensional Prism, page 2 of this walk",
+   "l3": "",
+   "colour": "mirrors",
+   "why": "s4 starts"
+  },
+  {
+   "frame": 1143,
+   "l1": "So the walk ends.",
+   "l2": "Walk Ceremony: \"begins to feel familiar\"",
+   "l3": "",
+   "colour": null,
+   "why": "s4 'so the walk ends'"
+  },
+  {
+   "frame": 1196,
+   "l1": "WHAT THE WALK TURNED UP",
+   "l2": "",
+   "l3": "",
+   "colour": null,
+   "why": "s3 starts"
+  },
+  {
+   "frame": 1235,
+   "l1": "WHAT THE WALK TURNED UP",
+   "l2": "pages 1 and 5 both mirror page 2",
+   "l3": "",
+   "colour": "mirrors-l2",
+   "why": "s3 'both mirror'"
+  },
+  {
+   "frame": 1291,
+   "l1": "WHAT THE WALK TURNED UP",
+   "l2": "pages 1 and 5 both mirror page 2  \u00b7  no link joins 1 and 5",
+   "l3": "",
+   "colour": "mirrors-l2",
+   "why": "s3 'No link'"
+  },
+  {
+   "frame": 1343,
+   "l1": "WHAT THE WALK TURNED UP",
+   "l2": "one reading: both change scale to see what a thing is",
+   "l3": "pages 1 and 5 both mirror page 2  \u00b7  no link joins 1 and 5",
+   "colour": null,
+   "why": "s3 'One reading'"
+  },
+  {
+   "frame": 1464,
+   "l1": "Take out the walking.",
+   "l2": "the same four sounds, in the same order",
+   "l3": "",
+   "colour": null,
+   "why": "s5 starts"
+  },
+  {
+   "frame": 1496,
+   "l1": "The route is a song.",
+   "l2": "the same four sounds, in the same order",
+   "l3": "",
+   "colour": null,
+   "why": "s5 'and the route'"
+  },
+  {
+   "frame": 1635,
+   "l1": "Real: the path, its 5 pages, every page one link away.",
+   "l2": "86 pages and 107 links, from the Palace Map of 29 Nov 2026.",
+   "l3": "Chosen: the four sounds, where the dots sit. Footsteps: made by a model. Voice: synthetic.",
+   "colour": null,
+   "why": "after the last note"
+  }
+ ],
+ "strip": "ONE WALK THROUGH THE PALACE  \u00b7  WALKED FOR THIS FILM, 29 NOV 2026  \u00b7  STUDY"
+}

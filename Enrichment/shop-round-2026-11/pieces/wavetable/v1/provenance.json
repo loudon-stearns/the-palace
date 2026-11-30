@@ -1,0 +1,188 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "tones": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "A bell built by the page's rule (partial n at f1 x n^1.5, f1 = 187.5 Hz) and 256 consecutive samples of it repeated; an FFT of those samples has energy only at whole multiples of 187.5 Hz, and each bell tone's loudest landing is its nearest multiple.",
+      "chain": [
+        "Sound from Code"
+      ],
+      "run": "$HOME/.local/pipx/venvs/manim/bin/python sound.py tones",
+      "seed": 1978,
+      "inputs": {
+        "sound.py": "6ea5182881f6575d"
+      },
+      "outputs": {
+        "bell.wav": "f05fdbaef0de2692",
+        "loop.wav": "40dd268cedd8943a",
+        "arrays.npz": "c5d16b1f99cacdeb",
+        "numbers.json": "b4d3607d76125fd6"
+      },
+      "made": "2026-11-17T11:55:09.231Z",
+      "seconds": 0.3,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "narration": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Four sentences read by Kokoro (af_heart), each with Kokoro's own word start times kept, so drawings can be cued with no Whisper pass.",
+      "chain": [
+        "Kokoro"
+      ],
+      "run": "$HOME/.venvs/kokoro/bin/python narrate.py all",
+      "seed": null,
+      "inputs": {
+        "narrate.py": "d4e4e49e350a16c5",
+        "script.py": "142aac95d79c3b4d"
+      },
+      "outputs": {
+        "narration.json": "02a12da95e946a0a",
+        "voice/s1.wav": "1606fef4157d6b24",
+        "voice/s2.wav": "3d6cedd012e7720c",
+        "voice/s3.wav": "ac41bdcb2f97bb26",
+        "voice/s4.wav": "0a35a7d1fb096ecc"
+      },
+      "made": "2026-11-17T11:55:20.554Z",
+      "seconds": 11.3,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "film-cue": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "The film by the Shop's known recipe: Manim renders silent and cues from Kokoro's word times, Sound from Code mixes the track from the scene's cue sheet, ffmpeg joins at -16 LUFS. Every sound sits within one frame of where the scene logged it.",
+      "chain": [
+        "Manim CE",
+        "Sound from Code",
+        "ffmpeg"
+      ],
+      "run": "ROUTE=cue manim -qm --disable_caching --media_dir _manim_media film.py Film && $HOME/.local/pipx/venvs/manim/bin/python sound.py mix cues-cue.json soundtrack-cue.wav && python3 join.py cue",
+      "seed": null,
+      "inputs": {
+        "film.py": "9d35dca129ce8705",
+        "script.py": "142aac95d79c3b4d",
+        "sound.py": "6ea5182881f6575d",
+        "join.py": "4386f4457ee308d4",
+        "arrays.npz": "c5d16b1f99cacdeb",
+        "numbers.json": "b4d3607d76125fd6",
+        "narration.json": "02a12da95e946a0a",
+        "bell.wav": "f05fdbaef0de2692",
+        "loop.wav": "40dd268cedd8943a",
+        "voice/s1.wav": "1606fef4157d6b24",
+        "voice/s2.wav": "3d6cedd012e7720c",
+        "voice/s3.wav": "ac41bdcb2f97bb26",
+        "voice/s4.wav": "0a35a7d1fb096ecc"
+      },
+      "outputs": {
+        "wavetable-bell-cue.mp4": "4850072161ef0cf8",
+        "cues-cue.json": "17b413f89291615f",
+        "soundtrack-cue.wav": "57faf222d0d41595",
+        "join-cue.json": "02cb71e6b7087ac2"
+      },
+      "made": "2026-11-17T11:55:36.102Z",
+      "seconds": 15.5,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "film-vo": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "The same film with manim-voiceover 0.4.0 driving it: a Kokoro speech service written for this piece speaks each sentence inside the render, bookmarks cue the drawings from Kokoro's word times, Manim writes the audio. It lands on the same frames as the cue-sheet route.",
+      "chain": [
+        "Manim CE",
+        "Kokoro",
+        "ffmpeg"
+      ],
+      "run": "bash setup-vo.sh && rm -rf _manim_media_vo/voiceovers && ROUTE=vo .venvs/vo/bin/python -m manim -qm --disable_caching --media_dir _manim_media_vo film.py Film && python3 join.py vo",
+      "seed": null,
+      "inputs": {
+        "film.py": "9d35dca129ce8705",
+        "script.py": "142aac95d79c3b4d",
+        "kokoro_service.py": "ea8d5dab6148a9ca",
+        "narrate.py": "d4e4e49e350a16c5",
+        "join.py": "4386f4457ee308d4",
+        "setup-vo.sh": "c704d6662a7f14d9",
+        "arrays.npz": "c5d16b1f99cacdeb",
+        "numbers.json": "b4d3607d76125fd6",
+        "bell.wav": "f05fdbaef0de2692",
+        "loop.wav": "40dd268cedd8943a"
+      },
+      "outputs": {
+        "wavetable-bell-vo.mp4": "dc14ad24a02501e1",
+        "cues-vo.json": "63bc1b88995f7188",
+        "join-vo.json": "91e2c81a9a56e289"
+      },
+      "made": "2026-11-17T11:56:17.253Z",
+      "seconds": 41.1,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "readback": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Whisper (base) reads both final tracks back and the words match the script; cross-correlation finds every sentence and tone where the scene logged it; the two routes' tracks are the same sound.",
+      "chain": [
+        "Whisper",
+        "ffmpeg"
+      ],
+      "run": "$HOME/.local/pipx/venvs/manim/bin/python check.py > check-stdout.txt",
+      "seed": null,
+      "inputs": {
+        "check.py": "0cb75a53462a8e75",
+        "wavetable-bell-cue.mp4": "4850072161ef0cf8",
+        "wavetable-bell-vo.mp4": "dc14ad24a02501e1"
+      },
+      "outputs": {
+        "check-report.json": "d39c6a2777ad5e1d",
+        "readback/cue.json": "4796e8cb4919b2ac",
+        "readback/vo.json": "7288159daafb4946"
+      },
+      "made": "2026-11-17T11:56:37.582Z",
+      "seconds": 20.3,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-17T11:56:37.586Z",
+      "jobs": [
+        "tones",
+        "narration",
+        "film-cue",
+        "film-vo",
+        "readback"
+      ],
+      "by": "wavetable maker",
+      "ledgers": {
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md",
+        "Kokoro": "one line on Shop/Kokoro/Kokoro — tuning.md",
+        "Manim CE": "one line on Shop/Manim CE/Manim CE — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md",
+        "Whisper": "one line on Shop/Whisper/Whisper — tuning.md"
+      }
+    }
+  ]
+}

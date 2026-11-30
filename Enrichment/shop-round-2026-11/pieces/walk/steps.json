@@ -1,0 +1,151 @@
+{
+ "made": "2026-11-29",
+ "prompt": "a single footstep on a stone floor, close, then silence",
+ "model": "small-sfx",
+ "settings": "steps 8, cfg 1.0, pingpong (defaults)",
+ "load_sec": 7.0,
+ "gen_sec_each": [
+  1.49,
+  0.58,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.66,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.58,
+  0.59,
+  0.59,
+  0.59,
+  0.59,
+  0.6
+ ],
+ "takes": 24,
+ "usable": 22,
+ "kept": [
+  {
+   "file": "steps/step-01.wav",
+   "seed": 2001,
+   "sec": 0.202,
+   "isolation_db": 48.5,
+   "onset_ms_in_file": 4.3
+  },
+  {
+   "file": "steps/step-02.wav",
+   "seed": 2002,
+   "sec": 0.222,
+   "isolation_db": 52.8,
+   "onset_ms_in_file": 6.4
+  },
+  {
+   "file": "steps/step-03.wav",
+   "seed": 2003,
+   "sec": 0.117,
+   "isolation_db": 57.9,
+   "onset_ms_in_file": 7.8
+  },
+  {
+   "file": "steps/step-04.wav",
+   "seed": 2004,
+   "sec": 0.142,
+   "isolation_db": 52.0,
+   "onset_ms_in_file": 6.6
+  },
+  {
+   "file": "steps/step-05.wav",
+   "seed": 2005,
+   "sec": 0.441,
+   "isolation_db": 49.0,
+   "onset_ms_in_file": 5.6
+  },
+  {
+   "file": "steps/step-06.wav",
+   "seed": 2007,
+   "sec": 0.336,
+   "isolation_db": 60.5,
+   "onset_ms_in_file": 5.8
+  },
+  {
+   "file": "steps/step-07.wav",
+   "seed": 2010,
+   "sec": 0.197,
+   "isolation_db": 53.5,
+   "onset_ms_in_file": 6.7
+  },
+  {
+   "file": "steps/step-08.wav",
+   "seed": 2011,
+   "sec": 0.231,
+   "isolation_db": 51.4,
+   "onset_ms_in_file": 6.3
+  },
+  {
+   "file": "steps/step-09.wav",
+   "seed": 2014,
+   "sec": 0.182,
+   "isolation_db": 53.5,
+   "onset_ms_in_file": 3.6
+  },
+  {
+   "file": "steps/step-10.wav",
+   "seed": 2015,
+   "sec": 0.231,
+   "isolation_db": 52.3,
+   "onset_ms_in_file": 2.5
+  },
+  {
+   "file": "steps/step-11.wav",
+   "seed": 2016,
+   "sec": 0.182,
+   "isolation_db": 47.4,
+   "onset_ms_in_file": 5.6
+  },
+  {
+   "file": "steps/step-12.wav",
+   "seed": 2017,
+   "sec": 0.167,
+   "isolation_db": 56.6,
+   "onset_ms_in_file": 4.4
+  },
+  {
+   "file": "steps/step-13.wav",
+   "seed": 2019,
+   "sec": 0.336,
+   "isolation_db": 55.9,
+   "onset_ms_in_file": 3.6
+  },
+  {
+   "file": "steps/step-14.wav",
+   "seed": 2020,
+   "sec": 0.112,
+   "isolation_db": 52.8,
+   "onset_ms_in_file": 5.7
+  },
+  {
+   "file": "steps/step-15.wav",
+   "seed": 2021,
+   "sec": 0.281,
+   "isolation_db": 53.2,
+   "onset_ms_in_file": 3.9
+  },
+  {
+   "file": "steps/step-16.wav",
+   "seed": 2022,
+   "sec": 0.172,
+   "isolation_db": 53.3,
+   "onset_ms_in_file": 4.1
+  }
+ ],
+ "kept_by": "cut between 0.08 and 0.6 s, then the sixteen whose onset stands furthest above the 0.3 s before it",
+ "heard_by": "nobody"
+}

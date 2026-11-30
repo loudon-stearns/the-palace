@@ -1,0 +1,48 @@
+1
+00:00:04,208 --> 00:00:05,175
+That was a bell.
+
+2
+00:00:05,195 --> 00:00:07,758
+Four of its six tones sit between the lines.
+
+3
+00:00:08,067 --> 00:00:10,717
+Now cut out one tiny slice, and loop it.
+
+4
+00:00:13,342 --> 00:00:14,634
+Two things changed.
+
+5
+00:00:14,654 --> 00:00:16,222
+A loop cannot die away.
+
+6
+00:00:16,242 --> 00:00:18,917
+And those four tones jumped onto the lines.
+
+7
+00:00:19,742 --> 00:00:21,385
+So change one thing only.
+
+8
+00:00:21,405 --> 00:00:23,460
+Same strike, same dying away.
+
+9
+00:00:23,480 --> 00:00:25,467
+Only the four tones moved.
+
+10
+00:00:33,733 --> 00:00:36,150
+That is what a wavetable does to a bell.
+
+11
+00:00:36,170 --> 00:00:37,326
+One way back:
+
+12
+00:00:37,346 --> 00:00:40,433
+let a second oscillator push the loop while it plays.
+

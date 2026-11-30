@@ -1,0 +1,803 @@
+{
+ "checked": "2026-11-17T12:29:36.573Z",
+ "chromium": "147.0.7727.15",
+ "how": "headless Chromium; latency on the audio clock from the call to the first sample above -80 dBFS, 8 presses each, A4; loops from 10 s holds rendered offline at full breath",
+ "context": {
+  "sampleRate": 44100,
+  "baseLatency": 0.005804988662131519,
+  "state": "running"
+ },
+ "latency_ms": {
+  "Tone.Sampler, as shipped in v1 (lookAhead 0.1, Tone.Limiter)": {
+   "ms": [
+    106.46,
+    106.46,
+    106.46,
+    106.46,
+    106.46,
+    106.46,
+    106.46,
+    106.46
+   ],
+   "median": 106.46
+  },
+  "Tone.Sampler, lookAhead 0, Tone.Limiter": {
+   "ms": [
+    6.46,
+    6.46,
+    6.46,
+    6.46,
+    6.46,
+    6.46,
+    6.46,
+    6.53
+   ],
+   "median": 6.46
+  },
+  "Tone.Sampler, lookAhead 0, no limiter": {
+   "ms": [
+    0.48,
+    0.48,
+    0.48,
+    0.48,
+    0.48,
+    0.48,
+    0.48,
+    0.48
+   ],
+   "median": 0.48
+  },
+  "Tone voice (ToneBufferSource + Filter + WaveShaper), lookAhead 0": {
+   "ms": [
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    6.39,
+    6.39
+   ],
+   "median": 0.59
+  },
+  "Tone voice, lookAhead left at 0.1": {
+   "ms": [
+    100.59,
+    100.59,
+    100.59,
+    100.59,
+    100.59,
+    100.59,
+    100.59,
+    100.59
+   ],
+   "median": 100.59
+  },
+  "plain Web Audio voice": {
+   "ms": [
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    0.59,
+    3.49
+   ],
+   "median": 0.59
+  }
+ },
+ "loops": [
+  {
+   "midi": 60,
+   "plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 2.58,
+    "step_over_own_movement_db": -0.78,
+    "worst_level_step_db": 1.8,
+    "worst_click_db": -2.17,
+    "level_at_10s_db": -13.63,
+    "level_at_1s_db": -13.24
+   },
+   "tone": {
+    "wraps": 5,
+    "own_movement_p95_db": 2.58,
+    "step_over_own_movement_db": -0.78,
+    "worst_level_step_db": 1.8,
+    "worst_click_db": -2.17,
+    "level_at_10s_db": -13.63,
+    "level_at_1s_db": -13.24
+   },
+   "mp3_plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 2.56,
+    "step_over_own_movement_db": -0.77,
+    "worst_level_step_db": 1.79,
+    "worst_click_db": -1.76,
+    "level_at_10s_db": -14.07,
+    "level_at_1s_db": -13.67
+   },
+   "tone_minus_plain_db": -97.4,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 61,
+   "plain": {
+    "wraps": 13,
+    "own_movement_p95_db": 2.07,
+    "step_over_own_movement_db": -1.69,
+    "worst_level_step_db": -0.38,
+    "worst_click_db": 4.67,
+    "level_at_10s_db": -13.91,
+    "level_at_1s_db": -15.79
+   },
+   "tone": {
+    "wraps": 13,
+    "own_movement_p95_db": 2.07,
+    "step_over_own_movement_db": -1.69,
+    "worst_level_step_db": -0.38,
+    "worst_click_db": 4.67,
+    "level_at_10s_db": -13.91,
+    "level_at_1s_db": -15.79
+   },
+   "mp3_plain": {
+    "wraps": 13,
+    "own_movement_p95_db": 2.07,
+    "step_over_own_movement_db": -1.69,
+    "worst_level_step_db": -0.38,
+    "worst_click_db": 4.66,
+    "level_at_10s_db": -14.35,
+    "level_at_1s_db": -16.23
+   },
+   "tone_minus_plain_db": -96.9,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 62,
+   "plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 3.43,
+    "step_over_own_movement_db": -2.28,
+    "worst_level_step_db": 1.15,
+    "worst_click_db": 1.63,
+    "level_at_10s_db": -15.58,
+    "level_at_1s_db": -13.54
+   },
+   "tone": {
+    "wraps": 5,
+    "own_movement_p95_db": 3.43,
+    "step_over_own_movement_db": -2.28,
+    "worst_level_step_db": 1.15,
+    "worst_click_db": 1.63,
+    "level_at_10s_db": -15.58,
+    "level_at_1s_db": -13.54
+   },
+   "mp3_plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 3.43,
+    "step_over_own_movement_db": -2.27,
+    "worst_level_step_db": 1.16,
+    "worst_click_db": 1.78,
+    "level_at_10s_db": -16.02,
+    "level_at_1s_db": -13.97
+   },
+   "tone_minus_plain_db": -97.3,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 63,
+   "plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 2.38,
+    "step_over_own_movement_db": -1.79,
+    "worst_level_step_db": -0.59,
+    "worst_click_db": -1.92,
+    "level_at_10s_db": -15.18,
+    "level_at_1s_db": -13.38
+   },
+   "tone": {
+    "wraps": 6,
+    "own_movement_p95_db": 2.38,
+    "step_over_own_movement_db": -1.79,
+    "worst_level_step_db": -0.59,
+    "worst_click_db": -1.92,
+    "level_at_10s_db": -15.18,
+    "level_at_1s_db": -13.38
+   },
+   "mp3_plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 2.35,
+    "step_over_own_movement_db": -1.67,
+    "worst_level_step_db": -0.67,
+    "worst_click_db": -1.41,
+    "level_at_10s_db": -15.62,
+    "level_at_1s_db": -13.83
+   },
+   "tone_minus_plain_db": -94,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 64,
+   "plain": {
+    "wraps": 15,
+    "own_movement_p95_db": 3.26,
+    "step_over_own_movement_db": -3,
+    "worst_level_step_db": -0.25,
+    "worst_click_db": -3.45,
+    "level_at_10s_db": -14.28,
+    "level_at_1s_db": -10.2
+   },
+   "tone": {
+    "wraps": 15,
+    "own_movement_p95_db": 3.26,
+    "step_over_own_movement_db": -3,
+    "worst_level_step_db": -0.25,
+    "worst_click_db": -3.45,
+    "level_at_10s_db": -14.28,
+    "level_at_1s_db": -10.2
+   },
+   "mp3_plain": {
+    "wraps": 15,
+    "own_movement_p95_db": 3.2,
+    "step_over_own_movement_db": -2.94,
+    "worst_level_step_db": -0.27,
+    "worst_click_db": -3.39,
+    "level_at_10s_db": -14.72,
+    "level_at_1s_db": -10.65
+   },
+   "tone_minus_plain_db": -93.3,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 65,
+   "plain": {
+    "wraps": 10,
+    "own_movement_p95_db": 2.06,
+    "step_over_own_movement_db": -1.7,
+    "worst_level_step_db": -0.35,
+    "worst_click_db": -0.8,
+    "level_at_10s_db": -14.42,
+    "level_at_1s_db": -16.78
+   },
+   "tone": {
+    "wraps": 10,
+    "own_movement_p95_db": 2.06,
+    "step_over_own_movement_db": -1.7,
+    "worst_level_step_db": -0.35,
+    "worst_click_db": -0.8,
+    "level_at_10s_db": -14.42,
+    "level_at_1s_db": -16.78
+   },
+   "mp3_plain": {
+    "wraps": 10,
+    "own_movement_p95_db": 2.03,
+    "step_over_own_movement_db": -1.59,
+    "worst_level_step_db": -0.45,
+    "worst_click_db": -0.8,
+    "level_at_10s_db": -14.86,
+    "level_at_1s_db": -17.2
+   },
+   "tone_minus_plain_db": -96.9,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 67,
+   "plain": {
+    "wraps": 12,
+    "own_movement_p95_db": 3.62,
+    "step_over_own_movement_db": -0.83,
+    "worst_level_step_db": 2.79,
+    "worst_click_db": -0.69,
+    "level_at_10s_db": -13.91,
+    "level_at_1s_db": -16.35
+   },
+   "tone": {
+    "wraps": 12,
+    "own_movement_p95_db": 3.62,
+    "step_over_own_movement_db": -0.83,
+    "worst_level_step_db": 2.79,
+    "worst_click_db": -0.69,
+    "level_at_10s_db": -13.91,
+    "level_at_1s_db": -16.35
+   },
+   "mp3_plain": {
+    "wraps": 12,
+    "own_movement_p95_db": 3.62,
+    "step_over_own_movement_db": -0.81,
+    "worst_level_step_db": 2.81,
+    "worst_click_db": -0.69,
+    "level_at_10s_db": -14.34,
+    "level_at_1s_db": -16.78
+   },
+   "tone_minus_plain_db": -97.3,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 68,
+   "plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 0.86,
+    "step_over_own_movement_db": -0.67,
+    "worst_level_step_db": -0.19,
+    "worst_click_db": -0.49,
+    "level_at_10s_db": -14.78,
+    "level_at_1s_db": -16.52
+   },
+   "tone": {
+    "wraps": 6,
+    "own_movement_p95_db": 0.86,
+    "step_over_own_movement_db": -0.67,
+    "worst_level_step_db": -0.19,
+    "worst_click_db": -0.49,
+    "level_at_10s_db": -14.78,
+    "level_at_1s_db": -16.52
+   },
+   "mp3_plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 0.85,
+    "step_over_own_movement_db": -0.66,
+    "worst_level_step_db": -0.19,
+    "worst_click_db": -0.6,
+    "level_at_10s_db": -15.22,
+    "level_at_1s_db": -16.95
+   },
+   "tone_minus_plain_db": -97.4,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 69,
+   "plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 3.99,
+    "step_over_own_movement_db": -1.61,
+    "worst_level_step_db": -2.38,
+    "worst_click_db": 0.45,
+    "level_at_10s_db": -14.19,
+    "level_at_1s_db": -11.08
+   },
+   "tone": {
+    "wraps": 6,
+    "own_movement_p95_db": 3.99,
+    "step_over_own_movement_db": -1.61,
+    "worst_level_step_db": -2.38,
+    "worst_click_db": 0.45,
+    "level_at_10s_db": -14.19,
+    "level_at_1s_db": -11.08
+   },
+   "mp3_plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 4.01,
+    "step_over_own_movement_db": -1.62,
+    "worst_level_step_db": -2.39,
+    "worst_click_db": 0.45,
+    "level_at_10s_db": -14.64,
+    "level_at_1s_db": -11.51
+   },
+   "tone_minus_plain_db": -96.1,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 71,
+   "plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 5.76,
+    "step_over_own_movement_db": -5.3,
+    "worst_level_step_db": -0.46,
+    "worst_click_db": 1.1,
+    "level_at_10s_db": -12.82,
+    "level_at_1s_db": -15.08
+   },
+   "tone": {
+    "wraps": 6,
+    "own_movement_p95_db": 5.76,
+    "step_over_own_movement_db": -5.3,
+    "worst_level_step_db": -0.46,
+    "worst_click_db": 1.1,
+    "level_at_10s_db": -12.82,
+    "level_at_1s_db": -15.08
+   },
+   "mp3_plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 5.75,
+    "step_over_own_movement_db": -5.18,
+    "worst_level_step_db": -0.57,
+    "worst_click_db": 1,
+    "level_at_10s_db": -13.27,
+    "level_at_1s_db": -15.52
+   },
+   "tone_minus_plain_db": -96.3,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 72,
+   "plain": {
+    "wraps": 20,
+    "own_movement_p95_db": 1.38,
+    "step_over_own_movement_db": -0.99,
+    "worst_level_step_db": 0.39,
+    "worst_click_db": 6.26,
+    "level_at_10s_db": -14.49,
+    "level_at_1s_db": -16.58
+   },
+   "tone": {
+    "wraps": 20,
+    "own_movement_p95_db": 1.38,
+    "step_over_own_movement_db": -0.99,
+    "worst_level_step_db": 0.39,
+    "worst_click_db": 6.26,
+    "level_at_10s_db": -14.49,
+    "level_at_1s_db": -16.58
+   },
+   "mp3_plain": {
+    "wraps": 20,
+    "own_movement_p95_db": 1.37,
+    "step_over_own_movement_db": -0.97,
+    "worst_level_step_db": 0.41,
+    "worst_click_db": 7.04,
+    "level_at_10s_db": -14.93,
+    "level_at_1s_db": -17.02
+   },
+   "tone_minus_plain_db": -96.9,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 73,
+   "plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 1.03,
+    "step_over_own_movement_db": -0.51,
+    "worst_level_step_db": 0.51,
+    "worst_click_db": -0.76,
+    "level_at_10s_db": -14.14,
+    "level_at_1s_db": -14.8
+   },
+   "tone": {
+    "wraps": 5,
+    "own_movement_p95_db": 1.03,
+    "step_over_own_movement_db": -0.51,
+    "worst_level_step_db": 0.51,
+    "worst_click_db": -0.76,
+    "level_at_10s_db": -14.14,
+    "level_at_1s_db": -14.8
+   },
+   "mp3_plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 0.97,
+    "step_over_own_movement_db": -0.47,
+    "worst_level_step_db": 0.5,
+    "worst_click_db": -0.8,
+    "level_at_10s_db": -14.59,
+    "level_at_1s_db": -15.23
+   },
+   "tone_minus_plain_db": -96.9,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 74,
+   "plain": {
+    "wraps": 7,
+    "own_movement_p95_db": 2.02,
+    "step_over_own_movement_db": -1.81,
+    "worst_level_step_db": 0.21,
+    "worst_click_db": 4.56,
+    "level_at_10s_db": -14.41,
+    "level_at_1s_db": -16.32
+   },
+   "tone": {
+    "wraps": 7,
+    "own_movement_p95_db": 2.02,
+    "step_over_own_movement_db": -1.81,
+    "worst_level_step_db": 0.21,
+    "worst_click_db": 4.56,
+    "level_at_10s_db": -14.41,
+    "level_at_1s_db": -16.32
+   },
+   "mp3_plain": {
+    "wraps": 7,
+    "own_movement_p95_db": 2.01,
+    "step_over_own_movement_db": -1.81,
+    "worst_level_step_db": 0.2,
+    "worst_click_db": 3.95,
+    "level_at_10s_db": -14.86,
+    "level_at_1s_db": -16.75
+   },
+   "tone_minus_plain_db": -97.2,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 76,
+   "plain": {
+    "wraps": 9,
+    "own_movement_p95_db": 4.07,
+    "step_over_own_movement_db": -3.52,
+    "worst_level_step_db": 0.55,
+    "worst_click_db": -3.55,
+    "level_at_10s_db": -14.96,
+    "level_at_1s_db": -15.6
+   },
+   "tone": {
+    "wraps": 9,
+    "own_movement_p95_db": 4.07,
+    "step_over_own_movement_db": -3.52,
+    "worst_level_step_db": 0.55,
+    "worst_click_db": -3.55,
+    "level_at_10s_db": -14.96,
+    "level_at_1s_db": -15.6
+   },
+   "mp3_plain": {
+    "wraps": 9,
+    "own_movement_p95_db": 4.01,
+    "step_over_own_movement_db": -3.5,
+    "worst_level_step_db": 0.5,
+    "worst_click_db": -4.13,
+    "level_at_10s_db": -15.44,
+    "level_at_1s_db": -15.98
+   },
+   "tone_minus_plain_db": -95.9,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 77,
+   "plain": {
+    "wraps": 4,
+    "own_movement_p95_db": 2.88,
+    "step_over_own_movement_db": -2.67,
+    "worst_level_step_db": -0.21,
+    "worst_click_db": -0.48,
+    "level_at_10s_db": -14.96,
+    "level_at_1s_db": -15.49
+   },
+   "tone": {
+    "wraps": 4,
+    "own_movement_p95_db": 2.88,
+    "step_over_own_movement_db": -2.67,
+    "worst_level_step_db": -0.21,
+    "worst_click_db": -0.48,
+    "level_at_10s_db": -14.96,
+    "level_at_1s_db": -15.49
+   },
+   "mp3_plain": {
+    "wraps": 4,
+    "own_movement_p95_db": 2.98,
+    "step_over_own_movement_db": -2.76,
+    "worst_level_step_db": -0.23,
+    "worst_click_db": -0.41,
+    "level_at_10s_db": -15.41,
+    "level_at_1s_db": -15.94
+   },
+   "tone_minus_plain_db": -95.8,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 78,
+   "plain": {
+    "wraps": 19,
+    "own_movement_p95_db": 4.1,
+    "step_over_own_movement_db": -2.39,
+    "worst_level_step_db": -1.71,
+    "worst_click_db": 3.82,
+    "level_at_10s_db": -14.58,
+    "level_at_1s_db": -13.85
+   },
+   "tone": {
+    "wraps": 19,
+    "own_movement_p95_db": 4.1,
+    "step_over_own_movement_db": -2.39,
+    "worst_level_step_db": -1.71,
+    "worst_click_db": 3.82,
+    "level_at_10s_db": -14.58,
+    "level_at_1s_db": -13.85
+   },
+   "mp3_plain": {
+    "wraps": 19,
+    "own_movement_p95_db": 4.07,
+    "step_over_own_movement_db": -2.44,
+    "worst_level_step_db": -1.63,
+    "worst_click_db": 4.58,
+    "level_at_10s_db": -15.01,
+    "level_at_1s_db": -14.27
+   },
+   "tone_minus_plain_db": -94.3,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 79,
+   "plain": {
+    "wraps": 13,
+    "own_movement_p95_db": 1.67,
+    "step_over_own_movement_db": 0.02,
+    "worst_level_step_db": 1.69,
+    "worst_click_db": 5.26,
+    "level_at_10s_db": -14.85,
+    "level_at_1s_db": -16.03
+   },
+   "tone": {
+    "wraps": 13,
+    "own_movement_p95_db": 1.67,
+    "step_over_own_movement_db": 0.02,
+    "worst_level_step_db": 1.69,
+    "worst_click_db": 5.26,
+    "level_at_10s_db": -14.85,
+    "level_at_1s_db": -16.03
+   },
+   "mp3_plain": {
+    "wraps": 13,
+    "own_movement_p95_db": 1.67,
+    "step_over_own_movement_db": 0.02,
+    "worst_level_step_db": 1.7,
+    "worst_click_db": 5.02,
+    "level_at_10s_db": -15.28,
+    "level_at_1s_db": -16.45
+   },
+   "tone_minus_plain_db": -96.1,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 80,
+   "plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 5.59,
+    "step_over_own_movement_db": -4.34,
+    "worst_level_step_db": -1.26,
+    "worst_click_db": 4.36,
+    "level_at_10s_db": -15.6,
+    "level_at_1s_db": -16.85
+   },
+   "tone": {
+    "wraps": 5,
+    "own_movement_p95_db": 5.59,
+    "step_over_own_movement_db": -4.34,
+    "worst_level_step_db": -1.26,
+    "worst_click_db": 4.36,
+    "level_at_10s_db": -15.6,
+    "level_at_1s_db": -16.85
+   },
+   "mp3_plain": {
+    "wraps": 5,
+    "own_movement_p95_db": 5.55,
+    "step_over_own_movement_db": -4.27,
+    "worst_level_step_db": -1.28,
+    "worst_click_db": 4.59,
+    "level_at_10s_db": -16.05,
+    "level_at_1s_db": -17.31
+   },
+   "tone_minus_plain_db": -97.4,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 82,
+   "plain": {
+    "wraps": 8,
+    "own_movement_p95_db": 6.33,
+    "step_over_own_movement_db": -5.4,
+    "worst_level_step_db": 0.93,
+    "worst_click_db": -0.28,
+    "level_at_10s_db": -15.24,
+    "level_at_1s_db": -11.93
+   },
+   "tone": {
+    "wraps": 8,
+    "own_movement_p95_db": 6.33,
+    "step_over_own_movement_db": -5.4,
+    "worst_level_step_db": 0.93,
+    "worst_click_db": -0.28,
+    "level_at_10s_db": -15.24,
+    "level_at_1s_db": -11.93
+   },
+   "mp3_plain": {
+    "wraps": 8,
+    "own_movement_p95_db": 6.3,
+    "step_over_own_movement_db": -4.99,
+    "worst_level_step_db": 1.31,
+    "worst_click_db": -0.53,
+    "level_at_10s_db": -15.58,
+    "level_at_1s_db": -12.24
+   },
+   "tone_minus_plain_db": -93.6,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 84,
+   "plain": {
+    "wraps": 16,
+    "own_movement_p95_db": 7.48,
+    "step_over_own_movement_db": -0.69,
+    "worst_level_step_db": 6.79,
+    "worst_click_db": -3.58,
+    "level_at_10s_db": -15.08,
+    "level_at_1s_db": -16.31
+   },
+   "tone": {
+    "wraps": 16,
+    "own_movement_p95_db": 7.48,
+    "step_over_own_movement_db": -0.69,
+    "worst_level_step_db": 6.79,
+    "worst_click_db": -3.58,
+    "level_at_10s_db": -15.08,
+    "level_at_1s_db": -16.31
+   },
+   "mp3_plain": {
+    "wraps": 16,
+    "own_movement_p95_db": 7.5,
+    "step_over_own_movement_db": -0.74,
+    "worst_level_step_db": 6.76,
+    "worst_click_db": -3.4,
+    "level_at_10s_db": -15.5,
+    "level_at_1s_db": -16.76
+   },
+   "tone_minus_plain_db": -94.7,
+   "tail_after_release_db": -180
+  },
+  {
+   "midi": 85,
+   "plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 9.77,
+    "step_over_own_movement_db": -6.72,
+    "worst_level_step_db": -3.05,
+    "worst_click_db": 0.55,
+    "level_at_10s_db": -15.55,
+    "level_at_1s_db": -17.57
+   },
+   "tone": {
+    "wraps": 6,
+    "own_movement_p95_db": 9.77,
+    "step_over_own_movement_db": -6.72,
+    "worst_level_step_db": -3.05,
+    "worst_click_db": 0.55,
+    "level_at_10s_db": -15.55,
+    "level_at_1s_db": -17.57
+   },
+   "mp3_plain": {
+    "wraps": 6,
+    "own_movement_p95_db": 9.6,
+    "step_over_own_movement_db": -6.74,
+    "worst_level_step_db": -2.86,
+    "worst_click_db": -0.33,
+    "level_at_10s_db": -15.95,
+    "level_at_1s_db": -18
+   },
+   "tone_minus_plain_db": -95.3,
+   "tail_after_release_db": -180
+  }
+ ],
+ "loops_summary": {
+  "plain": {
+   "worst_level_step_db": 6.79,
+   "at": 84,
+   "worst_step_over_own_movement_db": 0.02,
+   "step_over_at": 79,
+   "worst_click_db": 6.26,
+   "click_at": 72,
+   "quietest_at_10s_db": -15.6,
+   "biggest_drop_1s_to_10s_db": "4.08"
+  },
+  "tone": {
+   "worst_level_step_db": 6.79,
+   "at": 84,
+   "worst_step_over_own_movement_db": 0.02,
+   "step_over_at": 79,
+   "worst_click_db": 6.26,
+   "click_at": 72,
+   "quietest_at_10s_db": -15.6,
+   "biggest_drop_1s_to_10s_db": "4.08"
+  },
+  "mp3_plain": {
+   "worst_level_step_db": 6.76,
+   "at": 84,
+   "worst_step_over_own_movement_db": 0.02,
+   "step_over_at": 79,
+   "worst_click_db": 7.04,
+   "click_at": 72,
+   "quietest_at_10s_db": -16.05,
+   "biggest_drop_1s_to_10s_db": "4.07"
+  },
+  "tone_minus_plain_db_worst": -93.3
+ },
+ "chord": {
+  "six_keys_peak_dbfs": -0.19,
+  "samples_at_or_over_full_scale": 0,
+  "one_key_peak_dbfs": -4.2
+ },
+ "errors": []
+}

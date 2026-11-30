@@ -1,0 +1,38 @@
+{
+  "made": "2026-11-17",
+  "video_in": "_manim_media/videos/film/720p30/Film.mp4",
+  "audio_in": "soundtrack.wav",
+  "out": "can-a-loop-hold-a-bell.mp4",
+  "bytes": 2838972,
+  "measure_sec": 0.76,
+  "encode_and_mux_sec": 0.97,
+  "in_lufs": -16.47,
+  "in_true_peak": -1.12,
+  "gain_db_applied": -0.08,
+  "gain_db_wanted": 0.47,
+  "gain": "one fixed gain, no dynamics",
+  "final_file_lufs": -16.4,
+  "final_file_true_peak_dbfs": -1.2,
+  "final_file_lra": 2.9,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "duration": "44.363733",
+      "bit_rate": "331041",
+      "nb_frames": "1331"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "r_frame_rate": "0/0",
+      "duration": "44.364000",
+      "bit_rate": "172202",
+      "nb_frames": "2081"
+    }
+  ],
+  "status": "ok"
+}

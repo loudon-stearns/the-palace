@@ -1,0 +1,7 @@
+# Written by the Concierge at the workshop's commit, 2026-11-29.
+# Left out of git, kept on disk: sound and array intermediates each piece's
+# jobs.json can make again (about 41 MB). The finished films (.mp4), the one-file
+# pages, the lossless takes (.flac) and every script and measurement are tracked.
+# To track these too, delete the two lines below and commit the folder again.
+*.wav
+*.npz

@@ -1,0 +1,716 @@
+{
+ "takes": [
+  {
+   "key": "C4",
+   "midi": 60,
+   "lo": 60,
+   "hi": 60,
+   "asked": "C4",
+   "asked_midi": 60,
+   "run": "flute_names57_bo3",
+   "seed": 3,
+   "fresh": false,
+   "at_note": 97.7,
+   "at_octave": 0.1
+  },
+  {
+   "key": "C#4",
+   "midi": 61,
+   "lo": 61,
+   "hi": 61,
+   "asked": "C#4",
+   "asked_midi": 61,
+   "run": "flute_r1_Cs4",
+   "seed": 8,
+   "fresh": true,
+   "at_note": 97.0,
+   "at_octave": 1.7
+  },
+  {
+   "key": "D4",
+   "midi": 62,
+   "lo": 62,
+   "hi": 62,
+   "asked": "D5",
+   "asked_midi": 74,
+   "run": "flute_names56_bo3",
+   "seed": 2,
+   "fresh": false,
+   "at_note": 3.9,
+   "at_octave": 95.3
+  },
+  {
+   "key": "D#4",
+   "midi": 63,
+   "lo": 63,
+   "hi": 63,
+   "asked": "D#4",
+   "asked_midi": 63,
+   "run": "flute_names57_bo3",
+   "seed": 2,
+   "fresh": false,
+   "at_note": 89.0,
+   "at_octave": 5.0
+  },
+  {
+   "key": "E4",
+   "midi": 64,
+   "lo": 64,
+   "hi": 64,
+   "asked": "E4",
+   "asked_midi": 64,
+   "run": "range",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 81.4,
+   "at_octave": 12.5
+  },
+  {
+   "key": "F4",
+   "midi": 65,
+   "lo": 65,
+   "hi": 66,
+   "asked": "F5",
+   "asked_midi": 77,
+   "run": "flute_names56_bo3",
+   "seed": 3,
+   "fresh": false,
+   "at_note": 9.4,
+   "at_octave": 89.7
+  },
+  {
+   "key": "G4",
+   "midi": 67,
+   "lo": 67,
+   "hi": 67,
+   "asked": "G4",
+   "asked_midi": 67,
+   "run": "flute_r1_G4",
+   "seed": 5,
+   "fresh": true,
+   "at_note": 70.2,
+   "at_octave": 26.4
+  },
+  {
+   "key": "G#4",
+   "midi": 68,
+   "lo": 68,
+   "hi": 68,
+   "asked": "G#3",
+   "asked_midi": 56,
+   "run": "flute_names56_bo3",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 50.6,
+   "at_octave": 48.2
+  },
+  {
+   "key": "A4",
+   "midi": 69,
+   "lo": 69,
+   "hi": 70,
+   "asked": "A3",
+   "asked_midi": 57,
+   "run": "flute_names57_bo3",
+   "seed": 2,
+   "fresh": false,
+   "at_note": 51.2,
+   "at_octave": 45.2
+  },
+  {
+   "key": "B4",
+   "midi": 71,
+   "lo": 71,
+   "hi": 71,
+   "asked": "B4",
+   "asked_midi": 71,
+   "run": "flute_names56_bo3",
+   "seed": 3,
+   "fresh": false,
+   "at_note": 97.0,
+   "at_octave": 0.1
+  },
+  {
+   "key": "C5",
+   "midi": 72,
+   "lo": 72,
+   "hi": 72,
+   "asked": "C4",
+   "asked_midi": 60,
+   "run": "flute_names57_bo3",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 81.9,
+   "at_octave": 16.8
+  },
+  {
+   "key": "C#5",
+   "midi": 73,
+   "lo": 73,
+   "hi": 73,
+   "asked": "C#5",
+   "asked_midi": 73,
+   "run": "flute_r1_Cs5",
+   "seed": 9,
+   "fresh": true,
+   "at_note": 95.8,
+   "at_octave": 2.5
+  },
+  {
+   "key": "D5",
+   "midi": 74,
+   "lo": 74,
+   "hi": 75,
+   "asked": "D4",
+   "asked_midi": 62,
+   "run": "flute_names56_bo3",
+   "seed": 3,
+   "fresh": false,
+   "at_note": 96.8,
+   "at_octave": 0.0
+  },
+  {
+   "key": "E5",
+   "midi": 76,
+   "lo": 76,
+   "hi": 76,
+   "asked": "E7",
+   "asked_midi": 100,
+   "run": "range",
+   "seed": 2,
+   "fresh": false,
+   "at_note": 64.5,
+   "at_octave": 31.9
+  },
+  {
+   "key": "F5",
+   "midi": 77,
+   "lo": 77,
+   "hi": 77,
+   "asked": "F5",
+   "asked_midi": 77,
+   "run": "flute_names56_bo3",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 97.6,
+   "at_octave": 1.1
+  },
+  {
+   "key": "F#5",
+   "midi": 78,
+   "lo": 78,
+   "hi": 78,
+   "asked": "F#4",
+   "asked_midi": 66,
+   "run": "flute_names57_bo3",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 80.4,
+   "at_octave": 18.7
+  },
+  {
+   "key": "G5",
+   "midi": 79,
+   "lo": 79,
+   "hi": 79,
+   "asked": "G6",
+   "asked_midi": 91,
+   "run": "range",
+   "seed": 2,
+   "fresh": false,
+   "at_note": 98.3,
+   "at_octave": 1.4
+  },
+  {
+   "key": "G#5",
+   "midi": 80,
+   "lo": 80,
+   "hi": 81,
+   "asked": "G#4",
+   "asked_midi": 68,
+   "run": "flute_names56_bo3",
+   "seed": 3,
+   "fresh": false,
+   "at_note": 95.6,
+   "at_octave": 1.7
+  },
+  {
+   "key": "A#5",
+   "midi": 82,
+   "lo": 82,
+   "hi": 83,
+   "asked": "A#6",
+   "asked_midi": 94,
+   "run": "range",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 96.0,
+   "at_octave": 3.5
+  },
+  {
+   "key": "C6",
+   "midi": 84,
+   "lo": 84,
+   "hi": 84,
+   "asked": "C5",
+   "asked_midi": 72,
+   "run": "flute_names57_bo3",
+   "seed": 2,
+   "fresh": false,
+   "at_note": 97.5,
+   "at_octave": 0.1
+  },
+  {
+   "key": "C#6",
+   "midi": 85,
+   "lo": 85,
+   "hi": 97,
+   "asked": "C#7",
+   "asked_midi": 97,
+   "run": "range",
+   "seed": 1,
+   "fresh": false,
+   "at_note": 95.4,
+   "at_octave": 0.9
+  }
+ ],
+ "keys": [
+  {
+   "midi": 60,
+   "note": "C4",
+   "shift": 0
+  },
+  {
+   "midi": 61,
+   "note": "C#4",
+   "shift": 0
+  },
+  {
+   "midi": 62,
+   "note": "D4",
+   "shift": 0
+  },
+  {
+   "midi": 63,
+   "note": "D#4",
+   "shift": 0
+  },
+  {
+   "midi": 64,
+   "note": "E4",
+   "shift": 0
+  },
+  {
+   "midi": 65,
+   "note": "F4",
+   "shift": 0
+  },
+  {
+   "midi": 66,
+   "note": "F#4",
+   "shift": 1
+  },
+  {
+   "midi": 67,
+   "note": "G4",
+   "shift": 0
+  },
+  {
+   "midi": 68,
+   "note": "G#4",
+   "shift": 0
+  },
+  {
+   "midi": 69,
+   "note": "A4",
+   "shift": 0
+  },
+  {
+   "midi": 70,
+   "note": "A#4",
+   "shift": 1
+  },
+  {
+   "midi": 71,
+   "note": "B4",
+   "shift": 0
+  },
+  {
+   "midi": 72,
+   "note": "C5",
+   "shift": 0
+  },
+  {
+   "midi": 73,
+   "note": "C#5",
+   "shift": 0
+  },
+  {
+   "midi": 74,
+   "note": "D5",
+   "shift": 0
+  },
+  {
+   "midi": 75,
+   "note": "D#5",
+   "shift": 1
+  },
+  {
+   "midi": 76,
+   "note": "E5",
+   "shift": 0
+  },
+  {
+   "midi": 77,
+   "note": "F5",
+   "shift": 0
+  },
+  {
+   "midi": 78,
+   "note": "F#5",
+   "shift": 0
+  },
+  {
+   "midi": 79,
+   "note": "G5",
+   "shift": 0
+  },
+  {
+   "midi": 80,
+   "note": "G#5",
+   "shift": 0
+  },
+  {
+   "midi": 81,
+   "note": "A5",
+   "shift": 1
+  },
+  {
+   "midi": 82,
+   "note": "A#5",
+   "shift": 0
+  },
+  {
+   "midi": 83,
+   "note": "B5",
+   "shift": 1
+  },
+  {
+   "midi": 84,
+   "note": "C6",
+   "shift": 0
+  },
+  {
+   "midi": 85,
+   "note": "C#6",
+   "shift": 0
+  },
+  {
+   "midi": 86,
+   "note": "D6",
+   "shift": 1
+  },
+  {
+   "midi": 87,
+   "note": "D#6",
+   "shift": 2
+  },
+  {
+   "midi": 88,
+   "note": "E6",
+   "shift": 3
+  },
+  {
+   "midi": 89,
+   "note": "F6",
+   "shift": 4
+  },
+  {
+   "midi": 90,
+   "note": "F#6",
+   "shift": 5
+  },
+  {
+   "midi": 91,
+   "note": "G6",
+   "shift": 6
+  },
+  {
+   "midi": 92,
+   "note": "G#6",
+   "shift": 7
+  },
+  {
+   "midi": 93,
+   "note": "A6",
+   "shift": 8
+  },
+  {
+   "midi": 94,
+   "note": "A#6",
+   "shift": 9
+  },
+  {
+   "midi": 95,
+   "note": "B6",
+   "shift": 10
+  },
+  {
+   "midi": 96,
+   "note": "C7",
+   "shift": 11
+  },
+  {
+   "midi": 97,
+   "note": "C#7",
+   "shift": 12
+  }
+ ],
+ "R": {
+  "60": {
+   "root": 60,
+   "tune": -9,
+   "loopStart": 52320,
+   "loopEnd": 102328
+  },
+  "61": {
+   "root": 61,
+   "tune": 13,
+   "loopStart": 106720,
+   "loopEnd": 122073
+  },
+  "62": {
+   "root": 62,
+   "tune": 14,
+   "loopStart": 28480,
+   "loopEnd": 77913
+  },
+  "63": {
+   "root": 63,
+   "tune": -13,
+   "loopStart": 15200,
+   "loopEnd": 63077
+  },
+  "64": {
+   "root": 64,
+   "tune": 0,
+   "loopStart": 93120,
+   "loopEnd": 107293
+  },
+  "65": {
+   "root": 65,
+   "tune": 1,
+   "loopStart": 48800,
+   "loopEnd": 74563
+  },
+  "66": {
+   "root": 65,
+   "tune": 1,
+   "loopStart": 48800,
+   "loopEnd": 74563
+  },
+  "67": {
+   "root": 67,
+   "tune": 14,
+   "loopStart": 74720,
+   "loopEnd": 95211
+  },
+  "68": {
+   "root": 68,
+   "tune": -1,
+   "loopStart": 63040,
+   "loopEnd": 105392
+  },
+  "69": {
+   "root": 69,
+   "tune": 0,
+   "loopStart": 35040,
+   "loopEnd": 81874
+  },
+  "70": {
+   "root": 69,
+   "tune": 0,
+   "loopStart": 35040,
+   "loopEnd": 81874
+  },
+  "71": {
+   "root": 71,
+   "tune": 23,
+   "loopStart": 72640,
+   "loopEnd": 112101
+  },
+  "72": {
+   "root": 72,
+   "tune": 9,
+   "loopStart": 85280,
+   "loopEnd": 96530
+  },
+  "73": {
+   "root": 73,
+   "tune": 1,
+   "loopStart": 85280,
+   "loopEnd": 125592
+  },
+  "74": {
+   "root": 74,
+   "tune": 2,
+   "loopStart": 77120,
+   "loopEnd": 109519
+  },
+  "75": {
+   "root": 74,
+   "tune": 2,
+   "loopStart": 77120,
+   "loopEnd": 109519
+  },
+  "76": {
+   "root": 76,
+   "tune": -1,
+   "loopStart": 79360,
+   "loopEnd": 103907
+  },
+  "77": {
+   "root": 77,
+   "tune": -2,
+   "loopStart": 82880,
+   "loopEnd": 134040
+  },
+  "78": {
+   "root": 78,
+   "tune": -19,
+   "loopStart": 80800,
+   "loopEnd": 92647
+  },
+  "79": {
+   "root": 79,
+   "tune": -6,
+   "loopStart": 97600,
+   "loopEnd": 113381
+  },
+  "80": {
+   "root": 80,
+   "tune": 1,
+   "loopStart": 88640,
+   "loopEnd": 128960
+  },
+  "81": {
+   "root": 80,
+   "tune": 1,
+   "loopStart": 88640,
+   "loopEnd": 128960
+  },
+  "82": {
+   "root": 82,
+   "tune": 4,
+   "loopStart": 50400,
+   "loopEnd": 83906
+  },
+  "83": {
+   "root": 82,
+   "tune": 4,
+   "loopStart": 50400,
+   "loopEnd": 83906
+  },
+  "84": {
+   "root": 84,
+   "tune": -10,
+   "loopStart": 98080,
+   "loopEnd": 111273
+  },
+  "85": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "86": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "87": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "88": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "89": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "90": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "91": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "92": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "93": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "94": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "95": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "96": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  },
+  "97": {
+   "root": 85,
+   "tune": -3,
+   "loopStart": 109120,
+   "loopEnd": 139140
+  }
+ },
+ "ENV": {
+  "attack": 0.14,
+  "vel2attack": -0.1,
+  "release": 0.35,
+  "veltrack": 80.0,
+  "cutoff": 3000.0,
+  "fil_veltrack": 2400.0
+ },
+ "SR": 32000,
+ "counts": {
+  "takes": 21,
+  "keys": 38,
+  "other_octave": 13,
+  "fresh": 3,
+  "stretched_keys": 17
+ },
+ "weight_mb": 2.687
+}

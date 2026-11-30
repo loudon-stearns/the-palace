@@ -1,0 +1,50 @@
+{
+  "what": "One walk through the palace, walked for this film on 2026-11-29 by the walk maker (a dispatched child), by the rules of _ops/Walk Ceremony.md v1.4. It is not a ceremony run: no run line was written to the tuning ledger and nothing in the palace was changed. No earlier walk is recorded step by step: the tuning ledger has no run line, and git log has no commit of the form 'Walk — [date] — [starting entry]'.",
+  "map": "_ops/maps/palace-map-full-2026-11-29.json",
+  "door": {
+    "page": "The View From Above",
+    "why": "The page says to lean toward something not recently touched, and its open question names `palace-map.py quiet` as a way to choose. Run on the 2026-11-29 build, `quiet` lists this page first: 12 links, no use counted in the last 90 days, last use counted 2026-07-08.",
+    "gist": "zoom out until a worry is its true size",
+    "gist_source": "the page: 'Usually it shrinks to its true proportion' and 'it resizes to *true* size'; the gist is a paraphrase, not a quote"
+  },
+  "steps": [
+    {
+      "from": "The View From Above", "type": "mirrors", "to": "Hyperdimensional Prism", "label": "the-altitude-that-unifies",
+      "why": "Of the door's six links this is the one the door's own text leans on: 'The Stoic altitude is, structurally, the Palace Map and the Hyperdimensional Prism.' A mirror asks you to hold two things together, and the door had just said they were one shape.",
+      "noticed": "The door makes many things one by distance: things shrink. The Prism makes them one by rotation: things stay full size and turn out to be shadows of one object. The Prism also names this very act: 'Walking a songline through the wiki is rotating the prism.' The mirror is declared on the door only; the Prism does not link back.",
+      "gist": "four shadows of one thing",
+      "gist_source": "the page: 'four projections of a single higher-dimensional reality' and 'casts different shadows'; a paraphrase"
+    },
+    {
+      "from": "Hyperdimensional Prism", "type": "connects-to", "to": "Compressor Design", "label": "all-pass-origin",
+      "why": "Curiosity, which is what the page asks of a connects-to. Coming down from altitude, the surprise on the Prism page is that its kaleidoscope 'did not start as a metaphor': it came out of DSP work on a compressor. I wanted to see the ground it says it grew from. Four mirrors were also on offer and I passed them.",
+      "noticed": "The origin story is told on the Prism side only. Compressor Design says nothing of all-pass filters or the Prism and does not link back. What it does have is scale: a 500-sample window, 11 ms, 'time they can hear', and 'one primitive at two time scales'. The door zoomed out in time; here a zoom in time is a thing you build.",
+      "gist": "a window of time, 11 ms long",
+      "gist_source": "the page: 'The 500-sample window is 11ms at 44.1kHz'"
+    },
+    {
+      "from": "Compressor Design", "type": "couples-with", "to": "Retrospective Delay", "label": "shared-circular-buffer-primitive",
+      "why": "The page had just told me how the two move together: 'The same buffer, stretched to about a second, is the heart of Retrospective Delay.' The link is the page's own strongest thread on scale.",
+      "noticed": "The same buffer, a measure long, and now it is about death: 'the present overwrites the past', a ghost that is 'dormant' at gain 0, a phrase summoned 'back from the dead'. The door was memento mori and used the same word, dormant, for a page allowed to die. I did not expect a delay line to answer a Stoic page.",
+      "gist": "the same window, one measure long",
+      "gist_source": "the page: 'a 1-measure circular buffer'; Compressor Design: 'The same buffer, stretched'"
+    },
+    {
+      "from": "Retrospective Delay", "type": "deepens", "to": "Frequency-Time Duality", "label": "tape-length-decides",
+      "why": "The label says what the last two pages showed: length decides. A deepens link points at its ground (SCHEMA: 'the target is the ground'), and I wanted the ground under 'one primitive at two time scales'.",
+      "noticed": "Here the zoom is the whole subject: 'The same delay block is every one of these. Only the time changed.' Change the scale far enough and a rhythm is a pitch. The door's open question asks for a zoom-out that can enlarge as well as shrink; this page has a zoom that does neither, it changes what the thing is.",
+      "gist": "only the time changed",
+      "gist_source": "the page, The Echo Walk: 'The same delay block is every one of these. Only the time changed.'"
+    }
+  ],
+  "end": {
+    "why": "Frequency-Time Duality's next mirror link leads to Hyperdimensional Prism, the second page of this walk. The page says: 'When the path begins to feel familiar, or loops back toward where it started, the walk has found its natural end.'",
+    "next_link_not_walked": { "from": "Frequency-Time Duality", "type": "mirrors", "to": "Hyperdimensional Prism" }
+  },
+  "turned_up": {
+    "from_the_map": "The first page and the last both declare a mirrors link to Hyperdimensional Prism, and no typed link joins the two to each other (2 hops apart, through the Prism).",
+    "the_walkers_reading": "Both change scale to see what a thing is. The View From Above changes altitude until a concern is its true size; Frequency-Time Duality changes a time scale until a rhythm is a pitch. The pages between them (an 11 ms window, the same window a measure long) are that zoom built as instruments. This is a reading, offered, not a measurement.",
+    "offered_not_written": "A possible link, The View From Above to Frequency-Time Duality. For the palace to judge; a walk does not build mid-walk."
+  },
+  "the_lean": "Each link was chosen from the reading, for the reason given. The path crossed four different link types, three of the four the page gives a question for (mirrors, connects-to, couples-with; not enables). I did not set out to collect types, but I knew the film would sound each one, and I cannot rule out that this leaned on me."
+}

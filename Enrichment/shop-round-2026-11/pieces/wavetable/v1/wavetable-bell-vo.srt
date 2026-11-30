@@ -1,0 +1,28 @@
+1
+00:00:03,300 --> 00:00:07,850
+That was a bell. Its tones sit at uneven steps. They do not line up.
+
+2
+00:00:07,933 --> 00:00:11,608
+Now cut out one tiny slice, and play it over and over.
+
+3
+00:00:15,033 --> 00:00:18,229
+The bell is gone. Every tone got pulled onto the
+
+4
+00:00:18,329 --> 00:00:22,555
+grid. A loop repeats exactly, and anything that repeats exactly
+
+5
+00:00:22,655 --> 00:00:25,508
+can only hold whole multiples of one pitch.
+
+6
+00:00:25,600 --> 00:00:28,747
+A wavetable is a loop. So it cannot hold a bell. To
+
+7
+00:00:28,847 --> 00:00:32,250
+get one back, you have to bend the loop while it plays.
+

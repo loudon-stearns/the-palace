@@ -1,0 +1,253 @@
+{
+  "made_for": "One walk through the palace, a 59 s film, second cut after a challenge (the first is in v1/) for the Walk Ceremony page: a real path through the Palace Map, each kind of link heard as it is crossed, and the route played back as a song",
+  "tier": "study",
+  "headline": "One walk through the palace, second cut. 59 s: four notes first, then the walk they came from (five pages, four typed links, footsteps across each), what the walk turned up, and the four notes again.",
+  "question": "Do the four link sounds read as four different things, and as less fake than the Shop's earlier synthesized cues? Do the footsteps land with the walker? Is the map roomy enough to follow at the size of a page embed? Nobody has heard or watched this file.",
+  "notes": "Walked for this film on 2026-11-29 by its maker, by the page's own rules; not a ceremony run, and nothing in the palace was changed. The walk's record, with why each link was taken, is walk.json. Made beside the sentence 'A songline is a route that is also a song: walking it activates what it holds.'",
+  "artifacts": [
+    {
+      "path": "one-walk-through-the-palace.mp4",
+      "caption": "the film, second cut (the first is v1/one-walk-through-the-palace.mp4)"
+    },
+    {
+      "path": "walk-film.srt",
+      "caption": "its subtitles, one cue per spoken phrase"
+    },
+    {
+      "path": "walk.json",
+      "caption": "the walk: each link taken, why, and what was noticed"
+    },
+    {
+      "path": "layout-measured.json",
+      "caption": "D3: the Shop graph's forces on this data, then one change at a time, with room measured after each"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "neighbourhood",
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "The five pages of the walk and every page one typed link from them (86 pages, 107 links) from the Palace Map build of 2026-11-29, each step checked against the map and against the source page's frontmatter; settled by d3-force with room: pages use 83% of the frame against 65% under the Shop graph's forces, the walk's pages at least 283 px apart against 146, link crossings 21 against 305.",
+      "chain": [
+        "hand: extract.mjs reads the Palace Map build and checks the walk against frontmatter",
+        "D3.js"
+      ],
+      "run": "node extract.mjs > extract-stdout.txt && node layout.mjs > layout-stdout.txt",
+      "outputs": [
+        "graph.json",
+        "layout.json",
+        "layout-measured.json",
+        "stills/layout-A.svg",
+        "stills/layout-B.svg",
+        "stills/layout-C.svg",
+        "stills/layout-D.svg",
+        "stills/layout-E.svg",
+        "stills/layout-F.svg",
+        "stills/layout-G.svg",
+        "extract-stdout.txt",
+        "layout-stdout.txt"
+      ],
+      "inputs": [
+        "walk.json",
+        "extract.mjs",
+        "layout.mjs"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "narration",
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Five sentences read by Kokoro (af_heart, seed 1129), no page title spoken; each levelled alone to -16 LUFS by one fixed gain and a peak limiter, after ffmpeg's loudnorm ran dynamic on all five when asked for linear.",
+      "chain": [
+        "Kokoro",
+        "ffmpeg"
+      ],
+      "seed": 1129,
+      "run": "$HOME/.venvs/kokoro/bin/python narrate.py > narrate-stdout.txt 2>&1",
+      "outputs": [
+        "narration.json",
+        "voice/s1.wav",
+        "voice/s2.wav",
+        "voice/s3.wav",
+        "voice/s4.wav",
+        "voice/s5.wav",
+        "narrate-stdout.txt",
+        "voice/s1-raw24k.wav",
+        "voice/s2-raw24k.wav",
+        "voice/s3-raw24k.wav",
+        "voice/s4-raw24k.wav",
+        "voice/s5-raw24k.wav"
+      ],
+      "inputs": [
+        "narrate.py",
+        "script.py"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "steps",
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Sixteen footsteps, one generated take each (small-sfx, seeds 2001 to 2024, the sixteen that stand cleanest), by the recipe of the Shop's twenty-steps proof. Mood, not measurement: they say walking and nothing about the links.",
+      "chain": [
+        "Stable Audio Open"
+      ],
+      "seed": 2001,
+      "run": "\"$SHOP_TOOLS/stable-audio-3/.venv/bin/python\" steps.py > steps-stdout.txt 2>&1",
+      "outputs": [
+        "steps.json",
+        "steps/step-01.wav",
+        "steps/step-02.wav",
+        "steps/step-03.wav",
+        "steps/step-04.wav",
+        "steps/step-05.wav",
+        "steps/step-06.wav",
+        "steps/step-07.wav",
+        "steps/step-08.wav",
+        "steps/step-09.wav",
+        "steps/step-10.wav",
+        "steps/step-11.wav",
+        "steps/step-12.wav",
+        "steps/step-13.wav",
+        "steps/step-14.wav",
+        "steps/step-15.wav",
+        "steps/step-16.wav",
+        "steps-stdout.txt"
+      ],
+      "inputs": [
+        "steps.py"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "sounds",
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "One plucked-string sound for each kind of link the walk crosses, shaped after the attention that link type asks for, at the pitches claimed within 4 cents; the footsteps panned left and right; every sound laid on a whole frame.",
+      "chain": [
+        "Sound from Code",
+        "hand: timeline.py lays every sound and change of picture on a frame; stage.py copies the pages' icons and the design system's fonts"
+      ],
+      "seed": 1129,
+      "run": "python3 sound.py > sound-stdout.txt && python3 timeline.py > timeline-stdout.txt && python3 stage.py > stage-stdout.txt",
+      "outputs": [
+        "sounds.json",
+        "cues.json",
+        "walk-film.srt",
+        "staged.json",
+        "film/public/audio/note-mirrors.wav",
+        "film/public/audio/note-connects-to.wav",
+        "film/public/audio/note-couples-with.wav",
+        "film/public/audio/note-deepens.wav",
+        "sound-stdout.txt",
+        "timeline-stdout.txt",
+        "stage-stdout.txt",
+        "film/public/audio/step-01.wav",
+        "film/public/audio/step-02.wav",
+        "film/public/audio/step-03.wav",
+        "film/public/audio/step-04.wav",
+        "film/public/audio/step-05.wav",
+        "film/public/audio/step-06.wav",
+        "film/public/audio/step-07.wav",
+        "film/public/audio/step-08.wav",
+        "film/public/audio/step-09.wav",
+        "film/public/audio/step-10.wav",
+        "film/public/audio/step-11.wav",
+        "film/public/audio/step-12.wav",
+        "film/public/audio/step-13.wav",
+        "film/public/audio/step-14.wav",
+        "film/public/audio/step-15.wav",
+        "film/public/audio/step-16.wav",
+        "film/public/audio/voice-s1.wav",
+        "film/public/audio/voice-s2.wav",
+        "film/public/audio/voice-s3.wav",
+        "film/public/audio/voice-s4.wav",
+        "film/public/audio/voice-s5.wav",
+        "film/public/icons/page-1.png",
+        "film/public/icons/page-2.png",
+        "film/public/icons/page-3.png",
+        "film/public/icons/page-4.png",
+        "film/public/icons/page-5.png",
+        "film/public/cues.json",
+        "film/public/layout.json",
+        "film/public/fonts/IBMPlexMono-Regular.woff2",
+        "film/public/fonts/IBMPlexMono-SemiBold.woff2"
+      ],
+      "inputs": [
+        "sound.py",
+        "timeline.py",
+        "stage.py",
+        "script.py",
+        "walk.json",
+        "graph.json",
+        "layout.json",
+        "narration.json",
+        "steps.json"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "film",
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Remotion carries a mix: 33 sounds (5 spoken sentences, 12 notes, 16 footsteps), each in its own Sequence, mono voice with stereo notes and steps, at 1920x1080 and 30 fps. ffmpeg brings the whole to -16 LUFS with one fixed gain and copies the picture.",
+      "caption": "One walk through the palace",
+      "chain": [
+        "Remotion",
+        "ffmpeg"
+      ],
+      "run": "cd film && npx remotion render Walk out/walk-remotion.mkv --codec h264 --audio-codec pcm-16 --crf 18 --scale 1.5 --log=error > ../render-stdout.txt 2>&1 && cd .. && python3 join.py > join-stdout.txt",
+      "outputs": [
+        "one-walk-through-the-palace.mp4",
+        "join.json",
+        "render-stdout.txt",
+        "join-stdout.txt"
+      ],
+      "inputs": [
+        "film/src/Walk.tsx",
+        "film/src/Root.tsx",
+        "film/src/index.ts",
+        "film/package.json",
+        "film/remotion.config.ts",
+        "film/tsconfig.json",
+        "cues.json",
+        "layout.json",
+        "join.py"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "check",
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Measured on the saved film: every source sound is found in the track at its planned place; the track matches a second mix built apart from Remotion; the picture changes on the frame of every sound; Whisper (base) reads the words back.",
+      "chain": [
+        "Whisper",
+        "ffmpeg"
+      ],
+      "run": "python3 check.py > check-stdout.txt 2>&1 && python3 stills.py > stills-stdout.txt 2>&1",
+      "outputs": [
+        "check-report.json",
+        "readback/track.json",
+        "check-stdout.txt",
+        "stills/film-hook-1280.png",
+        "stills/film-hook-640.png",
+        "stills/film-walk-1280.png",
+        "stills/film-walk-640.png",
+        "stills/film-turned-up-1280.png",
+        "stills/film-turned-up-640.png",
+        "stills/film-end-1280.png",
+        "stills/film-end-640.png",
+        "stills-stdout.txt"
+      ],
+      "inputs": [
+        "check.py",
+        "stills.py",
+        "one-walk-through-the-palace.mp4",
+        "cues.json"
+      ],
+      "heard_by": null
+    }
+  ]
+}

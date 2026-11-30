@@ -1,0 +1,777 @@
+{
+ "film": "one-walk-through-the-palace.mp4",
+ "checked": "2026-11-29",
+ "file": {
+  "bytes": 6021547,
+  "duration_sec": 56.133,
+  "video": {
+   "codec_name": "h264",
+   "width": 1920,
+   "height": 1080,
+   "r_frame_rate": "30/1",
+   "nb_frames": "1684"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2
+  },
+  "frames_planned": 1684,
+  "frames_match_plan": true
+ },
+ "mix_against_a_second_mix": {
+  "lag_samples": 0,
+  "lag_ms": 0.0,
+  "gain_of_film_over_second_mix": 0.8116,
+  "gain_db": -1.81,
+  "residual_db_below_signal": 32.5,
+  "left_right_gain": [
+   0.8116,
+   0.8117
+  ],
+  "note": "the second mix copies a mono voice to both sides at full level; the film's gain over it says what Remotion did, plus any fixed gain applied after"
+ },
+ "remotion_track_against_a_second_mix": {
+  "file": "film/out/walk-remotion.mkv (pcm, not kept in git)",
+  "lag_samples": 0,
+  "gain": 1.0,
+  "gain_db": -0.0,
+  "residual_db_below_signal": 87.7,
+  "largest_sample_difference": 3.051695163088907e-05,
+  "left_right_gain": [
+   1.0,
+   1.0
+  ]
+ },
+ "sources_in_the_track": {
+  "count": 33,
+  "worst_lag_ms": 0.0,
+  "lowest_match": 0.447,
+  "each": [
+   {
+    "kind": "note",
+    "file": "audio/note-mirrors.wav",
+    "frame": 9,
+    "planned_sec": 0.3,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-connects-to.wav",
+    "frame": 24,
+    "planned_sec": 0.8,
+    "found_lag_ms": 0.0,
+    "match": 0.994
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-couples-with.wav",
+    "frame": 39,
+    "planned_sec": 1.3,
+    "found_lag_ms": 0.0,
+    "match": 0.992
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-deepens.wav",
+    "frame": 54,
+    "planned_sec": 1.8,
+    "found_lag_ms": 0.0,
+    "match": 0.994
+   },
+   {
+    "kind": "voice",
+    "file": "audio/voice-s1.wav",
+    "frame": 119,
+    "planned_sec": 3.9667,
+    "found_lag_ms": 0.0,
+    "match": 0.998
+   },
+   {
+    "kind": "voice",
+    "file": "audio/voice-s2.wav",
+    "frame": 277,
+    "planned_sec": 9.2333,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-mirrors.wav",
+    "frame": 491,
+    "planned_sec": 16.3667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-01.wav",
+    "frame": 515,
+    "planned_sec": 17.1667,
+    "found_lag_ms": 0.0,
+    "match": 0.988
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-02.wav",
+    "frame": 530,
+    "planned_sec": 17.6667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-03.wav",
+    "frame": 545,
+    "planned_sec": 18.1667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-04.wav",
+    "frame": 560,
+    "planned_sec": 18.6667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-connects-to.wav",
+    "frame": 635,
+    "planned_sec": 21.1667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-05.wav",
+    "frame": 659,
+    "planned_sec": 21.9667,
+    "found_lag_ms": 0.0,
+    "match": 0.973
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-06.wav",
+    "frame": 674,
+    "planned_sec": 22.4667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-07.wav",
+    "frame": 689,
+    "planned_sec": 22.9667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-08.wav",
+    "frame": 704,
+    "planned_sec": 23.4667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-couples-with.wav",
+    "frame": 779,
+    "planned_sec": 25.9667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-09.wav",
+    "frame": 803,
+    "planned_sec": 26.7667,
+    "found_lag_ms": 0.0,
+    "match": 0.998
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-10.wav",
+    "frame": 818,
+    "planned_sec": 27.2667,
+    "found_lag_ms": 0.0,
+    "match": 0.999
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-11.wav",
+    "frame": 833,
+    "planned_sec": 27.7667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-12.wav",
+    "frame": 848,
+    "planned_sec": 28.2667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-deepens.wav",
+    "frame": 923,
+    "planned_sec": 30.7667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-13.wav",
+    "frame": 947,
+    "planned_sec": 31.5667,
+    "found_lag_ms": 0.0,
+    "match": 0.447
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-14.wav",
+    "frame": 962,
+    "planned_sec": 32.0667,
+    "found_lag_ms": 0.0,
+    "match": 0.722
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-15.wav",
+    "frame": 977,
+    "planned_sec": 32.5667,
+    "found_lag_ms": 0.0,
+    "match": 0.865
+   },
+   {
+    "kind": "step",
+    "file": "audio/step-16.wav",
+    "frame": 992,
+    "planned_sec": 33.0667,
+    "found_lag_ms": 0.0,
+    "match": 0.896
+   },
+   {
+    "kind": "voice",
+    "file": "audio/voice-s4.wav",
+    "frame": 1062,
+    "planned_sec": 35.4,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "voice",
+    "file": "audio/voice-s3.wav",
+    "frame": 1196,
+    "planned_sec": 39.8667,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "voice",
+    "file": "audio/voice-s5.wav",
+    "frame": 1438,
+    "planned_sec": 47.9333,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-mirrors.wav",
+    "frame": 1537,
+    "planned_sec": 51.2333,
+    "found_lag_ms": 0.0,
+    "match": 1.0
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-connects-to.wav",
+    "frame": 1552,
+    "planned_sec": 51.7333,
+    "found_lag_ms": 0.0,
+    "match": 0.995
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-couples-with.wav",
+    "frame": 1567,
+    "planned_sec": 52.2333,
+    "found_lag_ms": 0.0,
+    "match": 0.993
+   },
+   {
+    "kind": "note",
+    "file": "audio/note-deepens.wav",
+    "frame": 1582,
+    "planned_sec": 52.7333,
+    "found_lag_ms": 0.0,
+    "match": 0.994
+   }
+  ]
+ },
+ "picture_moves_with_sound": {
+  "every_sound_frame_has_a_change": true,
+  "smallest_change_pct_of_pixels": 0.28,
+  "sound_onsets_ms_from_frame_start": {
+   "min": -5.8,
+   "max": 10.0,
+   "not_found": 1
+  },
+  "one_frame_is_ms": 33.3,
+  "each": [
+   {
+    "kind": "note",
+    "frame": 9,
+    "picture_change_on_this_frame": 1.118,
+    "on_the_frame_before": 0.203,
+    "pixels_changed_pct": 1.24,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "note",
+    "frame": 24,
+    "picture_change_on_this_frame": 0.821,
+    "on_the_frame_before": 0.03,
+    "pixels_changed_pct": 0.75,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "note",
+    "frame": 39,
+    "picture_change_on_this_frame": 1.284,
+    "on_the_frame_before": 0.03,
+    "pixels_changed_pct": 0.99,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "note",
+    "frame": 54,
+    "picture_change_on_this_frame": 1.208,
+    "on_the_frame_before": 0.031,
+    "pixels_changed_pct": 0.88,
+    "sound_onset_ms_from_frame_start": 0.0
+   },
+   {
+    "kind": "voice",
+    "id": "s1",
+    "file_starts_frame": 119,
+    "voice_first_heard_ms": 4294.2,
+    "biggest_picture_change_frame": 129,
+    "that_frame_starts_ms": 4300.0,
+    "voice_after_picture_ms": -5.8,
+    "pixels_changed_pct": 10.67,
+    "frame": 129,
+    "sound_onset_ms_from_frame_start": -5.8
+   },
+   {
+    "kind": "voice",
+    "id": "s2",
+    "file_starts_frame": 277,
+    "voice_first_heard_ms": 9535.8,
+    "biggest_picture_change_frame": 286,
+    "that_frame_starts_ms": 9533.3,
+    "voice_after_picture_ms": 2.5,
+    "pixels_changed_pct": 3.53,
+    "frame": 286,
+    "sound_onset_ms_from_frame_start": 2.5
+   },
+   {
+    "kind": "note",
+    "frame": 491,
+    "picture_change_on_this_frame": 1.603,
+    "on_the_frame_before": 0.003,
+    "pixels_changed_pct": 1.99,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "step",
+    "frame": 515,
+    "picture_change_on_this_frame": 0.328,
+    "on_the_frame_before": 0.013,
+    "pixels_changed_pct": 0.38,
+    "sound_onset_ms_from_frame_start": 3.0
+   },
+   {
+    "kind": "step",
+    "frame": 530,
+    "picture_change_on_this_frame": 0.291,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.3,
+    "sound_onset_ms_from_frame_start": 3.0
+   },
+   {
+    "kind": "step",
+    "frame": 545,
+    "picture_change_on_this_frame": 0.291,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.31,
+    "sound_onset_ms_from_frame_start": 4.0
+   },
+   {
+    "kind": "step",
+    "frame": 560,
+    "picture_change_on_this_frame": 2.599,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 2.92,
+    "sound_onset_ms_from_frame_start": 4.0
+   },
+   {
+    "kind": "note",
+    "frame": 635,
+    "picture_change_on_this_frame": 1.732,
+    "on_the_frame_before": 0.011,
+    "pixels_changed_pct": 2.16,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "step",
+    "frame": 659,
+    "picture_change_on_this_frame": 0.324,
+    "on_the_frame_before": 0.029,
+    "pixels_changed_pct": 0.35,
+    "sound_onset_ms_from_frame_start": 4.0
+   },
+   {
+    "kind": "step",
+    "frame": 674,
+    "picture_change_on_this_frame": 0.274,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.3,
+    "sound_onset_ms_from_frame_start": 3.0
+   },
+   {
+    "kind": "step",
+    "frame": 689,
+    "picture_change_on_this_frame": 0.274,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.29,
+    "sound_onset_ms_from_frame_start": 2.0
+   },
+   {
+    "kind": "step",
+    "frame": 704,
+    "picture_change_on_this_frame": 2.228,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 2.66,
+    "sound_onset_ms_from_frame_start": 1.0
+   },
+   {
+    "kind": "note",
+    "frame": 779,
+    "picture_change_on_this_frame": 1.691,
+    "on_the_frame_before": 0.027,
+    "pixels_changed_pct": 2.33,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "step",
+    "frame": 803,
+    "picture_change_on_this_frame": 0.357,
+    "on_the_frame_before": 0.029,
+    "pixels_changed_pct": 0.38,
+    "sound_onset_ms_from_frame_start": 5.0
+   },
+   {
+    "kind": "step",
+    "frame": 818,
+    "picture_change_on_this_frame": 0.295,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.31,
+    "sound_onset_ms_from_frame_start": 0.0
+   },
+   {
+    "kind": "step",
+    "frame": 833,
+    "picture_change_on_this_frame": 0.291,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.32,
+    "sound_onset_ms_from_frame_start": 3.0
+   },
+   {
+    "kind": "step",
+    "frame": 848,
+    "picture_change_on_this_frame": 2.839,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 3.1,
+    "sound_onset_ms_from_frame_start": 1.0
+   },
+   {
+    "kind": "note",
+    "frame": 923,
+    "picture_change_on_this_frame": 1.911,
+    "on_the_frame_before": 0.03,
+    "pixels_changed_pct": 2.48,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "step",
+    "frame": 947,
+    "picture_change_on_this_frame": 0.308,
+    "on_the_frame_before": 0.014,
+    "pixels_changed_pct": 0.33,
+    "sound_onset_ms_from_frame_start": null
+   },
+   {
+    "kind": "step",
+    "frame": 962,
+    "picture_change_on_this_frame": 0.245,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.28,
+    "sound_onset_ms_from_frame_start": 7.0
+   },
+   {
+    "kind": "step",
+    "frame": 977,
+    "picture_change_on_this_frame": 0.245,
+    "on_the_frame_before": 0.0,
+    "pixels_changed_pct": 0.28,
+    "sound_onset_ms_from_frame_start": 6.0
+   },
+   {
+    "kind": "step",
+    "frame": 992,
+    "picture_change_on_this_frame": 3.125,
+    "on_the_frame_before": 0.001,
+    "pixels_changed_pct": 3.34,
+    "sound_onset_ms_from_frame_start": 5.0
+   },
+   {
+    "kind": "voice",
+    "id": "s4",
+    "file_starts_frame": 1062,
+    "voice_first_heard_ms": 35710.0,
+    "biggest_picture_change_frame": 1071,
+    "that_frame_starts_ms": 35700.0,
+    "voice_after_picture_ms": 10.0,
+    "pixels_changed_pct": 2.78,
+    "frame": 1071,
+    "sound_onset_ms_from_frame_start": 10.0
+   },
+   {
+    "kind": "voice",
+    "id": "s3",
+    "file_starts_frame": 1196,
+    "voice_first_heard_ms": 40166.7,
+    "biggest_picture_change_frame": 1205,
+    "that_frame_starts_ms": 40166.7,
+    "voice_after_picture_ms": 0.0,
+    "pixels_changed_pct": 7.18,
+    "frame": 1205,
+    "sound_onset_ms_from_frame_start": 0.0
+   },
+   {
+    "kind": "voice",
+    "id": "s5",
+    "file_starts_frame": 1438,
+    "voice_first_heard_ms": 48243.3,
+    "biggest_picture_change_frame": 1447,
+    "that_frame_starts_ms": 48233.3,
+    "voice_after_picture_ms": 10.0,
+    "pixels_changed_pct": 10.13,
+    "frame": 1447,
+    "sound_onset_ms_from_frame_start": 10.0
+   },
+   {
+    "kind": "note",
+    "frame": 1537,
+    "picture_change_on_this_frame": 4.175,
+    "on_the_frame_before": 0.027,
+    "pixels_changed_pct": 4.44,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "note",
+    "frame": 1552,
+    "picture_change_on_this_frame": 0.82,
+    "on_the_frame_before": 0.032,
+    "pixels_changed_pct": 0.93,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "note",
+    "frame": 1567,
+    "picture_change_on_this_frame": 1.395,
+    "on_the_frame_before": 0.053,
+    "pixels_changed_pct": 1.26,
+    "sound_onset_ms_from_frame_start": -1.0
+   },
+   {
+    "kind": "note",
+    "frame": 1582,
+    "picture_change_on_this_frame": 1.366,
+    "on_the_frame_before": 0.061,
+    "pixels_changed_pct": 1.09,
+    "sound_onset_ms_from_frame_start": 0.0
+   }
+  ],
+  "note": "a change on the frame is necessary, not sufficient: a script sees that pixels changed on that frame, not that the right thing changed. Not watched as motion."
+ },
+ "first_two_seconds": {
+  "frame_0_lit_pixels_pct": 3.22,
+  "first_sound_sec": 0.295,
+  "picture_changes_in_first_60_frames": 60,
+  "sounds_starting_before_2s": 4
+ },
+ "last_sound": {
+  "last_above_minus50_dbfs_sec": 55.442,
+  "film_ends_sec": 56.149,
+  "last_planned_sound": "audio/note-deepens.wav",
+  "last_planned_sound_sec": 52.7333,
+  "level_at_the_last_half_second_dbfs": -65.1
+ },
+ "frozen_or_dead": {
+  "longest_still_runs": [
+   {
+    "from_frame": 1666,
+    "to_frame": 1676,
+    "sec": 0.33,
+    "share_of_it_with_sound": 0.0
+   },
+   {
+    "from_frame": 307,
+    "to_frame": 315,
+    "sec": 0.27,
+    "share_of_it_with_sound": 0.78
+   },
+   {
+    "from_frame": 387,
+    "to_frame": 395,
+    "sec": 0.27,
+    "share_of_it_with_sound": 0.97
+   },
+   {
+    "from_frame": 507,
+    "to_frame": 515,
+    "sec": 0.27,
+    "share_of_it_with_sound": 0.33
+   },
+   {
+    "from_frame": 627,
+    "to_frame": 635,
+    "sec": 0.27,
+    "share_of_it_with_sound": 0.02
+   }
+  ],
+  "longest_quiet_runs_under_minus45_dbfs": [
+   {
+    "from_sec": 13.59,
+    "to_sec": 16.36,
+    "sec": 2.77,
+    "share_of_frames_moving": 0.71
+   },
+   {
+    "from_sec": 33.21,
+    "to_sec": 35.69,
+    "sec": 2.48,
+    "share_of_frames_moving": 0.91
+   },
+   {
+    "from_sec": 18.69,
+    "to_sec": 21.16,
+    "sec": 2.47,
+    "share_of_frames_moving": 0.85
+   },
+   {
+    "from_sec": 23.49,
+    "to_sec": 25.96,
+    "sec": 2.47,
+    "share_of_frames_moving": 0.77
+   },
+   {
+    "from_sec": 28.38,
+    "to_sec": 30.76,
+    "sec": 2.38,
+    "share_of_frames_moving": 0.72
+   }
+  ],
+  "longest_run_with_neither_sec": 0.33,
+  "frames_with_neither_sound_nor_motion": 150,
+  "still_means": "fewer than 0.02% of pixels changed by more than 12 of 255, at 320x180"
+ },
+ "loudness": {
+  "integrated_lufs": -16.0,
+  "lra": 14.0,
+  "true_peak_dbfs": -3.7
+ },
+ "whisper": {
+  "model": "base",
+  "text": "That was a walk through the palace. Four links, and each kind of link has its own sound. The door is a quiet page. The map counts no use of it in 90 days. The next link leads back to a page already walked, so the walk ends. The first page and the last both mirror the same page. No link joins the two. Both change scale to see what a thing is. Take out the walking, and the root is a song.",
+  "script_words": 83,
+  "whisper_words": 83,
+  "ratio": 0.988,
+  "differences": [
+   {
+    "script": "route",
+    "whisper": "root"
+   }
+  ],
+  "sentence_starts": [
+   {
+    "sentence": "s1",
+    "planned_sec": 3.9667,
+    "whisper_first_word_sec": 3.940000000000002
+   },
+   {
+    "sentence": "s2",
+    "planned_sec": 9.2333,
+    "whisper_first_word_sec": 9.46
+   },
+   {
+    "sentence": "s4",
+    "planned_sec": 35.4,
+    "whisper_first_word_sec": 35.260000000000005
+   },
+   {
+    "sentence": "s3",
+    "planned_sec": 39.8667,
+    "whisper_first_word_sec": 40.02
+   },
+   {
+    "sentence": "s5",
+    "planned_sec": 47.9333,
+    "whisper_first_word_sec": 48.24
+   }
+  ],
+  "note": "Whisper's word times include Kokoro's own lead-in breath, so its first word sits a few tenths after the file starts"
+ },
+ "note_pitches": {
+  "mirrors": [
+   {
+    "claimed_hz": 440.0,
+    "found_hz": 439.77,
+    "cents_off": -0.9
+   }
+  ],
+  "connects-to": [
+   {
+    "claimed_hz": 523.25,
+    "found_hz": 523.22,
+    "cents_off": -0.1
+   }
+  ],
+  "couples-with": [
+   {
+    "claimed_hz": 659.26,
+    "found_hz": 658.04,
+    "cents_off": -3.2
+   },
+   {
+    "claimed_hz": 783.99,
+    "found_hz": 785.34,
+    "cents_off": 3.0
+   }
+  ],
+  "deepens": [
+   {
+    "claimed_hz": 220.0,
+    "found_hz": 219.68,
+    "cents_off": -2.5
+   }
+  ]
+ }
+}

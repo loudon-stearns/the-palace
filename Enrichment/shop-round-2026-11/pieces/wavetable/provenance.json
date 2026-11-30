@@ -1,0 +1,164 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "narration": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Five sentences read by Kokoro (af_heart), each levelled alone to -16 LUFS, with Kokoro's own word times kept for cues and subtitles.",
+      "chain": [
+        "Kokoro"
+      ],
+      "run": "$HOME/.venvs/kokoro/bin/python narrate.py all",
+      "seed": null,
+      "inputs": {
+        "narrate.py": "d4e4e49e350a16c5",
+        "script.py": "b6d6003421651d30"
+      },
+      "outputs": {
+        "narration.json": "94296130e57bfaf3",
+        "voice/s1.wav": "826f288088ae6da1",
+        "voice/s2.wav": "9c754d08fe927217",
+        "voice/s3.wav": "6fe0e6d920a899bf",
+        "voice/s4.wav": "32440763a1f6cf07",
+        "voice/s5.wav": "794ae3aad36bcc69"
+      },
+      "made": "2026-11-17T12:12:08.601Z",
+      "seconds": 9.9,
+      "host": "mac",
+      "commit_at_run": "694ea27e",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "tones": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Five sounds, each one change from the last: a bell by the page's rule (six partials at 187.5 Hz x n^1.5); 256 samples of it looped; the same bell with only the four off-line partials moved to the whole multiples the loop's FFT put them on (same strike, levels, decays); and the loop read by an FM-pushed phase ramp at 2.83 : 1, whose measured spectrum has 15 of its 21 strongest peaks between the lines.",
+      "chain": [
+        "Sound from Code"
+      ],
+      "run": "$HOME/.local/pipx/venvs/manim/bin/python sound.py tones > tones-stdout.txt",
+      "seed": 1978,
+      "inputs": {
+        "sound.py": "bc7719b0e6409bec",
+        "narration.json": "94296130e57bfaf3"
+      },
+      "outputs": {
+        "bell.wav": "99de21cf9fc9b715",
+        "loop.wav": "b6bcfaba37a72572",
+        "loop-under.wav": "a20a6586b2827341",
+        "moved.wav": "a9c9d1ead23180b6",
+        "ab-bell.wav": "b4175ad7eb7690a9",
+        "ab-moved.wav": "c2e09b209e615a01",
+        "bent.wav": "4afe89d6bfbc6968",
+        "arrays.npz": "76ad07d5d49f4e2c",
+        "numbers.json": "29c7633c907cc961"
+      },
+      "made": "2026-11-17T12:12:09.055Z",
+      "seconds": 0.3,
+      "host": "mac",
+      "commit_at_run": "694ea27e",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "film": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "The picture changes within one frame of every change of sound; the bell and the moved bell are heard back to back twice at identical level; the film ends on a sound, not a caption.",
+      "chain": [
+        "Manim CE",
+        "Sound from Code",
+        "ffmpeg"
+      ],
+      "run": "manim -qm --disable_caching --media_dir _manim_media film.py Film > manim-stdout.txt 2>&1 && $HOME/.local/pipx/venvs/manim/bin/python sound.py mix cues.json soundtrack.wav > mix-stdout.txt && $HOME/.local/pipx/venvs/manim/bin/python sound.py srt cues.json can-a-loop-hold-a-bell.srt && python3 join.py > join-stdout.txt",
+      "seed": null,
+      "inputs": {
+        "film.py": "6512b010c38b60fb",
+        "script.py": "b6d6003421651d30",
+        "sound.py": "bc7719b0e6409bec",
+        "join.py": "6a305a74378e7b47",
+        "arrays.npz": "76ad07d5d49f4e2c",
+        "numbers.json": "29c7633c907cc961",
+        "narration.json": "94296130e57bfaf3",
+        "bell.wav": "99de21cf9fc9b715",
+        "loop.wav": "b6bcfaba37a72572",
+        "loop-under.wav": "a20a6586b2827341",
+        "ab-bell.wav": "b4175ad7eb7690a9",
+        "ab-moved.wav": "c2e09b209e615a01",
+        "bent.wav": "4afe89d6bfbc6968"
+      },
+      "outputs": {
+        "can-a-loop-hold-a-bell.mp4": "c7c92de456e6460e",
+        "can-a-loop-hold-a-bell.srt": "fcb638f88493f908",
+        "cues.json": "5dbd75bb34a4e51d",
+        "soundtrack.wav": "d3631b4d017450bd",
+        "join.json": "189b93f59097bf34"
+      },
+      "made": "2026-11-17T12:12:27.374Z",
+      "seconds": 18.3,
+      "host": "mac",
+      "commit_at_run": "694ea27e",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "readback": {
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Whisper (base) reads the final track back and the words match the script; every source sound is found in the final track where the scene logged it; the picture first changes within a frame of each tone.",
+      "chain": [
+        "Whisper",
+        "ffmpeg"
+      ],
+      "run": "$HOME/.local/pipx/venvs/manim/bin/python check.py > check-stdout.txt",
+      "seed": null,
+      "inputs": {
+        "check.py": "2f360ee4521013ba",
+        "can-a-loop-hold-a-bell.mp4": "c7c92de456e6460e"
+      },
+      "outputs": {
+        "check-report.json": "938a3269fc7f1065",
+        "readback/final.json": "4e891a730936b7fe"
+      },
+      "made": "2026-11-17T12:12:39.020Z",
+      "seconds": 11.6,
+      "host": "mac",
+      "commit_at_run": "694ea27e",
+      "by": "wavetable maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-17T12:12:08.604Z",
+      "jobs": [
+        "narration"
+      ],
+      "by": "wavetable maker",
+      "ledgers": {
+        "Kokoro": "one line on Shop/Kokoro/Kokoro — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-17T12:12:39.022Z",
+      "jobs": [
+        "tones",
+        "film",
+        "readback"
+      ],
+      "by": "wavetable maker",
+      "ledgers": {
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md",
+        "Manim CE": "one line on Shop/Manim CE/Manim CE — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md",
+        "Whisper": "one line on Shop/Whisper/Whisper — tuning.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "borrow": {
+      "page": "Generative Sample Libraries",
+      "sentence": null,
+      "claim": "The steward's finished flute (finished/flute_r1: SFZ, 21 WAVs, and its per-key data) is copied into library/ bit for bit; nothing in the steward's folder changes.",
+      "chain": [
+        "hand: copy the steward's files and check each hash"
+      ],
+      "run": "python3 make.py borrow",
+      "seed": null,
+      "inputs": {},
+      "outputs": {
+        "borrowed.json": "52fd503de7b381d0",
+        "library/MusicGen Flute.sfz": "242772d6b081b93a",
+        "library/data/picks.json": "fca24c2e2b141a91",
+        "library/data/keycheck.json": "bb0c61eb3928c4c8",
+        "library/data/finishing.json": "0901550c10e5dce9"
+      },
+      "made": "2026-11-17T11:58:03.991Z",
+      "seconds": 1.1,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "flute maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "live-set": {
+      "page": "Generative Sample Libraries",
+      "sentence": "A development plan for a chat-driven pipeline that turns a conversation into a playable, deployment-ready sampled instrument.",
+      "claim": "A Live 12 Set that opens with the flute on a Sampler: 21 zones with the SFZ's key ranges, roots, detune and sustain loops, silent until played.",
+      "chain": [
+        "Ableton Session Writer"
+      ],
+      "run": "cd \"$SHOP_PALACE\" && node \"Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs\" library \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.sfz\" --out \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.als\" --force && node \"Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs\" check \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.als\" > \"Enrichment/shop-round-2026-11/pieces/flute/live-set.check.txt\" && cat \"Enrichment/shop-round-2026-11/pieces/flute/live-set.check.txt\"",
+      "seed": null,
+      "inputs": {
+        "library/MusicGen Flute.sfz": "242772d6b081b93a"
+      },
+      "outputs": {
+        "library/MusicGen Flute.als": "32b8a11d1928dc3a",
+        "live-set.check.txt": "9627dab6865a465b"
+      },
+      "made": "2026-11-17T11:58:04.169Z",
+      "seconds": 0.2,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "flute maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "browser-samples": {
+      "page": "Generative Sample Libraries",
+      "sentence": null,
+      "claim": "21 mp3 files a phone can fetch (under 1 MB in all), each take with the SFZ's tuning baked in and its tail faded, measured after decoding: pitch against its key, level, and octave balance.",
+      "chain": [
+        "Sound from Code",
+        "ffmpeg"
+      ],
+      "run": "python3 make.py samples",
+      "seed": null,
+      "inputs": {
+        "library/MusicGen Flute.sfz": "242772d6b081b93a"
+      },
+      "outputs": {
+        "samples.measured.json": "7d151a793831083e",
+        "face/flute-samples/C4.mp3": "3dd104b169f4e877",
+        "face/flute-samples/Cs6.mp3": "4d7462de4e31b1a3"
+      },
+      "made": "2026-11-17T11:58:07.162Z",
+      "seconds": 3,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "flute maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "one-flute": {
+      "page": "Generative Sample Libraries",
+      "sentence": "A development plan for a chat-driven pipeline that turns a conversation into a playable, deployment-ready sampled instrument.",
+      "claim": "The flute as a browser instrument: 38 keys by mouse, touch and computer keyboard, each key playing the take the SFZ gives it; the 21 takes drawn as pan-flute pipes from the steward's own data. Checked headless: every key from the right take and within 20 cents, sound on a press, silence on release.",
+      "chain": [
+        "Tone.js",
+        "Rich-face Kit"
+      ],
+      "run": "python3 make.py piece && cd \"$SHOP_PALACE\" && node --experimental-vm-modules Shop/Maker/web-smoke.mjs \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute.html\" \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute-single.html\" && node _ops/rich-face/conform.mjs \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute.html\" \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute-single.html\" --browser --out \"Enrichment/shop-round-2026-11/pieces/flute/conform.report.md\" ; cd \"Enrichment/shop-round-2026-11/pieces/flute\" && node check.mjs > check.out.txt 2>&1; tail -3 check.out.txt; python3 -c \"import json,sys; d=json.load(open('check.measured.json')); print('check pass', d['pass'], d['fails']); sys.exit(0 if d['pass'] else 1)\"",
+      "seed": null,
+      "inputs": {
+        "piece.template.html": "caa330fcc3e9af05",
+        "samples.measured.json": "7d151a793831083e",
+        "library/data/picks.json": "fca24c2e2b141a91"
+      },
+      "outputs": {
+        "face/one-flute.html": "4914fb3b8a9e2992",
+        "face/one-flute-single.html": "2827d700c367b30e",
+        "piece.data.json": "815cc3afe6d6b108",
+        "check.measured.json": "f863f9b92e0ad8ca",
+        "conform.report.md": "2369770aae4103aa"
+      },
+      "made": "2026-11-17T12:01:18.174Z",
+      "seconds": 86.7,
+      "host": "mac",
+      "commit_at_run": "fef39c9f",
+      "by": "flute maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-17T11:59:31.915Z",
+      "jobs": [
+        "borrow",
+        "live-set",
+        "browser-samples",
+        "one-flute"
+      ],
+      "by": "flute maker",
+      "ledgers": {
+        "Ableton Session Writer": "one line on Shop/Ableton Session Writer/Ableton Session Writer — tuning.md",
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md",
+        "Tone.js": "one line on Shop/Tone.js/Tone.js — tuning.md",
+        "Rich-face Kit": "one line on Shop/Rich-face Kit/Rich-face Kit — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-17T12:01:18.178Z",
+      "jobs": [
+        "one-flute"
+      ],
+      "by": "flute maker",
+      "ledgers": {
+        "Tone.js": "one line on Shop/Tone.js/Tone.js — tuning.md",
+        "Rich-face Kit": "one line on Shop/Rich-face Kit/Rich-face Kit — tuning.md"
+      }
+    }
+  ]
+}

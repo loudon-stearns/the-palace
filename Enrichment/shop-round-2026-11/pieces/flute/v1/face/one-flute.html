@@ -1,0 +1,601 @@
+<!doctype html>
+<!--
+  title: Generative Sample Libraries - rich - one flute or twenty-one
+  born: 2026-11-17
+  links: [[Generative Sample Libraries]] (connects-to · rich-face-piece) · plays the steward's finished flute (finished/flute_r1, gsl-steward-081) · asks what gsl-steward-082 asks
+  forward_vector: I am the MusicGen flute under your hands. Twenty-one takes, drawn as the pipes of a pan flute, each one marked with what the model was asked for and where it landed; thirty-eight keys that play them by mouse, touch or the computer keyboard; a slow walk up every key so a change of take can be heard. I record no answer and send nothing.
+  sound: nothing loads and nothing plays until "Play the flute" is pressed. Each take plays once through (about 4.7 s); there is no loop here. Hush and the time cap are the kit's.
+  data: every mark is the steward's own number (picks.json, keycheck.json, finishing.json of redo round 1) or was measured on the mp3 files as shipped (samples.measured.json). make.py piece writes this page from piece.template.html; edit the template, not the page.
+  licence: the takes are MusicGen-melody output; its weights are CC-BY-NC 4.0. Share, do not sell.
+  check: check.mjs beside the workshop copy presses keys in headless Chromium and measures what comes out.
+-->
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One flute, or twenty-one?</title>
+<meta name="theme-color" content="#f0eee5">
+<!-- needs its own takes: the 21 mp3 files in the folder beside it -->
+<meta name="piece:needs" content="">
+<meta name="piece:files" content="flute-samples/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style data-tokens="_ops/drafting-table/design-system/colors_and_type.css 2026-11-17">
+/* Drafting Table tokens, copied by make.py from the design system's own file on 2026-11-17. Not typed by hand. */
+:root, [data-theme="paper"] {
+  --ground-000: #f0eee5;
+  --ground-100: #e6e3d7;
+  --ground-200: #dcd9ca;
+  --ink: #1a1916;
+  --ink-2: #3a3a35;
+  --ink-3: #6a6862;
+  --ink-bright: #000000;
+  --rule: #b8b09a;
+  --rule-soft: #cfc9b6;
+  --slab-face: #d8d4c6;
+  --slab-light: #ebe8dd;
+  --slab-shade: #b9b4a3;
+  --accent: #c8261a;
+  --on-accent: #f0eee5;
+  --source-design: #1a1916;
+  --source-datasheet: #2b5fb0;
+  --source-assumed: #a8730a;
+  --source-measure: #c8261a;
+  --ok: #3a7d2c;
+  --scope-ground: #050a06;
+  --scope-grid: #0f5024;
+  --scope-trace: #33ff66;
+  --scope-trace-2: #ffb000;
+  --selection: #1a1916;
+  --on-selection: #f0eee5;
+  --cat-1: #a8730a;
+  --cat-2: #3a7d2c;
+  --cat-3: #2b5fb0;
+  --cat-4: #6a47b8;
+  --cat-5: #b3356b;
+  --cat-6: #b83a26;
+  --shadow-slab: inset 0 1px 0 #ebe8dd, 0 1px 0 #b9b4a3, 0 2px 3px rgba(26,25,22,0.18);
+  --shadow-recess: inset 0 1px 2px rgba(26,25,22,0.28), inset 0 0 0 1px #b8b09a;
+  --shadow-glow: 0 0 6px #33ff66, 0 0 14px rgba(51,255,102,0.40);
+}
+[data-theme="phosphor"] {
+  --ground-000: #050a06;
+  --ground-100: #0b2a14;
+  --ground-200: #10361d;
+  --ink: #33ff66;
+  --ink-2: #1f8a3c;
+  --ink-3: #0f5024;
+  --ink-bright: #d7f6dc;
+  --rule: #1f8a3c;
+  --rule-soft: #133d20;
+  --slab-face: #141c16;
+  --slab-light: #233029;
+  --slab-shade: #07100a;
+  --accent: #33ff66;
+  --on-accent: #050a06;
+  --source-design: #33ff66;
+  --source-datasheet: #4f8cff;
+  --source-assumed: #ffb000;
+  --source-measure: #ff4136;
+  --ok: #33ff66;
+  --scope-ground: #050a06;
+  --scope-grid: #0f5024;
+  --scope-trace: #33ff66;
+  --scope-trace-2: #ffb000;
+  --selection: #33ff66;
+  --on-selection: #050a06;
+  --cat-1: #e8b84a;
+  --cat-2: #6bd45a;
+  --cat-3: #4a8fff;
+  --cat-4: #b07cff;
+  --cat-5: #ff6fae;
+  --cat-6: #ff6b5a;
+  --shadow-slab: inset 0 1px 0 #233029, 0 1px 0 #000000, 0 2px 4px rgba(0,0,0,0.60);
+  --shadow-recess: inset 0 1px 3px rgba(0,0,0,0.80), inset 0 0 0 1px #1f8a3c;
+  --shadow-glow: 0 0 6px #33ff66, 0 0 14px rgba(51,255,102,0.40);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-0: 0;
+  --radius-bevel: 2px;
+  --radius-round: 999px;
+  --stroke-frame: 2px;
+  --stroke-outline: 1.5px;
+  --stroke-rule: 1px;
+  --stroke-pointer: 2px;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --font-terminal: 'IBM Plex Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-display: 'VT323', 'IBM Plex Mono', Menlo, monospace;
+}
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ground-000); color: var(--ink); font-family: var(--font-mono); font-size: 14px; line-height: 21px; }
+  ::selection { background: var(--selection); color: var(--on-selection); }
+  main { padding: var(--space-4); display: grid; gap: var(--space-4); max-width: 1130px; margin: 0 auto; }
+  .sheet { border: var(--stroke-frame) solid var(--ink); padding: var(--space-4); display: grid; gap: var(--space-4); }
+  .eyebrow { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.18em; color: var(--ink-3); text-transform: uppercase; margin: 0; }
+  h1 { margin: 0; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: 0.01em; }
+  p { margin: 0; max-width: 68ch; }
+  .lede b { font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+  /* a slab: something you could pick up */
+  button { font: inherit; font-weight: 500; color: var(--ink); background: var(--slab-face); border: var(--stroke-outline) solid var(--ink); border-radius: var(--radius-bevel); box-shadow: var(--shadow-slab); padding: 8px 14px; min-height: 40px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button:active, button[aria-pressed="true"] { background: var(--ink); color: var(--ground-000); box-shadow: none; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { color: var(--ink-3); border-color: var(--rule); box-shadow: none; cursor: default; }
+  #start { font-size: 16px; padding: 12px 20px; border-color: var(--accent); }
+  #start[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; margin-left: -1.5px; }
+  .seg button:first-child { margin-left: 0; }
+  .say { color: var(--ink-2); min-height: 21px; }
+  .say.bad { color: var(--source-measure); }
+
+  /* the pipes */
+  #pipes { display: block; width: 100%; aspect-ratio: 940 / 322; touch-action: manipulation; }
+  #pipes .tube, #pipes .lip, #pipes .ring, #pipes .cord, #pipes .air { vector-effect: non-scaling-stroke; }
+  .pipe { cursor: pointer; }
+  .pipe .tube { fill: var(--slab-face); stroke: var(--ink); stroke-width: 1.5; }
+  .pipe.other .tube { fill: url(#hatch-assumed); }
+  .pipe .lip { stroke: var(--ink); stroke-width: 3; }
+  .pipe .ring { fill: none; stroke: var(--source-datasheet); stroke-width: 3; }
+  .pipe.on .tube { fill: var(--accent); }
+  .pipe .air { stroke: var(--accent); stroke-width: 2; stroke-linecap: square; opacity: 0; }
+  .pipe.on .air { animation: air 0.7s linear infinite; }
+  .pipe.on .air.b { animation-delay: 0.23s; }
+  .pipe.on .air.c { animation-delay: 0.46s; }
+  @keyframes air { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+  @media (prefers-reduced-motion: reduce) { .pipe.on .air { animation: none; opacity: 1; } }
+  .cord { stroke: var(--ink); stroke-width: 1.5; fill: none; pointer-events: none; }
+  svg text { font-family: var(--font-mono); fill: var(--ink); }
+  .plabel { font-size: 12px; font-weight: 500; text-anchor: middle; }
+  .psub { font-size: 10px; text-anchor: middle; fill: var(--source-assumed); }
+  .pipe.on .plabel { fill: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border: 1.5px solid var(--ink); background: var(--slab-face); display: inline-block; }
+  .sw.other { background: repeating-linear-gradient(45deg, var(--source-assumed) 0 1.5px, var(--ground-200) 1.5px 5px); }
+  .sw.fresh { border: 3px solid var(--source-datasheet); }
+  .sw.on { background: var(--accent); }
+
+  /* the readout */
+  #readout { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--space-2) 0; min-height: 66px; }
+  #big { font-size: 40px; line-height: 44px; font-weight: 600; min-width: 3.2ch; }
+  #what { color: var(--ink-2); font-size: 13px; line-height: 19px; }
+
+  /* the keys */
+  #keys { display: flex; flex-wrap: wrap; gap: var(--space-2) 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .oct { position: relative; height: 132px; display: flex; flex: 1 1 100%; }
+  .key { position: relative; flex: 1 1 0; border: 1.5px solid var(--ink); border-left-width: 0; background: var(--ground-000); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; gap: 3px; cursor: pointer; }
+  .oct .key.white:first-child { border-left-width: 1.5px; }
+  .key.black { position: absolute; top: 0; height: 60%; z-index: 2; background: var(--ink); color: var(--ground-000); border: 1.5px solid var(--ink); border-radius: 0 0 var(--radius-bevel) var(--radius-bevel); padding-bottom: 4px; flex: none; }
+  .key .nm { font-size: 10px; line-height: 12px; color: var(--ink-3); }
+  .key.black .nm { display: none; }
+  .key .kb { font-size: 10px; line-height: 12px; color: var(--ink-3); border: 1px solid var(--rule); padding: 0 3px; min-width: 15px; text-align: center; }
+  .key.black .kb { color: var(--ground-200); border-color: var(--ink-3); }
+  .key .pip { width: 9px; height: 9px; border: 1.5px solid var(--ink); background: var(--slab-face); }
+  .key.black .pip { border-color: var(--ground-000); }
+  .key .pip.other { background: var(--source-assumed); }
+  .key .pip.fresh { background: var(--source-datasheet); }
+  .key .up { font-size: 10px; line-height: 12px; color: var(--ink-3); }
+  .key.black .up { color: var(--ground-200); }
+  .key.on { background: var(--accent); }
+  .key.on .nm, .key.on .up { color: var(--on-accent); }
+  .key.marked::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: repeating-linear-gradient(45deg, var(--accent) 0 2px, transparent 2px 4px); border-bottom: 1.5px solid var(--accent); }
+  .key.black.marked::before { background: var(--accent); }
+  #keys.asleep .key { cursor: default; }
+  #keys.asleep { opacity: 0.55; }
+  @media (max-width: 720px), (hover: none) { .key .kb { display: none; } }
+  @media (min-width: 900px) { .oct { flex: var(--w) 1 0; min-width: 0; } .oct + .oct .key.white:first-child { border-left-width: 0; } }
+
+  /* the question and the numbers */
+  h2 { margin: 0; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+  .block { display: grid; gap: var(--space-2); border-top: 1px solid var(--rule); padding-top: var(--space-3); }
+  ol.ans { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  ol.ans li { display: grid; grid-template-columns: 2.2ch 1fr; }
+  ol.ans li::before { content: attr(data-n); color: var(--ink-3); }
+  #marks { color: var(--accent); font-weight: 500; }
+  #balance { display: block; width: 100%; height: auto; }
+  .bar { fill: var(--ink-3); }
+  .bar.hot { fill: var(--accent); }
+  .blabel { font-size: 12px; text-anchor: middle; }
+  .bval { font-size: 11px; text-anchor: middle; fill: var(--accent); font-weight: 600; }
+  .axis { stroke: var(--ink); stroke-width: 1; }
+  .small { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .small b { font-weight: 600; color: var(--ink); }
+  @media (max-width: 620px) {
+    main { padding: var(--space-4) 16px; }
+    .sheet { padding: var(--space-3); border-width: 1.5px; }
+    h1 { font-size: 22px; line-height: 26px; }
+    .plabel, .psub, .blabel, .bval { display: none; }
+    #pipes { aspect-ratio: auto; height: 250px; }
+    .blabel.keep { display: block; font-size: 26px; }
+    .oct { height: 116px; }
+    #big { font-size: 32px; line-height: 36px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="sheet">
+  <p class="eyebrow">Generative Sample Libraries · sketch · MusicGen flute, redo round 1</p>
+  <h1>One flute, or twenty-one?</h1>
+  <p class="lede">A model was asked for one note at a time. <b id="n-takes">21</b> takes were kept, and <b id="n-other">13</b> of them landed in a different octave from the one asked for. Each take was filed where it landed. Bound together like the pipes of a pan flute, they cover <b id="n-keys">38</b> keys. Play it. Does it hold together as one instrument?</p>
+
+  <div class="row">
+    <button id="start" aria-pressed="false">Play the flute</button>
+    <span class="seg" role="group" aria-label="Breath">
+      <button data-breath="0.35" aria-pressed="false">soft</button><button data-breath="0.65" aria-pressed="false">mid</button><button data-breath="1" aria-pressed="true">full</button>
+    </span>
+    <button id="walk" disabled>Walk up slowly</button>
+  </div>
+  <div class="say" id="say" role="status">Nothing loads or sounds until you press Play the flute.</div>
+
+  <svg id="pipes" viewBox="0 0 940 322" preserveAspectRatio="none" role="img" aria-label="Twenty-one pipes, one for each take, longest on the left. Press a pipe to blow it."></svg>
+  <div class="legend">
+    <span><i class="sw"></i>asked for this note, played this note</span>
+    <span><i class="sw other"></i>asked for another octave, landed here</span>
+    <span><i class="sw fresh"></i>asked again on 2026-11-03</span>
+    <span><i class="sw on"></i>sounding now</span>
+  </div>
+
+  <div id="readout" aria-live="off">
+    <div id="big">–</div>
+    <div id="what">Each pipe is one take. A pipe's length is its real wavelength, so the row steps down as the pitch goes up. Keys with no pipe of their own borrow the nearest one below and raise it.</div>
+  </div>
+
+  <div id="keys" class="asleep" aria-label="The flute's 38 keys, C4 to C#7"></div>
+  <p class="small" id="kbhelp">Mouse or touch: press and slide. Computer keyboard: the Z row plays C4 upward, the Q row plays C5 upward; − and = move both rows down or up an octave.</p>
+
+  <div class="block">
+    <h2>What you are deciding</h2>
+    <p>The steward asked this on 2026-11-03 and nobody has listened yet. There are three ways it can go:</p>
+    <ol class="ans">
+      <li data-n="1">It sounds like one flute. Good enough.</li>
+      <li data-n="2">Some keys give it away. Name them, and only those are asked of the model again.</li>
+      <li data-n="3">The flute itself sounds wrong. That is a different problem from bad keys.</li>
+    </ol>
+    <div class="row">
+      <button id="mark" disabled>Mark the last key</button>
+      <button id="clear" disabled>Clear marks</button>
+      <span id="marks"></span>
+    </div>
+    <p class="small">Marks are only a memory aid. This page records no answer and sends nothing; the marks are gone when it closes. Say your answer in your own words.</p>
+  </div>
+
+  <div class="block">
+    <h2>What the numbers say, before any ear</h2>
+    <p class="small">Measured on the files this page plays, 0.6 s to 3 s into each take. A bar above the line means the octave above is louder than the note itself; below, quieter. A flute is mostly its fundamental, so most bars hang down. <b id="hotline"></b> Nobody has heard whether that matters.</p>
+    <svg id="balance" viewBox="0 0 940 128" role="img" aria-label="For each take: how loud the octave above is against the note itself, in decibels."></svg>
+    <p class="small" id="facts"></p>
+    <p class="small">The takes are MusicGen-melody output. Its weights are CC-BY-NC 4.0: this flute can be shared, not sold.</p>
+  </div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js" integrity="sha384-42gWnBr2Y4rlMy2jxjddYshP4nyV5xDDAi+roXFrK7tUpQlSWw7b/RgK4Qj7ozxW" crossorigin="anonymous"></script>
+<script>
+const DATA = {"takes":[{"key":"C4","midi":60,"lo":60,"hi":60,"file":"flute-samples/C4.mp3","asked":"C4","run":"flute_names57_bo3","seed":3,"grade":"on_target","fresh":false,"level_change_db":1.63,"cents":-3.0,"rms_db":-10.37,"h2_minus_h1_db":-33.6,"octave_below_db":-49.2,"seconds":4.673},{"key":"C#4","midi":61,"lo":61,"hi":61,"file":"flute-samples/Cs4.mp3","asked":"C#4","run":"flute_r1_Cs4","seed":8,"grade":"on_target","fresh":true,"level_change_db":3.91,"cents":-0.78,"rms_db":-9.69,"h2_minus_h1_db":-22.2,"octave_below_db":-63.7,"seconds":4.703},{"key":"D4","midi":62,"lo":62,"hi":62,"file":"flute-samples/D4.mp3","asked":"D5","run":"flute_names56_bo3","seed":2,"grade":"retunable","fresh":false,"level_change_db":-2.06,"cents":0.29,"rms_db":-12.66,"h2_minus_h1_db":17.7,"octave_below_db":-60.7,"seconds":4.751},{"key":"D#4","midi":63,"lo":63,"hi":63,"file":"flute-samples/Ds4.mp3","asked":"D#4","run":"flute_names57_bo3","seed":2,"grade":"on_target","fresh":false,"level_change_db":3.73,"cents":-2.08,"rms_db":-11.39,"h2_minus_h1_db":-17.7,"octave_below_db":-17.8,"seconds":4.826},{"key":"E4","midi":64,"lo":64,"hi":64,"file":"flute-samples/E4.mp3","asked":"E4","run":"range","seed":1,"grade":"on_target","fresh":false,"level_change_db":2.54,"cents":-1.48,"rms_db":-10.02,"h2_minus_h1_db":-16.5,"octave_below_db":-48.8,"seconds":4.789},{"key":"F4","midi":65,"lo":65,"hi":66,"file":"flute-samples/F4.mp3","asked":"F5","run":"flute_names56_bo3","seed":3,"grade":"retunable","fresh":false,"level_change_db":-2.4,"cents":2.62,"rms_db":-12.98,"h2_minus_h1_db":9.9,"octave_below_db":-60.1,"seconds":4.777},{"key":"G4","midi":67,"lo":67,"hi":67,"file":"flute-samples/G4.mp3","asked":"G4","run":"flute_r1_G4","seed":5,"grade":"on_target","fresh":true,"level_change_db":0.2,"cents":-0.13,"rms_db":-12.74,"h2_minus_h1_db":-8.7,"octave_below_db":-38.5,"seconds":3.789},{"key":"G#4","midi":68,"lo":68,"hi":68,"file":"flute-samples/Gs4.mp3","asked":"G#3","run":"flute_names56_bo3","seed":1,"grade":"retunable","fresh":false,"level_change_db":-0.99,"cents":-0.0,"rms_db":-12.75,"h2_minus_h1_db":-0.5,"octave_below_db":-59.3,"seconds":4.732},{"key":"A4","midi":69,"lo":69,"hi":70,"file":"flute-samples/A4.mp3","asked":"A3","run":"flute_names57_bo3","seed":2,"grade":"retunable","fresh":false,"level_change_db":1.45,"cents":2.35,"rms_db":-11.59,"h2_minus_h1_db":-0.0,"octave_below_db":-18.0,"seconds":4.79},{"key":"B4","midi":71,"lo":71,"hi":71,"file":"flute-samples/B4.mp3","asked":"B4","run":"flute_names56_bo3","seed":3,"grade":"retunable","fresh":false,"level_change_db":0.76,"cents":-5.76,"rms_db":-11.08,"h2_minus_h1_db":-36.7,"octave_below_db":-22.7,"seconds":4.726},{"key":"C5","midi":72,"lo":72,"hi":72,"file":"flute-samples/C5.mp3","asked":"C4","run":"flute_names57_bo3","seed":1,"grade":"retunable","fresh":false,"level_change_db":3.37,"cents":-1.81,"rms_db":-13.12,"h2_minus_h1_db":-6.8,"octave_below_db":-43.3,"seconds":4.506},{"key":"C#5","midi":73,"lo":73,"hi":73,"file":"flute-samples/Cs5.mp3","asked":"C#5","run":"flute_r1_Cs5","seed":9,"grade":"on_target","fresh":true,"level_change_db":-2.42,"cents":-0.32,"rms_db":-12.92,"h2_minus_h1_db":-18.0,"octave_below_db":-52.2,"seconds":4.787},{"key":"D5","midi":74,"lo":74,"hi":75,"file":"flute-samples/D5.mp3","asked":"D4","run":"flute_names56_bo3","seed":3,"grade":"retunable","fresh":false,"level_change_db":-2.78,"cents":1.77,"rms_db":-12.89,"h2_minus_h1_db":-37.1,"octave_below_db":-14.9,"seconds":4.645},{"key":"E5","midi":76,"lo":76,"hi":76,"file":"flute-samples/E5.mp3","asked":"E7","run":"range","seed":2,"grade":"retunable","fresh":false,"level_change_db":0.0,"cents":-4.66,"rms_db":-12.74,"h2_minus_h1_db":-4.8,"octave_below_db":-45.0,"seconds":4.763},{"key":"F5","midi":77,"lo":77,"hi":77,"file":"flute-samples/F5.mp3","asked":"F5","run":"flute_names56_bo3","seed":1,"grade":"on_target","fresh":false,"level_change_db":-2.53,"cents":-0.67,"rms_db":-12.02,"h2_minus_h1_db":-23.3,"octave_below_db":-47.7,"seconds":4.795},{"key":"F#5","midi":78,"lo":78,"hi":78,"file":"flute-samples/Fs5.mp3","asked":"F#4","run":"flute_names57_bo3","seed":1,"grade":"retunable","fresh":false,"level_change_db":0.71,"cents":5.09,"rms_db":-11.46,"h2_minus_h1_db":-8.8,"octave_below_db":-51.0,"seconds":4.843},{"key":"G5","midi":79,"lo":79,"hi":79,"file":"flute-samples/G5.mp3","asked":"G6","run":"range","seed":2,"grade":"retunable","fresh":false,"level_change_db":-4.07,"cents":1.51,"rms_db":-13.75,"h2_minus_h1_db":-19.1,"octave_below_db":-37.5,"seconds":4.807},{"key":"G#5","midi":80,"lo":80,"hi":81,"file":"flute-samples/Gs5.mp3","asked":"G#4","run":"flute_names56_bo3","seed":3,"grade":"retunable","fresh":false,"level_change_db":-0.81,"cents":0.56,"rms_db":-13.03,"h2_minus_h1_db":-16.7,"octave_below_db":-40.8,"seconds":4.777},{"key":"A#5","midi":82,"lo":82,"hi":83,"file":"flute-samples/As5.mp3","asked":"A#6","run":"range","seed":1,"grade":"retunable","fresh":false,"level_change_db":-1.01,"cents":1.91,"rms_db":-11.39,"h2_minus_h1_db":-15.3,"octave_below_db":-48.0,"seconds":4.779},{"key":"C6","midi":84,"lo":84,"hi":84,"file":"flute-samples/C6.mp3","asked":"C5","run":"flute_names57_bo3","seed":2,"grade":"retunable","fresh":false,"level_change_db":0.63,"cents":15.63,"rms_db":-12.68,"h2_minus_h1_db":-26.0,"octave_below_db":-38.5,"seconds":4.818},{"key":"C#6","midi":85,"lo":85,"hi":97,"file":"flute-samples/Cs6.mp3","asked":"C#7","run":"range","seed":1,"grade":"retunable","fresh":false,"level_change_db":-1.04,"cents":-5.91,"rms_db":-13.5,"h2_minus_h1_db":-25.8,"octave_below_db":-33.8,"seconds":4.798}],"keys":[{"midi":60,"note":"C4","shift":0,"cents":0.01},{"midi":61,"note":"C#4","shift":0,"cents":-0.03},{"midi":62,"note":"D4","shift":0,"cents":0.06},{"midi":63,"note":"D#4","shift":0,"cents":0.46},{"midi":64,"note":"E4","shift":0,"cents":-4.66},{"midi":65,"note":"F4","shift":0,"cents":1.01},{"midi":66,"note":"F#4","shift":1,"cents":0.99},{"midi":67,"note":"G4","shift":0,"cents":0.4},{"midi":68,"note":"G#4","shift":0,"cents":-0.11},{"midi":69,"note":"A4","shift":0,"cents":0.32},{"midi":70,"note":"A#4","shift":1,"cents":-0.04},{"midi":71,"note":"B4","shift":0,"cents":-1.34},{"midi":72,"note":"C5","shift":0,"cents":-0.75},{"midi":73,"note":"C#5","shift":0,"cents":0.95},{"midi":74,"note":"D5","shift":0,"cents":3.68},{"midi":75,"note":"D#5","shift":1,"cents":4.1},{"midi":76,"note":"E5","shift":0,"cents":-0.14},{"midi":77,"note":"F5","shift":0,"cents":1.11},{"midi":78,"note":"F#5","shift":0,"cents":2.11},{"midi":79,"note":"G5","shift":0,"cents":1.47},{"midi":80,"note":"G#5","shift":0,"cents":0.8},{"midi":81,"note":"A5","shift":1,"cents":1.21},{"midi":82,"note":"A#5","shift":0,"cents":0.01},{"midi":83,"note":"B5","shift":1,"cents":-0.13},{"midi":84,"note":"C6","shift":0,"cents":0.12},{"midi":85,"note":"C#6","shift":0,"cents":0.68},{"midi":86,"note":"D6","shift":1,"cents":0.79},{"midi":87,"note":"D#6","shift":2,"cents":0.52},{"midi":88,"note":"E6","shift":3,"cents":0.79},{"midi":89,"note":"F6","shift":4,"cents":1.13},{"midi":90,"note":"F#6","shift":5,"cents":0.41},{"midi":91,"note":"G6","shift":6,"cents":0.77},{"midi":92,"note":"G#6","shift":7,"cents":1.72},{"midi":93,"note":"A6","shift":8,"cents":1.83},{"midi":94,"note":"A#6","shift":9,"cents":2.18},{"midi":95,"note":"B6","shift":10,"cents":2.52},{"midi":96,"note":"C7","shift":11,"cents":2.44},{"midi":97,"note":"C#7","shift":12,"cents":1.22}],"sfz":{"attack_soft":0.14,"attack_full":0.04,"release":0.35},"counts":{"takes":21,"keys":38,"other_octave":13,"fresh":3,"stretched_keys":17},"weight_mb":0.807,"worst_cents":15.63,"worst_cents_key":"C6","seconds_typical":4.777,"steward_worst_cents":4.66};
+const EMBEDDED = null;      // null: fetch each take's file; or { "flute-samples/C4.mp3": "<base64>" }
+const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const noteName = (m) => NAMES[m % 12] + (Math.floor(m / 12) - 1);
+const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const $ = (id) => document.getElementById(id);
+
+// Which take a key plays is the SFZ's region table, not "the nearest sample".
+// Tone.Sampler breaks a tie between two neighbours upward; the SFZ borrows from below.
+const TAKE_OF = {};                                    // midi -> take
+for (const t of DATA.takes) for (let m = t.lo; m <= t.hi; m++) TAKE_OF[m] = t;
+const LO = DATA.keys[0].midi, HI = DATA.keys[DATA.keys.length - 1].midi;
+
+class RegionSampler extends Tone.Sampler {
+  _findClosest(midi) {                                 // Tone asks: how far is the sample to use?
+    const t = TAKE_OF[midi];
+    if (!t) throw new Error('no take for key ' + midi);
+    return midi - t.midi;
+  }
+}
+
+// The voice is built in whatever Tone context is current, so the same code plays live and renders offline.
+function voice(buffers) {
+  const limiter = new Tone.Limiter(-1).toDestination();
+  const trim = new Tone.Gain(0.6).connect(limiter);    // about -4.4 dB: room for a chord
+  const urls = {};
+  for (const t of DATA.takes) urls[t.midi] = buffers[t.midi];
+  const sampler = new RegionSampler({ urls, attack: DATA.sfz.attack_full, release: DATA.sfz.release }).connect(trim);
+  return {
+    sampler,
+    on(midi, vel, time) {                              // soft speaks slower, as the SFZ's envelope does
+      sampler.attack = DATA.sfz.attack_soft + (DATA.sfz.attack_full - DATA.sfz.attack_soft) * vel;
+      sampler.triggerAttack(Tone.Frequency(midi, 'midi').toFrequency(), time, vel);
+    },
+    off(midi, time) { sampler.triggerRelease(Tone.Frequency(midi, 'midi').toFrequency(), time); },
+    allOff() { sampler.releaseAll(); },
+    dispose() { sampler.dispose(); trim.dispose(); limiter.dispose(); },
+  };
+}
+
+// ---- loading: on the first press only
+let BUFFERS = null, live = null, breath = 1, awake = false;
+async function bytesOf(file) {
+  if (EMBEDDED) {
+    const bin = atob(EMBEDDED[file]);
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u.buffer;
+  }
+  const r = await fetch(file);
+  if (!r.ok) throw new Error(file + ' answered ' + r.status);
+  return r.arrayBuffer();
+}
+async function loadAll(onStep) {
+  const out = {}; let done = 0;
+  await Promise.all(DATA.takes.map(async (t) => {
+    out[t.midi] = await Tone.getContext().decodeAudioData(await bytesOf(t.file));
+    onStep(++done);
+  }));
+  return out;
+}
+
+const say = (text, bad) => { $('say').textContent = text; $('say').classList.toggle('bad', !!bad); };
+
+async function wake() {
+  await Tone.start();                                  // the context starts suspended; this press resumes it
+  if (!BUFFERS) {
+    say('Fetching the takes: 0 of ' + DATA.takes.length);
+    try { BUFFERS = await loadAll((n) => say('Fetching the takes: ' + n + ' of ' + DATA.takes.length)); }
+    catch (e) { say('The takes did not load (' + e.message + '). This page needs its flute-samples folder beside it, served over http.', true); throw e; }
+  }
+  if (!live) live = voice(BUFFERS);
+  awake = true;
+  $('keys').classList.remove('asleep');
+  $('start').setAttribute('aria-pressed', 'true'); $('start').textContent = 'Put it down';
+  $('walk').disabled = false;
+  say('It is in your hands. ' + DATA.takes.length + ' takes, ' + DATA.keys.length + ' keys.');
+}
+function sleep() {
+  stopWalk(); for (const m of [...held.keys()]) release(m, true);
+  if (live) live.allOff();
+  awake = false;
+  $('keys').classList.add('asleep');
+  $('start').setAttribute('aria-pressed', 'false'); $('start').textContent = 'Play the flute';
+  $('walk').disabled = true;
+  say('Put down. Press Play the flute to pick it up again.');
+}
+let waking = null;
+$('start').addEventListener('click', () => {
+  if (awake) return sleep();
+  if (!waking) waking = wake().catch(() => {}).finally(() => { waking = null; });
+});
+
+// ---- playing
+const held = new Map();                                // midi -> how many things hold it (a finger, a letter key, the walk)
+let last = null;
+const marked = new Set();
+function describe(m) {
+  const t = TAKE_OF[m], up = m - t.midi;
+  let s;
+  if (up) s = 'Borrowed: the ' + t.key + ' take, raised ' + up + (up === 1 ? ' semitone.' : ' semitones.');
+  else s = 'Its own take.';
+  s += t.asked === t.key ? ' The model was asked for ' + t.asked + ' and played it.' : ' The model was asked for ' + t.asked + ' and played ' + t.key + '.';
+  if (t.fresh) s += ' Asked again on 2026-11-03.';
+  const lev = t.level_change_db;
+  s += ' Levelled ' + (lev >= 0 ? '+' : '−') + Math.abs(lev).toFixed(1) + ' dB by the steward.';
+  return s;
+}
+function show(m) {
+  last = m;
+  $('big').textContent = noteName(m);
+  $('what').textContent = describe(m);
+  $('mark').disabled = false;
+  $('mark').textContent = marked.has(m) ? 'Unmark ' + noteName(m) : 'Mark ' + noteName(m);
+}
+function light(m, on) {
+  const k = keyEl[m]; if (k) k.classList.toggle('on', on);
+  const t = TAKE_OF[m]; if (!t) return;
+  let any = false; for (let x = t.lo; x <= t.hi; x++) if (held.has(x)) any = true;
+  pipeEl[t.midi].classList.toggle('on', any);
+}
+function press(m) {
+  if (!awake || !TAKE_OF[m]) return;
+  const n = held.get(m) || 0;
+  held.set(m, n + 1);
+  if (n === 0) live.on(m, breath);
+  show(m); light(m, true);
+}
+function release(m, all) {
+  const n = held.get(m); if (!n) return;
+  if (n > 1 && !all) { held.set(m, n - 1); return; }
+  held.delete(m);
+  if (live) live.off(m);
+  light(m, false);
+}
+
+// ---- drawing: the pipes, from the takes
+const SVG = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, text) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const pipeEl = {}, keyEl = {};
+const PITCH = 44, X0 = 8, TOP = 44, PW = 34;
+function drawPipes() {
+  const svg = $('pipes');
+  const defs = el('defs', {});
+  const pat = el('pattern', { id: 'hatch-assumed', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+  pat.appendChild(el('rect', { width: 6, height: 6, style: 'fill: var(--ground-200)' }));
+  pat.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 6, style: 'stroke: var(--source-assumed); stroke-width: 2.4' }));
+  defs.appendChild(pat); svg.appendChild(defs);
+  let shortest = 1e9;
+  DATA.takes.forEach((t, i) => {
+    const L = 240 * hz(60) / hz(t.midi);              // length goes as wavelength
+    shortest = Math.min(shortest, L);
+    const x = X0 + i * PITCH + (PITCH - PW) / 2;
+    const g = el('g', { class: 'pipe' + (t.asked !== t.key ? ' other' : ''), 'data-midi': t.midi, tabindex: -1 });
+    for (const [c, dx] of [['a', 9], ['b', 17], ['c', 25]]) g.appendChild(el('line', { class: 'air ' + c, x1: x + dx, y1: TOP - 8, x2: x + dx, y2: TOP - 16 }));
+    g.appendChild(el('rect', { class: 'tube', x, y: TOP, width: PW, height: L }));
+    g.appendChild(el('line', { class: 'lip', x1: x - 2, y1: TOP, x2: x + PW + 2, y2: TOP }));
+    if (t.fresh) g.appendChild(el('rect', { class: 'ring', x: x - 1.5, y: TOP + L - 16, width: PW + 3, height: 9 }));
+    const n = t.hi - t.lo + 1;
+    g.appendChild(el('text', { class: 'plabel', x: x + PW / 2, y: TOP + L + 16 }, t.key + (n > 1 ? '×' + n : '')));
+    if (t.asked !== t.key) g.appendChild(el('text', { class: 'psub', x: x + PW / 2, y: TOP + L + 29 }, 'ask ' + t.asked));
+    g.appendChild(el('rect', { x: X0 + i * PITCH, y: 0, width: PITCH, height: TOP + L + 32, fill: 'transparent' }));   // the whole column is the target
+    svg.appendChild(g); pipeEl[t.midi] = g;
+  });
+  const x1 = X0 + (PITCH - PW) / 2 - 5, x2 = X0 + (DATA.takes.length - 1) * PITCH + (PITCH + PW) / 2 + 5;
+  for (const y of [TOP + shortest * 0.32, TOP + shortest * 0.32 + 5, TOP + shortest * 0.72, TOP + shortest * 0.72 + 5]) svg.appendChild(el('line', { class: 'cord', x1, y1: y, x2, y2: y }));
+}
+
+// ---- drawing: the keys, from the steward's key check
+const LOWER = ['KeyZ','KeyS','KeyX','KeyD','KeyC','KeyV','KeyG','KeyB','KeyH','KeyN','KeyJ','KeyM','Comma','KeyL','Period','Semicolon','Slash'];
+const UPPER = ['KeyQ','Digit2','KeyW','Digit3','KeyE','KeyR','Digit5','KeyT','Digit6','KeyY','Digit7','KeyU','KeyI','Digit9','KeyO','Digit0','KeyP'];
+const CAP = (c) => c.replace('Key', '').replace('Digit', '').replace('Comma', ',').replace('Period', '.').replace('Semicolon', ';').replace('Slash', '/');
+let shift = 0;
+const codeToMidi = (code) => { let i = LOWER.indexOf(code); if (i >= 0) return 60 + i + shift; i = UPPER.indexOf(code); return i >= 0 ? 72 + i + shift : null; };
+function hints() {
+  const cap = {};
+  UPPER.forEach((c, i) => { cap[72 + i + shift] = CAP(c); });
+  LOWER.forEach((c, i) => { if (i < 12) cap[60 + i + shift] = CAP(c); });
+  for (const m in keyEl) { const kb = keyEl[m].querySelector('.kb'); kb.textContent = cap[m] || ''; kb.style.visibility = cap[m] ? '' : 'hidden'; }
+}
+function drawKeys() {
+  const BLACK = new Set([1, 3, 6, 8, 10]);
+  const blocks = [[60, 71], [72, 83], [84, 97]];
+  for (const [a, b] of blocks) {
+    const oct = document.createElement('div'); oct.className = 'oct';
+    const whites = []; for (let m = a; m <= b; m++) if (!BLACK.has(m % 12)) whites.push(m);
+    oct.style.setProperty('--w', whites.length);
+    const mk = (m) => {
+      const k = document.createElement('div'); const t = TAKE_OF[m];
+      k.className = 'key ' + (BLACK.has(m % 12) ? 'black' : 'white'); k.dataset.midi = m;
+      k.setAttribute('role', 'button'); k.setAttribute('aria-label', noteName(m));
+      const kb = document.createElement('span'); kb.className = 'kb'; k.appendChild(kb);
+      if (t.midi === m) { const p = document.createElement('span'); p.className = 'pip' + (t.fresh ? ' fresh' : t.asked !== t.key ? ' other' : ''); k.appendChild(p); }
+      else { const u = document.createElement('span'); u.className = 'up'; u.textContent = '+' + (m - t.midi); k.appendChild(u); }
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = noteName(m); k.appendChild(nm);
+      keyEl[m] = k; return k;
+    };
+    whites.forEach((m) => oct.appendChild(mk(m)));
+    const w = 100 / whites.length;
+    for (let m = a; m <= b; m++) if (BLACK.has(m % 12)) {
+      const k = mk(m); const i = whites.indexOf(m - 1);
+      const edge = i === whites.length - 1;             // C#7: nothing to its right, so it stops at the frame
+      if (edge) k.querySelector('.up').style.display = 'none';
+      k.style.width = (edge ? w * 0.3 : w * 0.6) + '%'; k.style.left = ((i + 1) * w - w * 0.3) + '%';
+      oct.appendChild(k);
+    }
+    $('keys').appendChild(oct);
+  }
+  hints();
+}
+
+// ---- hands: pointers (mouse, touch, pen), with a slide from key to key
+const pointers = new Map();                            // pointerId -> midi
+const midiAt = (x, y) => { const e = document.elementFromPoint(x, y); const k = e && e.closest && e.closest('[data-midi]'); return k ? +k.dataset.midi : null; };
+function pdown(ev) {
+  const k = ev.target.closest('[data-midi]'); if (!k || !awake) return;
+  ev.preventDefault(); stopWalk();
+  const m = +k.dataset.midi; pointers.set(ev.pointerId, m); press(m);
+}
+function pmove(ev) {
+  if (!pointers.has(ev.pointerId)) return;
+  const was = pointers.get(ev.pointerId), now = midiAt(ev.clientX, ev.clientY);
+  if (now === was || now == null) return;
+  release(was); pointers.set(ev.pointerId, now); press(now);
+}
+function pup(ev) { if (!pointers.has(ev.pointerId)) return; release(pointers.get(ev.pointerId)); pointers.delete(ev.pointerId); }
+for (const id of ['keys', 'pipes']) $(id).addEventListener('pointerdown', pdown);
+window.addEventListener('pointermove', pmove);
+window.addEventListener('pointerup', pup);
+window.addEventListener('pointercancel', pup);
+$('keys').addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ---- hands: the computer keyboard
+const down = new Map();                                // code -> midi
+window.addEventListener('keydown', (ev) => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.repeat) return;
+  if (ev.code === 'Minus' || ev.code === 'Equal') { shift = Math.max(0, Math.min(12, shift + (ev.code === 'Equal' ? 12 : -12))); hints(); return; }
+  const m = codeToMidi(ev.code); if (m == null || m > HI || !awake || down.has(ev.code)) return;
+  ev.preventDefault(); stopWalk(); down.set(ev.code, m); press(m);
+});
+window.addEventListener('keyup', (ev) => { if (!down.has(ev.code)) return; release(down.get(ev.code)); down.delete(ev.code); });
+window.addEventListener('blur', () => { for (const m of [...held.keys()]) release(m, true); down.clear(); pointers.clear(); });
+
+// ---- breath
+for (const b of document.querySelectorAll('[data-breath]')) b.addEventListener('click', () => {
+  breath = +b.dataset.breath;
+  for (const o of document.querySelectorAll('[data-breath]')) o.setAttribute('aria-pressed', String(o === b));
+});
+
+// ---- the slow walk: every key in turn, so a change of take can be heard
+let walkTimer = null, walkAt = null;
+function stopWalk() {
+  if (walkTimer == null) return;
+  clearTimeout(walkTimer); walkTimer = null;
+  if (walkAt != null) release(walkAt, true); walkAt = null;
+  $('walk').setAttribute('aria-pressed', 'false'); $('walk').textContent = 'Walk up slowly';
+}
+function startWalk() {
+  let m = LO;
+  $('walk').setAttribute('aria-pressed', 'true'); $('walk').textContent = 'Stop the walk';
+  const step = () => {
+    if (walkAt != null) release(walkAt, true);
+    if (m > HI) { walkAt = null; return stopWalk(); }
+    walkAt = m; press(m++);
+    walkTimer = setTimeout(() => { release(walkAt, true); walkTimer = setTimeout(step, 180); }, 820);
+  };
+  walkTimer = 0; step();
+}
+$('walk').addEventListener('click', () => { if (walkTimer != null) stopWalk(); else if (awake) startWalk(); });
+
+// ---- marks: a memory aid, kept nowhere
+function showMarks() {
+  const list = [...marked].sort((a, b) => a - b).map(noteName);
+  $('marks').textContent = list.length ? 'Marked: ' + list.join(', ') : '';
+  $('clear').disabled = !list.length;
+  for (const m in keyEl) keyEl[m].classList.toggle('marked', marked.has(+m));
+  if (last != null) $('mark').textContent = marked.has(last) ? 'Unmark ' + noteName(last) : 'Mark ' + noteName(last);
+}
+$('mark').addEventListener('click', () => { if (last == null) return; if (marked.has(last)) marked.delete(last); else marked.add(last); showMarks(); });
+$('clear').addEventListener('click', () => { marked.clear(); showMarks(); });
+
+// ---- the numbers: octave balance per take, as measured on the shipped files
+function drawBalance() {
+  const svg = $('balance'), ZERO = 44, PER = 1.6;
+  svg.appendChild(el('line', { class: 'axis', x1: X0, y1: ZERO, x2: X0 + DATA.takes.length * PITCH, y2: ZERO }));
+  DATA.takes.forEach((t, i) => {
+    const v = Math.max(-40, Math.min(22, t.h2_minus_h1_db)), hot = t.h2_minus_h1_db > 6;
+    const x = X0 + i * PITCH + (PITCH - PW) / 2, h = Math.abs(v) * PER;
+    svg.appendChild(el('rect', { class: 'bar' + (hot ? ' hot' : ''), x: x + 7, y: v >= 0 ? ZERO - h : ZERO, width: PW - 14, height: Math.max(h, 1) }));
+    svg.appendChild(el('text', { class: 'blabel' + (hot ? ' keep' : ''), x: x + PW / 2, y: 124 }, t.key));
+    if (hot) svg.appendChild(el('text', { class: 'bval', x: x + PW / 2 + (i < 3 ? 30 : 0), y: i < 3 ? ZERO - h + 12 : ZERO - h - 4, 'text-anchor': i < 3 ? 'start' : 'middle' }, '+' + t.h2_minus_h1_db.toFixed(0) + ' dB'));
+  });
+  const hot = DATA.takes.filter((t) => t.h2_minus_h1_db > 6);
+  $('hotline').textContent = hot.length ? 'On ' + hot.map((t) => t.key).join(' and ') + ' the octave above is louder than the note, by ' + hot.map((t) => t.h2_minus_h1_db.toFixed(0)).join(' and ') + ' dB.' : '';
+  $('facts').textContent = DATA.takes.length + ' mp3 files, ' + DATA.weight_mb.toFixed(2) + ' MB in all. As shipped, every take is within ' + Math.ceil(DATA.worst_cents) + ' cents of its key (worst: ' + DATA.worst_cents_key + '). Each take plays once through, about ' + DATA.seconds_typical.toFixed(1) + ' s, and then stops: there is no loop on this page. Soft is quieter and slower to speak; the instrument file also makes soft darker, and this page leaves that out. The looped instrument is the Live Set and the SFZ.';
+}
+
+$('n-takes').textContent = DATA.counts.takes; $('n-other').textContent = DATA.counts.other_octave; $('n-keys').textContent = DATA.counts.keys;
+drawPipes(); drawKeys(); drawBalance();
+
+// For a check without ears: render one key offline through the same voice, and say which take it used.
+window.__flute = {
+  DATA, TAKE_OF, voice, noteName,
+  state: () => ({ awake, loaded: !!BUFFERS, held: [...held.keys()], last, breath, shift, marked: [...marked] }),
+  buffers: () => BUFFERS,
+  async render(midi, vel = 1, holdS = 1.5, totalS = 2.2) {
+    const b = await Tone.Offline(() => { const v = voice(BUFFERS); v.on(midi, vel, 0); v.off(midi, holdS); }, totalS, 1);
+    return { sampleRate: b.sampleRate, data: Array.from(b.getChannelData(0)) };
+  },
+};
+</script>
+</body>
+</html>

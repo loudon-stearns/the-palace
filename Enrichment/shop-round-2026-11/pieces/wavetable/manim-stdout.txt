@@ -1,0 +1,336 @@
+Manim Community v0.20.1
+
+[11/17/26 07:12:09] INFO     Caching disabled.              cairo_renderer.py:83
+                    INFO     Animation 0 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00000.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 1: GrowFromEdge(Line), etc.:   0%|          | 0/8 [00:00<?, ?it/s]                                                                            [11/17/26 07:12:10] INFO     Animation 1 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00001.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 2:   0%|          | 0/101 [00:00<?, ?it/s]Waiting 2:  18%|█▊        | 18/101 [00:00<00:00, 171.18it/s]Waiting 2:  36%|███▌      | 36/101 [00:00<00:00, 166.71it/s]Waiting 2:  52%|█████▏    | 53/101 [00:00<00:00, 166.74it/s]Waiting 2:  70%|███████   | 71/101 [00:00<00:00, 169.14it/s]Waiting 2:  88%|████████▊ | 89/101 [00:00<00:00, 169.71it/s]                                                                                INFO     Animation 2 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00002.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 3:   0%|          | 0/38 [00:00<?, ?it/s]Waiting 3:  47%|████▋     | 18/38 [00:00<00:00, 172.51it/s]Waiting 3:  95%|█████████▍| 36/38 [00:00<00:00, 170.72it/s]                                                                               INFO     Animation 3 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00003.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 4:   0%|          | 0/77 [00:00<?, ?it/s]Waiting 4:  12%|█▏        | 9/77 [00:00<00:00, 80.81it/s]Waiting 4:  23%|██▎       | 18/77 [00:00<00:00, 81.08it/s]Waiting 4:  35%|███▌      | 27/77 [00:00<00:00, 81.50it/s]Waiting 4:  47%|████▋     | 36/77 [00:00<00:00, 81.42it/s]Waiting 4:  58%|█████▊    | 45/77 [00:00<00:00, 80.85it/s]Waiting 4:  70%|███████   | 54/77 [00:00<00:00, 79.83it/s]Waiting 4:  81%|████████  | 62/77 [00:00<00:00, 79.59it/s]Waiting 4:  92%|█████████▏| 71/77 [00:00<00:00, 79.80it/s]                                                          [11/17/26 07:12:12] INFO     Animation 4 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00004.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 5:   0%|          | 0/42 [00:00<?, ?it/s]Waiting 5:  21%|██▏       | 9/42 [00:00<00:00, 82.76it/s]Waiting 5:  43%|████▎     | 18/42 [00:00<00:00, 82.67it/s]Waiting 5:  64%|██████▍   | 27/42 [00:00<00:00, 83.12it/s]Waiting 5:  86%|████████▌ | 36/42 [00:00<00:00, 83.72it/s]                                                                              INFO     Animation 5 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00005.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 6:   0%|          | 0/47 [00:00<?, ?it/s]Waiting 6:  17%|█▋        | 8/47 [00:00<00:00, 74.66it/s]Waiting 6:  34%|███▍      | 16/47 [00:00<00:00, 75.03it/s]Waiting 6:  51%|█████     | 24/47 [00:00<00:00, 75.47it/s]Waiting 6:  68%|██████▊   | 32/47 [00:00<00:00, 76.06it/s]Waiting 6:  85%|████████▌ | 40/47 [00:00<00:00, 76.30it/s]                                                          [11/17/26 07:12:13] INFO     Animation 6 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00006.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 7:   0%|          | 0/2 [00:00<?, ?it/s]                                                                    INFO     Animation 7 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00007.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 8: Transform(Line), etc.:   0%|          | 0/8 [00:00<?, ?it/s]Animation 8: Transform(Line), etc.:  88%|████████▊ | 7/8 [00:00<00:00, 61.07it/s]                                                                                                     INFO     Animation 8 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00008.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 9:   0%|          | 0/60 [00:00<?, ?it/s]Waiting 9:  15%|█▌        | 9/60 [00:00<00:00, 85.22it/s]Waiting 9:  30%|███       | 18/60 [00:00<00:00, 84.93it/s]Waiting 9:  45%|████▌     | 27/60 [00:00<00:00, 84.63it/s]Waiting 9:  60%|██████    | 36/60 [00:00<00:00, 83.47it/s]Waiting 9:  75%|███████▌  | 45/60 [00:00<00:00, 82.57it/s]Waiting 9:  90%|█████████ | 54/60 [00:00<00:00, 81.64it/s]                                                          [11/17/26 07:12:14] INFO     Animation 9 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00009.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 10:   0%|          | 0/48 [00:00<?, ?it/s]Waiting 10:  19%|█▉        | 9/48 [00:00<00:00, 81.37it/s]Waiting 10:  38%|███▊      | 18/48 [00:00<00:00, 81.29it/s]Waiting 10:  56%|█████▋    | 27/48 [00:00<00:00, 81.90it/s]Waiting 10:  75%|███████▌  | 36/48 [00:00<00:00, 82.43it/s]Waiting 10:  94%|█████████▍| 45/48 [00:00<00:00, 81.95it/s]                                                           [11/17/26 07:12:15] INFO     Animation 10 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00010.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 11:   0%|          | 0/48 [00:00<?, ?it/s]Waiting 11:  17%|█▋        | 8/48 [00:00<00:00, 77.25it/s]Waiting 11:  33%|███▎      | 16/48 [00:00<00:00, 77.31it/s]Waiting 11:  50%|█████     | 24/48 [00:00<00:00, 76.47it/s]Waiting 11:  67%|██████▋   | 32/48 [00:00<00:00, 76.31it/s]Waiting 11:  83%|████████▎ | 40/48 [00:00<00:00, 75.68it/s]Waiting 11: 100%|██████████| 48/48 [00:00<00:00, 74.79it/s]                                                                               INFO     Animation 11 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00011.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 12:   0%|          | 0/80 [00:00<?, ?it/s]Waiting 12:   9%|▉         | 7/80 [00:00<00:01, 66.08it/s]Waiting 12:  18%|█▊        | 14/80 [00:00<00:00, 66.36it/s]Waiting 12:  26%|██▋       | 21/80 [00:00<00:00, 66.50it/s]Waiting 12:  35%|███▌      | 28/80 [00:00<00:00, 67.02it/s]Waiting 12:  44%|████▍     | 35/80 [00:00<00:00, 67.49it/s]Waiting 12:  52%|█████▎    | 42/80 [00:00<00:00, 67.99it/s]Waiting 12:  61%|██████▏   | 49/80 [00:00<00:00, 67.77it/s]Waiting 12:  70%|███████   | 56/80 [00:00<00:00, 67.61it/s]Waiting 12:  79%|███████▉  | 63/80 [00:00<00:00, 67.67it/s]Waiting 12:  88%|████████▊ | 70/80 [00:01<00:00, 67.41it/s]Waiting 12:  96%|█████████▋| 77/80 [00:01<00:00, 66.93it/s]                                                           [11/17/26 07:12:17] INFO     Animation 12 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00012.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 13:   0%|          | 0/16 [00:00<?, ?it/s]Waiting 13:  44%|████▍     | 7/16 [00:00<00:00, 69.21it/s]Waiting 13:  88%|████████▊ | 14/16 [00:00<00:00, 69.62it/s]                                                                               INFO     Animation 13 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00013.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 14: Transform(Line), etc.:   0%|          | 0/8 [00:00<?, ?it/s]                                                                                              INFO     Animation 14 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00014.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+                    INFO     Animation 15 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00015.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+                    INFO     Animation 16 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00016.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 17: Transform(Line), etc.:   0%|          | 0/15 [00:00<?, ?it/s]Animation 17: Transform(Line), etc.:  47%|████▋     | 7/15 [00:00<00:00, 67.51it/s]Animation 17: Transform(Line), etc.:  93%|█████████▎| 14/15 [00:00<00:00, 66.72it/s]                                                                                    [11/17/26 07:12:18] INFO     Animation 17 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00017.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+                    INFO     Animation 18 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00018.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+                    INFO     Animation 19 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00019.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 20: Transform(Line), etc.:   0%|          | 0/6 [00:00<?, ?it/s]                                                                                              INFO     Animation 20 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00020.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 21:   0%|          | 0/51 [00:00<?, ?it/s]                                                                      INFO     Animation 21 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00021.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 22: Transform(Line), etc.:   0%|          | 0/6 [00:00<?, ?it/s]                                                                                              INFO     Animation 22 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00022.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 23:   0%|          | 0/51 [00:00<?, ?it/s]                                                                      INFO     Animation 23 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00023.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 24: Transform(Line), etc.:   0%|          | 0/6 [00:00<?, ?it/s]                                                                          [11/17/26 07:12:19] INFO     Animation 24 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00024.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 25:   0%|          | 0/51 [00:00<?, ?it/s]                                                                      INFO     Animation 25 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00025.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 26: Transform(Line), etc.:   0%|          | 0/6 [00:00<?, ?it/s]                                                                                              INFO     Animation 26 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00026.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 27:   0%|          | 0/51 [00:00<?, ?it/s]                                                                      INFO     Animation 27 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00027.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 28: Transform(Line), etc.:   0%|          | 0/8 [00:00<?, ?it/s]Animation 28: Transform(Line), etc.: 100%|██████████| 8/8 [00:00<00:00, 71.95it/s]                                                                                                      INFO     Animation 28 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00028.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 29:   0%|          | 0/210 [00:00<?, ?it/s]Waiting 29:   5%|▌         | 11/210 [00:00<00:01, 105.15it/s]Waiting 29:  10%|█         | 22/210 [00:00<00:01, 105.36it/s]Waiting 29:  16%|█▌        | 33/210 [00:00<00:01, 106.01it/s]Waiting 29:  21%|██        | 44/210 [00:00<00:01, 107.35it/s]Waiting 29:  26%|██▌       | 55/210 [00:00<00:01, 106.76it/s]Waiting 29:  31%|███▏      | 66/210 [00:00<00:01, 107.19it/s]Waiting 29:  37%|███▋      | 77/210 [00:00<00:01, 107.78it/s]Waiting 29:  42%|████▏     | 88/210 [00:00<00:01, 108.37it/s]Waiting 29:  47%|████▋     | 99/210 [00:00<00:01, 108.77it/s]Waiting 29:  52%|█████▏    | 110/210 [00:01<00:00, 107.74it/s]Waiting 29:  58%|█████▊    | 121/210 [00:01<00:00, 107.01it/s]Waiting 29:  63%|██████▎   | 132/210 [00:01<00:00, 106.82it/s]Waiting 29:  68%|██████▊   | 143/210 [00:01<00:00, 106.54it/s]Waiting 29:  73%|███████▎  | 154/210 [00:01<00:00, 106.77it/s]Waiting 29:  79%|███████▊  | 165/210 [00:01<00:00, 106.83it/s]Waiting 29:  84%|████████▍ | 176/210 [00:01<00:00, 107.04it/s]Waiting 29:  89%|████████▉ | 187/210 [00:01<00:00, 107.46it/s]Waiting 29:  94%|█████████▍| 198/210 [00:01<00:00, 105.56it/s]Waiting 29: 100%|█████████▉| 209/210 [00:01<00:00, 103.25it/s]                                                              [11/17/26 07:12:21] INFO     Animation 29 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00029.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Animation 30: GrowFromEdge(Line), etc.:   0%|          | 0/8 [00:00<?, ?it/s]Animation 30: GrowFromEdge(Line), etc.:  88%|████████▊ | 7/8 [00:00<00:00, 67.98it/s]                                                                                     [11/17/26 07:12:22] INFO     Animation 30 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00030.mp4'                         
+                    INFO     Caching disabled.              cairo_renderer.py:83
+Waiting 31:   0%|          | 0/110 [00:00<?, ?it/s]Waiting 31:   6%|▋         | 7/110 [00:00<00:01, 69.33it/s]Waiting 31:  14%|█▎        | 15/110 [00:00<00:01, 69.96it/s]Waiting 31:  20%|██        | 22/110 [00:00<00:01, 69.73it/s]Waiting 31:  27%|██▋       | 30/110 [00:00<00:01, 70.51it/s]Waiting 31:  35%|███▍      | 38/110 [00:00<00:01, 71.33it/s]Waiting 31:  42%|████▏     | 46/110 [00:00<00:00, 70.92it/s]Waiting 31:  49%|████▉     | 54/110 [00:00<00:00, 71.19it/s]Waiting 31:  56%|█████▋    | 62/110 [00:00<00:00, 71.12it/s]Waiting 31:  64%|██████▎   | 70/110 [00:00<00:00, 70.26it/s]Waiting 31:  71%|███████   | 78/110 [00:01<00:00, 69.85it/s]Waiting 31:  78%|███████▊  | 86/110 [00:01<00:00, 70.34it/s]Waiting 31:  85%|████████▌ | 94/110 [00:01<00:00, 70.74it/s]Waiting 31:  93%|█████████▎| 102/110 [00:01<00:00, 71.17it/s]Waiting 31: 100%|██████████| 110/110 [00:01<00:00, 71.11it/s]                                                             [11/17/26 07:12:23] INFO     Animation 31 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/partial_movie_file                         
+                             s/Film/uncached_00031.mp4'                         
+                    INFO     Combining to Movie file.   scene_file_writer.py:753
+                    INFO                                scene_file_writer.py:904
+                             File ready at                                      
+                             '/Users/loudonstearns/Docu                         
+                             ments/The                                          
+                             Palace/Enrichment/shop-rou                         
+                             nd-2026-11/pieces/wavetabl                         
+                             e/_manim_media/videos/film                         
+                             /720p30/Film.mp4'                                  
+                                                                                
+                    INFO     Rendered Film                          scene.py:278
+                             Played 32 animations                               
+You are using manim version v0.20.1, but version v0.22.1 is available.
+You should consider upgrading via pip install -U manim

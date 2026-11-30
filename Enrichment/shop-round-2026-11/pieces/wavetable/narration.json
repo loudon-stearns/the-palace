@@ -1,0 +1,533 @@
+{
+ "made": "2026-11-17",
+ "voice": "af_heart",
+ "load_sec": 4.7,
+ "sentences": [
+  {
+   "text": "That was a bell. Four of its six tones sit between the lines.",
+   "voice": "af_heart",
+   "audio_sec": 3.825,
+   "words": [
+    {
+     "w": "That",
+     "start": 0.275,
+     "end": 0.412,
+     "char": 0
+    },
+    {
+     "w": "was",
+     "start": 0.412,
+     "end": 0.537,
+     "char": 5
+    },
+    {
+     "w": "a",
+     "start": 0.537,
+     "end": 0.6,
+     "char": 9
+    },
+    {
+     "w": "bell",
+     "start": 0.6,
+     "end": 1.125,
+     "char": 11
+    },
+    {
+     "w": "Four",
+     "start": 1.262,
+     "end": 1.462,
+     "char": 17
+    },
+    {
+     "w": "of",
+     "start": 1.462,
+     "end": 1.538,
+     "char": 22
+    },
+    {
+     "w": "its",
+     "start": 1.538,
+     "end": 1.65,
+     "char": 25
+    },
+    {
+     "w": "six",
+     "start": 1.65,
+     "end": 1.9,
+     "char": 29
+    },
+    {
+     "w": "tones",
+     "start": 1.9,
+     "end": 2.362,
+     "char": 33
+    },
+    {
+     "w": "sit",
+     "start": 2.362,
+     "end": 2.513,
+     "char": 39
+    },
+    {
+     "w": "between",
+     "start": 2.513,
+     "end": 2.788,
+     "char": 43
+    },
+    {
+     "w": "the",
+     "start": 2.788,
+     "end": 2.875,
+     "char": 51
+    },
+    {
+     "w": "lines",
+     "start": 2.875,
+     "end": 3.575,
+     "char": 55
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.85,
+    "raw_true_peak": -8.54,
+    "out_lufs": -16.25,
+    "out_true_peak": -1.5,
+    "mode": "dynamic"
+   },
+   "file": "voice/s1.wav"
+  },
+  {
+   "text": "Now cut out one tiny slice, and loop it.",
+   "voice": "af_heart",
+   "audio_sec": 2.95,
+   "words": [
+    {
+     "w": "Now",
+     "start": 0.3,
+     "end": 0.5,
+     "char": 0
+    },
+    {
+     "w": "cut",
+     "start": 0.5,
+     "end": 0.662,
+     "char": 4
+    },
+    {
+     "w": "out",
+     "start": 0.662,
+     "end": 0.825,
+     "char": 8
+    },
+    {
+     "w": "one",
+     "start": 0.825,
+     "end": 1.05,
+     "char": 12
+    },
+    {
+     "w": "tiny",
+     "start": 1.05,
+     "end": 1.375,
+     "char": 16
+    },
+    {
+     "w": "slice",
+     "start": 1.375,
+     "end": 1.85,
+     "char": 21
+    },
+    {
+     "w": "and",
+     "start": 1.925,
+     "end": 2.05,
+     "char": 28
+    },
+    {
+     "w": "loop",
+     "start": 2.05,
+     "end": 2.3,
+     "char": 32
+    },
+    {
+     "w": "it",
+     "start": 2.3,
+     "end": 2.7,
+     "char": 37
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.67,
+    "raw_true_peak": -10.23,
+    "out_lufs": -16.96,
+    "out_true_peak": -1.5,
+    "mode": "linear"
+   },
+   "file": "voice/s2.wav"
+  },
+  {
+   "text": "Two things changed. A loop cannot die away. And those four tones jumped onto the lines.",
+   "voice": "af_heart",
+   "audio_sec": 5.85,
+   "words": [
+    {
+     "w": "Two",
+     "start": 0.275,
+     "end": 0.45,
+     "char": 0
+    },
+    {
+     "w": "things",
+     "start": 0.45,
+     "end": 0.762,
+     "char": 4
+    },
+    {
+     "w": "changed",
+     "start": 0.762,
+     "end": 1.45,
+     "char": 11
+    },
+    {
+     "w": "A",
+     "start": 1.587,
+     "end": 1.7,
+     "char": 20
+    },
+    {
+     "w": "loop",
+     "start": 1.7,
+     "end": 1.925,
+     "char": 22
+    },
+    {
+     "w": "cannot",
+     "start": 1.925,
+     "end": 2.275,
+     "char": 27
+    },
+    {
+     "w": "die",
+     "start": 2.275,
+     "end": 2.5,
+     "char": 34
+    },
+    {
+     "w": "away",
+     "start": 2.5,
+     "end": 3.075,
+     "char": 38
+    },
+    {
+     "w": "And",
+     "start": 3.175,
+     "end": 3.312,
+     "char": 44
+    },
+    {
+     "w": "those",
+     "start": 3.312,
+     "end": 3.55,
+     "char": 48
+    },
+    {
+     "w": "four",
+     "start": 3.55,
+     "end": 3.788,
+     "char": 54
+    },
+    {
+     "w": "tones",
+     "start": 3.788,
+     "end": 4.263,
+     "char": 59
+    },
+    {
+     "w": "jumped",
+     "start": 4.263,
+     "end": 4.588,
+     "char": 65
+    },
+    {
+     "w": "onto",
+     "start": 4.588,
+     "end": 4.812,
+     "char": 72
+    },
+    {
+     "w": "the",
+     "start": 4.812,
+     "end": 4.9,
+     "char": 77
+    },
+    {
+     "w": "lines",
+     "start": 4.9,
+     "end": 5.6,
+     "char": 81
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.92,
+    "raw_true_peak": -6.53,
+    "out_lufs": -16.14,
+    "out_true_peak": -1.5,
+    "mode": "dynamic"
+   },
+   "file": "voice/s3.wav"
+  },
+  {
+   "text": "So change one thing only. Same strike, same dying away. Only the four tones moved.",
+   "voice": "af_heart",
+   "audio_sec": 6.0,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.275,
+     "end": 0.463,
+     "char": 0
+    },
+    {
+     "w": "change",
+     "start": 0.463,
+     "end": 0.8,
+     "char": 3
+    },
+    {
+     "w": "one",
+     "start": 0.8,
+     "end": 1.025,
+     "char": 10
+    },
+    {
+     "w": "thing",
+     "start": 1.025,
+     "end": 1.25,
+     "char": 14
+    },
+    {
+     "w": "only",
+     "start": 1.25,
+     "end": 1.8,
+     "char": 20
+    },
+    {
+     "w": "Same",
+     "start": 1.938,
+     "end": 2.225,
+     "char": 26
+    },
+    {
+     "w": "strike",
+     "start": 2.225,
+     "end": 2.65,
+     "char": 31
+    },
+    {
+     "w": "same",
+     "start": 2.725,
+     "end": 3.0,
+     "char": 39
+    },
+    {
+     "w": "dying",
+     "start": 3.0,
+     "end": 3.325,
+     "char": 44
+    },
+    {
+     "w": "away",
+     "start": 3.325,
+     "end": 3.85,
+     "char": 50
+    },
+    {
+     "w": "Only",
+     "start": 4.013,
+     "end": 4.35,
+     "char": 56
+    },
+    {
+     "w": "the",
+     "start": 4.35,
+     "end": 4.463,
+     "char": 61
+    },
+    {
+     "w": "four",
+     "start": 4.463,
+     "end": 4.7,
+     "char": 65
+    },
+    {
+     "w": "tones",
+     "start": 4.7,
+     "end": 5.1,
+     "char": 70
+    },
+    {
+     "w": "moved",
+     "start": 5.1,
+     "end": 5.75,
+     "char": 76
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.72,
+    "raw_true_peak": -8.06,
+    "out_lufs": -16.05,
+    "out_true_peak": -1.5,
+    "mode": "dynamic"
+   },
+   "file": "voice/s4.wav"
+  },
+  {
+   "text": "That is what a wavetable does to a bell. One way back: let a second oscillator push the loop while it plays.",
+   "voice": "af_heart",
+   "audio_sec": 7.0,
+   "words": [
+    {
+     "w": "That",
+     "start": 0.3,
+     "end": 0.575,
+     "char": 0
+    },
+    {
+     "w": "is",
+     "start": 0.575,
+     "end": 0.713,
+     "char": 5
+    },
+    {
+     "w": "what",
+     "start": 0.713,
+     "end": 0.838,
+     "char": 8
+    },
+    {
+     "w": "a",
+     "start": 0.838,
+     "end": 0.938,
+     "char": 13
+    },
+    {
+     "w": "wavetable",
+     "start": 0.938,
+     "end": 1.625,
+     "char": 15
+    },
+    {
+     "w": "does",
+     "start": 1.625,
+     "end": 1.85,
+     "char": 25
+    },
+    {
+     "w": "to",
+     "start": 1.85,
+     "end": 1.938,
+     "char": 30
+    },
+    {
+     "w": "a",
+     "start": 1.938,
+     "end": 2.0,
+     "char": 33
+    },
+    {
+     "w": "bell",
+     "start": 2.0,
+     "end": 2.6,
+     "char": 35
+    },
+    {
+     "w": "One",
+     "start": 2.737,
+     "end": 3.0,
+     "char": 41
+    },
+    {
+     "w": "way",
+     "start": 3.0,
+     "end": 3.2,
+     "char": 45
+    },
+    {
+     "w": "back",
+     "start": 3.2,
+     "end": 3.775,
+     "char": 49
+    },
+    {
+     "w": "let",
+     "start": 3.913,
+     "end": 4.062,
+     "char": 55
+    },
+    {
+     "w": "a",
+     "start": 4.062,
+     "end": 4.162,
+     "char": 59
+    },
+    {
+     "w": "second",
+     "start": 4.162,
+     "end": 4.5,
+     "char": 61
+    },
+    {
+     "w": "oscillator",
+     "start": 4.5,
+     "end": 5.125,
+     "char": 68
+    },
+    {
+     "w": "push",
+     "start": 5.125,
+     "end": 5.375,
+     "char": 79
+    },
+    {
+     "w": "the",
+     "start": 5.375,
+     "end": 5.5,
+     "char": 84
+    },
+    {
+     "w": "loop",
+     "start": 5.5,
+     "end": 5.75,
+     "char": 88
+    },
+    {
+     "w": "while",
+     "start": 5.75,
+     "end": 5.938,
+     "char": 93
+    },
+    {
+     "w": "it",
+     "start": 5.938,
+     "end": 6.025,
+     "char": 99
+    },
+    {
+     "w": "plays",
+     "start": 6.025,
+     "end": 6.75,
+     "char": 102
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.9,
+    "raw_true_peak": -8.01,
+    "out_lufs": -16.03,
+    "out_true_peak": -1.5,
+    "mode": "dynamic"
+   },
+   "file": "voice/s5.wav"
+  }
+ ],
+ "render_sec": 4.71
+}

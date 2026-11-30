@@ -1,0 +1,5 @@
+# render caches and the local venv: all regenerable (setup-vo.sh, jobs.json)
+_manim_media_vo/
+_manim_media/
+.venvs/
+__pycache__/

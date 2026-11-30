@@ -1,0 +1,114 @@
+{
+ "what": "the steward's finished flute, copied unchanged",
+ "build": "finished/flute_r1 (finishing pass + redo round 1, gsl-steward-081/082/084)",
+ "files": {
+  "library/MusicGen Flute.sfz": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/MusicGen Flute.sfz",
+   "sha256": "242772d6b081b93aefb524f3b74778a1dd9cd8bb25bb25828693db249e890be5"
+  },
+  "library/samples/flute_A#5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_A#5.wav",
+   "sha256": "4261ae6709fb34d7e76c3ff88f1a082d43d9d981d957197775ad1d68beb785e2"
+  },
+  "library/samples/flute_A4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_A4.wav",
+   "sha256": "f350a09d552eb679ac6da75f0d4729a352b816bde4d0df9836038131bffba572"
+  },
+  "library/samples/flute_B4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_B4.wav",
+   "sha256": "59c63167ba6e1a7cde04104a9aa36241a03644670bf4a6defb4ad2c3c8b55d7a"
+  },
+  "library/samples/flute_C#4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_C#4.wav",
+   "sha256": "97bf04580de15d381017dbe34b759d502eff1a91782f09f3eefe5bbe6ebbeacf"
+  },
+  "library/samples/flute_C#5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_C#5.wav",
+   "sha256": "56225c9cb2c6e9921fac875b83e9b79885ee98bd755d44f663a2335ad6314119"
+  },
+  "library/samples/flute_C#6.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_C#6.wav",
+   "sha256": "d55d15ef0eff73623f10ee80d8b137569437b1d15985adfc85444954647f1bbd"
+  },
+  "library/samples/flute_C4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_C4.wav",
+   "sha256": "e8b398b46d37bac676a042ec87191b9668b5d0d162f79df438ad4a5bc1e4b8f0"
+  },
+  "library/samples/flute_C5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_C5.wav",
+   "sha256": "2b296059972a8ca0eb15f4746a6fe3983f0278304d550cda605e1f7e84d29e57"
+  },
+  "library/samples/flute_C6.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_C6.wav",
+   "sha256": "189f45ba7c6d4b5dde1b5afc1e19c9d3f19b3d0f4a200996b3369b7a70485d06"
+  },
+  "library/samples/flute_D#4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_D#4.wav",
+   "sha256": "a73dee9f486128b82dce212e731fe9b8d84c009e02192662e2fd84f41ee0bd64"
+  },
+  "library/samples/flute_D4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_D4.wav",
+   "sha256": "8072fc0e12192a131cfcbde938c10d2e5ef8ad56b080a4958987078ab2d9293a"
+  },
+  "library/samples/flute_D5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_D5.wav",
+   "sha256": "8c3153a7192e01186b8f29c8b77586084ff531a9402a46fe3245bf936dd6ad34"
+  },
+  "library/samples/flute_E4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_E4.wav",
+   "sha256": "8b2b003e48608b8ea4355d008b0c007d7f76359cdf3cbf91790e5d4cd6ce6d2d"
+  },
+  "library/samples/flute_E5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_E5.wav",
+   "sha256": "2c6ccf0a618d11f242bd7812a7186c0b71db912502ef6db72fe29a05ba45e54f"
+  },
+  "library/samples/flute_F#5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_F#5.wav",
+   "sha256": "1cbf55857cad785db4e6d51417fa33c4fb5d44eb32b0967b14bc64dc0be50e0a"
+  },
+  "library/samples/flute_F4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_F4.wav",
+   "sha256": "27e5577351b25207580c3e528228aece02fa1298fce4ce576c3a500c70a507e3"
+  },
+  "library/samples/flute_F5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_F5.wav",
+   "sha256": "fadb29f1e2721e0363c129c22be97baa7846df77be878296ec2c07b85a92c299"
+  },
+  "library/samples/flute_G#4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_G#4.wav",
+   "sha256": "c71113cd0e8a49e39611149516d3dd99e197fb3fe5552fff145dfba5d515417a"
+  },
+  "library/samples/flute_G#5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_G#5.wav",
+   "sha256": "cab0279fa8292fb9c6609ebf56048834df2d2467be0571035ca4eb46174f06a5"
+  },
+  "library/samples/flute_G4.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_G4.wav",
+   "sha256": "d71de29b989ff7f6e29ca484f0dc1f79663b2520d8e94501be690a5a79ca6276"
+  },
+  "library/samples/flute_G5.wav": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/samples/flute_G5.wav",
+   "sha256": "6c0d9da0ef7855e8a1bb009f8a8bcb0495d9d4885fd846c1feb4eea81f89e0f7"
+  },
+  "library/data/finishing.json": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/finishing.json",
+   "sha256": "0901550c10e5dce97440418e622e767b559a53b080c49a6e60bb2a879baa678d"
+  },
+  "library/data/redo.json": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/redo.json",
+   "sha256": "ec6138ec969d2a8352c4d926adcfbd6eae52884664e173d19460b2881a0eeb90"
+  },
+  "library/data/README.md": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1/README.md",
+   "sha256": "add110dade273b02d37e7a67dfac745cdb385446ec0a26efe03539d79e10f2b8"
+  },
+  "library/data/picks.json": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/redo/r1/flute/picks.json",
+   "sha256": "fca24c2e2b141a911d0f5611fcd4b6c8852abe3d3e857bffaddd27504382c681"
+  },
+  "library/data/keycheck.json": {
+   "from": "Projects/Generative Sample Libraries/ai-source-probe/instruments/redo/r1/flute/keycheck.json",
+   "sha256": "bb0c61eb3928c4c8936895778550de6cbdf9afc4ae49c40f825b3e359cb55cc4"
+  }
+ }
+}

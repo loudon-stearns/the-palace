@@ -1,0 +1,85 @@
+{
+ "out": "soundtrack.wav",
+ "sec": 44.367,
+ "peak_before_any_scaling": 0.8781,
+ "placed": [
+  {
+   "file": "bell.wav",
+   "t": 0.3,
+   "sec": 6.0,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "voice/s1.wav",
+   "t": 3.9333,
+   "sec": 3.825,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "voice/s2.wav",
+   "t": 7.7667,
+   "sec": 2.95,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "loop.wav",
+   "t": 10.8,
+   "sec": 8.651,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "voice/s3.wav",
+   "t": 13.0667,
+   "sec": 5.85,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "voice/s4.wav",
+   "t": 19.4667,
+   "sec": 6.0,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "ab-bell.wav",
+   "t": 25.5667,
+   "sec": 1.7,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "ab-moved.wav",
+   "t": 27.4667,
+   "sec": 1.7,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "ab-bell.wav",
+   "t": 29.3667,
+   "sec": 1.7,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "ab-moved.wav",
+   "t": 31.2667,
+   "sec": 1.7,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "loop-under.wav",
+   "t": 33.1667,
+   "sec": 7.2,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "voice/s5.wav",
+   "t": 33.4333,
+   "sec": 7.0,
+   "cut_short_by_sec": 0.0
+  },
+  {
+   "file": "bent.wav",
+   "t": 40.4333,
+   "sec": 3.6,
+   "cut_short_by_sec": 0.0
+  }
+ ]
+}

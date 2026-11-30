@@ -1,0 +1,60 @@
+{
+ "route": "cue",
+ "fps": 30,
+ "total_sec": 33.5333,
+ "events": [
+  {
+   "kind": "tone",
+   "t": 0.3,
+   "file": "bell.wav"
+  },
+  {
+   "kind": "voice",
+   "i": 1,
+   "t": 3.3,
+   "sec": 4.65,
+   "file": "voice/s1.wav",
+   "bookmarks": {
+    "grid": 4.55
+   }
+  },
+  {
+   "kind": "voice",
+   "i": 2,
+   "t": 7.9333,
+   "sec": 3.775,
+   "file": "voice/s2.wav",
+   "bookmarks": {
+    "slice": 9.3333,
+    "again": 10.1583
+   }
+  },
+  {
+   "kind": "tone",
+   "t": 12.4,
+   "file": "loop.wav"
+  },
+  {
+   "kind": "voice",
+   "i": 3,
+   "t": 15.0333,
+   "sec": 10.575,
+   "file": "voice/s3.wav",
+   "bookmarks": {
+    "snap": 16.7213,
+    "why": 19.1213
+   }
+  },
+  {
+   "kind": "voice",
+   "i": 4,
+   "t": 25.6,
+   "sec": 6.75,
+   "file": "voice/s4.wav",
+   "bookmarks": {
+    "cannot": 27.562,
+    "bend": 29.238
+   }
+  }
+ ]
+}

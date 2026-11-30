@@ -1,0 +1,13 @@
+{
+  "name": "walk-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One walk through the palace as a film, 2026-11-29. node_modules is a link to the Kuramoto phenomena walk's in the main checkout (Remotion's card); never npm install over it.",
+  "dependencies": {
+    "@remotion/cli": "4.0.542",
+    "@remotion/media": "4.0.542",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.542"
+  }
+}

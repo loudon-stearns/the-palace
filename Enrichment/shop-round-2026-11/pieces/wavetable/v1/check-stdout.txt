@@ -1,0 +1,298 @@
+{
+ "made": "2026-11-17",
+ "heard_by": null,
+ "routes": {
+  "cue": {
+   "file": "wavetable-bell-cue.mp4",
+   "join": {
+    "route": "cue",
+    "made": "2026-11-17",
+    "video_in": "_manim_media/videos/film/720p30/Film.mp4",
+    "audio_in": "soundtrack-cue.wav",
+    "out": "wavetable-bell-cue.mp4",
+    "bytes": 2410400,
+    "pass1_sec": 0.58,
+    "pass2_and_mux_sec": 0.65,
+    "in_lufs": -16.45,
+    "in_true_peak": -1.46,
+    "gain_db_applied": -0.04,
+    "gain_db_wanted": 0.45,
+    "gain": "one fixed gain, no dynamics",
+    "final_file_lufs": -16.4,
+    "final_file_true_peak_dbfs": -1.5,
+    "final_file_lra": 3.6,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "duration": "33.533011",
+      "bit_rate": "394276",
+      "nb_frames": "1006"
+     },
+     {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "r_frame_rate": "0/0",
+      "duration": "33.533000",
+      "bit_rate": "171791",
+      "nb_frames": "1573"
+     }
+    ],
+    "status": "ok"
+   },
+   "sync": [
+    {
+     "what": "tone bell",
+     "logged_sec": 0.3,
+     "found_sec": 0.3,
+     "late_ms": 0.0
+    },
+    {
+     "what": "voice 1",
+     "logged_sec": 3.3,
+     "found_sec": 3.3,
+     "late_ms": 0.0
+    },
+    {
+     "what": "voice 2",
+     "logged_sec": 7.9333,
+     "found_sec": 7.9333,
+     "late_ms": -0.0
+    },
+    {
+     "what": "tone loop",
+     "logged_sec": 12.4,
+     "found_sec": 12.4,
+     "late_ms": 0.0
+    },
+    {
+     "what": "voice 3",
+     "logged_sec": 15.0333,
+     "found_sec": 15.0333,
+     "late_ms": -0.0
+    },
+    {
+     "what": "voice 4",
+     "logged_sec": 25.6,
+     "found_sec": 25.6,
+     "late_ms": 0.0
+    }
+   ],
+   "worst_late_ms": 0.0,
+   "picture": {
+    "frames": 1006,
+    "fps": 30.0,
+    "frames_sec": 33.5333,
+    "scene_clock_sec": 33.5333,
+    "bell_first_frame_sec": 0.3,
+    "bell_logged_sec": 0.3,
+    "snap_first_changed_frame_sec": 16.7,
+    "snap_logged_sec": 16.7213,
+    "snap_picture_minus_logged_ms": -21.3
+   },
+   "whisper_sec": 8.1,
+   "whisper": {
+    "model": "base",
+    "text": "That was a bell. Its tones sit at uneven steps. They do not line up. Now cut out one tiny slice and play it over and over. The bell is gone. Every tone got pulled onto the grid. A loop repeats exactly, and anything that repeats exactly can only hold whole multiples of one pitch. A wave table is a loop, so it cannot hold a bell. To get one back, you have to bend the loop while it plays.",
+    "script_words": 79,
+    "heard_words": 80,
+    "mismatches": [
+     {
+      "op": "replace",
+      "script": "wavetable",
+      "whisper": "wave table"
+     }
+    ]
+   },
+   "whisper_sentence_starts": [
+    {
+     "sentence": 1,
+     "logged_start": 3.3,
+     "whisper_first_word": "that",
+     "whisper_start": 3.179999999999997
+    },
+    {
+     "sentence": 2,
+     "logged_start": 7.9333,
+     "whisper_first_word": "now",
+     "whisper_start": 8.1
+    },
+    {
+     "sentence": 3,
+     "logged_start": 15.0333,
+     "whisper_first_word": "the",
+     "whisper_start": 14.86
+    },
+    {
+     "sentence": 4,
+     "logged_start": 25.6,
+     "whisper_first_word": "a",
+     "whisper_start": 25.56
+    }
+   ]
+  },
+  "vo": {
+   "file": "wavetable-bell-vo.mp4",
+   "join": {
+    "route": "vo",
+    "made": "2026-11-17",
+    "video_in": "_manim_media_vo/videos/film/720p30/Film.mp4",
+    "audio_in": "_manim_media_vo/videos/film/720p30/Film.wav",
+    "out": "wavetable-bell-vo.mp4",
+    "bytes": 2413431,
+    "pass1_sec": 0.6,
+    "pass2_and_mux_sec": 0.65,
+    "in_lufs": -16.44,
+    "in_true_peak": -1.43,
+    "gain_db_applied": -0.07,
+    "gain_db_wanted": 0.44,
+    "gain": "one fixed gain, no dynamics",
+    "final_file_lufs": -16.4,
+    "final_file_true_peak_dbfs": -1.4,
+    "final_file_lra": 3.6,
+    "streams": [
+     {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "duration": "33.533011",
+      "bit_rate": "394276",
+      "nb_frames": "1006"
+     },
+     {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "r_frame_rate": "0/0",
+      "duration": "33.533000",
+      "bit_rate": "172529",
+      "nb_frames": "1573"
+     }
+    ],
+    "status": "ok"
+   },
+   "sync": [
+    {
+     "what": "tone bell",
+     "logged_sec": 0.3,
+     "found_sec": 0.3,
+     "late_ms": 0.0
+    },
+    {
+     "what": "voice 1",
+     "logged_sec": 3.3,
+     "found_sec": 3.299,
+     "late_ms": -1.0
+    },
+    {
+     "what": "voice 2",
+     "logged_sec": 7.9333,
+     "found_sec": 7.933,
+     "late_ms": -0.3
+    },
+    {
+     "what": "tone loop",
+     "logged_sec": 12.4,
+     "found_sec": 12.399,
+     "late_ms": -1.0
+    },
+    {
+     "what": "voice 3",
+     "logged_sec": 15.0333,
+     "found_sec": 15.033,
+     "late_ms": -0.3
+    },
+    {
+     "what": "voice 4",
+     "logged_sec": 25.6,
+     "found_sec": 25.6,
+     "late_ms": 0.0
+    }
+   ],
+   "worst_late_ms": 1.0,
+   "picture": {
+    "frames": 1006,
+    "fps": 30.0,
+    "frames_sec": 33.5333,
+    "scene_clock_sec": 33.5333,
+    "bell_first_frame_sec": 0.3,
+    "bell_logged_sec": 0.3,
+    "snap_first_changed_frame_sec": 16.7,
+    "snap_logged_sec": 16.7213,
+    "snap_picture_minus_logged_ms": -21.3
+   },
+   "whisper_sec": 8.7,
+   "whisper": {
+    "model": "base",
+    "text": "That was a bell, its tones sit at uneven steps, they do not line up. Now cut out one tiny slice and play it over and over. The bell is gone, every tone got pulled onto the grid. A loop repeats exactly, and anything that repeats exactly can only hold whole multiples of one pitch. A wave table is a loop, so it cannot hold a bell. To get one back, you have to bend the loop while it plays.",
+    "script_words": 79,
+    "heard_words": 80,
+    "mismatches": [
+     {
+      "op": "replace",
+      "script": "wavetable",
+      "whisper": "wave table"
+     }
+    ]
+   },
+   "whisper_sentence_starts": [
+    {
+     "sentence": 1,
+     "logged_start": 3.3,
+     "whisper_first_word": "that",
+     "whisper_start": 3.140000000000005
+    },
+    {
+     "sentence": 2,
+     "logged_start": 7.9333,
+     "whisper_first_word": "now",
+     "whisper_start": 7.9
+    },
+    {
+     "sentence": 3,
+     "logged_start": 15.0333,
+     "whisper_first_word": "the",
+     "whisper_start": 15.100000000000003
+    },
+    {
+     "sentence": 4,
+     "logged_start": 25.6,
+     "whisper_first_word": "a",
+     "whisper_start": 25.580000000000002
+    }
+   ]
+  }
+ },
+ "cue_against_vo": {
+  "windows_100ms_compared": 266,
+  "windows_sounding_in_only_one": 0,
+  "level_difference_db_median": 0.06,
+  "level_difference_db_max": 0.7,
+  "frames": {
+   "cue": "1006",
+   "vo": "1006"
+  },
+  "event_times_sec": {
+   "cue": [
+    0.3,
+    3.3,
+    7.9333,
+    12.4,
+    15.0333,
+    25.6
+   ],
+   "vo": [
+    0.3,
+    3.3,
+    7.9333,
+    12.4,
+    15.0333,
+    25.6
+   ]
+  }
+ }
+}

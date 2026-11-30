@@ -1,0 +1,5 @@
+MusicGen Flute.als: Ableton Live 12.4.6, 196 KB of XML
+  pointees: 357, all unique yes, NextPointeeId 22498
+  Midi "MusicGen Flute": Sampler (21 samples, all on disk); 1 clip, 15 notes, 0 automation lanes
+  Main: Limiter, 100 bpm; opens in Arrangement view
+  nothing to look at

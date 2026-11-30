@@ -1,0 +1,9 @@
+node_modules
+film/node_modules
+film/out
+.cache
+__pycache__
+*.pyc
+.venv
+film/build
+readback/track.wav

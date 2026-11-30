@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "total_sec": 44.3667,
+ "events": [
+  {
+   "kind": "tone",
+   "t": 0.3,
+   "file": "bell.wav"
+  },
+  {
+   "kind": "voice",
+   "i": 1,
+   "t": 3.9333,
+   "sec": 3.825,
+   "file": "voice/s1.wav",
+   "bookmarks": {
+    "grid": 5.1953
+   }
+  },
+  {
+   "kind": "voice",
+   "i": 2,
+   "t": 7.7667,
+   "sec": 2.95,
+   "file": "voice/s2.wav",
+   "bookmarks": {
+    "slice": 9.1417
+   }
+  },
+  {
+   "kind": "tone",
+   "t": 10.8,
+   "file": "loop.wav"
+  },
+  {
+   "kind": "voice",
+   "i": 3,
+   "t": 13.0667,
+   "sec": 5.85,
+   "file": "voice/s3.wav",
+   "bookmarks": {
+    "freeze": 14.6537,
+    "jump": 16.2417
+   }
+  },
+  {
+   "kind": "voice",
+   "i": 4,
+   "t": 19.4667,
+   "sec": 6.0,
+   "file": "voice/s4.wav",
+   "bookmarks": {
+    "same": 21.4047
+   }
+  },
+  {
+   "kind": "tone",
+   "t": 25.5667,
+   "file": "ab-bell.wav"
+  },
+  {
+   "kind": "tone",
+   "t": 27.4667,
+   "file": "ab-moved.wav"
+  },
+  {
+   "kind": "tone",
+   "t": 29.3667,
+   "file": "ab-bell.wav"
+  },
+  {
+   "kind": "tone",
+   "t": 31.2667,
+   "file": "ab-moved.wav"
+  },
+  {
+   "kind": "tone",
+   "t": 33.1667,
+   "file": "loop-under.wav"
+  },
+  {
+   "kind": "voice",
+   "i": 5,
+   "t": 33.4333,
+   "sec": 7.0,
+   "file": "voice/s5.wav",
+   "bookmarks": {
+    "back": 36.1703
+   }
+  },
+  {
+   "kind": "tone",
+   "t": 40.4333,
+   "file": "bent.wav"
+  }
+ ]
+}

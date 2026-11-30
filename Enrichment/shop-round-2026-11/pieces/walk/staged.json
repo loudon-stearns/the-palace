@@ -1,0 +1,72 @@
+{
+ "icons": [
+  {
+   "page": "The View From Above",
+   "from": "The View From Above/The View From Above \u2014 icon.png",
+   "from_sha": "cc3c8bea4eadb54d",
+   "to": "icons/page-1.png"
+  },
+  {
+   "page": "Hyperdimensional Prism",
+   "from": "Hyperdimensional Prism/Hyperdimensional Prism \u2014 icon.png",
+   "from_sha": "5d986c62f4edee4c",
+   "to": "icons/page-2.png"
+  },
+  {
+   "page": "Compressor Design",
+   "from": "Projects/Compressor Design/Compressor Design \u2014 icon.png",
+   "from_sha": "ef86f7dcd95c1458",
+   "to": "icons/page-3.png"
+  },
+  {
+   "page": "Retrospective Delay",
+   "from": "Projects/Retrospective Delay/Retrospective Delay \u2014 icon.png",
+   "from_sha": "da538b0d14be8c98",
+   "to": "icons/page-4.png"
+  },
+  {
+   "page": "Frequency-Time Duality",
+   "from": "Projects/Frequency-Time Duality/Frequency-Time Duality \u2014 icon.png",
+   "from_sha": "d03fa5b3f55219f3",
+   "to": "icons/page-5.png"
+  }
+ ],
+ "fonts": [
+  {
+   "from": "_ops/drafting-table/design-system/fonts/IBMPlexMono-Regular.woff2",
+   "sha": "3c5a451f9ec27a35"
+  },
+  {
+   "from": "_ops/drafting-table/design-system/fonts/IBMPlexMono-SemiBold.woff2",
+   "sha": "c4d3deb734a27e6d"
+  }
+ ],
+ "voice": [
+  {
+   "from": "voice/s1.wav",
+   "to": "audio/voice-s1.wav",
+   "sha": "5841200bfaf4f1d5"
+  },
+  {
+   "from": "voice/s2.wav",
+   "to": "audio/voice-s2.wav",
+   "sha": "83da2c9ed6ee9e92"
+  },
+  {
+   "from": "voice/s4.wav",
+   "to": "audio/voice-s4.wav",
+   "sha": "f8bf4b3216441099"
+  },
+  {
+   "from": "voice/s3.wav",
+   "to": "audio/voice-s3.wav",
+   "sha": "1cb7243f75925c3d"
+  },
+  {
+   "from": "voice/s5.wav",
+   "to": "audio/voice-s5.wav",
+   "sha": "3921bef758f62dde"
+  }
+ ],
+ "layout_sha": "cc4d17000e3d5643"
+}

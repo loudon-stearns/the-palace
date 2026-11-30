@@ -1,0 +1,35 @@
+{
+ "mirrors": {
+  "file": "audio/note-mirrors.wav",
+  "what": "A4, then A4 again from the other side 0.15 s later",
+  "sec": 1.5,
+  "peak_dbfs": -5.0,
+  "rms_dbfs": -27.9,
+  "onset_ms_in_file": 0.0
+ },
+ "connects-to": {
+  "file": "audio/note-connects-to.wav",
+  "what": "C5, once, in the middle",
+  "sec": 1.4,
+  "peak_dbfs": -5.0,
+  "rms_dbfs": -27.1,
+  "onset_ms_in_file": 0.0
+ },
+ "couples-with": {
+  "file": "audio/note-couples-with.wav",
+  "what": "D5 with F5, then E5 with G5 0.2 s later: two notes moving up together",
+  "sec": 1.6,
+  "peak_dbfs": -5.0,
+  "rms_dbfs": -29.1,
+  "onset_ms_in_file": 0.0
+ },
+ "deepens": {
+  "file": "audio/note-deepens.wav",
+  "what": "A4, then A3 an octave down 0.18 s later, left to ring",
+  "sec": 3.4,
+  "peak_dbfs": -5.0,
+  "rms_dbfs": -27.3,
+  "onset_ms_in_file": 0.0
+ }
+}
+16 steps placed left and right

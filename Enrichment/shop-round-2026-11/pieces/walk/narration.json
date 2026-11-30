@@ -1,0 +1,666 @@
+{
+ "made": "2026-11-29",
+ "voice": "af_heart",
+ "seed": 1129,
+ "load_sec": 1.5,
+ "sentences": {
+  "s1": {
+   "text": "That was a walk through the palace. Four links, and each kind of link has its own sound.",
+   "audio_sec": 5.3,
+   "chunks": 1,
+   "words": [
+    {
+     "w": "That",
+     "start": 0.275,
+     "end": 0.412,
+     "char": 0
+    },
+    {
+     "w": "was",
+     "start": 0.412,
+     "end": 0.537,
+     "char": 5
+    },
+    {
+     "w": "a",
+     "start": 0.537,
+     "end": 0.637,
+     "char": 9
+    },
+    {
+     "w": "walk",
+     "start": 0.637,
+     "end": 0.975,
+     "char": 11
+    },
+    {
+     "w": "through",
+     "start": 0.975,
+     "end": 1.163,
+     "char": 16
+    },
+    {
+     "w": "the",
+     "start": 1.163,
+     "end": 1.25,
+     "char": 24
+    },
+    {
+     "w": "palace",
+     "start": 1.25,
+     "end": 2.025,
+     "char": 28
+    },
+    {
+     "w": "Four",
+     "start": 2.175,
+     "end": 2.45,
+     "char": 36
+    },
+    {
+     "w": "links",
+     "start": 2.45,
+     "end": 2.9,
+     "char": 41
+    },
+    {
+     "w": "and",
+     "start": 2.975,
+     "end": 3.1,
+     "char": 48
+    },
+    {
+     "w": "each",
+     "start": 3.1,
+     "end": 3.325,
+     "char": 52
+    },
+    {
+     "w": "kind",
+     "start": 3.325,
+     "end": 3.538,
+     "char": 57
+    },
+    {
+     "w": "of",
+     "start": 3.538,
+     "end": 3.625,
+     "char": 62
+    },
+    {
+     "w": "link",
+     "start": 3.625,
+     "end": 3.9,
+     "char": 65
+    },
+    {
+     "w": "has",
+     "start": 3.9,
+     "end": 4.062,
+     "char": 70
+    },
+    {
+     "w": "its",
+     "start": 4.062,
+     "end": 4.175,
+     "char": 74
+    },
+    {
+     "w": "own",
+     "start": 4.175,
+     "end": 4.412,
+     "char": 78
+    },
+    {
+     "w": "sound",
+     "start": 4.412,
+     "end": 5.05,
+     "char": 82
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.1,
+    "raw_true_peak": -7.8,
+    "gain_db": 9.3,
+    "out_lufs": -16.0,
+    "out_true_peak": -1.9,
+    "mode": "one fixed gain + alimiter at -2.0 dBFS",
+    "limiter_lag_samples": 0,
+    "samples_over_ceiling_before_limiter": 0.00094,
+    "samples_lowered_more_than_0.1dB": 0.1121
+   },
+   "file": "voice/s1.wav",
+   "bookmarks": {
+    "four": {
+     "word": "Four",
+     "start": 2.175
+    },
+    "kind": {
+     "word": "and",
+     "start": 2.975
+    }
+   }
+  },
+  "s2": {
+   "text": "The door is a quiet page. The map counts no use of it in ninety days.",
+   "audio_sec": 4.775,
+   "chunks": 1,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.35,
+     "char": 0
+    },
+    {
+     "w": "door",
+     "start": 0.35,
+     "end": 0.65,
+     "char": 4
+    },
+    {
+     "w": "is",
+     "start": 0.65,
+     "end": 0.762,
+     "char": 9
+    },
+    {
+     "w": "a",
+     "start": 0.762,
+     "end": 0.825,
+     "char": 12
+    },
+    {
+     "w": "quiet",
+     "start": 0.825,
+     "end": 1.225,
+     "char": 14
+    },
+    {
+     "w": "page",
+     "start": 1.225,
+     "end": 1.875,
+     "char": 20
+    },
+    {
+     "w": "The",
+     "start": 2.025,
+     "end": 2.125,
+     "char": 26
+    },
+    {
+     "w": "map",
+     "start": 2.125,
+     "end": 2.4,
+     "char": 30
+    },
+    {
+     "w": "counts",
+     "start": 2.4,
+     "end": 2.763,
+     "char": 34
+    },
+    {
+     "w": "no",
+     "start": 2.763,
+     "end": 2.95,
+     "char": 41
+    },
+    {
+     "w": "use",
+     "start": 2.95,
+     "end": 3.163,
+     "char": 44
+    },
+    {
+     "w": "of",
+     "start": 3.163,
+     "end": 3.25,
+     "char": 48
+    },
+    {
+     "w": "it",
+     "start": 3.25,
+     "end": 3.4,
+     "char": 51
+    },
+    {
+     "w": "in",
+     "start": 3.4,
+     "end": 3.525,
+     "char": 54
+    },
+    {
+     "w": "ninety",
+     "start": 3.525,
+     "end": 3.875,
+     "char": 57
+    },
+    {
+     "w": "days",
+     "start": 3.875,
+     "end": 4.525,
+     "char": 64
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.6,
+    "raw_true_peak": -8.6,
+    "gain_db": 9.8,
+    "out_lufs": -16.0,
+    "out_true_peak": -1.9,
+    "mode": "one fixed gain + alimiter at -2.0 dBFS",
+    "limiter_lag_samples": 0,
+    "samples_over_ceiling_before_limiter": 0.00064,
+    "samples_lowered_more_than_0.1dB": 0.1866
+   },
+   "file": "voice/s2.wav",
+   "bookmarks": {
+    "count": {
+     "word": "The",
+     "start": 2.025
+    }
+   }
+  },
+  "s4": {
+   "text": "One of its links leads back, to a page already walked, so the walk ends.",
+   "audio_sec": 4.55,
+   "chunks": 1,
+   "words": [
+    {
+     "w": "One",
+     "start": 0.275,
+     "end": 0.388,
+     "char": 0
+    },
+    {
+     "w": "of",
+     "start": 0.388,
+     "end": 0.463,
+     "char": 4
+    },
+    {
+     "w": "its",
+     "start": 0.463,
+     "end": 0.6,
+     "char": 7
+    },
+    {
+     "w": "links",
+     "start": 0.6,
+     "end": 0.875,
+     "char": 11
+    },
+    {
+     "w": "leads",
+     "start": 0.875,
+     "end": 1.15,
+     "char": 17
+    },
+    {
+     "w": "back",
+     "start": 1.15,
+     "end": 1.6,
+     "char": 23
+    },
+    {
+     "w": "to",
+     "start": 1.7,
+     "end": 1.788,
+     "char": 29
+    },
+    {
+     "w": "a",
+     "start": 1.788,
+     "end": 1.85,
+     "char": 32
+    },
+    {
+     "w": "page",
+     "start": 1.85,
+     "end": 2.25,
+     "char": 34
+    },
+    {
+     "w": "already",
+     "start": 2.25,
+     "end": 2.625,
+     "char": 39
+    },
+    {
+     "w": "walked",
+     "start": 2.625,
+     "end": 3.05,
+     "char": 47
+    },
+    {
+     "w": "so",
+     "start": 3.125,
+     "end": 3.263,
+     "char": 55
+    },
+    {
+     "w": "the",
+     "start": 3.263,
+     "end": 3.35,
+     "char": 58
+    },
+    {
+     "w": "walk",
+     "start": 3.35,
+     "end": 3.625,
+     "char": 62
+    },
+    {
+     "w": "ends",
+     "start": 3.625,
+     "end": 4.3,
+     "char": 67
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.6,
+    "raw_true_peak": -9.4,
+    "gain_db": 9.8,
+    "out_lufs": -16.0,
+    "out_true_peak": -1.9,
+    "mode": "one fixed gain + alimiter at -2.0 dBFS",
+    "limiter_lag_samples": 0,
+    "samples_over_ceiling_before_limiter": 0.00062,
+    "samples_lowered_more_than_0.1dB": 0.2094
+   },
+   "file": "voice/s4.wav",
+   "bookmarks": {
+    "walked": {
+     "word": "to",
+     "start": 1.7
+    },
+    "ends": {
+     "word": "so",
+     "start": 3.125
+    }
+   }
+  },
+  "s3": {
+   "text": "The first page and the last both mirror the same page. No link joins the two. One reading: both change scale, to see what a thing is.",
+   "audio_sec": 8.875,
+   "chunks": 1,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.362,
+     "char": 0
+    },
+    {
+     "w": "first",
+     "start": 0.362,
+     "end": 0.675,
+     "char": 4
+    },
+    {
+     "w": "page",
+     "start": 0.675,
+     "end": 1.012,
+     "char": 10
+    },
+    {
+     "w": "and",
+     "start": 1.012,
+     "end": 1.113,
+     "char": 15
+    },
+    {
+     "w": "the",
+     "start": 1.113,
+     "end": 1.2,
+     "char": 19
+    },
+    {
+     "w": "last",
+     "start": 1.2,
+     "end": 1.6,
+     "char": 23
+    },
+    {
+     "w": "both",
+     "start": 1.6,
+     "end": 1.913,
+     "char": 28
+    },
+    {
+     "w": "mirror",
+     "start": 1.913,
+     "end": 2.237,
+     "char": 33
+    },
+    {
+     "w": "the",
+     "start": 2.237,
+     "end": 2.325,
+     "char": 40
+    },
+    {
+     "w": "same",
+     "start": 2.325,
+     "end": 2.6,
+     "char": 44
+    },
+    {
+     "w": "page",
+     "start": 2.6,
+     "end": 3.275,
+     "char": 49
+    },
+    {
+     "w": "No",
+     "start": 3.45,
+     "end": 3.65,
+     "char": 55
+    },
+    {
+     "w": "link",
+     "start": 3.65,
+     "end": 3.938,
+     "char": 58
+    },
+    {
+     "w": "joins",
+     "start": 3.938,
+     "end": 4.3,
+     "char": 63
+    },
+    {
+     "w": "the",
+     "start": 4.3,
+     "end": 4.412,
+     "char": 69
+    },
+    {
+     "w": "two",
+     "start": 4.412,
+     "end": 5.0,
+     "char": 73
+    },
+    {
+     "w": "One",
+     "start": 5.188,
+     "end": 5.45,
+     "char": 78
+    },
+    {
+     "w": "reading",
+     "start": 5.45,
+     "end": 6.025,
+     "char": 82
+    },
+    {
+     "w": "both",
+     "start": 6.138,
+     "end": 6.463,
+     "char": 91
+    },
+    {
+     "w": "change",
+     "start": 6.463,
+     "end": 6.812,
+     "char": 96
+    },
+    {
+     "w": "scale",
+     "start": 6.812,
+     "end": 7.275,
+     "char": 103
+    },
+    {
+     "w": "to",
+     "start": 7.35,
+     "end": 7.475,
+     "char": 110
+    },
+    {
+     "w": "see",
+     "start": 7.475,
+     "end": 7.638,
+     "char": 113
+    },
+    {
+     "w": "what",
+     "start": 7.638,
+     "end": 7.763,
+     "char": 117
+    },
+    {
+     "w": "a",
+     "start": 7.763,
+     "end": 7.825,
+     "char": 122
+    },
+    {
+     "w": "thing",
+     "start": 7.825,
+     "end": 8.062,
+     "char": 124
+    },
+    {
+     "w": "is",
+     "start": 8.062,
+     "end": 8.625,
+     "char": 130
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.2,
+    "raw_true_peak": -6.6,
+    "gain_db": 9.7,
+    "out_lufs": -16.1,
+    "out_true_peak": -1.9,
+    "mode": "one fixed gain + alimiter at -2.0 dBFS",
+    "limiter_lag_samples": 0,
+    "samples_over_ceiling_before_limiter": 0.00224,
+    "samples_lowered_more_than_0.1dB": 0.1867
+   },
+   "file": "voice/s3.wav",
+   "bookmarks": {
+    "mirror": {
+     "word": "both",
+     "start": 1.6
+    },
+    "nolink": {
+     "word": "No",
+     "start": 3.45
+    },
+    "reading": {
+     "word": "One",
+     "start": 5.188
+    }
+   }
+  },
+  "s5": {
+   "text": "Take out the walking, and the route is a song.",
+   "audio_sec": 3.0,
+   "chunks": 1,
+   "words": [
+    {
+     "w": "Take",
+     "start": 0.275,
+     "end": 0.463,
+     "char": 0
+    },
+    {
+     "w": "out",
+     "start": 0.463,
+     "end": 0.588,
+     "char": 5
+    },
+    {
+     "w": "the",
+     "start": 0.588,
+     "end": 0.675,
+     "char": 9
+    },
+    {
+     "w": "walking",
+     "start": 0.675,
+     "end": 1.275,
+     "char": 13
+    },
+    {
+     "w": "and",
+     "start": 1.375,
+     "end": 1.488,
+     "char": 22
+    },
+    {
+     "w": "the",
+     "start": 1.488,
+     "end": 1.613,
+     "char": 26
+    },
+    {
+     "w": "route",
+     "start": 1.613,
+     "end": 1.925,
+     "char": 30
+    },
+    {
+     "w": "is",
+     "start": 1.925,
+     "end": 2.038,
+     "char": 36
+    },
+    {
+     "w": "a",
+     "start": 2.038,
+     "end": 2.112,
+     "char": 39
+    },
+    {
+     "w": "song",
+     "start": 2.112,
+     "end": 2.75,
+     "char": 41
+    }
+   ],
+   "level": {
+    "raw_lufs": -25.1,
+    "raw_true_peak": -6.9,
+    "gain_db": 9.5,
+    "out_lufs": -16.0,
+    "out_true_peak": -2.0,
+    "mode": "one fixed gain + alimiter at -2.0 dBFS",
+    "limiter_lag_samples": 0,
+    "samples_over_ceiling_before_limiter": 0.00061,
+    "samples_lowered_more_than_0.1dB": 0.1348
+   },
+   "file": "voice/s5.wav",
+   "bookmarks": {
+    "song": {
+     "word": "and",
+     "start": 1.375
+    }
+   }
+  }
+ },
+ "render_sec": 5.53
+}

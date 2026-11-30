@@ -1,0 +1,237 @@
+{
+ "made": "2026-11-17",
+ "file": "can-a-loop-hold-a-bell.mp4",
+ "heard_by": null,
+ "join": {
+  "made": "2026-11-17",
+  "video_in": "_manim_media/videos/film/720p30/Film.mp4",
+  "audio_in": "soundtrack.wav",
+  "out": "can-a-loop-hold-a-bell.mp4",
+  "bytes": 2838972,
+  "measure_sec": 0.76,
+  "encode_and_mux_sec": 0.97,
+  "in_lufs": -16.47,
+  "in_true_peak": -1.12,
+  "gain_db_applied": -0.08,
+  "gain_db_wanted": 0.47,
+  "gain": "one fixed gain, no dynamics",
+  "final_file_lufs": -16.4,
+  "final_file_true_peak_dbfs": -1.2,
+  "final_file_lra": 2.9,
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "30/1",
+    "duration": "44.363733",
+    "bit_rate": "331041",
+    "nb_frames": "1331"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 1,
+    "r_frame_rate": "0/0",
+    "duration": "44.364000",
+    "bit_rate": "172202",
+    "nb_frames": "2081"
+   }
+  ],
+  "status": "ok"
+ },
+ "sound_against_cues": [
+  {
+   "what": "bell.wav",
+   "logged_sec": 0.3,
+   "found_sec": 0.3,
+   "late_ms": 0.0
+  },
+  {
+   "what": "voice/s1.wav",
+   "logged_sec": 3.9333,
+   "found_sec": 3.9333,
+   "late_ms": -0.0
+  },
+  {
+   "what": "voice/s2.wav",
+   "logged_sec": 7.7667,
+   "found_sec": 7.7667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "loop.wav",
+   "logged_sec": 10.8,
+   "found_sec": 10.8,
+   "late_ms": 0.0
+  },
+  {
+   "what": "voice/s3.wav",
+   "logged_sec": 13.0667,
+   "found_sec": 13.0667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "voice/s4.wav",
+   "logged_sec": 19.4667,
+   "found_sec": 19.4667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "ab-bell.wav",
+   "logged_sec": 25.5667,
+   "found_sec": 25.5667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "ab-moved.wav",
+   "logged_sec": 27.4667,
+   "found_sec": 27.4667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "ab-bell.wav",
+   "logged_sec": 29.3667,
+   "found_sec": 29.3667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "ab-moved.wav",
+   "logged_sec": 31.2667,
+   "found_sec": 31.2667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "loop-under.wav",
+   "logged_sec": 33.1667,
+   "found_sec": 33.1667,
+   "late_ms": 0.0
+  },
+  {
+   "what": "voice/s5.wav",
+   "logged_sec": 33.4333,
+   "found_sec": 33.4333,
+   "late_ms": -0.0
+  },
+  {
+   "what": "bent.wav",
+   "logged_sec": 40.4333,
+   "found_sec": 40.4333,
+   "late_ms": -0.0
+  }
+ ],
+ "sound_worst_ms": 0.0,
+ "picture_against_cues": [
+  {
+   "tone": "bell.wav",
+   "logged_sec": 0.3,
+   "picture_first_changes_sec": 0.3,
+   "picture_minus_sound_ms": 0.0
+  },
+  {
+   "tone": "loop.wav",
+   "logged_sec": 10.8,
+   "picture_first_changes_sec": 10.8333,
+   "picture_minus_sound_ms": 33.3
+  },
+  {
+   "tone": "ab-bell.wav",
+   "logged_sec": 25.5667,
+   "picture_first_changes_sec": 25.6,
+   "picture_minus_sound_ms": 33.3
+  },
+  {
+   "tone": "ab-moved.wav",
+   "logged_sec": 27.4667,
+   "picture_first_changes_sec": 27.5,
+   "picture_minus_sound_ms": 33.3
+  },
+  {
+   "tone": "ab-bell.wav",
+   "logged_sec": 29.3667,
+   "picture_first_changes_sec": 29.4,
+   "picture_minus_sound_ms": 33.3
+  },
+  {
+   "tone": "ab-moved.wav",
+   "logged_sec": 31.2667,
+   "picture_first_changes_sec": 31.3,
+   "picture_minus_sound_ms": 33.3
+  },
+  {
+   "tone": "loop-under.wav",
+   "logged_sec": 33.1667,
+   "picture_first_changes_sec": 33.1667,
+   "picture_minus_sound_ms": -0.0
+  },
+  {
+   "tone": "bent.wav",
+   "logged_sec": 40.4333,
+   "picture_first_changes_sec": 40.4333,
+   "picture_minus_sound_ms": 0.0
+  }
+ ],
+ "picture": {
+  "frames": 1331,
+  "fps": 30.0,
+  "frames_sec": 44.3667,
+  "scene_clock_sec": 44.3667
+ },
+ "coverage": {
+  "seconds_with_a_tone_file_playing": 32.3,
+  "seconds_with_voice": 25.7,
+  "seconds_with_neither": 1.6,
+  "longest_stretch_voice_without_tone_sec": 6.0,
+  "longest_stretch_of_nothing_sec": 0.35,
+  "note": "a tone file 'playing' includes the bell's quiet tail and the loop held under the voice"
+ },
+ "bell_against_moved": {
+  "length_samples": [
+   81600,
+   81600
+  ],
+  "peak": [
+   0.8,
+   0.7936
+  ],
+  "rms_db": [
+   -15.43,
+   -15.43
+  ],
+  "level_over_time_50ms_windows_max_difference_db": 0.1,
+  "level_over_time_median_difference_db": 0.04,
+  "first_2ms_max_abs_difference": 0.0893,
+  "each_partial_level_db_bell": [
+   -15.6,
+   -19.46,
+   -23.52,
+   -28.52,
+   -34.02,
+   -41.55
+  ],
+  "each_partial_level_db_moved": [
+   -15.6,
+   -19.45,
+   -23.52,
+   -28.52,
+   -34.02,
+   -41.55
+  ],
+  "each_partial_level_difference_db_max": 0.0,
+  "note": "the first 2 ms differ in waveform because four frequencies differ; strike noise, levels and decays are the same arrays"
+ },
+ "whisper": {
+  "model": "base",
+  "sec": 8.3,
+  "text": "That was a bell. Four of its six tones sit between the lines. Now cut out one tiny slice and loop it. Two things changed. A loop cannot die away, and those four tones jumped onto the lines. So change one thing only. Same strike, same dying away. Only the four tones moved. That is what a wave table does to a bell. One way back. Let a second oscillator push the loop while it plays.",
+  "script_words": 75,
+  "heard_words": 76,
+  "mismatches": [
+   {
+    "op": "replace",
+    "script": "wavetable",
+    "whisper": "wave table"
+   }
+  ]
+ }
+}

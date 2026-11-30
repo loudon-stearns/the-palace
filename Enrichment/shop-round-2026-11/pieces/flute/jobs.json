@@ -1,0 +1,118 @@
+{
+  "made_for": "One piece for Generative Sample Libraries: the MusicGen flute under Loudon's hands, so the open ask gsl-steward-082 (does it sound like one flute?) can be answered by playing it",
+  "tier": "sketch",
+  "headline": "The MusicGen flute, playable: a Live 12 Set, and one self-contained page that loops and answers a press at once (second making; the first is in v1/)",
+  "question": "Does it sound like one flute? Which keys give it away, if any? Do the Sampler's loops in the Live Set sit where the SFZ put them? Does the browser piece play on a phone?",
+  "notes": "Unheard. The Set has not been opened in Live. No real phone has run the page. Every number here was read by a script. The first making (Tone.Sampler, mp3, no loop, 106 ms late) is kept in v1/ for comparison.",
+  "jobs": [
+    {
+      "name": "borrow",
+      "page": "Generative Sample Libraries",
+      "claim": "The steward's finished flute (finished/flute_r1: SFZ, 21 WAVs, and its per-key data) is copied into library/ bit for bit; nothing in the steward's folder changes.",
+      "chain": [
+        "hand: copy the steward's files and check each hash"
+      ],
+      "run": "python3 make.py borrow",
+      "outputs": [
+        "borrowed.json",
+        "library/MusicGen Flute.sfz",
+        "library/data/picks.json",
+        "library/data/keycheck.json",
+        "library/data/finishing.json"
+      ],
+      "inputs": [
+        "Projects/Generative Sample Libraries/ai-source-probe/instruments/finished/flute_r1",
+        "Projects/Generative Sample Libraries/ai-source-probe/instruments/redo/r1/flute"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "live-set",
+      "page": "Generative Sample Libraries",
+      "sentence": "A development plan for a chat-driven pipeline that turns a conversation into a playable, deployment-ready sampled instrument.",
+      "claim": "A Live 12 Set that opens with the flute on a Sampler: 21 zones with the SFZ's key ranges, roots, detune and sustain loops, silent until played.",
+      "caption": "The flute as a Live 12 Set (not yet opened in Live)",
+      "chain": [
+        "Ableton Session Writer"
+      ],
+      "run": "cd \"$SHOP_PALACE\" && node \"Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs\" library \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.sfz\" --out \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.als\" --force && node \"Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs\" check \"Enrichment/shop-round-2026-11/pieces/flute/library/MusicGen Flute.als\" > \"Enrichment/shop-round-2026-11/pieces/flute/live-set.check.txt\" && cat \"Enrichment/shop-round-2026-11/pieces/flute/live-set.check.txt\"",
+      "outputs": [
+        "library/MusicGen Flute.als",
+        "live-set.check.txt"
+      ],
+      "inputs": [
+        "library/MusicGen Flute.sfz"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "takes-lossless",
+      "page": "Generative Sample Libraries",
+      "claim": "The 21 takes as FLAC, bit for bit the steward's WAVs up to a cut 24000 frames past each loop end, so the SFZ's loop points land on the same samples in a browser; and, for each take, the share of its energy at the key it is filed under and at the octave above.",
+      "chain": [
+        "ffmpeg",
+        "Sound from Code"
+      ],
+      "run": "python3 make.py lossless",
+      "outputs": [
+        "takes.measured.json",
+        "regions.json",
+        "takes-flac/C4.flac",
+        "takes-flac/Cs6.flac"
+      ],
+      "inputs": [
+        "library/MusicGen Flute.sfz"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "voice-probe",
+      "page": "Generative Sample Libraries",
+      "claim": "The tool question, measured: press-to-sound for Tone.Sampler as v1 shipped it, Tone with lookAhead 0, a Tone voice built from ToneBufferSource, and plain Web Audio; and 10 s holds of all 21 takes through the Tone voice and the plain voice, nulled against each other, with every loop seam measured (FLAC and v1's mp3).",
+      "chain": [
+        "Tone.js",
+        "hand: the same voice in plain Web Audio, and the measuring"
+      ],
+      "run": "node probe/probe.mjs > probe.out.txt 2>&1; tail -5 probe.out.txt; test -s probe.measured.json",
+      "outputs": [
+        "probe.measured.json",
+        "voice/tone.js",
+        "voice/plain.js",
+        "voice/common.js",
+        "probe/probe.html"
+      ],
+      "inputs": [
+        "takes-flac/C4.flac",
+        "regions.json",
+        "probe/probe.mjs"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "one-flute-2",
+      "page": "Generative Sample Libraries",
+      "sentence": "A development plan for a chat-driven pipeline that turns a conversation into a playable, deployment-ready sampled instrument.",
+      "claim": "The flute as one file that asks the network for nothing: 21 pipes and 38 keys by mouse, touch and computer keyboard; a press sounds within a few milliseconds; a held note loops at the SFZ's loop points with the SFZ's envelope, low-pass and velocity; the pipes are plain until the listener asks what each one is.",
+      "caption": "One flute, or twenty-one? Press a pipe",
+      "chain": [
+        "Rich-face Kit",
+        "hand: a plain Web Audio voice (no Specialist owns buffer-source instruments), drawn in Drafting Table"
+      ],
+      "run": "python3 make.py piece2 && cd \"$SHOP_PALACE\" && node --experimental-vm-modules Shop/Maker/web-smoke.mjs \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute.html\" && node _ops/rich-face/conform.mjs \"Enrichment/shop-round-2026-11/pieces/flute/face/one-flute.html\" --browser --out \"Enrichment/shop-round-2026-11/pieces/flute/conform2.report.md\" | tail -12; cd \"Enrichment/shop-round-2026-11/pieces/flute\" && node check2.mjs > check2.out.txt 2>&1; python3 -c \"import json,sys; d=json.load(open('check2.measured.json')); print('check pass', d['pass'], d['fails']); sys.exit(0 if d['pass'] else 1)\"",
+      "outputs": [
+        "face/one-flute.html",
+        "piece2.data.json",
+        "check2.measured.json",
+        "conform2.report.md"
+      ],
+      "inputs": [
+        "piece2.template.html",
+        "voice/plain.js",
+        "voice/common.js",
+        "takes.measured.json",
+        "library/data/picks.json"
+      ],
+      "heard_by": null
+    }
+  ]
+}

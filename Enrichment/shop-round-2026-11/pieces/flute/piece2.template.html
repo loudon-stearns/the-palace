@@ -1,0 +1,502 @@
+<!doctype html>
+<!--
+  title: Generative Sample Libraries - rich - one flute or twenty-one
+  born: 2026-11-17
+  links: [[Generative Sample Libraries]] (connects-to · rich-face-piece) · plays the steward's finished flute (finished/flute_r1, gsl-steward-081) · asks what gsl-steward-082 asks
+  forward_vector: I am the MusicGen flute under your hands. Twenty-one takes drawn as the pipes of a pan flute: press one, slide across them, hold one and hear its loop. Thirty-eight keys below play the same instrument by mouse, touch or the computer keyboard. First you listen with nothing marked; then you can ask what each pipe is. I record no answer and send nothing.
+  sound: nothing sounds until a pipe or key is pressed. A held note loops at the SFZ's own loop points until it is let go, with the SFZ's envelope, low-pass and velocity. Hush and the time cap are the kit's.
+  one file: the takes (FLAC, bit for bit the steward's WAVs up to a cut past each loop), the voice and the styles are all inside this file. It asks the network for nothing.
+  data: every mark is the steward's own number (picks.json, keycheck.json of redo round 1) or was measured on the takes (takes.measured.json). make.py piece2 writes this page from piece2.template.html; edit the template, not the page.
+  licence: the takes are MusicGen-melody output; its weights are CC-BY-NC 4.0. Share with credit, do not sell.
+  check: check2.mjs in the workshop presses pipes and keys in headless Chromium and measures what comes out.
+-->
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One flute, or twenty-one?</title>
+<meta name="theme-color" content="#f0eee5">
+<!-- needs nothing of its host: no device, no storage, no file, no host -->
+<meta name="piece:needs" content="">
+<link rel="icon" href="data:image/png;base64,__ICON__">
+<style data-tokens="_ops/drafting-table/design-system/colors_and_type.css __TOKENS_DATE__">
+/* Drafting Table tokens, copied by make.py from the design system's own file on __TOKENS_DATE__. Not typed by hand. */
+/*__TOKENS__*/
+</style>
+<style data-components="_ops/drafting-table/design-system/bundle.css __TOKENS_DATE__">
+/* Drafting Table's TitleBlock, Choice and Button, copied by make.py from bundle.css on __TOKENS_DATE__. */
+/*__COMPONENTS__*/
+</style>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ground-000); color: var(--ink); font-family: var(--font-mono); font-size: 14px; line-height: 21px; }
+  ::selection { background: var(--selection); color: var(--on-selection); }
+  main { padding: 16px; max-width: 1130px; margin: 0 auto; }
+  .sheet { border: var(--stroke-frame) solid var(--ink); padding: var(--space-4); display: grid; gap: var(--space-4); }
+  h1 { margin: 0; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: 0.01em; }
+  h2 { margin: 0; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2); }
+  p { margin: 0; max-width: 70ch; }
+  .lede { font-size: 15px; line-height: 22px; }
+  .lede b, .small b { font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: flex-end; }
+  .dt-button { min-height: 36px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .dt-choice__seg { min-height: 34px; padding: var(--space-2) var(--space-3); touch-action: manipulation; }
+  .small { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .small b { color: var(--ink); }
+
+  /* the pipes: the thing a hand goes to first */
+  #pipes { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+  svg text { font-family: var(--font-mono); fill: var(--ink); }
+  .pipe .body { transition: transform 0.05s linear; }
+  .pipe .tube { fill: var(--slab-face); stroke: var(--ink); stroke-width: 1.5; }
+  .pipe .lite { fill: var(--slab-light); }
+  .pipe .shade { fill: var(--slab-shade); }
+  .pipe .bore { fill: var(--ink); }
+  .pipe .hatch, .pipe .collar { display: none; }
+  .marked .pipe.other .hatch { display: block; fill: url(#hatch-ink); }
+  .marked .pipe.fresh .collar { display: block; fill: var(--ink); }
+  .pipe .wave { fill: none; stroke: var(--on-accent); stroke-width: 2.5; stroke-dasharray: 5 5; opacity: 0; }
+  .pipe.on .body { transform: translateY(5px); }
+  .pipe.on .tube { fill: var(--accent); }
+  .pipe.on .lite, .pipe.on .shade, .pipe.on .hatch { opacity: 0; }
+  .pipe.on .wave { opacity: 1; animation: wave 0.35s linear infinite; }
+  @keyframes wave { to { stroke-dashoffset: -20; } }
+  .pipe .puff { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .pipe.on .puff { animation: puff 0.9s ease-out infinite; }
+  .pipe.on .puff.b { animation-delay: 0.3s; } .pipe.on .puff.c { animation-delay: 0.6s; }
+  @keyframes puff { 0% { opacity: 0; transform: translateY(8px) scale(0.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px) scale(1.5); } }
+  .pipe.bob .body { animation: bob 0.5s ease-in-out; }
+  @keyframes bob { 40% { transform: translateY(-7px); } }
+  @media (prefers-reduced-motion: reduce) { .pipe.on .wave, .pipe.on .puff, .pipe.bob .body { animation: none; } .pipe.on .puff { opacity: 1; } }
+  .cord { stroke: var(--ink); stroke-width: 2; fill: none; pointer-events: none; }
+  .lash { stroke: var(--ink); stroke-width: 1; pointer-events: none; }
+  .plabel { font-weight: 500; text-anchor: middle; pointer-events: none; }
+  .psub { text-anchor: middle; fill: var(--ink-2); pointer-events: none; display: none; }
+  .marked .psub { display: block; }
+  .pipe.on .plabel { fill: var(--accent); font-weight: 600; }
+  .invite { font-weight: 600; letter-spacing: 0.08em; text-anchor: end; pointer-events: none; }
+  .invite.sub { font-weight: 400; letter-spacing: 0; fill: var(--ink-2); }
+
+  /* the readout */
+  #readout { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--space-2) 0; min-height: 62px; }
+  #big { font-size: 40px; line-height: 44px; font-weight: 600; min-width: 3.2ch; }
+  #what { color: var(--ink-2); font-size: 13px; line-height: 19px; }
+
+  /* the keys */
+  #keys { display: flex; flex-wrap: wrap; gap: var(--space-2) 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .oct { position: relative; height: 132px; display: flex; flex: 1 1 100%; }
+  .oct.last { padding-right: calc(var(--half) * 1%); }
+  .key { position: relative; flex: 1 1 0; border: 1.5px solid var(--ink); border-left-width: 0; background: var(--ground-000); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; gap: 3px; cursor: pointer; }
+  .oct .key.white:first-child { border-left-width: 1.5px; }
+  .key.black { position: absolute; top: 0; height: 60%; z-index: 2; background: var(--ink); color: var(--ground-000); border: 1.5px solid var(--ink); border-radius: 0 0 var(--radius-bevel) var(--radius-bevel); padding-bottom: 4px; flex: none; }
+  .key .nm { font-size: 11px; line-height: 12px; color: var(--ink-2); }
+  .key.black .nm { display: none; }
+  .key .kb { font-size: 10px; line-height: 12px; color: var(--ink-3); border: 1px solid var(--rule); padding: 0 3px; min-width: 15px; text-align: center; }
+  .key.black .kb { color: var(--ground-200); border-color: var(--ink-3); }
+  .key .pip, .key .up { visibility: hidden; }
+  .marked .key .pip, .marked .key .up { visibility: visible; }
+  .key .pip { width: 10px; height: 10px; border: 1.5px solid var(--ink); background: var(--slab-face); }
+  .key.black .pip { border-color: var(--ground-000); background: var(--ink); }
+  .key .pip.other { background: repeating-linear-gradient(45deg, var(--ink) 0 1.5px, var(--ground-000) 1.5px 3.5px); }
+  .key .pip.fresh { background: var(--ink); box-shadow: 0 0 0 1.5px var(--ground-000), 0 0 0 3px var(--ink); }
+  .key .up { font-size: 11px; line-height: 12px; color: var(--ink-2); }
+  .key.black .up { color: var(--ground-200); }
+  .key.on { background: var(--accent); }
+  .key.on .nm, .key.on .up { color: var(--on-accent); }
+  .key.flag::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--ink); }
+  .key.black.flag::before { background: var(--ground-000); }
+  @media (max-width: 720px), (hover: none) { .key .kb, #kbhelp .kbonly { display: none; } }
+  @media (min-width: 900px) { .oct { flex: var(--w) 1 0; min-width: 0; } .oct + .oct .key.white:first-child { border-left-width: 0; } }
+
+  .block { display: grid; gap: var(--space-2); border-top: 1px solid var(--rule); padding-top: var(--space-3); }
+  ol.ans { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  ol.ans li { display: grid; grid-template-columns: 2.2ch 1fr; }
+  ol.ans li::before { content: attr(data-n); color: var(--ink-2); }
+  #flags { font-weight: 600; }
+  #tells { display: none; }
+  .marked #tells { display: grid; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border: 1.5px solid var(--ink); background: var(--slab-face); display: inline-block; flex: none; }
+  .sw.other { background: repeating-linear-gradient(45deg, var(--ink) 0 1.5px, var(--ground-200) 1.5px 5px); }
+  .sw.fresh { background: linear-gradient(var(--slab-face) 55%, var(--ink) 55%); }
+  .sw.note { background: var(--ink); } .sw.oct8 { background: var(--source-measure); border-color: var(--source-measure); }
+  #split { display: block; width: 100%; height: auto; }
+  .seg-note { fill: var(--ink); } .seg-oct { fill: var(--source-measure); } .seg-rest { fill: var(--ground-200); stroke: var(--rule); stroke-width: 1; }
+  .slabel { text-anchor: middle; }
+  .dt-tb { max-width: none; grid-template-columns: repeat(3, 1fr); }
+  .dt-tb__cell--wide { grid-column: 1 / -1; }
+  @media (max-width: 620px) {
+    main { padding: 16px; }
+    .sheet { padding: var(--space-3); border-width: 1.5px; gap: var(--space-3); }
+    h1 { font-size: 22px; line-height: 26px; }
+    .lede { font-size: 14px; line-height: 20px; }
+    .oct { height: 116px; }
+    #big { font-size: 32px; line-height: 36px; }
+    .dt-tb { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="sheet" id="sheet">
+  <h1>One flute, or twenty-one?</h1>
+  <p class="lede">A model played each pipe of this flute on its own, one take at a time. <b>21</b> takes were kept and bound together like the pipes of a pan flute. <b>Press a pipe. Slide across them. Hold one.</b></p>
+
+  <svg id="pipes" role="group" aria-label="Twenty-one pipes, one for each take, longest first. Press a pipe to blow it; slide to run across them."></svg>
+
+  <div id="readout" aria-live="off">
+    <div id="big">–</div>
+    <div id="what">Nothing is marked yet, so you can listen first. When you have an opinion, switch the pipes to marked and see what each one is.</div>
+  </div>
+
+  <div class="row">
+    <button class="dt-button" id="walk">Play every key in turn</button>
+    <div class="dt-choice" role="group" aria-label="Breath"><span class="dt-choice__label">Breath</span><div class="dt-choice__row">
+      <button class="dt-choice__seg" data-breath="0.35" aria-pressed="false">soft</button><button class="dt-choice__seg" data-breath="0.65" aria-pressed="false">mid</button><button class="dt-choice__seg" data-breath="1" aria-pressed="true">full</button></div></div>
+    <div class="dt-choice" role="group" aria-label="Pipes"><span class="dt-choice__label">Pipes</span><div class="dt-choice__row">
+      <button class="dt-choice__seg" data-tells="0" aria-pressed="true">plain</button><button class="dt-choice__seg" data-tells="1" aria-pressed="false">marked</button></div></div>
+  </div>
+
+  <div id="keys" aria-label="The flute's 38 keys, C4 to C#7"></div>
+  <p class="small" id="kbhelp">The keys play the same instrument: 38 of them, so some borrow a neighbour's pipe. Press and slide.<span class="kbonly"> On a computer keyboard the Z row plays C4 upward and the Q row plays C5 upward; − and = move both rows an octave.</span></p>
+
+  <div class="block">
+    <h2>What you are deciding</h2>
+    <p>The steward asked this on 2026-11-03: does it sound like one flute? The ask also says every loop holds without a click or a throb, so hold some notes down. Three ways it can go:</p>
+    <ol class="ans">
+      <li data-n="1">It sounds like one flute. Good enough.</li>
+      <li data-n="2">Some keys give it away. Name them, and only those are asked of the model again.</li>
+      <li data-n="3">The flute itself sounds wrong. That is a different problem from bad keys.</li>
+    </ol>
+    <div class="row">
+      <button class="dt-button dt-button--quiet" id="flag" disabled>Flag the last key</button>
+      <button class="dt-button dt-button--quiet" id="clear" disabled>Clear flags</button>
+      <span id="flags"></span>
+    </div>
+    <p class="small">Flags are only a memory aid. This page records no answer and sends nothing; the flags are gone when it closes. Say your answer in your own words.</p>
+  </div>
+
+  <div class="block" id="tells">
+    <h2>What each pipe is</h2>
+    <div class="legend">
+      <span><i class="sw"></i>asked for this note, filed here</span>
+      <span><i class="sw other"></i>asked for another octave, filed here</span>
+      <span><i class="sw fresh"></i>asked again on 2026-11-03</span>
+      <span>←D5 under a pipe: the note the model was asked for</span>
+      <span>×2 under a pipe: how many keys it serves</span>
+    </div>
+    <p id="story"></p>
+    <h2>Where each take's energy sits</h2>
+    <div class="legend">
+      <span><i class="sw note"></i>at the key it is filed under</span>
+      <span><i class="sw oct8"></i>an octave above that key</span>
+    </div>
+    <svg id="split" role="img" aria-label="For each take: the share of its energy at the key it is filed under, and the share an octave above."></svg>
+    <p id="twokeys"></p>
+    <p class="small">Measured by a script over each whole take, in bands 50 cents either side. Nobody has listened to any of it.</p>
+  </div>
+
+  <div class="block">
+    <h2>How this page plays it</h2>
+    <p class="small" id="facts"></p>
+    <p class="small">The takes are MusicGen-melody output. Its weights are CC BY-NC 4.0: this flute can be shared with credit, and not sold.</p>
+  </div>
+
+  <div class="dt-tb" aria-label="Title block">
+    <div class="dt-tb__cell dt-tb__cell--wide"><div class="dt-tb__name">MusicGen flute</div><div class="dt-tb__sub">Generative Sample Libraries · the finished build with redo round 1</div></div>
+    <div class="dt-tb__cell"><div class="dt-tb__row"><span class="dt-tb__k">STATUS</span><span class="dt-tb__status">SKETCH</span></div></div>
+    <div class="dt-tb__cell"><div class="dt-tb__row"><span class="dt-tb__k">DATE</span><span>2026-11-17</span></div></div>
+    <div class="dt-tb__cell"><div class="dt-tb__row"><span class="dt-tb__k">CHECKED</span><span>by script · unheard</span></div></div>
+  </div>
+</div>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const TAKES_B64 = /*__TAKES__*/null;                    // { "<root midi>": "<FLAC, base64>" }
+/*__VOICE__*/
+const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const noteName = (m) => NAMES[m % 12] + (Math.floor(m / 12) - 1);
+const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const $ = (id) => document.getElementById(id);
+const TAKE_OF = {};                                     // midi -> take; the SFZ's region table
+for (const t of DATA.takes) for (let m = t.lo; m <= t.hi; m++) TAKE_OF[m] = t;
+const LO = DATA.keys[0].midi, HI = DATA.keys[DATA.keys.length - 1].midi;
+
+// ---- sound. The context is made at once and stays asleep; the takes are unpacked from this file; the first press wakes it.
+const AC = window.AudioContext || window.webkitAudioContext;
+const ac = new AC({ latencyHint: 'interactive' });
+const BUFFERS = {};
+const DEC = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, DATA.SR);
+let voice = null, ready = false, breath = 1;
+const loaded = (async () => {
+  await Promise.all(Object.keys(TAKES_B64).map(async (root) => {
+    const bin = atob(TAKES_B64[root]), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    // Unpacked at the takes' own rate, 32 kHz, not the context's: the SFZ's loop points are then whole frames of the buffer.
+    // Decoded at 44.1 kHz the points fell between frames and every loop came out a frame wrong (measured, 2026-11-17).
+    const buf = await new Promise((ok, no) => DEC.decodeAudioData(u.buffer, ok, no));
+    // The jump itself. A browser playing a 32 kHz take into a 44.1 or 48 kHz context reads between frames, and between the last
+    // frame of the loop and the one after it, it blends toward the one after: the wrong sample (measured: a kink of up to 28 dB).
+    // So the two frames past the loop end are made copies of the loop's first two. Nothing else in the take is touched.
+    const r = DATA.R[root], d = buf.getChannelData(0);
+    for (let i = 0; i < 2; i++) if (r.loopEnd + 1 + i < d.length) d[r.loopEnd + 1 + i] = d[r.loopStart + i];
+    BUFFERS[root] = buf;
+  }));
+  voice = makeVoice(ac, BUFFERS, DATA.R, DATA.ENV, DATA.SR);
+  ready = true;
+})().catch((e) => { $('what').textContent = 'The takes inside this page could not be unpacked (' + (e && e.message || e) + '). This browser may not read FLAC.'; });
+const wakeUp = () => { if (ac.state !== 'running') ac.resume().catch(() => {}); };
+
+// ---- playing
+const held = new Map();                                 // midi -> { n: holders, h: the sounding note }
+let last = null, tells = false;
+const flagged = new Set();
+function describe(m) {
+  if (!tells) return 'Listening plain. Switch the pipes to marked to see what this one is.';
+  const t = TAKE_OF[m], up = m - t.midi;
+  let s = up ? 'Borrowed: the ' + t.key + ' pipe, raised ' + up + (up === 1 ? ' semitone.' : ' semitones.') : 'Its own pipe.';
+  s += t.asked === t.key ? ' The model was asked for ' + t.asked + ', and the take is filed as ' + t.key + '.' : ' The model was asked for ' + t.asked + '; the take is filed as ' + t.key + '.';
+  s += ' Energy: ' + t.at_note.toFixed(0) + '% at ' + t.key + ', ' + t.at_octave.toFixed(0) + '% an octave above.';
+  if (t.fresh) s += ' Asked again on 2026-11-03.';
+  return s;
+}
+function show(m) {
+  last = m; $('big').textContent = noteName(m); $('what').textContent = describe(m);
+  $('flag').disabled = false; $('flag').textContent = (flagged.has(m) ? 'Unflag ' : 'Flag ') + noteName(m);
+}
+function light(m) {
+  const k = keyEl[m]; if (k) k.classList.toggle('on', held.has(m));
+  const t = TAKE_OF[m]; let any = false; for (let x = t.lo; x <= t.hi; x++) if (held.has(x)) any = true;
+  const p = pipeEl[t.midi]; if (p) p.classList.toggle('on', any);
+}
+function press(m) {
+  if (!ready || !TAKE_OF[m]) return;
+  wakeUp(); if (!played) { played = true; for (const e of document.querySelectorAll('.invite')) e.remove(); }
+  const e = held.get(m);
+  if (e) e.n++; else held.set(m, { n: 1, h: voice.on(m, breath) });
+  show(m); light(m);
+}
+function release(m, all) {
+  const e = held.get(m); if (!e) return;
+  if (--e.n > 0 && !all) return;
+  held.delete(m); voice.off(e.h); light(m);
+}
+const releaseAll = () => { for (const m of [...held.keys()]) release(m, true); };
+
+// ---- drawing the pipes, from the takes. Wide: one row. Narrow: two rows, so a finger can find one.
+const SVG = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, text) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+let pipeEl = {}; const keyEl = {};
+const narrow = window.matchMedia('(max-width: 620px)');
+function plan() {
+  if (!narrow.matches) return { rows: [DATA.takes], pitch: 44, pw: 36, len: 250, font: 14, sub: 13.5, top: 46, foot: 56, pad: 8 };
+  return { rows: [DATA.takes.slice(0, 11), DATA.takes.slice(11)], pitch: 44, pw: 37, len: 190, font: 16.5, sub: 16, top: 44, foot: 62, pad: 6 };
+}
+function drawPipes() {
+  const svg = $('pipes'), P = plan(); svg.textContent = ''; pipeEl = {};
+  const defs = el('defs', {}), pat = el('pattern', { id: 'hatch-ink', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+  pat.appendChild(el('rect', { width: 6, height: 6, style: 'fill: var(--ground-200)' }));
+  pat.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 6, style: 'stroke: var(--ink); stroke-width: 1.6' }));
+  defs.appendChild(pat); svg.appendChild(defs);
+  const W = P.pad * 2 + Math.max(...P.rows.map((r) => r.length)) * P.pitch;
+  let y0 = 0, i0 = 0;
+  P.rows.forEach((row, ri) => {
+    const top = y0 + P.top, L = (t) => P.len * hz(60) / hz(t.midi), longest = L(row[0]), shortest = L(row[row.length - 1]);
+    row.forEach((t, i) => {
+      const x = P.pad + i * P.pitch + (P.pitch - P.pw) / 2, len = L(t), n = t.hi - t.lo + 1;
+      const g = el('g', { class: 'pipe' + (t.asked !== t.key ? ' other' : '') + (t.fresh ? ' fresh' : ''), 'data-midi': t.midi, role: 'button', 'aria-label': 'Pipe ' + t.key });
+      for (const c of ['a', 'b', 'c']) g.appendChild(el('ellipse', { class: 'puff ' + c, cx: x + P.pw / 2, cy: top - 12, rx: P.pw * 0.3, ry: 4 }));
+      const b = el('g', { class: 'body' });
+      b.appendChild(el('rect', { class: 'tube', x, y: top, width: P.pw, height: len }));
+      b.appendChild(el('rect', { class: 'lite', x: x + 2, y: top + 2, width: 4, height: len - 4 }));
+      b.appendChild(el('rect', { class: 'shade', x: x + P.pw - 7, y: top + 2, width: 5, height: len - 4 }));
+      b.appendChild(el('rect', { class: 'hatch', x: x + 1, y: top + 1, width: P.pw - 2, height: len - 2 }));
+      b.appendChild(el('rect', { class: 'collar', x: x - 2, y: top + len - 15, width: P.pw + 4, height: 8 }));
+      let d = 'M' + (x + P.pw / 2) + ' ' + (top + 8); for (let yy = 8; yy < len - 6; yy += 4) d += ' L' + (x + P.pw / 2 + Math.sin(yy / len * Math.PI * 3) * P.pw * 0.3).toFixed(1) + ' ' + (top + yy);
+      b.appendChild(el('path', { class: 'wave', d }));
+      b.appendChild(el('ellipse', { class: 'bore', cx: x + P.pw / 2, cy: top, rx: P.pw / 2 - 3, ry: 3.5 }));
+      b.appendChild(el('rect', { class: 'tube', x: x - 2, y: top - 2, width: P.pw + 4, height: 4, style: 'fill: var(--ink)' }));
+      g.appendChild(b);
+      g.appendChild(el('text', { class: 'plabel', x: x + P.pw / 2, y: top + len + P.font + 6, 'font-size': P.font }, t.key));
+      const subs = []; if (t.asked !== t.key) subs.push('←' + t.asked); if (n > 1) subs.push('×' + n);
+      subs.forEach((s, j) => g.appendChild(el('text', { class: 'psub', x: x + P.pw / 2, y: top + len + P.font + 6 + (P.sub + 3) * (j + 1), 'font-size': P.sub }, s)));
+      g.appendChild(el('rect', { x: P.pad + i * P.pitch, y: y0, width: P.pitch, height: P.top + len + P.foot, fill: 'transparent' }));   // the whole column is the target
+      svg.appendChild(g); pipeEl[t.midi] = g;
+    });
+    const x1 = P.pad + (P.pitch - P.pw) / 2 - 6, x2 = P.pad + (row.length - 1) * P.pitch + (P.pitch + P.pw) / 2 + 6;
+    for (const f of [0.3, 0.72]) { const y = top + shortest * f;
+      svg.appendChild(el('line', { class: 'cord', x1, y1: y, x2, y2: y })); svg.appendChild(el('line', { class: 'cord', x1, y1: y + 6, x2, y2: y + 6 }));
+      for (let i = 0; i < row.length; i++) { const cx = P.pad + i * P.pitch + P.pitch / 2; svg.appendChild(el('line', { class: 'lash', x1: cx - 4, y1: y + 6, x2: cx + 4, y2: y })); } }
+    if (ri === P.rows.length - 1) {                      // the invitation sits in the empty corner under the short pipes
+      const ix = W - P.pad, iy = y0 + P.top + longest + P.foot - (P.rows.length > 1 ? 4 : 34);
+      if (P.rows.length === 1) { svg.appendChild(el('text', { class: 'invite', x: ix, y: iy - 24, 'font-size': 24 }, 'PRESS A PIPE'));
+        svg.appendChild(el('text', { class: 'invite sub', x: ix, y: iy, 'font-size': 14 }, 'slide across them · hold one and it loops')); }
+    }
+    y0 += P.top + longest + P.foot + (ri < P.rows.length - 1 ? 0 : 0);
+  });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + y0);
+  for (const m of held.keys()) light(m);
+}
+
+// ---- drawing the keys, from the steward's key check
+const LOWER = ['KeyZ','KeyS','KeyX','KeyD','KeyC','KeyV','KeyG','KeyB','KeyH','KeyN','KeyJ','KeyM','Comma','KeyL','Period','Semicolon','Slash'];
+const UPPER = ['KeyQ','Digit2','KeyW','Digit3','KeyE','KeyR','Digit5','KeyT','Digit6','KeyY','Digit7','KeyU','KeyI','Digit9','KeyO','Digit0','KeyP'];
+const CAP = (c) => c.replace('Key', '').replace('Digit', '').replace('Comma', ',').replace('Period', '.').replace('Semicolon', ';').replace('Slash', '/');
+let shift = 0;
+const codeToMidi = (code) => { let i = LOWER.indexOf(code); if (i >= 0) return 60 + i + shift; i = UPPER.indexOf(code); return i >= 0 ? 72 + i + shift : null; };
+function hints() {
+  const cap = {};
+  UPPER.forEach((c, i) => { cap[72 + i + shift] = CAP(c); });
+  LOWER.forEach((c, i) => { if (i < 12) cap[60 + i + shift] = CAP(c); });
+  for (const m in keyEl) { const kb = keyEl[m].querySelector('.kb'); kb.textContent = cap[m] || ''; kb.style.visibility = cap[m] ? '' : 'hidden'; }
+}
+function drawKeys() {
+  const BLACK = new Set([1, 3, 6, 8, 10]);
+  [[60, 71], [72, 83], [84, 97]].forEach(([a, b], bi) => {
+    const oct = document.createElement('div'); oct.className = 'oct';
+    const whites = []; for (let m = a; m <= b; m++) if (!BLACK.has(m % 12)) whites.push(m);
+    const tail = bi === 2 ? 0.36 : 0;                    // room past C7 so C#7 is a whole black key
+    oct.style.setProperty('--w', whites.length + tail);
+    const mk = (m) => {
+      const k = document.createElement('div'), t = TAKE_OF[m];
+      k.className = 'key ' + (BLACK.has(m % 12) ? 'black' : 'white'); k.dataset.midi = m;
+      k.setAttribute('role', 'button'); k.setAttribute('aria-label', noteName(m));
+      const kb = document.createElement('span'); kb.className = 'kb'; k.appendChild(kb);
+      if (t.midi === m) { const p = document.createElement('span'); p.className = 'pip' + (t.fresh ? ' fresh' : t.asked !== t.key ? ' other' : ''); k.appendChild(p); }
+      else { const u = document.createElement('span'); u.className = 'up'; u.textContent = '+' + (m - t.midi); k.appendChild(u); }
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = noteName(m); k.appendChild(nm);
+      keyEl[m] = k; return k;
+    };
+    const inner = document.createElement('div'); inner.style.cssText = 'position:relative;display:flex;flex:1 1 0;min-width:0';
+    whites.forEach((m) => inner.appendChild(mk(m)));
+    const w = 100 / whites.length;
+    for (let m = a; m <= b; m++) if (BLACK.has(m % 12)) { const k = mk(m), i = whites.indexOf(m - 1); k.style.width = (w * 0.6) + '%'; k.style.left = ((i + 1) * w - w * 0.3) + '%'; inner.appendChild(k); }
+    if (tail) { oct.classList.add('last'); oct.style.setProperty('--half', 100 * tail / (whites.length + tail)); }
+    oct.appendChild(inner); $('keys').appendChild(oct);
+  });
+  hints();
+}
+
+// ---- hands: pointers (mouse, touch, pen) on pipes and keys alike, with a slide from one to the next
+const pointers = new Map();                             // pointerId -> midi
+const midiAt = (x, y) => { const e = document.elementFromPoint(x, y); const k = e && e.closest && e.closest('[data-midi]'); return k ? +k.dataset.midi : null; };
+function pdown(ev) {
+  const k = ev.target.closest('[data-midi]'); if (!k) return;
+  ev.preventDefault(); stopWalk();
+  window.focus();                                       // the press is swallowed above, so take the keyboard by hand: letters play after a click
+  const m = +k.dataset.midi; pointers.set(ev.pointerId, m); press(m);
+}
+function pmove(ev) {
+  if (!pointers.has(ev.pointerId)) return;
+  const was = pointers.get(ev.pointerId), now = midiAt(ev.clientX, ev.clientY);
+  if (now === was || now == null) return;
+  release(was); pointers.set(ev.pointerId, now); press(now);
+}
+function pup(ev) { wakeUp(); if (!pointers.has(ev.pointerId)) return; release(pointers.get(ev.pointerId)); pointers.delete(ev.pointerId); }
+for (const id of ['keys', 'pipes']) { $(id).addEventListener('pointerdown', pdown); $(id).addEventListener('contextmenu', (e) => e.preventDefault()); }
+window.addEventListener('pointermove', pmove);
+window.addEventListener('pointerup', pup);
+window.addEventListener('pointercancel', pup);
+
+// ---- hands: the computer keyboard
+const down = new Map();
+window.addEventListener('keydown', (ev) => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.repeat) return;
+  if (ev.code === 'Minus' || ev.code === 'Equal') { shift = Math.max(0, Math.min(12, shift + (ev.code === 'Equal' ? 12 : -12))); hints(); return; }
+  const m = codeToMidi(ev.code); if (m == null || m > HI || down.has(ev.code)) return;
+  ev.preventDefault(); stopWalk(); down.set(ev.code, m); press(m);
+});
+window.addEventListener('keyup', (ev) => { if (!down.has(ev.code)) return; release(down.get(ev.code)); down.delete(ev.code); });
+window.addEventListener('blur', () => { releaseAll(); down.clear(); pointers.clear(); });
+
+// ---- breath, and the tells
+for (const b of document.querySelectorAll('[data-breath]')) b.addEventListener('click', () => {
+  breath = +b.dataset.breath; for (const o of document.querySelectorAll('[data-breath]')) o.setAttribute('aria-pressed', String(o === b)); });
+for (const b of document.querySelectorAll('[data-tells]')) b.addEventListener('click', () => {
+  tells = b.dataset.tells === '1'; for (const o of document.querySelectorAll('[data-tells]')) o.setAttribute('aria-pressed', String(o === b));
+  $('sheet').classList.toggle('marked', tells);
+  if (last != null) $('what').textContent = describe(last); else if (tells) $('what').textContent = 'Marked. Press a pipe or a key to read what it is.';
+});
+
+// ---- every key in turn, so a change of pipe can be heard
+let walkTimer = null, walkAt = null;
+function stopWalk() {
+  if (walkTimer == null) return;
+  clearTimeout(walkTimer); walkTimer = null;
+  if (walkAt != null) release(walkAt, true); walkAt = null;
+  $('walk').classList.remove('dt-button--on'); $('walk').textContent = 'Play every key in turn';
+}
+function startWalk() {
+  let m = LO; $('walk').classList.add('dt-button--on'); $('walk').textContent = 'Stop';
+  const step = () => {
+    if (walkAt != null) release(walkAt, true);
+    if (m > HI) { walkAt = null; return stopWalk(); }
+    walkAt = m; press(m++);
+    walkTimer = setTimeout(() => { release(walkAt, true); walkTimer = setTimeout(step, 180); }, 820);
+  };
+  walkTimer = 0; step();
+}
+$('walk').addEventListener('click', () => { wakeUp(); if (walkTimer != null) stopWalk(); else if (ready) startWalk(); });
+
+// ---- flags: a memory aid, kept nowhere
+function showFlags() {
+  const list = [...flagged].sort((a, b) => a - b).map(noteName);
+  $('flags').textContent = list.length ? 'Flagged: ' + list.join(', ') : '';
+  $('clear').disabled = !list.length;
+  for (const m in keyEl) keyEl[m].classList.toggle('flag', flagged.has(+m));
+  if (last != null) $('flag').textContent = (flagged.has(last) ? 'Unflag ' : 'Flag ') + noteName(last);
+}
+$('flag').addEventListener('click', () => { if (last == null) return; if (flagged.has(last)) flagged.delete(last); else flagged.add(last); showFlags(); });
+$('clear').addEventListener('click', () => { flagged.clear(); showFlags(); });
+
+// ---- the tells, in words and one drawing: where each take's energy sits
+function drawSplit() {
+  const svg = $('split'), P = plan(); svg.textContent = '';
+  const W = P.pad * 2 + Math.max(...P.rows.map((r) => r.length)) * P.pitch, H = 90; let y0 = 0;
+  for (const row of P.rows) {
+    row.forEach((t, i) => {
+      const x = P.pad + i * P.pitch + (P.pitch - P.pw) / 2, a = H * t.at_note / 100, o = H * t.at_octave / 100;
+      svg.appendChild(el('rect', { class: 'seg-rest', x, y: y0 + 4, width: P.pw, height: H }));
+      svg.appendChild(el('rect', { class: 'seg-note', x, y: y0 + 4 + H - a, width: P.pw, height: a }));
+      svg.appendChild(el('rect', { class: 'seg-oct', x, y: y0 + 4 + H - a - o, width: P.pw, height: o }));
+      svg.appendChild(el('text', { class: 'slabel', x: x + P.pw / 2, y: y0 + H + 8 + P.font, 'font-size': P.font }, t.key));
+    });
+    y0 += H + P.font + 18;
+  }
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + y0);
+}
+function words() {
+  const T = DATA.takes, other = T.filter((t) => t.asked !== t.key), up8 = other.filter((t) => t.at_octave > 80 && t.asked_midi === t.midi + 12);
+  $('story').textContent = 'The model was asked for one named note at a time, and each take was filed under the pitch a detector heard. ' + other.length + ' of the ' + T.length + ' takes are filed in a different octave from the one asked for. ' + DATA.counts.fresh + ' were asked again on 2026-11-03. ' + DATA.counts.stretched_keys + ' of the ' + DATA.keys.length + ' keys have no pipe of their own and borrow the nearest one below.';
+  $('twokeys').textContent = up8.length ? up8.map((t) => t.key).join(' and ') + ' need saying plainly. The model was asked for ' + up8.map((t) => t.asked).join(' and ') + '. In those takes ' + up8.map((t) => t.at_octave.toFixed(0) + '%').join(' and ') + ' of the energy is at ' + up8.map((t) => t.asked).join(' and ') + ', and ' + up8.map((t) => t.at_note.toFixed(0) + '%').join(' and ') + ' at the key they are filed under. By energy they landed where they were asked, and were filed an octave lower on the lower tone: ' + up8.map((t) => t.at_note.toFixed(0) + '% of the take on ' + t.key).join(', ') + '. So it is ' + other.length + ' takes in another octave by the filing, and ' + (other.length - up8.length) + ' by energy. Whether those keys sound like ' + up8.map((t) => t.key).join(' and ') + ' or like ' + up8.map((t) => t.asked).join(' and ') + ' is for an ear.' : '';
+  $('facts').textContent = 'The takes are inside this page as FLAC, the same samples as the steward’s WAVs, ' + DATA.weight_mb.toFixed(1) + ' MB in all; nothing is fetched. A held note loops at the loop points written in the instrument file (the SFZ) until you let go, and goes on looping through the 0.35 s fade after it (the SFZ lets the take run on past the loop there). Soft, mid and full breath follow the SFZ: soft is quieter, slower to speak and darker (a low-pass that opens from ' + (DATA.ENV.cutoff / 1000).toFixed(0) + ' kHz as the breath grows). The Live Set made from the same SFZ keeps the loops and the tuning, but not the low-pass, and its attack is the slow one (140 ms) at every breath: it lacks the quicker attack of a full breath (40 ms). Several keys at once pass through a soft ceiling so the sum cannot clip.';
+}
+
+drawPipes(); drawKeys(); drawSplit(); words();
+narrow.addEventListener('change', () => { drawPipes(); drawSplit(); });
+
+// ---- an invitation, until the first press: the pipes ripple
+let played = false;
+function ripple() {
+  if (played || document.hidden) return;
+  DATA.takes.forEach((t, i) => setTimeout(() => { const p = pipeEl[t.midi]; if (!p || played) return; p.classList.add('bob'); setTimeout(() => p.classList.remove('bob'), 520); }, i * 45));
+}
+setTimeout(ripple, 700); const rippler = setInterval(() => { if (played) clearInterval(rippler); else ripple(); }, 7000);
+
+// For a check without ears.
+window.__flute = {
+  DATA, TAKE_OF, ac, noteName, loaded, noteSpec,
+  out: () => voice.out, buffers: () => BUFFERS,
+  state: () => ({ ready, context: ac.state, held: [...held.keys()], last, breath, shift, tells, flagged: [...flagged] }),
+  async render(notes, holdS, totalS, vel = 1) {          // the page's own voice, offline: notes is one midi or a list
+    const off = new OfflineAudioContext(1, Math.ceil(totalS * ac.sampleRate), ac.sampleRate), v = makeVoice(off, BUFFERS, DATA.R, DATA.ENV, DATA.SR);
+    for (const m of [].concat(notes)) { const h = v.on(m, vel, 0); v.off(h, holdS); }
+    return (await off.startRendering()).getChannelData(0);
+  },
+};
+</script>
+</body>
+</html>

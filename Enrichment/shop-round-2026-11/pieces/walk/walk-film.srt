@@ -1,0 +1,56 @@
+1
+00:00:04,300 --> 00:00:06,142
+That was a walk through the palace.
+
+2
+00:00:06,142 --> 00:00:06,942
+Four links,
+
+3
+00:00:06,942 --> 00:00:09,167
+and each kind of link has its own sound.
+
+4
+00:00:09,533 --> 00:00:11,258
+The door is a quiet page.
+
+5
+00:00:11,258 --> 00:00:13,908
+The map counts no use of it in ninety days.
+
+6
+00:00:35,300 --> 00:00:36,667
+One of its links leads back,
+
+7
+00:00:36,667 --> 00:00:38,092
+to a page already walked,
+
+8
+00:00:38,092 --> 00:00:39,417
+so the walk ends.
+
+9
+00:00:39,867 --> 00:00:41,167
+The first page and the last
+
+10
+00:00:41,167 --> 00:00:42,992
+both mirror the same page.
+
+11
+00:00:43,017 --> 00:00:44,717
+No link joins the two.
+
+12
+00:00:44,755 --> 00:00:48,342
+One reading: both change scale, to see what a thing is.
+
+13
+00:00:48,800 --> 00:00:49,875
+Take out the walking,
+
+14
+00:00:49,875 --> 00:00:51,400
+and the route is a song.
+

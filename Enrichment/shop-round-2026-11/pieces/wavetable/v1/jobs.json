@@ -1,0 +1,66 @@
+{
+  "made_for": "Can a loop hold a bell: a narrated film for Wavetable Synthesis, Part IV, made two ways (manim-voiceover, and the cue-sheet recipe) to settle Manim CE's open test",
+  "tier": "study",
+  "headline": "Can a loop hold a bell? A 34 s film: a bell, one 256-sample slice of it looped, and its tones pulled onto the harmonic grid.",
+  "question": "Does the looped slice read as 'the bell is gone'? Is the balance of voice, bell and loop right? Nobody has heard either file.",
+  "jobs": [
+    {
+      "name": "tones",
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "A bell built by the page's rule (partial n at f1 x n^1.5, f1 = 187.5 Hz) and 256 consecutive samples of it repeated; an FFT of those samples has energy only at whole multiples of 187.5 Hz, and each bell tone's loudest landing is its nearest multiple.",
+      "chain": ["Sound from Code"],
+      "seed": 1978,
+      "run": "$HOME/.local/pipx/venvs/manim/bin/python sound.py tones",
+      "outputs": ["bell.wav", "loop.wav", "arrays.npz", "numbers.json"],
+      "inputs": ["sound.py"],
+      "heard_by": null
+    },
+    {
+      "name": "narration",
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Four sentences read by Kokoro (af_heart), each with Kokoro's own word start times kept, so drawings can be cued with no Whisper pass.",
+      "chain": ["Kokoro"],
+      "run": "$HOME/.venvs/kokoro/bin/python narrate.py all",
+      "outputs": ["narration.json", "voice/s1.wav", "voice/s2.wav", "voice/s3.wav", "voice/s4.wav"],
+      "inputs": ["narrate.py", "script.py"],
+      "heard_by": null
+    },
+    {
+      "name": "film-cue",
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "The film by the Shop's known recipe: Manim renders silent and cues from Kokoro's word times, Sound from Code mixes the track from the scene's cue sheet, ffmpeg joins at -16 LUFS. Every sound sits within one frame of where the scene logged it.",
+      "caption": "Can a loop hold a bell? (cue-sheet route)",
+      "chain": ["Manim CE", "Sound from Code", "ffmpeg"],
+      "run": "ROUTE=cue manim -qm --disable_caching --media_dir _manim_media film.py Film && $HOME/.local/pipx/venvs/manim/bin/python sound.py mix cues-cue.json soundtrack-cue.wav && python3 join.py cue",
+      "outputs": ["wavetable-bell-cue.mp4", "cues-cue.json", "soundtrack-cue.wav", "join-cue.json"],
+      "inputs": ["film.py", "script.py", "sound.py", "join.py", "arrays.npz", "numbers.json", "narration.json", "bell.wav", "loop.wav", "voice/s1.wav", "voice/s2.wav", "voice/s3.wav", "voice/s4.wav"],
+      "heard_by": null
+    },
+    {
+      "name": "film-vo",
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "The same film with manim-voiceover 0.4.0 driving it: a Kokoro speech service written for this piece speaks each sentence inside the render, bookmarks cue the drawings from Kokoro's word times, Manim writes the audio. It lands on the same frames as the cue-sheet route.",
+      "caption": "Can a loop hold a bell? (manim-voiceover route)",
+      "chain": ["Manim CE", "Kokoro", "ffmpeg"],
+      "run": "bash setup-vo.sh && rm -rf _manim_media_vo/voiceovers && ROUTE=vo .venvs/vo/bin/python -m manim -qm --disable_caching --media_dir _manim_media_vo film.py Film && python3 join.py vo",
+      "outputs": ["wavetable-bell-vo.mp4", "cues-vo.json", "join-vo.json"],
+      "inputs": ["film.py", "script.py", "kokoro_service.py", "narrate.py", "join.py", "setup-vo.sh", "arrays.npz", "numbers.json", "bell.wav", "loop.wav"],
+      "heard_by": null
+    },
+    {
+      "name": "readback",
+      "page": "Wavetable Synthesis — Deep Research & Higher-Dimensional Design",
+      "sentence": "you cannot store a genuinely inharmonic sound in a wavetable and have it remain inharmonic during playback.",
+      "claim": "Whisper (base) reads both final tracks back and the words match the script; cross-correlation finds every sentence and tone where the scene logged it; the two routes' tracks are the same sound.",
+      "chain": ["Whisper", "ffmpeg"],
+      "run": "$HOME/.local/pipx/venvs/manim/bin/python check.py > check-stdout.txt",
+      "outputs": ["check-report.json", "readback/cue.json", "readback/vo.json"],
+      "inputs": ["check.py", "wavetable-bell-cue.mp4", "wavetable-bell-vo.mp4"],
+      "heard_by": null
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><title>voice probe</title>
+<script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js" integrity="sha384-42gWnBr2Y4rlMy2jxjddYshP4nyV5xDDAi+roXFrK7tUpQlSWw7b/RgK4Qj7ozxW" crossorigin="anonymous"></script>
+<script src="../voice/common.js"></script><script src="../voice/plain.js"></script><script src="../voice/tone.js"></script>
+<button id="go">go</button>
+<script>
+const TAP = `registerProcessor('tap', class extends AudioWorkletProcessor { constructor(){ super(); this.first = -1; this.port.onmessage = () => { this.first = -1; this.armed = currentFrame; }; }
+  process(inp){ const x = inp[0][0]; if (x && this.first < 0 && this.armed != null) for (let i = 0; i < x.length; i++) if (Math.abs(x[i]) > 1e-4) { this.first = currentFrame + i; this.port.postMessage({ first: this.first, armed: this.armed }); break; } return true; } });`;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function setup() {
+  const D = await (await fetch('../regions.json')).json();
+  const ac = new AudioContext();
+  await ac.resume();
+  await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP], { type: 'application/javascript' })));
+  const buffers = {}, mp3 = {};
+  for (const root in D.files) buffers[root] = await ac.decodeAudioData(await (await fetch('../takes-flac/' + D.files[root])).arrayBuffer());
+  for (const root in D.files) mp3[root] = await ac.decodeAudioData(await (await fetch('../v1/face/flute-samples/' + D.files[root].replace('.flac', '.mp3'))).arrayBuffer());
+  window.P = { D, ac, buffers, mp3 };
+  return { sampleRate: ac.sampleRate, baseLatency: ac.baseLatency, state: ac.state };
+}
+// press-to-sound, on the audio clock: the frame the call was made at, and the first frame above -80 dBFS
+async function latency(make, n = 8) {
+  const { ac } = P; const tap = new AudioWorkletNode(ac, 'tap'); const sink = ac.createGain(); sink.gain.value = 0; tap.connect(sink); sink.connect(ac.destination);
+  const v = make(tap); const out = [];
+  for (let i = 0; i < n; i++) {
+    const got = new Promise((r) => { tap.port.onmessage = (e) => r(e.data); });
+    await wait(40 + 37 * i % 90);
+    tap.port.postMessage('arm'); await wait(30);
+    const t0 = ac.currentTime;
+    const h = v.on();
+    const m = await Promise.race([got, wait(1500).then(() => null)]);
+    out.push(m ? +(1000 * (m.first / ac.sampleRate - t0)).toFixed(2) : null);
+    v.off(h); await wait(900);
+  }
+  out.sort((a, b) => a - b);
+  return { ms: out, median: out[Math.floor(out.length / 2)] };
+}
+function useTone(lookAhead) { Tone.setContext(new Tone.Context({ context: P.ac, lookAhead })); }
+const CASES = {
+  'Tone.Sampler, as shipped in v1 (lookAhead 0.1, Tone.Limiter)': (tap) => { useTone(0.1); const lim = new Tone.Limiter(-1); Tone.connect(lim, tap); const s = new Tone.Sampler({ urls: { 69: P.buffers[69] }, attack: 0.04, release: 0.35 }).connect(lim); return { on: () => s.triggerAttack('A4'), off: () => s.triggerRelease('A4') }; },
+  'Tone.Sampler, lookAhead 0, Tone.Limiter': (tap) => { useTone(0); const lim = new Tone.Limiter(-1); Tone.connect(lim, tap); const s = new Tone.Sampler({ urls: { 69: P.buffers[69] }, attack: 0.04, release: 0.35 }).connect(lim); return { on: () => s.triggerAttack('A4'), off: () => s.triggerRelease('A4') }; },
+  'Tone.Sampler, lookAhead 0, no limiter': (tap) => { useTone(0); const g = new Tone.Gain(1); Tone.connect(g, tap); const s = new Tone.Sampler({ urls: { 69: P.buffers[69] }, attack: 0.04, release: 0.35 }).connect(g); return { on: () => s.triggerAttack('A4'), off: () => s.triggerRelease('A4') }; },
+  'Tone voice (ToneBufferSource + Filter + WaveShaper), lookAhead 0': (tap) => { useTone(0); const v = makeToneVoice(P.buffers, P.D.R, P.D.ENV, P.D.SR); Tone.connect(v.out, tap); return { on: () => v.on(69, 1), off: (h) => v.off(h) }; },
+  'Tone voice, lookAhead left at 0.1': (tap) => { useTone(0.1); const v = makeToneVoice(P.buffers, P.D.R, P.D.ENV, P.D.SR); Tone.connect(v.out, tap); return { on: () => v.on(69, 1), off: (h) => v.off(h) }; },
+  'plain Web Audio voice': (tap) => { const v = makeVoice(P.ac, P.buffers, P.D.R, P.D.ENV, P.D.SR); v.out.connect(tap); return { on: () => v.on(69, 1), off: (h) => v.off(h) }; },
+};
+async function allLatency() { const o = {}; for (const k in CASES) o[k] = await latency(CASES[k]); return o; }
+
+// a 10 s hold, rendered offline, and its seams
+const rms = (x, a, b) => { let s = 0; a = Math.max(0, a | 0); b = Math.min(x.length, b | 0); for (let i = a; i < b; i++) s += x[i] * x[i]; return Math.sqrt(s / Math.max(1, b - a)); };
+const db = (v) => 20 * Math.log10(Math.max(v, 1e-9));
+function seams(x, sr, spec, hold) {
+  const per = (spec.loopEnd - spec.loopStart) / spec.playbackRate, first = spec.loopEnd / spec.playbackRate;
+  const maxd = (a, b) => { let m = 0; for (let i = Math.max(1, a | 0); i < Math.min(x.length, b | 0); i++) m = Math.max(m, Math.abs(x[i] - x[i - 1])); return m; };
+  let wraps = 0, worstStep = 0, worstClick = -99;
+  // how much the level moves between neighbouring 50 ms windows anywhere in the hold, away from every wrap: the take's own movement
+  const body = []; for (let t = first + 0.1; t < hold - 0.15; t += 0.05) { let near = false; for (let w = first; w < hold; w += per) if (Math.abs(t - w) < 0.1) near = true; if (!near) body.push(Math.abs(db(rms(x, t * sr, (t + 0.05) * sr)) - db(rms(x, (t - 0.05) * sr, t * sr)))); }
+  body.sort((a, b) => a - b); const p95 = body.length ? body[Math.floor(body.length * 0.95)] : 0;
+  for (let t = first; t < hold - 0.06; t += per) {
+    wraps++;
+    const n = t * sr, step = db(rms(x, n, n + 0.05 * sr)) - db(rms(x, n - 0.05 * sr, n));
+    if (Math.abs(step) > Math.abs(worstStep)) worstStep = step;
+    const body = maxd(n + 0.004 * sr, n + Math.min(per, 0.2) * sr - 0.004 * sr), at = maxd(n - 0.0015 * sr, n + 0.0015 * sr);
+    worstClick = Math.max(worstClick, db(at / (body + 1e-12)));
+  }
+  return { wraps, own_movement_p95_db: +p95.toFixed(2), step_over_own_movement_db: +(Math.abs(worstStep) - p95).toFixed(2), worst_level_step_db: +worstStep.toFixed(2), worst_click_db: +worstClick.toFixed(2), level_at_10s_db: +db(rms(x, 9.5 * sr, 10 * sr)).toFixed(2), level_at_1s_db: +db(rms(x, 0.9 * sr, 1.1 * sr)).toFixed(2) };
+}
+async function renderPlain(midi, vel, hold, total, buffers, R) {
+  const off = new OfflineAudioContext(1, Math.ceil(total * P.ac.sampleRate), P.ac.sampleRate);
+  const v = makeVoice(off, buffers || P.buffers, R || P.D.R, P.D.ENV, P.D.SR); const h = v.on(midi, vel, 0); v.off(h, hold);
+  return (await off.startRendering()).getChannelData(0);
+}
+async function renderTone(midi, vel, hold, total) {
+  const b = await Tone.Offline(() => { const v = makeToneVoice(P.buffers, P.D.R, P.D.ENV, P.D.SR); const h = v.on(midi, vel, 0); v.off(h, hold); }, total, 1, P.ac.sampleRate);
+  return b.getChannelData(0);
+}
+async function loops() {
+  const out = [], sr = P.ac.sampleRate, D = P.D;
+  // the mp3 takes of v1 had the tune baked in by resampling, so their loop points move by the same ratio
+  const Rm = {}; for (const m in D.R) { const r = D.R[m], k = Math.pow(2, -r.tune / 1200); Rm[m] = { root: r.root, tune: 0, loopStart: r.loopStart * k, loopEnd: r.loopEnd * k }; }
+  for (const root of Object.keys(D.files).map(Number)) {
+    const spec = noteSpec(root, 1, D.R, D.ENV, D.SR, sr), specM = noteSpec(root, 1, Rm, D.ENV, D.SR, sr);
+    const a = await renderPlain(root, 1, 10, 10.6), t = await renderTone(root, 1, 10, 10.6), m = await renderPlain(root, 1, 10, 10.6, P.mp3, Rm);
+    let d = 0, e = 0; for (let i = 0; i < Math.min(a.length, t.length); i++) { d += (a[i] - t[i]) ** 2; e += a[i] * a[i]; }
+    out.push({ midi: root, plain: seams(a, sr, spec, 10), tone: seams(t, sr, spec, 10), mp3_plain: seams(m, sr, specM, 10), tone_minus_plain_db: +(10 * Math.log10(d / e + 1e-20)).toFixed(1),
+      tail_after_release_db: +db(rms(a, 10.5 * sr, 10.6 * sr)).toFixed(1) });
+  }
+  return out;
+}
+async function chord() {   // six keys at once, full breath: the peak
+  const sr = P.ac.sampleRate, off = new OfflineAudioContext(1, 2 * sr, sr), v = makeVoice(off, P.buffers, P.D.R, P.D.ENV, P.D.SR);
+  for (const m of [60, 64, 67, 72, 76, 79]) v.on(m, 1, 0);
+  const x = (await off.startRendering()).getChannelData(0); let pk = 0, over = 0; for (const s of x) { pk = Math.max(pk, Math.abs(s)); if (Math.abs(s) >= 1) over++; }
+  const one = await renderPlain(69, 1, 1.5, 2); let p1 = 0; for (const s of one) p1 = Math.max(p1, Math.abs(s));
+  return { six_keys_peak_dbfs: +db(pk).toFixed(2), samples_at_or_over_full_scale: over, one_key_peak_dbfs: +db(p1).toFixed(2) };
+}
+</script>

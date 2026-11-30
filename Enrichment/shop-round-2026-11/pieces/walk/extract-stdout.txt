@@ -1,0 +1,26 @@
+{
+ "map": {
+  "file": "_ops/maps/palace-map-full-2026-11-29.json",
+  "generated": "2026-11-29",
+  "built_at_commit": "c8b7d4d2",
+  "nodes": 335,
+  "edges": 2527
+ },
+ "counts": {
+  "nodes": 86,
+  "links": 107,
+  "by_type": {
+   "connects-to": 50,
+   "couples-with": 3,
+   "deepens": 11,
+   "mirrors": 20,
+   "spawned": 4,
+   "enables": 2,
+   "emerged-from": 6,
+   "contradicts": 2,
+   "contrasts-with": 1,
+   "exemplifies": 8
+  }
+ },
+ "checks": "all hold"
+}

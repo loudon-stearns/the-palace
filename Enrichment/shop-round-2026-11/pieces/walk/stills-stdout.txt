@@ -1,0 +1,8 @@
+hook frame 42 1280 film-hook-1280.png
+hook frame 42 640 film-hook-640.png
+walk frame 666 1280 film-walk-1280.png
+walk frame 666 640 film-walk-640.png
+turned-up frame 1363 1280 film-turned-up-1280.png
+turned-up frame 1363 640 film-turned-up-640.png
+end frame 1644 1280 film-end-1280.png
+end frame 1644 640 film-end-640.png

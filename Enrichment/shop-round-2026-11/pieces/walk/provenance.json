@@ -1,0 +1,342 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "neighbourhood": {
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "The five pages of the walk and every page one typed link from them (86 pages, 107 links) from the Palace Map build of 2026-11-29, each step checked against the map and against the source page's frontmatter; settled by d3-force with room: pages use 83% of the frame against 65% under the Shop graph's forces, the walk's pages at least 283 px apart against 146, link crossings 21 against 305.",
+      "chain": [
+        "hand: extract.mjs reads the Palace Map build and checks the walk against frontmatter",
+        "D3.js"
+      ],
+      "run": "node extract.mjs > extract-stdout.txt && node layout.mjs > layout-stdout.txt",
+      "seed": null,
+      "inputs": {
+        "walk.json": "e0b827234e0b1714",
+        "extract.mjs": "e997b3d5a25f1ae3",
+        "layout.mjs": "af919bb7722935f1"
+      },
+      "outputs": {
+        "graph.json": "c94119268dc398ca",
+        "layout.json": "cc4d17000e3d5643",
+        "layout-measured.json": "e5fb5e81d974bc2d",
+        "stills/layout-A.svg": "25ed5f39829f01bb",
+        "stills/layout-B.svg": "abb0814177c87763",
+        "stills/layout-C.svg": "6b05fe3bad0a7957",
+        "stills/layout-D.svg": "7661ff8ff77d2bef",
+        "stills/layout-E.svg": "adbd5d1071050c40",
+        "stills/layout-F.svg": "980ec72b8543db5a",
+        "stills/layout-G.svg": "cdcad955c4fc9db1",
+        "extract-stdout.txt": "6c1759bf1814c2c6",
+        "layout-stdout.txt": "da5f32042f32cb16"
+      },
+      "made": "2026-11-29T23:23:06.358Z",
+      "seconds": 0.8,
+      "host": "mac",
+      "commit_at_run": "5efed1f2",
+      "by": "walk maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "narration": {
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Five sentences read by Kokoro (af_heart, seed 1129), no page title spoken; each levelled alone to -16 LUFS by one fixed gain and a peak limiter, after ffmpeg's loudnorm ran dynamic on all five when asked for linear.",
+      "chain": [
+        "Kokoro",
+        "ffmpeg"
+      ],
+      "run": "$HOME/.venvs/kokoro/bin/python narrate.py > narrate-stdout.txt 2>&1",
+      "seed": 1129,
+      "inputs": {
+        "narrate.py": "6ef0b0b62421cfbc",
+        "script.py": "854ba68e7e9b2b67"
+      },
+      "outputs": {
+        "narration.json": "154a4951ea2735b9",
+        "voice/s1.wav": "5841200bfaf4f1d5",
+        "voice/s2.wav": "83da2c9ed6ee9e92",
+        "voice/s3.wav": "1cb7243f75925c3d",
+        "voice/s4.wav": "f8bf4b3216441099",
+        "voice/s5.wav": "3921bef758f62dde",
+        "narrate-stdout.txt": "bec534bc31bf6e69",
+        "voice/s1-raw24k.wav": "fcd0d892980fba81",
+        "voice/s2-raw24k.wav": "445cd1db4a83ffcf",
+        "voice/s3-raw24k.wav": "1a46e0f41ce3eadb",
+        "voice/s4-raw24k.wav": "9485f18293596dd6",
+        "voice/s5-raw24k.wav": "a77f05018ed244e5"
+      },
+      "made": "2026-11-29T23:38:53.711Z",
+      "seconds": 10,
+      "host": "mac",
+      "commit_at_run": "ab235f4b",
+      "by": "walk maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "sounds": {
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "One plucked-string sound for each kind of link the walk crosses, shaped after the attention that link type asks for, at the pitches claimed within 4 cents; the footsteps panned left and right; every sound laid on a whole frame.",
+      "chain": [
+        "Sound from Code",
+        "hand: timeline.py lays every sound and change of picture on a frame; stage.py copies the pages' icons and the design system's fonts"
+      ],
+      "run": "python3 sound.py > sound-stdout.txt && python3 timeline.py > timeline-stdout.txt && python3 stage.py > stage-stdout.txt",
+      "seed": 1129,
+      "inputs": {
+        "sound.py": "3be4988d5def9761",
+        "timeline.py": "702ff081781b1647",
+        "stage.py": "7dca1797dda4ff26",
+        "script.py": "854ba68e7e9b2b67",
+        "walk.json": "e0b827234e0b1714",
+        "graph.json": "c94119268dc398ca",
+        "layout.json": "cc4d17000e3d5643",
+        "narration.json": "154a4951ea2735b9",
+        "steps.json": "467e66de2ab01a9b"
+      },
+      "outputs": {
+        "sounds.json": "2e4f88b6acdf0a80",
+        "cues.json": "fada384d56c20b2b",
+        "walk-film.srt": "1afbed5c635126e0",
+        "staged.json": "068b935fe0a7f332",
+        "film/public/audio/note-mirrors.wav": "6097af8190664d05",
+        "film/public/audio/note-connects-to.wav": "0e738a88146fae9f",
+        "film/public/audio/note-couples-with.wav": "85a9f6cd9d7064fe",
+        "film/public/audio/note-deepens.wav": "0adeab69035181d1",
+        "sound-stdout.txt": "57ed3ad513fd6c29",
+        "timeline-stdout.txt": "7be52018df98b273",
+        "stage-stdout.txt": "50f8b83274562eee",
+        "film/public/audio/step-01.wav": "bc2253111abf1910",
+        "film/public/audio/step-02.wav": "198617ce170b124d",
+        "film/public/audio/step-03.wav": "ae80d7cc25474e49",
+        "film/public/audio/step-04.wav": "01af27b8902f60ad",
+        "film/public/audio/step-05.wav": "5544a90c1b09ec81",
+        "film/public/audio/step-06.wav": "6119d18da8e70c83",
+        "film/public/audio/step-07.wav": "4608c5695ca2d743",
+        "film/public/audio/step-08.wav": "f5784eb467d5282e",
+        "film/public/audio/step-09.wav": "b0bc9bba32ab2867",
+        "film/public/audio/step-10.wav": "cf34db9411ebeb50",
+        "film/public/audio/step-11.wav": "fba69ebe09c49c87",
+        "film/public/audio/step-12.wav": "3c950330d6dadbc3",
+        "film/public/audio/step-13.wav": "38199d99678b125d",
+        "film/public/audio/step-14.wav": "ae9f9c58289d3c6a",
+        "film/public/audio/step-15.wav": "d6022969660bbd16",
+        "film/public/audio/step-16.wav": "a3fdc499130f62e0",
+        "film/public/audio/voice-s1.wav": "5841200bfaf4f1d5",
+        "film/public/audio/voice-s2.wav": "83da2c9ed6ee9e92",
+        "film/public/audio/voice-s3.wav": "1cb7243f75925c3d",
+        "film/public/audio/voice-s4.wav": "f8bf4b3216441099",
+        "film/public/audio/voice-s5.wav": "3921bef758f62dde",
+        "film/public/icons/page-1.png": "5b2e1b987fc346b3",
+        "film/public/icons/page-2.png": "18522169c2e84323",
+        "film/public/icons/page-3.png": "6a143a683f02974b",
+        "film/public/icons/page-4.png": "c40da4d38b818994",
+        "film/public/icons/page-5.png": "f043e6e5048fc500",
+        "film/public/cues.json": "fada384d56c20b2b",
+        "film/public/layout.json": "cc4d17000e3d5643",
+        "film/public/fonts/IBMPlexMono-Regular.woff2": "3c5a451f9ec27a35",
+        "film/public/fonts/IBMPlexMono-SemiBold.woff2": "c4d3deb734a27e6d"
+      },
+      "made": "2026-11-29T23:38:55.014Z",
+      "seconds": 1.3,
+      "host": "mac",
+      "commit_at_run": "ab235f4b",
+      "by": "walk maker",
+      "runs": 4,
+      "heard_by": null,
+      "verdict": null
+    },
+    "film": {
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Remotion carries a mix: 33 sounds (5 spoken sentences, 12 notes, 16 footsteps), each in its own Sequence, mono voice with stereo notes and steps, at 1920x1080 and 30 fps. ffmpeg brings the whole to -16 LUFS with one fixed gain and copies the picture.",
+      "chain": [
+        "Remotion",
+        "ffmpeg"
+      ],
+      "run": "cd film && npx remotion render Walk out/walk-remotion.mkv --codec h264 --audio-codec pcm-16 --crf 18 --scale 1.5 --log=error > ../render-stdout.txt 2>&1 && cd .. && python3 join.py > join-stdout.txt",
+      "seed": null,
+      "inputs": {
+        "film/src/Walk.tsx": "dd3249ffeb541fc5",
+        "film/src/Root.tsx": "4fa879f9949bd67c",
+        "film/src/index.ts": "b9900e8f2d9dd050",
+        "film/package.json": "63905d57dd8aa1ed",
+        "film/remotion.config.ts": "fcaac53295929da6",
+        "film/tsconfig.json": "0eae56e3c2d2ba89",
+        "cues.json": "fada384d56c20b2b",
+        "layout.json": "cc4d17000e3d5643",
+        "join.py": "525329eb36aba7a9"
+      },
+      "outputs": {
+        "one-walk-through-the-palace.mp4": "d002968190892960",
+        "join.json": "a58dd0ec258a81f0",
+        "render-stdout.txt": "e3b0c44298fc1c14",
+        "join-stdout.txt": "3f6d01a896f1ad84"
+      },
+      "made": "2026-11-29T23:39:33.522Z",
+      "seconds": 38.5,
+      "host": "mac",
+      "commit_at_run": "ab235f4b",
+      "by": "walk maker",
+      "runs": 3,
+      "heard_by": null,
+      "verdict": null
+    },
+    "check": {
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Measured on the saved film: every source sound is found in the track at its planned place; the track matches a second mix built apart from Remotion; the picture changes on the frame of every sound; Whisper (base) reads the words back.",
+      "chain": [
+        "Whisper",
+        "ffmpeg"
+      ],
+      "run": "python3 check.py > check-stdout.txt 2>&1 && python3 stills.py > stills-stdout.txt 2>&1",
+      "seed": null,
+      "inputs": {
+        "check.py": "945c7188bb088723",
+        "stills.py": "601d78386426b8a2",
+        "one-walk-through-the-palace.mp4": "d002968190892960",
+        "cues.json": "fada384d56c20b2b"
+      },
+      "outputs": {
+        "check-report.json": "e568229071020c0f",
+        "readback/track.json": "cc0f2ed0c3eb04bb",
+        "check-stdout.txt": "e48cb9d25d51d511",
+        "stills/film-hook-1280.png": "73bc6e36f1caff1f",
+        "stills/film-hook-640.png": "f12f299facf19999",
+        "stills/film-walk-1280.png": "0ef2b1c326689f2e",
+        "stills/film-walk-640.png": "d94398b3ec375fb5",
+        "stills/film-turned-up-1280.png": "9005415bd39b5e98",
+        "stills/film-turned-up-640.png": "1c31e8753041bd39",
+        "stills/film-end-1280.png": "69532121af13fe73",
+        "stills/film-end-640.png": "2ab7fd3b1ba2e4ed",
+        "stills-stdout.txt": "26a15cde8c0172ae"
+      },
+      "made": "2026-11-29T23:39:49.717Z",
+      "seconds": 16.2,
+      "host": "mac",
+      "commit_at_run": "ab235f4b",
+      "by": "walk maker",
+      "runs": 3,
+      "heard_by": null,
+      "verdict": null
+    },
+    "steps": {
+      "page": "Walk Ceremony",
+      "sentence": "A songline is a route that is also a song: walking it activates what it holds.",
+      "claim": "Sixteen footsteps, one generated take each (small-sfx, seeds 2001 to 2024, the sixteen that stand cleanest), by the recipe of the Shop's twenty-steps proof. Mood, not measurement: they say walking and nothing about the links.",
+      "chain": [
+        "Stable Audio Open"
+      ],
+      "run": "\"$SHOP_TOOLS/stable-audio-3/.venv/bin/python\" steps.py > steps-stdout.txt 2>&1",
+      "seed": 2001,
+      "inputs": {
+        "steps.py": "3908818cc1f008cf"
+      },
+      "outputs": {
+        "steps.json": "467e66de2ab01a9b",
+        "steps/step-01.wav": "de9eb0fefe585fa4",
+        "steps/step-02.wav": "0dd12182e0b30c4a",
+        "steps/step-03.wav": "69b64f7381cb3e00",
+        "steps/step-04.wav": "275b3b1b37924268",
+        "steps/step-05.wav": "2f7be6252b35d908",
+        "steps/step-06.wav": "f6630b9613ce9e64",
+        "steps/step-07.wav": "8c8c38a83a85f675",
+        "steps/step-08.wav": "0af3890f3eb4210b",
+        "steps/step-09.wav": "19b19db3d1062498",
+        "steps/step-10.wav": "7621fc5ded4a78cd",
+        "steps/step-11.wav": "5043778650b81003",
+        "steps/step-12.wav": "f0521181ae52e511",
+        "steps/step-13.wav": "d19cdaef8477685b",
+        "steps/step-14.wav": "170afdd8ed873841",
+        "steps/step-15.wav": "f4ec20a41fc6aa4d",
+        "steps/step-16.wav": "bcd392fb021b32ff",
+        "steps-stdout.txt": "361214d9b82e3aa4"
+      },
+      "made": "2026-11-29T23:24:43.306Z",
+      "seconds": 26.7,
+      "host": "mac",
+      "commit_at_run": "5efed1f2",
+      "by": "walk maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-29T23:24:06.823Z",
+      "jobs": [
+        "neighbourhood",
+        "narration",
+        "sounds",
+        "film",
+        "check"
+      ],
+      "by": "walk maker",
+      "ledgers": {
+        "D3.js": "one line on Shop/D3.js/D3.js — tuning.md",
+        "Kokoro": "one line on Shop/Kokoro/Kokoro — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md",
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md",
+        "Remotion": "one line on Shop/Remotion/Remotion — tuning.md",
+        "Whisper": "one line on Shop/Whisper/Whisper — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-29T23:24:43.309Z",
+      "jobs": [
+        "steps"
+      ],
+      "by": "walk maker",
+      "ledgers": {
+        "Stable Audio Open": "one line on Shop/Stable Audio Open/Stable Audio Open — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-29T23:27:36.342Z",
+      "jobs": [
+        "sounds",
+        "film",
+        "check"
+      ],
+      "by": "walk maker",
+      "ledgers": {
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md",
+        "Remotion": "one line on Shop/Remotion/Remotion — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md",
+        "Whisper": "one line on Shop/Whisper/Whisper — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-29T23:28:26.789Z",
+      "jobs": [
+        "sounds"
+      ],
+      "by": "walk maker",
+      "ledgers": {
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-29T23:39:49.719Z",
+      "jobs": [
+        "narration",
+        "sounds",
+        "film",
+        "check"
+      ],
+      "by": "walk maker",
+      "ledgers": {
+        "Kokoro": "one line on Shop/Kokoro/Kokoro — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md",
+        "Sound from Code": "one line on Shop/Sound from Code/Sound from Code — tuning.md",
+        "Remotion": "one line on Shop/Remotion/Remotion — tuning.md",
+        "Whisper": "one line on Shop/Whisper/Whisper — tuning.md"
+      }
+    }
+  ]
+}

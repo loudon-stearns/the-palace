@@ -1,0 +1,183 @@
+{
+ "sample_rate": 48000,
+ "notes": {
+  "mirrors": {
+   "file": "audio/note-mirrors.wav",
+   "what": "A4, then A4 again from the other side 0.15 s later",
+   "sec": 1.5,
+   "peak_dbfs": -5.0,
+   "rms_dbfs": -27.9,
+   "onset_ms_in_file": 0.0
+  },
+  "connects-to": {
+   "file": "audio/note-connects-to.wav",
+   "what": "C5, once, in the middle",
+   "sec": 1.4,
+   "peak_dbfs": -5.0,
+   "rms_dbfs": -27.1,
+   "onset_ms_in_file": 0.0
+  },
+  "couples-with": {
+   "file": "audio/note-couples-with.wav",
+   "what": "D5 with F5, then E5 with G5 0.2 s later: two notes moving up together",
+   "sec": 1.6,
+   "peak_dbfs": -5.0,
+   "rms_dbfs": -29.1,
+   "onset_ms_in_file": 0.0
+  },
+  "deepens": {
+   "file": "audio/note-deepens.wav",
+   "what": "A4, then A3 an octave down 0.18 s later, left to ring",
+   "sec": 3.4,
+   "peak_dbfs": -5.0,
+   "rms_dbfs": -27.3,
+   "onset_ms_in_file": 0.0
+  }
+ },
+ "steps": [
+  {
+   "file": "audio/step-01.wav",
+   "from": "steps/step-01.wav",
+   "seed": 2001,
+   "pan": 0.36,
+   "sec": 0.202,
+   "onset_ms_in_file": 4.3,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-02.wav",
+   "from": "steps/step-02.wav",
+   "seed": 2002,
+   "pan": 0.64,
+   "sec": 0.222,
+   "onset_ms_in_file": 6.4,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-03.wav",
+   "from": "steps/step-03.wav",
+   "seed": 2003,
+   "pan": 0.36,
+   "sec": 0.117,
+   "onset_ms_in_file": 7.8,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-04.wav",
+   "from": "steps/step-04.wav",
+   "seed": 2004,
+   "pan": 0.64,
+   "sec": 0.142,
+   "onset_ms_in_file": 6.6,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-05.wav",
+   "from": "steps/step-05.wav",
+   "seed": 2005,
+   "pan": 0.36,
+   "sec": 0.441,
+   "onset_ms_in_file": 5.6,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-06.wav",
+   "from": "steps/step-06.wav",
+   "seed": 2007,
+   "pan": 0.64,
+   "sec": 0.336,
+   "onset_ms_in_file": 5.8,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-07.wav",
+   "from": "steps/step-07.wav",
+   "seed": 2010,
+   "pan": 0.36,
+   "sec": 0.197,
+   "onset_ms_in_file": 6.7,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-08.wav",
+   "from": "steps/step-08.wav",
+   "seed": 2011,
+   "pan": 0.64,
+   "sec": 0.231,
+   "onset_ms_in_file": 6.3,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-09.wav",
+   "from": "steps/step-09.wav",
+   "seed": 2014,
+   "pan": 0.36,
+   "sec": 0.182,
+   "onset_ms_in_file": 3.6,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-10.wav",
+   "from": "steps/step-10.wav",
+   "seed": 2015,
+   "pan": 0.64,
+   "sec": 0.231,
+   "onset_ms_in_file": 2.5,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-11.wav",
+   "from": "steps/step-11.wav",
+   "seed": 2016,
+   "pan": 0.36,
+   "sec": 0.182,
+   "onset_ms_in_file": 5.6,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-12.wav",
+   "from": "steps/step-12.wav",
+   "seed": 2017,
+   "pan": 0.64,
+   "sec": 0.167,
+   "onset_ms_in_file": 4.4,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-13.wav",
+   "from": "steps/step-13.wav",
+   "seed": 2019,
+   "pan": 0.36,
+   "sec": 0.336,
+   "onset_ms_in_file": 3.6,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-14.wav",
+   "from": "steps/step-14.wav",
+   "seed": 2020,
+   "pan": 0.64,
+   "sec": 0.112,
+   "onset_ms_in_file": 5.7,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-15.wav",
+   "from": "steps/step-15.wav",
+   "seed": 2021,
+   "pan": 0.36,
+   "sec": 0.281,
+   "onset_ms_in_file": 3.9,
+   "peak_dbfs": -1.86
+  },
+  {
+   "file": "audio/step-16.wav",
+   "from": "steps/step-16.wav",
+   "seed": 2022,
+   "pan": 0.64,
+   "sec": 0.172,
+   "onset_ms_in_file": 4.1,
+   "peak_dbfs": -1.86
+  }
+ ]
+}

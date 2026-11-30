@@ -1,0 +1,39 @@
+{
+  "route": "cue",
+  "made": "2026-11-17",
+  "video_in": "_manim_media/videos/film/720p30/Film.mp4",
+  "audio_in": "soundtrack-cue.wav",
+  "out": "wavetable-bell-cue.mp4",
+  "bytes": 2410400,
+  "pass1_sec": 0.58,
+  "pass2_and_mux_sec": 0.65,
+  "in_lufs": -16.45,
+  "in_true_peak": -1.46,
+  "gain_db_applied": -0.04,
+  "gain_db_wanted": 0.45,
+  "gain": "one fixed gain, no dynamics",
+  "final_file_lufs": -16.4,
+  "final_file_true_peak_dbfs": -1.5,
+  "final_file_lra": 3.6,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "duration": "33.533011",
+      "bit_rate": "394276",
+      "nb_frames": "1006"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 1,
+      "r_frame_rate": "0/0",
+      "duration": "33.533000",
+      "bit_rate": "171791",
+      "nb_frames": "1573"
+    }
+  ],
+  "status": "ok"
+}
