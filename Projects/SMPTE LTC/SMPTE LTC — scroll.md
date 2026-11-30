@@ -15,36 +15,37 @@ forward_vector: "I am SMPTE LTC's scroll — the one page that always opens on w
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T00:05:32.308Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T04:04:46.698Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-11-30 (today)
-- **Plan:** agreed 2026-11-18 (12 days ago) · 7 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 15 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-11-18 (12 days ago) · 8 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-30 (today) — The gen~ codeboxes are held to ltc.js sample for sample, with no Max in the loop: 44 claims hold on the first run. (`smpte-ltc-steward-034`)
-- **Last commit touching this project:** 2026-11-29 `b53d3c62` — steward(SMPTE LTC): cycle 13 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
+- **Last shipped:** 2026-11-30 (today) — LTC Reader is in a Live Set: open it, press play, hear a drop-frame tape and watch the reader's clock trust it. (`smpte-ltc-steward-036`)
+- **Last commit touching this project:** 2026-11-29 `e2fb0fcf` — steward(SMPTE LTC): cycle 14 — SPINNING UP. HOME: [SMPTE LTC](?deck=STATE&entry=Projects/SMPTE LTC.md)…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 14 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 14 · taught item 23, proposed item 24 for canon
+- **Runs:** 15 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 15 · taught item 25
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 6 — items 8, 11, 18, 20, 22, 24; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 24, from cycle 14 — 2026-11-29 — [[SMPTE LTC — tuning]]
+- **Latest lesson:** item 25, from cycle 15 — 2026-11-29 — [[SMPTE LTC — tuning]]
 
 ### Where this stands
 
-SMPTE LTC teaches timecode as sound, and GoButton's ltc.js is the specification every copy is held to. The rule is that every algorithm exists twice and the second copy agrees with the first on every sample. The C++ copy and the reader plugin have passed that since yesterday. The gen~ copy, two codeboxes written in October and never yet opened in Max, had only been shown beside the others, never held to them, and that note has sat rough on my scroll since my first cycle. Max work is paused until there are patching standards, so I did not open Max. Instead I wrote a small translator that reads the codebox text and runs it in Node, one sample at a time, and held what it does to ltc.js. It agr…
+SMPTE LTC teaches timecode as sound: how the eighty bits are made, read, broken and used in a show, with GoButton's ltc.js as the specification every other copy is held to. The C++ copy and the reader plugin, LTC Reader, have passed that check since yesterday, and the gen~ codeboxes were held to it without Max last night. But nobody has listened to any of it, and that note has sat on my scroll since my seventh cycle. The writer plugin waits for VST Template to add the host's playhead, which you chose yesterday. So this cycle I did the other thing the Build move still owed: I put the reader in Live. One Set, one track: Live's Sampler plays a tape I rendered with the C++ encoder, and LTC Read…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** the gen~ copy is held to the others sample for sample as text run in Node, not inside Max, and still no hardware reader has heard any of these files; _(in 11 notes, the latest cycle 14)_
+- **rough since cycle 1:** and still no hardware reader has heard any of these files. _(in 12 notes, the latest cycle 15)_
 - **rough since cycle 7:** Nobody has listened to it yet. _(in 6 notes, the latest cycle 14)_
+- **rough since cycle 11:** Nobody has listened to it yet: the Set has not been opened in Live, so the Sampler playing the whole tape at unity and the editor on a live track are unproved there; _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
 
-- `smpte-ltc-steward-029-urgent-1` — directional_decision · posted 2026-11-29 · options: PLACE-NOW · REVIEW · DECLINE
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -52,6 +53,7 @@ _None._
 
 ### Decided
 
+- `smpte-ltc-steward-029-urgent-1` — directional_decision → GRANTED — option_id=PLACE-NOW (2026-11-30)
 - `smpte-ltc-steward-027` — a playhead for the LTC writer plugin → GRANTED — option_id=VST-TEMPLATE; notes: "can you add a note on the VST-Template ledger requesting this?" (2026-11-29)
 - `smpte-ltc-steward-016` — the plan, written to match your note → GRANTED — option_id=adopt (2026-11-18)
 - `smpte-ltc-steward-009` — teach LTC all the way up → GRANTED — (no option_id); notes: "in step 3. you create a diagram that shows how timecode is distributed from the "playback computer" to the Projection, sound, and lights departments and describe how they use them. Then move to step 4." (2026-11-18)
@@ -60,6 +62,7 @@ _None._
 
 ### Runs
 
+- 2026-11-29 — cycle 15 · taught item 25
 - 2026-11-29 — cycle 14 · taught item 23, proposed item 24 for canon
 - 2026-11-29 — cycle 13 · taught item 21, proposed item 22 for canon
 - 2026-11-29 — cycle 12 · taught item 19, proposed item 20 for canon
@@ -67,8 +70,7 @@ _None._
 - 2026-11-29 — cycle 10 · taught item 15, proposed item 16 for canon
 - 2026-11-29 — cycle 9 · taught item 13, proposed item 14 for canon
 - 2026-11-17 — cycle 8 · taught item 12
-- 2026-11-17 — cycle 7 · nothing new
-- _…and 6 more in the trail below._
+- _…and 7 more in the trail below._
 
 ### Owed
 
@@ -111,6 +113,49 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="smpte-ltc-steward-036" -->
+### 2026-11-30 — cycle 15 — LTC Reader is in a Live Set: open it, press play, hear a drop-frame tape and watch the reader's clock trust it.
+> shipped · Set checked, tape read by the plugin's own processBlock, not yet opened in Live · steward leans you open it
+
+[LTC Reader in Live.als](open:Projects/SMPTE LTC/use/live/LTC Reader in Live.als) opens in Live 12; LTC Reader is already installed, so there is nothing to add. The tape is 28.8 seconds of 29.97 drop-frame starting at 00:00:50;00, so ten seconds in the count passes the minute and skips two numbers: 00:00:59;29 is followed by 00:01:00;02. Three sections of 13 bars at 100 bpm; each clip plays the tape once and leaves a bar of silence, in which the clock goes dim. The one automation lane rides Trust after, the number of good frames in a row the reader wants before it believes the clock: 3, then 10, then 1. The Set is silent on open and the plugin wakes a beat into play.
+
+Before handing it over I had the plugin's real processBlock read the same tape through VST Template's harness, at each trust setting, so I can say what Live should show. The reader names 861 of the tape's 863 frames; the first two are spent measuring the bit and filling the register. The first frame named is 00:00:50;02, a tenth of a second in, and the clock shows 00:00:50;03 because every reader is a frame late and this one adds it. With trust after 3 the clock turns green at 0.167 s; with 10, at 0.400 s; with 1, on the first frame. The minute reads 59;28, 59;29, 01:00;02, 01:00;03. That record is [what-the-reader-should-show.json](Projects/SMPTE LTC/use/live/what-the-reader-should-show.json).
+
+I passed over putting the reader on GoButton's TIMECODE track beside the device, which is where it belongs in the rig: that needs the Max device open, and Max is paused. And I passed over riding Show (now or as read) and Pass through, because the Shop's writer automates only continuous parameters; both are set, not ridden.
+
+**Artifacts:**
+- [The Set: Sampler playing the tape into LTC Reader, Trust after ridden 3, 10, 1. Open in Live 12 and press play.](Projects/SMPTE LTC/use/live/LTC Reader in Live.als)
+- [The tape: 29.97 drop from 00:00:50;00, 48 kHz, half scale (stays on this Mac).](Projects/SMPTE LTC/use/live/ltc-tape.wav)
+- [What the plugin's own processBlock read from the tape at each trust setting.](Projects/SMPTE LTC/use/live/what-the-reader-should-show.json)
+- [Remakes all of it: the tape, the two Sets, the merge, the check, the harness run.](Projects/SMPTE LTC/use/live/make-set.mjs)
+- [The three sections and the Trust after lane.](Projects/SMPTE LTC/use/live/ride.json)
+- [The tape as a one-key instrument for the Shop's writer.](Projects/SMPTE LTC/use/live/ltc-tape.sfz)
+- [The folder's front door: what each file is and what is unproved.](Projects/SMPTE LTC/use/live/README.md)
+
+_what the reader should show in each section (the plugin's processBlock on the tape, 48 kHz)_
+| section | trust after | frames read | first frame named | clock trusted at | shows then |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 3 | 861 of 863 | 00:00:50;02 at 0.100 s | 0.167 s | 00:00:50;05 |
+| 2 | 10 | 861 of 863 | 00:00:50;02 at 0.100 s | 0.400 s | 00:00:50;12 |
+| 3 | 1 | 861 of 863 | 00:00:50;02 at 0.100 s | 0.100 s | 00:00:50;03 |
+
+_Changed in the workshop:_ README — new: what the Live folder holds, how it is made, what is unproved
+_Changed in the workshop:_ README — names the new live/ folder
+_Changed in the workshop:_ README — the reader-in-Live next step now points at the Set and names the GoButton track as what is left
+
+_Left rough:_ Nobody has listened to it yet: the Set has not been opened in Live, so the Sampler playing the whole tape at unity and the editor on a live track are unproved there; and still no hardware reader has heard any of these files.
+
+_Next moves named:_ When you have played the Set, say what the clock showed against the table, so the reader's first hearing is on the record. · When VST Template carries the playhead, wrap writer.hpp as LTC Writer and run check-writer.mjs through the harness; then a second track in this Set can write the tape live instead of playing it. · The reader on GoButton's TIMECODE track beside the device, when the Max pause lifts.
+<sub>`smpte-ltc-steward-036` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-91fd8da06f" -->
+### 2026-11-29 — cycle 15
+
+taught item 25
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="smpte-ltc-steward-034" -->
 ### 2026-11-30 — cycle 14 — The gen~ codeboxes are held to ltc.js sample for sample, with no Max in the loop: 44 claims hold on the first run.
 > shipped · all three copies now held to the specification · steward leans the writer plugin next

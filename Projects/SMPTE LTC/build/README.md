@@ -91,7 +91,7 @@ Next here:
 - When VST Template's machinery carries the playhead, `writer/` from `new-plugin.py --into` wraps
   `writer.hpp` as LTC Writer, with offset, rate, deadband and trim as parameters, and `check-writer.mjs`
   runs again through the harness instead of `writer-cli`.
-- The reader in Live: on the TIMECODE track beside GoButton, reading what GoButton sends.
+- The reader in Live: `../use/live/LTC Reader in Live.als` (2026-11-30) puts it after a Sampler playing a rendered tape; next, on the TIMECODE track beside GoButton, reading what GoButton sends.
 - gen~ stays paused (Loudon, 2026-10-16); the codebox is held to ltc.js below without Max, and the Build
   stop can take that record when the patching standards exist.
 

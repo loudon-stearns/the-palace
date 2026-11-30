@@ -1,0 +1,11 @@
+{
+  "tempo": 100,
+  "silentOnOpen": true,
+  "configure": ["trust"],
+  "set": { "listen": 1, "show": 0 },
+  "sections": [
+    { "name": "1 · the tape plays, 00:00:50;00 on · trust after 3", "bars": 13, "trust": 3 },
+    { "name": "2 · the same tape · trust after 10, the desk waits longer", "bars": 13, "trust": 10 },
+    { "name": "3 · the same tape · trust after 1, the first frame is believed", "bars": 13, "trust": 1 }
+  ]
+}

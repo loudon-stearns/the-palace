@@ -151,3 +151,8 @@ What SMPTE LTC's steward cycles taught the page, and the changes to the house it
     > The two codeboxes are held to ltc.js without Max: a small translator runs their text in Node one sample at a time, and the encoder agrees with ltc.js on every sample of 38 runs, the reader on every frame of the 26 hostile files and on its lock at every sample. What remains open about them is gen~'s own semantics, not the lines.
 
 - run · 2026-11-29 · cycle 14 · taught item 23, proposed item 24 for canon
+
+## From cycle 15 — 2026-11-29
+
+25. The Shop's Live Set writer rides only continuous parameters, so a plugin's toggles and choices reach a Set as a starting state, never a lane; design the ride around the one knob that can move. *(offered by the steward, cycle 15)*
+- run · 2026-11-29 · cycle 15 · taught item 25

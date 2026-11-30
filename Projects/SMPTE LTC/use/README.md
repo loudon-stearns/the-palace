@@ -38,3 +38,4 @@ and 5 frames; the same second of freewheel fires the hit at 01:00:03:10 after th
 between songs costs each desk its trust again (3, 10, 4 frames).
 
 Not checked: any real desk. The desk settings are not any brand's numbers. No hardware has chased this.
+- `live/` — LTC Reader in Live: one Set with Live's Sampler playing a 29.97 drop tape into the reader plugin, Trust after ridden 3, 10, 1, and the harness's record of what the reader should show. Its own README says how it is made.

@@ -1,0 +1,5 @@
+// ltc-tape.sfz — the LTC tape as a one-key instrument for Live's Sampler.
+// Written by make-set.mjs. Key C3 plays the tape once at its own speed; velocity changes nothing.
+<control> default_path=
+<global> amp_veltrack=0 ampeg_attack=0 ampeg_release=0.01
+<region> sample=ltc-tape.wav key=60 pitch_keycenter=60 loop_mode=one_shot
