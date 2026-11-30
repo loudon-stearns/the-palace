@@ -49,6 +49,30 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-fill-the-frame-and-hands" -->
+### 2026-11-29 — The figure fills the frame, and a hand has fingers
+
+Two more tweaks, both about handing the generator a stronger plate. The figure used to take about half the frame's height, whatever the pose. And one brush inked the whole body, up to 7 pixels wide, wider than a finger, so a raised hand came out as a black knot.
+
+Now the camera is fitted to the figure's own outline as the camera sees it, and the hands and toes get their own, finer line. Measured on three poses: the figure took 44 to 55% of the frame's height before and takes 80 to 82% now, so two to three times the pixels are figure. The hand is the second sheet: a knot before, five fingers after.
+
+One thing met on the way: Blender 5 keeps the mark that says "ink this face finely" somewhere new, so the first try failed outright; the script now handles both.
+
+**The question:** is the figure the right size in the frame, or too tight? And do the hands and feet now read, or is the fine line too thin against the body's?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [three poses, whole frame, as they were against now](Shop/Figure Rig/proofs/2026-11-29-real-poses/frame-old-against-new.png)
+- [the raised hand, close, as it was against now](Shop/Figure Rig/proofs/2026-11-29-real-poses/hand-old-against-new.png)
+- [the squat, ink, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_frame_squat_new/ink_plate.png)
+- [the seated figure, ink, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_frame_seated_new/ink_plate.png)
+- [how much of the frame the figure takes](Shop/Figure Rig/proofs/2026-11-29-real-poses/frame-measured.json)
+- [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/run-frame.sh)
+
+<sub>Figure Rig test proof, 2026-11-29 · `--fill 0.82` and the fine line are now the default in the script my Run line names; `--fill 0` and `--one-brush` give the old plate · no redraw has been made from the new plates yet · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-planted-feet-and-seat" -->
 ### 2026-11-29 — Planted feet, and a seat
 

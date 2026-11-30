@@ -112,6 +112,9 @@ def parse_args():
     p.add_argument("--pose-from-bvh", default=None, help="a CMU (cgspeed) BVH; with --frame")
     p.add_argument("--frame", type=int, default=0, help="frame of the BVH; 0 is its T-pose")
     p.add_argument("--yaw", type=float, default=0.0, help="turn the figure, degrees, after its heading is cancelled")
+    p.add_argument("--fill", type=float, default=0.82,
+                   help="share of the frame the figure fills on its tighter side (0 = the old framing, about half)")
+    p.add_argument("--one-brush", action="store_true", help="old ink: one line weight for the whole body, hands and toes included")
     p.add_argument("--no-plant", action="store_true", help="old ground rule: lowest point to the floor, feet not planted")
     p.add_argument("--seat", action="store_true", help="put a plain box under the pelvis, for a pose recorded sitting")
     # parametric body (macro detail) — male/female/young/old come from here
@@ -311,6 +314,32 @@ def frame_camera(cam, body, margin=1.12):
     cam.location = center + d * (extent * 1.9 * margin)
     cam.rotation_euler = (center - cam.location).to_track_quat('-Z', 'Y').to_euler()
 
+def fit_camera(cam, body, fill=0.82, passes=4):
+    """2026-11-29: frame by what the camera sees. frame_camera() above sizes the shot from the body's
+    box in world axes, which left a figure about half the frame's height. This keeps its viewing
+    direction, then moves the camera along it and re-aims until the figure's own outline, projected,
+    fills `fill` of the frame on its tighter side and sits centred."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = RES
+    for _ in range(passes):
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get(); ob = body.evaluated_get(dg)
+        pts = [ob.matrix_world @ v.co for v in ob.data.vertices]
+        ndc = [world_to_camera_view(sc, cam, p) for p in pts]
+        x0, x1 = min(n.x for n in ndc), max(n.x for n in ndc); y0, y1 = min(n.y for n in ndc), max(n.y for n in ndc)
+        frac = max(x1 - x0, y1 - y0)
+        fwd = cam.matrix_world.to_quaternion() @ mathutils.Vector((0, 0, -1))
+        centre = sum(pts, mathutils.Vector()) / len(pts)
+        dist = (centre - cam.location).dot(fwd)
+        # shift so the outline's centre is the frame's centre: move the camera sideways and up by the offset at that depth
+        right = cam.matrix_world.to_quaternion() @ mathutils.Vector((1, 0, 0))
+        up = cam.matrix_world.to_quaternion() @ mathutils.Vector((0, 1, 0))
+        half_w = dist * (cam.data.sensor_width / 2) / cam.data.lens * (RES[0] / max(RES)); half_h = half_w * RES[1] / RES[0]
+        cam.location += right * (((x0 + x1) / 2 - 0.5) * 2 * half_w) + up * (((y0 + y1) / 2 - 0.5) * 2 * half_h)
+        cam.location += fwd * (dist * (1 - frac / fill))
+    bpy.context.view_layer.update()
+
 def add_ground(mat):
     bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, -0.01))
     g = bpy.context.active_object
@@ -343,6 +372,42 @@ def configure_freestyle():
         t.new(name='c', type='CALLIGRAPHY'); cm = t[-1]
         cm.orientation = math.radians(38); cm.thickness_min = 0.8; cm.thickness_max = 7.0
     except Exception: pass
+
+FINE_PREFIXES = ("finger", "metacarpal", "wrist", "toe")
+
+def fine_line_on_extremities(body):
+    """2026-11-29: hands and toes get their own, thinner ink line. One brush for the whole body
+    (up to 7 px) is wider than a finger, so a hand inked as a black knot. Faces weighted to the
+    finger, metacarpal, wrist and toe bones are given a Freestyle face mark; the main line set
+    leaves marked faces out, and a second, fine one draws only them."""
+    idx = {g.index for g in body.vertex_groups if g.name.startswith(FINE_PREFIXES)}
+    me = body.data
+    fine = {v.index for v in me.vertices if sum(g.weight for g in v.groups if g.group in idx) >= 0.5}
+    # Blender 5 keeps the mark as a face attribute, `freestyle_face`; before 5.0 it was
+    # MeshPolygon.use_freestyle_mark (checked on 5.1.2, 2026-11-29).
+    marks = [all(v in fine for v in poly.vertices) for poly in me.polygons]
+    n = sum(marks)
+    if hasattr(me.polygons[0], "use_freestyle_mark"):
+        for poly, m in zip(me.polygons, marks): poly.use_freestyle_mark = m
+    else:
+        at = me.attributes.get("freestyle_face") or me.attributes.new("freestyle_face", 'BOOLEAN', 'FACE')
+        at.data.foreach_set("value", marks)
+    fs = bpy.context.scene.view_layers[0].freestyle_settings
+    main = fs.linesets[0]
+    main.select_by_face_marks = True; main.face_mark_negation = 'EXCLUSIVE'; main.face_mark_condition = 'ONE'
+    ls = fs.linesets.new('LS_fine'); ls.linestyle = bpy.data.linestyles.new('InkFine')
+    for at, v in (('select_silhouette', True), ('select_border', True), ('select_crease', False), ('select_external_contour', True)):
+        try: setattr(ls, at, v)
+        except Exception: pass
+    ls.select_by_face_marks = True; ls.face_mark_negation = 'INCLUSIVE'; ls.face_mark_condition = 'BOTH'
+    st = ls.linestyle; st.color = (0, 0, 0); st.thickness = 1.6; st.use_chaining = True
+    try: st.chaining = 'PLAIN'
+    except Exception: pass
+    g = st.geometry_modifiers
+    try: g.new(name='samp', type='SAMPLING'); g[-1].sampling = 2.0
+    except Exception: pass
+    print(f"  fine line: {n} faces marked on hands and toes")
+    return n
 
 def render_to(path, freestyle, worldval, raw=False):
     sc = bpy.context.scene; sc.render.engine = eevee()
@@ -443,7 +508,9 @@ def main():
     add_lights()
     cam = add_camera()
     frame_camera(cam, body)        # height-adaptive: frame children + adults alike
+    if a.fill > 0: fit_camera(cam, body, a.fill)
     configure_freestyle()
+    if not a.one_brush: fine_line_on_extremities(body)
 
     render_to(os.path.join(out, "ink_plate.png"), True, 1.0)
 

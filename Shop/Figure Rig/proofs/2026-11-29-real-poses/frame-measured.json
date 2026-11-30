@@ -1,0 +1,36 @@
+{
+ "date": "2026-11-29",
+ "what": "how much of the frame the figure takes, from depth_figure_only.png",
+ "renders": {
+  "reach_up_old": {
+   "figure_height_share": 0.518,
+   "figure_width_share": 0.197,
+   "figure_pixels": 33115
+  },
+  "reach_up_new": {
+   "figure_height_share": 0.82,
+   "figure_width_share": 0.312,
+   "figure_pixels": 80946
+  },
+  "squat_old": {
+   "figure_height_share": 0.44,
+   "figure_width_share": 0.462,
+   "figure_pixels": 79619
+  },
+  "squat_new": {
+   "figure_height_share": 0.798,
+   "figure_width_share": 0.821,
+   "figure_pixels": 229304
+  },
+  "seated_old": {
+   "figure_height_share": 0.553,
+   "figure_width_share": 0.496,
+   "figure_pixels": 88577
+  },
+  "seated_new": {
+   "figure_height_share": 0.82,
+   "figure_width_share": 0.739,
+   "figure_pixels": 192913
+  }
+ }
+}
