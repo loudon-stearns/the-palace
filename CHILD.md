@@ -71,6 +71,7 @@ A child knows the names of the rites. When Loudon uses one as an instruction, re
 | "harvest" | [[Harvest Ceremony]] |
 | "weave" | [[Weave Ceremony]] |
 | "walk" | [[Walk Ceremony]] |
+| "daily pages", "list the mornings", "daily pages navigator" | Run `python3 _ops/daily-page/deal.py --mornings` and relay it whole — it lists every open morning and deals nothing. The singular, "daily page", is the next row and starts a morning; if you cannot tell which he said, ask. |
 | "daily page", "today's page" | [[The Daily Page]] — also what the morning's scheduled task begins |
 | "enrich [page]", "proposal round" | [[Enrichment]] |
 | "sentry sweep", "security sweep", "sentry, check [X]" | [[Sentry]] — also before anything widens the public surface |
