@@ -202,3 +202,59 @@ A pickup has two beats: **claim** it when you catch it, **close** it when the mo
 **Work the reviews point at, none done:** Figure Rig writes depth over a fixed 2.0 to 5.5 m (read from the code, not proven by a render); the Shop graph settles too scrunched; Matplotlib's dial arrows thinner; a Rich-face Kit piece taking MIDI in its frame; Kokoro's RNBO override itself rendered; p5.js under a real finger; AuK's Run script setting `HF_HUB_DISABLE_IMPLICIT_TOKEN=1`; a general Mac runner for LightOnOCR-3; the real "less fake" test for Sound from Code. Each Specialist's sheet inside the review page lists its own.
 
 **A trap met at landing.** A ledger line edited on a branch while main appended to the same ledger came through the union merge in two forms, owed and reviewed (Ableton Session Writer, fixed in b7cca2fe). Settling lines in place and append-only ledgers pull against each other; after any review landing, search each ledger for a line in two forms.
+
+## Open work, the whole list, 2026-11-29 evening
+
+Loudon: "Before moving on make a list of open work based on where we are at at the moment, I don't want to loose anything." This list is meant to be complete. It gathers the lists above; where it and an older section disagree, this is newer. Strike a line here when it lands, with the commit.
+
+**A. In flight today**
+1. **Poses from real human movement.** Loudon, 2026-11-29: "I think we have a situation where the shoulders and the arm are in very strange orientation, not natural and maybe not possible. lets work from real human poses". Of five typed-in arms: "4th is best, but they are all awkward". A subagent is researching which motion library fits MPFB2's `cmu_mb` and `mixamo_unity` rigs and what its licence allows. Nothing may be fetched until he has seen what would be downloaded.
+2. **Figure Rig, three scroll questions unanswered on the scroll** (`test-2026-11-29-depth-fit`, `-reach-arm`, `-redraw-on-fitted-depth`). In chat he said of the depth "great! big difference." and of the arms the line above; the redraw sheet has no verdict.
+3. **Figure Rig, found and not touched:** the raised hand inks as a black knot; `frame_camera` leaves the figure a third of the frame's height; BLUELINE's copy of `pose_rig_mpfb_v3.py` still makes the fixed-range plate (three project scripts lean on it; a project's call); a redraw on a pose where limbs cross; why the local redraw now takes 2.5 min, not 25; the card's Speed line says 25.
+
+**B. Waiting on a word from Loudon**
+4. The six questions (section above): CAD Drafter, Mermaid, Depth Anything, Web Audio Worklet, AuK, Sound from Code.
+5. The hum-lowered Oliveros room onto Pauline Oliveros's rich face (an Enrichment proposal; his step).
+6. D3 pieces: load modules by import map, or the whole library?
+7. Version and model moves, each "tried once, not adopted" on its card: p5.js to 2.x, Three.js to r187, Tone.js to 15.5.72, Matplotlib to 3.11.2; SAM 2.1 large into SAM's Run line; Depth Anything 3 in place of V2-Small; the model that spells as a second Lettering route; Typst beside LaTeX in Manim.
+8. Three frontmatter lines: FLUX's `tool` and forward vector, ComfyUI's and Blender's forward vectors.
+9. His read of the marks behind the Maker's tree (the Maker's one owed line).
+10. The rule for settling "owed a review" lines, now on the Maker's page but not in SCHEMA — Reference §6; and that it pulls against append-only ledgers (the two-forms trap).
+11. Whether the bench may make a scroll on a page a piece is for (`present --page-scrolls`).
+12. The later steps of bringing review, stewardship and TRICKSTER together, from the 2026-11-26 assessment: stewards reading scroll answers, scroll questions shown in TRICKSTER, a "only what waits on me" switch. He said yes only to the first step, closing answers, which is done.
+
+**C. Work he has said yes to, not done**
+13. Observable Plot's shelf to 0.6.19 ("move to it", 2026-11-29).
+14. Sound from Code: make the real "less fake" test (a hand cue convolved with a recorded room against the plain cue), and take the stray question off the section that shows nothing for it.
+
+**D. Work the reviews point at, mine to do unless he says otherwise**
+15. FLUX's page body still says "free" and "~3 s" for a route that now answers 402 (the body I can fix; the frontmatter is item 8).
+16. The Shop graph (D3) settles too scrunched; give the forces more spread.
+17. Matplotlib's dial arrows thinner (`kuramoto_figure.py:89`, `lw=1.2`); the pale-dots question asked again.
+18. Rich-face Kit: a piece that takes MIDI in its frame; whether a scroll's frame allows MIDI is untried.
+19. Kokoro: render the `[RNBO](/ɹˈAnbˌO/)` override itself; his "perfect." was on the plain word "rainbow". And the 2026-05-10 recipe's claim that Kuramoto is fluent with no override, against his "Kurimoto".
+20. p5.js under a real finger on a phone or tablet.
+21. AuK's Run script: set `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` so it stops spending his free GPU quota.
+22. LightOnOCR-3: a general Mac runner; the Run line leads with a probe script whose venv is gone.
+23. Whisper: listen to the wav, not only the m4a, on the rare-word take; bring Capabilities and Strengths up to date on turbo.
+24. Stable Audio Open: the medium model heard again level-matched; his "wall of noise" was on takes 7 to 17 dB quieter.
+25. LaMa: the soft shape inside the fill asked again; what Moebius is for, said plainly or dropped.
+26. Tone.js: a delay with its own character (a filter in the line), his ask of 2026-11-26.
+27. Each Specialist's own follow-ups, inside `The Shop/reviews/card-reviews-2026-11-29.html`, opened per Specialist.
+
+**E. Faults in the tools, known and not fixed**
+28. The app serves mp4 with no video type (one line in `http.js`).
+29. Rich-face Kit's checker cannot check a piece that declares a file, and `web-smoke` parses an import map as JavaScript.
+30. `shop.mjs` logs nothing for a chain's `hand:` step, and refuses a project's own instrument in a chain.
+31. App comments still call `obsidian://` canonical.
+32. The Depth Anything proof uses a photo from JUCE's examples whose licence is unchecked.
+33. The scroll's "Now" zone says "Owed in the ledger: nothing" on pages that owed a line (seen on RNBO codebox~ smith and VCV Patch Generator).
+34. Remotion's installed version drifted from its pin; Run lines on several cards name venvs that may be gone.
+
+**F. Housekeeping**
+35. Five steward queue items dropped from the lane on 2026-11-17 and never re-queued: Rational Hearing, Splice Instrument Forge, Shepard Tone Synthesizer, Shimmer Cloud, Haptic Handwheel.
+36. Four WEAVE flags posted with the Obsidian deposit, for the next weave.
+37. Main is about 200 commits ahead of origin; pushing is Loudon's.
+38. Merged app worktrees under `.claude/worktrees/` stay for Loudon to remove.
+39. This baton is still claimed and long. When the goal's first loop is judged done, close it with `close-handoff.mjs --partial --remainder`, carrying this list.
+40. The standing goal itself, not a task: "the constant use and development of the shop". Every item above is in service of it; the next maker should make through the Shop and leave both on the scroll.
