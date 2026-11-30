@@ -222,6 +222,30 @@
       "home": "SMPTE LTC",
       "dir": "_ops/agents/permanent/smpte-ltc",
       "registered_at": "2026-11-04T13:54:07.946Z"
+    },
+    {
+      "agent_id": "Swarm Weave",
+      "home": "Swarm Weave",
+      "dir": "_ops/agents/permanent/swarm-weave",
+      "registered_at": "2026-11-29T22:22:34.724Z"
+    },
+    {
+      "agent_id": "Project Stewardship System",
+      "home": "Project Stewardship System",
+      "dir": "_ops/agents/permanent/project-stewardship-system",
+      "registered_at": "2026-11-29T22:22:38.349Z"
+    },
+    {
+      "agent_id": "Mycelial Reverb",
+      "home": "Mycelial Reverb",
+      "dir": "_ops/agents/permanent/mycelial-reverb",
+      "registered_at": "2026-11-29T22:22:42.319Z"
+    },
+    {
+      "agent_id": "Reverb Design",
+      "home": "Reverb Design",
+      "dir": "_ops/agents/permanent/reverb-design",
+      "registered_at": "2026-11-29T22:22:46.913Z"
     }
   ]
 }
