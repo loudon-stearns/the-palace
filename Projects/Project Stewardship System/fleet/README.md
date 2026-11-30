@@ -18,6 +18,7 @@ The workshop for the scroll's Plan move G: the script that reads every steward's
 - `dashboard.template.html` — the page, in the house dress (Graphite, Drafting in light mode), with the review layer inlined at build.
 - `reading.json` — the written reading: the headline and the suggestions, in the page's own words. Rewritten by hand each reading.
 - `fleet.json`, `Stewardship Health.html` — generated. Open the HTML in a browser; steward names open their scrolls in Obsidian.
+- `vst-path.mjs` — the VST path reading (Plan move H): for each of the nine stewards moved to the VST Template, whether its plugin is built, checked, installed (and whether the install is older than the build), any Live Set it wrote, its open asks, and Loudon's verdict from playing it. Writes `vst-path.json` and `VST Path — play sheet.html`. Whether he played one is the one thing it can't read from disk: add his verdict's board id to `HEARD` when it lands.
 
 Regenerate from the palace root: `node "Projects/Project Stewardship System/fleet/fleet-reading.mjs"`.
 

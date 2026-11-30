@@ -36,3 +36,8 @@ What running the stewards has taught the machinery that builds them. A run is on
 ## 2026-11-07
 
 - run · 2026-11-07 · shared.md's output discipline says it is for a headless cycle and sends a live steward to the live closing; Loudon answered item 2 ("Yes, both") · paid item 2
+
+## From cycle 1 — 2026-11-29
+
+4. Nothing in the fleet records whether Loudon has played a plugin in a form a script can read; it lives in the wording of his grants, so the VST path reading keeps those verdicts by hand, by board id. *(offered by the steward, cycle 1)*
+- run · 2026-11-29 · cycle 1 · taught item 4

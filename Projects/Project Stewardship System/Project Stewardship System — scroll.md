@@ -15,25 +15,46 @@ forward_vector: "I am Project Stewardship System's scroll — the one page that 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-10-21T09:55:47-04:00 from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-11-30T01:52:14.934Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** none — this project has no permanent steward yet
-- **Plan:** agreed 2026-10-21 (today) · 0 made things since
-- **Waiting on you:** nothing
-- **Last shipped:** nothing on the board yet — but the bundle holds 2 media files (see the making trail)
-- **Last commit touching this project:** 2026-10-21 `e04324ed` — edit(Project Stewardship System): the cold read's corrections: the trail line leave.js writes, no revival promised to a finished page, the review named as the Deposit's one exception
+- **Status:** active · **Stage:** growing · **Steward:** cycle 1 · last ran 2026-11-30 (today)
+- **Plan:** agreed 2026-10-21 (39 days ago) · 2 made things since
+- **Waiting on you:** 1 open ask
+- **Ready to advance:** no unread answers
+- **Last shipped:** 2026-11-30 (today) — Eight plugins are ready for your hands. Shall I put all eight in one Live Set you open with one click? (`pss-steward-003`)
+- **Last commit touching this project:** 2026-11-11 `33ef88b8` — enrich(light round 2026-11): thirty more light pieces on thirty pages, challenged before commit: 7 kept, 22 remade, 1 kept with its retire verdict; six sounds in m4a, unheard; every section a proposal; on Loudon's "Commit all three" of 2026-11-11 — sketch · proposal
+- **Signal:** steady
+- **Drift:** no consolidation marker on the entry — nothing to measure against.
+- **Runs:** 3 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-11-29 — cycle 1 · taught item 4
+- **Owed in the ledger:** nothing
+- **Latest lesson:** item 4, from cycle 1 — 2026-11-29 — [[Project Stewardship System — tuning]]
 
 ### Where this stands
 
-**lifecycle:** claim **handoff id:** project-stewardship-system-ledger-review-handoff-2026-10-18 **handoff path:** Projects/Project Stewardship System/Project Stewardship System — baton — ledger-review.md **receiving surface:** Claude Desktop (Mac), own app worktree **move:** Design the ledger review with Loudon, then build it on the seam in ledger.js: how he goes through stewards' proposals and decides what lands in canon. **note:** Wave 2 fan-out 2026-10-21, Loudon's yes: Opus session pss-design holds both PSS batons (leaving stewardship, ledger review), design with Loudon first; supervisor: Fable session 741ef8 (Palace handoffs triage and delegation) lands on Loudon's yes and closes the…
+This page is your partner in making the palace's projects. Its stewards build between your sessions, and it reads the whole fleet and says what it sees. On 21 October you moved nine stewards whose work was waiting on Max onto the VST Template, so each would become a plugin you can play in Live. That move is done when you've played all nine. This cycle, the page's first with a steward of its own, read where each one stands. Eight plugins are built, installed and pass every check against their sketches. One, Shepard Tone, has been played: on 17 November you said it climbs forever and both breaks read. Torus Singer is built but not installed, as your order to make the web instruments first ask…
 
 ### Open asks
 
-_None — nothing is waiting on you._
+- `pss-steward-003` — directional_decision · posted 2026-11-30 · options: ONE-SET · PER-STEWARD · NO-SET
+
+### Answered, not yet consumed
+
+_None._
 
 ### Decided
 
 _Nothing decided on the board yet._
+
+### Runs
+
+- 2026-11-29 — cycle 1 · taught item 4
+- 2026-11-07 — shared.md's output discipline says it is for a headless cycle and sends a live steward to the live closing; Loudon answered item 2 ("Yes, both") · paid item 2
+- 2026-10-25 — the urgent ask offers PLACE-NOW for the rite's step, and an old LAND-NOW answer reads as PLACE-NOW (`cycle-commit.js`, `ledger-review.js`); `settle-proposal.mjs` pays only with a commit in the settled checkout's history · taught item 3
+
+### Owed
+
+_Nothing owed._
 
 <!-- scroll:now:end -->
 
@@ -68,6 +89,72 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="pss-steward-003" -->
+### 2026-11-30 — cycle 1 — Eight plugins are ready for your hands. Shall I put all eight in one Live Set you open with one click?
+> still working · 8 of 9 installed, 1 played · steward leans ONE-SET
+
+Quick catch-up: on 21 October you moved nine instruments onto the VST Template so each becomes a plugin you can play in Live, and this page reads how that's going. The play sheet I just made shows eight of them installed and passing every check, and you've played one, Shepard Tone. Only two stewards have written a Live Set you can open in one click. I'd like to write one Set in my own folder with all eight installed plugins, one track each with a short clip, so a single click opens every one. The other path is to ask each steward for a Set in its own folder. That's slower, and each Set would be closer to its instrument. Or you may prefer to drop them in from Live's browser yourself. I keep working whichever you pick, and if you don't answer, I'll build the one Set.
+
+**Artifacts:**
+- [The play sheet this question comes from.](Projects/Project Stewardship System/fleet/VST Path — play sheet.html)
+<sub>`pss-steward-003` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="pss-steward-002" -->
+### 2026-11-30 — cycle 1 — A play sheet for the nine VST-path instruments: eight are installed and pass every check, and you've played one of them in Live.
+> shipped · 1 of 9 played, 8 of 9 ready · steward leans one Set holding all eight
+
+I wrote a reading script, fleet/vst-path.mjs, and the play sheet it builds. For each of the nine, the script reads the plugin's identity, its last full check against the sketch, the copies in your plug-in folders and whether they're older than the newest build. It also reads any Live Set the steward wrote, the asks waiting on you, and the rough notes each scroll keeps repeating about listening. The sheet orders them nearest-to-your-hands first. Two have a Set to open in one click: Shepard Tone and Blood Compressor. Six are a drag from Live's browser. It found two things worth a minute. Crystal Synthesizer's installed copy dates from 28 October, older than its 14 November build, so you'd be playing the older one; run ./plugin.sh install in its plugin folder. And six asks from these stewards are waiting, shown on each card. The script can't tell from disk whether you've played a plugin. That lives only in the wording of your answers on the board, so the script keeps your verdicts in a short list by board id. I passed over refreshing the whole fleet reading this cycle. The question the plan asks now is narrower: which instruments reach your hands.
+
+**Artifacts:**
+- [The play sheet: one card per instrument, nearest to your hands first, with a one-click Set where one exists.](Projects/Project Stewardship System/fleet/VST Path — play sheet.html)
+- [The reading script; run it from the palace root to refresh the sheet.](Projects/Project Stewardship System/fleet/vst-path.mjs)
+- [What the script read, per instrument.](Projects/Project Stewardship System/fleet/vst-path.json)
+- [The workshop's front door now names the script.](Projects/Project Stewardship System/fleet/README.md)
+- [The sheet at 1280 wide, checked in headless Chrome.](Projects/Project Stewardship System/fleet/vst-path-play-sheet-1280.png)
+
+_The VST path, 2026-11-29_
+| plugin | page | where it stands | asks waiting |
+| --- | --- | --- | --- |
+| Shepard Tone | Shepard Tone Synthesizer | played in Live, 17 Nov | 0 |
+| Blood Compressor | Blood Compressor | ready · a Set to open | 1 |
+| Slime Mold Delay | Slime Mold Delay | ready | 0 |
+| Neural Granular | Neural Granular Synthesis | ready | 0 |
+| Action Potential | Action Potential Oscillator | ready | 0 |
+| Belief Cloud | Bayesian Granular Synthesizer | ready | 1 |
+| Crystal Synthesizer | Crystal Synthesizer | ready · installed copy older than build | 1 |
+| Retrospective Delay | Retrospective Delay | ready | 1 |
+| Torus Singer | 2D Torus Wavetable Synthesizer | built, not installed (web instruments first) | 2 |
+
+_Changed in the workshop:_ README — Names the new VST path reading and the one thing it can't read from disk.
+
+_Left rough:_ Whether you've played a plugin is kept by hand in the script, from one verdict on the board; if you've played others without saying so on the board, the sheet undercounts.
+
+_Next moves named:_ Write one Live Set in this page's own workshop with all eight installed plugins, one track each with a short clip, so a single click opens every one for you to play. · Refresh the sheet after each of your play verdicts lands, and add its board id to the script's list. · When you say go, the slower fleet-reading steward the plan names last, weekly after a heartbeat batch.
+<sub>`pss-steward-002` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-2e7a1eb207" -->
+### 2026-11-29 — cycle 1
+
+taught item 4
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-f1b78ca1fd" -->
+### 2026-11-07 — shared.md's output discipline says it is for a headless cycle and sends a live steward to the live closing; Loudon answered item 2 ("Yes, both")
+
+paid item 2
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-d7b72cc914" -->
+### 2026-10-25 — the urgent ask offers PLACE-NOW for the rite's step, and an old LAND-NOW answer reads as PLACE-NOW (`cycle-commit.js`, `ledger-review.js`); `settle-proposal.mjs` pays only with a commit in the settled checkout's history
+
+taught item 3
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="proof-2026-10-21-listening-queue" -->
 ### 2026-10-21 — The listening queue: seven unheard renders, put in front of Loudon's ears
 > Fleet reading 1's first suggestion, made. Each of seven stewards' newest unheard render plays for 45 seconds at most, with keep, redirect or not yet beside it. His answers led to the redirect: nine stewards to the VST path.
