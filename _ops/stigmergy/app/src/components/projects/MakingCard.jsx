@@ -5,7 +5,8 @@ import EquationBlock from '../EquationBlock.jsx';
 import TableBlock from '../TableBlock.jsx';
 import Linkify from '../../lib/linkify.jsx';
 import { sectionState } from '../../lib/scroll-answers.js';
-import { foldPictures, foldLine } from '../../lib/card-pictures.js';
+import { layoutLight, foldLine, filesLine, FILES_FOLD_OVER } from '../../lib/card-pictures.js';
+import { basenameOf } from '../../lib/artifact.js';
 import { FileMarks, SectionAnswer, useReviewDraft } from './SectionReview.jsx';
 
 // MakingCard — one made thing on a project's trail, played the way the
@@ -27,6 +28,10 @@ import { FileMarks, SectionAnswer, useReviewDraft } from './SectionReview.jsx';
 //   4. A card shows the pictures meant for the reader and folds the rest
 //      behind one line (lib/card-pictures.js): a steward's checking
 //      screenshots are listed so they commit, not so they are looked at.
+//      A picture is never drawn taller than PICTURE_MAX, so an upright phone
+//      screenshot reads as a phone and not as a 2,000 px column. The files a
+//      card can only link (scripts, numbers) come last, a line each in one
+//      list, and a long list folds too.
 
 export function LazyMount({ children, placeholderHeight = 120, margin = '900px' }) {
   const ref = useRef(null);
@@ -86,7 +91,47 @@ function FoldedPictures({ folded, marked, under }) {
       >
         {open ? '▾' : '▸'} {foldLine(folded, marked)} · {open ? 'fold away' : 'show'}
       </button>
-      {open ? <ArtifactSlot payload={{ artifacts: folded }} under={under} /> : null}
+      {open ? <ArtifactSlot payload={{ artifacts: folded }} under={under} imageMaxHeight={PICTURE_MAX} /> : null}
+    </div>
+  );
+}
+
+// The tallest a picture is drawn on the trail: most of a screen, so it is seen
+// whole. Its ↗ open chip still opens the file at full size.
+const PICTURE_MAX = '80vh';
+
+// The files a card can only link: one list, a line each (name, then what the
+// steward said it is). More than FILES_FOLD_OVER and the list folds behind one
+// line. A click opens the file in its own app and the deck stays put.
+function WorkingFiles({ files }) {
+  const [open, setOpen] = useState(false);
+  if (!files.length) return null;
+  const folds = files.length > FILES_FOLD_OVER;
+  const openFile = (path) => (e) => { e.preventDefault(); fetch(`/api/open?path=${encodeURIComponent(path)}`).catch(() => {}); };
+  const list = (
+    <div data-testid="working-files-list" style={{ marginTop: folds ? 6 : 0, border: '1px solid var(--phosphor-dim)', background: 'var(--phosphor-deep)', padding: '6px 10px', display: 'grid', gap: 3, fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+      {files.map((a) => (
+        <div key={a.path} data-testid="working-file" data-artifact-path={a.path} style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
+          <a href={`/api/open?path=${encodeURIComponent(a.path)}`} onClick={openFile(a.path)} title="open in its own app" style={{ color: 'var(--ansi-bright-cyan)', textShadow: 'var(--glow)', textDecoration: 'underline', wordBreak: 'break-all' }}>↗ {basenameOf(a.path)}</a>
+          {a.caption ? <span style={{ color: 'var(--phosphor-dim)', textShadow: 'none', maxWidth: '78ch' }}>{a.caption}</span> : null}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <div data-testid="working-files" data-count={files.length} data-open={!folds || open ? 'true' : 'false'} style={{ marginTop: 8 }}>
+      {folds ? (
+        <button
+          type="button"
+          data-testid="working-files-toggle"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          style={{ ...dim, background: 'none', border: '1px dashed var(--phosphor-dim)', padding: '3px 10px', fontFamily: 'var(--font-mono)', cursor: 'pointer', borderRadius: 0 }}
+        >
+          {open ? '▾' : '▸'} {filesLine(files)} · {open ? 'fold away' : 'show'}
+        </button>
+      ) : null}
+      {!folds || open ? list : null}
     </div>
   );
 }
@@ -108,16 +153,17 @@ export default function MakingCard({ spec, index, refIndex, onNavigate, review =
   const foot = canReview && (own.size > 0 || spec.question || (spec.answers || []).length) ? (
     <SectionAnswer home={review.home} section={spec.id} question={spec.question} answers={spec.answers || []} state={state} stale={stale} review={draft} onAnswered={review.onAnswered} />
   ) : null;
-  const { shown, folded, marked } = foldPictures(spec.artifacts.light);
+  const { shown, folded, marked, files } = layoutLight(spec.artifacts.light);
   const media = (
     <>
-      {shown.length ? <ArtifactSlot payload={{ artifacts: shown }} under={under} /> : null}
+      {shown.length ? <ArtifactSlot payload={{ artifacts: shown }} under={under} imageMaxHeight={PICTURE_MAX} /> : null}
       <FoldedPictures folded={folded} marked={marked} under={under} />
       {spec.artifacts.heavy.length ? (
         <div style={{ marginTop: 8, display: 'grid', gap: 6 }}>
           {spec.artifacts.heavy.map((a) => <HeavyArtifact key={a.path} artifact={a} under={under} />)}
         </div>
       ) : null}
+      <WorkingFiles files={files} />
     </>
   );
 

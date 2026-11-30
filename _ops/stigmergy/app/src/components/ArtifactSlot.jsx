@@ -186,18 +186,20 @@ function VideoBody({ url, name }) {
 
 // One rendered artifact. The element depends on the detected type; the frame
 // is the same BBS phosphor card for all of them.
-function ArtifactBody({ path, frameHeight }) {
+function ArtifactBody({ path, frameHeight, imageMaxHeight }) {
   const type = detectArtifactType(path);
   const url = fileUrl(path);
   const name = basenameOf(path);
 
   if (type === 'image') {
+    // `imageMaxHeight` is a host's cap on how tall a picture is drawn (the
+    // scroll's trail gives one). The picture keeps its shape: width follows.
     return (
       <img
         data-testid="artifact-img"
         src={url}
         alt={name}
-        style={{ maxWidth: '100%', height: 'auto', display: 'block', borderRadius: 0 }}
+        style={{ maxWidth: '100%', height: 'auto', display: 'block', borderRadius: 0, ...(imageMaxHeight ? { maxHeight: imageMaxHeight, width: 'auto' } : {}) }}
       />
     );
   }
@@ -293,7 +295,7 @@ function OpenExternalChip({ path, type }) {
 // per BBS Production Plan v0.3.
 // `under(artifact)` lets the host lay something beneath each artifact, inside
 // its box: the scroll's pick · flag · note row (projects/SectionReview.jsx).
-export default function ArtifactSlot({ payload, frameHeight, under }) {
+export default function ArtifactSlot({ payload, frameHeight, under, imageMaxHeight }) {
   const artifacts = artifactsFromPayload(payload);
   if (artifacts.length === 0) return null;
 
@@ -326,7 +328,7 @@ export default function ArtifactSlot({ payload, frameHeight, under }) {
               <span style={{ flex: 1 }} />
               <OpenExternalChip path={a.path} type={type} />
             </div>
-            <ArtifactBody path={a.path} frameHeight={frameHeight} />
+            <ArtifactBody path={a.path} frameHeight={frameHeight} imageMaxHeight={imageMaxHeight} />
             {a.caption ? (
               <div
                 data-testid="artifact-caption"

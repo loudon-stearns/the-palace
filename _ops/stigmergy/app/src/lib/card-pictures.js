@@ -18,6 +18,8 @@
 //      folded ones are, so it only says how many.
 // Sound is never folded; it takes one line and is there to be heard.
 
+import { detectArtifactType } from './artifact.js';
+
 const PICTURE_EXT = /\.(png|jpe?g|gif|webp|svg)$/i;
 
 export const FOLD_OVER = 3;
@@ -41,6 +43,36 @@ export function foldPictures(light) {
   else if (pictures.length > FOLD_OVER) fold = new Set(pictures.slice(SHOWN_UNMARKED));
   else fold = new Set();
   return { shown: all.filter((a) => !fold.has(a)), folded: all.filter((a) => fold.has(a)), marked };
+}
+
+// ── the files a card can only link (2026-11-29, the same remark) ───────────
+// A steward also lists its scripts and its files of numbers, so they commit.
+// The deck cannot play those; it drew each as a box holding one link, nineteen
+// on one Waveguide card. They go in one compact list, a line each, and a list
+// longer than FILES_FOLD_OVER folds behind one line of its own.
+
+export const FILES_FOLD_OVER = 3;
+
+/** True for a file the deck cannot play in place: no picture, sound, page, video or pdf. */
+export function isPlainFile(artifact) {
+  return !!(artifact && detectArtifactType(String(artifact.path || '')) === 'file');
+}
+
+/**
+ * Everything a card needs to lay out its light artifacts:
+ * { shown, folded, marked, files }. `files` are the ones it can only link,
+ * in listed order; the rest go through foldPictures.
+ */
+export function layoutLight(light) {
+  const all = Array.isArray(light) ? light.filter(Boolean) : [];
+  const files = all.filter(isPlainFile);
+  return { ...foldPictures(all.filter((a) => !isPlainFile(a))), files };
+}
+
+/** The files' one line when they are folded. */
+export function filesLine(files) {
+  const n = files.length;
+  return n ? `${n} working file${n === 1 ? '' : 's'}` : '';
 }
 
 /** The fold's one line: what is behind it, in words. */

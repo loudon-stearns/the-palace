@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { foldPictures, foldLine, isPicture, FOLD_OVER, SHOWN_UNMARKED } from '../../src/lib/card-pictures.js';
+import { foldPictures, foldLine, isPicture, FOLD_OVER, SHOWN_UNMARKED, layoutLight, isPlainFile, filesLine, FILES_FOLD_OVER } from '../../src/lib/card-pictures.js';
 import MakingCard from '../../src/components/projects/MakingCard.jsx';
 
 const pic = (n, extra = {}) => ({ path: `Projects/T/frames/p${n}.png`, caption: `picture ${n}`, ...extra });
@@ -59,6 +59,60 @@ describe('foldLine', () => {
   });
   it('says they are checking pictures when the steward marked them', () => {
     expect(foldLine([pic(1), pic(2)], true)).toBe('2 checking pictures, taken to verify the work');
+  });
+});
+
+describe('layoutLight: the files a card can only link', () => {
+  const file = (name) => ({ path: `Projects/T/offline/${name}`, caption: `what ${name} is` });
+  it('lifts plain files out of the pictures and sound, in listed order', () => {
+    const light = [pic(1), file('probe.mjs'), wav, file('numbers.json'), pic(2)];
+    const { shown, folded, files } = layoutLight(light);
+    expect(files.map((a) => a.path)).toEqual([file('probe.mjs').path, file('numbers.json').path]);
+    expect(shown.map((a) => a.path)).toEqual([pic(1).path, wav.path, pic(2).path]);
+    expect(folded).toEqual([]);
+  });
+  it('counts pictures without the files between them', () => {
+    const light = [pic(1), file('a.py'), pic(2), file('b.py'), pic(3), pic(4)];
+    const { shown, folded } = layoutLight(light);
+    expect(shown.length).toBe(SHOWN_UNMARKED);
+    expect(folded.length).toBe(2);
+  });
+  it('knows a plain file from one the deck can play', () => {
+    expect(isPlainFile(file('patch_page.py'))).toBe(true);
+    expect(isPlainFile(file('notes.md'))).toBe(true);
+    expect(isPlainFile(pic(1))).toBe(false);
+    expect(isPlainFile(wav)).toBe(false);
+    expect(isPlainFile({ path: 'Projects/T/index.html' })).toBe(false);
+  });
+  it('names the count', () => {
+    expect(filesLine([file('a'), file('b')])).toBe('2 working files');
+    expect(filesLine([file('a')])).toBe('1 working file');
+    expect(filesLine([])).toBe('');
+  });
+});
+
+describe('MakingCard, files and tall pictures', () => {
+  const base = { id: 'w-steward-057', heading: 'h', fromMessage: true, headline: 'x', prose: '', payload: {}, leftRough: null, nextMoves: [], options: [], decision: null, footer: null };
+  const file = (n) => ({ path: `Projects/T/offline/probe-${n}.mjs`, caption: `probe ${n}` });
+  const render = (light) => renderToStaticMarkup(React.createElement(MakingCard, { spec: { ...base, artifacts: { light, heavy: [] } } }));
+  it('draws a few files as one list, a line each, with no box per file', () => {
+    const html = render([file(1), file(2)]);
+    expect((html.match(/data-testid="working-file"/g) || []).length).toBe(2);
+    expect(html).toContain('probe-1.mjs');
+    expect(html).toContain('probe 1');
+    expect(html).not.toContain('data-testid="working-files-toggle"');
+    expect(html).not.toContain('data-artifact-type="file"');
+  });
+  it('folds a long list of files behind one line, closed', () => {
+    const files = Array.from({ length: FILES_FOLD_OVER + 1 }, (_, i) => file(i + 1));
+    const html = render(files);
+    expect(html).toContain('data-testid="working-files-toggle"');
+    expect(html).toContain(`${FILES_FOLD_OVER + 1} working files`);
+    expect(html).not.toContain('data-testid="working-file"');
+  });
+  it('caps how tall a picture is drawn on the trail', () => {
+    const html = render([pic(1)]);
+    expect(html).toMatch(/data-testid="artifact-img"[^>]*max-height:80vh/);
   });
 });
 
