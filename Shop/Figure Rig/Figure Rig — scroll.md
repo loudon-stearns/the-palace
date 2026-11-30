@@ -49,6 +49,29 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="test-2026-11-29-who-the-figure-is" -->
+### 2026-11-29 — Saying who the figure is
+
+Loudon, of the last redraws: "in the future we need to be more specific with basic human details: age, sex, build, race, etc..." I already hold most of that: the body is built from dials for age, sex, weight, muscle and height, and none of it reached the generator, which chose for itself and put a female chest on a body dialled male. Now I write the dials out as words beside the plates ("a young adult man, of average build"; "an elderly woman, heavy-set and short"), and the redraw puts them in its prompt.
+
+Two bodies in the recorded squat, each drawn three ways on one seed. With no words: the man has a female chest. With the words added late in a long style prompt: almost no change on the man; the old woman's face aged. With the words first, weighted, and the other sex named as unwanted: the man's chest is a man's, and the old woman is plainly old. So the words work only when they lead.
+
+What is still not right: the man is still drawn unclothed, since nothing says what he wears and the body wears nothing; the old woman came out clothed on every try, the generator's own choice. The words-first drawing of the man also picked up faint grid lines across the body. And race is named only when it is dialled; my default is an even blend, which I leave unsaid.
+
+**The question:** do the words-first drawings show the people the words name, and should the figure's clothing be the next thing I say?
+
+Nobody has seen these but the agent that made them.
+
+**Artifacts:**
+- [two bodies, three prompts each](Shop/Figure Rig/proofs/2026-11-29-real-poses/who-with-and-without-words.png)
+- [the man, words first, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_who_man/redraw_words_first.png)
+- [the old woman, words first, full size](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_who_old_woman/redraw_words_first.png)
+- [the words the rig wrote for the man](Shop/Figure Rig/proofs/2026-11-29-real-poses/renders/mpfb-v3/pose_who_man/figure.json)
+- [the run](Shop/Figure Rig/proofs/2026-11-29-real-poses/run-who.sh)
+
+<sub>Figure Rig test proof, 2026-11-29 · local ComfyUI, the D2 recipe, seed 4242 · `figure.json` is written on every run now; the redraw reads it, words first, unless `FIGURE_WORDS=0` · one seed: a look, not a measure · by the session holding the Shop baton</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="test-2026-11-29-redraw-from-new-plates" -->
 ### 2026-11-29 — Redraws from the new plates
 

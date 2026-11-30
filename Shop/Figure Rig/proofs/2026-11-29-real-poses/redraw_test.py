@@ -21,6 +21,20 @@ pose_dir=sys.argv[1]; tag=os.path.basename(pose_dir)
 depth_dir=sys.argv[2] if len(sys.argv)>2 else pose_dir
 out_name=sys.argv[3] if len(sys.argv)>3 else "redraw_D2.png"
 
+# 2026-11-29: say who the figure is. The rig writes figure.json beside its plates (the body's own
+# dials, in words); those words replace "a lone figure" in the prompt. FIGURE_WORDS=0 keeps the old prompt.
+_fj=os.path.join(pose_dir,"figure.json")
+if os.path.exists(_fj) and os.environ.get("FIGURE_WORDS","2")!="0":
+    _w=json.load(open(_fj))["words"]
+    _mode=os.environ.get("FIGURE_WORDS","2")   # 2 (default since the test): words first; 1: late in the prompt; 0: none
+    if _mode=="1":      # first try, 2026-11-29: the words after "a lone figure", near the end of a long style prompt. They barely registered.
+        INK=INK.replace("a lone figure", "a lone figure, "+_w)
+    else:               # FIGURE_WORDS=2: the words first and weighted, and the other sex named in the negative prompt
+        _g=json.load(open(_fj))["dials"]["gender"]
+        INK=f"({_w}:1.35), "+INK
+        if _g>0.65: NEG=NEG+", woman, female, breasts, feminine"
+        elif _g<0.35: NEG=NEG+", man, male, masculine, beard"
+    print("prompt says:", _w, "| mode", _mode, flush=True)
 def stage(p,n): shutil.copyfile(p, os.path.join(INDIR,n)); return n
 init=stage(os.path.join(pose_dir,"ink_plate.png"), f"rig_init_{tag}.png")
 dep =stage(os.path.join(depth_dir,"depth_plate.png"), f"rig_depth_{tag}_{os.path.basename(depth_dir)}.png")

@@ -123,6 +123,8 @@ def parse_args():
     p.add_argument("--muscle", type=float, default=0.5)
     p.add_argument("--weight", type=float, default=0.5)
     p.add_argument("--height", type=float, default=0.55)
+    p.add_argument("--race", choices=("mix", "asian", "caucasian", "african"), default="mix",
+                   help="MPFB's race dial; mix is its even blend, which the figure's words then leave unsaid")
     # 2026-11-29: the depth plate's range. "fit" spans the posed figure's own nearest and
     # farthest point from the camera; "fixed" is the old 2.0 to 5.5 m, kept for comparison.
     p.add_argument("--depth-range", choices=("fit", "fixed"), default="fit")
@@ -153,7 +155,8 @@ def make_human(a):
     macro = {
         "gender": a.gender, "age": a.age, "muscle": a.muscle, "weight": a.weight,
         "proportions": 0.5, "height": a.height, "cupsize": 0.5, "firmness": 0.5,
-        "race": {"asian": 0.33, "caucasian": 0.34, "african": 0.33},
+        "race": ({"asian": 0.33, "caucasian": 0.34, "african": 0.33} if getattr(a, "race", "mix") == "mix"
+                 else {k: (1.0 if k == a.race else 0.0) for k in ("asian", "caucasian", "african")}),
     }
     bm = HumanService.create_human(macro_detail_dict=macro)
     arm = HumanService.add_builtin_rig(bm, "default", import_weights=True)
@@ -161,6 +164,33 @@ def make_human(a):
     print(f"  human: {len(bm.data.vertices)} verts | rig: {len(arm.data.bones)} bones "
           f"| gender={a.gender} age={a.age}")
     return bm, arm
+
+
+def describe_figure(a):
+    """2026-11-29: who the figure is, in plain words, from the same dials that built the body.
+    Loudon, of the redraws: "in the future we need to be more specific with basic human details:
+    age, sex, build, race, etc..." The generator was choosing these itself (a female chest on a
+    body dialled male). The bands are this script's reading of MPFB's dials: age 0.19 is a child,
+    0.5 a young adult, 1.0 old; gender 0 is female, 1 male; weight and muscle 0.5 are average."""
+    age, g = a.age, a.gender
+    child = age < 0.3
+    sex = ("boy" if child else "man") if g > 0.65 else ("girl" if child else "woman") if g < 0.35 else ("child" if child else "person")
+    band = ("small" if age < 0.12 else "young" if age < 0.3 else "teenage" if age < 0.42 else "young adult" if age < 0.6
+            else "middle-aged" if age < 0.75 else "older" if age < 0.9 else "elderly")
+    if child: band = "small" if age < 0.12 else "young"
+    build = []
+    if a.weight < 0.3: build.append("thin")
+    elif a.weight > 0.7: build.append("heavy-set")
+    if a.muscle > 0.7: build.append("muscular")
+    elif a.muscle < 0.3 and a.weight <= 0.7: build.append("slight")
+    if a.height < 0.35: build.append("short")
+    elif a.height > 0.75: build.append("tall")
+    race = {"asian": "East Asian", "caucasian": "white", "african": "Black"}.get(getattr(a, "race", "mix"))
+    words = " ".join(x for x in (band, race, sex) if x)
+    words = ("an " if words[0] in "aeiou" else "a ") + words
+    words += ", " + (" and ".join(build) if build else "of average build")
+    return {"words": words, "dials": {"gender": a.gender, "age": a.age, "weight": a.weight, "muscle": a.muscle,
+                                      "height": a.height, "race": getattr(a, "race", "mix")}}
 
 
 # ---- posing (local Euler) -------------------------------------------------------
@@ -481,6 +511,9 @@ def main():
     out = os.path.join(OUT_BASE, f"pose_{label}")
     os.makedirs(out, exist_ok=True)
     print(f"=== POSE {label} (MPFB2 NATIVE v3) -> {out} ===")
+    who = describe_figure(a)
+    json.dump(who, open(os.path.join(out, "figure.json"), "w"), indent=1)
+    print("  figure:", who["words"])
 
     body, arm = make_human(a)
     arm.display_type = 'WIRE'

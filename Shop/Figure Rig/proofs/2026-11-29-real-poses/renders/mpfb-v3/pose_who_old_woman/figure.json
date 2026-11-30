@@ -1,0 +1,11 @@
+{
+ "words": "an elderly woman, heavy-set and short",
+ "dials": {
+  "gender": 0.0,
+  "age": 1.0,
+  "weight": 1.0,
+  "muscle": 0.15,
+  "height": 0.25,
+  "race": "mix"
+ }
+}

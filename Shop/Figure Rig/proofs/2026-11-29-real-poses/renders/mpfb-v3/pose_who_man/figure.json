@@ -1,0 +1,11 @@
+{
+ "words": "a young adult man, of average build",
+ "dials": {
+  "gender": 1.0,
+  "age": 0.5,
+  "weight": 0.5,
+  "muscle": 0.5,
+  "height": 0.55,
+  "race": "mix"
+ }
+}
