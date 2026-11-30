@@ -1,0 +1,38 @@
+{
+ "seconds": 41.34,
+ "peak_dbfs": -1,
+ "cues": [
+  {
+   "at_s": 0,
+   "name": "knock · 1 · one comb"
+  },
+  {
+   "at_s": 3.69,
+   "name": "knock · 2 · eight combs side by side"
+  },
+  {
+   "at_s": 7.38,
+   "name": "knock · 3 · eight combs, then four knots"
+  },
+  {
+   "at_s": 11.07,
+   "name": "knock · 4 · the same, loops damped 0.3"
+  },
+  {
+   "at_s": 14.76,
+   "name": "knock · 5 · Freeverb, its own allpass"
+  },
+  {
+   "at_s": 18.45,
+   "name": "knock · 5 · Freeverb, true knots instead"
+  },
+  {
+   "at_s": 22.14,
+   "name": "strings · four combs, four knots, damped 0.3"
+  },
+  {
+   "at_s": 31.74,
+   "name": "strings · Freeverb, its own numbers"
+  }
+ ]
+}

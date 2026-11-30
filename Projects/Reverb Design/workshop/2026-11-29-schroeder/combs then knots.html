@@ -1,0 +1,345 @@
+<!doctype html>
+<!--
+  title: Reverb Design — combs then knots (draft piece, in the workshop)
+  born: 2026-11-29
+  links: [[Reverb Design]] (offered to its rich face under "The reverbs everyone uses") · its knots are the four of "Reverb Design — rich — tie a knot", same lengths, same gains · checked by "check.mjs" beside it
+  forward_vector: I am Schroeder's plan built from the two parts the page already has. Combs side by side make the tail; knots after them thicken it, and show by how far they fall short what a loop that feeds itself does better. I walk from one comb, to eight, to knots, to damping, to Freeverb's own numbers, and at every step I say the three things a reverb has to get right: how soon it is a wash, how long it rings, and whether it rings at one pitch.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverb Design — combs then knots</title>
+<meta name="theme-color" content="#0a0a0f">
+<meta name="piece:needs" content="">
+<style>
+  /* Dressed as "tie a knot" is (dark soil, amber sound): it sits on the same face, one section further down. */
+  :root { --bg:#0a0a0f; --e1:#12121a; --border:#4a4a5e; --soft:rgba(255,255,255,.07); --fg1:#e8e8f0; --fg2:#c8c8d8; --fg3:#8a8aa0; --fg4:#4a4a5a;
+    --amber:#e8b84a; --amberline:rgba(232,184,74,.5); --vein:#9c84ff;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace; --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --serif:Georgia,'Times New Roman',serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg2); font-family: var(--sans); }
+  .piece { padding: 22px 22px 26px; max-width: 1100px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg3); margin-bottom: 6px; }
+  h1 { font-family: var(--serif); font-size: 29px; font-weight: 400; color: var(--fg1); margin: 0 0 8px; }
+  p { font-size: 14.5px; line-height: 1.6; max-width: 74ch; margin: 0 0 12px; }
+  .lead { font-size: 16px; color: var(--fg1); }
+  button { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg2); background: var(--bg); border: 1px solid var(--border); border-radius: 2px; padding: 9px 12px; cursor: pointer; min-height: 36px; }
+  button:hover { border-color: var(--amberline); color: var(--fg1); }
+  button.on { border-color: var(--amber); color: var(--amber); background: rgba(232,184,74,.08); }
+  button.big { font-size: 12px; padding: 11px 16px; border-color: var(--amberline); color: var(--amber); }
+  .rail { display: flex; flex-wrap: wrap; align-items: center; margin: 14px 0 0; }
+  .rail button { border-radius: 0; margin-right: -1px; margin-bottom: -1px; }
+  .lab { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); margin-right: 8px; min-width: 62px; }
+  .panel { border: 1px solid var(--soft); background: var(--e1); padding: 14px 18px 8px; margin-bottom: 12px; }
+  .eq { font-family: var(--serif); font-size: 18px; color: var(--fg1); margin: 2px 0 6px; overflow-x: auto; white-space: nowrap; }
+  .words { font-size: 13.5px; color: var(--fg3); max-width: 74ch; line-height: 1.55; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 4px 0 6px; }
+  .count { display: inline-flex; }
+  .count button { border-radius: 0; margin-right: -1px; padding: 7px 10px; min-height: 32px; }
+  .wrap { border: 1px solid var(--soft); background: #07070b; margin: 8px 0 0; }
+  canvas { display: block; width: 100%; }
+  .cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); margin: 12px 0 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--soft); border: 1px solid var(--soft); margin: 12px 0 4px; }
+  .three div { background: var(--e1); padding: 10px 12px; }
+  .three .k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); }
+  .three .v { font-family: var(--serif); font-size: 21px; color: var(--amber); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .three .w { font-size: 12px; color: var(--fg3); line-height: 1.45; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 220px; height: 3px; background: var(--fg4); margin: 10px 0; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  label { font-size: 13px; color: var(--fg2); }
+  label b { font-family: var(--mono); font-weight: 400; color: var(--amber); font-size: 12px; margin-left: 6px; }
+  .note { font-size: 12.5px; color: var(--fg3); }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .piece { padding: 16px 12px 22px; } h1 { font-size: 24px; } .three { grid-template-columns: 1fr; } input[type=range] { width: 100%; } button { min-height: 40px; } }
+</style>
+</head>
+<body>
+<div class="piece">
+  <div class="eyebrow">Reverb Design · the reverbs everyone uses</div>
+  <h1>Combs side by side, then knots</h1>
+  <p class="lead">Schroeder's plan from 1962 is the two halves of this page bolted together. Combs make the tail but ring and stay countable. Knots make no tail but thicken whatever goes through them. So put several combs side by side, each a different length, and send what they make through a row of knots. Freeverb, the reverb most people have heard, is this plan with eight combs, four knots and a lowpass in every comb.</p>
+
+  <div class="rail" id="rail">
+    <span class="lab">walk</span>
+    <button data-step="1" class="on">1 · one comb</button>
+    <button data-step="2">2 · combs side by side</button>
+    <button data-step="3">3 · then knots</button>
+    <button data-step="4">4 · damp the loops</button>
+    <button data-step="5">5 · Freeverb's numbers</button>
+  </div>
+  <div class="panel">
+    <div id="t1">
+      <div class="eq">y(t) = x(t − D) + g · y(t − D)</div>
+      <p class="words">One comb, about 30 ms long. The knock comes out one trip later (D), and again every trip, smaller each time by g. Here g is set from how long you ask it to ring: every trip loses the same share, so a longer loop has to lose more per trip to die in the same time. Listen to the flutter, and look at the teeth below: one evenly spaced row, 33 Hz apart. The tail rings at those pitches and nothing between them.</p>
+    </div>
+    <div id="t2" hidden>
+      <p class="words">Now several combs at once, side by side, each fed the same knock and summed. Their lengths are prime numbers of samples (29.9 to 44.4 ms), so no two loops ever line up again: their echoes interleave in time, and their teeth fall between each other in pitch. Count the combs up from one to eight. The echoes get busier, the teeth fill in, and the tail repeats itself less. But eight combs still give only about two hundred echoes a second, and a room gives thousands. Combs alone never come near a wash.</p>
+    </div>
+    <div id="t3" hidden>
+      <div class="eq">y(t) = −g · x(t) + x(t − D) + g · y(t − D)</div>
+      <p class="words">Send the combs' sum through knots: the four allpasses from <i>tie a knot</i>, unchanged (4.8, 3.6, 12.8 and 9.4 ms). Each knot turns every echo into a small cloud, and each cloud into a cloud of clouds. Add them one at a time and watch how near the echoes come to a wash, measured the way the dish measures it. With four combs they come close and never cross; with eight they cross, late. The dish, with no knots at all, crossed at a median 175 ms. Its threads feed each other, so its echoes multiply; these combs never talk, so theirs only add. And look at the third box: the knots leave the comb's own repeat where it was. A knot outside the loop cannot stop a loop from ringing. That is why the plate puts its knots inside.</p>
+    </div>
+    <div id="t4" hidden>
+      <div class="eq">s ← (1 − d) · y(t − D) + d · s ;&nbsp; y(t) = x(t − D) + g · s</div>
+      <p class="words">A real room loses its highs first. So put a lowpass inside every comb's loop (the "wet soil" of the dish does the same job): the echo that goes round again is first dulled a little, by d. Every trip dulls it again, so the tail darkens as it dies. Turn the damping up and compare how long the highs ring against the lows. Watch the first box too: it jumps. A lowpass smears every echo over a few samples, and the dish's measure counts smear as density, so with damping on it says &ldquo;a wash&rdquo; sooner than an ear may hear one. Read it as the earliest the wash could be.</p>
+    </div>
+    <div id="t5" hidden>
+      <p class="words">Freeverb's own numbers, by "Jezar at Dreampoint", June 2000, read from its source: eight combs of 1116 to 1617 samples at 44.1 kHz (here scaled to 48 kHz), feedback <i>0.28 × room + 0.7</i>, damping <i>0.4 × damp</i>, then four "allpasses" of 556, 441, 341 and 225 samples at 0.5, and the right ear 23 samples longer everywhere. One thing in it is not what its name says. Freeverb's allpass is written y = −x + v(t − D), not −g·x, and J. O. Smith points out that it passes every pitch equally only when g is about 0.618. At 0.5 it colours a little. Switch it for a true knot and hear whether that matters.</p>
+      <div class="ctl">
+        <label>room <b id="vRoom"></b><br><input type="range" id="sRoom" min="0" max="1" step="0.01" value="0.5"></label>
+        <label>damp <b id="vDamp5"></b><br><input type="range" id="sDamp5" min="0" max="1" step="0.01" value="0.5"></label>
+        <span class="count" id="apKind"><button data-k="fv" class="on">Freeverb's allpass</button><button data-k="true">a true knot</button></span>
+      </div>
+    </div>
+    <div class="ctl" id="ctlMain">
+      <span id="cCombs"><span class="lab">combs</span><span class="count" id="nCombs"></span></span>
+      <span id="cKnots"><span class="lab">knots</span><span class="count" id="nKnots"></span></span>
+      <label id="cRt">rings for <b id="vRt"></b><br><input type="range" id="sRt" min="0.5" max="5" step="0.1" value="2.5"></label>
+      <label id="cDamp">damping <b id="vDamp"></b><br><input type="range" id="sDamp" min="0" max="0.8" step="0.01" value="0.3"></label>
+    </div>
+  </div>
+
+  <div class="three">
+    <div><div class="k">how near a wash</div><div class="v" id="mWash">–</div><div class="w" id="wWash">&nbsp;</div></div>
+    <div><div class="k">how long it rings</div><div class="v" id="mRt">–</div><div class="w" id="wRt">&nbsp;</div></div>
+    <div><div class="k">does it ring at one pitch</div><div class="v" id="mRep">–</div><div class="w" id="wRep">&nbsp;</div></div>
+  </div>
+
+  <div class="cap">what arrives after one knock, the first <span id="winTxt">half second</span></div>
+  <div class="wrap"><canvas id="strip" height="150" aria-label="Every echo that arrives after one knock."></canvas></div>
+  <div class="cap">its teeth: how loud each pitch from 40 to 300 Hz comes out</div>
+  <div class="wrap"><canvas id="teeth" height="130" aria-label="The response against pitch from 40 to 300 Hz."></canvas></div>
+  <div class="row">
+    <button class="big" id="bKnock">knock</button>
+    <button class="big" id="bStrings">strings</button>
+    <button id="bBack">back</button><button id="bNext">next</button>
+  </div>
+  <p class="note" id="msg">Nothing sounds until you click.</p>
+  <p class="note">The combs' lengths here are this piece's own, picked as primes in Schroeder's range of a few tens of milliseconds; they are not his published numbers, which the page has not read. The knots are <i>tie a knot</i>'s. Freeverb's numbers come from its source as published (tuning.h and revmodel.cpp, read 2026-11-29). "A wash" is the dish's measure: in each 20 ms window, the share of samples louder than the window's own average, against the share noise would give. "Rings at one pitch" is how closely the tail, from 50 to 450 ms, matches itself shifted in time; a single comb matches itself perfectly one trip later, and a room matches itself nowhere.</p>
+</div>
+
+<script id="rd-dsp">
+// ───────────────────────────────────────────────────────────────────────────
+// No DOM, no AudioContext. check.mjs runs this same block in Node.
+// ───────────────────────────────────────────────────────────────────────────
+var RD_KNOTS = [[229, 0.7], [173, 0.7], [613, 0.6], [449, 0.6]];          // tie a knot's four, at 48 kHz
+var SC_COMBS = [1433, 1601, 1867, 2053, 1531, 1709, 1951, 2129];          // this piece's own: primes, 29.9–44.4 ms at 48 kHz
+var FV = { from: 44100, combs: [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617], aps: [556, 441, 341, 225], spread: 23, apg: 0.5, gain: 0.015, scaleroom: 0.28, offsetroom: 0.7, scaledamp: 0.4 };
+function scLen(n, from, sr) { return Math.max(1, Math.round(n * sr / from)); }
+function scImpulse(N) { var x = new Float64Array(N); x[0] = 1; return x; }
+function scGainFor(D, rt, sr) { return Math.pow(10, -3 * D / (sr * rt)); }           // lose 60 dB in rt seconds
+// A comb with a lowpass in its loop (Freeverb's form). d = 0 is the plain comb: y[n] = x[n−D] + g·y[n−D].
+function scComb(x, D, g, d, N) {
+  var y = new Float64Array(N), buf = new Float64Array(D), p = 0, s = 0, o, n;
+  for (n = 0; n < N; n++) { o = buf[p]; s = (1 - d) * o + d * s; buf[p] = (n < x.length ? x[n] : 0) + g * s; y[n] = o; p = (p + 1) % D; }
+  return y;
+}
+// A knot: a Schroeder allpass, the same arithmetic as tie a knot's.  y[n] = −g·x[n] + x[n−D] + g·y[n−D]
+function scKnot(x, D, g) {
+  var N = x.length, y = new Float64Array(N), n;
+  for (n = 0; n < N; n++) y[n] = -g * x[n] + (n >= D ? x[n - D] + g * y[n - D] : 0);
+  return y;
+}
+// Freeverb's "allpass", as its source writes it: out = −in + buf[n−D]; buf[n] = in + g·buf[n−D].
+function fvAllpass(x, D, g) {
+  var N = x.length, y = new Float64Array(N), buf = new Float64Array(D), p = 0, b, n;
+  for (n = 0; n < N; n++) { b = buf[p]; y[n] = -x[n] + b; buf[p] = x[n] + b * g; p = (p + 1) % D; }
+  return y;
+}
+// Schroeder's plan: k combs side by side, summed, then j knots in a row.
+function scPlan(x, o, sr, N) {
+  var k = o.combs, j = o.knots, sum = new Float64Array(N), i, n, D, c;
+  for (i = 0; i < k; i++) { D = scLen(SC_COMBS[i], 48000, sr); c = scComb(x, D, scGainFor(D, o.rt, sr), o.damp || 0, N); for (n = 0; n < N; n++) sum[n] += c[n]; }
+  for (n = 0; n < N; n++) sum[n] /= Math.sqrt(k);
+  for (i = 0; i < j; i++) sum = scKnot(sum, scLen(RD_KNOTS[i][0], 48000, sr), RD_KNOTS[i][1]);
+  return sum;
+}
+// Freeverb, one ear. right = true adds the stereo spread. trueKnot swaps its allpass for a Schroeder one at the same g.
+function fvPlan(x, o, sr, N, right) {
+  var fb = o.room * FV.scaleroom + FV.offsetroom, d = o.damp * FV.scaledamp, sp = right ? FV.spread : 0, sum = new Float64Array(N), inp = new Float64Array(Math.min(N, x.length)), i, n, c, D;
+  for (n = 0; n < inp.length; n++) inp[n] = x[n] * FV.gain;
+  for (i = 0; i < 8; i++) { c = scComb(inp, scLen(FV.combs[i] + sp, FV.from, sr), fb, d, N); for (n = 0; n < N; n++) sum[n] += c[n]; }
+  for (i = 0; i < 4; i++) { D = scLen(FV.aps[i] + sp, FV.from, sr); sum = o.trueKnot ? scKnot(sum, D, FV.apg) : fvAllpass(sum, D, FV.apg); }
+  return sum;
+}
+// ── the three measures ──
+// 1 · a wash: the dish's measure, unchanged (tie a knot's rdMixing): echo density in 20 ms windows; "at" is the first window at 0.9 of what noise gives.
+function scWash(x, sr) {
+  var W = Math.round(0.02 * sr), N = x.length, first = 0, i, k, sd, c, ned, peak = 0, at = NaN, sq = new Float64Array(N + 1);
+  for (i = 0; i < N; i++) if (x[i] !== 0) { first = i; break; }
+  for (i = 0; i < N; i++) sq[i + 1] = sq[i] + x[i] * x[i];
+  for (i = first; i + W < N; i += Math.round(W / 4)) {
+    sd = Math.sqrt((sq[i + W] - sq[i]) / W); if (sd < 1e-7) break; c = 0; for (k = i; k < i + W; k++) if (Math.abs(x[k]) > sd) c++;
+    ned = c / W / 0.3173; if (ned > peak) peak = ned; if (isNaN(at) && ned >= 0.9) at = (i - first) / sr;
+  }
+  return { at: at, peak: peak };
+}
+// 2 · how long it rings: RT60 from the backward-integrated energy, fitted from −5 to −35 dB. lo/hi: the same below about 500 Hz and above about 4 kHz.
+function scRt60(x, sr) {
+  var N = x.length, e = new Float64Array(N + 1), i, a = -1, b = -1, db;
+  for (i = N - 1; i >= 0; i--) e[i] = e[i + 1] + x[i] * x[i];
+  for (i = 0; i < N; i++) { db = 10 * Math.log10(e[i] / e[0] + 1e-30); if (a < 0 && db <= -5) a = i; if (db <= -35) { b = i; break; } }
+  return a < 0 || b < 0 ? NaN : 2 * (b - a) / sr;
+}
+function scOnePole(x, fc, sr) { var a = Math.exp(-2 * Math.PI * fc / sr), y = new Float64Array(x.length), s = 0, n; for (n = 0; n < x.length; n++) { s = (1 - a) * x[n] + a * s; y[n] = s; } return y; }
+function scBands(x, sr) {
+  var lo = scOnePole(scOnePole(x, 500, sr), 500, sr), l4 = scOnePole(scOnePole(x, 4000, sr), 4000, sr), hi = new Float64Array(x.length), n;
+  for (n = 0; n < x.length; n++) hi[n] = x[n] - l4[n];
+  return { lo: scRt60(lo, sr), hi: scRt60(hi, sr) };
+}
+// 3 · does it ring at one pitch: how closely the tail (50–450 ms) matches itself shifted by 1–60 ms. 1 = a perfect repeat.
+function scRepeat(x, sr) {
+  var a = Math.round(0.05 * sr), b = Math.round(0.45 * sr), L, n, s, e0, e1, r, best = 0, bestL = 0, lo = Math.round(0.001 * sr), hi = Math.round(0.06 * sr);
+  if (x.length < b + hi) return { r: NaN, ms: NaN };
+  for (L = lo; L <= hi; L++) {
+    s = 0; e0 = 0; e1 = 0;
+    for (n = a; n < b; n++) { s += x[n] * x[n + L]; e0 += x[n] * x[n]; e1 += x[n + L] * x[n + L]; }
+    r = e0 && e1 ? s / Math.sqrt(e0 * e1) : 0; if (r > best) { best = r; bestL = L; }
+  }
+  return { r: best, ms: 1000 * bestL / sr };
+}
+// The teeth: magnitude, in dB, at n pitches from f0 to f1, over the first T seconds.
+function scTeeth(x, sr, f0, f1, n, T) {
+  var M = Math.min(x.length, Math.round(T * sr)), out = new Float64Array(n), idx = [], i, k, w, re, im, cw, sw;
+  for (i = 0; i < M; i++) if (Math.abs(x[i]) > 1e-9) idx.push(i);
+  for (k = 0; k < n; k++) {
+    w = 2 * Math.PI * (f0 + (f1 - f0) * k / (n - 1)) / sr; re = 0; im = 0;
+    for (i = 0; i < idx.length; i++) { cw = w * idx[i]; re += x[idx[i]] * Math.cos(cw); im -= x[idx[i]] * Math.sin(cw); }
+    out[k] = 10 * Math.log10(re * re + im * im + 1e-20);
+  }
+  return out;
+}
+// Plucked strings with gaps (tie a knot's recipe, its own small generator so this needs nothing from the dish).
+function scRng(a) { a = a % 2147483647; if (a <= 0) a += 2147483646; return function () { a = (a * 16807) % 2147483647; return (a - 1) / 2147483646; }; }
+function scPhrase(seconds, seed, sr) {
+  var N = Math.round(seconds * sr), x = new Float64Array(N), r = scRng(seed), notes = [146.8, 174.6, 196, 220, 261.6, 293.7], t, f, P, d, i, o, p, prev, n, v;
+  for (t = 0; t < seconds - 0.8; t += 0.6) {
+    f = notes[Math.floor(r() * notes.length)]; P = Math.round(sr / f); d = new Float64Array(P); for (i = 0; i < P; i++) d[i] = r() * 2 - 1;
+    o = Math.round(t * sr); p = 0; prev = 0; n = Math.min(N - o, Math.round(0.5 * sr));
+    for (i = 0; i < n; i++) { v = d[p]; d[p] = 0.996 * 0.5 * (v + prev); prev = v; p = (p + 1) % P; x[o + i] += 0.4 * v; }
+  }
+  return x;
+}
+function scKnock(sr) {
+  var n = Math.round(0.09 * sr), d = new Float64Array(n), i, t, r = scRng(3);
+  for (i = 0; i < n; i++) { t = i / sr; d[i] = 0.55 * Math.sin(6.283 * 640 * t) * Math.exp(-t * 70) + 0.3 * Math.sin(6.283 * 1510 * t) * Math.exp(-t * 110) + (i < 96 ? (r() * 2 - 1) * 0.5 * (1 - i / 96) : 0); }
+  return d;
+}
+// One setting of the walk → the plan and its options. Shared by the page and the check.
+function scSetting(step, ui) {
+  if (step === 5) return { fv: true, room: ui.room, damp: ui.damp5, trueKnot: ui.trueKnot };
+  return { combs: step === 1 ? 1 : ui.combs, knots: step <= 2 ? 0 : ui.knots, rt: ui.rt, damp: step >= 4 ? ui.damp : 0 };
+}
+function scRender(x, set, sr, N) {
+  if (set.fv) return { L: fvPlan(x, set, sr, N, false), R: fvPlan(x, set, sr, N, true) };
+  var y = scPlan(x, set, sr, N); return { L: y, R: y };
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var SR = 48000, step = 1, ui = { combs: 4, knots: 4, rt: 2.5, damp: 0.3, room: 0.5, damp5: 0.5, trueKnot: false };
+  var ir = null, m = null, teeth = null, ac = null, comp = null, voice = [], playing = false, t0 = -1, playLen = 0, win = 0.5, dpr = 1;
+
+  function counts(el, n, key) {
+    var h = '', i; for (i = 1; i <= n; i++) h += '<button data-n="' + i + '">' + i + '</button>';
+    el.innerHTML = (key === 'knots' ? '<button data-n="0">0</button>' : '') + h;
+    el.addEventListener('click', function (ev) { var v = ev.target.getAttribute && ev.target.getAttribute('data-n'); if (v === null || v === undefined) return; ui[key] = +v; build(); if (ac) play('knock'); });
+  }
+  counts($('nCombs'), 8, 'combs'); counts($('nKnots'), 4, 'knots');
+  function mark() {
+    Array.prototype.forEach.call($('nCombs').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === ui.combs); });
+    Array.prototype.forEach.call($('nKnots').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === ui.knots); });
+    Array.prototype.forEach.call($('apKind').children, function (b) { b.classList.toggle('on', (b.getAttribute('data-k') === 'true') === ui.trueKnot); });
+    $('vRt').textContent = ui.rt.toFixed(1) + ' s'; $('vDamp').textContent = ui.damp.toFixed(2); $('vRoom').textContent = ui.room.toFixed(2) + ' → feedback ' + (ui.room * 0.28 + 0.7).toFixed(3); $('vDamp5').textContent = ui.damp5.toFixed(2) + ' → d ' + (ui.damp5 * 0.4).toFixed(2);
+  }
+
+  function ms(v) { return isNaN(v) ? 'never' : Math.round(v * 1000) + ' ms'; }
+  function build() {
+    stop(); var set = scSetting(step, ui), N = Math.round(3.5 * SR);
+    ir = scRender(scImpulse(8), set, SR, N);
+    var wa = scWash(ir.L, SR), rt = scRt60(ir.L, SR), bands = scBands(ir.L, SR), rep = scRepeat(ir.L, SR);
+    m = { wash: wa.at, peak: wa.peak, rt: rt, lo: bands.lo, hi: bands.hi, rep: rep };
+    teeth = scTeeth(ir.L, SR, 40, 300, 520, 1.2);
+    var echoes = 0, i; for (i = 0; i < Math.round(0.1 * SR); i++) if (Math.abs(ir.L[i]) > 1e-6) echoes++;
+    $('mWash').textContent = Math.round(m.peak * 100) + '% of noise';
+    $('wWash').textContent = (isNaN(m.wash) ? 'never crosses 90%, the line for a wash' : 'a wash from ' + ms(m.wash)) + ' · ' + echoes + ' echoes in the first 100 ms';
+    $('mRt').textContent = isNaN(rt) ? '–' : rt.toFixed(2) + ' s';
+    $('wRt').textContent = 'lows (under ~500 Hz) ' + (isNaN(m.lo) ? '–' : m.lo.toFixed(2) + ' s') + ' · highs (over ~4 kHz) ' + (isNaN(m.hi) ? '–' : m.hi.toFixed(2) + ' s');
+    $('mRep').textContent = isNaN(rep.r) ? '–' : Math.round(rep.r * 100) + '%';
+    $('wRep').textContent = isNaN(rep.r) ? '' : 'the tail matches itself best ' + rep.ms.toFixed(1) + ' ms later' + (rep.r > 0.5 ? ': a pitch near ' + Math.round(1000 / rep.ms) + ' Hz you can hear' : rep.r > 0.25 ? ': a faint pitch' : ': no pitch to speak of');
+    win = step === 1 ? 0.5 : 0.35; $('winTxt').textContent = Math.round(win * 1000) + ' ms';
+    $('cCombs').hidden = step === 1 || step === 5; $('cKnots').hidden = step < 3 || step === 5; $('cRt').hidden = step === 5; $('cDamp').hidden = step !== 4;
+    mark(); drawAll();
+  }
+
+  function stop() { voice.forEach(function (v) { try { v.stop(); } catch (e) {} }); voice = []; playing = false; t0 = -1; }
+  function play(what) {
+    if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { $('msg').textContent = 'This browser has no Web Audio, so nothing can sound here.'; return; }
+      ac = new AC({ sampleRate: SR }); comp = ac.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 12; comp.attack.value = 0.003; comp.release.value = 0.2; comp.connect(ac.destination);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); }); }
+    if (ac.state !== 'running') ac.resume();
+    stop();
+    var dry = what === 'strings' ? scPhrase(6, 3, SR) : scKnock(SR), N = dry.length + Math.round(3.2 * SR), set = scSetting(step, ui), wet = scRender(dry, set, SR, N), i, pk = 0;
+    for (i = 0; i < N; i++) pk = Math.max(pk, Math.abs(wet.L[i]), Math.abs(wet.R[i]));
+    var g = pk ? 0.5 / pk : 0, dg = what === 'strings' ? 0.6 : 0.5, b = ac.createBuffer(2, N, SR), L = b.getChannelData(0), R = b.getChannelData(1);
+    for (i = 0; i < N; i++) { var d = i < dry.length ? dg * dry[i] : 0; L[i] = g * wet.L[i] + d; R[i] = g * wet.R[i] + d; }
+    var s = ac.createBufferSource(); s.buffer = b; s.connect(comp); s.start(); voice.push(s); t0 = ac.currentTime; playLen = what === 'knock' ? win : 0; playing = true;
+    s.onended = function () { if (voice.indexOf(s) >= 0) playing = false; };
+    $('msg').textContent = 'Rendered before it plays, by the same code the check runs, then set to one loudness so each step can be compared. A compressor sits after it, for your ears.';
+  }
+
+  function fit(cv, hCss) { var w = cv.parentNode.clientWidth; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.height = hCss + 'px'; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hCss * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hCss * dpr); } return cv.getContext('2d'); }
+  function drawStrip() {
+    var cv = $('strip'), g = fit(cv, 150), W = cv.width, H = cv.height, i, j, mid = H * 0.5, mx = 0, a, b, v, x, tick = 0.05;
+    g.fillStyle = '#08080c'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+    g.font = 10 * dpr + 'px ui-monospace, Menlo, monospace';
+    for (v = 0; v < win + 1e-9; v += tick) { x = v / win * W; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, H); g.fillStyle = 'rgba(138,138,160,.8)'; g.fillText(Math.round(v * 1000) + (v === 0 ? ' ms' : ''), x + 3 * dpr, H - 5 * dpr); }
+    if (!ir) return;
+    var n = Math.round(win * SR), y = ir.L; for (i = 0; i < n; i++) mx = Math.max(mx, Math.abs(y[i])); if (!mx) return;
+    if (m && !isNaN(m.wash) && m.wash < win) { x = m.wash / win * W; g.fillStyle = 'rgba(232,184,74,.07)'; g.fillRect(0, 0, x, H); g.fillStyle = 'rgba(232,184,74,.9)'; g.fillRect(x, 0, 1.5 * dpr, H); g.fillText('a wash from ' + Math.round(m.wash * 1000) + ' ms', x + 5 * dpr, 12 * dpr); }
+    for (j = 0; j < W; j++) {
+      a = Math.floor(j / W * n); b = Math.max(a + 1, Math.floor((j + 1) / W * n)); v = 0; for (i = a; i < b; i++) if (Math.abs(y[i]) > Math.abs(v)) v = y[i];
+      if (!v) continue; var h = Math.sqrt(Math.abs(v) / mx) * (mid - 16 * dpr); g.fillStyle = v < 0 ? 'rgba(156,132,255,.9)' : 'rgba(232,184,74,.9)'; g.fillRect(j, v < 0 ? mid : mid - h, 1, h);
+    }
+    if (playing && ac && playLen) { x = (ac.currentTime - t0) / win * W; if (x < W) { g.fillStyle = 'rgba(232,232,240,.9)'; g.fillRect(x, 0, 1.5 * dpr, H); } }
+  }
+  function drawTeeth() {
+    var cv = $('teeth'), g = fit(cv, 130), W = cv.width, H = cv.height, i, f, x, top = -1e9, span = 40;
+    g.fillStyle = '#08080c'; g.fillRect(0, 0, W, H); g.font = 10 * dpr + 'px ui-monospace, Menlo, monospace';
+    for (f = 50; f <= 300; f += 50) { x = (f - 40) / 260 * W; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, 0, 1, H); g.fillStyle = 'rgba(138,138,160,.8)'; g.fillText(f + (f === 50 ? ' Hz' : ''), x + 3 * dpr, H - 5 * dpr); }
+    if (!teeth) return;
+    for (i = 0; i < teeth.length; i++) top = Math.max(top, teeth[i]);
+    g.strokeStyle = 'rgba(232,184,74,.9)'; g.lineWidth = 1.2 * dpr; g.beginPath();
+    for (i = 0; i < teeth.length; i++) { x = i / (teeth.length - 1) * W; var yv = 8 * dpr + (top - teeth[i]) / span * (H - 26 * dpr); if (yv > H - 18 * dpr) yv = H - 18 * dpr; if (i) g.lineTo(x, yv); else g.moveTo(x, yv); }
+    g.stroke(); g.fillStyle = 'rgba(138,138,160,.8)'; g.textAlign = 'right'; g.fillText('loudest at top · 40 dB tall', W - 5 * dpr, 12 * dpr); g.textAlign = 'left';
+  }
+  function drawAll() { drawStrip(); drawTeeth(); }
+  (function loop() { requestAnimationFrame(loop); if (playing) { drawStrip(); if (ac && playLen && ac.currentTime - t0 > win + 0.1) playing = false; } })();
+
+  function setStep(n) {
+    step = Math.max(1, Math.min(5, n));
+    for (var i = 1; i <= 5; i++) $('t' + i).hidden = i !== step;
+    Array.prototype.forEach.call($('rail').querySelectorAll('button'), function (b) { b.classList.toggle('on', +b.getAttribute('data-step') === step); });
+    if (step === 2 && ui.combs === 1) ui.combs = 4;
+    build();
+  }
+  $('rail').addEventListener('click', function (ev) { var s = ev.target.getAttribute && ev.target.getAttribute('data-step'); if (s) setStep(+s); });
+  $('bBack').onclick = function () { setStep(step - 1); }; $('bNext').onclick = function () { setStep(step + 1); };
+  $('bKnock').onclick = function () { play('knock'); }; $('bStrings').onclick = function () { play('strings'); };
+  $('apKind').addEventListener('click', function (ev) { var k = ev.target.getAttribute && ev.target.getAttribute('data-k'); if (!k) return; ui.trueKnot = k === 'true'; build(); if (ac) play('knock'); });
+  function slider(id, key) { var t = 0; $(id).addEventListener('input', function () { ui[key] = +$(id).value; mark(); clearTimeout(t); t = setTimeout(build, 120); }); }
+  slider('sRt', 'rt'); slider('sDamp', 'damp'); slider('sRoom', 'room'); slider('sDamp5', 'damp5');
+  var rs = 0; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(drawAll, 120); });
+  window.__sc = { state: function () { return { step: step, ui: ui, m: m }; }, setStep: setStep, set: function (k, v) { ui[k] = v; build(); } };
+  build();
+})();
+</script>
+</body>
+</html>

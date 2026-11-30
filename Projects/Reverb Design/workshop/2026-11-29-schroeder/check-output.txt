@@ -1,0 +1,97 @@
+the code is the piece's own rd-dsp block; the knot is compared with tie a knot's
+
+pass · one comb, one knock: nothing at once, then 1, g, g², g³ one trip apart
+       got: 0.0000, 1.0000, 0.9208, 0.8479, 0.7808 (g = 0.9208); between the trips 0
+       failure would have been: any off by 1e-12, or sound between trips
+pass · g set from the ring time asked for (2.5 s) gives that ring time
+       got: RT60 2.508 s
+       failure would have been: more than 0.05 s off
+pass · the four knots here are tie a knot's four, sample for sample
+       got: same lengths and gains: true; largest difference on 20,000 samples 0
+       failure would have been: any other knot, or any difference at all
+  combs side by side, no knots, ring 2.5 s · combs: echoes in 100 ms · wash · best of noise · RT60 · repeats
+  1 · 3 · never · 0% · 2.51 s · 100% at 29.9 ms
+  2 · 5 · never · 1% · 2.47 s · 54% at 59.7 ms
+  3 · 7 · never · 1% · 2.49 s · 39% at 29.9 ms
+  4 · 9 · never · 1% · 2.49 s · 30% at 29.9 ms
+  5 · 12 · never · 2% · 2.47 s · 24% at 29.9 ms
+  6 · 14 · never · 2% · 2.49 s · 20% at 59.7 ms
+  7 · 16 · never · 2% · 2.47 s · 18% at 31.9 ms
+  8 · 18 · never · 3% · 2.49 s · 16% at 31.9 ms
+pass · combs alone, one to eight, never become a wash
+       got: never · never · never · never · never · never · never · never
+       failure would have been: any count of combs reaching 0.9 of noise
+pass · eight combs repeat themselves far less than one
+       got: one 100%, eight 16%
+       failure would have been: eight within 30 points of one
+  4 combs, then knots · knots: echoes in 100 ms · wash · RT60 · repeats
+  0 · 9 · never · 2.49 s · 30%
+  1 · 82 · never · 2.49 s · 29%
+  2 · 549 · never · 2.49 s · 29%
+  3 · 1094 · never · 2.50 s · 28%
+  4 · 1491 · never · 2.50 s · 28%
+pass · each knot brings 4 combs nearer a wash
+       got: 1% → 8% → 35% → 54% → 79% of noise (a wash is 90%)
+       failure would have been: any knot leaving it no nearer
+pass · knots after the combs leave the tail repeating itself as much as before (4 combs)
+       got: 30% → 28%
+       failure would have been: a fall of more than 5 points
+found · 4 combs and four knots: do they become a wash (written first: yes, for 4 and for 8)?
+       never, at best 79% of noise
+       no: the guess did not hold
+found · the guess written first: under 100 ms, RT60 moved under 5%
+       wash never, RT60 2.489 → 2.503 s (0.6%)
+       the guess did not hold whole; the numbers above stand
+pass · knots leave the ring time nearly alone (4 combs)
+       got: 2.49 s → 2.50 s
+       failure would have been: a change of 10% or more
+  8 combs, then knots · knots: echoes in 100 ms · wash · RT60 · repeats
+  0 · 18 · never · 2.49 s · 16%
+  1 · 159 · never · 2.49 s · 16%
+  2 · 921 · never · 2.49 s · 16%
+  3 · 1514 · never · 2.50 s · 15%
+  4 · 1785 · 760 ms · 2.50 s · 15%
+pass · each knot brings 8 combs nearer a wash
+       got: 3% → 13% → 53% → 68% → 94% of noise (a wash is 90%)
+       failure would have been: any knot leaving it no nearer
+pass · knots after the combs leave the tail repeating itself as much as before (8 combs)
+       got: 16% → 15%
+       failure would have been: a fall of more than 5 points
+found · 8 combs and four knots: do they become a wash (written first: yes, for 4 and for 8)?
+       760 ms, at best 94% of noise
+       yes, at 760 ms
+pass · knots leave the ring time nearly alone (8 combs)
+       got: 2.49 s → 2.50 s
+       failure would have been: a change of 10% or more
+  damping 0 · lows 2.50 s · highs 2.50 s · whole 2.50 s
+  damping 0.15 · lows 2.49 s · highs 1.85 s · whole 2.11 s
+  damping 0.3 · lows 2.48 s · highs 1.65 s · whole 2.10 s
+  damping 0.5 · lows 2.46 s · highs 1.34 s · whole 2.04 s
+pass · with no damping the highs ring as long as the lows; each step of damping shortens the highs against the lows
+       got: 0: 1.00 · 0.15: 0.74 · 0.3: 0.67 · 0.5: 0.54 (highs ÷ lows)
+       failure would have been: a gap with none, or a step that did not widen it
+found · damping and the wash measure (four combs, four knots)
+       0: never, 79% · 0.15: 210 ms, 119% · 0.3: 105 ms, 121% · 0.5: 70 ms, 136%
+       a lowpass smears each echo over a few samples, and the dish's measure counts smear as density: part thickening, part the measure being fooled. Mycelial Reverb's steward saw the same on 2026-11-29. Read the wash box with damping on as the earliest the wash could be.
+found · the guess written first: at 0.3 the highs ring under half as long as the lows
+       they ring 0.67 as long
+       the guess did not hold: a one-pole lowpass at 0.3 is gentler than I wrote
+pass · a true knot at Freeverb's 0.5 passes every pitch equally (64 pitches)
+       got: spread 1.1e-12 dB
+       failure would have been: more than 1e-4 dB
+pass · Freeverb's own allpass at 0.5 does not: it colours
+       got: loudest pitch against quietest 4.41 dB
+       failure would have been: under 1 dB, which would mean it is an allpass after all
+found · J. O. Smith: Freeverb's allpass is a true allpass only at g = (√5 − 1)/2 ≈ 0.618
+       its spread at 0.618: 1.5e-12 dB
+       his statement holds, knocked on here
+  Freeverb room 0.5, damp 0.5, its own allpass · wash 190 ms · RT60 1.08 s (lows 1.34, highs 0.95) · repeats 13% · left against right 0.033
+  Freeverb room 0.5, damp 0.5, true knots · wash 245 ms · RT60 1.08 s (lows 1.28, highs 0.94) · repeats 14% · left against right 0.029
+pass · Freeverb at its starting settings becomes a wash and loses its highs first
+       got: wash 190 ms, lows 1.34 s, highs 0.95 s
+       failure would have been: never a wash, or highs ringing as long as lows
+pass · the 23-sample spread makes the two ears nearly unrelated
+       got: left against right 0.033 (1 = the same sound)
+       failure would have been: above 0.2
+
+all checks pass

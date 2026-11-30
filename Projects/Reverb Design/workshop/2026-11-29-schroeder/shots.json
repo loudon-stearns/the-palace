@@ -1,0 +1,125 @@
+{
+ "errors": [],
+ "states": [
+  {
+   "width": 1100,
+   "step": 1,
+   "combs": 4,
+   "knots": 4,
+   "wash": "0% of noise",
+   "washWords": "never crosses 90%, the line for a wash · 3 echoes in the first 100 ms",
+   "rt": "2.51 s",
+   "rtWords": "lows (under ~500 Hz) 2.51 s · highs (over ~4 kHz) 2.51 s",
+   "rep": "100%",
+   "repWords": "the tail matches itself best 29.9 ms later: a pitch near 33 Hz you can hear"
+  },
+  {
+   "width": 1100,
+   "step": 2,
+   "combs": 8,
+   "knots": 4,
+   "wash": "3% of noise",
+   "washWords": "never crosses 90%, the line for a wash · 18 echoes in the first 100 ms",
+   "rt": "2.49 s",
+   "rtWords": "lows (under ~500 Hz) 2.52 s · highs (over ~4 kHz) 2.49 s",
+   "rep": "16%",
+   "repWords": "the tail matches itself best 31.9 ms later: no pitch to speak of"
+  },
+  {
+   "width": 1100,
+   "step": 3,
+   "combs": 8,
+   "knots": 4,
+   "wash": "94% of noise",
+   "washWords": "a wash from 760 ms · 1785 echoes in the first 100 ms",
+   "rt": "2.50 s",
+   "rtWords": "lows (under ~500 Hz) 2.51 s · highs (over ~4 kHz) 2.50 s",
+   "rep": "15%",
+   "repWords": "the tail matches itself best 31.9 ms later: no pitch to speak of"
+  },
+  {
+   "width": 1100,
+   "step": 4,
+   "combs": 8,
+   "knots": 4,
+   "wash": "128% of noise",
+   "washWords": "a wash from 50 ms · 1925 echoes in the first 100 ms",
+   "rt": "2.13 s",
+   "rtWords": "lows (under ~500 Hz) 2.50 s · highs (over ~4 kHz) 1.65 s",
+   "rep": "13%",
+   "repWords": "the tail matches itself best 38.9 ms later: no pitch to speak of"
+  },
+  {
+   "width": 1100,
+   "step": 5,
+   "combs": 8,
+   "knots": 4,
+   "wash": "105% of noise",
+   "washWords": "a wash from 190 ms · 1957 echoes in the first 100 ms",
+   "rt": "1.08 s",
+   "rtWords": "lows (under ~500 Hz) 1.34 s · highs (over ~4 kHz) 0.95 s",
+   "rep": "13%",
+   "repWords": "the tail matches itself best 33.8 ms later: no pitch to speak of"
+  },
+  {
+   "width": 390,
+   "step": 1,
+   "combs": 4,
+   "knots": 4,
+   "wash": "0% of noise",
+   "washWords": "never crosses 90%, the line for a wash · 3 echoes in the first 100 ms",
+   "rt": "2.51 s",
+   "rtWords": "lows (under ~500 Hz) 2.51 s · highs (over ~4 kHz) 2.51 s",
+   "rep": "100%",
+   "repWords": "the tail matches itself best 29.9 ms later: a pitch near 33 Hz you can hear"
+  },
+  {
+   "width": 390,
+   "step": 2,
+   "combs": 8,
+   "knots": 4,
+   "wash": "3% of noise",
+   "washWords": "never crosses 90%, the line for a wash · 18 echoes in the first 100 ms",
+   "rt": "2.49 s",
+   "rtWords": "lows (under ~500 Hz) 2.52 s · highs (over ~4 kHz) 2.49 s",
+   "rep": "16%",
+   "repWords": "the tail matches itself best 31.9 ms later: no pitch to speak of"
+  },
+  {
+   "width": 390,
+   "step": 3,
+   "combs": 8,
+   "knots": 4,
+   "wash": "94% of noise",
+   "washWords": "a wash from 760 ms · 1785 echoes in the first 100 ms",
+   "rt": "2.50 s",
+   "rtWords": "lows (under ~500 Hz) 2.51 s · highs (over ~4 kHz) 2.50 s",
+   "rep": "15%",
+   "repWords": "the tail matches itself best 31.9 ms later: no pitch to speak of"
+  },
+  {
+   "width": 390,
+   "step": 4,
+   "combs": 8,
+   "knots": 4,
+   "wash": "128% of noise",
+   "washWords": "a wash from 50 ms · 1925 echoes in the first 100 ms",
+   "rt": "2.13 s",
+   "rtWords": "lows (under ~500 Hz) 2.50 s · highs (over ~4 kHz) 1.65 s",
+   "rep": "13%",
+   "repWords": "the tail matches itself best 38.9 ms later: no pitch to speak of"
+  },
+  {
+   "width": 390,
+   "step": 5,
+   "combs": 8,
+   "knots": 4,
+   "wash": "105% of noise",
+   "washWords": "a wash from 190 ms · 1957 echoes in the first 100 ms",
+   "rt": "1.08 s",
+   "rtWords": "lows (under ~500 Hz) 1.34 s · highs (over ~4 kHz) 0.95 s",
+   "rep": "13%",
+   "repWords": "the tail matches itself best 33.8 ms later: no pitch to speak of"
+  }
+ ]
+}

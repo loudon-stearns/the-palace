@@ -1,0 +1,191 @@
+[
+ {
+  "rt": 1,
+  "combs": 4,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.01
+ },
+ {
+  "rt": 1,
+  "combs": 4,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.36
+ },
+ {
+  "rt": 1,
+  "combs": 4,
+  "knots": 4,
+  "wash_ms": null,
+  "best_of_noise": 0.84
+ },
+ {
+  "rt": 1,
+  "combs": 6,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.02
+ },
+ {
+  "rt": 1,
+  "combs": 6,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.44
+ },
+ {
+  "rt": 1,
+  "combs": 6,
+  "knots": 4,
+  "wash_ms": null,
+  "best_of_noise": 0.88
+ },
+ {
+  "rt": 1,
+  "combs": 8,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.03
+ },
+ {
+  "rt": 1,
+  "combs": 8,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.53
+ },
+ {
+  "rt": 1,
+  "combs": 8,
+  "knots": 4,
+  "wash_ms": 75,
+  "best_of_noise": 0.96
+ },
+ {
+  "rt": 2.5,
+  "combs": 4,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.01
+ },
+ {
+  "rt": 2.5,
+  "combs": 4,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.35
+ },
+ {
+  "rt": 2.5,
+  "combs": 4,
+  "knots": 4,
+  "wash_ms": null,
+  "best_of_noise": 0.78
+ },
+ {
+  "rt": 2.5,
+  "combs": 6,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.02
+ },
+ {
+  "rt": 2.5,
+  "combs": 6,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.43
+ },
+ {
+  "rt": 2.5,
+  "combs": 6,
+  "knots": 4,
+  "wash_ms": null,
+  "best_of_noise": 0.87
+ },
+ {
+  "rt": 2.5,
+  "combs": 8,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.03
+ },
+ {
+  "rt": 2.5,
+  "combs": 8,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.53
+ },
+ {
+  "rt": 2.5,
+  "combs": 8,
+  "knots": 4,
+  "wash_ms": 760,
+  "best_of_noise": 0.94
+ },
+ {
+  "rt": 4,
+  "combs": 4,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.01
+ },
+ {
+  "rt": 4,
+  "combs": 4,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.35
+ },
+ {
+  "rt": 4,
+  "combs": 4,
+  "knots": 4,
+  "wash_ms": null,
+  "best_of_noise": 0.77
+ },
+ {
+  "rt": 4,
+  "combs": 6,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.02
+ },
+ {
+  "rt": 4,
+  "combs": 6,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.43
+ },
+ {
+  "rt": 4,
+  "combs": 6,
+  "knots": 4,
+  "wash_ms": null,
+  "best_of_noise": 0.86
+ },
+ {
+  "rt": 4,
+  "combs": 8,
+  "knots": 0,
+  "wash_ms": null,
+  "best_of_noise": 0.03
+ },
+ {
+  "rt": 4,
+  "combs": 8,
+  "knots": 2,
+  "wash_ms": null,
+  "best_of_noise": 0.53
+ },
+ {
+  "rt": 4,
+  "combs": 8,
+  "knots": 4,
+  "wash_ms": 1740,
+  "best_of_noise": 0.94
+ }
+]
