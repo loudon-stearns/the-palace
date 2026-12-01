@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { foldPictures, foldLine, isPicture, FOLD_OVER, SHOWN_UNMARKED, layoutLight, isPlainFile, filesLine, FILES_FOLD_OVER } from '../../src/lib/card-pictures.js';
+import { foldPictures, foldLine, isPicture, FOLD_OVER, SHOWN_UNMARKED, layoutLight, isPlainFile, isReadingFile, filesLine, FILES_FOLD_OVER } from '../../src/lib/card-pictures.js';
 import MakingCard from '../../src/components/projects/MakingCard.jsx';
 
 const pic = (n, extra = {}) => ({ path: `Projects/T/frames/p${n}.png`, caption: `picture ${n}`, ...extra });
@@ -84,6 +84,16 @@ describe('layoutLight: the files a card can only link', () => {
     expect(isPlainFile(wav)).toBe(false);
     expect(isPlainFile({ path: 'Projects/T/index.html' })).toBe(false);
   });
+  it('keeps a page of words apart from the working files, so it never folds', () => {
+    const light = [file('a.py'), file('draft page.md'), file('b.json'), file('c.mjs'), file('codesign.txt')];
+    const { reading, files } = layoutLight(light);
+    expect(reading.map((a) => a.path)).toEqual([file('draft page.md').path]);
+    expect(files.map((a) => a.path)).toEqual([file('a.py').path, file('b.json').path, file('c.mjs').path, file('codesign.txt').path]);
+    expect(isReadingFile(file('README.MD'))).toBe(true);
+    expect(isReadingFile(file('CMakeLists.txt'))).toBe(false);   // a log or build file is working matter
+    expect(isReadingFile(file('patch_page.py'))).toBe(false);
+    expect(isReadingFile({ path: 'Projects/T/index.html' })).toBe(false);
+  });
   it('names the count', () => {
     expect(filesLine([file('a'), file('b')])).toBe('2 working files');
     expect(filesLine([file('a')])).toBe('1 working file');
@@ -109,6 +119,16 @@ describe('MakingCard, files and tall pictures', () => {
     expect(html).toContain('data-testid="working-files-toggle"');
     expect(html).toContain(`${FILES_FOLD_OVER + 1} working files`);
     expect(html).not.toContain('data-testid="working-file"');
+  });
+  it('shows a page to read on its own line while the scripts beside it fold', () => {
+    const scripts = Array.from({ length: FILES_FOLD_OVER + 1 }, (_, i) => file(i + 1));
+    const html = render([...scripts, { path: 'Projects/T/draft page.md', caption: 'the page I propose' }]);
+    expect(html).toContain('data-testid="reading-files"');
+    expect((html.match(/data-testid="reading-file"/g) || []).length).toBe(1);
+    expect(html).toContain('draft page.md');
+    expect(html).toContain('the page I propose');
+    expect(html).toContain(`${FILES_FOLD_OVER + 1} working files`);   // the page is not counted among them
+    expect(html).not.toContain('data-testid="working-file"');           // and the scripts stay folded
   });
   it('caps how tall a picture is drawn on the trail', () => {
     const html = render([pic(1)]);

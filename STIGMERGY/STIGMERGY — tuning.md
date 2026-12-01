@@ -83,3 +83,4 @@ Six merges landed on 2026-11-10, each built in a worktree of its own from an ope
 
 - run · 2026-11-29 · a scroll's making card folds its checking pictures behind one line: a steward's "evidence": true mark decides, else a card with more than three pictures shows two; the stewards' brief says how to mark (card-pictures.js, MakingCard.jsx, scroll-view.js; `3f1f8dd1`) · taught item 11
 - run · 2026-11-29 · a scroll's making card lists the files it can only link (scripts, numbers) a line each in one list, folded behind one line past three, and draws no picture taller than 80vh (card-pictures.js, MakingCard.jsx, ArtifactSlot.jsx) · nothing new
+- run · 2026-12-01 · a .md a steward lists gets a line of its own under "to read", above the working files, and never folds with them; the README says how a card lays out its files and caps its pictures (card-pictures.js, MakingCard.jsx) · nothing new

@@ -58,15 +58,33 @@ export function isPlainFile(artifact) {
   return !!(artifact && detectArtifactType(String(artifact.path || '')) === 'file');
 }
 
+// A page of words is the exception among plain files. The brief tells a
+// steward to list a draft page in `artifacts` when it wants Loudon to read it
+// (shared.md, "list it in `artifacts`, and let the words say…"), so a .md is
+// for the reader, not working matter. It never folds: it gets a line of its
+// own above the scripts. A .txt stays with the working files: on the scrolls
+// as they stand those are logs and build files (codesign.txt, CMakeLists.txt).
+const READING_EXT = /\.(md|markdown)$/i;
+
+/** True for a plain file that is a page of words, listed to be read. */
+export function isReadingFile(artifact) {
+  return isPlainFile(artifact) && READING_EXT.test(String(artifact.path || ''));
+}
+
 /**
  * Everything a card needs to lay out its light artifacts:
- * { shown, folded, marked, files }. `files` are the ones it can only link,
- * in listed order; the rest go through foldPictures.
+ * { shown, folded, marked, reading, files }. `reading` are the pages of words
+ * and `files` the rest it can only link (scripts, numbers), each in listed
+ * order; everything else goes through foldPictures.
  */
 export function layoutLight(light) {
   const all = Array.isArray(light) ? light.filter(Boolean) : [];
-  const files = all.filter(isPlainFile);
-  return { ...foldPictures(all.filter((a) => !isPlainFile(a))), files };
+  const plain = all.filter(isPlainFile);
+  return {
+    ...foldPictures(all.filter((a) => !isPlainFile(a))),
+    reading: plain.filter(isReadingFile),
+    files: plain.filter((a) => !isReadingFile(a)),
+  };
 }
 
 /** The files' one line when they are folded. */

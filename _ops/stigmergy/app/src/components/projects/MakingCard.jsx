@@ -103,21 +103,33 @@ const PICTURE_MAX = '80vh';
 // The files a card can only link: one list, a line each (name, then what the
 // steward said it is). More than FILES_FOLD_OVER and the list folds behind one
 // line. A click opens the file in its own app and the deck stays put.
-function WorkingFiles({ files }) {
-  const [open, setOpen] = useState(false);
-  if (!files.length) return null;
-  const folds = files.length > FILES_FOLD_OVER;
+function FileRows({ files, testid, rowTestid, top = 0, label = null }) {
   const openFile = (path) => (e) => { e.preventDefault(); fetch(`/api/open?path=${encodeURIComponent(path)}`).catch(() => {}); };
-  const list = (
-    <div data-testid="working-files-list" style={{ marginTop: folds ? 6 : 0, border: '1px solid var(--phosphor-dim)', background: 'var(--phosphor-deep)', padding: '6px 10px', display: 'grid', gap: 3, fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+  return (
+    <div data-testid={testid} style={{ marginTop: top, border: '1px solid var(--phosphor-dim)', background: 'var(--phosphor-deep)', padding: '6px 10px', display: 'grid', gap: 3, fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+      {label ? <div style={{ ...dim, textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div> : null}
       {files.map((a) => (
-        <div key={a.path} data-testid="working-file" data-artifact-path={a.path} style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
+        <div key={a.path} data-testid={rowTestid} data-artifact-path={a.path} style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
           <a href={`/api/open?path=${encodeURIComponent(a.path)}`} onClick={openFile(a.path)} title="open in its own app" style={{ color: 'var(--ansi-bright-cyan)', textShadow: 'var(--glow)', textDecoration: 'underline', wordBreak: 'break-all' }}>↗ {basenameOf(a.path)}</a>
           {a.caption ? <span style={{ color: 'var(--phosphor-dim)', textShadow: 'none', maxWidth: '78ch' }}>{a.caption}</span> : null}
         </div>
       ))}
     </div>
   );
+}
+
+// A page of words a steward listed for Loudon to read (a .md). Never
+// folded: a line of its own, above the working files.
+function ReadingFiles({ files }) {
+  if (!files.length) return null;
+  return <FileRows files={files} testid="reading-files" rowTestid="reading-file" top={8} label="to read" />;
+}
+
+function WorkingFiles({ files }) {
+  const [open, setOpen] = useState(false);
+  if (!files.length) return null;
+  const folds = files.length > FILES_FOLD_OVER;
+  const list = <FileRows files={files} testid="working-files-list" rowTestid="working-file" top={folds ? 6 : 0} />;
   return (
     <div data-testid="working-files" data-count={files.length} data-open={!folds || open ? 'true' : 'false'} style={{ marginTop: 8 }}>
       {folds ? (
@@ -153,7 +165,7 @@ export default function MakingCard({ spec, index, refIndex, onNavigate, review =
   const foot = canReview && (own.size > 0 || spec.question || (spec.answers || []).length) ? (
     <SectionAnswer home={review.home} section={spec.id} question={spec.question} answers={spec.answers || []} state={state} stale={stale} review={draft} onAnswered={review.onAnswered} />
   ) : null;
-  const { shown, folded, marked, files } = layoutLight(spec.artifacts.light);
+  const { shown, folded, marked, reading, files } = layoutLight(spec.artifacts.light);
   const media = (
     <>
       {shown.length ? <ArtifactSlot payload={{ artifacts: shown }} under={under} imageMaxHeight={PICTURE_MAX} /> : null}
@@ -163,6 +175,7 @@ export default function MakingCard({ spec, index, refIndex, onNavigate, review =
           {spec.artifacts.heavy.map((a) => <HeavyArtifact key={a.path} artifact={a} under={under} />)}
         </div>
       ) : null}
+      <ReadingFiles files={reading} />
       <WorkingFiles files={files} />
     </>
   );

@@ -190,7 +190,12 @@ link, or a palace-absolute `/path`. A web address is never lifted. A card folds
 pictures behind one line (`src/lib/card-pictures.js`): those a steward marked
 `evidence: true`, or, on a card with no marks and more than three pictures, all
 but the first two. Sound never folds. The mark is read from the board message,
-so a section with no message behind it folds by count alone.
+so a section with no message behind it folds by count alone. The files a card
+can only link (a script, a file of numbers) come last as one list, a line each,
+and more than three fold behind one line. A `.md` is a page to read: it gets a
+line of its own above them and never folds. No picture on the trail is drawn
+taller than 80vh; `ArtifactSlot` takes that cap (`imageMaxHeight`) only from a
+host that passes it, and a picture's open chip still opens it at full size.
 
 - `GET /api/projects` — the rows (`projects`, `services`, `ceremonies`, `pages`) + the lane's worker status.
 - `GET /api/projects/scroll?home=<Title>[&write=1]` — any page's scroll with a live Now
