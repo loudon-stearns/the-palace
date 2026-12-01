@@ -1,0 +1,18 @@
+{
+ "reference": "renders/moog-bass.wav",
+ "reference_rms_db": -12.4,
+ "renders": {
+  "vital": {
+   "from": "proofs/2026-12-01-moog-bass/moog-bass-vital.wav",
+   "rms_db": -16.9,
+   "gain_db": 4.4,
+   "held_at_-1dBFS": false
+  },
+  "serum": {
+   "from": "proofs/2026-12-01-moog-bass/moog-bass-serum.wav",
+   "rms_db": -22.1,
+   "gain_db": 9.7,
+   "held_at_-1dBFS": false
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "card": "Moog Bass",
+ "tempo": 110,
+ "notes": [
+  {
+   "time": 0.0917,
+   "duration": 0.4817,
+   "pitch": 36,
+   "velocity": 100
+  },
+  {
+   "time": 0.5917,
+   "duration": 0.4817,
+   "pitch": 36,
+   "velocity": 100
+  },
+  {
+   "time": 1.0917,
+   "duration": 0.4817,
+   "pitch": 31,
+   "velocity": 100
+  },
+  {
+   "time": 1.5917,
+   "duration": 0.475,
+   "pitch": 34,
+   "velocity": 100
+  }
+ ],
+ "from": "cards/moog-bass.yaml render, read as the site voice reads a mono line of eighths (on-moog.py schedule): seconds times tempo/60"
+}

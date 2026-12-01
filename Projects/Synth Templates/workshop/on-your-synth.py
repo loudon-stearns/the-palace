@@ -3,7 +3,7 @@
 Usage: python3 on-your-synth.py cards/house-bass.yaml [out.html]. Generated; edit the card, not the output."""
 import sys, html, yaml
 card = yaml.safe_load(open(sys.argv[1])); out = sys.argv[2] if len(sys.argv) > 2 else f"proofs/{card['id']}-on-your-synth.html"
-B = {'osc1':'Oscillator 1','sub':'Sub oscillator','mix':'Mixer','filter1':'Filter 1','fenv':'Filter envelope','aenv':'Amplitude envelope','mode':'Voice mode'}
+B = {'osc1':'Oscillator 1','osc2':'Oscillator 2','sub':'Sub oscillator','noise':'Noise oscillator','mix':'Mixer','filter1':'Filter 1','filter2':'Filter 2','amp':'Amplifier','fx':'Effects','fenv':'Filter envelope','aenv':'Amplitude envelope','menv':'Modulation envelope','lfo1':'LFO 1','lfo2':'LFO 2','key':'Keyboard','vel':'Velocity','mode':'Voice mode'}   # the site's BLOCKNAME, so no block is shortened
 P = {'voices':'Voices','wave':'Waveform','level':'Level','type':'Filter type','cutoff':'Cutoff frequency','resonance':'Resonance',
      'amount':'Envelope amount','shape':'Attack, decay, sustain, release','glide':'Glide time'}
 S = {'exact':'exact','near':'start here, finish by ear','look':'by eye on its display','unchecked':'from the manual, not yet seen'}

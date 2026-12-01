@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synth Templates — a card's Ableton Wavetable mapping, made into a real .adv preset Loudon drops on a track in Live.
 
-usage: ~/.venvs/palace-vital/bin/python on-wavetable.py [house-bass | pluck-bass | acid-bass]
+usage: ~/.venvs/palace-vital/bin/python on-wavetable.py [house-bass | pluck-bass | acid-bass | moog-bass]
   needs pyyaml and mido (the palace-vital venv has both) and Generative Preset Development's ableton-wavetable/ beside this project.
   writes proofs/<date>-on-wavetable/
     House Bass (Synth Templates).adv   the preset: drag it onto a MIDI track in Live 12
@@ -236,6 +236,76 @@ def acid_bass(voc):
     ]
 
 
+# Moog Bass (2026-12-01): the fourth card. A saw on Osc 1 and a square an octave down on Osc 2 at equal level, the zipper: the square's
+# odd partials fall between the saw's, so the two read as one fat wave. The filter envelope bites and then holds slightly open on a low
+# sustain, the first card whose filter does not close; the amp holds at 'held' (0.7). The ladder is Wavetable's PRD circuit (Live's
+# ladder model, after the Moog Prodigy), read as index 4 of Clean, OSR, MS2, SMP, PRD from the order Live shows them, not seen in the
+# file; the light drive is Filter 1 Drive at 3 dB. The times, the sustain and the envelope depth are the ones fitted on Vital when
+# on-moog.py has run; the cutoff stays the reference's 150 Hz at C2, since Vital's fitted 460 Hz is its own ladder's offset, not ours.
+MOOG = {"fdecay": 0.0986, "adecay": 0.575, "arelease": 0.0986, "depth_oct": 2.0, "fsus": 0.46}
+
+
+def moog_bass(voc):
+    T = lambda w: float(voc["time"][w])
+    fit = sorted((HERE / "proofs").glob("*-moog-bass/moog-bass-compare.json"))
+    k = dict(MOOG)
+    if fit:
+        k.update({kk: v for kk, v in json.load(open(fit[-1]))["synths"]["vital"]["chose"].items() if kk in MOOG})
+    return [
+        ("MonoPoly", 0, "0 mono · 1 poly", "near", "mode: mono, as a Minimoog"),
+        ("Voice_Global_Glide", 0, "s", "exact", "glide: none, the taste default"),
+        ("Voice_Unison_Mode", 0, "0 none", "exact", "one voice, no unison"),
+        ("Voice_Oscillator1_On", "true", "", "exact", "osc 1 on"),
+        ("SpriteName1", "Basic Shapes", "wavetable name", "exact", "Live's own sine–triangle–saw–square table"),
+        ("Voice_Oscillator1_Wavetables_WavePosition", 2 / 3, "0..1 across 4 frames", "exact", "the saw frame, the third of four: all the harmonics"),
+        ("Voice_Oscillator1_Effects_EffectMode", 0, "0 none", "exact", "no warp or fold on the saw"),
+        ("Voice_Oscillator1_Gain", 1.0, "linear", "exact", "osc 1 at full"),
+        ("Voice_Oscillator2_On", "true", "", "exact", "osc 2 on: the square under the saw"),
+        ("SpriteName2", "Basic Shapes", "wavetable name", "exact", "the same table"),
+        ("Voice_Oscillator2_Wavetables_WavePosition", 1.0, "0..1 across 4 frames", "exact", "the square frame, the last of four: odd harmonics only"),
+        ("Voice_Oscillator2_Pitch_Transpose", -12, "semitones", "exact", "an octave under the saw: a complete series between them"),
+        ("Voice_Oscillator2_Gain", 1.0, "linear", "near", "'equal to osc1'; Vital's fitted level said equal too"),
+        ("Voice_SubOscillator_On", "false", "", "exact", "no sub: Osc 2 is the low octave"),
+        ("Voice_Filter1_On", "true", "", "exact", "filter 1 on"),
+        ("Voice_Filter1_Type", 0, "0 lowpass/highpass", "exact", "low pass"),
+        ("Voice_Filter1_CircuitLpHp", 4, "0 Clean · 1 OSR · 2 MS2 · 3 SMP · 4 PRD", "unchecked", "PRD, the ladder: index read from the order Live lists them, not seen in a file"),
+        ("Voice_Filter1_Slope", 1, "0 = 12 dB · 1 = 24 dB", "exact", "24 dB: four poles"),
+        ("Voice_Filter1_Frequency", 150.0, "Hz", "near", "'dark' where the reference sits at C2 (300 Hz at middle C, half keytracking)"),
+        ("Voice_Filter1_Resonance", 0.15, "0..1.25 (shown as %)", "near", "'little'"),
+        ("Voice_Filter1_Drive", 3.0, "dB", "near", "'light': warmth in the filter; the reference voice has none, so this is the card's, not the render's"),
+        ("Voice_Filter2_On", "false", "", "exact", "filter 2 off"),
+        ("Voice_Modulators_AmpEnvelope_Times_Attack", T("instant"), "s", "near", "'instant'"),
+        ("Voice_Modulators_AmpEnvelope_Times_Decay", k["adecay"], "s", "near", "'medium', as fitted on Vital"),
+        ("Voice_Modulators_AmpEnvelope_Sustain", 0.7, "linear", "near", "'held': the note holds while the key is down"),
+        ("Voice_Modulators_AmpEnvelope_Times_Release", k["arelease"], "s", "near", "'short', as fitted on Vital"),
+        ("Voice_Modulators_Envelope2_Times_Attack", T("instant"), "s", "near", "'instant'"),
+        ("Voice_Modulators_Envelope2_Times_Decay", k["fdecay"], "s", "near", "'short': the bite, as fitted on Vital"),
+        ("Voice_Modulators_Envelope2_Values_Initial", 0.0, "0..1", "exact", "starts closed"),
+        ("Voice_Modulators_Envelope2_Values_Peak", 1.0, "0..1", "exact", "full peak: no velocity on this card"),
+        ("Voice_Modulators_Envelope2_Values_Sustain", round(k["fsus"], 4), "0..1", "near", "'low': the filter settles slightly open, as fitted on Vital"),
+        ("Voice_Modulators_Envelope2_Values_Final", 0.0, "0..1", "exact", "ends closed"),
+        ("Voice_Modulators_Envelope2_Times_Release", k["arelease"], "s", "near", "'short', with the amp"),
+    ] + [  # the hedge on which envelope slot 1 is: Env 3 carries the same bite
+        (n.replace("Envelope2", "Envelope3"), v, u, s_, "the same as Env 2, a hedge on which envelope slot 1 is")
+        for n, v, u, s_, _ in [
+            ("Voice_Modulators_Envelope2_Times_Attack", T("instant"), "s", "near", ""),
+            ("Voice_Modulators_Envelope2_Times_Decay", k["fdecay"], "s", "near", ""),
+            ("Voice_Modulators_Envelope2_Values_Initial", 0.0, "0..1", "exact", ""),
+            ("Voice_Modulators_Envelope2_Values_Peak", 1.0, "0..1", "exact", ""),
+            ("Voice_Modulators_Envelope2_Values_Sustain", round(k["fsus"], 4), "0..1", "near", ""),
+            ("Voice_Modulators_Envelope2_Values_Final", 0.0, "0..1", "exact", ""),
+            ("Voice_Modulators_Envelope2_Times_Release", k["arelease"], "s", "near", "")]
+    ], [
+        ("Voice_Filter1_Frequency", SLOT["env2"], round(k["depth_oct"] / KNOB_OCTAVES, 4), "near",
+         f"Env 2 opens the cutoff {k['depth_oct']} octaves, read as {k['depth_oct']} of the knob's ten"),
+        ("Voice_Filter1_Frequency", SLOT["note"], 0.5, "near", "half keytracking, as the reference: the Note row at 50 %. Read, not seen"),
+        ("Voice_Global_AmpModulation", SLOT["velocity"], 0.5, "near", "velocity on the amp at Wavetable's default 50 %, kept; the line is all velocity 100"),
+        ("Voice_Oscillator1_Wavetables_WavePosition", SLOT["modwheel"], 0.0, "exact", "the init's mod wheel on wave position, cleared: the saw stays a saw"),
+        ("Voice_Oscillator1_Wavetables_WavePosition", SLOT["slide"], 0.0, "exact", "its MPE copy, cleared"),
+        ("Voice_Oscillator1_Effects_Effect1", SLOT["aftertouch"], 0.0, "exact", "the init's pressure on osc effect, cleared"),
+    ]
+
+
 def midi_tied_line(card, path):
     """the reference's sixteenth line as a clip, the third and fifth notes tied: each begins at its time while the note before holds on
     0.02 beats past it, so a mono synth in Live glides into it; an untied note ends 10 ms before the next"""
@@ -266,7 +336,8 @@ def midi_line(card, path):
     tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(r["tempo"]), time=0))
     tr.append(mido.MetaMessage("track_name", name=f"{card['name']} - reference notes", time=0))
     gap = round(0.01 / (60 / r["tempo"]) * tpb); now = 0
-    for i, (n, v) in enumerate(zip(r["note"], r["velocity"])):
+    vs = r["velocity"] if isinstance(r["velocity"], list) else [r["velocity"]] * len(r["note"])   # one velocity for every note (the Moog bass)
+    for i, (n, v) in enumerate(zip(r["note"], vs)):
         on = i * tpb // 2; off = on + tpb // 2 - gap
         tr.append(mido.Message("note_on", note=num(n), velocity=v, time=on - now)); now = on
         tr.append(mido.Message("note_off", note=num(n), velocity=0, time=off - now)); now = off
@@ -291,10 +362,10 @@ def midi_pattern(card, path):
 
 
 def main():
-    assert CARD in ("house-bass", "pluck-bass", "acid-bass"), "only the house, pluck and acid basses have Wavetable builders so far"
+    assert CARD in ("house-bass", "pluck-bass", "acid-bass", "moog-bass"), "only the house, pluck, acid and Moog basses have Wavetable builders so far"
     card = yaml.safe_load(open(HERE / "cards" / f"{CARD}.yaml")); voc = yaml.safe_load(open(HERE / "vocabulary.yaml"))
     OUT.mkdir(parents=True, exist_ok=True)
-    xml = read_adv(str(INIT)); params, mods = {"pluck-bass": pluck_bass, "acid-bass": acid_bass}.get(CARD, house_bass)(voc); log = []
+    xml = read_adv(str(INIT)); params, mods = {"pluck-bass": pluck_bass, "acid-bass": acid_bass, "moog-bass": moog_bass}.get(CARD, house_bass)(voc); log = []
     for name, val, unit, sure, why in params:
         if name.startswith("SpriteName"):
             xml = set_text(xml, name, val)
@@ -308,14 +379,14 @@ def main():
     xml = set_text(xml, "UserName", name)
     # read every written value back from the XML before it goes out
     for e in log:
-        if "←" in e["param"] or e["param"] in ("MonoPoly", "SpriteName1", "Voice_Unison_Mode", "Voice_Oscillator1_Effects_EffectMode"):
+        if "←" in e["param"] or e["param"] in ("MonoPoly", "SpriteName1", "SpriteName2", "Voice_Unison_Mode", "Voice_Oscillator1_Effects_EffectMode"):
             continue
         got = get_param(xml, e["param"])
         want = e["value"]
         ok = (str(got).lower() == str(want).lower()) if isinstance(want, str) else abs(float(got) - float(want)) < 1e-6
         assert ok, (e["param"], got, want)
     adv = OUT / f"{name}.adv"; size = write_adv(xml, str(adv))
-    {"pluck-bass": midi_line, "acid-bass": midi_tied_line}.get(CARD, midi_pattern)(card, OUT / f"{CARD}-pattern.mid")
+    {"pluck-bass": midi_line, "acid-bass": midi_tied_line, "moog-bass": midi_line}.get(CARD, midi_pattern)(card, OUT / f"{CARD}-pattern.mid")
     shutil.copy(HERE / "renders" / f"{CARD}.wav", OUT / f"{CARD}-reference.wav")
     mods_after = {k: v for k, v in get_mods(xml).items()}
     json.dump({"card": CARD, "preset": adv.name, "bytes": size, "from": "Live 12 factory init Wavetable",

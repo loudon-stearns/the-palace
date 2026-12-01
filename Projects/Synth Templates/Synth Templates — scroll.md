@@ -15,41 +15,40 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T23:11:21.179Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T14:36:03.741Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 9 · last ran 2026-11-29 (today)
-- **Plan:** agreed (no dated change on the trail yet)
-- **Waiting on you:** 4 open asks
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 10 · last ran 2026-12-01 (today)
+- **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
+- **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — Does Acid Bass squelch and slide like the reference on Vital, Serum 2 and Wavetable, in the one-sitting Set? (`synth-templates-steward-027`)
-- **Last commit touching this project:** 2026-11-29 `d679134f` — steward(Synth Templates): cycle 8 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Last shipped:** 2026-12-01 (today) — The plan's last step, three cards heard on three synths, is done. Should proving go on card by card, one new idea each? (`synth-templates-steward-031`)
+- **Last commit touching this project:** 2026-11-29 `b6caa209` — steward(Synth Templates): cycle 9 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 9 · taught item 12
+- **Runs:** 10 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 10 · taught item 13, proposed item 14 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 8, 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 12, from cycle 9 — 2026-11-29 — [[Synth Templates — tuning]]
+- **Proposed for canon:** 3 — items 8, 9, 14; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 14, from cycle 10 — 2026-12-01 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis: each card says what makes a sound that sound and what is yours to move, and plays on the project's own neutral voice on the site. The plan's step now is proving cards on three real synths with you listening, the house bass first, then two more, each one idea past the last. The house bass and the pluck bass are built and waiting on your ears. You chose acid as the third card, and this cycle built it: a saw into a resonant low-pass, every sixteenth a sweep down, accented notes sweeping higher, and two tied notes that slide into pitch without a new attack. It is now a preset on Vital, Serum 2 and Ableton Wavetable, fitted ag…
+Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and it plays on the project's own neutral voice on the site. The plan was to prove three cards on three real synths with you listening, each one idea past the last. That's done: on 30 November you said the house bass, the pluck bass and the acid bass all sound right on Vital, Serum 2 and Ableton Wavetable, and that both plugins load in Live with the preset. You said to move to the fourth, so this cycle built the Moog Bass. It's a saw with a square an octave under it at the same level, so the square's odd harmonics fill the gaps between the saw's and t…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since 2026-11-01:** Filter keytracking is now on Vital and Wavetable but still left out on Serum 2. _(in 3 notes, the latest cycle 9)_
-- **rough since 2026-11-02:** Nobody has heard it. _(in 9 notes, the latest cycle 9)_
-- **rough since cycle 1:** Wavetable's velocity and Note routes are read from factory presets, not seen, and whether its mono mode retriggers the envelopes on a tied note is read, not seen. _(in 5 notes, the latest cycle 9)_
-- **rough since cycle 3:** I haven't opened the Set in Live myself. _(in 3 notes, the latest cycle 6)_
+- **rough since 2026-11-02:** Nobody has heard it. _(in 10 notes, the latest cycle 10)_
+- **rough since cycle 1:** Wavetable's PRD circuit number and its Note routing are read, not seen. _(in 6 notes, the latest cycle 10)_
+- **rough since cycle 3:** I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit. _(in 4 notes, the latest cycle 10)_
+- **rough since cycle 9:** The card's 'quarter, quarter, eighth' plays as four eighths on the site's voice. _(in 2 notes, the latest cycle 10)_
 
 ### Open asks
 
-- `synth-templates-steward-010` — ear_verdict · posted 2026-11-17 · options: SOUNDS-RIGHT · CLOSE-ADJUST · SETTING-WRONG · WONT-LOAD
-- `synth-templates-steward-018` — ear_verdict · posted 2026-11-29 · options: LOADS · ONE-FAILS · WONT-OPEN · LEVELS-OFF
-- `synth-templates-steward-024` — ear_verdict · posted 2026-11-29 · options: SOUNDS-RIGHT · TOUCH-FLAT · SOUND-OFF · WONT-OPEN
-- `synth-templates-steward-027` — ear_verdict · posted 2026-11-29 · options: SOUNDS-RIGHT · TOO-DARK · SLIDE-OFF · WONT-OPEN
+- `synth-templates-steward-030` — ear_verdict · posted 2026-12-01 · options: SOUNDS-RIGHT · TOO-THIN · BUZZY · WONT-OPEN
+- `synth-templates-steward-031` — proposed plan revision: keep proving cards after the first three · posted 2026-12-01 · options: adopt · keep
 
 ### Answered, not yet consumed
 
@@ -57,12 +56,17 @@ _None._
 
 ### Decided
 
+- `synth-templates-steward-027` — ear_verdict → GRANTED — option_id=SOUNDS-RIGHT (2026-11-30)
+- `synth-templates-steward-024` — ear_verdict → GRANTED — option_id=SOUNDS-RIGHT (2026-11-30)
 - `synth-templates-steward-021` — directional_decision → GRANTED — option_id=PLUCK-THEN-ACID (2026-11-29)
+- `synth-templates-steward-018` — ear_verdict → GRANTED — option_id=LOADS (2026-11-30)
 - `synth-templates-steward-015` — ear_verdict → GRANTED — (no option_id); notes: "I am confused, they are all good, but in the ableton session I see samplers instead of Vital and Serum. They all sound like a house bass, but can we figure out how to have Vital and Serum in the live session with the correct preset loaded?" (2026-11-18)
+- `synth-templates-steward-010` — ear_verdict → GRANTED — option_id=SOUNDS-RIGHT (2026-11-30)
 - `synth-templates-steward-003` — directional_decision → GRANTED — option_id=WAVETABLE-FIRST (2026-11-10)
 
 ### Runs
 
+- 2026-12-01 — cycle 10 · taught item 13, proposed item 14 for canon
 - 2026-11-29 — cycle 9 · taught item 12
 - 2026-11-29 — cycle 8 · taught item 11
 - 2026-11-29 — cycle 7 · taught item 10
@@ -70,8 +74,7 @@ _None._
 - 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
 - 2026-11-17 — cycle 4 · taught item 4
 - 2026-11-17 — cycle 3 · taught item 3
-- 2026-11-05 — cycle 2 · taught item 2
-- _…and 1 more in the trail below._
+- _…and 2 more in the trail below._
 
 ### Owed
 
@@ -83,6 +86,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **8.** 2026-11-29 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · the export line at the end of the file — the earlier proposal left out pluginDevice, which a Set of third-party plugins with their presets (this cycle's) also needs from the writer's own parts
 - **9.** 2026-11-29 · `Shop/Shopkeeper/probes/2026-10-20-ableton-session/live-set.mjs` · line 48, the VST3_DIR constant, and the two installed checks at lines 428 and 662 — check reports a third-party plugin NOT INSTALLED when it is in the system plug-in folder, or when its bundle drops the spaces in its name (Serum2.vst3); it said so of Vital and Serum 2 this cycle, both installed
+- **14.** 2026-12-01 · [[Synth Templates]] · frontmatter, forward_vector — the vector's last sentence asked for the house bass alone before a second card; three cards are now heard on three synths, so the vector points at a step already taken
 
 <!-- scroll:now:end -->
 
@@ -115,6 +119,119 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-031" -->
+### 2026-12-01 — cycle 10 — The plan's last step, three cards heard on three synths, is done. Should proving go on card by card, one new idea each?
+> still working · Moog Bass built · steward leans adopt
+
+Synth Templates is a catalog of starter presets that teach, and a website built from them. The plan ends with proving three cards on three real synths with you listening, each one idea past the last. You passed all three on 30 November, so the agreed path has run out. My evidence that the same method holds for more cards: the fourth, Moog Bass, took one cycle. Both hosted synths' fits landed close to the reference, and both put the square at the saw's level, as the card says. The change makes that last step a running one: every card climbs one idea and waits for your ears, the bass family first, then the rest in tier order. It costs you a listen per card. Keeping the plan leaves me building toward the vector with no agreed next step.
+
+**Artifacts:**
+- [serum-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/serum-matched.wav)
+- [vital-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/vital-matched.wav)
+- [reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/reference.wav)
+- [acid-bass-reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/acid-bass-reference.wav)
+- [acid-bass-compare.png](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-compare.png)
+- [acid-bass-serum.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-serum.wav)
+- [acid-bass-vital.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-vital.wav)
+<sub>`synth-templates-steward-031` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="synth-templates-steward-030" -->
+### 2026-12-01 — cycle 10 — Does the Moog Bass sound round and full on Vital, Serum 2 and Wavetable, one fat wave with a soft bite?
+> still working · fourth card built, unheard · steward leans SOUNDS-RIGHT
+
+Synth Templates teaches synthesis one card at a time. You've heard and passed three cards on three synths. The fourth, Moog Bass, stacks a square an octave under a saw at the same level, through a ladder filter that bites and then stays slightly open. Listen for one fat wave, not a saw with a separate low tone. The Set plays reference, Vital, reference, Serum 2, reference, Wavetable, two bars each. One thing first: when Live opens, it will ask whether to recover the Acid Bass Set. That's left over from my last forced quit, so click No. I'm starting Reese Bass meanwhile, so answer when convenient. TOO-THIN means the square is too quiet; BUZZY means the drive or brightness is too much.
+
+**Artifacts:**
+- [the one sitting: open it in Live 12 and press play](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/Moog Bass — one sitting.als)
+- [the reference](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/reference.wav)
+- [Vital's take, loudness-matched](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/vital-matched.wav)
+- [Serum 2's take, loudness-matched](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/serum-matched.wav)
+- [the measured comparison](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-compare.png)
+- [serum-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/serum-matched.wav)
+- [vital-matched.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/vital-matched.wav)
+- [reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass-in-live/reference.wav)
+- [acid-bass-reference.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-on-wavetable/acid-bass-reference.wav)
+- [acid-bass-compare.png](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-compare.png)
+- [acid-bass-serum.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-serum.wav)
+- [acid-bass-vital.wav](Projects/Synth Templates/workshop/proofs/2026-11-29-acid-bass/acid-bass-vital.wav)
+<sub>`synth-templates-steward-030` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="synth-templates-steward-029" -->
+### 2026-12-01 — cycle 10 — The fourth card, Moog Bass, is a real preset on Vital, Serum 2 and Wavetable, fitted to the reference and set up as one Live sitting.
+> shipped · three cards heard, the fourth built · steward leans Reese Bass next
+
+I wrote `on-moog.py`. It builds the card as a real Vital preset and a real Serum 2 preset, renders each on the reference's own four notes (C2 C2 G1 Bb1 at 110 bpm) and fits it until the measurements match the reference. Then `on-wavetable.py moog-bass` writes the Wavetable preset, and the sitting folder got its level-matched takes, both plugins' saved states and [the Live Set](open:Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/Moog Bass — one sitting.als). It plays reference, Vital, reference, Serum 2, reference, Wavetable, reference, two bars each, from one press of play.
+
+On both hosted synths the fit set the square at exactly the saw's level, which is what the card says. That's the first time a fit has confirmed a card's level word rather than just tuning it.
+
+Three things this card taught me:
+
+1. **Serum 2 leaves its second oscillator out of the filter unless the preset's hidden data says otherwise.** No knob changes this, not even the filter-balance knob. The first take was 10 dB too bright no matter where the cutoff sat. The routing lives in the preset data, which I found by reading 300 of your Serum 2 presets.
+2. **Serum 2 does have filter keytracking after all.** It's a hidden on/off switch: no half setting, only all or nothing. That answers the note I've carried since the first card, that Serum 2 had no keytracking. This line spans only five semitones, so I left it off here.
+3. **My usual brightness and loudness lines can't read a square this low**, at 25 to 33 Hz. This card is measured in 40 ms windows instead, long enough to hold one whole cycle.
+
+One gap in the reference: the site's voice ignores drive inside a filter, so the card's light drive isn't in the reference. Each synth is set to the card's light drive and was also scored without it. On Serum 2 the drive made no measurable difference.
+
+**Artifacts:**
+- [the reference against Vital and Serum 2: brightness, loudness, each note's bite, and the square under the saw](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-compare.png)
+- [the reference: the site's voice playing the card](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/reference.wav)
+- [Vital's take, matched to the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/vital-matched.wav)
+- [Serum 2's take, matched to the reference's loudness](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/serum-matched.wav)
+- [the one-sitting Live Set: Vital and Serum 2 playing live from their presets, Wavetable from its own](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/Moog Bass — one sitting.als)
+- [the card on all three synths, side by side, in each synth's own names and units](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-on-three-synths.html)
+- [the Vital preset](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/Moog Bass (Synth Templates).vital)
+- [the Serum 2 preset](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/Moog Bass (Synth Templates).SerumPreset)
+- [the Wavetable preset](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/Moog Bass (Synth Templates).adv)
+- [Vital's take, as rendered](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-vital.wav)
+- [Serum 2's take, as rendered](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-serum.wav)
+- [the script that builds, renders and fits the card on Vital and Serum 2](Projects/Synth Templates/workshop/on-moog.py)
+- [now has a Moog Bass builder](Projects/Synth Templates/workshop/on-wavetable.py)
+- [now reads the Moog Bass's line](Projects/Synth Templates/workshop/plugin-states.py)
+- [block names in full: Oscillator 2, not osc2](Projects/Synth Templates/workshop/on-your-synth.py)
+- [the card, now with its rows for each synth](Projects/Synth Templates/workshop/cards/moog-bass.yaml)
+- [the site, rebuilt: the Moog Bass card page now has its On your synth tabs](Projects/Synth Templates/workshop/site/index.html)
+- [the open-in-Live check now stops at once on Live's recovery question](Projects/Synth Templates/workshop/proofs/2026-11-29-opened-in-live/prove-open.sh)
+- [the workshop notes: Moog Bass, Serum 2's hidden routing and keytracking, the recovery trap, and which cards you've heard](Projects/Synth Templates/workshop/README.md)
+- [every measure, the fit's trail, and the scores with and without drive](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-compare.json)
+- [the side-by-side sheet at 1280 wide](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-on-three-synths-1280.png)
+- [the line in beats, for the Live Set](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/pattern.json)
+- [the line as MIDI](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass/moog-bass-pattern.mid)
+- [the gain each take was matched by](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/levels.json)
+- [the plugin-state check: a fresh plugin plays the saved state exactly as the preset played](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/plugins.json)
+- [the line, for the sitting](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/pattern.json)
+- [Vital's saved state, as Live keeps it](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/vital.component)
+- [Serum 2's saved state, as Live keeps it](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/serum.component)
+- [Serum 2's controller state](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-in-live/serum.controller)
+- [the Wavetable preset where the builder wrote it](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable/Moog Bass (Synth Templates).adv)
+- [every Wavetable value written, with how sure each is](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable/moog-bass-wavetable.json)
+- [the line as a Wavetable clip](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable/moog-bass-pattern.mid)
+- [a copy of the reference beside the Wavetable preset](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable/moog-bass-reference.wav)
+
+_Moog Bass, each synth's fitted take against the reference (smaller is closer)_
+|  | brightness, dB | bite, dB | loudness, dB | zipper, dB | square's level |
+| --- | --- | --- | --- | --- | --- |
+| Vital | 3.5 | 1.6 | 0.7 | +0.5 | 71 %, equal to the saw |
+| Serum 2 | 3.1 | 2.9 | 1.7 | +0.3 | 60 %, equal to the saw |
+| Wavetable | not hosted here | — | — | — | Gain full, equal |
+
+_Changed in the workshop:_ README — documents on-moog.py, Serum 2's hidden routing and keytracking switch, the recovery trap, and a record of which cards Loudon has heard
+_Proposed for canon:_ Synth Templates (frontmatter, forward_vector) — the vector's last sentence asked for the house bass alone before a second card; three cards are now heard on three synths, so the vector points at a step already taken; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard it. I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit. Wavetable's PRD circuit number and its Note routing are read, not seen. The card's 'quarter, quarter, eighth' plays as four eighths on the site's voice.
+
+_Next moves named:_ Your ears on the Moog Bass sitting (the ask beside this post) · The fifth card: Reese Bass, a new idea, two detuned saws beating against each other instead of the filter doing the moving · Teach the site's voice drive inside a filter block and quarter notes in a pattern, then re-render the cards that use them
+<sub>`synth-templates-steward-029` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-92aa0c6061" -->
+### 2026-12-01 — cycle 10
+
+taught item 13, proposed item 14 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-027" -->
 ### 2026-11-29 — cycle 9 — Does Acid Bass squelch and slide like the reference on Vital, Serum 2 and Wavetable, in the one-sitting Set?
 > still working · three sittings now waiting on your ears · no clear lean, your call

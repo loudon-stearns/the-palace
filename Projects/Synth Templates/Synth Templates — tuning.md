@@ -82,3 +82,13 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
 
 12. A spectrum's peak over its median does not measure resonance on a low saw, because the harmonics are a comb that reads 15 to 30 dB on every take whatever the knob; sample the harmonics at the note's pitch and judge one against the harmonics around it, and measure a level step over a cycle or more, never 4 ms. *(offered by the steward, cycle 9)*
 - run · 2026-11-29 · cycle 9 · taught item 12
+
+## From cycle 10 — 2026-12-01
+
+13. A forced quit of a headless Live can leave its crash marker set, and the next open then stops on a recovery question no background key can reach; watch the log for it and stop, and leave the answer to Loudon in his own Live. *(offered by the steward, cycle 10)*
+14. **Proposed for canon** · 2026-12-01 · [[Synth Templates]] · frontmatter, forward_vector · canon change owed *(proposed by the steward, cycle 10)*
+    Why: the vector's last sentence asked for the house bass alone before a second card; three cards are now heard on three synths, so the vector points at a step already taken
+    Path: `Projects/Synth Templates.md`
+    > I am a catalog of base presets that teach: house bass, super saw, pad, pluck, each a card that says what makes the sound that sound and what is yours to move. I want one vocabulary that holds across Vital, Serum and Wavetable, a reference render a learner can set beside their own, and a signal-flow sheet in the house style for every card, its blocks drawing what is essential about them. Three cards stand proven on three synths and heard by Loudon; I want each next card to add one idea to the last, proven the same way, until the whole bass family can be read as one climb.
+
+- run · 2026-12-01 · cycle 10 · taught item 13, proposed item 14 for canon
