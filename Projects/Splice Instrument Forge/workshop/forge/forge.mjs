@@ -71,7 +71,7 @@ if (verb === 'build') {
   if (r.kind === 'kit' || r.kind === 'stack') run('node', [BUILDERS[r.kind], 'build', file, ...rest]);
   else if (r.kind === 'instrument') {
     const samples = path.resolve(dir, r.samples || 'samples');
-    run(PY, ['-I', path.join(SAMPLER, 'detect-roots.py'), samples], dir);            // writes roots.json beside the samples folder
+    run(PY, ['-I', path.join(SAMPLER, 'detect-roots.py'), samples, ...(r.roots_from === 'names' ? ['--trust-names'] : [])], dir);   // "roots_from": "names" trusts the note in each filename (growls, 2026-12-01)            // writes roots.json beside the samples folder
     run(PY, ['-I', path.join(SAMPLER, 'build-sfz.py'), r.name, '--release', String(r.release ?? 0.4)], dir);
     run('node', [WRITER, 'library', path.join(dir, r.name + '.sfz'), '--out', path.join(dir, r.name + '.als'), '--tempo', String(r.tempo || 100), ...rest]);
     run(PY, ['-I', path.join(SAMPLER, 'als-to-adv.py'), path.join(dir, r.name + '.als'), path.join(dir, r.name + '.adv')], dir);
@@ -84,8 +84,9 @@ if (verb === 'build') {
 
 if (verb === 'check') {
   const xml = zlib.gunzipSync(fs.readFileSync(file)).toString('utf8');
-  if (xml.includes('<DrumGroupDevice ')) run('node', [BUILDERS.kit, 'check', file]);
-  else if (/<AudioTrack Id=/.test(xml) && xml.includes('<SelectedDocumentViewInMainWindow Value="1" />')) run('node', [BUILDERS.stack, 'check', file]);
+  // a Session Set comes first: since move eight a stack may hold a lifted Drum Rack, and the kit checker reads one track only
+  if (/<AudioTrack Id=/.test(xml) && xml.includes('<SelectedDocumentViewInMainWindow Value="1" />')) run('node', [BUILDERS.stack, 'check', file]);
+  else if (xml.includes('<DrumGroupDevice ')) run('node', [BUILDERS.kit, 'check', file]);
   else run('node', [WRITER, 'check', file]);
   process.exit(0);
 }
@@ -124,7 +125,7 @@ if (verb === 'note') {
   const words = rest.filter((x, i) => !x.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--'))).join(' ').trim();
   if (!file.endsWith('.als') || !fs.existsSync(file) || !words) { console.error('note <set.als> "<what was said>" [--from Loudon] [--board <id>]'); process.exit(2); }
   const xml = zlib.gunzipSync(fs.readFileSync(file)).toString('utf8');
-  const kind = xml.includes('<DrumGroupDevice ') ? 'kit' : /<AudioTrack Id=/.test(xml) && xml.includes('<SelectedDocumentViewInMainWindow Value="1" />') ? 'stack' : 'instrument';
+  const kind = /<AudioTrack Id=/.test(xml) && xml.includes('<SelectedDocumentViewInMainWindow Value="1" />') ? 'stack' : xml.includes('<DrumGroupDevice ') ? 'kit' : 'instrument';
   const all = readNotes();
   all.push({ date: new Date().toISOString().slice(0, 10), set: path.relative(PALACE, file), name: path.basename(file, '.als'), kind, from: flag('--from') || 'Loudon', words, ...(flag('--board') ? { board: flag('--board') } : {}) });
   fs.writeFileSync(NOTES, JSON.stringify(all, null, 1) + '\n');

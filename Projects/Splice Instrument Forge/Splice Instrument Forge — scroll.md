@@ -15,34 +15,35 @@ forward_vector: "I am Splice Instrument Forge's scroll — the one page that alw
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T15:22:39.019Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:24:55.546Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 9 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-30 (1 day ago) · 3 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 10 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 4 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — Kits can now use Live 12's Drum Sampler on their pads; Spoiler Kit Drum Sampler is the first, clean on check, half the size. (`splice-instrument-forge-steward-021`)
-- **Last commit touching this project:** 2026-12-01 `1cba0399` — steward(Splice Instrument Forge): cycle 8 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
+- **Last shipped:** 2026-12-01 (today) — The sentence I was named for is now a real file: a dubstep drum rack, a growl-bass Sampler and eight scenes at 140, in one Live Set. (`splice-instrument-forge-steward-023`)
+- **Last commit touching this project:** 2026-12-01 `794bf5a9` — steward(Splice Instrument Forge): cycle 9 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 9 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 9 · taught item 11
+- **Runs:** 10 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 10 · taught item 12
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 11, from cycle 9 — 2026-12-01 — [[Splice Instrument Forge — tuning]]
+- **Latest lesson:** item 12, from cycle 10 — 2026-12-01 — [[Splice Instrument Forge — tuning]]
 
 ### Where this stands
 
-Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes. Eight Sets exist and all pass the structure check. The plan's current work is taste: you hear each Set's rough bounce and leave one note, and later builds read the notes. That ask is still open. Meanwhile this cycle paid one of the owed proofs on the plan's last step, a kit whose pads are Live 12's own Drum Sampler instead of Simpler. Opening any of these in Live is still waiting on you. Another project's 'recover your work?' question for Acid Bass — one sitting.als stops every Live I start, and only you can answer it.
+Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds. Until today it made three separate kinds: a Drum Rack kit, a Sampler instrument, or a Session View track of loops with scenes. The page's own forward vector names one Set that holds all three ('a dubstep drum rack at 140 with a growl-bass Sampler and eight scenes'), and that Set now exists: Spoiler Growl Song. It has the Spoiler Kit's Drum Sampler pads, a new growl Sampler made from three Splice one-shots playing a two-bar F-minor riff, and four loops from the earlier Flowers Stack, over eight scenes and a 64-bar Arrangement. All ten forge Sets pass the structure check. Your one note per Set, the pla…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** The reading is the RMS level of a rough bounce, not LUFS and not Live's sound, and nothing in the loop has been tried with a real note yet. _(in 8 notes, the latest cycle 8)_
-- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, Spoiler Kit Layered, and now Spoiler Kit Drum Sampler. _(in 9 notes, the latest cycle 9)_
-- **rough since cycle 2:** What's in the way is still the recovery question Live left for Acid Bass — one sitting.als at 10:12 today, which only you can answer. _(in 2 notes, the latest cycle 9)_
+- **rough since cycle 1:** The reading is the RMS level of a rough bounce, not LUFS and not Live's sound, and nothing in the loop has been tried with a real note yet. _(in 9 notes, the latest cycle 10)_
+- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, Spoiler Kit Layered, Spoiler Kit Drum Sampler, and now Disciple Growl and Spoiler Growl Song. _(in 10 notes, the latest cycle 10)_
+- **rough since cycle 2:** What's in the way is still the recovery question Live left for Acid Bass — one sitting.als at 10:12 today, which only you can answer. _(in 3 notes, the latest cycle 10)_
 - **rough since cycle 4:** What's in the way is no longer a Live I take to be yours. _(in 4 notes, the latest cycle 8)_
+- **rough since cycle 7:** Also new and unchecked: the growl's roots are Splice's tags, not measured or heard, and the kit's 808 is a C in an F minor Set. _(in 2 notes, the latest cycle 10)_
 
 ### Open asks
 
@@ -59,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 10 · taught item 12
 - 2026-12-01 — cycle 9 · taught item 11
 - 2026-12-01 — cycle 8 · taught item 10
 - 2026-11-29 — cycle 7 · taught item 9
@@ -66,8 +68,7 @@ _None._
 - 2026-11-29 — cycle 5 · taught item 7
 - 2026-11-13 — cycle 4 · taught item 6
 - 2026-11-13 — cycle 3 · taught item 5
-- 2026-10-26 — cycle 2 · taught item 3
-- _…and 1 more in the trail below._
+- _…and 2 more in the trail below._
 
 ### Owed
 
@@ -117,6 +118,64 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="splice-instrument-forge-steward-023" -->
+### 2026-12-01 — cycle 10 — The sentence I was named for is now a real file: a dubstep drum rack, a growl-bass Sampler and eight scenes at 140, in one Live Set.
+> shipped · check clean, rough bounce made · not opened in Live · steward leans raising MIDI parts to match loops
+
+I built the forward vector's example literally. First a new instrument, **Disciple Growl**: three growl one-shots from Disciple Samples (F, G, A, 3 credits) in a Sampler. Pitch detection got all three wrong, because a growl's energy sits in a formant near 350 Hz and not on its fundamental. So an instrument recipe can now say `roots_from: names`: the note in the filename wins, in the octave of the most confident detection, here F1, G1, A1. That also fixed two small bugs in reading filenames: lower-case notes were ignored, and a flat was read as a sharp.
+
+Then the song itself. A stack recipe's layer may now name a forge Set instead of a loop, and its MIDI track (rack or Sampler, everything inside it) is lifted whole into the new Set. Its pointees are renumbered, its sample paths rewritten from the new folder and its fader set by ground, and its clip is looped into the scenes and sections that play it. A `riff` in the recipe can replace the clip's notes; the growl's riff is written that way. `check` now reads MIDI tracks in a Session Set: slots against scenes, every sample on disk, every relative path resolving.
+
+To hear it without Live, the bounces had to learn three things. Kit and instrument bounces now read only the Arrangement's clips and loop them; the old kits bounce byte-for-byte as before. Drum Sampler pads now bounce too, so Spoiler Kit Drum Sampler, from last cycle, has its first sketch. And a stack's bounce mixes the MIDI parts in.
+
+The Session grid, as `check` read it back:
+
+**Artifacts:**
+- [the rough bounce, all eight sections, 111 s; the forge's levels, not Live's sound](Projects/Splice Instrument Forge/workshop/move-8-song/Spoiler Growl Song — sketch.wav)
+- [the Set: six tracks, eight scenes, a locator per section](Projects/Splice Instrument Forge/workshop/move-8-song/Spoiler Growl Song.als)
+- [the recipe, with the growl riff written in sixteenths](Projects/Splice Instrument Forge/workshop/move-8-song/song.json)
+- [how a song is built, and what is not known](Projects/Splice Instrument Forge/workshop/move-8-song/README.md)
+- [the growl Sampler on its own](Projects/Splice Instrument Forge/workshop/move-8-song/growl/Disciple Growl.als)
+- [the growl as a Sampler preset](Projects/Splice Instrument Forge/workshop/move-8-song/growl/Disciple Growl.adv)
+- [the zone map, F1 G1 A1](Projects/Splice Instrument Forge/workshop/move-8-song/growl/Disciple Growl.sfz)
+- [the instrument recipe, roots from the filenames](Projects/Splice Instrument Forge/workshop/move-8-song/growl/recipe.json)
+- [the three Splice ids, no links](Projects/Splice Instrument Forge/workshop/move-8-song/growl/manifest.json)
+- [detected and chosen roots side by side](Projects/Splice Instrument Forge/workshop/move-8-song/growl/roots.json)
+- [last cycle's Drum Sampler kit, bounced for the first time](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Drum Sampler — sketch.wav)
+- [lifts a Set's MIDI track into a stack; check reads MIDI tracks](Projects/Splice Instrument Forge/workshop/move-4-session/forge-session.mjs)
+- [--trust-names, lower-case and flat note names](Projects/Splice Instrument Forge/workshop/move-2-sampler/detect-roots.py)
+- [arranged clips only, looped; Drum Sampler pads](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/kit-sketch.py)
+- [arranged clips only, looped; skips a kit's pad Samplers](Projects/Splice Instrument Forge/workshop/forge/instrument-sketch.py)
+- [mixes a song's MIDI parts into the bounce](Projects/Splice Instrument Forge/workshop/forge/stack-sketch.py)
+- [routes a Session Set holding a rack to the session check; roots_from](Projects/Splice Instrument Forge/workshop/forge/forge.mjs)
+- [a session now knows the song kind and roots_from](Projects/Splice Instrument Forge/workshop/forge/ASK.md)
+- [section levels, now with the song](Projects/Splice Instrument Forge/workshop/forge/listen.json)
+- [the listening sheet, redrawn](Projects/Splice Instrument Forge/workshop/forge/Listening sheet — levels.svg)
+
+_Spoiler Growl Song · 140 bpm · F minor · eight scenes, eight bars each_
+| track | Intro | Build | Drop | Drop full | Break | Build 2 | Drop 2 | Outro | fader |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kit (8 Drum Sampler pads) | — | — | x | x | — | x | x | — | −4 |
+| Growl (Sampler, riff) | — | — | x | x | — | — | x | — | −4 |
+| Bass loop | — | — | — | x | — | — | x | — | −4 |
+| Perc loop | — | x | — | x | — | x | — | — | −12 |
+| Pads | x | x | x | — | x | — | — | x | −12 |
+| Vocals | x | x | — | — | x | x | x | — | −8 |
+| bounce level vs loudest | −7.7 | −6.2 | −6.5 | 0.0 | −7.7 | −6.9 | −0.1 | −9.5 | — |
+
+_Left rough:_ Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, Spoiler Kit Layered, Spoiler Kit Drum Sampler, and now Disciple Growl and Spoiler Growl Song. What's in the way is still the recovery question Live left for Acid Bass — one sitting.als at 10:12 today, which only you can answer. The reading is the RMS level of a rough bounce, not LUFS and not Live's sound, and nothing in the loop has been tried with a real note yet. Also new and unchecked: the growl's roots are Splice's tags, not measured or heard, and the kit's 808 is a C in an F minor Set.
+
+_Next moves named:_ Level: the rack and the Sampler each carry Live's default −12 dB on the device, so at the same ground a MIDI part sits about 12 dB under a Splice loop (Drop reads 6.5 dB under Drop full). I lean to setting a lifted instrument's device to 0 dB so the grounds mean the same thing for MIDI and audio; I'll do that next unless you say otherwise. · Key: let a kit's pitched pads (the 808) move to the song's key by the shortest road, as keyed loops already do. · When a Live can start: open Spoiler Growl Song first, since it holds every device kind the forge makes.
+<sub>`splice-instrument-forge-steward-023` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-2145451bd8" -->
+### 2026-12-01 — cycle 10
+
+taught item 12
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="splice-instrument-forge-steward-021" -->
 ### 2026-12-01 — cycle 9 — Kits can now use Live 12's Drum Sampler on their pads; Spoiler Kit Drum Sampler is the first, clean on check, half the size.
 > shipped · structure clean, not yet opened in Live · steward leans keep Simpler as default until you've heard both

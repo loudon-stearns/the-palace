@@ -27,6 +27,7 @@ Every note Loudon has left on a Set he heard, newest first, from `forge/taste-no
 | kit, drum rack, drums, pads | `kit` | a Drum Rack `.adg` and a Set with a pattern |
 | instrument, Sampler, multisample, a playable X | `instrument` | a Sampler `.adv` and a Set with a phrase |
 | session, scenes, stack, a groove to jam over, a track | `stack` | a Session View Set, one track per layer, scenes |
+| a song or track with its own drums and a playable bass or lead | `stack` with `set` layers | build the kit and the instrument first, then a stack whose layers name their Sets: one Session View Set with the rack and the Sampler beside the loops (`move-8-song/`) |
 
 Unsure? A kit. It is the most forgiving and the most asked for.
 
@@ -60,8 +61,8 @@ A FAILED line means an expired URL: call `download_asset` again for that one and
 ## 4. Write the recipe
 
 - **kit** — `kit.json` as `move-3-drum-rack/kit.json`: `kind: "kit"`, `name`, `tempo`, `pads` (`note`, `name`, `file`, `choke` for hats), `pattern` rows of sixteenths. Pads from 36 up (C1); hats share a choke group. Each pad's level follows the per-drum rule on the scroll (kick 0, hats −8, cymbals −10…) unless the pad names its own `db`; the rack's track sits in the foreground.
-- **instrument** — `recipe.json`: `{ "kind": "instrument", "name", "tempo", "release": 0.5, "samples": "samples", "ground": "middleground" }`. Roots are detected; the track takes its ground (middleground unless said) and a locator at bar 1.
-- **stack** — `stack.json` as `move-4-session/stack.json`: `kind: "stack"`, `name`, `tempo`, `layers` (`role`, `file`, native `bpm` as Splice listed it), `scenes` (`name`, `play`). Eight scenes that add and remove layers read well: intro, build, drop, full, a breakdown, a second drop, outro. Each scene is also a section of the Arrangement (8 bars unless the scene names `bars`) with a locator at its start, so the Set plays as a track from bar 1 as well as from the grid. Give every layer two `alternates` found the same way (same tempo, same key or unkeyed): they become take lanes on the track, so Loudon can swap options in without leaving Live.
+- **instrument** — `recipe.json`: `{ "kind": "instrument", "name", "tempo", "release": 0.5, "samples": "samples", "ground": "middleground" }`. Add `"roots_from": "names"` for formant-heavy sounds (growls, wobbles) whose pitch detection is unsure: the note in each filename wins. Roots are detected; the track takes its ground (middleground unless said) and a locator at bar 1.
+- **stack** — `stack.json` as `move-4-session/stack.json`: `kind: "stack"`, `name`, `tempo`, `layers` (`role`, `file`, native `bpm` as Splice listed it), `scenes` (`name`, `play`). Eight scenes that add and remove layers read well: intro, build, drop, full, a breakdown, a second drop, outro. Each scene is also a section of the Arrangement (8 bars unless the scene names `bars`) with a locator at its start, so the Set plays as a track from bar 1 as well as from the grid. A layer may be `{ "role", "set": "<kit or instrument>.als", "riff"? }` instead of a loop: that Set's MIDI track is lifted in whole (`move-8-song/README.md`). Give every audio layer two `alternates` found the same way (same tempo, same key or unkeyed): they become take lanes on the track, so Loudon can swap options in without leaving Live.
 
 ## 5. Make, check, open
 

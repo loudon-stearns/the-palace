@@ -1,0 +1,4 @@
+{ "into": "samples", "samples": [
+  { "file": "DS_MDS_bass_one_shot_growl_f.wav", "uuid": "ec103bc4-5f50-4b51-a72c-0f99baa14fb7" },
+  { "file": "DS_MDS_bass_one_shot_growl_g.wav", "uuid": "716f76af-c846-47d1-ae29-c3295a15b300" },
+  { "file": "DS_MDS_bass_one_shot_growl_a.wav", "uuid": "dcc585ea-ee79-46e9-83f7-da8055557d3b" } ] }

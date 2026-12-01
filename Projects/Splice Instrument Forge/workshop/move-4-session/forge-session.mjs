@@ -5,6 +5,10 @@
 //   node forge-session.mjs check "<Set>.als"
 //
 // stack.json: { name, tempo, layers: [{ role, file, bpm }], scenes: [{ name, play: [role, …] }] }
+// A layer may instead name a forge Set, { role, set: "../move-3-drum-rack/Spoiler Kit.als" }: its MIDI track (a Drum Rack, a
+// Sampler) is lifted whole into this Set, its clip looped into the slots and sections that play the role (move eight, 2026-12-01:
+// "a drum rack, a growl-bass Sampler and eight scenes" as one Set). "riff" replaces the clip's notes: { beats, rows: { "<midi>":
+// "x...X...o..." } } in sixteenths, X accent 127, x 100, o 50, "-" holds the note before it.
 // Every element is one Live saved (Splice Instrument Forge, move four, 2026-10-24): the Set, scene and Limiter from
 // the Ableton Session Writer's templates (Live 12.1's DefaultLiveSet with a 12.4.6 header); the audio track and audio
 // clip are the forge's own shells, taken from Live 12.4.6's factory files (move seven, 2026-10-26: the clip once came
@@ -113,6 +117,66 @@ function audioClip({ name, colour, abs, rel, bpm, transpose = 0, setTempo, isDru
   return { xml: c, beats, seconds, facts: w, stretched, bent, warpMode };
 }
 
+// ---- a MIDI layer: a forge Set's own MIDI track, lifted whole, its clip looped into this Set's slots and sections ----
+function riffNotes(riff) {
+  const tracks = []; let noteId = 1;
+  for (const [key, row] of Object.entries(riff.rows)) {
+    const notes = []; const cells = row.replace(/\s/g, '');
+    for (let i = 0; i < cells.length; i++) {
+      const v = { X: 127, x: 100, o: 50 }[cells[i]]; if (!v) continue;
+      let len = 1; while (cells[i + len] === '-') len++;
+      notes.push('<MidiNoteEvent Time="' + fmt(i / 4) + '" Duration="' + fmt(len / 4 - 0.01) + '" Velocity="' + v + '" OffVelocity="64" NoteId="' + (noteId++) + '" />');
+    }
+    tracks.push({ key: Number(key), notes });
+  }
+  return { xml: '<KeyTracks>\n' + tracks.map((k, i) => '<KeyTrack Id="' + i + '">\n<Notes>\n' + k.notes.join('\n') + '\n</Notes>\n<MidiKey Value="' + k.key + '" />\n</KeyTrack>').join('\n') + '\n</KeyTracks>', next: noteId };
+}
+function midiTrack(layer, li, ids, stack, outDir, report) {
+  const src = readGz(layer.setAbs); const srcTracks = element(src, 'Tracks').text;
+  if ((srcTracks.match(/<MidiTrack Id=/g) || []).length !== 1) throw new Error(layer.set + ': a MIDI layer\'s Set must hold exactly one MIDI track');
+  let t = element(srcTracks, 'MidiTrack').text.replace(/^<MidiTrack Id="\d+"/, '<MidiTrack Id="' + (ids.track++) + '"');
+  if (/<PointeeId Value=/.test(t)) throw new Error(layer.set + ': its track refers to its own pointees (automation or a mapping); lifting it would break them');
+  t = renumber(t, ids);
+  // every sample keeps its absolute path; its relative path is rewritten from this Set's folder, or Live would look beside the old one
+  t = t.replace(/<RelativePath Value="[^"]*" \/>(\s*)<Path Value="([^"]+)" \/>/g, (a, sp, abs) => '<RelativePath Value="' + esc(path.relative(outDir, abs).split(path.sep).join('/')) + '" />' + sp + '<Path Value="' + abs + '" />');
+  const nameEl = element(t, 'Name');
+  t = replaceEl(t, nameEl, nameEl.text.replace(/<EffectiveName Value="[^"]*" \/>/, '<EffectiveName Value="' + esc(layer.role) + '" />').replace(/<UserName Value="[^"]*" \/>/, '<UserName Value="' + esc(layer.role) + '" />').replace(/<MemorizedFirstClipName Value="[^"]*" \/>/, '<MemorizedFirstClipName Value="" />'));
+  const colour = COLOURS[li % COLOURS.length];
+  t = t.replace(/(<MidiTrack Id="\d+"[^>]*>[\s\S]*?)<Color Value="\d+" \/>/, '$1<Color Value="' + colour + '" />');
+  t = t.replace(/<Sends>[\s\S]*?<\/Sends>/g, '<Sends />');
+  const ground = layer.ground || groundFor(layer.role); const db = layer.db != null ? layer.db : GROUNDS[ground];
+  const mixer = element(t, 'Mixer'); const vol = element(mixer.text, 'Volume');
+  t = replaceEl(t, mixer, replaceEl(mixer.text, vol, vol.text.replace(/<Manual Value="[^"]*" \/>/, '<Manual Value="' + fmt(dbToAmp(db)) + '" />')));
+  // the clip: the Set's first arrangement clip, or a riff the recipe writes, looped over its own length
+  const arr = element(t, 'ArrangerAutomation'); const srcClip = element(arr.text, 'MidiClip');
+  if (!srcClip) throw new Error(layer.set + ': no MIDI clip in its arrangement');
+  let clip = srcClip.text; let beats = Number(clip.match(/<LoopEnd Value="([^"]+)" \/>/)[1]) - Number(clip.match(/<LoopStart Value="([^"]+)" \/>/)[1]);
+  if (layer.riff) {
+    beats = layer.riff.beats; const r = riffNotes(layer.riff);
+    clip = replaceEl(clip, element(clip, 'KeyTracks'), r.xml).replace(/<NextNoteId Value="\d+" \/>/, '<NextNoteId Value="' + r.next + '" />');
+  }
+  clip = replaceEl(clip, element(clip, 'Loop'), '<Loop>\n<LoopStart Value="0" />\n<LoopEnd Value="' + fmt(beats) + '" />\n<StartRelative Value="0" />\n<LoopOn Value="true" />\n<OutMarker Value="' + fmt(beats) + '" />\n<HiddenLoopStart Value="0" />\n<HiddenLoopEnd Value="' + fmt(beats) + '" />\n</Loop>');
+  clip = clip.replace(/<Name Value="[^"]*" \/>/, '<Name Value="' + esc(layer.role) + '" />').replace(/<Color Value="-?\d+" \/>/, '<Color Value="' + colour + '" />').replace(/<Envelopes>[\s\S]*?<\/Envelopes>/, '<Envelopes>\n<Envelopes />\n</Envelopes>');
+  const at0 = (c, id, start, end) => setValue(c.replace(/^<MidiClip Id="\d+" Time="[^"]+">/, '<MidiClip Id="' + id + '" Time="' + fmt(start) + '">'), 'CurrentStart', fmt(start)).replace(/<CurrentEnd Value="[^"]*" \/>/, '<CurrentEnd Value="' + fmt(end) + '" />');
+  let at = 0, arrId = 0; const arrClips = [];
+  for (const sc of stack.scenes) { const len = (sc.bars || 8) * 4; if (sc.play.includes(layer.role)) arrClips.push(at0(clip, arrId++, at, at + len)); at += len; }
+  t = replaceEl(t, arr, replaceEl(arr.text, element(arr.text, 'Events'), arrClips.length ? '<Events>\n' + arrClips.join('\n') + '\n</Events>' : '<Events />'));
+  // Live refuses a Set whose slot lists don't hold one slot per scene (rehouse.mjs, 2026-10-26): rebuild both, main and freeze
+  let seq = 0, slotIndex = 0;
+  t = t.replace(/<ClipSlotList>[\s\S]*?<\/ClipSlotList>/g, (all) => {
+    const shell = element(all, 'ClipSlot').text.replace(/<ClipSlot>\s*<Value>[\s\S]*?<\/Value>\s*<\/ClipSlot>/, '<ClipSlot>\n<Value />\n</ClipSlot>'); const slots = [];
+    for (let i = 0; i < stack.scenes.length; i++) {
+      let s = shell.replace(/^<ClipSlot Id="\d+">/, '<ClipSlot Id="' + i + '">');
+      if (seq === 0 && stack.scenes[i].play.includes(layer.role)) s = s.replace(/<ClipSlot>\s*<Value \/>\s*<\/ClipSlot>/, '<ClipSlot>\n<Value>\n' + at0(clip, slotIndex++, 0, beats) + '\n</Value>\n</ClipSlot>');
+      slots.push(s);
+    }
+    seq++; return '<ClipSlotList>\n' + slots.join('\n') + '\n</ClipSlotList>';
+  });
+  const devs = [...element(t, 'Devices').text.matchAll(/<(DrumGroupDevice|MultiSampler|OriginalSimpler|DrumCell|InstrumentGroupDevice) Id=/g)].map((m) => m[1]);
+  report.push(layer.role.padEnd(10) + 'MIDI from ' + path.basename(layer.setAbs) + ' (' + devs[0] + '), a ' + fmt(beats) + '-beat clip' + (layer.riff ? ' (the recipe\'s riff)' : '') + '; ' + ground + ' ' + db + ' dB');
+  return t;
+}
+
 function build(stack, layers, outDir) {
   let xml = readGz(path.join(WRITER, 'blank-set.als')).replace(/<Ableton [^>]*>/, HEADER);
   xml = replaceEl(xml, element(xml, 'Tracks'), '<Tracks>\n</Tracks>');
@@ -137,6 +201,7 @@ function build(stack, layers, outDir) {
   const trackShell = fs.readFileSync(path.join(SHELLS, 'AudioTrack.xml'), 'utf8').trim();
   const report = []; let bent = 0;
   const tracks = layers.map((layer, li) => {
+    if (layer.setAbs) return midiTrack(layer, li, ids, stack, outDir, report);
     let t = trackShell.replace(/^<AudioTrack Id="\d+"/, '<AudioTrack Id="' + (ids.track++) + '"');
     t = renumber(t, ids);
     const nameEl = element(t, 'Name');
@@ -255,8 +320,26 @@ function check(file) {
     if (warped !== clips) problems.push(name + ': ' + (clips - warped) + ' clip(s) not warped');
     if (arrEvents !== clips) problems.push(name + ': ' + clips + ' slots but ' + arrEvents + ' arrangement clips');
   }
+  // MIDI layers (move eight): a lifted Drum Rack or Sampler, its clip in the slots, every sample it plays on disk
+  const mre = /<MidiTrack Id="(\d+)"/g;
+  while ((m = mre.exec(tracksEl.text))) {
+    const tr = element(tracksEl.text, 'MidiTrack', m.index).text; const name = tr.match(/<EffectiveName Value="([^"]*)" \/>/)[1];
+    const mainSeq = element(tr, 'MainSequencer').text; const slots = [...mainSeq.matchAll(/<ClipSlot Id="(\d+)">\s*<LomId Value="0" \/>\s*<ClipSlot>\s*<Value>\s*<MidiClip /g)].map((s) => Number(s[1]));
+    const lists = []; for (let at = 0, el; (el = element(tr, 'ClipSlotList', at)); at = el.end) lists.push((el.text.match(/<ClipSlot Id=/g) || []).length);
+    if (lists.some((n) => n !== sceneNames.length)) problems.push(name + ': slot lists hold ' + lists.join(' and ') + ' slots for ' + sceneNames.length + ' scenes');
+    const arrEvents = (element(element(mainSeq, 'ClipTimeable').text, 'ArrangerAutomation').text.match(/<MidiClip /g) || []).length;
+    const devText = element(tr, 'Devices').text; const dev = (devText.match(/<(DrumGroupDevice|MultiSampler|OriginalSimpler|DrumCell)(?= )/) || [, 'no instrument'])[1];
+    const pads = (devText.match(/<DrumBranch Id=/g) || []).length;
+    const paths = [...new Set([...devText.matchAll(/<Path Value="([^"]+)" \/>/g)].map((p) => p[1]))]; const missing = paths.filter((p) => !fs.existsSync(p));
+    for (const p of missing) problems.push(name + ': sample missing ' + p);
+    const rels = [...devText.matchAll(/<RelativePath Value="([^"]+)" \/>/g)].map((r) => r[1]); const badRel = rels.filter((r) => !fs.existsSync(path.resolve(path.dirname(file), r)));
+    if (badRel.length) problems.push(name + ': ' + badRel.length + ' relative path(s) that do not resolve from this Set\'s folder');
+    const notes = (mainSeq.match(/<MidiNoteEvent /g) || []).length; const amp = Number((element(element(tr, 'Mixer').text, 'Volume').text.match(/<Manual Value="([^"]*)" \/>/) || [, '1'])[1]);
+    grid.push('  ' + name.padEnd(10) + sceneNames.map((_, i) => slots.includes(i) ? '[x]' : '[ ]').join(' ') + '  ' + slots.length + ' slots, ' + arrEvents + ' arranged, MIDI: ' + dev + (pads ? ' ' + pads + ' pads' : '') + ', ' + paths.length + ' samples on disk' + (missing.length ? ' (' + missing.length + ' MISSING)' : '') + ', ' + notes + ' notes, ' + (20 * Math.log10(amp)).toFixed(1) + ' dB');
+    if (arrEvents !== slots.length) problems.push(name + ': ' + slots.length + ' slots but ' + arrEvents + ' arrangement clips');
+  }
   grid.forEach((g) => console.log(g));
-  if (!grid.length) problems.push('no audio tracks');
+  if (!grid.length) problems.push('no tracks');
   if (problems.length) { problems.forEach((p, i) => console.log('LOOK AT ' + (i + 1) + ': ' + p)); return 1; }
   console.log('  nothing to look at'); return 0;
 }
@@ -266,8 +349,8 @@ if (argv[0] === 'check') process.exit(check(path.resolve(argv[1])));
 if (argv[0] !== 'build') { console.log('usage: build stack.json [--out-dir dir] [--force] | check set.als'); process.exit(2); }
 const stackFile = path.resolve(argv[1]); const stack = JSON.parse(fs.readFileSync(stackFile, 'utf8'));
 const outDir = argv.includes('--out-dir') ? path.resolve(argv[argv.indexOf('--out-dir') + 1]) : path.dirname(stackFile);
-const layers = stack.layers.map((l) => ({ ...l, abs: path.resolve(path.dirname(stackFile), l.file), alternates: (l.alternates || []).map((a) => ({ ...a, abs: path.resolve(path.dirname(stackFile), a.file) })) }));
-for (const l of layers) for (const f of [l, ...l.alternates]) if (!fs.existsSync(f.abs)) throw new Error('sample missing: ' + f.abs);
+const layers = stack.layers.map((l) => l.set ? { ...l, setAbs: path.resolve(path.dirname(stackFile), l.set), alternates: [] } : ({ ...l, abs: path.resolve(path.dirname(stackFile), l.file), alternates: (l.alternates || []).map((a) => ({ ...a, abs: path.resolve(path.dirname(stackFile), a.file) })) }));
+for (const l of layers) if (l.setAbs && !fs.existsSync(l.setAbs)) throw new Error('Set missing: ' + l.setAbs); else if (!l.setAbs) for (const f of [l, ...l.alternates]) if (!fs.existsSync(f.abs)) throw new Error('sample missing: ' + f.abs);
 for (const s of stack.scenes) for (const r of s.play) if (!layers.some((l) => l.role === r)) throw new Error('scene "' + s.name + '" plays unknown layer ' + r);
 const out = path.join(outDir, stack.name + '.als');
 const { xml, report } = build(stack, layers, outDir);

@@ -58,6 +58,9 @@ def voice(z, key, vel, dur_s, env, velscale):
     vg = (vel / 127) ** (1.0 * velscale)
     return y * (g * vg * z['gain'])[:, None]
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'move-3-drum-rack'))
+from importlib import import_module; arranged = import_module('kit-sketch').arranged
+
 def main(arg, out, walk=None):
     root = ET.fromstring(gzip.open(set_path(arg)).read())
     bpm = val(root, './/MainTrack/DeviceChain/Mixer/Tempo') or 120
@@ -65,19 +68,14 @@ def main(arg, out, walk=None):
     tracks, length = [], 0
     for tr in root.iter('MidiTrack'):
         ms = tr.find('.//MultiSampler')
-        if ms is None: continue
+        if ms is None or tr.find('.//DrumGroupDevice') is not None: continue   # a layered kit's pad Sampler is kit-sketch.py's
         zs = zones(ms)
         env = [val(ms, 'VolumeAndPan/Envelope/AttackTime') / 1000, val(ms, 'VolumeAndPan/Envelope/DecayTime') / 1000,
                val(ms, 'VolumeAndPan/Envelope/SustainLevel'), val(ms, 'VolumeAndPan/Envelope/ReleaseTime') / 1000]
         dev_db = val(ms, 'VolumeAndPan/Volume'); velscale = val(ms, 'VolumeAndPan/VolumeVelScale')
         fader = val(tr, 'DeviceChain/Mixer/Volume')
         notes = []
-        for clip in tr.iter('MidiClip'):
-            start = float(clip.find('CurrentStart').get('Value'))
-            for kt in clip.iter('KeyTrack'):
-                key = int(kt.find('MidiKey').get('Value'))
-                for ev in kt.iter('MidiNoteEvent'):
-                    notes.append((start + float(ev.get('Time')), float(ev.get('Duration')), key, float(ev.get('Velocity'))))
+        notes = arranged(tr)   # the arranger's clips only, looped (kit-sketch.py's reading, 2026-12-01)
         if walk:
             keys = [k for k in range(walk[0], walk[1] + 1) if k % 12 in (0, 2, 4, 5, 7, 9, 11)]
             notes = [(i * 1.0, 0.9, k, 90.0) for i, k in enumerate(keys)]

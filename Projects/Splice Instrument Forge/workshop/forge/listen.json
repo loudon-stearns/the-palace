@@ -114,6 +114,55 @@
    "notes": []
   },
   {
+   "name": "Spoiler Kit Drum Sampler",
+   "kind": "kit",
+   "tempo": 140,
+   "key": null,
+   "set": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Drum Sampler.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/kit-drum-sampler.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Drum Sampler — sketch.wav",
+   "seconds": 8.3,
+   "sections": [
+    {
+     "tail": false,
+     "name": "bar 1",
+     "rms_db": -25.5,
+     "peak_db": -10.1,
+     "below_loudest": -0.1
+    },
+    {
+     "tail": false,
+     "name": "bar 2",
+     "rms_db": -25.6,
+     "peak_db": -10.1,
+     "below_loudest": -0.2
+    },
+    {
+     "tail": false,
+     "name": "bar 3",
+     "rms_db": -25.6,
+     "peak_db": -10.1,
+     "below_loudest": -0.2
+    },
+    {
+     "tail": false,
+     "name": "bar 4",
+     "rms_db": -25.4,
+     "peak_db": -10.1,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": true,
+     "name": "tail",
+     "rms_db": -35.7,
+     "peak_db": -24.3,
+     "below_loudest": -10.3
+    }
+   ],
+   "spread_db": 0.2,
+   "notes": []
+  },
+  {
    "name": "Spoiler Kit Layered",
    "kind": "kit",
    "tempo": 140,
@@ -328,6 +377,76 @@
     }
    ],
    "spread_db": 1.6,
+   "notes": []
+  },
+  {
+   "name": "Spoiler Growl Song",
+   "kind": "stack",
+   "tempo": 140,
+   "key": "F minor",
+   "set": "Projects/Splice Instrument Forge/workshop/move-8-song/Spoiler Growl Song.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-8-song/song.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-8-song/Spoiler Growl Song — sketch.wav",
+   "seconds": 110.7,
+   "sections": [
+    {
+     "tail": false,
+     "name": "Intro",
+     "rms_db": -22.6,
+     "peak_db": -7.2,
+     "below_loudest": -7.7
+    },
+    {
+     "tail": false,
+     "name": "Build",
+     "rms_db": -21.1,
+     "peak_db": -6.3,
+     "below_loudest": -6.2
+    },
+    {
+     "tail": false,
+     "name": "Drop",
+     "rms_db": -21.4,
+     "peak_db": -5.8,
+     "below_loudest": -6.5
+    },
+    {
+     "tail": false,
+     "name": "Drop full",
+     "rms_db": -14.9,
+     "peak_db": -1.0,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": false,
+     "name": "Break",
+     "rms_db": -22.6,
+     "peak_db": -7.2,
+     "below_loudest": -7.7
+    },
+    {
+     "tail": false,
+     "name": "Build 2",
+     "rms_db": -21.8,
+     "peak_db": -4.2,
+     "below_loudest": -6.9
+    },
+    {
+     "tail": false,
+     "name": "Drop 2",
+     "rms_db": -15.0,
+     "peak_db": -2.2,
+     "below_loudest": -0.1
+    },
+    {
+     "tail": false,
+     "name": "Outro",
+     "rms_db": -24.4,
+     "peak_db": -11.1,
+     "below_loudest": -9.5
+    }
+   ],
+   "spread_db": 9.5,
    "notes": []
   }
  ]

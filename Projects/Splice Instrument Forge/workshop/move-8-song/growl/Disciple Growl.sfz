@@ -1,0 +1,8 @@
+<control>
+default_path=samples/
+<global>
+ampeg_attack=0.001 ampeg_release=0.15 amp_veltrack=100
+
+<region> sample=DS_MDS_bass_one_shot_growl_f.wav lokey=0 hikey=42 pitch_keycenter=41 tune=0 // detected F1 378.52 Hz
+<region> sample=DS_MDS_bass_one_shot_growl_g.wav lokey=43 hikey=44 pitch_keycenter=43 tune=0 // detected G1 87.27 Hz
+<region> sample=DS_MDS_bass_one_shot_growl_a.wav lokey=45 hikey=127 pitch_keycenter=45 tune=0 // detected A1 352.03 Hz

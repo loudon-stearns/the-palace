@@ -1,0 +1,120 @@
+{
+  "kind": "stack",
+  "name": "Spoiler Growl Song",
+  "tempo": 140,
+  "key": "F minor",
+  "asked": "a dubstep drum rack at 140 with a growl-bass Sampler and eight scenes (the forward vector, made literally)",
+  "layers": [
+    {
+      "role": "Kit",
+      "set": "../move-3-drum-rack/Spoiler Kit Drum Sampler.als",
+      "ground": "foreground"
+    },
+    {
+      "role": "Growl",
+      "set": "growl/Disciple Growl.als",
+      "ground": "foreground",
+      "riff": {
+        "beats": 8,
+        "rows": {
+          "41": "X--x....X---....X--x..........x-",
+          "43": "............o.x-............x...",
+          "44": "......x-................X--.....",
+          "48": "......................x-........"
+        }
+      }
+    },
+    {
+      "role": "Bass loop",
+      "file": "../move-4-session/samples/tp_da_140_bass_loop_flowers_Fmin.wav",
+      "uuid": "e5017c9a-1b5d-4380-9eea-2f70012f88f2",
+      "bpm": 140,
+      "key": "F minor"
+    },
+    {
+      "role": "Perc loop",
+      "file": "../move-4-session/samples/BOS_LevIV_150_Drum_Loop_Percieve.wav",
+      "uuid": "c4ca2713-5042-40e0-bae6-7bbca0b2dae3",
+      "bpm": 150,
+      "ground": "background"
+    },
+    {
+      "role": "Pads",
+      "file": "../move-4-session/samples/DS_DSP2_150_synth_loop_pad_cavern_Em.wav",
+      "uuid": "126eb204-215b-4671-aa96-a71f92ce0b0d",
+      "bpm": 150,
+      "key": "E minor"
+    },
+    {
+      "role": "Vocals",
+      "file": "../move-4-session/samples/PMA_12_Vocal_Atmosphere_Bmaj_140Bpm.wav",
+      "uuid": "43e39be1-9878-4956-bd3c-e051ed1eed7e",
+      "bpm": 140,
+      "key": "B major"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Intro",
+      "play": [
+        "Pads",
+        "Vocals"
+      ]
+    },
+    {
+      "name": "Build",
+      "play": [
+        "Pads",
+        "Vocals",
+        "Perc loop"
+      ]
+    },
+    {
+      "name": "Drop",
+      "play": [
+        "Kit",
+        "Growl",
+        "Pads"
+      ]
+    },
+    {
+      "name": "Drop full",
+      "play": [
+        "Kit",
+        "Growl",
+        "Bass loop",
+        "Perc loop"
+      ]
+    },
+    {
+      "name": "Break",
+      "play": [
+        "Vocals",
+        "Pads"
+      ]
+    },
+    {
+      "name": "Build 2",
+      "play": [
+        "Kit",
+        "Vocals",
+        "Perc loop"
+      ]
+    },
+    {
+      "name": "Drop 2",
+      "play": [
+        "Kit",
+        "Bass loop",
+        "Growl",
+        "Vocals"
+      ]
+    },
+    {
+      "name": "Outro",
+      "play": [
+        "Pads"
+      ]
+    }
+  ]
+}

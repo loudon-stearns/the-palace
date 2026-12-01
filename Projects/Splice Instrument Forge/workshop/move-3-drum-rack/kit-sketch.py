@@ -30,12 +30,40 @@ def set_path(arg):
     return os.path.join(os.path.dirname(os.path.abspath(arg)), r['name'] + '.als')
 
 _cache = {}
+def arranged(tr):
+    """Every note the track's Arrangement plays: only the arranger's clips (a Session slot's clip is not on the timeline), each
+    looped from LoopStart to LoopEnd across CurrentStart..CurrentEnd, as Live plays a looped clip laid longer than its loop."""
+    out = []
+    for clip in tr.find('DeviceChain/MainSequencer/ClipTimeable/ArrangerAutomation').iter('MidiClip'):
+        start, end = float(clip.find('CurrentStart').get('Value')), float(clip.find('CurrentEnd').get('Value'))
+        lp = clip.find('Loop'); ls, le = float(lp.find('LoopStart').get('Value')), float(lp.find('LoopEnd').get('Value'))
+        looped = lp.find('LoopOn').get('Value') == 'true'; span = le - ls
+        for kt in clip.iter('KeyTrack'):
+            key = int(kt.find('MidiKey').get('Value'))
+            for ev in kt.iter('MidiNoteEvent'):
+                t, d, v = float(ev.get('Time')), float(ev.get('Duration')), float(ev.get('Velocity'))
+                if not looped: (start + t < end) and out.append((start + t, d, key, v)); continue
+                if not ls <= t < le: continue
+                k = 0
+                while start + (t - ls) + k * span < end: out.append((start + (t - ls) + k * span, d, key, v)); k += 1
+    return sorted(out)
 def audio(path):
     if path not in _cache: _cache[path] = _read(path)
     return _cache[path]
 
+def cell(branch, d):
+    # Live 12's Drum Sampler (DrumCell): one sample at its own pitch, Trigger mode (Voice_Envelope_Mode 0) holds for Hold
+    # seconds whatever the note length, then decays over Decay; level is its Volume and Voice_VelocityToVolume (forge, 2026-12-01)
+    v = lambda k: val(d, k)
+    return dict(name=branch.find('Name/EffectiveName').get('Value'), device='DrumCell', one_shot=False, cell=(v('Voice_Envelope_Hold'), v('Voice_Envelope_Decay')),
+                parts=[dict(lo=1, hi=127, root=int(branch.find('BranchInfo/SendingNote').get('Value')), gain=1.0, path=d.find('UserSample/Value/SampleRef/FileRef/Path').get('Value'))],
+                env=None, note=128 - int(branch.find('BranchInfo/ReceivingNote').get('Value')), sending=int(branch.find('BranchInfo/SendingNote').get('Value')),
+                choke=int(branch.find('BranchInfo/ChokeGroup').get('Value')), fade=0.005,
+                gain=10 ** (v('Volume') / 20) * (val(branch, 'MixerDevice/Volume') or 1), velscale=v('Voice_VelocityToVolume') or 0)
+
 def pad(branch):
     d = next(branch.iter('Devices'))[0]
+    if d.tag == 'DrumCell': return cell(branch, d)
     one_shot = d.tag == 'OriginalSimpler' and val(d, 'Globals/PlaybackMode') == 1  # 0 Classic, 1 One-Shot (study § Simpler)
     parts = [dict(lo=int(p.find('VelocityRange/Min').get('Value')), hi=int(p.find('VelocityRange/Max').get('Value')),
                   root=int(p.find('RootKey').get('Value')), gain=float(p.find('Volume').get('Value')),
@@ -50,9 +78,13 @@ def pad(branch):
                 gain=10 ** (val(d, 'VolumeAndPan/Volume') / 20) * (val(branch, 'MixerDevice/Volume') or 1),
                 velscale=val(d, 'VolumeAndPan/VolumeVelScale') or 0)
 
-def gate(n, dur_s, env, one_shot):
-    """The amp envelope over n samples: One-Shot is flat to the end; Classic follows ADSR and stops at note-off + release."""
+def gate(n, dur_s, env, one_shot, cell=None):
+    """The amp envelope over n samples: One-Shot is flat to the end; Classic follows ADSR and stops at note-off + release;
+    a Drum Sampler in Trigger mode is flat for its Hold, then falls over its Decay."""
     if one_shot: return np.ones(n), n
+    if cell:
+        hold, decay = cell; t = np.arange(n) / SR
+        g = np.where(t < hold, 1.0, np.exp(-(t - hold) / max(decay / 5, 1e-6))); n = min(n, int((hold + decay) * SR)); return g[:n], n
     a, d, s, r = env
     t = np.arange(n) / SR
     g = np.where(t < a, t / max(a, 1e-6), s + (1 - s) * np.exp(-(t - a) / max(d / 5, 1e-6)))
@@ -72,12 +104,7 @@ def main(arg, out):
         pads = {p['note']: p for p in map(pad, dg.find('Branches'))}
         fader = val(tr, 'DeviceChain/Mixer/Volume')
         hits = []
-        for clip in tr.iter('MidiClip'):
-            start = float(clip.find('CurrentStart').get('Value'))
-            for kt in clip.iter('KeyTrack'):
-                key = int(kt.find('MidiKey').get('Value'))
-                for ev in kt.iter('MidiNoteEvent'):
-                    hits.append((start + float(ev.get('Time')), float(ev.get('Duration')), key, float(ev.get('Velocity'))))
+        for t0, dur, key, vel in arranged(tr): hits.append((t0, dur, key, vel))
         hits.sort()
         heard = {}
         print(f'{tr.find("Name/EffectiveName").get("Value")}: {len(pads)} pads, {len(hits)} hits, fader {20 * math.log10(fader):+.1f} dB')
@@ -88,7 +115,7 @@ def main(arg, out):
             if part is None: print(f'  beat {t:g}: {p["name"]} has no layer at velocity {vel:g}, silent'); continue
             src = audio(part['path']); ratio = 2 ** ((p['sending'] - part['root']) / 12)
             n = int(len(src) / ratio); idx = np.minimum((np.arange(n) * ratio).astype(int), len(src) - 1)
-            g, n = gate(n, dur * spb, p['env'], p['one_shot'])
+            g, n = gate(n, dur * spb, p['env'], p['one_shot'], p.get('cell'))
             if p['choke']:  # the next hit on any pad of the same choke group cuts this one
                 nxt = next((h[0] for h in hits[k + 1:] if h[0] > t and pads.get(h[2], {}).get('choke') == p['choke']), None)
                 if nxt is not None:
@@ -100,7 +127,7 @@ def main(arg, out):
             s = int(t * spb * SR); buf[s:s + n] += y[:len(buf) - s]; length = max(length, s + n)
             h = heard.setdefault(p['name'], [p, len(src) / SR, []]); h[2].append(n / SR)
         for name, (p, full, ns) in heard.items():
-            mode = 'One-Shot' if p['one_shot'] else ('Classic' if p['device'] == 'OriginalSimpler' else 'Sampler, held')
+            mode = 'One-Shot' if p['one_shot'] else 'Drum Sampler' if p['device'] == 'DrumCell' else ('Classic' if p['device'] == 'OriginalSimpler' else 'Sampler, held')
             print(f'  {name:12s} {mode:14s} sample {full * 1000:6.0f} ms · Live plays {min(ns) * 1000:6.0f}–{max(ns) * 1000:6.0f} ms · {len(ns)} hits')
     y = buf[:length + SR // 2]
     peak = 20 * math.log10(np.abs(y).max() + 1e-12)

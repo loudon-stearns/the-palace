@@ -75,3 +75,8 @@ What Splice Instrument Forge's steward cycles taught the page, and the changes t
 
 11. Drum Sampler's default envelope (Hold 0.3 s, Decay 1 s) fades any hit longer than about a second, so a pad's Hold has to follow its sample's length. *(offered by the steward, cycle 9)*
 - run · 2026-12-01 · cycle 9 · taught item 11
+
+## From cycle 10 — 2026-12-01
+
+12. Pitch detection can't hear a growl's root, because its energy sits in a formant and not on the fundamental, so for formant-heavy one-shots the filename's note is the better witness, in the octave of the most confident detection. *(offered by the steward, cycle 10)*
+- run · 2026-12-01 · cycle 10 · taught item 12

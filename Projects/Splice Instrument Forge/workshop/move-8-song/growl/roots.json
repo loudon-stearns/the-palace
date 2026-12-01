@@ -1,0 +1,50 @@
+[
+ {
+  "file": "DS_MDS_bass_one_shot_growl_a.wav",
+  "sr": 44100,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "frames": 35280,
+  "seconds": 0.8,
+  "f0": 352.03,
+  "midi": 45,
+  "name": "A1",
+  "cents": 0.0,
+  "confidence": 0.585,
+  "filename_claims": "A",
+  "detected": "F3",
+  "root_from": "filename"
+ },
+ {
+  "file": "DS_MDS_bass_one_shot_growl_f.wav",
+  "sr": 44100,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "frames": 35280,
+  "seconds": 0.8,
+  "f0": 378.52,
+  "midi": 41,
+  "name": "F1",
+  "cents": 0.0,
+  "confidence": 0.17,
+  "filename_claims": "F",
+  "detected": "F#3",
+  "root_from": "filename"
+ },
+ {
+  "file": "DS_MDS_bass_one_shot_growl_g.wav",
+  "sr": 44100,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "frames": 35280,
+  "seconds": 0.8,
+  "f0": 87.27,
+  "midi": 43,
+  "name": "G1",
+  "cents": 0.0,
+  "confidence": 0.935,
+  "filename_claims": "G",
+  "detected": "F1",
+  "root_from": "filename"
+ }
+]

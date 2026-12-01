@@ -5,6 +5,8 @@
 # scene laid as a section of `bars` (8 unless named) with every loop restarting at the section's start, as the Set lays them.
 # Not Live's sound: rubberband stands in for Live's Beats and Complex warping, there is no master limiter, and only the
 # main take plays (the alternates are take lanes in the Set). Peaks over -1 dBFS are scaled down and the scale is printed.
+# A layer that names a forge Set (move eight) is a MIDI track in the Set: its part is bounced from the built .als by
+# kit-sketch.py (a Drum Rack) or instrument-sketch.py (a Sampler), along the Arrangement, and mixed in before the scaling.
 #   python3 stack-sketch.py <stack.json> <out.wav>
 import json, re, sys, os, subprocess, tempfile, numpy as np
 # audio in and out through ffmpeg (soundfile is not installed on this Mac): float32, stereo, 44.1 kHz
@@ -42,13 +44,22 @@ def warped(l):
     b = np.pad(b, ((0, max(0, want - len(b))), (0, 0)))[:want]
     report.append(f"{l['role']:<20} {beats:>3} beats, {'native' if abs(bpm - T) <= 0.5 else f'stretched {bpm}->{T}'}, {'untransposed' if not st else f'{st:+d} st'}, {ground_db(l)} dB")
     return b * 10 ** (ground_db(l) / 20)
-loops = {l['role']: warped(l) for l in stack['layers']}
+loops = {l['role']: warped(l) for l in stack['layers'] if not l.get('set')}
 bar = 4 * 60 / T; total = sum(sc.get('bars', 8) for sc in stack['scenes']); out = np.zeros((int(total * bar * SR) + SR, 2)); at = 0; marks = []
 for sc in stack['scenes']:
     t0 = int(round(at * bar * SR)); n = int(round(sc.get('bars', 8) * bar * SR)); marks.append(f"{sc['name']} @ {at * bar:.1f}s")
     for role in sc['play']:
+        if role not in loops: continue   # a MIDI layer: bounced from the Set below
         lp = loops[role]; reps = -(-n // len(lp)); out[t0:t0 + n] += np.tile(lp, (reps, 1))[:n]
     at += sc.get('bars', 8)
+if any(l.get('set') for l in stack['layers']):
+    als = os.path.join(here, stack['name'] + '.als'); tools = os.path.dirname(os.path.abspath(__file__))
+    for tool in (os.path.join(tools, '..', 'move-3-drum-rack', 'kit-sketch.py'), os.path.join(tools, 'instrument-sketch.py')):
+        with tempfile.TemporaryDirectory() as d:
+            o = os.path.join(d, 'm.wav'); r = subprocess.run([sys.executable, tool, als, o], capture_output=True, text=True, check=True)
+            heads = [x for x in r.stdout.splitlines() if not x.startswith(' ') and ('pads' in x or 'zones' in x)]
+            if not os.path.exists(o) or not heads: continue
+            m = read(o)[:len(out)]; out[:len(m)] += m; report.extend('MIDI ' + h for h in heads)
 peak = np.abs(out).max(); scale = min(1.0, 0.891 / peak) if peak else 1.0; out *= scale
 write(sys.argv[2], out)
 print('\n'.join(report)); print('sections:', ' | '.join(marks))
