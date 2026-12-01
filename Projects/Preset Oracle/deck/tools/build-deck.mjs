@@ -22,9 +22,15 @@ for (const c of deck.cards) {
   if (ids.has(c.id)) throw new Error(`duplicate id ${c.id}`); ids.add(c.id);
 }
 
+// which way each card's sound leans (tools/card-leans.mjs), so the eye can answer a sound it heard
+// with a card that pulls the other way
+const leansPath = resolve(deckDir, "Preset Oracle — card leans.json");
+const { leans } = JSON.parse(readFileSync(leansPath, "utf8"));
+const leaning = deck.cards.map((c) => { if (!leans[c.id]) throw new Error(`no lean for ${c.id}: run tools/card-leans.mjs`); return { ...c, lean: leans[c.id] }; });
+
 const slots = deck.cards.map(({ id, name, theme, technical, surprise }) => ({ id, name, anchor: theme, constraint: technical, direction: surprise }));
 const audiences = [
-  { payload: { version: deck.version, fragments: deck.fragments, cards: deck.cards }, pages: [resolve(bundle, "oracle", "Preset Oracle — the oracle.html")] },
+  { payload: { version: deck.version, fragments: deck.fragments, cards: leaning }, pages: [resolve(bundle, "oracle", "Preset Oracle — the oracle.html")] },
   { payload: { version: deck.version, cards: slots }, pages: [
     resolve(bundle, "encounters", "Preset Oracle — encounter journal.html"),
     resolve(bundle, "encounters", "Preset Oracle — encounter sheet.html")] },

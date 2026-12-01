@@ -1,0 +1,1202 @@
+{
+ "made_by": "tools/card-leans.mjs",
+ "axes": [
+  "bright",
+  "moving",
+  "breath",
+  "struck",
+  "sparse"
+ ],
+ "leans": {
+  "heraclitus-flux-wav": {
+   "bright": -0.33,
+   "moving": 0.87,
+   "breath": -0.33,
+   "struck": 0.33,
+   "sparse": -0.33
+  },
+  "rothko-field": {
+   "bright": -0.5,
+   "moving": -0.2,
+   "breath": -0.25,
+   "struck": -0.64,
+   "sparse": -0.11
+  },
+  "eros-circuit-03": {
+   "bright": -0.56,
+   "moving": 0.5,
+   "breath": 0.17,
+   "struck": 0.4,
+   "sparse": -0.5
+  },
+  "void-temple-syx": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.27,
+   "sparse": 0.85
+  },
+  "blake-naturalis": {
+   "bright": 0,
+   "moving": 0.78,
+   "breath": -0.44,
+   "struck": 0.67,
+   "sparse": 0
+  },
+  "epictetus-control": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.5,
+   "struck": -0.5,
+   "sparse": 0.6
+  },
+  "sugimoto-seascape": {
+   "bright": 0,
+   "moving": 0.4,
+   "breath": -0.5,
+   "struck": -1,
+   "sparse": -0.25
+  },
+  "koan-bass-zen": {
+   "bright": -0.82,
+   "moving": 0.5,
+   "breath": 0.2,
+   "struck": 0,
+   "sparse": 0
+  },
+  "turrell-aperture": {
+   "bright": 0.85,
+   "moving": 0.5,
+   "breath": -0.71,
+   "struck": -0.6,
+   "sparse": 0.33
+  },
+  "amor-fati-808": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "ufan-relation": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0.14
+  },
+  "mycelia-network": {
+   "bright": -0.5,
+   "moving": 0.5,
+   "breath": 0.75,
+   "struck": 0,
+   "sparse": -0.67
+  },
+  "bergson-duration": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0.5,
+   "sparse": 0
+  },
+  "saudade-synth": {
+   "bright": -0.67,
+   "moving": 0,
+   "breath": 0.71,
+   "struck": -0.5,
+   "sparse": -0.5
+  },
+  "quantum-superposition": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": -0.5
+  },
+  "seneca-evening": {
+   "bright": -0.5,
+   "moving": 0.5,
+   "breath": -0.4,
+   "struck": -0.6,
+   "sparse": -0.5
+  },
+  "goldsworthy-decay": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": -0.5,
+   "sparse": 0.33
+  },
+  "beginner-mind-001": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.75,
+   "struck": 0,
+   "sparse": 0.5
+  },
+  "martin-grid-03": {
+   "bright": 0,
+   "moving": -0.6,
+   "breath": 0,
+   "struck": 0.8,
+   "sparse": 0.67
+  },
+  "desire-machine": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0.5
+  },
+  "parmenides-static": {
+   "bright": 0.25,
+   "moving": -0.8,
+   "breath": -0.67,
+   "struck": -0.8,
+   "sparse": 0
+  },
+  "merleau-ponty-flesh": {
+   "bright": -0.25,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "rumi-intoxication": {
+   "bright": 0,
+   "moving": 0.9,
+   "breath": -0.75,
+   "struck": 0,
+   "sparse": 0
+  },
+  "cage-4-33": {
+   "bright": 0,
+   "moving": -0.2,
+   "breath": 0.33,
+   "struck": -0.5,
+   "sparse": 0.83
+  },
+  "zarathustra-dance": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0.5,
+   "struck": 0.87,
+   "sparse": -0.5
+  },
+  "basho-frog-pond": {
+   "bright": 0.5,
+   "moving": 0.2,
+   "breath": -0.75,
+   "struck": 0.6,
+   "sparse": 0.5
+  },
+  "lovecraft-geometry": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.8,
+   "struck": 0,
+   "sparse": 0
+  },
+  "aurelius-morning": {
+   "bright": 0,
+   "moving": -0.5,
+   "breath": 0,
+   "struck": 0.5,
+   "sparse": 0.5
+  },
+  "hildegard-vision": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": -0.5,
+   "sparse": 0
+  },
+  "bataille-excess": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0.5,
+   "struck": 0,
+   "sparse": -0.67
+  },
+  "borges-library": {
+   "bright": 0,
+   "moving": 0.67,
+   "breath": 0.8,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "spinoza-substance": {
+   "bright": 0,
+   "moving": 0.4,
+   "breath": -0.78,
+   "struck": 0,
+   "sparse": 0
+  },
+  "yayoi-infinity": {
+   "bright": 0.5,
+   "moving": 0.33,
+   "breath": 0,
+   "struck": -0.67,
+   "sparse": 0
+  },
+  "leibniz-monad": {
+   "bright": 0,
+   "moving": 0.67,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "tarkovsky-zone": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": -0.6,
+   "sparse": 0.67
+  },
+  "pessoa-heteronym": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": -0.78
+  },
+  "aurora-borealis": {
+   "bright": 1,
+   "moving": 0.4,
+   "breath": -0.2,
+   "struck": -0.6,
+   "sparse": 0
+  },
+  "bataille-sun": {
+   "bright": 0.78,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0
+  },
+  "zhuangzi-butterfly": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0
+  },
+  "munch-scream": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "pascal-abyss": {
+   "bright": -0.5,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.88,
+   "sparse": 0.71
+  },
+  "basquiat-crown": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.87,
+   "struck": 0,
+   "sparse": -0.33
+  },
+  "camus-sisyphus": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": 0.6,
+   "sparse": 0
+  },
+  "klein-void": {
+   "bright": 0,
+   "moving": -0.6,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0.88
+  },
+  "heidegger-dasein": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.6,
+   "sparse": 0
+  },
+  "rauschenberg-white": {
+   "bright": 0.5,
+   "moving": 0,
+   "breath": 0.2,
+   "struck": 0.2,
+   "sparse": 0
+  },
+  "fibonacci-spiral": {
+   "bright": 0,
+   "moving": 0.71,
+   "breath": -0.5,
+   "struck": 0.5,
+   "sparse": 0
+  },
+  "lacan-mirror": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "tesla-resonance": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": -0.78,
+   "struck": 0,
+   "sparse": 0
+  },
+  "wabi-sabi-dsp": {
+   "bright": 0,
+   "moving": 0.78,
+   "breath": -0.33,
+   "struck": -0.6,
+   "sparse": 0
+  },
+  "fourier-truth": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.86,
+   "struck": 0,
+   "sparse": 0
+  },
+  "kafka-castle": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.78,
+   "struck": 0,
+   "sparse": 0
+  },
+  "sappho-fragment": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0.71
+  },
+  "mandelbrot-coast": {
+   "bright": 0,
+   "moving": 0.71,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "shinto-gate-torii": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0.33,
+   "sparse": 0.5
+  },
+  "bacon-flesh": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.08,
+   "struck": 0,
+   "sparse": 0
+  },
+  "pythagoras-harmony": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.82,
+   "struck": 0,
+   "sparse": -0.33
+  },
+  "barthes-death": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.33,
+   "struck": 0,
+   "sparse": 0
+  },
+  "reich-phasing": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": 0,
+   "struck": 0.71,
+   "sparse": 0
+  },
+  "celan-silence": {
+   "bright": -0.33,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0.33,
+   "sparse": 0.5
+  },
+  "mobius-strip": {
+   "bright": 0,
+   "moving": 0.67,
+   "breath": 0,
+   "struck": -0.5,
+   "sparse": 0
+  },
+  "dickinson-dash": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0.78,
+   "sparse": 0.82
+  },
+  "magritte-pipe": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "chomsky-grammar": {
+   "bright": -0.6,
+   "moving": 0.6,
+   "breath": -0.6,
+   "struck": 0,
+   "sparse": 0
+  },
+  "tantric-union": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "neural-synapse": {
+   "bright": 0,
+   "moving": 0.33,
+   "breath": 0.33,
+   "struck": 0.71,
+   "sparse": 0
+  },
+  "morrison-beloved": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": -0.6,
+   "sparse": 0.5
+  },
+  "galileo-moons": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.71,
+   "struck": 0.6,
+   "sparse": 0
+  },
+  "lorca-duende": {
+   "bright": 0,
+   "moving": 0.67,
+   "breath": -0.33,
+   "struck": 0,
+   "sparse": 0
+  },
+  "golem-clay": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": -0.67,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "plato-cave": {
+   "bright": 0.2,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": -0.33
+  },
+  "banksy-shredder": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": -0.75,
+   "sparse": 0
+  },
+  "turing-machine": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.33,
+   "struck": 0.8,
+   "sparse": 0
+  },
+  "basho-cicada": {
+   "bright": 0.71,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0
+  },
+  "watts-flow": {
+   "bright": -0.5,
+   "moving": 0.3,
+   "breath": 0,
+   "struck": 0.33,
+   "sparse": 0.67
+  },
+  "cortazar-hopscotch": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "standing-wave": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.78,
+   "struck": 0,
+   "sparse": 0.33
+  },
+  "murder-ballad": {
+   "bright": -0.78,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.71,
+   "sparse": 0
+  },
+  "tarkovsky-mirror": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "mushishi-liminal": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.8,
+   "struck": 0,
+   "sparse": 0.6
+  },
+  "last-question": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": -0.2,
+   "struck": 0,
+   "sparse": 0.71
+  },
+  "matrix-choice": {
+   "bright": -0.33,
+   "moving": 0.5,
+   "breath": 0.33,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "spoon-none": {
+   "bright": 0,
+   "moving": -0.33,
+   "breath": -0.67,
+   "struck": 0,
+   "sparse": 0.33
+  },
+  "lebowski-abide": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.25,
+   "sparse": 0
+  },
+  "rug-tied-room": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0.33
+  },
+  "fight-club-soap": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.33,
+   "struck": 0,
+   "sparse": -0.43
+  },
+  "project-mayhem": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": 0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "princess-bride-true": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0.67
+  },
+  "as-you-wish": {
+   "bright": 0.5,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "bill-ted-excellent": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.75,
+   "struck": 0,
+   "sparse": 0
+  },
+  "wyld-stallyns": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "blade-runner-rain": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.14,
+   "struck": 0,
+   "sparse": -0.33
+  },
+  "replicant-memory": {
+   "bright": 0.33,
+   "moving": 0,
+   "breath": -0.33,
+   "struck": 0,
+   "sparse": 0
+  },
+  "eternal-sunshine": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": 0.5
+  },
+  "truman-wall": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.5,
+   "struck": 0.33,
+   "sparse": -0.6
+  },
+  "good-morning-fiji": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "donnie-darko-wormhole": {
+   "bright": 0,
+   "moving": 0.83,
+   "breath": 0,
+   "struck": -0.5,
+   "sparse": 0
+  },
+  "mad-hatter-clock": {
+   "bright": 0,
+   "moving": -0.8,
+   "breath": 0,
+   "struck": 0.25,
+   "sparse": 0
+  },
+  "spirited-away-name": {
+   "bright": 0,
+   "moving": 0.78,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "no-face-consumption": {
+   "bright": -0.6,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "office-space-decimals": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "stapler-swingline": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "fargo-woodchipper": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.2,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "winter-parking-lot": {
+   "bright": -0.5,
+   "moving": 0,
+   "breath": 0.45,
+   "struck": 0,
+   "sparse": 0.5
+  },
+  "mulholland-dream": {
+   "bright": -0.33,
+   "moving": 0.8,
+   "breath": 0,
+   "struck": 0.33,
+   "sparse": 0
+  },
+  "blue-velvet-curtain": {
+   "bright": -0.6,
+   "moving": 0.33,
+   "breath": -0.6,
+   "struck": 0,
+   "sparse": 0
+  },
+  "shawshank-hope": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.6,
+   "sparse": -0.6
+  },
+  "get-busy-living": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0.33,
+   "sparse": 0.67
+  },
+  "wachowski-bullet-time": {
+   "bright": 0,
+   "moving": -0.14,
+   "breath": 0.33,
+   "struck": -0.67,
+   "sparse": 0
+  },
+  "groundhog-loop": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": 0,
+   "struck": 0.5,
+   "sparse": 0
+  },
+  "wizard-oz-curtain": {
+   "bright": 0,
+   "moving": 0.8,
+   "breath": -0.33,
+   "struck": 0,
+   "sparse": 0
+  },
+  "alien-isolation": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.71,
+   "sparse": 0.6
+  },
+  "thing-paranoia": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0.67,
+   "struck": 0.33,
+   "sparse": 0.5
+  },
+  "2001-stargate": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": 0.5,
+   "struck": -0.33,
+   "sparse": -0.67
+  },
+  "hal-9000": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "fifth-element-diva": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.75,
+   "struck": 0.5,
+   "sparse": 0
+  },
+  "mononoke-forest": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.5,
+   "struck": 0,
+   "sparse": -0.33
+  },
+  "akira-pills": {
+   "bright": 0,
+   "moving": 0.87,
+   "breath": 0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "ghibli-soot-sprites": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0.2,
+   "struck": 0,
+   "sparse": -0.82
+  },
+  "interstellar-tesseract": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.67,
+   "sparse": 0.67
+  },
+  "tenet-inversion": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0.5,
+   "sparse": 0
+  },
+  "synecdoche-ny": {
+   "bright": -0.33,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.5,
+   "sparse": 0
+  },
+  "kuramoto-fireflies": {
+   "bright": 0,
+   "moving": 0.8,
+   "breath": -0.5,
+   "struck": 0.5,
+   "sparse": 0.33
+  },
+  "oblique-error-eno": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "simondon-concrete": {
+   "bright": 0,
+   "moving": 0.25,
+   "breath": -0.67,
+   "struck": -0.5,
+   "sparse": 0.5
+  },
+  "whitehead-occasion": {
+   "bright": 0.33,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "stigmergy-trace": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": -0.67,
+   "sparse": 0
+  },
+  "margulis-merger": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": -0.6
+  },
+  "meadows-lever": {
+   "bright": 0,
+   "moving": -0.2,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0
+  },
+  "cook-ding-blade": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.5,
+   "struck": 0,
+   "sparse": 0.33
+  },
+  "confucius-li": {
+   "bright": 0,
+   "moving": -0.25,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "spinoza-conatus": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": -0.67,
+   "sparse": 0
+  },
+  "parmenides-warehouse-wav": {
+   "bright": -0.5,
+   "moving": -0.8,
+   "breath": 0.29,
+   "struck": -0.6,
+   "sparse": 0.6
+  },
+  "glassblower-argument": {
+   "bright": -0.11,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "lucier-room": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.75,
+   "struck": 0,
+   "sparse": 0.6
+  },
+  "oliveros-cistern": {
+   "bright": -0.33,
+   "moving": -0.5,
+   "breath": 0,
+   "struck": -0.83,
+   "sparse": 0.71
+  },
+  "derbyshire-tape": {
+   "bright": -0.33,
+   "moving": 0,
+   "breath": 0.27,
+   "struck": 0.71,
+   "sparse": 0
+  },
+  "russolo-noises": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.22,
+   "struck": 0,
+   "sparse": -0.33
+  },
+  "sun-ra-saturn": {
+   "bright": 0.33,
+   "moving": 0.82,
+   "breath": -0.75,
+   "struck": -0.67,
+   "sparse": 0.33
+  },
+  "af-klint-sealed": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "abramovic-present": {
+   "bright": 0,
+   "moving": -0.9,
+   "breath": 0.2,
+   "struck": -0.9,
+   "sparse": 0.5
+  },
+  "beuys-felt": {
+   "bright": -0.85,
+   "moving": 0,
+   "breath": 0.67,
+   "struck": 0,
+   "sparse": -0.75
+  },
+  "zeno-arrow": {
+   "bright": 0,
+   "moving": -0.25,
+   "breath": 0.67,
+   "struck": 0,
+   "sparse": 0.33
+  },
+  "hume-billiards": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": 0.5,
+   "sparse": 0.5
+  },
+  "wittgenstein-beetle": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.75,
+   "struck": 0,
+   "sparse": 0
+  },
+  "kierkegaard-leap": {
+   "bright": 0,
+   "moving": 0.33,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "weil-attention": {
+   "bright": -0.33,
+   "moving": 0,
+   "breath": -0.33,
+   "struck": -0.5,
+   "sparse": 0.67
+  },
+  "laozi-water": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0.14,
+   "struck": -0.8,
+   "sparse": 0
+  },
+  "bachelard-house": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.5,
+   "sparse": 0.33
+  },
+  "chladni-sand": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.78,
+   "struck": 0,
+   "sparse": 0
+  },
+  "perseus-b-flat": {
+   "bright": -1,
+   "moving": 0.33,
+   "breath": -0.82,
+   "struck": 0.6,
+   "sparse": 0
+  },
+  "whale-52hz": {
+   "bright": 0,
+   "moving": -0.5,
+   "breath": -0.6,
+   "struck": -0.5,
+   "sparse": 0.5
+  },
+  "octopus-arms": {
+   "bright": 0,
+   "moving": 0.71,
+   "breath": 0,
+   "struck": 0,
+   "sparse": -0.5
+  },
+  "tardigrade-survive": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "spherical-cow": {
+   "bright": 0,
+   "moving": -0.5,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0
+  },
+  "maxwell-demon": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.71,
+   "sparse": 0
+  },
+  "solaris-ocean": {
+   "bright": -0.33,
+   "moving": 0.6,
+   "breath": -0.6,
+   "struck": 0,
+   "sparse": 0
+  },
+  "koyaanisqatsi": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.25,
+   "struck": 0.56,
+   "sparse": 0.5
+  },
+  "paris-texas-slide": {
+   "bright": 0,
+   "moving": 0.75,
+   "breath": -0.6,
+   "struck": -0.5,
+   "sparse": 0.5
+  },
+  "malkovich-portal": {
+   "bright": -0.67,
+   "moving": 0,
+   "breath": -0.67,
+   "struck": 0,
+   "sparse": 0
+  },
+  "life-finds-a-way": {
+   "bright": -0.5,
+   "moving": 0.67,
+   "breath": 0.5,
+   "struck": -0.67,
+   "sparse": 0
+  },
+  "brazil-ductwork": {
+   "bright": 0,
+   "moving": -0.33,
+   "breath": -0.6,
+   "struck": -0.71,
+   "sparse": 0.6
+  },
+  "heptapod-circle": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.25,
+   "sparse": 0
+  },
+  "memento-polaroid": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": 0
+  },
+  "inception-kick": {
+   "bright": 0,
+   "moving": 0,
+   "breath": -0.33,
+   "struck": -0.71,
+   "sparse": -0.75
+  },
+  "persona-faces": {
+   "bright": 0,
+   "moving": 0.6,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0
+  },
+  "seventh-seal-chess": {
+   "bright": -0.33,
+   "moving": 0,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": 0
+  },
+  "her-641": {
+   "bright": 0,
+   "moving": 0,
+   "breath": 0,
+   "struck": -0.33,
+   "sparse": -0.5
+  },
+  "wall-e-hello-dolly": {
+   "bright": 0.4,
+   "moving": 0,
+   "breath": 0,
+   "struck": 0,
+   "sparse": 0.6
+  },
+  "everything-bagel": {
+   "bright": 0,
+   "moving": 0.5,
+   "breath": -0.5,
+   "struck": 0,
+   "sparse": -0.5
+  }
+ }
+}

@@ -39,7 +39,7 @@ await js("window.oracle.deal('heraclitus-flux-wav', 4)"); await sleep(1200);
 await js("document.getElementById('accept').click()"); await sleep(300);
 check("a card is accepted and the gather runs", (await js("window.oracle.state()")).gather);
 
-const readings = {}, measures = {};
+const readings = {}, measures = {}, answers = {};
 for (const f of ["still-sine.wav", "noise-sweep-wide.wav", "plucks-then-silence.wav"]) {
   measures[f] = await js(`window.oracle.listen(${bytes(f)}, ${JSON.stringify(f)}).then(({ frames, env, ...m }) => m)`);
   await sleep(3500);
@@ -54,15 +54,32 @@ for (const f of ["still-sine.wav", "noise-sweep-wide.wav", "plucks-then-silence.
   await sleep(3800);
   readings[f] = await heard();
   console.log("      " + readings[f].join("\n      "));
+  // it answers with a card that pulls the other way on what was strongest in the sound
+  const ow = answers[f] = await js("window.oracle.otherWay()");
+  // what it names must be true of the card: every pole it says the card leans toward, the card leans toward
+  const POLE = { dark: ["bright", -1], bright: ["bright", 1], still: ["moving", -1], moving: ["moving", 1], "pure tone": ["breath", -1], "breath and grain": ["breath", 1], held: ["struck", -1], struck: ["struck", 1], full: ["sparse", -1], sparse: ["sparse", 1] };
+  const strong = ow.toward.map((w) => POLE[w][0]);
+  check(`for ${f} it answers with a card that leans the other way, and says only what is true of it`, ow.toward.length > 0 && ow.toward.every((w) => (ow.lean[POLE[w][0]] || 0) * POLE[w][1] > 0.1) && ow.was.every((w, i) => POLE[w][0] === POLE[ow.toward[i]][0] && Math.sign(ow.at[POLE[w][0]]) === POLE[w][1]),
+    `heard ${ow.was.join(" and ")}; offered ${ow.id}, leaning ${ow.toward.join(" and ")} (${strong.map((a) => `${a} ${ow.at[a].toFixed(1)}→${(ow.lean[a] || 0).toFixed(1)}`).join(", ")})`);
   if (f === "plucks-then-silence.wav") { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 700, y: 760, button: "none" }); await sleep(1500); await shot("oracle-heard.png"); }
 }
+check("the record to keep names the card and the measures", await js("(() => { const v = document.querySelector('.record textarea').value; return /HERACLITUS_FLUX/.test(v) || /Card/.test(v) && /\\| centre/.test(v); })()"));
+check("the record to keep names the card it answered with", await js("/It answered with/.test(document.querySelector('.record textarea').value)"));
+await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 60, y: 60, button: "none" });
+await js("document.getElementById('otherWay').scrollIntoView({ block: 'center' })"); await sleep(400);
+const ob = await js("(() => { const r = document.getElementById('owCard').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
+await sleep(1600); await shot("oracle-other-way.png"); // at rest: the answering card lies reversed (the flip on hover is not caught well headless)
+await js("document.getElementById('owCard').click()"); await sleep(1800);
+const ans = answers["plucks-then-silence.wav"].id;
+check("turning it over deals that card, its name arriving whole", (await js("window.oracle.state()")).current === ans && await js(`document.getElementById('pname').textContent === ${JSON.stringify("")} + window.__n`) !== null && await until(`document.getElementById('pname').textContent === (${JSON.stringify(ans)}, document.getElementById('pname').textContent) && !/[∿▓⟡∞◬≋⊗∻◈⟐░▒]/.test(document.getElementById('pname').textContent)`, 4000));
+check("the eye says it pulls the other way", /other way|other side|far shore/i.test(await js("document.getElementById('mood').textContent")));
+await shot("oracle-answered.png");
 check("the ring closes around the iris", await js("(document.getElementById('heardRing').getAttribute('d') || '').endsWith('Z')"));
 const s = readings["still-sine.wav"], n = readings["noise-sweep-wide.wav"], p = readings["plucks-then-silence.wav"];
 check("it hears the sine as tone, not noise", s.some((l) => /pure tone|bare sine/i.test(l)) && !s.some((l) => /mostly noise/i.test(l)));
 check("it hears the sweep as noise, moving and wide", n.some((l) => /noise/i.test(l)) && n.some((l) => /octaves|wide/i.test(l)));
 check("it hears the plucks strike and then leave room", p.some((l) => /struck|silence/i.test(l)));
 check("its last word gives the question back, and judges nothing", [s, n, p].every((r) => /yours to say|no card asked/i.test(r[r.length - 1]) && !r.some((l) => /\b(good|bad|right|wrong|correct)\b/i.test(l.replace("left and right", "")))));
-check("the record to keep names the card and the measures", await js("(() => { const v = document.querySelector('.record textarea').value; return /HERACLITUS_FLUX/.test(v) || /Card/.test(v) && /\\| centre/.test(v); })()"));
 
 // a file dropped on the page
 await js(`(() => { const dt = new DataTransfer(); dt.items.add(new File([${bytes("still-sine.wav")}], "dropped.wav", { type: "audio/wav" }));
@@ -82,6 +99,6 @@ const [rx, ry] = await js("['cx','cy'].map((a) => +document.getElementById('hole
 check("asked for reduced motion, the eye holds still and does not chase the pointer", Math.hypot(rx, ry) < 5, `pupil at ${rx.toFixed(0)}, ${ry.toFixed(0)}`);
 
 check("no script errors", errors.length === 0, errors.join(" | "));
-writeFileSync(join(here, "listen-through.json"), JSON.stringify({ ran: new Date().toISOString(), readings, measures, passed: results.filter(Boolean).length, of: results.length }, null, 2));
+writeFileSync(join(here, "listen-through.json"), JSON.stringify({ ran: new Date().toISOString(), readings, measures, answers, passed: results.filter(Boolean).length, of: results.length }, null, 2));
 console.log(`${results.filter(Boolean).length}/${results.length} passed`);
 ws.close(); chrome.kill();

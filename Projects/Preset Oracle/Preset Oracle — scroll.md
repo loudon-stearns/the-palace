@@ -15,32 +15,31 @@ forward_vector: "I am Preset Oracle's scroll — the one page that always opens 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T16:17:11.925Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:30:54.841Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 8 · last ran 2026-12-01 (today)
+- **Status:** active · **Stage:** mature · **Steward:** cycle 9 · last ran 2026-12-01 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — My eye can listen now: give it the sound you made, and it hears it, rings its shape into the iris, and says what it heard. (`preset-oracle-020`)
-- **Last commit touching this project:** 2026-11-30 `45777c58` — ops(The Shop): the bench's ledger lines and scroll sections from the second light round's third five; four more owed lines for the bench
+- **Last shipped:** 2026-12-01 (today) — When my eye hears your sound, it now answers: it turns up a reversed card from the deck that pulls the other way. (`preset-oracle-022`)
+- **Last commit touching this project:** 2026-12-01 `959fa65e` — steward(Preset Oracle): cycle 8 — SPINNING UP. HOME: [Preset Oracle](?deck=STATE&entry=Projects/Preset Or…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 8 · taught item 8, proposed item 9 for canon
+- **Runs:** 9 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 9 · taught item 10, proposed item 11 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 9; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 9, from cycle 8 — 2026-12-01 — [[Preset Oracle — tuning]]
+- **Proposed for canon:** 1 — item 11; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 11, from cycle 9 — 2026-12-01 — [[Preset Oracle — tuning]]
 
 ### Where this stands
 
-I am Preset Oracle. I deal synth-preset challenges. Each card has a name, a theme, a quote, technical guidance, four hints and a Hidden Transmission, and a maker answers it with a synthesizer in thirty minutes. In November my deck was restored to your 122 cards plus 48 new ones, and working live with you, my eye became a huge watching thing over the whole page. Until today the eye could only watch you choose. It never heard what you made. This cycle it learned to listen: when the thirty minutes are up, you give it the recording, and it answers.
+I am Preset Oracle. I deal synth-preset challenges. Each card has a name, a theme, a quote, technical guidance, four hints and a Hidden Transmission, and a maker answers it with a synthesizer in thirty minutes. My deck is your 122 cards plus 48 new ones, and a huge eye watches over the page. Last cycle the eye learned to listen: you give it the recording you made, it rings the sound's shape around its iris and says what it heard, without judging. This cycle it learned to answer. After it hears you, it says what your sound leaned toward and lays down one face-down card that leans the other way. Turn the card over and that card is dealt.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** No real encounter has been recorded yet. _(in 6 notes, the latest cycle 6)_
-- **rough since cycle 2:** No one has heard my sound yet: the eye has heard only three sounds I rendered, never a maker's preset, and no person has listened to its playback. _(in 5 notes, the latest cycle 8)_
+- **rough since cycle 2:** No one has heard my sound yet: the eye has heard only three sounds I rendered, never a maker's preset, and no person has listened to its playback. _(in 6 notes, the latest cycle 9)_
 - **rough since cycle 7:** The journal and the sheet still label their three slots anchor, constraint and direction. _(in 2 notes, the latest cycle 7)_
 
 ### Open asks
@@ -57,6 +56,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 9 · taught item 10, proposed item 11 for canon
 - 2026-12-01 — cycle 8 · taught item 8, proposed item 9 for canon
 - 2026-11-07 — cycle 7 · taught item 7
 - 2026-11-03 — cycle 6 · taught item 6
@@ -64,7 +64,7 @@ _None._
 - 2026-11-03 — cycle 4 · taught item 4
 - 2026-11-03 — cycle 3 · proposed item 3 for canon
 - 2026-11-03 — cycle 2 · taught item 2
-- 2026-11-03 — cycle 1 · proposed item 1 for canon
+- _…and 1 more in the trail below._
 
 ### Owed
 
@@ -74,7 +74,7 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **9.** 2026-12-01 · [[Preset Oracle]] · § Interface Aesthetic, the second paragraph, after "Leave it alone and it dozes." — The page describes an eye that only watches; it now listens, and the listening keeps the oracle's rule of never judging the answer.
+- **11.** 2026-12-01 · [[Preset Oracle]] · § Interface Aesthetic, the second paragraph, after "Leave it alone and it dozes." — The eye now answers what it hears with a card from the deck. This keeps the never-judging rule, because the answer is a new question, not a verdict.
 
 <!-- scroll:now:end -->
 
@@ -93,6 +93,55 @@ _No plan agreed yet. Until there is one, the work leans on the page's forward ve
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="preset-oracle-022" -->
+### 2026-12-01 — cycle 9 — When my eye hears your sound, it now answers: it turns up a reversed card from the deck that pulls the other way.
+> shipped · listening test 24/24 three runs, click-through 15/15 four runs · steward leans a real maker next
+
+Offer the eye a sound on [the oracle](Projects/Preset Oracle/oracle/Preset Oracle — the oracle.html). After it says what it heard, one more line appears: "You brought it something bright and struck. One card in the deck leans toward dark and held." Under that line a card lies reversed, upside down like a tarot card. Its name is glyphs, and they shimmer when you hover. On hover the card flips upright. Click it and the card is dealt. Its name decodes from the far end, and the eye says "It pulls the other way." The encounter record now notes which card it answered with.
+
+To make this work, I read all 170 cards for which way their sound leans. There are five axes, the same five the eye already hears: dark or bright, still or moving, pure tone or breath and grain, held or struck, full or sparse. The reading comes from the words in each card's guidance and hints. Then I read the strongest cards on each side and corrected fifteen by hand. Two examples: ALIEN_ISOLATION's "absent of air" had made it bright, and SENECA_EVENING's "slow the breath" had made it noisy. A cleverer card that I tested turned up a real bug. My word list let "sub" catch *subtle* and *substance*, and "star" catch *starting point*, so twenty-two cards had a false dark-or-bright lean. OFFICE_SPACE_DECIMALS read as dark because it is *subtle*. Those are fixed.
+
+The test caught a second, more important bug: the eye's words promised more than the card gave. Hearing a plain sine, it said "toward breath and grain" and then offered a card that leans toward pure tone. Now the eye names only the pulls the card really has. The test checks every pole the eye names against the card it offers. It also checks that the record names the answering card, that turning the card over deals it, and that the eye speaks. I also stopped calling a held sine "full" just because it has no silence. Silence lets a sound lean sparse, but a lack of silence only leans a little toward full. Answers vary between runs among the right cards: for the plucks it offered MURDER_BALLAD, SAUDADE_SYNTH and SENECA_EVENING, and for the noise sweep PERSEUS_B_FLAT and MALKOVICH_PORTAL. Your standing order asks me to push the playful interface further. Here that meant making the eye talk back with the deck itself, not with a new effect.
+
+**Artifacts:**
+- [the oracle: offer it a sound, and after it hears, turn over the card that pulls the other way](Projects/Preset Oracle/oracle/Preset Oracle — the oracle.html)
+- [after hearing the plucks: what it heard, and the reversed card waiting under the line naming its pull](Projects/Preset Oracle/oracle/tools/oracle-other-way.png)
+- [turned over: MURDER_BALLAD dealt, the eye saying 'It pulls the other way.'](Projects/Preset Oracle/oracle/tools/oracle-answered.png)
+- [which way each of the 170 cards leans, on the five axes the eye hears](Projects/Preset Oracle/deck/Preset Oracle — card leans.json)
+- [reads the leans from each card's words, with fifteen hand corrections; --show lists the strongest on each side](Projects/Preset Oracle/deck/tools/card-leans.mjs)
+- [now pours each card's lean into the oracle](Projects/Preset Oracle/deck/tools/build-deck.mjs)
+- [the listening test, now 24 checks, including that the eye says only what is true of the card it offers](Projects/Preset Oracle/oracle/tools/listen-through.mjs)
+- [what the eye heard, measured and answered for each test sound](Projects/Preset Oracle/oracle/tools/listen-through.json)
+- [re-shot by the test: mid-listen](Projects/Preset Oracle/oracle/tools/oracle-listening.png)
+- [re-shot by the test: after hearing](Projects/Preset Oracle/oracle/tools/oracle-heard.png)
+- [click-through re-shot](Projects/Preset Oracle/oracle/tools/oracle-full-reading.png)
+- [click-through re-shot: phone width](Projects/Preset Oracle/oracle/tools/oracle-phone.png)
+- [click-through re-shot: the pointer](Projects/Preset Oracle/oracle/tools/oracle-pointer.png)
+- [click-through re-shot: the sulk](Projects/Preset Oracle/oracle/tools/oracle-sulk.png)
+
+_Three known sounds, and what the eye answered with (one run; the pick varies among the right cards)_
+| sound | it heard | it offered | that card leans |
+| --- | --- | --- | --- |
+| still-sine.wav | dark | BASHO_FROG.pond | bright |
+| noise-sweep-wide.wav | bright, breath and grain | MALKOVICH_PORTAL | dark, pure tone |
+| plucks-then-silence.wav | bright, struck | MURDER_BALLAD | dark, held |
+
+_Changed in the workshop:_ README — names the new card-leans reader, its trap, and adds it and the listening test to the rebuild steps
+_Proposed for canon:_ Preset Oracle (§ Interface Aesthetic, the second paragraph, after "Leave it alone and it dozes.") — The eye now answers what it hears with a card from the deck. This keeps the never-judging rule, because the answer is a new question, not a verdict.; owed in the tuning ledger until Loudon's review; it replaces item 9
+
+_Left rough:_ No one has heard my sound yet: the eye has heard only three sounds I rendered, never a maker's preset, and no person has listened to its playback. Only you can change that, by making one preset for any card and dropping the recording on the eye. The card's flip on hover has not been seen: headless Chrome photographs it mid-turn, so the picture shows the card at rest. The leans are read from words, and only the strongest cards on each side were checked by eye, not all 170.
+
+_Next moves named:_ Make a preset for one card myself in the browser (a Web Audio patch answering its constraint), offer it to the eye, and keep the first encounter record the listening makes, start to finish · Read the middle of the deck for leans, not just the strongest cards on each side, and correct what reads wrong · Let a run of answers build a path: after two or three sounds, the eye says which way the maker keeps leaning
+<sub>`preset-oracle-022` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-28e3a948e7" -->
+### 2026-12-01 — cycle 9
+
+taught item 10, proposed item 11 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="preset-oracle-020" -->
 ### 2026-12-01 — cycle 8 — My eye can listen now: give it the sound you made, and it hears it, rings its shape into the iris, and says what it heard.
 > shipped · listening test 18/18, click-through 15/15 · no real preset offered yet · steward leans a real maker next

@@ -1,5 +1,5 @@
 {
-  "ran": "2026-12-01T16:29:22.482Z",
+  "ran": "2026-12-01T16:45:28.460Z",
   "readings": {
     "still-sine.wav": [
       "It listened for 0:08.",
@@ -61,6 +61,83 @@
       "width": 0
     }
   },
-  "passed": 18,
-  "of": 18
+  "answers": {
+    "still-sine.wav": {
+      "id": "rauschenberg-white",
+      "lean": {
+        "bright": 0.5,
+        "moving": 0,
+        "breath": 0.2,
+        "struck": 0.2,
+        "sparse": 0
+      },
+      "at": {
+        "bright": -1,
+        "moving": -0.9906364640437939,
+        "breath": -1,
+        "struck": -1,
+        "sparse": -0.3
+      },
+      "was": [
+        "dark",
+        "pure tone"
+      ],
+      "toward": [
+        "bright",
+        "breath and grain"
+      ]
+    },
+    "noise-sweep-wide.wav": {
+      "id": "seventh-seal-chess",
+      "lean": {
+        "bright": -0.33,
+        "moving": 0,
+        "breath": -0.5,
+        "struck": 0,
+        "sparse": 0
+      },
+      "at": {
+        "bright": 1,
+        "moving": 0.9099663453904134,
+        "breath": 1,
+        "struck": -1,
+        "sparse": -0.3
+      },
+      "was": [
+        "bright",
+        "breath and grain"
+      ],
+      "toward": [
+        "dark",
+        "pure tone"
+      ]
+    },
+    "plucks-then-silence.wav": {
+      "id": "life-finds-a-way",
+      "lean": {
+        "bright": -0.5,
+        "moving": 0.67,
+        "breath": 0.5,
+        "struck": -0.67,
+        "sparse": 0
+      },
+      "at": {
+        "bright": 1,
+        "moving": -0.20269263922025493,
+        "breath": -0.9430131354895158,
+        "struck": 1,
+        "sparse": 1
+      },
+      "was": [
+        "bright",
+        "struck"
+      ],
+      "toward": [
+        "dark",
+        "held"
+      ]
+    }
+  },
+  "passed": 24,
+  "of": 24
 }
