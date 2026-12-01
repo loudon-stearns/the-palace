@@ -51,3 +51,13 @@ What Mycelial Reverb's steward cycles taught the page, and the changes to the ho
    > The port is gated at 44.1, 48 and 96 kHz, exact at each. A room saved at one rate and reopened at another keeps its threads to within half a sample. The same spore grown fresh at another rate grows a different room of the same kind (`workshop/2026-11-30-rates/`).
 
 - run · 2026-11-29 · cycle 3 · taught item 5, proposed item 6 for canon
+
+## From cycle 4 — 2026-12-01
+
+7. The editor can be checked against grown dishes without a host: write the processor's frames from the C++ engine and feed them to the page's own onFrame in Chrome; and a status line that cuts at its end will hide whatever was appended last, so put a dish's state first. *(offered by the steward, cycle 4)*
+8. **Proposed for canon** · 2026-12-01 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'The editor has only been seen with a newborn dish, never a grown one.' replaced · canon change owed *(proposed by the steward, cycle 4)*
+   Why: the sentence says the editor has never seen a grown dish; it has, and the check found and fixed a flaw
+   Path: `Projects/Mycelial Reverb.md`
+   > The editor has been shown grown dishes, up to 170 threads, frosted and held, in Chrome, from snapshots the plugin's own engine wrote; its status line was losing the guard's note and now wraps with the dish's state first (`workshop/2026-11-30-grown-editor/`). Inside a host it has been photographed only with a newborn dish, and nobody has clicked a grown one.
+
+- run · 2026-12-01 · cycle 4 · taught item 7, proposed item 8 for canon

@@ -1,0 +1,575 @@
+{
+ "errors": [],
+ "rows": [
+  {
+   "width": 720,
+   "seed": 41,
+   "stage": "newborn",
+   "bytes": 341,
+   "status": "3 threads · 0 loops · 3 dead ends · 3 still growing · 0 fruiting bodies · end to end, 0.03 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 0.5,
+   "worst": 2.9000000953674316,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 41,
+   "stage": "20",
+   "bytes": 1302,
+   "status": "21 threads · 0 loops · 8 dead ends · 8 still growing · 1 fruiting body · end to end, 0.20 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 0.7000000476837158,
+   "worst": 2.200000047683716,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 41,
+   "stage": "80",
+   "bytes": 4358,
+   "status": "80 threads · 9 loops · 6 dead ends · 6 still growing · 5 fruiting bodies · end to end, 0.77 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.1000001430511475,
+   "worst": 2.6999998092651367,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 41,
+   "stage": "170",
+   "bytes": 9073,
+   "status": "the dish is full · 170 threads · 18 loops · 12 dead ends · 12 still growing · 5 fruiting bodies · end to end, 1.67 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.7000000476837158,
+   "worst": 5.3999998569488525,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 41,
+   "stage": "frosted-held",
+   "bytes": 8485,
+   "status": "the guard is holding it back 7 dB · held still · 158 threads · 18 loops · 7 dead ends · 0 still growing · 5 fruiting bodies · end to end, 1.55 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.6000001430511475,
+   "worst": 4.5,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 42,
+   "stage": "newborn",
+   "bytes": 341,
+   "status": "3 threads · 0 loops · 3 dead ends · 3 still growing · 0 fruiting bodies · end to end, 0.03 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 0.5,
+   "worst": 2.9000000953674316,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 42,
+   "stage": "20",
+   "bytes": 1212,
+   "status": "20 threads · 1 loop · 5 dead ends · 5 still growing · 1 fruiting body · end to end, 0.18 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 0.5,
+   "worst": 1.5,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 42,
+   "stage": "80",
+   "bytes": 4332,
+   "status": "80 threads · 7 loops · 11 dead ends · 11 still growing · 3 fruiting bodies · end to end, 0.74 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1,
+   "worst": 4.900000095367432,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 42,
+   "stage": "170",
+   "bytes": 9123,
+   "status": "the dish is full · 170 threads · 18 loops · 13 dead ends · 13 still growing · 5 fruiting bodies · end to end, 1.60 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.7999999523162842,
+   "worst": 5.200000047683716,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 42,
+   "stage": "frosted-held",
+   "bytes": 8465,
+   "status": "the guard is holding it back 7 dB · held still · 157 threads · 18 loops · 10 dead ends · 0 still growing · 5 fruiting bodies · end to end, 1.49 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.5999999046325684,
+   "worst": 5.099999904632568,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 43,
+   "stage": "newborn",
+   "bytes": 341,
+   "status": "3 threads · 0 loops · 3 dead ends · 3 still growing · 0 fruiting bodies · end to end, 0.03 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 0.5,
+   "worst": 3.5,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 43,
+   "stage": "20",
+   "bytes": 1272,
+   "status": "21 threads · 0 loops · 8 dead ends · 8 still growing · 0 fruiting bodies · end to end, 0.19 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 0.5999999046325684,
+   "worst": 2.5999999046325684,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 43,
+   "stage": "80",
+   "bytes": 4381,
+   "status": "80 threads · 5 loops · 12 dead ends · 12 still growing · 3 fruiting bodies · end to end, 0.77 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.0999999046325684,
+   "worst": 2.700000047683716,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 43,
+   "stage": "170",
+   "bytes": 9172,
+   "status": "the dish is full · 170 threads · 15 loops · 19 dead ends · 19 still growing · 5 fruiting bodies · end to end, 1.65 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.7000000476837158,
+   "worst": 4.799999952316284,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 720,
+   "seed": 43,
+   "stage": "frosted-held",
+   "bytes": 8210,
+   "status": "the guard is holding it back 7 dB · held still · 151 threads · 15 loops · 14 dead ends · 0 still growing · 5 fruiting bodies · end to end, 1.46 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.4000000953674316,
+   "worst": 3.0999999046325684,
+   "dish": [
+    527,
+    316
+   ],
+   "page": [
+    720,
+    560
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 41,
+   "stage": "newborn",
+   "bytes": 341,
+   "status": "3 threads · 0 loops · 3 dead ends · 3 still growing · 0 fruiting bodies · end to end, 0.03 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 0.5,
+   "worst": 4,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 41,
+   "stage": "20",
+   "bytes": 1302,
+   "status": "21 threads · 0 loops · 8 dead ends · 8 still growing · 1 fruiting body · end to end, 0.20 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 0.5999999046325684,
+   "worst": 4.200000047683716,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 41,
+   "stage": "80",
+   "bytes": 4358,
+   "status": "80 threads · 9 loops · 6 dead ends · 6 still growing · 5 fruiting bodies · end to end, 0.77 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 1,
+   "worst": 1.7999999523162842,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 41,
+   "stage": "170",
+   "bytes": 9073,
+   "status": "the dish is full · 170 threads · 18 loops · 12 dead ends · 12 still growing · 5 fruiting bodies · end to end, 1.67 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 1.5999999046325684,
+   "worst": 3.0999999046325684,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 41,
+   "stage": "frosted-held",
+   "bytes": 8485,
+   "status": "the guard is holding it back 7 dB · held still · 158 threads · 18 loops · 7 dead ends · 0 still growing · 5 fruiting bodies · end to end, 1.55 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.5999999046325684,
+   "worst": 3.200000047683716,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 42,
+   "stage": "newborn",
+   "bytes": 341,
+   "status": "3 threads · 0 loops · 3 dead ends · 3 still growing · 0 fruiting bodies · end to end, 0.03 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 0.5,
+   "worst": 2.799999952316284,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 42,
+   "stage": "20",
+   "bytes": 1212,
+   "status": "20 threads · 1 loop · 5 dead ends · 5 still growing · 1 fruiting body · end to end, 0.18 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 0.6000001430511475,
+   "worst": 2,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 42,
+   "stage": "80",
+   "bytes": 4332,
+   "status": "80 threads · 7 loops · 11 dead ends · 11 still growing · 3 fruiting bodies · end to end, 0.74 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 1.1999998092651367,
+   "worst": 2.6999998092651367,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 42,
+   "stage": "170",
+   "bytes": 9123,
+   "status": "the dish is full · 170 threads · 18 loops · 13 dead ends · 13 still growing · 5 fruiting bodies · end to end, 1.60 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 1.5999999046325684,
+   "worst": 7.1000001430511475,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 42,
+   "stage": "frosted-held",
+   "bytes": 8465,
+   "status": "the guard is holding it back 7 dB · held still · 157 threads · 18 loops · 10 dead ends · 0 still growing · 5 fruiting bodies · end to end, 1.49 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.5,
+   "worst": 5.5,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 43,
+   "stage": "newborn",
+   "bytes": 341,
+   "status": "3 threads · 0 loops · 3 dead ends · 3 still growing · 0 fruiting bodies · end to end, 0.03 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 0.5,
+   "worst": 3.200000047683716,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 43,
+   "stage": "20",
+   "bytes": 1272,
+   "status": "21 threads · 0 loops · 8 dead ends · 8 still growing · 0 fruiting bodies · end to end, 0.19 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 0.5999999046325684,
+   "worst": 1.2000000476837158,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 43,
+   "stage": "80",
+   "bytes": 4381,
+   "status": "80 threads · 5 loops · 12 dead ends · 12 still growing · 3 fruiting bodies · end to end, 0.77 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 1.0999999046325684,
+   "worst": 2.1000001430511475,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 43,
+   "stage": "170",
+   "bytes": 9172,
+   "status": "the dish is full · 170 threads · 15 loops · 19 dead ends · 19 still growing · 5 fruiting bodies · end to end, 1.65 s of thread",
+   "statusFits": true,
+   "statusLines": 27,
+   "median": 1.5999999046325684,
+   "worst": 4.5,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  },
+  {
+   "width": 1000,
+   "seed": 43,
+   "stage": "frosted-held",
+   "bytes": 8210,
+   "status": "the guard is holding it back 7 dB · held still · 151 threads · 15 loops · 14 dead ends · 0 still growing · 5 fruiting bodies · end to end, 1.46 s of thread",
+   "statusFits": true,
+   "statusLines": 43,
+   "median": 1.5,
+   "worst": 4.5,
+   "dish": [
+    968,
+    581
+   ],
+   "page": [
+    1000,
+    760
+   ]
+  }
+ ]
+}

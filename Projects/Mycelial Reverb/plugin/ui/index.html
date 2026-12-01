@@ -27,7 +27,9 @@
   .title .tier { color: var(--red); }
   #stage { flex: 1 1 auto; min-height: 0; position: relative; }
   #dish { position: absolute; left: 0; top: 0; display: block; }
-  #status { flex: none; padding: 5px 10px; border-top: 1px solid var(--rule-soft); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #status { flex: none; padding: 5px 10px; border-top: 1px solid var(--rule-soft); color: var(--ink-2); }
+  #status span { white-space: nowrap; }
+  #status .state { color: var(--ink-bright); }
   #status b { color: var(--ink-bright); font-weight: normal; }
   .hands { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--rule); align-items: center; }
   button { font: inherit; color: var(--ink); background: var(--slab-face); border: 1px solid var(--ink-2); padding: 6px 12px; border-radius: 0; cursor: pointer; }
@@ -142,12 +144,16 @@
     for (i = 0; i < F.segs.length; i++) { s = F.segs[i]; if (s) { threads++; tot += s[5]; } }
     for (i = 0; i < F.nodes.length; i++) { n = F.nodes[i]; if (n && n[2]) { v++; if (n[2] === 1) { ends++; if (n[3]) tips++; } } }
     var loops = threads - v + 1, fr = F.fruit.length;
-    var t = '<b>' + threads + '</b> thread' + (threads === 1 ? '' : 's') + ' · <b>' + loops + '</b> loop' + (loops === 1 ? '' : 's') + ' · <b>' + ends + '</b> dead end' + (ends === 1 ? '' : 's') +
-      ' · <b>' + (F.par.hold > 0.5 ? 0 : tips) + '</b> still growing · <b>' + fr + '</b> fruiting bod' + (fr === 1 ? 'y' : 'ies') + ' · end to end, <b>' + (tot * 0.35 / 1000).toFixed(2) + ' s</b> of thread';
-    if (threads >= F.max) t += ' · the dish is full';
-    if (F.par.hold > 0.5) t += ' · held still';
-    if (F.par.guard < -0.5) t += ' · the guard is holding it back <b>' + (-F.par.guard).toFixed(0) + ' dB</b>';
-    $('status').innerHTML = t;
+    // Each part is kept whole and the line wraps between parts, so nothing is cut off at the editor's
+    // smaller size. The dish's state (full, held, the guard) is written first and brighter: it is what
+    // a player needs, and at 720 wide it was the part the line used to lose.
+    var parts = [], state = [];
+    if (F.par.guard < -0.5) state.push('the guard is holding it back <b>' + (-F.par.guard).toFixed(0) + ' dB</b>');
+    if (F.par.hold > 0.5) state.push('held still');
+    if (threads >= F.max) state.push('the dish is full');
+    parts.push('<b>' + threads + '</b> thread' + (threads === 1 ? '' : 's'), '<b>' + loops + '</b> loop' + (loops === 1 ? '' : 's'), '<b>' + ends + '</b> dead end' + (ends === 1 ? '' : 's'),
+      '<b>' + (F.par.hold > 0.5 ? 0 : tips) + '</b> still growing', '<b>' + fr + '</b> fruiting bod' + (fr === 1 ? 'y' : 'ies'), 'end to end, <b>' + (tot * 0.35 / 1000).toFixed(2) + ' s</b> of thread');
+    $('status').innerHTML = state.map(function (x) { return '<span class="state">' + x + '</span>'; }).concat(parts.map(function (x) { return '<span>' + x + '</span>'; })).join(' · ');
   }
 
   // ── the knobs: each shows what the processor holds, unless a hand is on it ──
