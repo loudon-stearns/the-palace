@@ -20,6 +20,7 @@ def media(path):
     if ext == "m4a": return f'<audio controls preload="none" src="data:audio/mp4;base64,{b64(open(path, "rb").read())}"></audio>'
     if ext == "svg": return f'<img src="data:image/svg+xml;base64,{b64(open(path, "rb").read())}">'
     if ext == "md": return ""
+    if ext == "webp": return f'<img src="data:image/webp;base64,{b64(open(path, "rb").read())}">'  # as it is, so a loop still moves
     im = Image.open(path).convert("RGB")
     if im.width > 2000: im = im.resize((2000, round(im.height * 2000 / im.width)), Image.LANCZOS)
     buf = io.BytesIO(); im.save(buf, "PNG", optimize=True); return f'<img src="data:image/png;base64,{b64(buf.getvalue())}">'
@@ -50,7 +51,7 @@ for page in order:
         ps = [p for p in sec.get("pieces", []) if ROUND in json.dumps(p.get("made_in", "")) or ROUND in p.get("by", "")]
         if not ps: continue
         n += 1; ch = sec.get("challenge") or {}
-        snd = next((p for p in ps if p["file"].endswith(".m4a")), None); pic = next((p for p in ps if p["file"].endswith((".png", ".svg"))), None); acc = next((p for p in ps if p["file"].endswith(".md")), None)
+        snd = next((p for p in ps if p["file"].endswith(".m4a")), None); pic = next((p for p in ps if p["file"].endswith((".png", ".svg", ".webp"))), None); acc = next((p for p in ps if p["file"].endswith(".md")), None)
         sounds += bool(snd); head = (snd or pic)
         body = (media(os.path.join(base, pic["file"])) if pic else "") + (media(os.path.join(base, snd["file"])) if snd else "")
         caps = "".join(f'<p class="cap">{prose(p["caption"])}</p>' for p in (pic, snd) if p and p.get("caption"))
