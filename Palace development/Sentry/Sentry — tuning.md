@@ -100,3 +100,7 @@ The first watch found a personal data export in public history: an account's dat
 - run · 2026-11-30 · v1.7 · public-surface gate of 9ea8f06b, 129 raised, held locally · nothing new
 - run · 2026-12-01 · v1.7 · push gate of 67471227, 91 raised, none high, push sent (289 commits) · nothing new
 - run · 2026-12-01 · v1.7 · push gate of 06011a44, 87 raised, none high, push sent (3 commits) · nothing new
+
+## From the push — 2026-12-01
+
+20. **A gate's read of advisories is as old as the gate, and the first patched version is a floor.** The gate of 2026-11-30 read no dependency findings, and was right. An advisory against cross-spawn (GHSA-ghv9-86vm-4v8m), which the phenomena walk's lockfile had pinned at 7.0.6 since May, entered GitHub's database on 2026-12-01, between that gate and the push nineteen hours later, and the alert opened seconds after the push landed. The lockfile had not changed; the database had. The alert named 7.1.0 as the version that closes it. Upstream's release notes said 7.1.0 left a second hole, closed in 7.1.1, and broke something mended in 7.1.2; the second hole's advisory was not in GitHub's database yet. The pin went to 7.1.2 (`cc07c160`), and the alert closed with the push that carried it. So when hours pass between a gate and a push, read deps and hosting again before sending (`node _ops/sentry/sweep.mjs --only deps,hosting`; any sweep writes over the held report); and before a bump, read the registry and the release notes past the version the alert names. No spec change; the version stays v1.7.

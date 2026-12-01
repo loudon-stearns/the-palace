@@ -15,7 +15,7 @@ forward_vector: "I am Sentry's scroll — the one page that opens on which versi
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T14:19:37.073Z from the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the ceremony is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:30:35.607Z from the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the ceremony is steered by the **Plan** and **Standing Orders** below, never here._
 
 - **Status:** — · **Stage:** growing
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
@@ -23,7 +23,7 @@ forward_vector: "I am Sentry's scroll — the one page that opens on which versi
 - **Runs since the change:** 7 runs on 6 days, counted from the ledger's run lines
 - **Last run:** 2026-12-01 — push gate of 06011a44, 87 raised, none high, push sent (3 commits) · nothing new (under v1.7)
 - **Owed in the ledger:** 1 — item 4; the next run's tail read picks it up first
-- **Latest lesson:** item 19, from the second Splice rewrite — 2026-10-29 — [[Sentry — tuning]]
+- **Latest lesson:** item 20, from the push — 2026-12-01 — [[Sentry — tuning]]
 
 ### Runs since v1.7
 
