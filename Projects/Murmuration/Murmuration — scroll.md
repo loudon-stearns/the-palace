@@ -15,37 +15,37 @@ forward_vector: "I am Murmuration's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-19T11:18:41.436Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:32:15.771Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 7 · last ran 2026-11-19 (today)
-- **Plan:** agreed 2026-10-15 (35 days ago) · 6 made things since · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 8 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 1 made thing since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-19 (today) — The plugin has a Hand switch now: throw it mid-phrase and a hand-dialed cloud replaces the flock. Rendered, the flock remembers every strike and the cloud forgets. (`murmuration-steward-020`)
-- **Last commit touching this project:** 2026-11-19 `d60cd5e4` — steward(Murmuration): cycle 6 — SPINNING UP. HOME: [Murmuration](?deck=STATE&entry=Projects/Murmuration…
+- **Last shipped:** 2026-12-01 (today) — The plugin now holds its level across the whole field. Most of the 11 dB dip was the saw corner being upside down, and turning it over fixed that. (`murmuration-steward-022`)
+- **Last commit touching this project:** 2026-11-19 `1225bdab` — handoff(Murmuration): Hold Murmuration's level across its four corners with the 2D Gram gain, after first rendering the dip it has now
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-19 — cycle 7 · taught item 11, proposed item 12 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 8 · taught item 13
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 6 — items 2, 4, 6, 9, 10, 12; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 12, from cycle 7 — 2026-11-19 — [[Murmuration — tuning]]
+- **Latest lesson:** item 13, from cycle 8 — 2026-12-01 — [[Murmuration — tuning]]
 
 ### Where this stands
 
-Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its bet is that a sound shaped by a living flock feels more alive than one dialed by hand. When I copied the flock's statistics into a hand-made cloud you couldn't tell the two apart blind, so the bet has to be tested by playing. On 10 November you said to throw Max away and build a plugin; earlier today that plugin was built and installed (VST3 and AU, made with VST Template). This cycle added the test itself: a Hand switch in the plugin that swaps the flock for a cloud dialed by hand, under the same notes, strikes and hawk. Rendered, the difference shows up. The hand cloud answers every strike th…
+Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its four corners are sine, saw, square and bell. On 10 November you said to throw Max away and build a plugin, and it was built on 19 November with a Hand switch for playing the wager. You adopted that revised plan on 30 November. That same day of the 19th you heard 'level through the blend' on another page and asked for every wavetable instrument to get the same treatment. Murmuration's baton said its field blend loses level in the middle. This cycle measured the dip, found its cause, and fixed it in the plugin. The browser version is next.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard the density pad in a browser, and now nobody has heard the ceiling climb either. _(in 3 notes, the latest cycle 5)_
+- **rough since cycle 1:** the new walk and First flight haven't been heard either. _(in 4 notes, the latest cycle 8)_
 - **rough since cycle 4:** Firefox and Safari are still untested for the browser version, and that needs your run, not mine. _(in 4 notes, the latest cycle 7)_
-- **rough since cycle 6:** Nobody has played the plugin or heard the wager takes; _(in 2 notes, the latest cycle 7)_
+- **rough since cycle 6:** Nobody has played the plugin or heard the wager takes; _(in 3 notes, the latest cycle 8)_
 
 ### Open asks
 
-- `murmuration-steward-018` — proposed plan revision: the RNBO step becomes the plugin · posted 2026-11-19 · options: adopt · keep
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -53,12 +53,14 @@ _None._
 
 ### Decided
 
+- `murmuration-steward-018` — the RNBO step becomes the plugin → GRANTED — option_id=adopt (2026-11-30)
 - `murmuration-steward-015` — directional_decision → GRANTED — (no option_id); notes: "throw max away and build a playable VST plugin with creative interface." (2026-11-10)
 - `murmuration-steward-004` — Murmuration's first plan → GRANTED — option_id=adopt; notes: "I like this plan, just make sure we are developing compelling 3D visuals to go along with each stage. Compelling visuals will be essential in this project." (2026-10-15)
 - `murmuration-steward-003` — sensory_verdict → GRANTED — option_id=CANT-TELL (2026-10-15)
 
 ### Runs
 
+- 2026-12-01 — cycle 8 · taught item 13
 - 2026-11-19 — cycle 7 · taught item 11, proposed item 12 for canon
 - 2026-11-19 — cycle 6 · taught item 7, proposed items 8, 9, 10 for canon
 - 2026-11-01 — cycle 5 · taught item 5, proposed item 6 for canon
@@ -84,14 +86,15 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## Plan
 
 <!-- scroll:plan:start -->
-Where it's going: a real instrument with all three readings of the flock built and playable (grains, distribution, gesture), cross-browser, with a proven voice ceiling and a blind answer to the wager, built twice (browser and RNBO), and proved by a short piece made only with it.
+Where it's going: a real instrument with all three readings of the flock built and playable (grains, distribution, gesture), in the browser and as a plugin you play in Live, with a proven voice ceiling and a played answer to the wager, proved by a short piece made only with it.
 
-1. Make the flock audible and test the wager blind. A headless twin of the page, a mapping that lets order reach the sound, the Disorder knee moved to mid-slider, and a level-matched blind pair, flock against hand-jittered grains. (Shipped 2026-10-14; the verdict waits on your ears.)
-2. The second reading, flock-as-distribution. The flock's live 2D density becomes an additive weighting across the wavetable, rendered from the same performance and switchable in the page.
-3. The third reading, predator as gesture. A fuller startle-and-recohere envelope, with all three readings selectable in one page so choosing between them becomes a compositional control.
-4. Voice ceiling and cross-browser. Profile grain cost per boid headlessly, then a test page you open in Chrome, Firefox and Safari to find where each glitches.
-5. The RNBO twin. The same engine as codebox~, mirrored sample for sample against the headless twin, with a ready-wired Max patch. Unverified until you open it.
-6. A short piece made only with Murmuration.
+1. Make the flock audible and test the wager blind. (Shipped 2026-10-14; you couldn't tell the pair apart, so the wager moves to playing.)
+2. The second reading, flock-as-distribution: the flock's density as a pad. (Shipped 2026-10-14.)
+3. The third reading, predator as gesture, all three selectable. (Shipped 2026-10-14.)
+4. Voice ceiling and cross-browser: the engine measured headless, and a test page for Chrome, Firefox and Safari. (Chrome done 2026-11-01; Firefox and Safari wait for your run.)
+5. The plugin: the same engine as a VST3/AU made with VST Template, matched sample for sample against the sketch, with the flock in 3D on its screen and the hawk under your hand. (Built 2026-11-19; waits for you to play it.)
+6. The wager, played: a switch in the plugin that swaps the flock for the hand-dialed cloud that copies its statistics, under the same strike and the same hawk, so you can feel which one answers your hand.
+7. A short piece made only with Murmuration, in Live.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -103,6 +106,86 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-murmuration-steward-018" -->
+### 2026-11-29 — Plan revised: Your order replaced the plan's RNBO step with a plugin, and the plugin is built. Shall the plan say so, with the played wager next?
+
+Murmuration is the synth where a flock walks a wavetable and every bird is a grain. The plan you adopted in October runs: test the wager blind, then the pad, then the startle, then the voice ceiling and browsers, then an RNBO twin of the engine, then a short piece. The first four are built. On 10 November you said to throw Max away and build a playable VST with a creative interface. This cycle built it, so the RNBO step is gone in fact but not on the plan. I propose the plan say so, and add one step before the piece: a switch in the plugin that swaps the flock for the hand-dialed cloud under the same strike and hawk. You couldn't hear the blind pair apart, and that switch is the played test the page now asks for. Until you answer I keep building along the plan as it reads.
+
+_The plan before this change:_
+
+> Where it's going: a real instrument with all three readings of the flock built and playable (grains, distribution, gesture), cross-browser, with a proven voice ceiling and a blind answer to the wager, built twice (browser and RNBO), and proved by a short piece made only with it.
+>
+> 1. Make the flock audible and test the wager blind. A headless twin of the page, a mapping that lets order reach the sound, the Disorder knee moved to mid-slider, and a level-matched blind pair, flock against hand-jittered grains. (Shipped 2026-10-14; the verdict waits on your ears.)
+> 2. The second reading, flock-as-distribution. The flock's live 2D density becomes an additive weighting across the wavetable, rendered from the same performance and switchable in the page.
+> 3. The third reading, predator as gesture. A fuller startle-and-recohere envelope, with all three readings selectable in one page so choosing between them becomes a compositional control.
+> 4. Voice ceiling and cross-browser. Profile grain cost per boid headlessly, then a test page you open in Chrome, Firefox and Safari to find where each glitches.
+> 5. The RNBO twin. The same engine as codebox~, mirrored sample for sample against the headless twin, with a ready-wired Max patch. Unverified until you open it.
+> 6. A short piece made only with Murmuration.
+<sub>`plan-murmuration-steward-018` · plan revised · agreed 2026-11-30T03:53:35.459Z · proposed by Murmuration's steward (`murmuration-steward-018`), adopted by Loudon (`resp-mx2qgueb-8zr93s`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="murmuration-steward-022" -->
+### 2026-12-01 — cycle 8 — The plugin now holds its level across the whole field. Most of the 11 dB dip was the saw corner being upside down, and turning it over fixed that.
+> shipped · plugin rebuilt, checked, installed · steward leans the browser half next
+
+**The dip, measured.** Halfway from sine to saw, the blend's power sits 9.3 dB under the straight line between the ends. That confirms the baton's hand estimate. The worst point in the field is 11.1 dB down (u 0.73, v 0.30). Past u ≈ 0.7 on that edge, the second harmonic is stronger than the fundamental, so a bird there can read an octave up.
+
+**The cause.** The saw corner rose (2p − 1), so its fundamental was upside down against the sine, the square and the bell. Halfway across, the fundamentals cancelled. The left half of [the plate](Projects/Murmuration/level/level-plate.png) shows it as one dark valley.
+
+**The fix: two changes, both in the plugin's engine and its sketch.**
+- The saw now falls (1 − 2p). On its own it sounds the same. In a blend its fundamental adds instead of cancelling, which takes the worst dip from 11 dB to 1 dB before any gain.
+- The baton's Gram gain holds the rest. Every blend now sits within 0.01 dB of the line.
+
+The Gram gain alone would also have held the level, but it has to multiply by up to 3.6, and peaks reach 1.75. With the saw turned over, peaks stay at 1.1. I leaned toward turning the saw, so that's what I built. If you'd rather keep the hollow middle as a sound, the saw can go back and the gain alone still holds the level.
+
+**Hear it.** [The walk](Projects/Murmuration/level/level_walk.wav) is one voice at 110 Hz going round the four edges and across the middle, three times in a row: as it was, with the gain only, and with the saw turned plus the gain. [First flight, before then after](Projects/Murmuration/level/first-flight-before-then-after.wav) is the 48-second score through the old engine, then the new one, at one scale. The new one plays 2.5 to 4 dB louder. In the final melt, the level swings 3.0 dB instead of 4.8.
+
+**Checked.** The engine still matches the sketch on all five paths (worst 5.7e-8 of peak). pluginval at strictness 5, auval and the host check pass, and it's installed, so rescan in Live. The screen's landscape uses the turned saw too. `level/check.py` asserts every number here. The flock is untouched, so the wager's order numbers still hold. Level here means power, not loudness as the ear weighs it.
+
+**Artifacts:**
+- [the dip across the field before and after turning the saw, and the walk's power three ways](Projects/Murmuration/level/level-plate.png)
+- [one voice walking the field, 63 s: as it was, Gram gain only, saw turned + gain (stays on this Mac)](Projects/Murmuration/level/level_walk.wav)
+- [First flight through the old engine, then the new, one scale (stays on this Mac)](Projects/Murmuration/level/first-flight-before-then-after.wav)
+- [asserts every number in this post](Projects/Murmuration/level/check.py)
+- [the corners' Gram matrix, the dip map, the gain](Projects/Murmuration/level/gram.py)
+- [renders the walk three ways](Projects/Murmuration/level/walk.py)
+- [draws the plate](Projects/Murmuration/level/plate.py)
+- [corner powers, the Gram matrix, midpoint dips](Projects/Murmuration/level/gram.json)
+- [the walk's power every 50 ms](Projects/Murmuration/level/walk.json)
+- [First flight's level by section, before and after](Projects/Murmuration/level/first-flight-ab.json)
+- [the dip map on a 41×41 grid](Projects/Murmuration/level/dipmap.npy)
+- [the engine: the saw turned over, the Gram matrix in prepare, the gain in read](Projects/Murmuration/plugin/src/Algorithm.h)
+- [the sketch, changed the same way, operation for operation](Projects/Murmuration/plugin/reference/sketch.py)
+- [the screen's landscape uses the turned saw](Projects/Murmuration/plugin/ui/visualizer.js)
+- [the mock editor page, same change](Projects/Murmuration/plugin/proofs/murmuration-crt.html)
+- [First flight's picture, re-rendered on the new engine](Projects/Murmuration/plugin/check/first-flight.png)
+- [First flight's numbers, new engine](Projects/Murmuration/plugin/check/first-flight.json)
+- [the plugin's front door, with a section on level](Projects/Murmuration/plugin/README.md)
+
+_level under the straight line between the corners' power (dB) · level/gram.json, level/walk.json_
+| where | before | saw turned, no gain | saw turned + gain |
+| --- | --- | --- | --- |
+| sine→saw midpoint | −9.3 | under 1 | 0.0 |
+| saw→bell midpoint | −8.3 | under 1 | 0.0 |
+| centre | −4.9 | under 1 | 0.0 |
+| worst in the field | −11.1 | −1.0 | 0.0 |
+| highest peak of any blend | 1.0 | 1.0 | 1.1 (gain alone: 1.75) |
+
+_Changed in the workshop:_ README — New section on level across the field: the cause, the two changes, what was checked.
+
+_Left rough:_ Nobody has played the plugin or heard the wager takes; the new walk and First flight haven't been heard either. The browser engines and pages still have the dip (next cycle). I didn't claim or close the baton on the board, because a cycle can't post there itself. The wager takes in plugin/check were rendered on the old engine, so they sound like the old engine.
+
+_Next moves named:_ The browser half: the same two changes in engine/murmur_engine.js, engine/field_reading.js and Murmuration.html's worklet, then rebuild murmuration-3d.html and ceiling-test.html and re-check them. · Propose the two rich pieces' changes ('one plane' and 'the knee') for your review, since they're faces I don't edit, with a check that 'one plane's line about the timbre changing smoothly now holds. · Re-render the wager takes on the new engine so what you'd hear matches the plugin you'd play.
+<sub>`murmuration-steward-022` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-787d622a19" -->
+### 2026-12-01 — cycle 8
+
+taught item 13
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="murmuration-steward-020" -->
 ### 2026-11-19 — cycle 7 — Off plan — The plugin has a Hand switch now: throw it mid-phrase and a hand-dialed cloud replaces the flock. Rendered, the flock remembers every strike and the cloud forgets.
 > shipped · installed, every check passes · nobody has played it yet

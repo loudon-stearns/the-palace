@@ -94,7 +94,7 @@ def tables():
         ph = i / L
         t = ph * TWO_PI
         TL[i] = math.sin(t)
-        TR[i] = 2.0 * ph - 1.0
+        TR[i] = 1.0 - 2.0 * ph      # falling, so its fundamental is in phase with the other three (level/, 2026-12-01)
         BL[i] = 1.0 if ph < 0.5 else -1.0
         BR[i] = 0.6 * math.sin(t) + 0.4 * math.sin(2.76 * t) + 0.28 * math.sin(5.4 * t) + 0.18 * math.sin(8.93 * t)
         HN[i] = 0.5 - 0.5 * math.cos(t)
@@ -104,6 +104,19 @@ def tables():
     for i in range(L):
         BR[i] = BR[i] / mx
     return [np.array(x) for x in (TL, TR, BL, BR, HN)]
+
+
+def gram(TL, TR, BL, BR):
+    # the corners' Gram matrix: each corner's samples times each other corner's, averaged, summed in order
+    C = (TL, TR, BL, BR)
+    G = [[0.0] * 4 for _ in range(4)]
+    for a in range(4):
+        for b in range(4):
+            acc = 0.0
+            for i in range(L):
+                acc += float(C[a][i]) * float(C[b][i])
+            G[a][b] = acc / L
+    return G
 
 
 def tor(ax, ay, bx, by):
@@ -137,6 +150,7 @@ class Murmuration:
     def __init__(self, sr, v0):
         self.sr = sr
         self.TL, self.TR, self.BL, self.BR, self.HN = tables()
+        self.G = gram(self.TL, self.TR, self.BL, self.BR)
         self.period = int(round(sr / 60.0))
         self.kgain = 1.0 - math.exp(-1.0 / (0.008 * sr))   # per-voice level, 8 ms
         self.kpad = 1.0 - math.exp(-1.0 / (0.03 * sr))     # pad cell levels, 30 ms
@@ -505,7 +519,19 @@ class Murmuration:
         sbr = BR[i0] + fr * (BR[i1] - BR[i0])
         top = stl + u * (st_ - stl)
         bot = sbl + u * (sbr - sbl)
-        return top + v * (bot - top)
+        return (top + v * (bot - top)) * self.level(u, v)
+
+    def level(self, u, v):
+        # the Gram gain: holds the blend's power on the straight line between the corners' powers,
+        # g = sqrt(sum w_i P_i / w^T G w); power, not loudness as the ear weighs it
+        G = self.G
+        w0 = (1.0 - u) * (1.0 - v); w1 = u * (1.0 - v); w2 = (1.0 - u) * v; w3 = u * v
+        num = w0 * G[0][0] + w1 * G[1][1] + w2 * G[2][2] + w3 * G[3][3]
+        den = (w0 * (w0 * G[0][0] + w1 * G[0][1] + w2 * G[0][2] + w3 * G[0][3])
+               + w1 * (w0 * G[1][0] + w1 * G[1][1] + w2 * G[1][2] + w3 * G[1][3])
+               + w2 * (w0 * G[2][0] + w1 * G[2][1] + w2 * G[2][2] + w3 * G[2][3])
+               + w3 * (w0 * G[3][0] + w1 * G[3][1] + w2 * G[3][2] + w3 * G[3][3]))
+        return np.sqrt(num / den)
 
     def step(self, v):
         if self.count == 0:

@@ -128,6 +128,7 @@ namespace algo
         double sr = 44100.0, kgain = 0.0, kpad = 0.0;
         int period = 735, count = 0;
         std::array<double, kL> TL {}, TR {}, BL {}, BR {}, HN {};
+        double G[4][4] {};
         Mulberry rng, grng, hrng;
         // the hand-dialed cloud
         std::array<double, kMax> hhx {}, hhy {}, hdx {}, hdy {}, ha {}, hX {}, hY {}, hVX {}, hVY {};
@@ -162,7 +163,7 @@ namespace algo
             {
                 const double p = (double) i / kL, t = p * kTwoPi;
                 TL[(size_t) i] = std::sin (t);
-                TR[(size_t) i] = 2.0 * p - 1.0;
+                TR[(size_t) i] = 1.0 - 2.0 * p;   // falling, so its fundamental is in phase with the other three (level/, 2026-12-01)
                 BL[(size_t) i] = p < 0.5 ? 1.0 : -1.0;
                 BR[(size_t) i] = 0.6 * std::sin (t) + 0.4 * std::sin (2.76 * t) + 0.28 * std::sin (5.4 * t) + 0.18 * std::sin (8.93 * t);
                 HN[(size_t) i] = 0.5 - 0.5 * std::cos (t);
@@ -170,6 +171,15 @@ namespace algo
             double m = 0.0;
             for (int i = 0; i < kL; ++i) m = std::max (m, std::abs (BR[(size_t) i]));
             for (int i = 0; i < kL; ++i) BR[(size_t) i] = BR[(size_t) i] / m;
+            // the corners' Gram matrix: each corner's samples times each other corner's, averaged
+            const std::array<double, kL>* C[4] = { &TL, &TR, &BL, &BR };
+            for (int a = 0; a < 4; ++a)
+                for (int b = 0; b < 4; ++b)
+                {
+                    double acc = 0.0;
+                    for (int i = 0; i < kL; ++i) acc += (*C[a])[(size_t) i] * (*C[b])[(size_t) i];
+                    G[a][b] = acc / kL;
+                }
             for (int c = 0; c < kFNC; ++c)
             {
                 cu[(size_t) c] = ((c % kFGX) + 0.5) / kFGX;
@@ -600,7 +610,20 @@ namespace algo
             const double sbr = BR[a] + fr * (BR[b] - BR[a]);
             const double top = stl + uu * (str - stl);
             const double bot = sbl + uu * (sbr - sbl);
-            return top + vvv * (bot - top);
+            return (top + vvv * (bot - top)) * level (uu, vvv);
+        }
+
+        // the Gram gain: holds the blend's power on the straight line between the corners' powers,
+        // g = sqrt(sum w_i P_i / w^T G w). Power, not loudness as the ear weighs it.
+        double level (double uu, double vvv) const
+        {
+            const double w0 = (1.0 - uu) * (1.0 - vvv), w1 = uu * (1.0 - vvv), w2 = (1.0 - uu) * vvv, w3 = uu * vvv;
+            const double num = w0 * G[0][0] + w1 * G[1][1] + w2 * G[2][2] + w3 * G[3][3];
+            const double den = w0 * (w0 * G[0][0] + w1 * G[0][1] + w2 * G[0][2] + w3 * G[0][3])
+                             + w1 * (w0 * G[1][0] + w1 * G[1][1] + w2 * G[1][2] + w3 * G[1][3])
+                             + w2 * (w0 * G[2][0] + w1 * G[2][1] + w2 * G[2][2] + w3 * G[2][3])
+                             + w3 * (w0 * G[3][0] + w1 * G[3][1] + w2 * G[3][2] + w3 * G[3][3]);
+            return std::sqrt (num / den);
         }
 
         void step (const double* v, const float* /*in*/, float* out)

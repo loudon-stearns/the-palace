@@ -77,3 +77,8 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
     > Since 2026-11-19 it is also a plugin, **Murmuration** (VST3 and AU, `Murmuration/plugin/` in this bundle), made with [[VST Template]] on Loudon's word of 2026-11-10: "throw max away and build a playable VST plugin with creative interface." It is played from MIDI. All three readings are in it: grains and the pad as two levels, and gesture as the strike every note makes and the hawk you drag across its screen. The screen shows the flock in 3D over the wavetable landscape. A **Hand** switch swaps the flock for a cloud dialed by hand under the same notes, strikes and hawk, so the wager can be played. Rendered, the dialed cloud answers every strike the same way and forgets it within a quarter second, while the flock carries each strike forward. Its C++ engine matches the numpy sketch sample for sample.
 
 - run · 2026-11-19 · cycle 7 · taught item 11, proposed item 12 for canon
+
+## From cycle 8 — 2026-12-01
+
+13. Before reaching for a level gain on a blended table, check whether any corner's fundamental is upside down against the others: here one saw's polarity caused 10 of the 11 dB, and turning it over cut the gain the fix needs from 3.6× to almost nothing. *(offered by the steward, cycle 8)*
+- run · 2026-12-01 · cycle 8 · taught item 13

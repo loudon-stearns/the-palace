@@ -1999,7 +1999,7 @@ const MurmurationSky = (() => {
   // ── the terrain: brightness of the blended cycle, as in murmuration-3d.html ──
   const HGT = (() => {
     const n = 256, TL = [], TR = [], BL = [], BR = [];
-    for (let i = 0; i < n; i++) { const p = i / n, t = p * 2 * Math.PI; TL.push(Math.sin(t)); TR.push(2 * p - 1); BL.push(p < 0.5 ? 1 : -1); BR.push(0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t)); }
+    for (let i = 0; i < n; i++) { const p = i / n, t = p * 2 * Math.PI; TL.push(Math.sin(t)); TR.push(1 - 2 * p); BL.push(p < 0.5 ? 1 : -1); BR.push(0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t)); }
     const m = Math.max(...BR.map(Math.abs)); for (let i = 0; i < n; i++) BR[i] /= m;
     const bright = (u, v) => { let s = 0, d = 0, prev = 0, first = 0; for (let i = 0; i < n; i++) { const top = TL[i] + u * (TR[i] - TL[i]), bot = BL[i] + u * (BR[i] - BL[i]), w = top + v * (bot - top); s += w * w; if (i) d += (w - prev) * (w - prev); else first = w; prev = w; } d += (first - prev) * (first - prev); return Math.sqrt(d / n) / (Math.sqrt(s / n) + 1e-9); };
     const h = new Float32Array((GX + 1) * (GY + 1)); let lo = Infinity, hi = 0;

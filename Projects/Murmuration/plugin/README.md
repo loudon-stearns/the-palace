@@ -38,6 +38,15 @@ The screen gets every bird from the probes, packed two to a bird so it stays exa
 
 The blind pair copied the flock's statistics frame by frame and couldn't be told apart. Here the statistics are free to differ, and they do: the flock has a history, and the dialed cloud has none. Whether that history feels alive or just sluggish under the hand is the question only playing answers.
 
+## Level across the field (2026-12-01)
+
+The four corners blend bilinearly, and the plain blend lost level wherever corners disagree. The saw corner rose (2p − 1), so its fundamental was upside down against the sine, square and bell: halfway from sine to saw the fundamentals cancelled, 9.3 dB under the straight line between the ends' power, 11 dB at the worst point of the field, and past u ≈ 0.7 the second harmonic outweighed the first. Two changes, in `src/Algorithm.h` and `reference/sketch.py` alike:
+
+- **The saw falls now** (1 − 2p). Same waveform, turned over; on its own it sounds the same. In a blend its fundamental adds instead of cancelling, which takes the worst dip to 1 dB before any gain.
+- **The Gram gain** holds the rest: `g = √( Σ wᵢPᵢ / wᵀGw )`, with G the corners' Gram matrix, worked out once in `prepare`. Every blend now sits within 0.01 dB of the line, and no blend peaks above 1.11.
+
+Level here means power, not loudness as the ear weighs it. The engine still matches the sketch on all five paths (worst 5.7e-8 of peak); pluginval, auval and the host check pass. The flock is untouched, so every order number above still holds; the wager takes and *First flight* sound different now, and `check/first-flight.wav` is the new engine's. The measurements, the walk and the before/after are in `../level/` (`check.py` asserts every number).
+
 ## What wasn't
 
 - **Nobody has played or heard it.** Every sound here is a render, the wager takes included.

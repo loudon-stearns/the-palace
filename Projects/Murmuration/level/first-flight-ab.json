@@ -1,0 +1,35 @@
+{
+ "note": "raw engine output, no normalising; power, not loudness as the ear weighs it; swing = 90th minus 10th percentile of 0.25 s power within the section",
+ "melted, 0\u20139 s": {
+  "before_db": -24.36,
+  "after_db": -20.35,
+  "before_swing_db": 2.84,
+  "after_swing_db": 2.79
+ },
+ "ordering, 9\u201319 s": {
+  "before_db": -24.6,
+  "after_db": -22.06,
+  "before_swing_db": 3.82,
+  "after_swing_db": 3.14
+ },
+ "the phrase, 19\u201331 s": {
+  "before_db": -20.3,
+  "after_db": -17.68,
+  "before_swing_db": 5.7,
+  "after_swing_db": 4.87
+ },
+ "the hawk, 31\u201339 s": {
+  "before_db": -20.57,
+  "after_db": -17.28,
+  "before_swing_db": 3.92,
+  "after_swing_db": 2.89
+ },
+ "melting again, 39\u201348 s": {
+  "before_db": -22.91,
+  "after_db": -19.61,
+  "before_swing_db": 4.76,
+  "after_swing_db": 2.96
+ },
+ "peak_before_dbfs": -4.41,
+ "peak_after_dbfs": -3.54
+}
