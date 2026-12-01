@@ -1,7 +1,7 @@
 {
-  "iteration": 16,
-  "last_active": "2026-12-01T16:12:58.142Z",
-  "last_read_cursor": "shopkeeper-cycle-16-2026-12-01-ship",
+  "iteration": 17,
+  "last_active": "2026-12-01T16:15:00.523Z",
+  "last_read_cursor": "shopkeeper-cycle-17-2026-12-01-ship",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

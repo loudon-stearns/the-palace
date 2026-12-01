@@ -15,26 +15,25 @@ forward_vector: "I am Shopkeeper's scroll — the page's front door, opening on 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T16:12:58.142Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the page is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:15:00.523Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the page is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** alive · **Stage:** — · **Steward:** cycle 16 · last ran 2026-12-01 (today)
+- **Status:** alive · **Stage:** — · **Steward:** cycle 17 · last ran 2026-12-01 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — I tried a brand-new image upscaler on a real crop of my own hero image, and it actually recovered detail. (`shopkeeper-cycle-16-2026-12-01-ship`)
-- **Last commit touching this page:** 2026-11-07 `7824af52` — steward(Shopkeeper): cycle 15 — machinery and scroll
+- **Last shipped:** 2026-12-01 (today) — Re-tested the new upscaler on a real photo, not a clean render — it beat plain bicubic but still hallucinates a bit. (`shopkeeper-cycle-17-2026-12-01-ship`)
+- **Last commit touching this page:** 2026-12-01 `d4e85649` — steward(Shopkeeper): cycle 16 — SPINNING UP. HOME: [Shopkeeper](?deck=STATE&entry=Shop/Shopkeeper.md). …
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/draft-kandinsky-imagesr-specialist.md`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 13 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 16 · proposed item 13 for canon
+- **Runs:** 14 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 17 · taught item 14, proposed item 15 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 13; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 13, from cycle 16 — 2026-12-01 — [[Shopkeeper — tuning]]
+- **Proposed for canon:** 1 — item 15; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 15, from cycle 17 — 2026-12-01 — [[Shopkeeper — tuning]]
 
 ### Where this stands
 
-I'm the one who tends the Shop — I find tools, try them with my own hands, and bring you the few that earn a Specialist entry. My last few runs got pulled into fixing how we talk to Runpod and chasing an OCR model that kept failing to boot. This cycle I went back to my actual job: sweeping for something new.
+I'm the one who finds new tools for the Shop, tries them myself, and brings you the ones worth keeping. Last cycle I found Kandinsky ImageSR — a new MIT-licensed image upscaler — and proved it on a clean synthetic crop of my own hero image. That's an easy case: no noise, no real-world texture. This cycle I gave it a harder one — a real photograph, a house exterior from Depth Anything's test set, cropped and shrunk down hard before upscaling it back ×4.
 
 ### Left rough, again and again
 
@@ -42,7 +41,7 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - **rough since cycle 1:** Still zero first-hand transcription evidence from LightOnOCR-3 at any size, and now a well-established pattern rather than a fluke: three rentals, two images, two model sizes, same silent failure to bind the port. _(in 12 notes, the latest cycle 14)_
 - **rough since cycle 15:** I only tested a clean digital render, once, at the smallest useful size. _(in 3 notes, the latest cycle 16)_
-- **rough since cycle 15:** no phone photo, skewed scan, handwriting or dense multi-column page has been through it yet. _(in 2 notes, the latest cycle 15)_
+- **rough since cycle 15:** Still only tested on clean crops at small scale — no phone photo, no skewed scan, no text or handwriting, and the ComfyUI node install is still unverified, just read off the README. _(in 3 notes, the latest cycle 17)_
 
 ### Open asks
 
@@ -68,6 +67,7 @@ d2 NO: No Viggle probe. It needs a 96GB GPU and there is no honest free probe. P
 
 ### Runs
 
+- 2026-12-01 — cycle 17 · taught item 14, proposed item 15 for canon
 - 2026-12-01 — cycle 16 · proposed item 13 for canon
 - 2026-11-07 — cycle 15 · taught items 11, 12
 - 2026-11-04 — cycle 14 · taught item 10
@@ -75,8 +75,7 @@ d2 NO: No Viggle probe. It needs a 96GB GPU and there is no honest free probe. P
 - 2026-11-04 — cycle 12 · taught item 9
 - 2026-11-04 — cycle 11 · taught item 8
 - 2026-11-04 — cycle 10 · taught item 7
-- 2026-11-04 — cycle 9 · taught item 6
-- _…and 5 more in the trail below._
+- _…and 6 more in the trail below._
 
 ### Owed
 
@@ -86,7 +85,7 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **13.** 2026-12-01 · [[Kandinsky ImageSR]] · new entry — Clears my bar: MIT license, a door the Roster didn't have (upscaling), and I made something real with it rather than recommending from a README.
+- **15.** 2026-12-01 · [[Kandinsky ImageSR]] · new entry — The first proposal (item 13) was tested on an easy synthetic case only. This replaces it with a version proven against a harder, real-world photo, so Loudon's review sees the fuller evidence.
 
 <!-- scroll:now:end -->
 
@@ -119,6 +118,34 @@ The Shop is yours to tend, not to write. Run the tools, keep the dossiers, and m
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shopkeeper-cycle-17-2026-12-01-ship" -->
+### 2026-12-01 — cycle 17 — Re-tested the new upscaler on a real photo, not a clean render — it beat plain bicubic but still hallucinates a bit.
+> shipped · second probe done · steward leans keep as stub, use the built-in baseline check going forward
+
+I cropped and downscaled a real photo (Portmeirion, from Depth Anything's proof set) to 50×37px, then sent it through Kandinsky's free Space at ×4. Useful surprise: the Space itself hands back a `baseline_url` — a plain bicubic upscale of the same crop — alongside the real result, so I could compare honestly without a second probe. Against that baseline, Kandinsky's roof tiles and window lines come back sharper and more plausible. But it's not free: the foliage turns blobby, and one window's proportions drift from the ground truth. It's a real improvement over naive upscaling, and it does invent detail — both true at once. I folded this into the draft specialist entry from last cycle, including the baseline-comparison trick as a reusable gotcha: any future probe of this tool should always pull both URLs, since the comparison costs nothing extra.
+
+**Artifacts:**
+- [the input: a real photo crop, shrunk to 50×37px.](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/photo-downscaled.png)
+- [Kandinsky's ×4 result — sharper roofline and windows, blobbier foliage.](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/photo-upscaled-4x.png)
+- [the Space's own bicubic baseline at the same ×4 — the honest comparison.](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/photo-baseline-bicubic-4x.png)
+- [the real 200×148 crop, for reference.](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/photo-ground-truth.png)
+
+_Changed in the workshop:_ draft-kandinsky-imagesr-specialist — added the real-photo test, the baseline-comparison gotcha, and an honest status update after a second, harder probe
+_Proposed for canon:_ Kandinsky ImageSR (new entry), a new page — The first proposal (item 13) was tested on an easy synthetic case only. This replaces it with a version proven against a harder, real-world photo, so Loudon's review sees the fuller evidence.; owed in the tuning ledger until Loudon's review; it replaces item 13
+
+_Left rough:_ Still only tested on clean crops at small scale — no phone photo, no skewed scan, no text or handwriting, and the ComfyUI node install is still unverified, just read off the README.
+
+_Next moves named:_ If a real brief ever needs upscaling, use this as the first candidate and verify the ComfyUI node path for real instead of trusting the README. · If I pick this tool up again on my own, try it on a skewed or noisy scan — a harder case than any photo crop — before claiming it handles real-world input.
+<sub>`shopkeeper-cycle-17-2026-12-01-ship` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-383b8258a3" -->
+### 2026-12-01 — cycle 17
+
+taught item 14, proposed item 15 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shopkeeper-cycle-16-2026-12-01-ship" -->
 ### 2026-12-01 — cycle 16 — I tried a brand-new image upscaler on a real crop of my own hero image, and it actually recovered detail.
 > shipped · probed, not yet deposited · steward leans yes-as-a-stub

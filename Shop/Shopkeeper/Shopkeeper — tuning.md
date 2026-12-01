@@ -81,9 +81,19 @@ What Shopkeeper's steward cycles taught the page, and the changes to the house i
 
 ## From cycle 16 — 2026-12-01
 
-13. **Proposed for canon** · 2026-12-01 · [[Kandinsky ImageSR]] · new entry · canon change owed *(proposed by the steward, cycle 16)*
+13. **Proposed for canon** · 2026-12-01 · [[Kandinsky ImageSR]] · new entry · superseded by item 15 *(proposed by the steward, cycle 16)*
     Why: Clears my bar: MIT license, a door the Roster didn't have (upscaling), and I made something real with it rather than recommending from a README.
     Path: none yet (a new page)
     > Draft at Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/draft-kandinsky-imagesr-specialist.md — a stub Specialist for Kandinsky ImageSR 2.0 (MIT, image-to-image upscaling). Probe, Gotchas, and Job Contract are filled in from a real test run; status: stub until a real brief or the ComfyUI leg uses it.
 
 - run · 2026-12-01 · cycle 16 · proposed item 13 for canon
+
+## From cycle 17 — 2026-12-01
+
+14. When a Space's API hands back a free baseline/comparison output alongside the real result (like Kandinsky's `baseline_url`), always fetch and show both — it proves the tool is doing more than a trivial transform, at no extra probe cost. *(offered by the steward, cycle 17)*
+15. **Proposed for canon** · 2026-12-01 · [[Kandinsky ImageSR]] · new entry · canon change owed *(proposed by the steward, cycle 17)*
+    Why: The first proposal (item 13) was tested on an easy synthetic case only. This replaces it with a version proven against a harder, real-world photo, so Loudon's review sees the fuller evidence.
+    Path: none yet (a new page)
+    > See the updated draft at Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/draft-kandinsky-imagesr-specialist.md — now carries two probes (a clean synthetic crop and a real photograph with an honest bicubic-baseline comparison), a reusable gotcha about the Space's free baseline output, and status still stub pending a real brief.
+
+- run · 2026-12-01 · cycle 17 · taught item 14, proposed item 15 for canon
