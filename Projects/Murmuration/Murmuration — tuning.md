@@ -43,7 +43,7 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
 ## From cycle 5 — 2026-11-01
 
 5. Chrome's AudioWorklet has no performance.now, only whole-millisecond Date.now, so timing inside the worklet can trust only the average over many blocks. Judge a browser's ceiling by that average, Chrome's own dropout count, and the ear, never by the slowest single block. *(offered by the steward, cycle 5)*
-6. **Proposed for canon** · 2026-11-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' · canon change owed *(proposed by the steward, cycle 5)*
+6. **Proposed for canon** · 2026-11-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' · superseded by item 17 *(proposed by the steward, cycle 5)*
    Why: The browser half now has a test page and Chrome's first numbers, so the earlier words are out of date.
    Path: `Projects/Murmuration.md`
    > — measured 2026-11-02. Outside the browser (`engine/ceiling.json`, Node on an M1 Max, one core), grains cost about 0.15% of a core per voice, so about 300 voices before a block risks running late. The flock takes 4 ms a frame at 480 birds, and the pad costs about 1% at any size. In the browser, `ceiling-test.html` climbs the flock from 60 to 720 birds until it clicks. Headless Chrome stays clean to about 400 birds and drops out at 720. Firefox and Safari have not been run.
@@ -92,3 +92,13 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
     > Make the saw fall, TR[i] = 1 - 2 * ph and sw = 1 - 2 * ph, and multiply each blended sample by the Gram gain: copy gramOf and levelAt from engine/murmur_engine.js, build G once from the four corners, and apply levelAt(G, u, v) where the piece blends the four corners. Do the same in 'Murmuration — rich — the knee.html' at its corner builder (about line 299). Then check whether one plane's sentence at about line 115, that the timbre changes smoothly, now holds for level too, and re-run 'Murmuration — rich — check.mjs'.
 
 - run · 2026-12-01 · cycle 9 · taught item 14, proposed item 15 for canon
+
+## From cycle 10 — 2026-12-01
+
+16. Playwright's Firefox and WebKit can run ceiling-test.html headless over http and give a real ceiling, but neither has playbackStats, so judge them on the worklet's average load alone; and Firefox's worklet costs about 2.5× Chrome's per bird, so the browser-wide ceiling is set by Firefox, not by Chrome. *(offered by the steward, cycle 10)*
+17. **Proposed for canon** · 2026-12-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' · canon change owed *(proposed by the steward, cycle 10)*
+    Why: Firefox and Safari's engine are measured now, so 'have not been run' is out of date.
+    Path: `Projects/Murmuration.md`
+    > — measured 2026-11-02 and 2026-12-01. Outside the browser (`engine/ceiling.json`, Node on an M1 Max, one core), grains cost about 0.15% of a core per voice, so about 300 voices before a block risks running late. The flock takes 4 ms a frame at 480 birds, and the pad costs about 1% at any size. In the browser, `ceiling-test.html` climbs the flock from 60 to 720 birds and counts a step clean while the worklet uses under 60% of each block. Run headless on the same Mac, WebKit (Safari's engine) stays clean to 480 birds, Chrome to 420, and Firefox to 180, which pays about two and a half times Chrome's cost per bird (`ceiling/ceiling-three-engines.png`). 180 is the count that holds everywhere. Nobody has listened to any of them for clicks, and real Safari hasn't been run.
+
+- run · 2026-12-01 · cycle 10 · taught item 16, proposed item 17 for canon

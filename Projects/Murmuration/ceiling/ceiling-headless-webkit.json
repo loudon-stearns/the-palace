@@ -1,0 +1,121 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "audioState": "running",
+ "report": {
+  "test": "murmuration-ceiling",
+  "when": "2026-12-01T15:47:10.048Z",
+  "browser": "Safari",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+  "cores": 8,
+  "sampleRate": 48000,
+  "block": 128,
+  "baseLatency": 0.0026666666666666666,
+  "clock": "Date.now",
+  "moduleVia": "blob",
+  "cleanUpTo": 480,
+  "rungs": [
+   {
+    "N": 60,
+    "mean": 0.063,
+    "worst": 0.375,
+    "flockMs": 0.27,
+    "late": 0.003,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 120,
+    "mean": 0.126,
+    "worst": 0.75,
+    "flockMs": 0.4,
+    "late": 0,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 180,
+    "mean": 0.194,
+    "worst": 0.75,
+    "flockMs": 0.88,
+    "late": 0.003,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 240,
+    "mean": 0.257,
+    "worst": 1.125,
+    "flockMs": 1.27,
+    "late": 0,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 300,
+    "mean": 0.358,
+    "worst": 1.125,
+    "flockMs": 2.64,
+    "late": 0.003,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 360,
+    "mean": 0.446,
+    "worst": 1.875,
+    "flockMs": 4.48,
+    "late": 0.007,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 420,
+    "mean": 0.508,
+    "worst": 1.5,
+    "flockMs": 3.36,
+    "late": 0.007,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 480,
+    "mean": 0.528,
+    "worst": 1.125,
+    "flockMs": 3.87,
+    "late": 0,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 600,
+    "mean": 0.701,
+    "worst": 1.5,
+    "flockMs": 6.49,
+    "late": 0,
+    "underruns": null,
+    "reads": "strained",
+    "picture": "smooth"
+   },
+   {
+    "N": 720,
+    "mean": 0.905,
+    "worst": 1.875,
+    "flockMs": 9.57,
+    "late": 0.014,
+    "underruns": null,
+    "reads": "over",
+    "picture": "smooth"
+   }
+  ]
+ },
+ "errors": []
+}

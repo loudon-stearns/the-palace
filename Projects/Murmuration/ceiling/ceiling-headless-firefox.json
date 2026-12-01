@@ -1,0 +1,91 @@
+{
+ "engine": "firefox",
+ "version": "148.0.2",
+ "audioState": "running",
+ "report": {
+  "test": "murmuration-ceiling",
+  "when": "2026-12-01T15:48:06.731Z",
+  "browser": "Firefox",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:148.0) Gecko/20100101 Firefox/148.0",
+  "cores": 10,
+  "sampleRate": 48000,
+  "block": 128,
+  "baseLatency": 0,
+  "clock": "Date.now",
+  "moduleVia": "blob",
+  "cleanUpTo": 180,
+  "rungs": [
+   {
+    "N": 60,
+    "mean": 0.235,
+    "worst": 1.125,
+    "flockMs": 0.58,
+    "late": 0.01,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 120,
+    "mean": 0.335,
+    "worst": 1.5,
+    "flockMs": 1.11,
+    "late": 0,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 180,
+    "mean": 0.456,
+    "worst": 1.125,
+    "flockMs": 1.72,
+    "late": 0,
+    "underruns": null,
+    "reads": "clean",
+    "picture": "smooth"
+   },
+   {
+    "N": 240,
+    "mean": 0.631,
+    "worst": 1.125,
+    "flockMs": 2.76,
+    "late": 0,
+    "underruns": null,
+    "reads": "strained",
+    "picture": "smooth"
+   },
+   {
+    "N": 300,
+    "mean": 0.827,
+    "worst": 1.5,
+    "flockMs": 4.05,
+    "late": 0,
+    "underruns": null,
+    "reads": "strained",
+    "picture": "smooth"
+   },
+   {
+    "N": 360,
+    "mean": 0.991,
+    "worst": 1.5,
+    "flockMs": 5.73,
+    "late": 0,
+    "underruns": null,
+    "reads": "over",
+    "picture": "smooth"
+   },
+   {
+    "N": 420,
+    "mean": 1.172,
+    "worst": 1.5,
+    "flockMs": 7.27,
+    "late": 0,
+    "underruns": null,
+    "reads": "over",
+    "picture": "smooth"
+   }
+  ]
+ },
+ "errors": []
+}

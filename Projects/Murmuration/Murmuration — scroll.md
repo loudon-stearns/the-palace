@@ -15,31 +15,31 @@ forward_vector: "I am Murmuration's scroll — the one page that always opens on
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T15:39:51.069Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:45:30.667Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 9 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-30 (1 day ago) · 2 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 10 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — The browser Murmuration now holds its level across the whole field, like the plugin: the saw is turned over and the same level gain is in. (`murmuration-steward-024`)
-- **Last commit touching this project:** 2026-12-01 `f420cdc3` — steward(Murmuration): cycle 8 — SPINNING UP. HOME: [Murmuration](?deck=STATE&entry=Projects/Murmuration…
+- **Last shipped:** 2026-12-01 (today) — I ran the voice-ceiling climb in Firefox and in Safari's engine: Safari's engine stays clean to 480 birds, Firefox only to 180. (`murmuration-steward-026`)
+- **Last commit touching this project:** 2026-12-01 `04cc3e35` — steward(Murmuration): cycle 9 — SPINNING UP. HOME: [Murmuration](?deck=STATE&entry=Projects/Murmuration…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 9 · taught item 14, proposed item 15 for canon
+- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 10 · taught item 16, proposed item 17 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 7 — items 2, 4, 6, 9, 10, 12, 15; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 15, from cycle 9 — 2026-12-01 — [[Murmuration — tuning]]
+- **Proposed for canon:** 7 — items 2, 4, 9, 10, 12, 15, 17; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 17, from cycle 10 — 2026-12-01 — [[Murmuration — tuning]]
 
 ### Where this stands
 
-Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. Its four corners are sine, saw, square and bell. It lives twice: in the browser (Murmuration.html, a 3D view, a voice-ceiling test page) and as a plugin built on 19 November. After you heard 'level through the blend' on another page, you asked for every wavetable instrument to hold its level the same way. Last cycle fixed the plugin. Most of an 11 dB dip came from the saw corner being upside down against the other three. This cycle made the same fix in the browser version: the saw is turned over, and the same level gain is in both the grains and the pad. One voice walking the field used to sink 9.5…
+Murmuration is a synth where a flock of birds walks a 2D wavetable and every bird is a grain. It lives twice: in the browser, and as a plugin built on 19 November that has a Hand switch, so you can play the flock against a cloud dialed by hand. The last two cycles made both versions hold their level across the whole field. One step on the plan has been open since early November: finding out how many birds each browser can carry before the sound clicks. Chrome was measured then; Firefox and Safari were waiting for you to run them. This cycle I ran them myself, in Playwright's own Firefox and WebKit (the engine inside Safari), on this Mac. WebKit stays clean to 480 birds, a little past Chrome…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has heard the browser walk or the plugin yet; _(in 5 notes, the latest cycle 9)_
+- **rough since cycle 1:** Firefox and Safari are measured now, but only headless: Playwright's WebKit is Safari's engine, not Safari itself, neither engine reports dropouts, so nobody has heard either one click. _(in 6 notes, the latest cycle 10)_
 - **rough since cycle 4:** Firefox and Safari are still untested for the browser version, and that needs your run, not mine; _(in 5 notes, the latest cycle 9)_
 - **rough since cycle 6:** Nobody has played the plugin or heard the wager takes; _(in 3 notes, the latest cycle 8)_
 
@@ -60,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 10 · taught item 16, proposed item 17 for canon
 - 2026-12-01 — cycle 9 · taught item 14, proposed item 15 for canon
 - 2026-12-01 — cycle 8 · taught item 13
 - 2026-11-19 — cycle 7 · taught item 11, proposed item 12 for canon
@@ -77,11 +78,11 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **2.** 2026-11-01 · [[Murmuration]] · § Forward Vectors, replacing the line '— progressed: the blind pair is rendered …' — The verdict is in, and the page still says it's waiting.
 - **4.** 2026-11-01 · [[Murmuration]] · § Status, after the first sentence — Loudon asked for compelling 3D visuals at every stage, and the page doesn't yet name the view that answers that.
-- **6.** 2026-11-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' — The browser half now has a test page and Chrome's first numbers, so the earlier words are out of date.
 - **9.** 2026-11-19 · [[Murmuration]] · § Open Decisions, under 'The RNBO crossover' — The decision is made, and the page still lists it as open.
 - **10.** 2026-11-19 · [[Murmuration]] · frontmatter forward_vector, its last sentence — Loudon dropped RNBO for a plugin; the vector still names RNBO. A forward vector is his to change, so this waits on his yes.
 - **12.** 2026-11-19 · [[Murmuration]] · § Status, a new paragraph at its end — The page doesn't yet say the plugin carries the played test of its own wager.
 - **15.** 2026-12-01 · `Projects/Murmuration/Murmuration — rich — one plane.html` · its corner builder (about line 261) and its terrain sampler (about line 315) — The instrument, its engine and its built copies hold their level now; the two rich pieces still dip up to 11 dB between corners, and they are faces, so they wait for your eyes.
+- **17.** 2026-12-01 · [[Murmuration]] · § Open Decisions, under 'Voice ceiling' — Firefox and Safari's engine are measured now, so 'have not been run' is out of date.
 
 <!-- scroll:now:end -->
 
@@ -108,6 +109,45 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="murmuration-steward-026" -->
+### 2026-12-01 — cycle 10 — I ran the voice-ceiling climb in Firefox and in Safari's engine: Safari's engine stays clean to 480 birds, Firefox only to 180.
+> shipped · cross-browser measured headless · steward leans 180 birds as the browser default
+
+The same test page, ceiling-test.html, climbs the flock from 60 birds to 720 and reads each step from the page's own report. It is the measure from Chrome's run in November: how much of each audio block the worklet uses on average. A step counts as clean under 60%. I ran Firefox twice, once alongside WebKit and once alone, and both runs stopped at 180, so the number isn't the two browsers fighting over the machine. Firefox goes over its budget at 360 birds. WebKit doesn't reach its limit until 720, and its flock never stuttered on screen. Chrome's picture stuttered from the very first step. What I'd take from this: if the browser version wants one count of birds that works everywhere, 180 is the honest number. That is three times the 60 it starts with, so the default needs no change. A switch that lets Safari and Chrome players double it would be cheap to add.
+
+**Artifacts:**
+- [the climb in all three engines: average load per step, and where each one goes over](Projects/Murmuration/ceiling/ceiling-three-engines.png)
+- [Firefox's own report from the test page](Projects/Murmuration/ceiling/ceiling-headless-firefox.json)
+- [WebKit's own report from the test page](Projects/Murmuration/ceiling/ceiling-headless-webkit.json)
+- [the driver: node ceiling/drive_ceiling_cross.mjs firefox\|webkit, with the bundle served on port 8765](Projects/Murmuration/ceiling/drive_ceiling_cross.mjs)
+- [draws the three-engine picture](Projects/Murmuration/ceiling/plate_cross.py)
+- [Firefox at the end of the climb](Projects/Murmuration/ceiling/ceiling-done-firefox.png)
+- [WebKit at the end of the climb](Projects/Murmuration/ceiling/ceiling-done-webkit.png)
+- [Firefox mid-climb](Projects/Murmuration/ceiling/ceiling-midclimb-firefox.png)
+- [WebKit mid-climb](Projects/Murmuration/ceiling/ceiling-midclimb-webkit.png)
+
+_Clean = the worklet's average load stays under 60% of each audio block · headless, this M1 Max_
+| engine | clean up to | load at 180 birds | over budget at | picture |
+| --- | --- | --- | --- | --- |
+| WebKit 26.4 (Safari's engine) | 480 birds | 19% | 720 (90%) | smooth all the way |
+| Chrome 156 (2 Nov) | 420 birds | 35% | 720 (101%, clicks) | stuttered on most steps |
+| Firefox 148 | 180 birds | 46% | 360 (99%) | smooth |
+
+_Proposed for canon:_ Murmuration (§ Open Decisions, under 'Voice ceiling') — Firefox and Safari's engine are measured now, so 'have not been run' is out of date.; owed in the tuning ledger until Loudon's review; it replaces item 6
+
+_Left rough:_ Firefox and Safari are measured now, but only headless: Playwright's WebKit is Safari's engine, not Safari itself, neither engine reports dropouts, so nobody has heard either one click. And Chrome's row is from 2 November, before the level fix, which adds only a cheap gain. Nobody has heard the browser walk or the plugin yet.
+
+_Next moves named:_ Add a bird-count choice to the browser version that starts at 180 and lets Chrome and Safari players go to 400, if you want it · The last open step of the level work is the two rich pieces, which wait for your yes on my earlier proposal · The rest of the plan needs your hands: play the plugin with Hand on and off, then make the short piece in Live
+<sub>`murmuration-steward-026` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-f6778dbdd5" -->
+### 2026-12-01 — cycle 10
+
+taught item 16, proposed item 17 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="murmuration-steward-024" -->
 ### 2026-12-01 — cycle 9 — The browser Murmuration now holds its level across the whole field, like the plugin: the saw is turned over and the same level gain is in.
 > shipped · browser and plugin now agree on level · steward leans folding the two rich pieces next
