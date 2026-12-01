@@ -1,0 +1,3 @@
+# The ramp check Set carries this Mac's absolute path to its WAV, so it stays on the Mac.
+# make_ramp_check.py remakes both.
+Ramp check.als

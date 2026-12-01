@@ -45,3 +45,8 @@ What BLUELINE's steward cycles taught the page, and the changes to the house its
 
 4. Only Live can settle how Live reads its own Set, so a check of the reader is worth building as a Set with an unwarped audio clip: Warp off plays seconds, not beats, so the clip measures Live's clock instead of following it. *(offered by the steward, cycle 3)*
 - run · 2026-12-01 · cycle 3 · taught item 4
+
+## From cycle 4 — 2026-12-01
+
+5. Live spells every clip's meter out in plain numbers, so the Sets already on this Mac can check any reading of Live's encoded clock values without opening Live. Search the disk before building a Live-only check. *(offered by the steward, cycle 4)*
+- run · 2026-12-01 · cycle 4 · taught item 5

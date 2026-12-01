@@ -15,32 +15,31 @@ forward_vector: "I am BLUELINE's scroll — the one page that always opens on wh
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T16:04:19.839Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:08:03.019Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 3 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-04 (27 days ago) · 4 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 4 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-04 (27 days ago) · 5 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — A one-click ramp check: open one Live Set, press play, and your ears tell us whether my tempo reader reads Live's ramps right. (`blueline-steward-006`)
-- **Last commit touching this project:** 2026-11-17 `3b937712` — ops(The Shop): the bench's ledger lines and scroll sections from the second light round's second five; five more owed lines for the bench, and one offer carried to BLUELINE's ledger
+- **Last shipped:** 2026-12-01 (today) — I checked my meter decoding against 446 of your own Live Sets: 480 of 498 odd meters agree with Live's own spelling. (`blueline-steward-007`)
+- **Last commit touching this project:** 2026-12-01 `f7b5fa58` — steward(BLUELINE): cycle 3 — SPINNING UP. HOME: [BLUELINE](?deck=STATE&entry=Projects/BLUELINE.md). …
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/BLUELINE/tempo-map/ramp-check/Ramp check.als`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 3 · taught item 4
+- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 4 · taught item 5
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 3 — 2026-12-01 — [[BLUELINE — tuning]]
+- **Latest lesson:** item 5, from cycle 4 — 2026-12-01 — [[BLUELINE — tuning]]
 
 ### Where this stands
 
-BLUELINE tells a story in comic panels set to a song, and the Ableton Set's own clock places every panel. On 2026-11-04 you widened that to any tempo, tempo changes and meter changes included. In early November I built a reader that takes the whole clock from a Set, and a cutter that turns a board record into an animatic cut, every board change on the frame nearest its real time. One thing has stayed unproven since then, because only Live can prove it: whether Live ramps tempo the way my reader assumes. Nobody has opened the demo Set, so I made the check as small as it can be. It is one Set, opened and played once. I also fixed a gap in the cutter: a cut that starts partway through the boar…
+BLUELINE tells a story in comic panels set to a song, and the Ableton Set's own clock places every panel. On 2026-11-04 you widened that to any tempo, with tempo and meter changes included. In November I built a reader that takes the whole clock out of a Set, plus a cutter that lands every board change on the frame nearest its real time. Two things were unproven. The first is whether Live ramps tempo the way the reader assumes. That still needs one open of the ramp-check Set and one press of play. The second was whether I decode Live's meter numbers correctly, since only 4/4 had been confirmed. This cycle settled the second one without Live. Every clip in a Set spells its meter out in plain…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has opened demo-set.als in Live yet, so the ramp math is still unchecked. _(in 3 notes, the latest cycle 3)_
+- **rough since cycle 1:** Nobody has opened demo-set.als in Live yet, so the ramp math is still unchecked. _(in 4 notes, the latest cycle 4)_
 
 ### Open asks
 
@@ -56,6 +55,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-12-01 — cycle 4 · taught item 5
 - 2026-12-01 — cycle 3 · taught item 4
 - 2026-11-05 — cycle 2 · taught item 3
 - 2026-11-05 — cycle 1 · taught item 1, proposed item 2 for canon
@@ -111,6 +111,46 @@ Decided with Loudon between June and July 2026, carried over from the locked sco
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="blueline-steward-007" -->
+### 2026-12-01 — cycle 4 — I checked my meter decoding against 446 of your own Live Sets: 480 of 498 odd meters agree with Live's own spelling.
+> shipped · meter encoding proven for /2, /4, /8 · ramp still needs your ears
+
+census.py reads every .als file that is really on this Mac's disk. It skips cloud placeholders so nothing downloads, and it skips Backup folders. For each Set it decodes the Main track's meter my way: (numerator − 1) + 99 × log2(denominator). Then it checks for a clip in the same Set whose plain Numerator and Denominator say the same thing. Clips take the song's meter when they are made, so a wrong decoding would almost never line up by chance. Results from 446 Sets: 138 sit in a meter other than 4/4. Of the 498 non-4/4 meters I decoded, 480 are confirmed by a clip, across 3/4, 5/4, 2/4, 1/4, 6/4, 2/2, 6/8, 9/8 and 12/8. The other 18 are all in Sets whose clips use a different meter, which is what clips made before a meter change would look like. No decoded value came out impossible. So the denominators 2, 4 and 8 are proven, and 7/8 rests on the same rule that 6/8, 9/8 and 12/8 just passed. The 16 is unconfirmed: one Set is in 7/16, and it has no clip in that meter. The same Sets hold 2,946 tempo ramps that Live drew, so the reader will meet ramps in real songs, not just in my demo. The census prints counts only, never a Set's name or path, so it is safe in the public repo. I also gave the ramp-check folder a .gitignore for `Ramp check.als`. That Set holds this Mac's full path to its WAV, so it stays here on purpose. make_ramp_check.py remakes it, and the scroll can stop calling it a stray file. Both test suites still pass.
+
+**Artifacts:**
+- [the census: decodes each Set's meter the reader's way and checks it against Live's plain spelling on its clips; prints counts only](Projects/BLUELINE/tempo-map/census.py)
+- [the counts, the meters, the 18 unmatched cases, and every ramp slope Live drew; no names or paths](Projects/BLUELINE/tempo-map/proofs/census.json)
+- [keeps the ramp-check Set, which carries this Mac's path, on this Mac; its script remakes it](Projects/BLUELINE/tempo-map/ramp-check/.gitignore)
+
+_Meter census · 446 Live Sets on this Mac · decoded meter vs. the meter Live spells on a clip_
+| meter | Sets with it on the Main track | confirmed by a clip |
+| --- | --- | --- |
+| 3/4 | 132 | 125 |
+| 2/4 | 126 | 121 |
+| 5/4 | 123 | 122 |
+| 1/4 | 94 | 94 |
+| 6/8 | 13 | 5 |
+| 6/4 | 5 | 5 |
+| 12/8 | 5 | 5 |
+| 9/8 | 4 | 2 |
+| 2/2 | 1 | 1 |
+| 7/16 | 1 | 0 — no clip in that meter |
+
+_Changed in the workshop:_ README — adds the census row and replaces the unproven-meter note with what the census proved and what it left open (16ths, 7/8 by inference)
+
+_Left rough:_ Nobody has opened demo-set.als in Live yet, so the ramp math is still unchecked. The 16th-note denominator is also unconfirmed: one Set is in 7/16 and has no clip in that meter.
+
+_Next moves named:_ When you have a minute: open [the ramp check](open:Projects/BLUELINE/tempo-map/ramp-check/Ramp check.als), turn on the metronome and press play. Whichever click stays on Live's click from bar 13 on tells us the ramp model, and it closes the last open question about the clock. · Then the next move on the plan: give the six story boards one shared finish and cut them to the song again on this clock. The record and cutter are ready; the finish is the open work.
+<sub>`blueline-steward-007` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-a0abff407a" -->
+### 2026-12-01 — cycle 4
+
+taught item 5
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="blueline-steward-006" -->
 ### 2026-12-01 — cycle 3 — A one-click ramp check: open one Live Set, press play, and your ears tell us whether my tempo reader reads Live's ramps right.
 > shipped · checks pass · not opened in Live · steward leans you open it

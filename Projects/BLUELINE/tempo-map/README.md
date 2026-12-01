@@ -15,6 +15,7 @@ nearest frame of its absolute time, rounded once.
 | `cut.py` | the cut on the clock: a board record in, an animatic MP4 out. Each board change sits on the frame nearest its absolute time, counted from the cut's in-point. Takes `--audio` for the song; without it, lays a click track drawn from the same clock, and a white bar flashes on every beat. `--plan` prints the timing table only. |
 | `test_cut.py` | 10 checks: cut 1 of 2026-10-29 rebuilt frame for frame from a one-tempo map, every change within half a frame on the demo clock, board lengths summing exactly, clicks walking the meter, a cut that starts mid-record opening on the board already showing. |
 | `make_ramp_check.py` → `ramp-check/Ramp check.als` | the one-click check that Live ramps the way the reader says. `demo-set.als`'s clock with one audio track, Warp off, holding `ramp-check.wav`: left and high, a click on every beat where the reader puts it (tempo a straight line against beats); right and low, where the rival puts it (a straight line against seconds). The two agree through bar 9 and sit 97 ms apart from bar 13. Open it, turn the metronome on, press play: the voice that stays on Live's click from bar 13 is the model Live uses. The Set carries this Mac's path to the WAV and both stay on the Mac; the script remakes them. |
+| `census.py` → `proofs/census.json` | a census of the Live Sets already on this Mac's disk (no cloud placeholders, no Backup folders, nothing downloaded): decodes each Main track's meter the reader's way and checks it against the meter Live spells out in plain numbers on the clips made in it. Prints counts and meters only, never a Set's name or path. |
 | `demo-six-boards.txt` → `proofs/demo-six-boards.mp4` | the six animatic boards on `demo-set.als`, changes quickening into the drop as in cut 1, over clicks. The MP4 and WAV stay on this Mac; `proofs/demo-six-boards-changes.png` is four frames at the changes. |
 
 ```
@@ -53,7 +54,13 @@ the inner list.
   here no Live has written: the Forge's shells are warped clips, and this one turns Warp off and keeps its
   loop in seconds. If Live opens the clip warped, switch Warp off on it, or drag `ramp-check.wav` to bar 1
   of `demo-set.als` with Warp off; the check is the same.
-- **That Live writes a meter change the way the reader decodes it.** The encoding is confirmed for 4/4
-  only, from the blank. `demo-set.als` writes 7/8 and 3/4 the same way; if Live shows them, the encoding holds.
+- **The meter encoding is proven for 2, 4 and 8 below the line; 16 is not.** `census.py`, 2026-12-01: of
+  446 Sets on this Mac that Live wrote, 138 sit in a meter other than 4/4, and 480 of the 498 non-4/4 meters
+  the reader decodes from them are spelled out the same in plain numbers on a clip in the same Set (3/4,
+  5/4, 2/4, 1/4, 6/4, 2/2, 6/8, 9/8, 12/8). The 18 that match no clip all sit in Sets whose clips are in
+  another meter, as clips made before a meter change would be; none decodes to a meter that cannot exist.
+  The one 16th meter (7/16) has no clip to confirm it, and no Set here is in 7/8, though 6/8, 9/8 and 12/8
+  share its denominator. The same Sets hold 2,946 tempo ramps Live drew, so the reader meets ramps in real
+  Sets, not only the demo; how Live *plays* one is still the ramp check's question.
 - Loudon's separate Set-parsing work, the baton's fourth item, has not been read. The reader was built
   from the palace's own Set tools, the Shopkeeper's `live-set.mjs` and the Forge's `forge-session.mjs`.
