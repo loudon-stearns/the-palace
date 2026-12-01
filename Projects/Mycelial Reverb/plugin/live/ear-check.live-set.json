@@ -1,0 +1,72 @@
+{
+  "_about": "Mycelial Reverb's ear check, made by plugin/live/ear-check.py: a knock and two plucks a bar, six sections, each named for what to listen for. Values in the plugin's units.",
+  "tempo": 100,
+  "configure": [
+    "carry",
+    "wetness",
+    "dry",
+    "level",
+    "hold"
+  ],
+  "silentOnOpen": false,
+  "sections": [
+    {
+      "carry": 3.0,
+      "wetness": 0.25,
+      "dry": 0.6,
+      "level": 0.0,
+      "hold": 1.0,
+      "name": "1 Newborn, held still: one junction and three threads, three short loops that ring like a comb, about 15 dB louder than the beat itself",
+      "bars": 4
+    },
+    {
+      "carry": 3.0,
+      "wetness": 0.25,
+      "dry": 0.6,
+      "level": 0.0,
+      "hold": 0.0,
+      "name": "2 Let it grow: every knock feeds the tips, threads fork and fuse, the room gets longer and smoother, and settles to the beat's own level",
+      "bars": 16
+    },
+    {
+      "carry": 3.0,
+      "wetness": 0.25,
+      "dry": 0.6,
+      "level": 0.0,
+      "hold": 1.0,
+      "name": "3 Grown and held: the room your beat grew, frozen",
+      "bars": 4
+    },
+    {
+      "carry": [
+        1.0,
+        10.0,
+        1.0
+      ],
+      "wetness": 0.25,
+      "dry": 0.6,
+      "level": 0.0,
+      "hold": 1.0,
+      "name": "4 Carry ridden 1 to 10 s and back: the same threads, living longer",
+      "bars": 8
+    },
+    {
+      "carry": 3.0,
+      "wetness": 0.25,
+      "dry": 0.0,
+      "level": 0.0,
+      "hold": 1.0,
+      "name": "5 The room alone: the dry sound goes, only the dish answers",
+      "bars": 4
+    },
+    {
+      "carry": 3.0,
+      "wetness": 0.25,
+      "dry": 0.6,
+      "level": 0.0,
+      "hold": 0.0,
+      "name": "6 Your turn: it grows again; grab any knob, click the dish to knock, Frost kills the dead ends, New spore starts over",
+      "bars": 8
+    }
+  ]
+}

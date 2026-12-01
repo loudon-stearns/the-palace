@@ -61,3 +61,13 @@ What Mycelial Reverb's steward cycles taught the page, and the changes to the ho
    > The editor has been shown grown dishes, up to 170 threads, frosted and held, in Chrome, from snapshots the plugin's own engine wrote; its status line was losing the guard's note and now wraps with the dish's state first (`workshop/2026-11-30-grown-editor/`). Inside a host it has been photographed only with a newborn dish, and nobody has clicked a grown one.
 
 - run · 2026-12-01 · cycle 4 · taught item 7, proposed item 8 for canon
+
+## From cycle 5 — 2026-12-01
+
+9. The Set writer's plain knob state is refused by a plugin that saves under its own root. Swap the Set's ProcessorState for the plugin's own blob, a JUCE header around its XML, and the Set can pin a colony, so Live opens the same room the preview rendered. *(offered by the steward, cycle 5)*
+10. **Proposed for canon** · 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end · canon change owed *(proposed by the steward, cycle 5)*
+    Why: the guard question now has a measurement that suggests it may be the wrong tool for the level problem
+    Path: `Projects/Mycelial Reverb.md`
+    > Fed the same knock loop, the newborn dish alone runs about 15 dB louder than the grown one (−22.9 against −37.8 dB RMS, `plugin/live/`); the grown room sits level with the dry sound. The guard cuts only 1.1 dB of that, because it watches peaks and the comb's loudness is in its sustain. The dish's gain follows carry alone, never the colony's size, so the fix may be a wet gain that falls as threads are added rather than a harder guard.
+
+- run · 2026-12-01 · cycle 5 · taught item 9, proposed item 10 for canon

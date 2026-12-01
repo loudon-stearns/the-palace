@@ -15,32 +15,31 @@ forward_vector: "I am Mycelial Reverb's scroll — the one page that always open
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T14:19:31.387Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T14:26:43.685Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 4 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-30 (1 day ago) · 1 made thing since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 2 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — The plugin's editor has now drawn a grown dish. That showed its status line was hiding the guard's warning, so I fixed it and rebuilt the plugin. (`mycelial-reverb-steward-010`)
-- **Last commit touching this project:** 2026-11-29 `f3bbb6f3` — steward(Mycelial Reverb): cycle 3 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
+- **Last shipped:** 2026-12-01 (today) — Your first listen is now one click: a Live Set where a knock loop grows the reverb from one fixed spore, in six named sections. (`mycelial-reverb-steward-012`)
+- **Last commit touching this project:** 2026-12-01 `78a85564` — steward(Mycelial Reverb): cycle 4 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/Mycelial Reverb/workshop/2026-11-30-grown-editor/frames`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 4 · taught item 7, proposed item 8 for canon
+- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 5 · taught item 9, proposed item 10 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 2, 4, 6, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 4 — 2026-12-01 — [[Mycelial Reverb — tuning]]
+- **Proposed for canon:** 5 — items 2, 4, 6, 8, 10; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 10, from cycle 5 — 2026-12-01 — [[Mycelial Reverb — tuning]]
 
 ### Where this stands
 
-Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse, and every thread is a pair of delay lines, so the network that grows is the room you hear. Since 10 November it has been a VST3 and AU on this Mac, matched sample for sample to the browser piece and now checked at three sample rates. You adopted the plan on 30 November: first you hear it in Live, then we judge the level guard, then the rest. Until now the plugin's editor had only ever drawn a newborn dish of three threads. This cycle grew real colonies with the plugin's own engine and showed them to the editor at both of its sizes. That turned up one real flaw: the line under the dish was cut o…
+Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse. Every thread is a pair of delay lines, so the network that grows is the room you hear. It has been a working VST3 and AU on this Mac since 10 November, matched sample for sample to the browser piece. Nobody has heard it yet. You agreed the first step of the plan on 30 November: you hear it in Live, and the steward makes that one click with a Set. This cycle made that Set. Open it, press play, and in under two minutes you hear a newborn dish of three threads, the dish growing as a beat feeds it, the grown room held still with its decay time ridden, and the room on its own. The Set also pins the…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 5 notes, the latest cycle 4)_
+- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 6 notes, the latest cycle 5)_
 
 ### Open asks
 
@@ -56,6 +55,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-12-01 — cycle 4 · taught item 7, proposed item 8 for canon
 - 2026-11-29 — cycle 3 · taught item 5, proposed item 6 for canon
 - 2026-11-29 — cycle 2 · taught item 3, proposed item 4 for canon
@@ -73,6 +73,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **4.** 2026-11-29 · [[Mycelial Reverb]] · § Where things sit, the paragraph beginning 'It does not use the [[VST Template]]'s shared processor and editor.' — a sentence added at its end — the page says the gap is worth offering; it should say the offer exists and what it covers
 - **6.** 2026-11-29 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'Only 48 kHz is gated.' replaced — the page says only 48 kHz is gated; three rates now are, and what a rate change does to a grown room is measured
 - **8.** 2026-12-01 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'The editor has only been seen with a newborn dish, never a grown one.' replaced — the sentence says the editor has never seen a grown dish; it has, and the check found and fixed a flaw
+- **10.** 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end — the guard question now has a measurement that suggests it may be the wrong tool for the level problem
 
 <!-- scroll:now:end -->
 
@@ -99,6 +100,56 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="mycelial-reverb-steward-012" -->
+### 2026-12-01 — cycle 5 — Your first listen is now one click: a Live Set where a knock loop grows the reverb from one fixed spore, in six named sections.
+> shipped · Set written and checked, not yet opened in Live · steward leans you press play
+
+**What you do:** [open the Set in Live 12](open:Projects/Mycelial Reverb/plugin/live/Mycelial Reverb ear check.als) and press play. If Live was already open, rescan plug-ins first. One MIDI track: Live's Sampler plays a one-bar loop, and Mycelial Reverb sits after it. The loop is a knock on the one, two plucked notes, then two empty beats for the room to answer in. Six sections, 44 bars at 100 bpm. Each clip is named for what to listen for: newborn and held still; let it grow; grown and held; carry ridden from 1 to 10 seconds and back; the room alone with the dry sound gone; your turn. Every moving knob is on an automation lane, so it reads at a glance.
+
+**The same room every time.** The plugin normally starts from a random spore. I replaced the Set writer's plain knob state with the plugin's own state, which holds the knobs and a whole colony. Live therefore opens spore 41's newborn dish, the one the preview starts from. The plugin would have refused the writer's state: it looks for its own root and would have quietly started from a random spore.
+
+**The preview.** `preview.cpp` is the plugin's processBlock with the host taken out: the same engine, smoothing and guard, with the knobs fed from the ride. [ear-check-preview.wav](Projects/Mycelial Reverb/plugin/live/ear-check-preview.wav) is the whole ride, to hear before Live opens. The colony goes from 3 threads to 125 while it is fed for 16 bars, stays frozen at 125 through the held sections, and reaches 170 once you let it go.
+
+**The finding.** Fed the same loop, the newborn dish alone runs at −22.9 dB RMS and the grown dish at −37.8. The grown room sits level with the dry beat (−37.5); the newborn comb sits 15 dB over it. The guard barely touches this. It cuts 1.1 dB, only on the newborn, because it watches peaks and the comb's loudness is in its sustain. The dish's gain follows the carry knob alone, never the colony's size. So the level question for the guard step may not be the guard's job: it may belong to a wet gain that falls as threads are added. I did not level-match the Set, so you hear the plugin as it is. The first clip's name warns you about the jump.
+
+**Artifacts:**
+- [the Set: open in Live 12, press play](Projects/Mycelial Reverb/plugin/live/Mycelial Reverb ear check.als)
+- [the same ride through the plugin's own processBlock, to hear before Live opens](Projects/Mycelial Reverb/plugin/live/ear-check-preview.wav)
+- [the one-bar loop the Sampler plays](Projects/Mycelial Reverb/plugin/live/knock-loop.wav)
+- [what each section is for, the measurements, how to remake it](Projects/Mycelial Reverb/plugin/live/README.md)
+- [one ride in, the loop, preview and Set out](Projects/Mycelial Reverb/plugin/live/ear-check.py)
+- [processBlock without a host, and the newborn colony's saved text](Projects/Mycelial Reverb/plugin/live/preview.cpp)
+- [the ride as the Set writer reads it](Projects/Mycelial Reverb/plugin/live/ear-check.live-set.json)
+- [the colony's size after every block of the preview](Projects/Mycelial Reverb/plugin/live/ear-check-counts.tsv)
+- [keeps the built preview binary out of git](Projects/Mycelial Reverb/plugin/.gitignore)
+- [last cycle's stray file was its built binary; now ignored](Projects/Mycelial Reverb/workshop/2026-11-30-grown-editor/.gitignore)
+
+_The ride through the plugin's own processBlock, spore 41, 48 kHz, measured at each section's end_
+| section | threads | loops | peak dBFS | dish alone, RMS dB | guard dB |
+| --- | --- | --- | --- | --- | --- |
+| newborn, held | 3 | 0 | −2.1 | −22.9 | −1.1 |
+| let it grow | 125 | 10 | −2.1 | −33.7 | 0 |
+| grown, held | 125 | 10 | −11.1 | −37.8 | 0 |
+| carry 1→10→1 s | 125 | 10 | −11.1 | −38.0 | 0 |
+| the room alone | 125 | 10 | −11.2 | −37.8 | 0 |
+| your turn | 170 | 15 | −11.1 | −38.0 | 0 |
+
+_Changed in the workshop:_ README — the front door for the ear-check Set: sections, measurements, how to remake it
+_Proposed for canon:_ Mycelial Reverb (§ Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end) — the guard question now has a measurement that suggests it may be the wrong tool for the level problem; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. Nobody has opened the ear-check Set in Live either, so whether Live restores spore 41's colony from the state is unseen. Live has accepted the same state envelope before, from Simple Synth.
+
+_Next moves named:_ Yours: open the Set and press play. The question for the next step is whether the newborn's loudness is a fault. · If it is, prototype a wet gain that falls as the colony grows, render it beside today's guard, and let you pick by ear · Bring the piece home once hook/biomechanical-synthesis lands
+<sub>`mycelial-reverb-steward-012` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-3b7078e584" -->
+### 2026-12-01 — cycle 5
+
+taught item 9, proposed item 10 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-mycelial-reverb-steward-003" -->
 ### 2026-11-29 — Plan revised: The Concierge's plan for this reverb has waited since 10 November. Shall it become the plan?
 

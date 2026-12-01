@@ -1,7 +1,7 @@
 {
-  "iteration": 4,
-  "last_active": "2026-12-01T14:19:31.387Z",
-  "last_read_cursor": "mycelial-reverb-steward-010",
+  "iteration": 5,
+  "last_active": "2026-12-01T14:26:43.685Z",
+  "last_read_cursor": "mycelial-reverb-steward-012",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,
