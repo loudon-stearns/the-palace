@@ -1,0 +1,145 @@
+{
+ "tempo": 72,
+ "configure": [
+  "doubt",
+  "time_to_believe",
+  "far_hush",
+  "entrain",
+  "prior_shape",
+  "prior_tone",
+  "register",
+  "register_width",
+  "level"
+ ],
+ "silentOnOpen": true,
+ "set": {
+  "pc_c": 1,
+  "pc_cs": 0,
+  "pc_d": 1,
+  "pc_ds": 0,
+  "pc_e": 1,
+  "pc_f": 0,
+  "pc_fs": 0,
+  "pc_g": 1,
+  "pc_gs": 0,
+  "pc_a": 1,
+  "pc_as": 0,
+  "pc_b": 0
+ },
+ "sections": [
+  {
+   "name": "1 Fog: nothing held, the flat prior clicks",
+   "bars": 2,
+   "doubt": 0.25,
+   "time_to_believe": 2.5,
+   "far_hush": 18,
+   "entrain": 0,
+   "prior_shape": 0,
+   "prior_tone": 0,
+   "register": 64,
+   "register_width": 8,
+   "level": -4
+  },
+  {
+   "name": "2 Evidence: low A alone, then A minor arrives note by note",
+   "bars": 6,
+   "doubt": 0.25,
+   "time_to_believe": 2.5,
+   "far_hush": 18,
+   "entrain": 0,
+   "prior_shape": 0,
+   "prior_tone": 0,
+   "register": 64,
+   "register_width": 8,
+   "level": -4
+  },
+  {
+   "name": "3 Doubt: the chord stays, doubt rises and the belief smears, then settles",
+   "bars": 4,
+   "doubt": [
+    0.25,
+    3.0,
+    0.25
+   ],
+   "time_to_believe": 2.5,
+   "far_hush": 18,
+   "entrain": 0,
+   "prior_shape": 0,
+   "prior_tone": 0,
+   "register": 64,
+   "register_width": 8,
+   "level": -4
+  },
+  {
+   "name": "4 Change of mind: G6, then C major seventh, quick to believe",
+   "bars": 4,
+   "doubt": 0.25,
+   "time_to_believe": 1.0,
+   "far_hush": 18,
+   "entrain": 0,
+   "prior_shape": 0,
+   "prior_tone": 0,
+   "register": 64,
+   "register_width": 8,
+   "level": -4
+  },
+  {
+   "name": "5 Lock: Entrain rises over C major ninth, fog turns to focus (level eases down to match)",
+   "bars": 4,
+   "doubt": 0.25,
+   "time_to_believe": 2.5,
+   "far_hush": 18,
+   "entrain": [
+    0,
+    1
+   ],
+   "prior_shape": 0,
+   "prior_tone": 0,
+   "register": 64,
+   "register_width": 8,
+   "level": [
+    -4,
+    -10
+   ]
+  },
+  {
+   "name": "6 Let go: the belief fades into a painted prior humming A minor pentatonic",
+   "bars": 4,
+   "doubt": 0.25,
+   "time_to_believe": 2.5,
+   "far_hush": 18,
+   "entrain": 0,
+   "prior_shape": [
+    0,
+    1
+   ],
+   "prior_tone": [
+    0,
+    0.7
+   ],
+   "register": [
+    64,
+    57
+   ],
+   "register_width": [
+    8,
+    1.5
+   ],
+   "level": -4
+  },
+  {
+   "name": "7 Last hypothesis: low A and E over the painted belief, then let go",
+   "bars": 4,
+   "doubt": 0.25,
+   "time_to_believe": 2.5,
+   "far_hush": 18,
+   "entrain": 0,
+   "prior_shape": 1,
+   "prior_tone": 0.7,
+   "register": 57,
+   "register_width": 1.5,
+   "level": -4
+  }
+ ],
+ "_about": "Written by stage/make-stage.py from score.json; edit the score, not this."
+}

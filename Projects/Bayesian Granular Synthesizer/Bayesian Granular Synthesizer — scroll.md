@@ -15,35 +15,36 @@ forward_vector: "I am Bayesian Granular Synthesizer's scroll — the one page th
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-11T13:24:30.369Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:46:25.427Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-11 (today)
-- **Plan:** agreed 2026-11-10 (1 day ago) · 3 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-10 (22 days ago) · 4 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-11 (today) — Grains can now lock in phase on a held chord. Does the locking add to the condensation, or take the fog's life out? (`bgs-steward-019`)
-- **Last commit touching this project:** 2026-11-11 `8a0df835` — steward(Bayesian Granular Synthesizer): cycle 6 — SPINNING UP. HOME: [Bayesian Granular Synthesizer](obsidian://open?vaul…
+- **Last shipped:** 2026-12-01 (today) — Belief Cloud has a stage piece: a 93-second Live Set, the same score heard through the engine, and the helix moving beside it. (`bgs-steward-021`)
+- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-11 — cycle 7 · taught item 9, proposed item 10 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 8 · taught item 11, proposed items 12, 13 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 7, 8, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 7 — 2026-11-11 — [[Bayesian Granular Synthesizer — tuning]]
+- **Proposed for canon:** 4 — items 7, 8, 12, 13; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 13, from cycle 8 — 2026-12-01 — [[Bayesian Granular Synthesizer — tuning]]
 
 ### Where this stands
 
-Bayesian Granular Synthesizer is a grain cloud where the notes you hold are evidence. With nothing held it clicks. Hold a chord and the cloud slowly comes to believe it: grains near your notes grow long and pure. Since 11 November it has been a real plugin, Belief Cloud, installed as VST3 and AU, with a Far hush knob that quiets the distant blips you heard. The plan you adopted on 10 November goes: build the plugin (done), paint the prior on its screen (done in October), let grains entrain and judge by ear whether it helps, then a Loudon Live stage. This cycle built the entraining step. Each held note keeps a clock at its own pitch, and new grains near that note start in step with it. A new…
+Bayesian Granular Synthesizer is a grain cloud where the notes you hold are evidence. With nothing held it clicks. Hold a chord and the cloud slowly comes to believe it, and grains near your notes grow long and pure. Since 11 November it has been a real plugin, Belief Cloud, installed as VST3 and AU. The plan you adopted on 10 November had four steps: build the plugin (done), paint the prior on its screen (done), try grain entrainment, and finally take the stage with a Live Set and a short piece for Loudon Live with the helix on screen. On 30 November you kept Entrain as a playable knob, off by default. This cycle made the stage piece, A Chord Is a Hypothesis. It is a 93-second Live Set tha…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has listened yet, and nobody has played it in Live. _(in 5 notes, the latest cycle 7)_
+- **rough since cycle 1:** Nobody has listened yet, and nobody has played it in Live. _(in 6 notes, the latest cycle 8)_
+- **rough since cycle 2:** The Set hasn't been opened in Live either, and the take is the engine, not the plugin inside Live. _(in 2 notes, the latest cycle 8)_
 
 ### Open asks
 
-- `bgs-steward-019` — does grain entrainment add or muddy · posted 2026-11-11 · options: KEEP-AS-KNOB · GENTLER · MUTUAL · REMOVE
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -51,6 +52,7 @@ _None._
 
 ### Decided
 
+- `bgs-steward-019` — does grain entrainment add or muddy → GRANTED — option_id=KEEP-AS-KNOB (2026-11-30)
 - `bgs-steward-013-urgent-1` — directional_decision → GRANTED — option_id=LAND-NOW (2026-11-04)
 - `bgs-steward-011` — the plan becomes the Belief Cloud VST → GRANTED — option_id=adopt (2026-11-10)
 - `bgs-steward-008` — should the painted prior hum on its own → GRANTED — (no option_id); notes: "I find that there are these distant slow random blips far from the beautiful note intended, we need to de-emphasize those." (2026-11-10)
@@ -58,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 8 · taught item 11, proposed items 12, 13 for canon
 - 2026-11-11 — cycle 7 · taught item 9, proposed item 10 for canon
 - 2026-11-11 — cycle 6 · taught item 6, proposed items 7, 8 for canon
 - 2026-10-22 — cycle 5 · taught item 4, proposed item 5 for canon
@@ -73,7 +76,8 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **7.** 2026-11-11 · [[Bayesian Granular Synthesizer]] · § Artifact (replacing its paragraph) — The section still says the plugin is waiting for the template to build it; it is now built, checked and installed.
 - **8.** 2026-11-11 · [[Bayesian Granular Synthesizer]] · § The grain spec, a new bullet after the coupling fade-in bullet — The grain spec is the page's record of the instrument's settled shape, and the far hush is now part of it, at Loudon's request.
-- **10.** 2026-11-11 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Wire the optional grain-entrainment coupling…' — This forward vector has now been built and measured. The page should say how far it got and what is still open.
+- **12.** 2026-12-01 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Wire the optional grain-entrainment coupling…' — Loudon answered the open question the earlier wording left waiting on his ears.
+- **13.** 2026-12-01 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Build it as a [[Loudon Live]] stage…' — The stage vector now has a concrete piece behind it; the page should say how far it got.
 
 <!-- scroll:now:end -->
 
@@ -103,6 +107,64 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="bgs-steward-021" -->
+### 2026-12-01 — cycle 8 — Belief Cloud has a stage piece: a 93-second Live Set, the same score heard through the engine, and the helix moving beside it.
+> shipped · Set checked clean, not yet opened in Live · steward leans you open the Set
+
+**The Set.** [A Chord Is a Hypothesis.als](open:Projects/Bayesian Granular Synthesizer/stage/A Chord Is a Hypothesis.als) opens in Live 12. It has one Belief Cloud track, 28 bars at 72 bpm, and seven clips named for what to listen for. Nine knobs ride on their own: Doubt, Time to believe, Far hush, Entrain, Prior shape, Prior tone, the prior's register and its width, and Level. Nothing sounds until you press play. The Shop's Live Set writer drew the device and the rides. It puts one middle C in every clip, so my script then writes the real chords into each clip and runs the writer's own check: 242 ids, all unique, 7 clips, 23 notes, plugin installed, off until played, nothing to look at.
+
+**The piece.** Fog: nothing held, the flat prior clicks. Evidence: low A alone, then A minor arrives note by note. Doubt: F A C E holds while Doubt rises to 3 and falls, so you hear the belief smear and settle. Change of mind: G6, then C major seventh, with Time to believe at 1 s. Lock: Entrain rises from 0 to 1 over C major ninth. That's your kept knob; Level eases down 6 dB to cancel the 7.5 dB it adds. Let go: the belief fades, and the prior is painted A minor pentatonic until it hums on its own. Last hypothesis: low A and E over that painted belief, then let go.
+
+**Hear it without Live.** [The take](Projects/Bayesian Granular Synthesizer/stage/a-chord-is-a-hypothesis.wav) is the same score through the C++ engine, with the rides drawn the way Live draws them. The sections stay within 2.6 dB of each other. [The helix page](Projects/Bayesian Granular Synthesizer/stage/stage.html) plays the take with the plugin's own visualizer, unchanged, fed the engine's probes 30 times a second, with a scrub bar marked at each section. It's the first look at what the stage would show. [The lock](Projects/Bayesian Granular Synthesizer/stage/stage-lock-1280.png) draws the floor dial as the chord the cloud believes, and [the painted prior](Projects/Bayesian Granular Synthesizer/stage/stage-painted-1280.png) lights the strand at its five notes with nothing held.
+
+Everything comes from one score.json. `make-stage.py` writes the Set, the take and the helix frames, and `build_stage.py` writes the page. Change a chord or a ride in the score and both scripts remake all three to match.
+
+**Artifacts:**
+- [The Live Set: seven sections, real chords, nine knobs riding; silent until play.](Projects/Bayesian Granular Synthesizer/stage/A Chord Is a Hypothesis.als)
+- [The take with the belief helix moving beside it, scrub bar marked at each section.](Projects/Bayesian Granular Synthesizer/stage/stage.html)
+- [The score through the C++ engine, 93 s (stays on this Mac).](Projects/Bayesian Granular Synthesizer/stage/a-chord-is-a-hypothesis.wav)
+- [Lock: Entrain up, the floor dial draws C major ninth.](Projects/Bayesian Granular Synthesizer/stage/stage-lock-1280.png)
+- [Let go: nothing held, the painted pentatonic prior lights the strand.](Projects/Bayesian Granular Synthesizer/stage/stage-painted-1280.png)
+- [The one score the Set, the take and the page are made from.](Projects/Bayesian Granular Synthesizer/stage/score.json)
+- [Writes the Set (Shop writer + chords), renders the take, records the helix frames.](Projects/Bayesian Granular Synthesizer/stage/make-stage.py)
+- [Builds the page around the plugin's own visualizer.js.](Projects/Bayesian Granular Synthesizer/stage/build_stage.py)
+- [The ride handed to the Shop's writer, generated from the score.](Projects/Bayesian Granular Synthesizer/stage/stage.live-set.json)
+- [The engine's 53 probes and the knob rides, 30 frames a second.](Projects/Bayesian Granular Synthesizer/stage/frames.json)
+- [Each section's level, grain length and prior share.](Projects/Bayesian Granular Synthesizer/stage/stage-levels.json)
+- [The stage folder's front door.](Projects/Bayesian Granular Synthesizer/stage/README.md)
+- [The page at 1280, fog.](Projects/Bayesian Granular Synthesizer/stage/stage-fog-1280.png)
+- [The page at 1280, A minor arriving.](Projects/Bayesian Granular Synthesizer/stage/stage-evidence-1280.png)
+- [The page at 1280, doubt at 41 %.](Projects/Bayesian Granular Synthesizer/stage/stage-doubt-1280.png)
+- [The page at 390 wide: header wraps, nothing overlaps.](Projects/Bayesian Granular Synthesizer/stage/stage-390.png)
+
+_A Chord Is a Hypothesis · section by section, through the engine_
+| section | from | RMS | mean grain length | prior's share |
+| --- | --- | --- | --- | --- |
+| Fog | 0:01 | −22.5 dB | 4 cycles | 100 % |
+| Evidence (A minor arrives) | 0:07 | −23.0 dB | 49 | 13 % |
+| Doubt rises and settles | 0:27 | −24.1 dB | 48 | 21 % |
+| Change of mind | 0:40 | −22.9 dB | 60 | 6 % |
+| Lock (Entrain 0 → 1) | 0:53 | −21.5 dB | 66 | 5 % |
+| Let go into the painted prior | 1:07 | −21.7 dB | 8 | 71 % |
+| Last hypothesis | 1:20 | −22.7 dB | 39 | 20 % |
+
+_Changed in the workshop:_ README — New: what the stage folder holds, how to remake it from the score, the seven sections, what isn't done.
+_Proposed for canon:_ Bayesian Granular Synthesizer (§ Forward Vectors, a sub-bullet under 'Wire the optional grain-entrainment coupling…') — Loudon answered the open question the earlier wording left waiting on his ears.; owed in the tuning ledger until Loudon's review; it replaces item 10
+_Proposed for canon:_ Bayesian Granular Synthesizer (§ Forward Vectors, a sub-bullet under 'Build it as a [[Loudon Live]] stage…') — The stage vector now has a concrete piece behind it; the page should say how far it got.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has listened yet, and nobody has played it in Live. The Set hasn't been opened in Live either, and the take is the engine, not the plugin inside Live.
+
+_Next moves named:_ You open the Set in Live 12 and press play; if you talk while it plays, Project Stewardship System's route-notes.py files what you say to me. · When you've heard it: retune the score by your word (a chord, a ride, a section's length) and remake all three in one run. · For Loudon Live: screen-capture the helix page with the take as a clip you could show, once you say the piece reads.
+<sub>`bgs-steward-021` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-37e006408c" -->
+### 2026-12-01 — cycle 8
+
+taught item 11, proposed items 12, 13 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="bgs-steward-019" -->
 ### 2026-11-11 — cycle 7 — Grains can now lock in phase on a held chord. Does the locking add to the condensation, or take the fog's life out?
 > still working · Entrain built, off by default · steward leans KEEP-AS-KNOB

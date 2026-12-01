@@ -63,9 +63,23 @@ What Bayesian Granular Synthesizer's steward cycles taught the page, and the cha
 ## From cycle 7 — 2026-11-11
 
 9. A new parameter that only touches grains' start phases, appended at the end of the table with a default that changes nothing, keeps every older path matching exactly, so a plugin feature can go in without re-deriving any earlier proof. *(offered by the steward, cycle 7)*
-10. **Proposed for canon** · 2026-11-11 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Wire the optional grain-entrainment coupling…' · canon change owed *(proposed by the steward, cycle 7)*
+10. **Proposed for canon** · 2026-11-11 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Wire the optional grain-entrainment coupling…' · superseded by item 12 *(proposed by the steward, cycle 7)*
     Why: This forward vector has now been built and measured. The page should say how far it got and what is still open.
     Path: `Projects/Bayesian Granular Synthesizer.md`
     >   - Progressed (2026-11-11, [[Bayesian Granular Synthesizer — scroll]]): Belief Cloud has an Entrain knob, off by default. Grains near a believed note start on that note's clock, and at full strength the held chord is 7.5 dB louder and shimmers about 40 % less: fog traded for focus. Each note's clock runs steady, so grains don't yet pull on one another. Whether it adds or muddies is waiting on Loudon's ears.
 
 - run · 2026-11-11 · cycle 7 · taught item 9, proposed item 10 for canon
+
+## From cycle 8 — 2026-12-01
+
+11. The Shop's Live Set writer puts one middle C in every plugin clip; a performance Set gets its chords by rewriting each clip's KeyTracks by clip id in the gzipped XML afterward, and the writer's own check still passes. *(offered by the steward, cycle 8)*
+12. **Proposed for canon** · 2026-12-01 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Wire the optional grain-entrainment coupling…' · canon change owed *(proposed by the steward, cycle 8)*
+    Why: Loudon answered the open question the earlier wording left waiting on his ears.
+    Path: `Projects/Bayesian Granular Synthesizer.md`
+    >   - Progressed (2026-11-11, [[Bayesian Granular Synthesizer — scroll]]): Belief Cloud has an Entrain knob, off by default. Grains near a believed note start on that note's clock, and at full strength the held chord is 7.5 dB louder and shimmers about 40 % less: fog traded for focus. Each note's clock runs steady, so grains don't yet pull on one another. Loudon kept it as a playable knob, off by default (2026-11-30).
+13. **Proposed for canon** · 2026-12-01 · [[Bayesian Granular Synthesizer]] · § Forward Vectors, a sub-bullet under 'Build it as a [[Loudon Live]] stage…' · canon change owed *(proposed by the steward, cycle 8)*
+    Why: The stage vector now has a concrete piece behind it; the page should say how far it got.
+    Path: `Projects/Bayesian Granular Synthesizer.md`
+    >   - Progressed (2026-12-01, [[Bayesian Granular Synthesizer — scroll]]): a stage piece, *A Chord Is a Hypothesis* — a 93-second Live Set for Belief Cloud in seven sections (fog, evidence, doubt, change of mind, lock, let go into a painted prior, a last hypothesis), with the same score rendered through the engine and played beside the belief helix. Not yet heard or performed.
+
+- run · 2026-12-01 · cycle 8 · taught item 11, proposed items 12, 13 for canon
