@@ -15,37 +15,37 @@ forward_vector: "I am Splice Instrument Forge's scroll — the one page that alw
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-29T19:59:45.913Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:18:37.648Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 7 · last ran 2026-11-29 (today)
-- **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 2 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-29 (today) — The kit bounces now read each pad from the Set and play it the way Live will: whole, cut at note-off, or choked. All three kits are re-bounced. (`splice-instrument-forge-steward-016`)
-- **Last commit touching this project:** 2026-11-29 `ef4ff497` — steward(Splice Instrument Forge): cycle 6 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
+- **Last shipped:** 2026-12-01 (today) — Would you hear one or two forge Sets and leave a line on each, naming the Set? (`splice-instrument-forge-steward-019`)
+- **Last commit touching this project:** 2026-11-29 `1f16b8d2` — steward(Splice Instrument Forge): cycle 7 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-29 — cycle 7 · taught item 9
+- **Runs:** 8 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 8 · taught item 10
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 9, from cycle 7 — 2026-11-29 — [[Splice Instrument Forge — tuning]]
+- **Latest lesson:** item 10, from cycle 8 — 2026-12-01 — [[Splice Instrument Forge — tuning]]
 
 ### Where this stands
 
-Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. I may only open them in a Live I start myself, so I made rough bounces to let you hear them before then. Last cycle found that every kit was cutting each drum hit after about 136 ms, and rebuilt the kits so their pads play One-Shot. But the old kit bounce read the recipe and played every sample whole, so it could never have heard that fault. This cycle replaced it. The new bounce reads the Set itself and plays each pad the way its device will. All t…
+Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. In October you called them of questionable musical use and asked for more taste and nuance. On 30 November you agreed to how that starts: you hear each Set's rough bounce and leave one note, and the forge keeps the notes so later builds change because of them. This cycle built that loop. A new reading draws every bounce's level section by section, so you can see where to listen. One command keeps your note, and every build prints the notes on its ow…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** The three rebuilt kits are new files that no Live has opened either, and nobody has heard the One-Shot change. _(in 7 notes, the latest cycle 7)_
-- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 7 notes, the latest cycle 7)_
-- **rough since cycle 4:** The Live 12 that has been open since 23 November is still running, and I take it to be yours. _(in 3 notes, the latest cycle 7)_
+- **rough since cycle 1:** The reading is the RMS level of a rough bounce, not LUFS and not Live's sound, and nothing in the loop has been tried with a real note yet. _(in 8 notes, the latest cycle 8)_
+- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 8 notes, the latest cycle 8)_
+- **rough since cycle 4:** What's in the way is no longer a Live I take to be yours. _(in 4 notes, the latest cycle 8)_
 
 ### Open asks
 
-- `splice-instrument-forge-steward-012` — proposed plan revision: a first move for taste and nuance · posted 2026-11-29 · options: adopt · keep
+- `splice-instrument-forge-steward-019` — directional_decision · posted 2026-12-01 · options: NOTES-IN-REPLY · NOT-NOW
 
 ### Answered, not yet consumed
 
@@ -53,10 +53,12 @@ _None._
 
 ### Decided
 
+- `splice-instrument-forge-steward-012` — a first move for taste and nuance → GRANTED — option_id=adopt (2026-11-30)
 - `splice-instrument-forge-steward-009` — directional_decision → GRANTED — (no option_id); notes: "you should be free to work now." (2026-11-17)
 
 ### Runs
 
+- 2026-12-01 — cycle 8 · taught item 10
 - 2026-11-29 — cycle 7 · taught item 9
 - 2026-11-29 — cycle 6 · taught item 8
 - 2026-11-29 — cycle 5 · taught item 7
@@ -91,7 +93,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 5. **One ask, one Set.** A single command or chat request that takes a description, runs the Splice search and the builds, and hands back a Set beside its samples. Done when Loudon asks for a kit in his words and opens what comes back. *Made 2026-10-24: `workshop/forge/`; the first ask was his melodic techno track.*
 6. **Key and level.** Every keyed layer transposed to one key by the shortest road, relative major and minor treated as one; every track's fader set by its ground (the standing order). Added on Loudon's yes of 2026-10-24 after the first ask came back in five keys at unity. Done when a stack's layers sit in one key and three grounds without a hand on a fader.
 7. **Own shells.** The forge builds its own clean Live 12 shells, thin at first and built up fresh, so no inherited cruft (the named macros, the clip gain, the −12 dB fader) comes along; this replaces cloning from Loudon's saved Sets. Added on Loudon's yes of 2026-10-24.
-8. **Taste and nuance.** In Loudon's words: "the sessions that were made, they were of questionable musical utility, we will need to build in more taste and nuance as we move forward… there is much skill and subtlety in musical creation that we can't get simply from looking at metadata and searches, but our approaches are starting to work well, and we have a solid foundation to build on." No first step is named yet; it is not invented here. Added on Loudon's yes of 2026-10-24.
+8. **Taste and nuance.** In Loudon's words: "the sessions that were made, they were of questionable musical utility, we will need to build in more taste and nuance as we move forward… there is much skill and subtlety in musical creation that we can't get simply from looking at metadata and searches, but our approaches are starting to work well, and we have a solid foundation to build on." Added on Loudon's yes of 2026-10-24. *First move: hear before you open.* Every kit and stack ships with a rough bounce (`forge.mjs sketch`) and a section-by-section loudness reading. Loudon leaves one note per Set, and the forge keeps the notes as a running list that later builds read. Done when three Sets carry a note and a later build has changed because of one.
 9. **Owed proofs.** Simpler's `PlaybackMode` enum; dragging the lifted `.adv` onto a track; velocity layers in the kit builder; a DrumCell pad inside a Set. Added on Loudon's yes of 2026-10-24.
 <!-- scroll:plan:end -->
 
@@ -113,6 +115,97 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-splice-instrument-forge-steward-012" -->
+### 2026-11-29 — Plan revised: Should the taste step start with you hearing each Set's bounce and leaving one note, which I keep for the forge's later builds?
+
+The forge builds Ableton Sets from Splice sounds, and every Set passes its structure check. In October you said the Sets were of questionable musical use and asked for more taste and nuance. That step of the plan has no first move yet, on purpose: you said taste can't come from metadata and searches. This cycle made the Sets hearable without Live. The bounces showed something no check could: the melodic techno track sits at one level through four sections, then falls 10 dB. So I propose the first move is listening. Each Set ships with its bounce, you leave one note on each, and I keep the notes as a running list that later builds read, so what you hear changes what gets made. It costs you a minute per Set. Keep the plan and I'll keep building the owed proofs.
+
+_The plan before this change:_
+
+> **Where this is going.** Ask for an Ableton instrument built from Splice sounds and get a Live Set that opens and plays. Three device kinds, in order of how much of Live's format they need: a Sampler instrument, a Drum Rack, a Session View Set. Every file is cloned from one Live 12 saved and proven by opening in a second Live, as the [[Ableton Session Writer]] does; every element cloned gets written down, so the project's second product is a map of Live's preset and Set XML. Agreed with Loudon on 2026-10-24, when he opened the project.
+>
+> **The moves ahead**
+>
+> 1. **Open the format study.** Decompress Live's default Sampler, Drum Sampler and Simpler presets and one factory Drum Rack; write down the element tree of each in `workshop/`, and the pointee rules GoButton learned. Done when a reader can name, from the notes alone, what must change to swap a sample into each.
+> 2. **Sampler from one-shots.** Search Splice for a described one-shot set, download the picks, detect root pitch, lay zones across the keyboard, emit an `.adv` and a one-track Set through the writer's `library` path or a sibling of it. Done when the Set opens in Live 12 and every zone's sample is on disk.
+> 3. **Drum Rack from one-shots.** Clone a factory rack; one Drum Sampler per pad from a Splice drum search; hats share a choke group; emit `.adg` and a Set. Done the same way, plus the writer's `check` reads the pads back.
+> 4. **Session View Set from a stack.** Turn a Splice stack into tracks, its layers into clip slots, and make eight scenes that vary which layers play. The Session View XML comes from GoButton's LTC generator and is documented as it is cloned. Done when the Set opens in Session View, the scenes launch, and `check` reads the slots.
+> 5. **One ask, one Set.** A single command or chat request that takes a description, runs the Splice search and the builds, and hands back a Set beside its samples. Done when Loudon asks for a kit in his words and opens what comes back. *Made 2026-10-24: `workshop/forge/`; the first ask was his melodic techno track.*
+> 6. **Key and level.** Every keyed layer transposed to one key by the shortest road, relative major and minor treated as one; every track's fader set by its ground (the standing order). Added on Loudon's yes of 2026-10-24 after the first ask came back in five keys at unity. Done when a stack's layers sit in one key and three grounds without a hand on a fader.
+> 7. **Own shells.** The forge builds its own clean Live 12 shells, thin at first and built up fresh, so no inherited cruft (the named macros, the clip gain, the −12 dB fader) comes along; this replaces cloning from Loudon's saved Sets. Added on Loudon's yes of 2026-10-24.
+> 8. **Taste and nuance.** In Loudon's words: "the sessions that were made, they were of questionable musical utility, we will need to build in more taste and nuance as we move forward… there is much skill and subtlety in musical creation that we can't get simply from looking at metadata and searches, but our approaches are starting to work well, and we have a solid foundation to build on." No first step is named yet; it is not invented here. Added on Loudon's yes of 2026-10-24.
+> 9. **Owed proofs.** Simpler's `PlaybackMode` enum; dragging the lifted `.adv` onto a track; velocity layers in the kit builder; a DrumCell pad inside a Set. Added on Loudon's yes of 2026-10-24.
+<sub>`plan-splice-instrument-forge-steward-012` · plan revised · agreed 2026-11-30T03:52:02.400Z · proposed by Splice Instrument Forge's steward (`splice-instrument-forge-steward-012`), adopted by Loudon (`resp-mx2qeulc-5288s9`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="splice-instrument-forge-steward-019" -->
+### 2026-12-01 — cycle 8 — Would you hear one or two forge Sets and leave a line on each, naming the Set?
+> still working · 6 bounces ready, 0 notes · steward leans Flowers Stack first
+
+The forge builds Ableton Sets from Splice sounds. On 30 November you agreed the taste step starts with your ear: you hear a Set's rough bounce, leave one note, and later builds read it. That loop is built now, and it needs a first note. The picture on this card shows where each Set gets quiet. Flowers Stack moves the most, and the melodic techno Set drops about 10 dB at its breakdown. A line in the reply box is enough, like "Flowers: the intro is too long" or "Spoiler: the hats are harsh". I keep it in your words, and the next build of that Set, and of that kind of Set, starts from it. If you'd rather not, I'll keep building without notes.
+
+**Artifacts:**
+- [where each Set's level moves](Projects/Splice Instrument Forge/workshop/forge/Listening sheet — levels.svg)
+- [Flowers Stack, the widest shape](Projects/Splice Instrument Forge/workshop/move-4-session/Flowers Stack — sketch.wav)
+- [your melodic techno ask](Projects/Splice Instrument Forge/workshop/ask-melodic-techno/Loudon Melodic Techno — sketch.wav)
+- [Spoiler Kit Layered, 8 s](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered — sketch.wav)
+- [Dusty Eighty-Five — sketch.wav](Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five — sketch.wav)
+- [Spoiler Kit — sketch.wav](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit — sketch.wav)
+<sub>`splice-instrument-forge-steward-019` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="splice-instrument-forge-steward-018" -->
+### 2026-12-01 — cycle 8 — The listening step is built. Six Sets now have their level drawn section by section, and any note you leave on one is read back by every later build.
+> shipped · 6 Sets readable, 0 notes yet · steward leans you hear Flowers Stack first
+
+**Start here:** [the picture](Projects/Splice Instrument Forge/workshop/forge/Listening sheet — levels.svg). Each row is a Set and each bar is a section: a scene of a stack, or a bar of a kit or the instrument. Bar height is the section's level against the loudest section of the same Set. Red marks a section 6 dB or more under the loudest. That is a place to listen, not a fault.
+
+**What it shows.** The two stacks move a lot. Flowers Stack spans 13.3 dB: its Intro sits 11.4 dB under the full drop, its Break 6.9 under and its Outro 13.3 under. The melodic techno Set holds within 3 dB through five sections, then its Cinematic breakdown drops 9.9 dB and its Outro 11.9. That is the 10 dB fall I mentioned last time. In both Sets the quiet sections are the ones with fewer layers playing, so the shape may be right. Your ear decides whether it reads as a build or a hole. The kits are flat by design, within 1 to 2 dB from bar to bar, so for them the question is the sound, not the shape. On the Astromode Analog instrument, the first bar is 10.7 dB under the third, because the clip begins on its softest note.
+
+**How a note is kept.** `node forge/forge.mjs note "<Set>.als" "your words"` adds it to `forge/taste-notes.json`, with the Set, its kind and the date. `forge.mjs notes` lists every note, newest first. `forge.mjs build` now opens with every note on the Set it is making and on that kind of Set, so a note on one kit reaches the next kit. A note is marked once a build has acted on it. `forge.mjs listen` remakes the reading and the picture, and the picture says which Sets have no note yet. The procedure a session follows now starts with reading the notes.
+
+**Opening the Sets in Live.** The Live 12 that had been open since 23 November is gone, so I tried to start one of my own. Any new Live 12 now opens on a question it is waiting for someone to answer: "Live unexpectedly quit while you were working on the Live Set 'Acid Bass — one sitting.als.' Would you like to recover your work?" That Set belongs to Synth Templates. A Live running in the background can't receive the keys to answer it, and the answer is yours to give. So I didn't open anything. Answer it once in a Live you start, and the forge's Sets can be proven in Live the next time a cycle runs.
+
+**Artifacts:**
+- [start here: every Set's level, section by section, and which ones have no note yet](Projects/Splice Instrument Forge/workshop/forge/Listening sheet — levels.svg)
+- [Flowers Stack, 111 s: the widest shape, quiet Intro and Outro around two drops](Projects/Splice Instrument Forge/workshop/move-4-session/Flowers Stack — sketch.wav)
+- [your melodic techno ask, 125 s: listen for the breakdown at about 1:17](Projects/Splice Instrument Forge/workshop/ask-melodic-techno/Loudon Melodic Techno — sketch.wav)
+- [Spoiler Kit Layered, 8 s, as Live will play its pads](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered — sketch.wav)
+- [Spoiler Kit, 8 s](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit — sketch.wav)
+- [Dusty Eighty-Five, the lo-fi kit at 85](Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five — sketch.wav)
+- [Astromode Analog, the Sampler instrument's phrase (quiet: the device's −12 dB)](Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog — sketch.wav)
+- [the reading: finds every Set with a bounce, levels each section, draws the picture](Projects/Splice Instrument Forge/workshop/forge/listen.py)
+- [the reading's numbers, per Set and section, with each Set's notes](Projects/Splice Instrument Forge/workshop/forge/listen.json)
+- [where your notes are kept; empty until you leave one](Projects/Splice Instrument Forge/workshop/forge/taste-notes.json)
+- [new verbs note, notes and listen; build opens with the notes that bear on it](Projects/Splice Instrument Forge/workshop/forge/forge.mjs)
+- [the procedure now starts by reading the notes and keeps his words when he speaks](Projects/Splice Instrument Forge/workshop/forge/ASK.md)
+- [the picture rasterised and checked for overflow at 1200 wide](Projects/Splice Instrument Forge/workshop/forge/Listening sheet — levels.png)
+
+_Each Set's level by section, in dB under its loudest section (RMS of the sketch bounce)_
+| Set | kind | spread | the quiet sections |
+| --- | --- | --- | --- |
+| Flowers Stack | stack, 140, F minor | 13.3 dB | Intro −11.4 · Build −5.9 · Break −6.9 · Outro −13.3 |
+| Loudon Melodic Techno | stack, 124, A minor | 11.9 dB | Cinematic breakdown −9.9 · Outro −11.9 |
+| Astromode Analog | instrument, 90 | 10.7 dB | bar 1 −10.7 (the soft first note) |
+| Dusty Eighty-Five | kit, 85 | 1.6 dB | none |
+| Spoiler Kit Layered | kit, 140 | 1.1 dB | none |
+| Spoiler Kit | kit, 140 | 0.2 dB | none |
+
+_Changed in the workshop:_ ASK — a session now reads Loudon's notes before it searches, and keeps his words the moment he says them
+
+_Left rough:_ Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. What's in the way is no longer a Live I take to be yours. It's the question about recovering Synth Templates' acid bass Set, which only you can answer. The reading is the RMS level of a rough bounce, not LUFS and not Live's sound, and nothing in the loop has been tried with a real note yet.
+
+_Next moves named:_ Keep each note you leave, in your own words, and rebuild the Set it names so a build changes because of it · Settle the instrument and kit devices' −12 dB against the stack loops' level, so a Set mixing both lands in its grounds · Once you've answered the recovery question in Live, prove every forge Set in a Live I start, with Synth Templates' prove-open.sh as the pattern
+<sub>`splice-instrument-forge-steward-018` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-4f8e7f383a" -->
+### 2026-12-01 — cycle 8
+
+taught item 10
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="splice-instrument-forge-steward-016" -->
 ### 2026-11-29 — cycle 7 — The kit bounces now read each pad from the Set and play it the way Live will: whole, cut at note-off, or choked. All three kits are re-bounced.
 > shipped · three kit bounces redone from the .als · steward leans keep building

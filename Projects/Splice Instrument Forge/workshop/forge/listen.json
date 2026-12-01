@@ -1,0 +1,334 @@
+{
+ "made": "2026-12-01",
+ "sets": [
+  {
+   "name": "Loudon Melodic Techno",
+   "kind": "stack",
+   "tempo": 124,
+   "key": "A minor",
+   "set": "Projects/Splice Instrument Forge/workshop/ask-melodic-techno/Loudon Melodic Techno.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/ask-melodic-techno/stack.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/ask-melodic-techno/Loudon Melodic Techno — sketch.wav",
+   "seconds": 124.9,
+   "sections": [
+    {
+     "tail": false,
+     "name": "Intro",
+     "rms_db": -17.4,
+     "peak_db": -5.7,
+     "below_loudest": -2.9
+    },
+    {
+     "tail": false,
+     "name": "Acid in",
+     "rms_db": -15.3,
+     "peak_db": -2.1,
+     "below_loudest": -0.8
+    },
+    {
+     "tail": false,
+     "name": "Vocal",
+     "rms_db": -15.1,
+     "peak_db": -1.6,
+     "below_loudest": -0.6
+    },
+    {
+     "tail": false,
+     "name": "Full",
+     "rms_db": -14.5,
+     "peak_db": -1.0,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": false,
+     "name": "Cinematic breakdown",
+     "rms_db": -24.4,
+     "peak_db": -9.9,
+     "below_loudest": -9.9
+    },
+    {
+     "tail": false,
+     "name": "Acid feature",
+     "rms_db": -15.7,
+     "peak_db": -2.9,
+     "below_loudest": -1.2
+    },
+    {
+     "tail": false,
+     "name": "Drop",
+     "rms_db": -14.7,
+     "peak_db": -1.5,
+     "below_loudest": -0.2
+    },
+    {
+     "tail": false,
+     "name": "Outro",
+     "rms_db": -26.4,
+     "peak_db": -14.8,
+     "below_loudest": -11.9
+    }
+   ],
+   "spread_db": 11.9,
+   "notes": []
+  },
+  {
+   "name": "Astromode Analog",
+   "kind": "instrument",
+   "tempo": 90,
+   "key": null,
+   "set": "Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-2-sampler/recipe.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-2-sampler/Astromode Analog — sketch.wav",
+   "seconds": 9.7,
+   "sections": [
+    {
+     "tail": false,
+     "name": "bar 1",
+     "rms_db": -47.3,
+     "peak_db": -35.6,
+     "below_loudest": -10.7
+    },
+    {
+     "tail": false,
+     "name": "bar 2",
+     "rms_db": -40.3,
+     "peak_db": -28.5,
+     "below_loudest": -3.7
+    },
+    {
+     "tail": false,
+     "name": "bar 3",
+     "rms_db": -36.6,
+     "peak_db": -24.8,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": false,
+     "name": "bar 4",
+     "rms_db": -38.4,
+     "peak_db": -25.4,
+     "below_loudest": -1.8
+    }
+   ],
+   "spread_db": 10.7,
+   "notes": []
+  },
+  {
+   "name": "Spoiler Kit Layered",
+   "kind": "kit",
+   "tempo": 140,
+   "key": null,
+   "set": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/kit-layered.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Layered — sketch.wav",
+   "seconds": 8.3,
+   "sections": [
+    {
+     "tail": false,
+     "name": "bar 1",
+     "rms_db": -25.4,
+     "peak_db": -9.6,
+     "below_loudest": -1.0
+    },
+    {
+     "tail": false,
+     "name": "bar 2",
+     "rms_db": -25.5,
+     "peak_db": -9.7,
+     "below_loudest": -1.1
+    },
+    {
+     "tail": false,
+     "name": "bar 3",
+     "rms_db": -25.5,
+     "peak_db": -9.7,
+     "below_loudest": -1.1
+    },
+    {
+     "tail": false,
+     "name": "bar 4",
+     "rms_db": -24.4,
+     "peak_db": -9.7,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": true,
+     "name": "tail",
+     "rms_db": -35.6,
+     "peak_db": -24.5,
+     "below_loudest": -11.2
+    }
+   ],
+   "spread_db": 1.1,
+   "notes": []
+  },
+  {
+   "name": "Spoiler Kit",
+   "kind": "kit",
+   "tempo": 140,
+   "key": null,
+   "set": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/kit.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit — sketch.wav",
+   "seconds": 8.3,
+   "sections": [
+    {
+     "tail": false,
+     "name": "bar 1",
+     "rms_db": -25.5,
+     "peak_db": -10.1,
+     "below_loudest": -0.1
+    },
+    {
+     "tail": false,
+     "name": "bar 2",
+     "rms_db": -25.6,
+     "peak_db": -10.1,
+     "below_loudest": -0.2
+    },
+    {
+     "tail": false,
+     "name": "bar 3",
+     "rms_db": -25.6,
+     "peak_db": -10.1,
+     "below_loudest": -0.2
+    },
+    {
+     "tail": false,
+     "name": "bar 4",
+     "rms_db": -25.4,
+     "peak_db": -10.1,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": true,
+     "name": "tail",
+     "rms_db": -35.7,
+     "peak_db": -24.3,
+     "below_loudest": -10.3
+    }
+   ],
+   "spread_db": 0.2,
+   "notes": []
+  },
+  {
+   "name": "Flowers Stack",
+   "kind": "stack",
+   "tempo": 140,
+   "key": "F minor",
+   "set": "Projects/Splice Instrument Forge/workshop/move-4-session/Flowers Stack.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-4-session/stack.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-4-session/Flowers Stack — sketch.wav",
+   "seconds": 110.7,
+   "sections": [
+    {
+     "tail": false,
+     "name": "Intro",
+     "rms_db": -26.5,
+     "peak_db": -11.1,
+     "below_loudest": -11.4
+    },
+    {
+     "tail": false,
+     "name": "Build",
+     "rms_db": -21.0,
+     "peak_db": -6.0,
+     "below_loudest": -5.9
+    },
+    {
+     "tail": false,
+     "name": "Drop",
+     "rms_db": -16.1,
+     "peak_db": -3.3,
+     "below_loudest": -1.0
+    },
+    {
+     "tail": false,
+     "name": "Drop full",
+     "rms_db": -15.1,
+     "peak_db": -1.0,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": false,
+     "name": "Bass only",
+     "rms_db": -16.1,
+     "peak_db": -3.8,
+     "below_loudest": -1.0
+    },
+    {
+     "tail": false,
+     "name": "Break",
+     "rms_db": -22.0,
+     "peak_db": -7.1,
+     "below_loudest": -6.9
+    },
+    {
+     "tail": false,
+     "name": "Drop 2",
+     "rms_db": -16.0,
+     "peak_db": -3.7,
+     "below_loudest": -0.9
+    },
+    {
+     "tail": false,
+     "name": "Outro",
+     "rms_db": -28.4,
+     "peak_db": -16.5,
+     "below_loudest": -13.3
+    }
+   ],
+   "spread_db": 13.3,
+   "notes": []
+  },
+  {
+   "name": "Dusty Eighty-Five",
+   "kind": "kit",
+   "tempo": 85,
+   "key": null,
+   "set": "Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five.als",
+   "recipe": "Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/kit.json",
+   "bounce": "Projects/Splice Instrument Forge/workshop/move-7-shells/proof/lofi-kit/Dusty Eighty-Five — sketch.wav",
+   "seconds": 12.6,
+   "sections": [
+    {
+     "tail": false,
+     "name": "bar 1",
+     "rms_db": -27.9,
+     "peak_db": -13.1,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": false,
+     "name": "bar 2",
+     "rms_db": -29.5,
+     "peak_db": -13.8,
+     "below_loudest": -1.6
+    },
+    {
+     "tail": false,
+     "name": "bar 3",
+     "rms_db": -27.9,
+     "peak_db": -13.2,
+     "below_loudest": 0.0
+    },
+    {
+     "tail": false,
+     "name": "bar 4",
+     "rms_db": -29.5,
+     "peak_db": -13.8,
+     "below_loudest": -1.6
+    },
+    {
+     "tail": true,
+     "name": "tail",
+     "rms_db": -54.0,
+     "peak_db": -26.9,
+     "below_loudest": -26.1
+    }
+   ],
+   "spread_db": 1.6,
+   "notes": []
+  }
+ ]
+}

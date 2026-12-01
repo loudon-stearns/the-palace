@@ -7,6 +7,9 @@
 //   node forge.mjs missing <recipe.json>          list the recipe's samples not on disk, each with its Splice id to download again
 //   node forge.mjs sweep  <folder>                check every Set under a folder, one line each
 //   node forge.mjs sketch <recipe.json>           a rough bounce beside the Set (<Name> — sketch.wav), to hear it before Live opens it
+//   node forge.mjs listen <workshop>              every Set with a bounce, its level section by section, and its notes (listen.json + a picture)
+//   node forge.mjs note   <set.als> "<words>" [--from <who>] [--board <message id>]   keep what Loudon said about a Set (taste-notes.json)
+//   node forge.mjs notes  <workshop>              every note kept, newest first; `build` prints the ones that bear on its recipe
 //
 // recipe.json carries "kind": "kit" (a Drum Rack: forge-drum-rack.mjs's shape), "stack" (a Session Set: forge-session.mjs's
 // shape) or "instrument" (a Sampler: { name, release?, samples: "samples/" } -> detect-roots.py, build-sfz.py, the Session
@@ -27,6 +30,12 @@ const PY = ['python3', '/usr/local/bin/python3', '/opt/homebrew/bin/python3', '/
 const run = (cmd, args, cwd) => { const r = spawnSync(cmd, args, { cwd, stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status || 1); };
 
 const [verb, target, ...rest] = process.argv.slice(2);
+// the taste step's first move (agreed with Loudon 2026-11-30): he hears a Set's bounce and leaves one note; the notes are kept
+// here, beside the forge, and every build reads back the ones on its own Set and on its kind, so what he heard changes what is made
+const NOTES = path.join(HERE, 'taste-notes.json');
+const PALACE = HERE.slice(0, HERE.indexOf('/Projects/'));
+const readNotes = () => (fs.existsSync(NOTES) ? JSON.parse(fs.readFileSync(NOTES, 'utf8')) : []);
+const flag = (name) => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : undefined; };
 if (!verb || !target) { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 15).join('\n')); process.exit(2); }
 const file = path.resolve(target), dir = path.dirname(file);
 
@@ -45,6 +54,13 @@ if (verb === 'fetch') {
 
 if (verb === 'build') {
   const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const setRel = path.relative(PALACE, path.join(dir, r.name + '.als'));
+  const bear = readNotes().filter((n) => n.set === setRel || n.kind === r.kind).sort((a, b) => (b.date > a.date ? 1 : -1));
+  if (bear.length) {
+    console.log('What has been said about this Set and its kind (taste-notes.json) -- read before trusting the recipe:');
+    for (const n of bear.slice(0, 8)) console.log('  ' + n.date + ' · ' + (n.set === setRel ? 'this Set' : n.name) + ' · ' + n.from + ': "' + n.words + '"' + (n.acted ? '  [acted on: ' + n.acted + ']' : ''));
+    console.log('');
+  }
   // samples are gitignored, so a Set built in a worktree points at files that vanish with it (every Set of 2026-10-24 did)
   for (let d = dir; d !== path.dirname(d); d = path.dirname(d)) {
     const g = path.join(d, '.git');
@@ -103,6 +119,25 @@ if (verb === 'sketch') {
   run('python3', [tool, file, path.join(dir, r.name + ' — sketch.wav')], dir);
   process.exit(0);
 }
+
+if (verb === 'note') {
+  const words = rest.filter((x, i) => !x.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--'))).join(' ').trim();
+  if (!file.endsWith('.als') || !fs.existsSync(file) || !words) { console.error('note <set.als> "<what was said>" [--from Loudon] [--board <id>]'); process.exit(2); }
+  const xml = zlib.gunzipSync(fs.readFileSync(file)).toString('utf8');
+  const kind = xml.includes('<DrumGroupDevice ') ? 'kit' : /<AudioTrack Id=/.test(xml) && xml.includes('<SelectedDocumentViewInMainWindow Value="1" />') ? 'stack' : 'instrument';
+  const all = readNotes();
+  all.push({ date: new Date().toISOString().slice(0, 10), set: path.relative(PALACE, file), name: path.basename(file, '.als'), kind, from: flag('--from') || 'Loudon', words, ...(flag('--board') ? { board: flag('--board') } : {}) });
+  fs.writeFileSync(NOTES, JSON.stringify(all, null, 1) + '\n');
+  console.log('kept: ' + path.basename(file, '.als') + ' (' + kind + '), note ' + all.length + ' in ' + path.relative(PALACE, NOTES)); process.exit(0);
+}
+
+if (verb === 'notes') {
+  const all = readNotes().sort((a, b) => (b.date > a.date ? 1 : -1));
+  for (const n of all) console.log(n.date + '  ' + n.name + ' (' + n.kind + ')  ' + n.from + ': "' + n.words + '"' + (n.acted ? '  [acted on: ' + n.acted + ']' : ''));
+  console.log(all.length + ' notes; ' + new Set(all.map((n) => n.set)).size + ' Sets carry one'); process.exit(0);
+}
+
+if (verb === 'listen') { run('python3', [path.join(HERE, 'listen.py'), file], HERE); process.exit(0); }
 
 if (verb === 'sweep') {
   const sets = [];

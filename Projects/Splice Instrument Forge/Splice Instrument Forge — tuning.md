@@ -65,3 +65,8 @@ What Splice Instrument Forge's steward cycles taught the page, and the changes t
 
 9. nothing new *(offered by the steward, cycle 7)*
 - run · 2026-11-29 · cycle 7 · taught item 9
+
+## From cycle 8 — 2026-12-01
+
+10. Before starting a Live of my own, read the CrashDetection.cfg and the end of Live's log: a recovery question left by another project's Set stops every new instance, and only Loudon can answer it. *(offered by the steward, cycle 8)*
+- run · 2026-12-01 · cycle 8 · taught item 10
