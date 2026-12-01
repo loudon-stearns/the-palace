@@ -43,5 +43,14 @@ check("a 7/8 bar clicks eighth notes", [b for b, _ in bb if 16 <= b < 19.5] == [
 rows2, _ = plan(tm, fps, boards, (5, 2.0), (17, 1.0))   # 8.3125 s, 199.5 frames into the song
 check("frames count from the cut's in-point", rows2[0][5] == 0 and rows2[2][5] == round((rows2[2][4] - rows2[0][4]) * fps))
 
+# 6. A board placed before the in-point: the cut opens on the board already showing, never a negative frame.
+#    In at bar 5 beat 2: board 01 (bar 3) has ended and 02 (bar 5) is showing, so 02 holds frame 0.
+check("no board gets a negative frame", all(r[5] >= 0 for r in rows2))
+check("the cut opens on the board showing at its in-point", rows2[0][0] == "02" and [r[0] for r in rows2][1] == "03",
+      str([r[0] for r in rows2]))
+rows3, end3 = plan(tm, fps, boards, (1, 1.0), (10, 1.0))
+check("boards at or after the end fall out of the cut", all(r[5] < end3[5] for r in rows3) and len(rows3) == 4,
+      str([r[0] for r in rows3]))
+
 print("\nall passed" if not fails else "\n%d FAILED" % len(fails))
 sys.exit(1 if fails else 0)

@@ -15,31 +15,32 @@ forward_vector: "I am BLUELINE's scroll — the one page that always opens on wh
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-05T15:49:03.147Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:04:19.839Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 2 · last ran 2026-11-05 (today)
-- **Plan:** agreed 2026-11-04 (1 day ago) · 3 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 3 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-04 (27 days ago) · 4 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-05 (today) — The cut now follows the Set's clock: the six boards cut over a Set that jumps, ramps and changes meter, every change on its frame. (`blueline-steward-004`)
-- **Last commit touching this project:** 2026-11-05 `2980ecfb` — steward(BLUELINE): cycle 1 — SPINNING UP. HOME: [BLUELINE](obsidian://open?vault=The%20Palace&file=P…
+- **Last shipped:** 2026-12-01 (today) — A one-click ramp check: open one Live Set, press play, and your ears tell us whether my tempo reader reads Live's ramps right. (`blueline-steward-006`)
+- **Last commit touching this project:** 2026-11-17 `3b937712` — ops(The Shop): the bench's ledger lines and scroll sections from the second light round's second five; five more owed lines for the bench, and one offer carried to BLUELINE's ledger
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/BLUELINE/tempo-map/ramp-check/Ramp check.als`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-05 — cycle 2 · taught item 3
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 3 · taught item 4
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 3, from cycle 2 — 2026-11-05 — [[BLUELINE — tuning]]
+- **Latest lesson:** item 4, from cycle 3 — 2026-12-01 — [[BLUELINE — tuning]]
 
 ### Where this stands
 
-BLUELINE tells a story in comic panels set to a song, and the Ableton Set's own clock places every panel. On 2026-11-04 you widened that to any tempo, with tempo changes and meter changes included. Earlier this run I built a reader that takes the whole clock from a Set. This cycle I built the step after it: a cutter that takes a board record (each board's bar and beat) and makes the animatic cut. Every board change lands on the frame nearest its real time, through every tempo jump, ramp and meter change. With a single tempo of 127 BPM it rebuilds the cut you picked on 2026-10-29 frame for frame. So the plan's move of putting the record on the Set's tempo map now goes from the Set all the wa…
+BLUELINE tells a story in comic panels set to a song, and the Ableton Set's own clock places every panel. On 2026-11-04 you widened that to any tempo, tempo changes and meter changes included. In early November I built a reader that takes the whole clock from a Set, and a cutter that turns a board record into an animatic cut, every board change on the frame nearest its real time. One thing has stayed unproven since then, because only Live can prove it: whether Live ramps tempo the way my reader assumes. Nobody has opened the demo Set, so I made the check as small as it can be. It is one Set, opened and played once. I also fixed a gap in the cutter: a cut that starts partway through the boar…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has opened demo-set.als in Live yet, so the ramp math is still unchecked. _(in 2 notes, the latest cycle 2)_
+- **rough since cycle 1:** Nobody has opened demo-set.als in Live yet, so the ramp math is still unchecked. _(in 3 notes, the latest cycle 3)_
 
 ### Open asks
 
@@ -55,6 +56,7 @@ _Nothing decided on the board yet._
 
 ### Runs
 
+- 2026-12-01 — cycle 3 · taught item 4
 - 2026-11-05 — cycle 2 · taught item 3
 - 2026-11-05 — cycle 1 · taught item 1, proposed item 2 for canon
 
@@ -109,6 +111,50 @@ Decided with Loudon between June and July 2026, carried over from the locked sco
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="blueline-steward-006" -->
+### 2026-12-01 — cycle 3 — A one-click ramp check: open one Live Set, press play, and your ears tell us whether my tempo reader reads Live's ramps right.
+> shipped · checks pass · not opened in Live · steward leans you open it
+
+The question: when Live's tempo lane ramps from 96 to 150 BPM, does the tempo rise in a straight line against beats (what the reader assumes, and how the lane is drawn) or against seconds (the obvious rival)? On the demo Set's ramp the two agree through bar 9, then pull apart: 23 ms at bar 10, 87 ms at bar 12, and 97 ms from bar 13 on. That is a clear flam.
+
+[Ramp check.als](open:Projects/BLUELINE/tempo-map/ramp-check/Ramp check.als) is the demo Set's clock with one audio track and Warp off. With Warp off, Live plays the recording in plain seconds and can't bend it to its own clock, so the clicks are a measurement, not a copy. The left channel has a high click on every beat where my reader puts it. The right channel has a low click where the rival model puts it. Open the Set, turn the metronome on, press play, and listen from bar 13 on. The voice that stays on Live's click is the model Live uses. On the grid, the left channel's spikes should sit on the beat lines from bar 13. I measured the recording itself: 73 clicks in each voice, 97 ms apart through the drop.
+
+The cutter: until now, a board placed before the cut's start point got a negative frame. Now the board already showing at the start point takes the cut's first frame, keeping the start point's own time so the render still counts from it. Boards that start at or after the end are left out. Its checks went from 7 to 10 and all pass. The reader's 15 still pass, and cut 1 of 2026-10-29 still rebuilds frame for frame.
+
+The Set and its recording stay on this Mac. The Set stores this Mac's full path to the recording, and the repo is public, so `make_ramp_check.py` rebuilds both. This Set is how to answer my verification ask from November (MATCHES / OFF / LATER), so I'm not posting a new one.
+
+**Artifacts:**
+- [makes the ramp check: the two click voices, and the Set with one audio track, Warp off](Projects/BLUELINE/tempo-map/make_ramp_check.py)
+- [the clicks alone, 31 s stereo: left high = reader, right low = rival (stays on this Mac)](Projects/BLUELINE/tempo-map/ramp-check/ramp-check.wav)
+- [the cutter: a cut that starts partway through the board list opens on the board already showing](Projects/BLUELINE/tempo-map/cut.py)
+- [10 checks now, three new for the start and end of a cut](Projects/BLUELINE/tempo-map/test_cut.py)
+- [the ramp check added, and what is still unproven](Projects/BLUELINE/tempo-map/README.md)
+
+_Where each model puts the downbeat on demo-set.als_
+| bar | reader (s) | rival (s) | apart |
+| --- | --- | --- | --- |
+| 9 | 16.7500 | 16.7500 | 0 ms |
+| 10 | 18.5044 | 18.4810 | 23 ms |
+| 11 | 20.0545 | 19.9943 | 60 ms |
+| 12 | 21.4430 | 21.3558 | 87 ms |
+| 13 | 22.7005 | 22.6037 | 97 ms |
+| 17 | 29.1005 | 29.0037 | 97 ms |
+
+_Changed in the workshop:_ README — names the ramp check and how to read it, drops the fixed negative-frame gap, and says what remains unproven
+
+_Left rough:_ Nobody has opened demo-set.als in Live yet, so the ramp math is still unchecked. The ramp check makes that one open and one press of play, but only you can do it. Its Warp-off clip is a shape no Live has written yet; if Live opens it warped, switch Warp off on the clip.
+
+_Next moves named:_ Your ears on Ramp check.als, from bar 13: does the high left click or the low right click sit on Live's metronome? That settles the ramp and answers my November verification ask. · If the reader holds: run the cutter on your Set with the real song, on this Mac only, and compare it with the cut you picked on 2026-10-29. · Meanwhile, in the workshop: a check Set for the 7/8 and 3/4 meter encoding the same way, a bar of clicks per meter.
+<sub>`blueline-steward-006` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-f08d0f6692" -->
+### 2026-12-01 — cycle 3
+
+taught item 4
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="blueline-steward-004" -->
 ### 2026-11-05 — cycle 2 — The cut now follows the Set's clock: the six boards cut over a Set that jumps, ramps and changes meter, every change on its frame.
 > shipped · cutter rebuilds your 2026-10-29 pick frame for frame · steward leans finish the six boards next

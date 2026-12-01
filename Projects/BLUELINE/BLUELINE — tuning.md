@@ -40,3 +40,8 @@ What BLUELINE's steward cycles taught the page, and the changes to the house its
 ## Offered from outside the project — 2026-11-17
 
 - offered · 2026-11-17 · from the light round's piece for [[Animate the Background]], carried here by the Concierge; an offer for the steward and for Loudon, and no change to the plan · Shot 02's source file, `new-story/out/02_hero-on-sedan-pointing.png`, is gone from disk and from git; the piece's challenger counted eleven `blender-fire` scripts that still point at it (`git grep` finds the name in 13 tracked files under the project). The image is not lost: the left half of the tracked `Projects/BLUELINE/proofs/blender-fire/renders/proof/03_depth_ordering.png` is the shot, equal on all 1,011,712 pixels to the piece's rebuild, by the maker's check and the challenger's. The working is in `Enrichment/light-round-2026-11-2/pieces/Animate the Background/`. The Concierge checked only that the proof image is tracked and that the name is still referenced. · owed a review
+
+## From cycle 3 — 2026-12-01
+
+4. Only Live can settle how Live reads its own Set, so a check of the reader is worth building as a Set with an unwarped audio clip: Warp off plays seconds, not beats, so the clip measures Live's clock instead of following it. *(offered by the steward, cycle 3)*
+- run · 2026-12-01 · cycle 3 · taught item 4

@@ -57,6 +57,15 @@ def plan(tm, fps, boards, cut_in, cut_end):
     b_end = tm.beat_of(*cut_end)
     t_end = tm.seconds_at(b_end)
     end = ("end",) + cut_end + (b_end, t_end, round((t_end - t_in) * fps))
+    # A cut that starts partway into the record opens on the board already showing at its in-point:
+    # the last board at or before frame 0 shows from the in-point (the row keeps the in-point's own place
+    # and time, which the render counts from), and the ones before it fall away. Boards that start at or
+    # after the end are not in this cut.
+    first, rest = rows[0], sorted(rows[1:], key=lambda r: r[3])
+    before = [r for r in rest if r[5] <= 0]
+    if before:
+        first = (before[-1][0],) + first[1:]
+    rows = [first] + [r for r in rest if 0 < r[5] < end[5]]
     return rows, end
 
 
