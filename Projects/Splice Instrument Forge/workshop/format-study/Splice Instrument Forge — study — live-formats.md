@@ -169,4 +169,4 @@ For a Splice download: `RelativePathType` 1, `RelativePath` from the Set's folde
 ## Open
 
 1. Slice mode's `PlaybackMode` value (presumably 2): no Ableton file uses it; save one from Live to confirm.
-2. Prove a `DrumCell` pad in a Set.
+2. Prove a `DrumCell` pad in a Set. *Written 2026-12-01 (`move-3-drum-rack/`, Spoiler Kit Drum Sampler): `check` clean; not yet opened in Live. The default Hold of 0.3 s is set to each sample's length so long hits are not faded.*

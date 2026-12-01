@@ -70,3 +70,8 @@ What Splice Instrument Forge's steward cycles taught the page, and the changes t
 
 10. Before starting a Live of my own, read the CrashDetection.cfg and the end of Live's log: a recovery question left by another project's Set stops every new instance, and only Loudon can answer it. *(offered by the steward, cycle 8)*
 - run · 2026-12-01 · cycle 8 · taught item 10
+
+## From cycle 9 — 2026-12-01
+
+11. Drum Sampler's default envelope (Hold 0.3 s, Decay 1 s) fades any hit longer than about a second, so a pad's Hold has to follow its sample's length. *(offered by the steward, cycle 9)*
+- run · 2026-12-01 · cycle 9 · taught item 11

@@ -15,32 +15,33 @@ forward_vector: "I am Splice Instrument Forge's scroll — the one page that alw
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T15:18:37.648Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:22:39.019Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-30 (1 day ago) · 2 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 9 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 3 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — Would you hear one or two forge Sets and leave a line on each, naming the Set? (`splice-instrument-forge-steward-019`)
-- **Last commit touching this project:** 2026-11-29 `1f16b8d2` — steward(Splice Instrument Forge): cycle 7 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
+- **Last shipped:** 2026-12-01 (today) — Kits can now use Live 12's Drum Sampler on their pads; Spoiler Kit Drum Sampler is the first, clean on check, half the size. (`splice-instrument-forge-steward-021`)
+- **Last commit touching this project:** 2026-12-01 `1cba0399` — steward(Splice Instrument Forge): cycle 8 — SPINNING UP. HOME: [Splice Instrument Forge](?deck=STATE&entry=Projects…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 8 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 8 · taught item 10
+- **Runs:** 9 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 9 · taught item 11
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 2; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 8 — 2026-12-01 — [[Splice Instrument Forge — tuning]]
+- **Latest lesson:** item 11, from cycle 9 — 2026-12-01 — [[Splice Instrument Forge — tuning]]
 
 ### Where this stands
 
-Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes and a matching Arrangement. Seven Sets exist and all pass the structure check. In October you called them of questionable musical use and asked for more taste and nuance. On 30 November you agreed to how that starts: you hear each Set's rough bounce and leave one note, and the forge keeps the notes so later builds change because of them. This cycle built that loop. A new reading draws every bounce's level section by section, so you can see where to listen. One command keeps your note, and every build prints the notes on its ow…
+Splice Instrument Forge turns a sentence into an Ableton Live Set built from Splice sounds: a Drum Rack kit, a Sampler instrument, or a Session View track with scenes. Eight Sets exist and all pass the structure check. The plan's current work is taste: you hear each Set's rough bounce and leave one note, and later builds read the notes. That ask is still open. Meanwhile this cycle paid one of the owed proofs on the plan's last step, a kit whose pads are Live 12's own Drum Sampler instead of Simpler. Opening any of these in Live is still waiting on you. Another project's 'recover your work?' question for Acid Bass — one sitting.als stops every Live I start, and only you can answer it.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** The reading is the RMS level of a rough bounce, not LUFS and not Live's sound, and nothing in the loop has been tried with a real note yet. _(in 8 notes, the latest cycle 8)_
-- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, and now Spoiler Kit Layered. _(in 8 notes, the latest cycle 8)_
+- **rough since cycle 1:** Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, Spoiler Kit Layered, and now Spoiler Kit Drum Sampler. _(in 9 notes, the latest cycle 9)_
+- **rough since cycle 2:** What's in the way is still the recovery question Live left for Acid Bass — one sitting.als at 10:12 today, which only you can answer. _(in 2 notes, the latest cycle 9)_
 - **rough since cycle 4:** What's in the way is no longer a Live I take to be yours. _(in 4 notes, the latest cycle 8)_
 
 ### Open asks
@@ -58,6 +59,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 9 · taught item 11
 - 2026-12-01 — cycle 8 · taught item 10
 - 2026-11-29 — cycle 7 · taught item 9
 - 2026-11-29 — cycle 6 · taught item 8
@@ -65,7 +67,7 @@ _None._
 - 2026-11-13 — cycle 4 · taught item 6
 - 2026-11-13 — cycle 3 · taught item 5
 - 2026-10-26 — cycle 2 · taught item 3
-- 2026-10-26 — cycle 1 · taught item 1, proposed item 2 for canon
+- _…and 1 more in the trail below._
 
 ### Owed
 
@@ -115,6 +117,34 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="splice-instrument-forge-steward-021" -->
+### 2026-12-01 — cycle 9 — Kits can now use Live 12's Drum Sampler on their pads; Spoiler Kit Drum Sampler is the first, clean on check, half the size.
+> shipped · structure clean, not yet opened in Live · steward leans keep Simpler as default until you've heard both
+
+A kit recipe can now say "pad_device": "drum-sampler" (or one pad "device": "drum-sampler"), and its single-sample pads become Drum Sampler (DrumCell, from Live's own Instruments/Drum Sampler.adv) instead of Simpler. The sample sits in UserSample as one SampleRef, the shape Live's factory Ahlimba Kit uses. One trap caught before it shipped: Drum Sampler's default envelope holds 0.3 s and then decays over 1 s, which would fade the 1.8 s 808 before its end. So the builder sets Hold to each sample's own length, and every hit rings whole as a One-Shot Simpler pad does. Spoiler Kit Drum Sampler is Spoiler Kit with every pad switched: check is clean, 893 pointees all unique, and the Set is 262 KB of XML against 526 KB. Rebuilding the original Spoiler Kit gives the same file except for its relative sample paths, and the other kit Sets also still pass check. Check now labels Drum Sampler pads and flags one that holds no sample. I made no bounce: the sketch plays samples whole, so it would sound the same as Spoiler Kit's. Only Live can tell them apart.
+
+**Artifacts:**
+- [Spoiler Kit with all eight pads as Drum Sampler; check clean, not yet opened in Live](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Drum Sampler.als)
+- [the same rack as a preset](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/Spoiler Kit Drum Sampler.adg)
+- [the recipe: Spoiler Kit plus pad_device drum-sampler](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/kit-drum-sampler.json)
+- [the kit builder, now with a Drum Sampler pad path](Projects/Splice Instrument Forge/workshop/move-3-drum-rack/forge-drum-rack.mjs)
+
+_Changed in the workshop:_ README — documents the Drum Sampler pad option, the Hold fix and what is still unverified
+_Changed in the workshop:_ Splice Instrument Forge — study — live-formats — marks the open DrumCell proof as written, with Live still owed
+
+_Left rough:_ Not yet opened in Live: Spoiler Kit, the melodic techno Set, the first Flowers Stack, Spoiler Kit Layered, and now Spoiler Kit Drum Sampler. What's in the way is still the recovery question Live left for Acid Bass — one sitting.als at 10:12 today, which only you can answer. That envelope mode 0 means Trigger is read from the factory kit and not tested.
+
+_Next moves named:_ Once the recovery question is cleared, open all five unproven Sets in a Live I start, Drum Sampler kit first · If the Drum Sampler kit loads and you like it, propose making it the default pad for one-shot kits · Fold your first notes into a build the moment they arrive
+<sub>`splice-instrument-forge-steward-021` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-138f0739c9" -->
+### 2026-12-01 — cycle 9
+
+taught item 11
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-splice-instrument-forge-steward-012" -->
 ### 2026-11-29 — Plan revised: Should the taste step start with you hearing each Set's bounce and leaving one note, which I keep for the forge's later builds?
 

@@ -3,6 +3,7 @@
 //   node forge-drum-rack.mjs build kit.json [--out-dir .] [--force]
 //   node forge-drum-rack.mjs check "<Set>.als"
 //
+// kit.json: { name, tempo, pad_device?: "simpler" | "drum-sampler", pads: [{ ..., device? }] } -- otherwise as before:
 // kit.json: { name, tempo, pads: [{ note, name, file | layers: [{ file, vel: [min, max] }], choke?, db? }], pattern?: { bars, steps: { "<pad name>": "X.x.o..." } } }
 //   steps: X accent 127, x hit 100, o ghost 50. A pad with layers becomes a Sampler zone per layer, split by velocity.
 // Every XML element is cloned from a file Live saved (Splice Instrument Forge, format study 2026-10-24):
@@ -102,8 +103,29 @@ function samplePart(file, i, vel, setDir) {
   p = replaceEl(p, ref, '<SampleRef>\n<FileRef>\n<RelativePathType Value="1" />\n<RelativePath Value="' + esc(rel) + '" />\n<Path Value="' + esc(file) + '" />\n<Type Value="2" />\n<LivePackName Value="" />\n<LivePackId Value="" />\n<OriginalFileSize Value="' + w.size + '" />\n<OriginalCrc Value="0" />\n<SourceHint Value="" />\n</FileRef>\n<LastModDate Value="' + w.mtime + '" />\n<SourceContext />\n<SampleUsageHint Value="0" />\n<DefaultDuration Value="' + w.frames + '" />\n<DefaultSampleRate Value="' + w.rate + '" />\n<SamplesToAutoWarp Value="0" />\n</SampleRef>');
   return p;
 }
-function padDevice(pad, setDir) {
+// A pad may instead be Live 12's Drum Sampler (DrumCell, from Instruments/Drum Sampler.adv): kit "pad_device": "drum-sampler",
+// or a pad's own "device". It holds one sample in UserSample > Value, shaped as Ahlimba Kit.adg's pads are (2026-12-01).
+// Its default envelope is Hold 0.3 s then Decay 1 s, so a long 808 would fade before its end; Hold is set to the sample's own
+// length (capped at Live's 60 s), so every hit rings whole, as the One-Shot Simpler pads do. A layered pad stays Sampler.
+function sampleRef(file, setDir, autoWarp) {
+  const w = wavFacts(file), rel = path.relative(setDir, file).split(path.sep).join('/');
+  return '<SampleRef>\n<FileRef>\n<RelativePathType Value="1" />\n<RelativePath Value="' + esc(rel) + '" />\n<Path Value="' + esc(file) + '" />\n<Type Value="2" />\n<LivePackName Value="" />\n<LivePackId Value="" />\n<OriginalFileSize Value="' + w.size + '" />\n<OriginalCrc Value="0" />\n<SourceHint Value="" />\n</FileRef>\n<LastModDate Value="' + w.mtime + '" />\n<SourceContext />\n<SampleUsageHint Value="0" />\n<DefaultDuration Value="' + w.frames + '" />\n<DefaultSampleRate Value="' + w.rate + '" />\n<SamplesToAutoWarp Value="' + autoWarp + '" />\n</SampleRef>';
+}
+const setManual = (xml, tag, v) => { const el = element(xml, tag); if (!el) throw new Error('no <' + tag + '>'); return replaceEl(xml, el, el.text.replace(/<Manual Value="[^"]*" \/>/, '<Manual Value="' + v + '" />')); };
+function drumCell(pad, setDir) {
+  let d = element(readGz(path.join(LIVE, 'Instruments/Drum Sampler.adv')), 'DrumCell').text;
+  d = d.replace(/<LastPresetRef>[\s\S]*?<\/LastPresetRef>/, '<LastPresetRef>\n<Value />\n</LastPresetRef>');
+  d = d.replace(/<UserName Value="[^"]*" \/>/, '<UserName Value="' + esc(pad.name) + '" />');
+  const us = element(d, 'UserSample');
+  d = replaceEl(d, us, '<UserSample>\n<Value>\n' + sampleRef(pad.abs, setDir, 1).replace('<SampleRef>', '<SampleRef Id="0">') + '\n</Value>\n</UserSample>');
+  const w = wavFacts(pad.abs);
+  d = setManual(d, 'Voice_Envelope_Hold', fmt(Math.min(60, Math.max(0.3, w.frames / w.rate))));
+  return { xml: d };
+}
+const padKind = (pad, kit) => pad.layers?.length > 1 ? 'sampler' : (pad.device || kit.pad_device || 'simpler');
+function padDevice(pad, setDir, kit = {}) {
   const layered = pad.layers?.length > 1;
+  if (padKind(pad, kit) === 'drum-sampler') return drumCell(pad, setDir);
   let d = element(readGz(path.join(LIVE, layered ? 'Instruments/Sampler.adv' : 'Instruments/Simpler.adv')), layered ? 'MultiSampler' : 'OriginalSimpler').text;
   d = d.replace(/<LastPresetRef>[\s\S]*?<\/LastPresetRef>/, '<LastPresetRef>\n<Value />\n</LastPresetRef>');
   d = d.replace(/<UserName Value="[^"]*" \/>/, '<UserName Value="' + esc(pad.name) + '" />');
@@ -128,7 +150,7 @@ function buildAdg(kit, pads, setDir) {
     const zs = element(b, 'ZoneSettings');
     b = replaceEl(b, zs, '<ZoneSettings>\n<ReceivingNote Value="' + recv(pad.note) + '" />\n<SendingNote Value="60" />\n<ChokeGroup Value="' + (pad.choke || 0) + '" />\n</ZoneSettings>');
     const simp = element(b, 'OriginalSimpler');
-    b = replaceEl(b, simp, withId(padDevice(pad, setDir).xml, 0));
+    b = replaceEl(b, simp, withId(padDevice(pad, setDir, kit).xml, 0));
     b = b.replace(/<BrowserContentPath Value="[^"]*" \/>/, '<BrowserContentPath Value="" />');
     b = setMixerVolume(b, 'AudioBranchMixerDevice', drumDb(pad));
     return b;
@@ -164,7 +186,7 @@ function buildAls(kit, pads, setDir) {
     let b = branchShell.replace(/^<DrumBranch Id="\d+"/, '<DrumBranch Id="' + i + '"');
     b = b.replace(/<EffectiveName Value="[^"]*" \/>/, '<EffectiveName Value="' + esc(pad.name) + '" />').replace(/<UserName Value="[^"]*" \/>/, '<UserName Value="' + esc(pad.name) + '" />');
     b = b.replace(/<IsSelected Value="true" \/>/, '<IsSelected Value="' + (i === 0 ? 'true' : 'false') + '" />');
-    b = b.replace('<!--DEVICE-->', withId(padDevice(pad, setDir).xml, 0));
+    b = b.replace('<!--DEVICE-->', withId(padDevice(pad, setDir, kit).xml, 0));
     b = setMixerVolume(b, 'MixerDevice', drumDb(pad));
     const bi = element(b, 'BranchInfo');
     b = replaceEl(b, bi, '<BranchInfo>\n<ReceivingNote Value="' + recv(pad.note) + '" />\n<SendingNote Value="60" />\n<ChokeGroup Value="' + (pad.choke || 0) + '" />\n</BranchInfo>');
@@ -244,11 +266,12 @@ function check(file) {
       const br = element(branches, 'DrumBranch', b.index).text;
       const pname = br.match(/<EffectiveName Value="([^"]*)" \/>/)[1], note = br.match(/<ReceivingNote Value="(\d+)" \/>/)[1], choke = br.match(/<ChokeGroup Value="(\d+)" \/>/)[1];
       const paths = [...br.matchAll(/<Path Value="([^"]*)" \/>/g)].map((p) => p[1]).filter(Boolean);
+      if (br.includes('<DrumCell') && /<UserSample>\s*<Value \/>/.test(br)) problems.push(pname + ': Drum Sampler pad holds no sample');
       const missing = paths.filter((p) => !fs.existsSync(p)); for (const p of missing) problems.push(pname + ': sample missing ' + p);
       const bamp = Number((element(element(br, 'MixerDevice').text, 'Volume').text.match(/<Manual Value="([^"]*)" \/>/) || [, '1'])[1]);
       const vels = [...br.matchAll(/<VelocityRange>\s*<Min Value="(\d+)" \/>\s*<Max Value="(\d+)" \/>/g)].map((v) => v[1] + '-' + v[2]);
       if (vels.length > 1) { const sorted = vels.map((v) => v.split('-').map(Number)).sort((a, b) => a[0] - b[0]); for (let k = 1; k < sorted.length; k++) if (sorted[k][0] !== sorted[k - 1][1] + 1) problems.push(pname + ': velocity layers ' + vels.join(', ') + ' leave a gap or overlap'); }
-      pads.push(pname + '@' + (128 - Number(note)) + ' ' + (20 * Math.log10(bamp)).toFixed(0) + 'dB' + (choke !== '0' ? ' choke' + choke : '') + (vels.length > 1 ? ' [' + (br.includes('<MultiSampler') ? 'Sampler ' : '') + 'vel ' + vels.join(' / ') + ']' : '') + (missing.length ? ' MISSING' : ''));
+      pads.push(pname + '@' + (128 - Number(note)) + ' ' + (20 * Math.log10(bamp)).toFixed(0) + 'dB' + (choke !== '0' ? ' choke' + choke : '') + (vels.length > 1 ? ' [' + (br.includes('<MultiSampler') ? 'Sampler ' : '') + 'vel ' + vels.join(' / ') + ']' : '') + (br.includes('<DrumCell') ? ' [Drum Sampler]' : '') + (missing.length ? ' MISSING' : ''));
     }
     console.log('  Drum Rack "' + name + '": ' + pads.length + ' pads: ' + pads.join(', '));
     const trk = element(xml, 'MidiTrack'); const tamp = Number((element(element(trk.text, 'Mixer').text, 'Volume').text.match(/<Manual Value="([^"]*)" \/>/) || [, '1'])[1]);
