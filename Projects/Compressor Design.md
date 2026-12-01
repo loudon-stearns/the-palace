@@ -86,7 +86,7 @@ Below the threshold T the output is the input. Above it, every R dB in gives one
 
 Here nothing remembers. The level is the size of each sample, so the curve bends the waveform itself and the compressor is a distortion, a clipper when the ratio is high. That is a complete instrument, and it is the reason every later section exists.
 
-*Back a section:* a ratio of 1:1 is a wire. *The claim:* with no memory a compressor is a waveshaper, and what you hear is harmonics, not dynamics.
+*Back a section:* a ratio of 1:1 is a wire. *The claim:* with no memory a compressor still turns the loud down, and pays for it in harmonics, because the gain moves inside every cycle.
 
 ## The knee
 
