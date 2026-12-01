@@ -15,31 +15,32 @@ forward_vector: "I am Mycelial Reverb's scroll — the one page that always open
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T14:26:43.685Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T14:31:58.361Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-30 (1 day ago) · 2 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 6 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-30 (1 day ago) · 3 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — Your first listen is now one click: a Live Set where a knock loop grows the reverb from one fixed spore, in six named sections. (`mycelial-reverb-steward-012`)
-- **Last commit touching this project:** 2026-12-01 `78a85564` — steward(Mycelial Reverb): cycle 4 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
+- **Last shipped:** 2026-12-01 (today) — I found why the newborn dish is 15 dB too loud, and tried a fix: a wet gain that follows the colony's size. Two rides to compare. (`mycelial-reverb-steward-014`)
+- **Last commit touching this project:** 2026-12-01 `9d49eb40` — steward(Mycelial Reverb): cycle 5 — SPINNING UP. HOME: [Mycelial Reverb](?deck=STATE&entry=Projects/Mycelia…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 2 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Mycelial Reverb/workshop/2026-12-01-level/level`, `Projects/Mycelial Reverb/workshop/2026-12-01-level/leveled`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 5 · taught item 9, proposed item 10 for canon
+- **Runs:** 6 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 6 · taught item 11, proposed item 12 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 5 — items 2, 4, 6, 8, 10; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 10, from cycle 5 — 2026-12-01 — [[Mycelial Reverb — tuning]]
+- **Proposed for canon:** 5 — items 2, 4, 6, 8, 12; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 12, from cycle 6 — 2026-12-01 — [[Mycelial Reverb — tuning]]
 
 ### Where this stands
 
-Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse. Every thread is a pair of delay lines, so the network that grows is the room you hear. It has been a working VST3 and AU on this Mac since 10 November, matched sample for sample to the browser piece. Nobody has heard it yet. You agreed the first step of the plan on 30 November: you hear it in Live, and the steward makes that one click with a Set. This cycle made that Set. Open it, press play, and in under two minutes you hear a newborn dish of three threads, the dish growing as a beat feeds it, the grown room held still with its decay time ridden, and the room on its own. The Set also pins the…
+Mycelial Reverb is a reverb you grow. One spore in a dish sends out threads that branch and fuse, and every thread is a pair of delay lines, so the network that grows is the room you hear. It has been a working plugin on this Mac since 10 November, and last cycle made a Live Set so your first listen is one click. Nobody has heard it yet. That Set showed a problem: the newborn dish runs about 15 dB louder than the grown room, and the guard I added barely touches it. Judging that guard is the plan's step after your first listen. This cycle found the reason and tried a different fix, so you have both versions in hand when you listen.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 6 notes, the latest cycle 5)_
+- **rough since 2026-11-10:** Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. _(in 7 notes, the latest cycle 6)_
 
 ### Open asks
 
@@ -55,6 +56,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 6 · taught item 11, proposed item 12 for canon
 - 2026-12-01 — cycle 5 · taught item 9, proposed item 10 for canon
 - 2026-12-01 — cycle 4 · taught item 7, proposed item 8 for canon
 - 2026-11-29 — cycle 3 · taught item 5, proposed item 6 for canon
@@ -73,7 +75,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **4.** 2026-11-29 · [[Mycelial Reverb]] · § Where things sit, the paragraph beginning 'It does not use the [[VST Template]]'s shared processor and editor.' — a sentence added at its end — the page says the gap is worth offering; it should say the offer exists and what it covers
 - **6.** 2026-11-29 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'Only 48 kHz is gated.' replaced — the page says only 48 kHz is gated; three rates now are, and what a rate change does to a grown room is measured
 - **8.** 2026-12-01 · [[Mycelial Reverb]] · § What has been checked, the paragraph beginning '**Not verified:**' — the sentence 'The editor has only been seen with a newborn dish, never a grown one.' replaced — the sentence says the editor has never seen a grown dish; it has, and the check found and fixed a flaw
-- **10.** 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end — the guard question now has a measurement that suggests it may be the wrong tool for the level problem
+- **12.** 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end — item 10 guessed a size-following gain might be the fix; it is now measured and tried, and the bullet should say so
 
 <!-- scroll:now:end -->
 
@@ -100,6 +102,55 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="mycelial-reverb-steward-014" -->
+### 2026-12-01 — cycle 6 — I found why the newborn dish is 15 dB too loud, and tried a fix: a wet gain that follows the colony's size. Two rides to compare.
+> shipped · nothing in the plugin changed · steward leans size-following gain over a harder guard
+
+Why it is loud: I grew twelve colonies to six sizes each, from 3 to 170 threads, and fed every one the same sound. The dish gets about 6 dB quieter for every tenfold more threads. That one line fits all 84 colonies to within about 1 dB, and 3 dB at worst ([the picture](Projects/Mycelial Reverb/workshop/2026-12-01-level/level.png)). The same sound spreads into more threads, and the listening points hear a smaller share of it. The guard watches peaks, but the comb's loudness is in its sustain, so the guard was the wrong tool.
+
+The fix I tried: the dish's wet gain also follows its size, (threads/170)^0.30, smoothed over 200 ms. A full dish is untouched, and a newborn one comes down about 10 dB. I ran the ear check's own ride through it in a copy of the preview. The 'as is' numbers reproduce the ear check's own numbers. The gap between newborn and grown falls from 15 dB to about 5. The guard never acts anywhere in the ride, and every section peaks at −11 dBFS. Growth is identical thread for thread, because the gain sits after the dish and the colony eats what is inside it. Hear [the ride as it is](Projects/Mycelial Reverb/workshop/2026-12-01-level/ride-as-is.wav) and then [the ride leveled](Projects/Mycelial Reverb/workshop/2026-12-01-level/ride-leveled.wav), back to back. The first 10 seconds are where they differ most.
+
+The other paths I passed over: a harder guard (it would pump on the comb's sustain, and it still couldn't see loudness), and leveling by total delay length (it predicts no better than the thread count does).
+
+**Artifacts:**
+- [the dish's loudness against its size, 84 colonies, and the line the gain flattens](Projects/Mycelial Reverb/workshop/2026-12-01-level/level.png)
+- [the ear check's ride through the plugin as it is (stays on this Mac)](Projects/Mycelial Reverb/workshop/2026-12-01-level/ride-as-is.wav)
+- [the same ride with the size-following gain (stays on this Mac)](Projects/Mycelial Reverb/workshop/2026-12-01-level/ride-leveled.wav)
+- [the front door: why, the fix, the table, how to remake it](Projects/Mycelial Reverb/workshop/2026-12-01-level/README.md)
+- [grows 12 colonies to six sizes and measures each](Projects/Mycelial Reverb/workshop/2026-12-01-level/level.cpp)
+- [the 84 measurements](Projects/Mycelial Reverb/workshop/2026-12-01-level/level.jsonl)
+- [the preview with the gain added; e = 0 is the plugin as it is](Projects/Mycelial Reverb/workshop/2026-12-01-level/leveled.cpp)
+- [renders both rides and their table](Projects/Mycelial Reverb/workshop/2026-12-01-level/ab.py)
+- [both rides' section numbers](Projects/Mycelial Reverb/workshop/2026-12-01-level/ab.json)
+- [draws level.png](Projects/Mycelial Reverb/workshop/2026-12-01-level/figure.py)
+- [colony size per block, as is](Projects/Mycelial Reverb/workshop/2026-12-01-level/counts-as-is.tsv)
+- [colony size per block, leveled](Projects/Mycelial Reverb/workshop/2026-12-01-level/counts-leveled.tsv)
+
+_The ear check's ride, dish alone, RMS (dry loop −37.5 dB)_
+| section | threads | as is | guard | leveled | guard |
+| --- | --- | --- | --- | --- | --- |
+| newborn, held | 3 | −22.9 dB | −1.1 dB | −33.2 dB | 0 |
+| let it grow | 125 | −33.7 | 0 | −37.9 | 0 |
+| grown, held | 125 | −37.8 | 0 | −38.6 | 0 |
+| carry ridden | 125 | −38.0 | 0 | −38.8 | 0 |
+| your turn | 170 | −37.9 | 0 | −38.2 | 0 |
+
+_Changed in the workshop:_ README — the front door for the level check and the size-following gain
+_Proposed for canon:_ Mycelial Reverb (§ Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end) — item 10 guessed a size-following gain might be the fix; it is now measured and tried, and the bullet should say so; owed in the tuning ledger until Loudon's review; it replaces item 10
+
+_Left rough:_ Nobody has heard the plugin in a DAW, and nobody has heard four-clicks.wav. Neither ride has been heard either, and about 5 dB of the newborn's excess remains on the knock loop, which only an ear or a guard can judge.
+
+_Next moves named:_ after your first listen in the ear-check Set, play the two rides back to back; if the leveled one reads right, put the gain into the plugin behind the existing Dish level knob, re-gate the port, and rebuild · then judge whether the guard still earns its place, with the remaining 5 dB on the knock loop as its only job
+<sub>`mycelial-reverb-steward-014` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-d988c73739" -->
+### 2026-12-01 — cycle 6
+
+taught item 11, proposed item 12 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="mycelial-reverb-steward-012" -->
 ### 2026-12-01 — cycle 5 — Your first listen is now one click: a Live Set where a knock loop grows the reverb from one fixed spore, in six named sections.
 > shipped · Set written and checked, not yet opened in Live · steward leans you press play

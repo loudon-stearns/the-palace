@@ -65,9 +65,19 @@ What Mycelial Reverb's steward cycles taught the page, and the changes to the ho
 ## From cycle 5 — 2026-12-01
 
 9. The Set writer's plain knob state is refused by a plugin that saves under its own root. Swap the Set's ProcessorState for the plugin's own blob, a JUCE header around its XML, and the Set can pin a colony, so Live opens the same room the preview rendered. *(offered by the steward, cycle 5)*
-10. **Proposed for canon** · 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end · canon change owed *(proposed by the steward, cycle 5)*
+10. **Proposed for canon** · 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end · superseded by item 12 *(proposed by the steward, cycle 5)*
     Why: the guard question now has a measurement that suggests it may be the wrong tool for the level problem
     Path: `Projects/Mycelial Reverb.md`
     > Fed the same knock loop, the newborn dish alone runs about 15 dB louder than the grown one (−22.9 against −37.8 dB RMS, `plugin/live/`); the grown room sits level with the dry sound. The guard cuts only 1.1 dB of that, because it watches peaks and the comb's loudness is in its sustain. The dish's gain follows carry alone, never the colony's size, so the fix may be a wet gain that falls as threads are added rather than a harder guard.
 
 - run · 2026-12-01 · cycle 5 · taught item 9, proposed item 10 for canon
+
+## From cycle 6 — 2026-12-01
+
+11. The dish's loudness falls about 6 dB per tenfold more threads, whatever the seed, so any level check must name the colony's size, and a level fix belongs in a gain that follows size, not in a peak guard. *(offered by the steward, cycle 6)*
+12. **Proposed for canon** · 2026-12-01 · [[Mycelial Reverb]] · § Open questions, the bullet beginning 'Is the plugin's guard wanted, and how hard should it work?' — sentences added at its end · canon change owed *(proposed by the steward, cycle 6)*
+    Why: item 10 guessed a size-following gain might be the fix; it is now measured and tried, and the bullet should say so
+    Path: `Projects/Mycelial Reverb.md`
+    > Fed the same knock loop, the newborn dish alone runs about 15 dB louder than the grown one (−22.9 against −37.8 dB RMS, `plugin/live/`), and the guard cuts only 1.1 dB of that, because it watches peaks and the comb's loudness is in its sustain. Across twelve colonies the dish gets about 6 dB quieter for every tenfold more threads, within 1 dB (`workshop/2026-12-01-level/`). A wet gain of (threads/170)^0.30, tried outside the plugin, closes the gap on that loop to about 5 dB, and the guard then never acts. Unheard.
+
+- run · 2026-12-01 · cycle 6 · taught item 11, proposed item 12 for canon
