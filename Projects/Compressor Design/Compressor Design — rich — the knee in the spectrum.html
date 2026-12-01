@@ -170,6 +170,8 @@ const CV_CORE = function () {
   // The gain is what is left when the input is taken from the output: 0 under the threshold, negative over it.
   // out − in is (T − in) × (1 − 1/R); written that way, rounding cannot push it above 0, and at 1:1 it is exactly 0.
   function gainDb(L, T, R) { return L > T ? (T - L) * (1 - 1 / R) : 0; }
+  // The fader the last step compares with: one multiplier for a whole note, the rule's gain at the note's peak.
+  function faderGain(P, T, R) { return lin(gainDb(P, T, R)); }
   // No memory: the level is the size of this one sample, and the gain is the rule's gain for that level.
   function shape(x, T, R) {
     const a = x < 0 ? -x : x; if (a < 1e-15) return x;
@@ -197,7 +199,7 @@ const CV_CORE = function () {
   // The phrase: eight plucked notes, each with its own peak level in dB.
   const NOTES = [[220.00, -6], [329.63, -24], [261.63, -12], [329.63, -24], [220.00, -3], [392.00, -18], [293.66, -9], [329.63, -24]];
   function phrase() {
-    const len = Math.round(0.375 * SR), at = Math.round(0.004 * SR), fade = Math.round(0.012 * SR), tau = 0.22 * SR;
+    const len = Math.round(0.375 * SR), at = Math.round(0.004 * SR), fade = Math.round(0.012 * SR), tau = 0.12 * SR;   // every note is under −18 dB before it ends
     const x = new Float32Array(len * NOTES.length), notes = [];
     NOTES.forEach((nt, k) => {
       const f = nt[0], P = nt[1], A = lin(P);
@@ -223,7 +225,7 @@ const CV_CORE = function () {
     for (let i = 0; i < n; i++) both[i] = quiet[i] + loud[i];
     return { quiet, loud, both, notes };
   }
-  return { SR, M, K, dB, lin, curve, gainDb, shape, measure, over, tone, phrase, pair, NOTES, PAIR };
+  return { SR, M, K, dB, lin, curve, gainDb, faderGain, shape, measure, over, tone, phrase, pair, NOTES, PAIR };
 };
 const CV = CV_CORE();
 </script>
@@ -273,32 +275,89 @@ const KN_CORE = function (CV) {
   // The test tone going in: 110.25 Hz, 400 samples a cycle, 221 whole cycles (88 400 samples) at full scale, so the
   // loop's seam has no corner of its own. The audio thread sets its level and puts it through the shape.
   function tone(sec = 2) { const n = 400 * Math.round(sec * SR / 400), y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = Math.sin(2 * Math.PI * i / 400); return y; }
-  return { SR, M, K, curve, gainDb, shape, harmonics, fall, reach, tone, dB };
+  // What the page plays through. A ratio under 1 makes the output larger than the input, so it is played down to the
+  // level of the tone going in. The cubic is played at the knee's peak level, so the two compare by tone and not by
+  // loudness. Everything else plays as it is.
+  function trim(o) {
+    const A = CV.lin(o.P);
+    if (o.kind === 'cubic') { const t = CV.lin(curve(o.P, o.T, o.R, o.W)) / (2 * A / 3); return t - t === 0 && t > 0 ? t : 1; }
+    if (o.R > 0 && o.R < 1) { const pk = CV.lin(curve(o.P, o.T, o.R, o.W)); return pk > A ? A / pk : 1; }
+    return 1;
+  }
+  // A plain radix-2 FFT, for looking far past the chart's top: one period in 65 536 samples, harmonics to the 8191st.
+  let FT = null;
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let len = 2; len <= n; len <<= 1) {
+      const half = len >> 1, st = n / len;
+      for (let i = 0; i < n; i += len) for (let k = 0; k < half; k++) {
+        const c = FT.c[k * st], s = FT.s[k * st], a = i + k, b = a + half, tr = re[b] * c + im[b] * s, ti = im[b] * c - re[b] * s;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+      }
+    }
+  }
+  // The last odd harmonic above −140 dB under the first, looking as far as the 8191st, and how fast the harmonics are
+  // still falling between the 512th and the 8191st (null where they are too quiet for the arithmetic to follow).
+  function far(o) {
+    const N = 65536, KF = 8191;
+    if (!FT) { FT = { c: new Float64Array(N / 2), s: new Float64Array(N / 2), re: new Float64Array(N), im: new Float64Array(N) }; for (let k = 0; k < N / 2; k++) { FT.c[k] = Math.cos(2 * Math.PI * k / N); FT.s[k] = Math.sin(2 * Math.PI * k / N); } }
+    const re = FT.re, im = FT.im, A = Math.pow(10, o.P / 20), oo = { ...o, A };
+    for (let i = 0; i < N; i++) { re[i] = shape(A * Math.sin(2 * Math.PI * i / N), oo); im[i] = 0; }
+    fft(re, im);
+    const b1 = 2 * Math.hypot(re[1], im[1]) / N || 1e-30, amp = (k) => 2 * Math.hypot(re[k], im[k]) / N / b1;
+    let top = 1; for (let k = 3; k <= KF; k += 2) if (dB(amp(k)) > -140) top = k;
+    const xs = [], ys = [];
+    for (let j = 9; j < 13; j++) { let m = 0; for (let k = (1 << j) + 1; k < 1 << (j + 1) && k <= KF; k += 2) m = Math.max(m, amp(k)); if (m > 1e-13) { xs.push(j); ys.push(dB(m)); } }
+    let slope = null;
+    if (xs.length === 4) { const mx = 10.5, my = (ys[0] + ys[1] + ys[2] + ys[3]) / 4; let sxy = 0, sxx = 0; for (let i = 0; i < 4; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; } slope = sxy / sxx; }
+    return { reach: top, slope, limit: KF, probe: [amp(1025), amp(4097)] };
+  }
+  // The test's verdict at one setting, worked out and not assumed: which case the setting is, and the numbers for it.
+  function verdict(o) {
+    const k = { T: o.T, R: o.R, W: o.W, P: o.P }, c = { ...k, W: 0 };
+    if (!(o.W > 0)) return { is: 'no width' };
+    if (o.P <= o.T - o.W / 2) return { is: 'pure' };                       // the tone never reaches the knee
+    const kn = harmonics(k); if (o.P <= o.T) return { is: 'corner pure', knTop: reach(kn) };   // inside the knee, under the threshold
+    const co = harmonics(c);
+    const knFall = fall(kn), coFall = fall(co), f = far(k), fc = far(c);
+    return { is: 'both', knFall, coFall, faster: knFall !== null && coFall !== null && knFall < coFall, reach: f.reach, slope: f.slope, coSlope: fc.slope, limit: f.limit, lost: f.slope === null };
+  }
+  return { SR, M, K, curve, gainDb, shape, harmonics, fall, reach, tone, dB, trim, far, verdict };
 };
 const KN = KN_CORE(CV);
 </script>
 <script>
 // The audio thread. Its compressor is KN.shape and nothing else: the two cores above are put in here whole, the
 // first lesson's and the knee built on it, so what plays is what the page draws and what the check measures.
-// The level and the trim are set in the same message as the settings, so none of them can run ahead of the others.
+// The level and the trim are set in the same message as the settings, so none of them can run ahead of the others,
+// and every change is crossfaded over 256 samples, so no button or slider makes a sound of its own.
 // No DynamicsCompressor follows it: a second compressor would be heard as this one. With R at 1 or more the output
-// is never larger than the input. With R under 1 it is, so the page sends a trim that keeps the peak under full
-// scale, and says so. At R = 0 the arithmetic gives no finite number, and nothing plays.
+// is never larger than the input. With R under 1 it is, so the page sends a trim (KN.trim) that plays it at the
+// level of the tone going in, and says so. At R = 0 the arithmetic gives no finite number, and nothing plays.
 const WORKLET = `
 const CV = (${CV_CORE.toString()})();
 const KN = (${KN_CORE.toString()})(CV);
 class KneeOnTheCurve extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.o = { kind: 'knee', T: -18, R: 1, W: 0, A: 1 }; this.lvl = 1; this.trim = 1; this.n = 0; this.pi = 0; this.po = 0;
-    this.port.onmessage = (e) => { const d = e.data; this.o = { kind: d.kind, T: d.T, R: d.R, W: d.W, A: d.A }; this.lvl = d.lvl; this.trim = d.trim; };
+    this.cur = { o: { kind: 'knee', T: -18, R: 1, W: 0, A: 1 }, lvl: 1, trim: 1 }; this.old = null; this.next = null; this.f = 0; this.ran = false;
+    this.n = 0; this.pi = 0; this.po = 0;
+    this.port.onmessage = (e) => {
+      const d = e.data, s = { o: { kind: d.kind, T: d.T, R: d.R, W: d.W, A: d.A }, lvl: d.lvl, trim: d.trim }, w = this.next || this.cur;
+      if (s.lvl === w.lvl && s.trim === w.trim && s.o.kind === w.o.kind && s.o.T === w.o.T && s.o.R === w.o.R && s.o.W === w.o.W && s.o.A === w.o.A) return;
+      if (this.ran) this.next = s; else this.cur = s;
+    };
   }
+  one(s, v) { let y = s.o.R === 0 ? 0 : KN.shape(v, s.o); if (!(y - y === 0)) y = 0; return y; }
   process(inputs, outputs) {
     const out = outputs[0]; if (!out || !out[0]) return true;
-    const x = inputs[0] && inputs[0][0], L = out[0], n = L.length, o = this.o, lvl = this.lvl, trim = this.trim;
+    const x = inputs[0] && inputs[0][0], L = out[0], n = L.length, FADE = 256; this.ran = true;
     for (let i = 0; i < n; i++) {
-      const v = x ? x[i] * lvl : 0; let y = o.R === 0 ? 0 : KN.shape(v, o); if (!(y - y === 0)) y = 0;
-      L[i] = y * trim;
+      if (!this.old && this.next) { this.old = this.cur; this.cur = this.next; this.next = null; this.f = 0; }
+      const xi = x ? x[i] : 0, c = this.cur, v = xi * c.lvl, y = this.one(c, v); let w = y * c.trim;
+      if (this.old) { const a = (this.f + 1) / FADE, q = this.old; w = (1 - a) * this.one(q, xi * q.lvl) * q.trim + a * w; if (++this.f >= FADE) this.old = null; }
+      L[i] = w;
       const a = v < 0 ? -v : v, b = y < 0 ? -y : y; if (a > this.pi) this.pi = a; if (b > this.po) this.po = b;
     }
     for (let c = 1; c < out.length; c++) out[c].set(L);
@@ -329,12 +388,12 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
       eq: ['out = T + (in − T) ÷ R,  for in ≥ T', '(level out) = (threshold) + (how far over the threshold) ÷ (ratio); below the threshold, out = in'],
       eq2: ['a corner: harmonic k ∝ 1 ÷ k²  →  −12 dB per octave', 'where the slope of a curve jumps, the harmonics shrink with the square of their number: a quarter for each doubling'] },
     { key: 'round', kind: 'tone', rail: 'round the corner', title: 'Round the corner',
-      say: 'Now the one new thing: give the knee a width. Inside it the page’s quadratic blends the two lines, so the slope turns gradually instead of all at once, and in the middle chart the gain eases away from 0 dB where the corner’s, in grey, left at an angle. Watch the top of the spectrum: the harmonics now fall about 18 dB per octave instead of 12. Make the knee narrow, 1 dB, and the low harmonics hardly change; the steeper fall shows only near the top. Take the width to 0 and you are back at the step before. The knee is also the curve a drawing program makes when it rounds a corner: a quadratic Bézier whose control point is the hard corner itself.',
+      say: 'Now the one new thing: give the knee a width. Inside it the page’s quadratic blends the two lines, so the slope turns gradually instead of all at once, and in the middle chart the gain eases away from 0 dB where the corner’s, dashed, left at an angle. Watch the top of the spectrum: the harmonics now fall about 18 dB per octave instead of 12. Make the knee narrow, 1 dB, and the low harmonics hardly change; the steeper fall shows only near the top. Take the width to 0 and you are back at the step before. The knee is also a quadratic Bézier curve, the kind used to round a corner in a drawing, and its control point is the hard corner itself.',
       hear: 'the tone through the knee; drag its width',
       eq: ['out = in + (1/R − 1) · (in − T + W/2)² ÷ (2W),  inside the knee', '(level out) = (level in) + (the ratio’s pull) × (how far into the knee, squared) ÷ (twice the width)'],
       eq2: ['a rounded corner: harmonic k ∝ 1 ÷ k³  →  −18 dB per octave', 'the slope no longer jumps, only its bend does, so the harmonics shrink with the cube of their number: an eighth for each doubling'] },
     { key: 'edges', kind: 'tone', rail: 'the edges', title: 'The edges',
-      say: 'The page names four settings that catch beginners. Try each. A ratio below 1 expands: above the threshold, out is louder than in, so the reduction is negative. A ratio of ∞ is a limiter: the curve goes flat above the knee, and what becomes a step is its slope, 1 and then 0. A ratio of 0 divides by zero: 1 ÷ R is infinite, the curve leaves the chart, and nothing plays. A width of 0 is the hard corner, and the knee formula, which divides by W, needs a branch to reach it.',
+      say: 'The page names four edges of the formula. Try each. A ratio below 1 expands: above the threshold, out is louder than in, so the reduction is negative. A ratio of ∞ is a limiter: the curve goes flat above the knee, and with the width at 0 its slope becomes a step, 1 and then 0. A ratio of 0 divides by zero: 1 ÷ R is infinite, the curve leaves the chart, and the page plays nothing. A width of 0 is the hard corner, and the knee formula, which divides by W, needs a branch to reach it.',
       hear: 'the tone through the edge you pick',
       eq: ['slope above the knee = 1 ÷ R', 'R = 0.5 → 2 (expansion) · R = 1 → 1 (nothing) · R = 4 → 0.25 · R = ∞ → 0 (a limiter) · R = 0 → 1 ÷ 0'],
       eq2: ['W = 0:  (in − T + 0)² ÷ (2 · 0)', 'the knee term divides by the width, so a width of zero takes a branch to the hard corner'] },
@@ -344,7 +403,7 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
       eq: ['knee − corner, at the threshold = (1/R − 1) · W ÷ 8', '(what the knee turns down that the corner does not, where that is most) = (the ratio’s pull) × (the width) ÷ 8'],
       eq2: ['y[n] = g[n] · x[n]', 'the first lesson’s line, unchanged; only the rule that makes the gain has a rounder corner'] },
     { key: 'test', kind: 'tone', rail: 'does it stop', title: 'Does it stop?',
-      say: 'The page makes a claim about these harmonics, and it is under your answer. Set the knee as wide or as narrow as you like, then answer: do its harmonics stop somewhere, or keep falling forever? A cubic is here for comparison, a gentle curve written in the signal itself rather than in decibels. Answer first, then look.',
+      say: 'The page makes a claim about these harmonics, and it is under your answer. Set the knee as wide or as narrow as you like, then answer: do its harmonics stop somewhere, or keep falling forever? A cubic is here for comparison, a gentle curve written in the signal itself rather than in decibels, played at the knee’s peak level so that you compare tone and not loudness. Answer first, then look.',
       hear: 'the corner, the knee or the cubic',
       eq: ['cubic: y = x − x³ ÷ (3A²)', '(out) = (in) − (in, cubed) ÷ (three times the peak, squared): on a sine, harmonics 1 and 3 and nothing above'],
       eq2: ['', ''] },
@@ -357,18 +416,16 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
     if (k === 'line') return { T, R: 1, W: 0, P: S.P };
     if (k === 'corner') return { T, R: S.R, W: 0, P: S.P };
     if (k === 'phrase') return { T, R: S.R, W: S.kind === 'corner' ? 0 : S.W, P: 0 };
-    if (k === 'test') return S.kind === 'cubic' ? { kind: 'cubic', P: S.P } : { T, R: S.R, W: S.kind === 'corner' ? 0 : S.W, P: S.P };
+    if (k === 'test') return S.kind === 'cubic' ? { kind: 'cubic', T, R: S.R, W: S.W, P: S.P } : { T, R: S.R, W: S.kind === 'corner' ? 0 : S.W, P: S.P };
     return { T, R: S.R, W: S.W, P: S.P };
   };
   const hcache = new Map();
   const key = (o) => JSON.stringify([o.kind || 'k', o.T, String(o.R), o.W, o.P]);
   function harm(o) { const k = key(o); if (!hcache.has(k)) { if (hcache.size > 60) hcache.clear(); hcache.set(k, KN.harmonics(o)); } return hcache.get(k); }
   const PH = CV.phrase();
-  // What the tone's peak comes out at, as a multiplier, and the trim that keeps it under full scale when R is under 1.
-  function trimFor(o) {
-    if (step().kind !== 'tone' || o.kind === 'cubic' || o.R === 0) return 1;
-    const pk = CV.lin(KN.curve(o.P, o.T, o.R, o.W)); return pk > 0.9 ? 0.9 / pk : 1;
-  }
+  const trimFor = (o) => (step().kind === 'tone' ? KN.trim(o) : 1);
+  const vcache = new Map();
+  function verdictFor(o) { const k = key(o); if (!vcache.has(k)) { if (vcache.size > 40) vcache.clear(); vcache.set(k, KN.verdict(o)); } return vcache.get(k); }
 
   // ── sound ──
   let ctx = null, G = null, voice = null, playing = false, liveM = null, soundErr = '';
@@ -390,7 +447,7 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
   }
   function push() {
     if (!ctx) return; const o = cur(), tone = step().kind === 'tone';
-    G.node.port.postMessage({ kind: o.kind || 'knee', T, R: o.kind === 'cubic' ? 1 : o.R, W: o.kind === 'cubic' ? 0 : o.W, A: CV.lin(S.P), lvl: tone ? CV.lin(S.P) : 1, trim: trimFor(o) });
+    G.node.port.postMessage({ kind: o.kind || 'knee', T, R: o.R, W: o.W, A: CV.lin(S.P), lvl: tone ? CV.lin(S.P) : 1, trim: trimFor(o) });
   }
   function stopVoice() {
     if (!voice || !ctx) { voice = null; return; }
@@ -405,13 +462,14 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
     voice = { items: [{ s, e }], t0, dur: b.duration };
   }
   function stopSound() { playing = false; stopVoice(); liveM = null; $('play').textContent = 'Play'; $('live').textContent = ''; }
+  let busy = false;                                                      // a second click while the worklet loads does nothing
   async function play() {
-    soundErr = '';
+    if (busy) return; busy = true; soundErr = '';
     try { if (!ctx) await build(); if (ctx.state !== 'running') await ctx.resume(); }
-    catch (e) { soundErr = 'The sound did not start in this browser: ' + (e && e.message ? e.message : e); writeMeter(); return; }
-    playing = true; $('play').textContent = 'Stop'; startVoice();
+    catch (e) { busy = false; soundErr = 'The sound did not start in this browser: ' + (e && e.message ? e.message : e); writeMeter(); return; }
+    busy = false; playing = true; $('play').textContent = 'Stop'; startVoice();
   }
-  $('play').onclick = () => (playing ? stopSound() : play());
+  $('play').onclick = () => { if (busy) return; playing ? stopSound() : play(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stopSound(); });
   const refresh = () => { writeMeter(); push(); };
 
@@ -442,7 +500,7 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
   $('back').onclick = () => goStep(S.step - 1); $('next').onclick = () => goStep(S.step + 1);
 
   function legend() {
-    const tone = [['the curve', 'level in against level out, in dB; dashed, the straight line; the shaded band, the levels the tone passes through'], ['one cycle', 'the tone in, grey, and out, amber; under them the gain across the same cycle, in dB, blue, with the corner’s in grey'], ['the spectrum', 'odd harmonics 1 to 255, in dB under the first; dashed slopes, −12 and −18 dB per octave']];
+    const tone = [['the curve', 'level in against level out, in dB; dashed, the straight line; the shaded band, the levels the tone passes through'], ['one cycle', 'the tone in, grey, and out, amber; under them the gain across the same cycle, in dB, blue, with the corner’s dashed over it'], ['the spectrum', 'odd harmonics 1 to 255, in dB under the first; dashed slopes, −12 and −18 dB per octave. The chart is the curve’s arithmetic: at this pitch the harmonics above the 200th are past what the loudspeaker’s 44.1 kHz can carry']];
     const strip = [['the level', 'the peak level at each moment, in dB: going in, grey; coming out, amber; dashed, the threshold; the shaded band, the knee'], ['the gain', 'in dB: a band, because it swings inside every cycle; the grey line, how deep the corner’s goes'], ['the numbers on top', 'each note’s peak level going in']];
     $('legend').innerHTML = (step().kind === 'tone' ? tone : strip).map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('');
   }
@@ -463,33 +521,43 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
       const extra = (n) => KN.gainDb(n.P, T, S.R, S.W) - CV.gainDb(n.P, T, S.R);
       h = `<div class="tw"><table class="marks">${row('note’s peak in', (n) => num(n.P, 0))}${row('out, the corner', (n) => num(CV.curve(n.P, T, S.R)))}${row('out, the knee', (n) => num(KN.curve(n.P, T, S.R, S.W)))}${row('the knee’s extra', (n) => { const d = extra(n); return d < -0.005 ? `<b>${num(d, 2)}</b>` : '0'; })}</table></div>`
         + `all in dB · threshold ${num(T, 0)} dB · ratio ${fmtR(S.R)}:1 · the knee is ${wd(S.W)} dB wide, from ${num(T - S.W / 2)} to ${num(T + S.W / 2)} dB · at the threshold it turns down <b>${num(-KN.gainDb(T, T, S.R, S.W), 2)} dB</b> that the corner does not`
-        + `<br>${o.W === 0 ? 'playing the corner, W = 0: the first lesson’s compressor' : 'playing the knee'}`;
+        + `<br>${o.W === 0 ? 'playing the corner, W = 0: the first lesson’s compressor' : 'playing the knee'}`
+        + (() => { let m = 0; for (const n of PH.notes) m = Math.min(m, extra(n)); return m > -1 ? `<br><span class="hint">At this width the knee changes no note by more than ${num(-m, 2)} dB. Do not expect to hear that; widen the knee.</span>` : ''; })();
     } else {
       const st = stats(o);
-      if (!st) h = `<i>R = 0: 1 ÷ R is infinite, the curve leaves the chart above the threshold, and there is nothing to play.</i>`;
+      if (!st) h = `<i>R = 0: 1 ÷ R is infinite, the curve leaves the chart from the bottom of the knee up, and the page plays nothing.</i>`;
       else {
         const over = S.P - T, line = o.kind === 'cubic' ? 'the cubic' : `T = ${num(T, 0)} dB · R = ${fmtR(o.R)} · W = ${wd(o.W)} dB`;
-        h = `${line} · peak ${num(S.P)} dB, ${over > 0 ? num(over) + ' dB over the threshold' : 'under the threshold'}`;
+        h = `${line} · peak ${num(S.P)} dB` + (o.kind === 'cubic' ? '' : `, ${over > 0 ? num(over) + ' dB over the threshold' : 'under the threshold'}`);
         if (o.kind !== 'cubic') { const gp = KN.gainDb(S.P, T, o.R, o.W); h += ` · gain at the peak <b>${gp > 0.05 ? '+' : ''}${num(gp)} dB</b>`; }
         h += '<br>';
         if (st.top <= 1) h += 'one line: the tone, and nothing above it';
-        else if (o.kind === 'cubic') h += `the 3rd harmonic at <b>${num(KN.dB(st.b[3]))} dB</b>, and nothing above it: every harmonic past the 3rd is below −300 dB, the arithmetic’s own floor`;
-        else h += `harmonics fall <b>${num(-st.f)} dB per octave</b> (16th to 255th) · the 255th at <b>${num(st.h255, 0)} dB</b> · the highest above −140 dB: the <b>${nth(st.top)}</b>`;
+        else if (o.kind === 'cubic') h += `the 3rd harmonic at <b>${num(KN.dB(st.b[3]))} dB</b>, and nothing above it: every harmonic past the 3rd is below −290 dB, the arithmetic’s own floor`;
+        else h += (st.f === null ? 'harmonics' : `harmonics fall <b>${num(-st.f)} dB per octave</b> (16th to 255th)`) + ` · the highest above −140 dB on this chart: the <b>${nth(st.top)}</b>${st.top >= 251 ? ', and the chart ends at the 255th' : ''}`;
         if (s.key === 'corner' || (o.W === 0 && s.key === 'round')) h += '<br>W = 0: this is the first lesson’s compressor';
         if (s.key === 'edges') {
-          if (o.R === Infinity) h += '<br>R = ∞: the curve is flat above the knee, a clamp; its slope goes from 1 to 0, and that is the step';
+          if (o.R === Infinity) h += o.W === 0 ? '<br>R = ∞: the curve is flat above the threshold, a clamp; its slope goes from 1 to 0 at one point, and that is the step' : '<br>R = ∞: the curve is flat above the knee, a clamp; across the knee its slope runs from 1 down to 0. Set the width to 0 and it is a step';
           else if (o.R < 1) h += `<br>R = ${o.R}: at the peak, out is <b>${num(KN.curve(S.P, T, o.R, o.W) - S.P)} dB</b> louder than in: negative reduction`;
           else if (o.R === 1) h += '<br>R = 1: the straight line again, wherever the threshold sits';
           if (o.W === 0) h += '<br>W = 0: the knee term is never reached; a branch takes the corner';
         }
-        const tr = trimFor(o); if (tr < 1) h += `<br>played <b>${num(-CV.dB(tr))} dB</b> down so the loudspeaker does not clip; the numbers are for the compressor’s own output`;
+        const tr = trimFor(o); if (o.kind === 'cubic') h += `<br>played <b>${num(Math.abs(CV.dB(tr)))} dB</b> ${tr < 1 ? 'down' : 'up'}, at the knee’s peak level, so the two compare by tone and not by loudness`; else if (tr < 1) h += `<br>played <b>${num(-CV.dB(tr))} dB</b> down, at the level of the tone going in; the numbers are for the compressor’s own output`;
       }
       if (s.key === 'test') {
         if (!S.ans) h += '<br><span class="hint">Answer above before the verdict shows.</span>';
         else {
-          const kn = stats({ T, R: S.R, W: S.W, P: S.P }), co = stats({ T, R: S.R, W: 0, P: S.P });
-          const right = S.ans === 'fall';
-          h += `<br><br>${right ? 'You said they keep falling, and the numbers agree.' : 'You said they stop; the numbers say otherwise.'} Measured at W = ${wd(S.W)} dB, R = ${fmtR(S.R)}: the knee’s harmonics fall <b>${num(-kn.f)} dB per octave</b> and the highest still above −140 dB on this chart is the <b>${nth(kn.top)}</b>, and the chart’s top is not the end: past it they stay above −140 dB to somewhere between the 323rd and the 737th, depending on width and level; the corner’s fall <b>${num(-co.f)}</b>. The knee falls faster than the corner, and it does not stop. That is the page’s claim: a knee makes the harmonics fall faster than a corner does, and no width makes them stop. Change the width and ask again. Only the cubic stops, at the 3rd, because it is a polynomial in the signal itself; the page’s knee is a polynomial in decibels, and a decibel is a logarithm of the signal.`;
+          const v = verdictFor({ T, R: S.R, W: S.W, P: S.P }), at = `W = ${wd(S.W)} dB, R = ${fmtR(S.R)}, peak ${num(S.P)} dB`;
+          const claim = 'The page’s claim: a knee makes the harmonics fall faster than a corner does, and no width makes them stop.';
+          const cubic = 'Only the cubic stops, at the 3rd, because it is a polynomial in the signal itself; the page’s knee is a polynomial in decibels, and a decibel is a logarithm of the signal.';
+          if (v.is === 'no width') h += `<br><br>The width is at 0, so the knee is the corner and there is nothing to compare. Give it a width and ask again.`;
+          else if (v.is === 'pure') h += `<br><br>At ${at} the tone never reaches the knee, so it comes out pure and there is nothing to test. Raise the tone, or widen the knee, and ask again.`;
+          else if (v.is === 'corner pure') h += `<br><br>At ${at} the tone is under the threshold but inside the knee. The corner leaves it pure; the knee bends it, and its highest harmonic above −140 dB is the <b>${nth(v.knTop)}</b>. There is no corner’s fall to compare with. Raise the tone over the threshold and ask again.`;
+          else {
+            h += `<br><br>${v.lost ? '' : S.ans === 'fall' ? 'You said they keep falling, and the numbers agree. ' : 'You said they stop; the numbers say otherwise. '}Measured at ${at}: on the chart the knee’s harmonics fall <b>${v.knFall === null ? '?' : num(-v.knFall)} dB per octave</b> and the corner’s <b>${v.coFall === null ? '?' : num(-v.coFall)}</b>` + (v.faster ? ', so the knee falls faster. ' : '; at this setting the chart does not show the knee falling faster. ')
+              + (v.reach >= v.limit ? `Looking past the chart, the knee’s harmonics are still above −140 dB at the ${nth(v.limit)}, as far as this page measures. ` : `Looking past the chart, the knee’s last harmonic above −140 dB is the <b>${nth(v.reach)}</b>${v.reach <= 255 ? ', which is on the chart' : ''}. `)
+              + (v.lost ? 'Under that floor they are too quiet for this page’s arithmetic to follow, so at this setting it cannot say whether they go on. Try a louder tone. ' : `Under that floor they go on: between the 512th and the ${nth(v.limit)} they are still falling <b>${num(-v.slope)} dB per octave</b>${v.coSlope === null ? '' : `, against the corner’s ${num(-v.coSlope)}`}. They get as quiet as you like, and they do not stop. `)
+              + `<br><br>${claim}${v.faster && !v.lost ? ' At this setting it holds.' : ''} Change the width and ask again. ${cubic}`;
+          }
         }
       }
     }
@@ -539,8 +607,8 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
         const lo = -Math.max(12, six(-mn)), hi = mx > 0.005 ? six(mx) : 0, GY = (d) => gt + (hi - d) / (hi - lo) * gh;
         g.strokeStyle = C.grid; g.beginPath(); g.moveTo(X(0), GY(0)); g.lineTo(X(n), GY(0)); g.moveTo(X(0), GY(lo)); g.lineTo(X(n), GY(lo)); if (hi > 0) { g.moveTo(X(0), GY(hi)); g.lineTo(X(n), GY(hi)); } g.stroke();
         g.fillStyle = C.fg3; g.textAlign = 'right'; g.fillText('0', X(n), GY(0) - 3); g.fillText(String(lo).replace('-', '−'), X(n), GY(lo) - 3); if (hi > 0) g.fillText('+' + hi, X(n), GY(hi) + 11);
-        if (o.kind !== 'cubic' && o.W > 0) { const co = { ...o, W: 0, A }; g.strokeStyle = C.fg2; g.lineWidth = 1; g.beginPath(); for (let i = 0; i <= n; i++) { const d = gainAt(i, co); i ? g.lineTo(X(i), GY(d)) : g.moveTo(X(i), GY(d)); } g.stroke(); }
         g.strokeStyle = C.blue; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= n; i++) i ? g.lineTo(X(i), GY(gs[i])) : g.moveTo(X(i), GY(gs[i])); g.stroke(); g.lineWidth = 1;
+        if (o.kind !== 'cubic' && o.W > 0) { const co = { ...o, W: 0, A }; g.strokeStyle = C.fg1; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); for (let i = 0; i <= n; i++) { const d = gainAt(i, co); i ? g.lineTo(X(i), GY(d)) : g.moveTo(X(i), GY(d)); } g.stroke(); g.setLineDash([]); }
       } }
     // 3 · the spectrum
     { const top = 0, bot = -160, X = (k) => B3.x + 24 + Math.log2(k) / 8 * (B3.w - 32), Y = (d) => B3.y + 28 + (top - d) / (top - bot) * (B3.h - 44);
@@ -554,7 +622,8 @@ registerProcessor('knee-on-the-curve', KneeOnTheCurve);
         for (let k = 1; k <= KN.K; k += 2) { const d = KN.dB(st.b[k]); if (d < bot) continue; g.strokeStyle = k === 1 ? C.fg1 : C.amber; g.beginPath(); g.moveTo(X(k), Y(bot)); g.lineTo(X(k), Y(d)); g.stroke(); }
         if (st.top > 1 && o.kind !== 'cubic') {
           let m = 0; for (let k = 16; k < 32; k++) m = Math.max(m, st.b[k]); const d0 = KN.dB(m);
-          for (const [sl, lab] of [[-12, '−12 dB/oct'], [-18, '−18']]) { g.strokeStyle = sl === -12 ? 'rgba(200,200,216,0.55)' : 'rgba(74,143,255,0.8)'; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(16), Y(d0 + 8)); g.lineTo(X(256), Y(d0 + 8 + sl * 4)); g.stroke(); g.setLineDash([]); g.fillStyle = g.strokeStyle; g.textAlign = 'right'; g.fillText(lab, X(16) - 4, Y(d0 + 8) + (sl === -12 ? -4 : 10)); }
+          const met = !['line', 'corner'].includes(step().key);   // the −18 slope is the knee's, and waits for the step that meets it
+          for (const [sl, lab] of [[-12, '−12 dB/oct'], [-18, '−18 dB/oct']]) { if (sl === -18 && !met) continue; const col = sl === -12 ? 'rgba(200,200,216,0.75)' : 'rgba(74,143,255,0.9)'; g.strokeStyle = col; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(16), Y(d0 + 8)); g.lineTo(X(256), Y(d0 + 8 + sl * 4)); g.stroke(); g.setLineDash([]); const ly = B3.y + (sl === -12 ? 26 : 39), tw = g.measureText(lab).width; g.fillStyle = 'rgba(18,18,26,0.85)'; g.fillRect(B3.x + B3.w - 12 - tw, ly - 9, tw + 6, 12); g.fillStyle = col; g.textAlign = 'right'; g.fillText(lab, B3.x + B3.w - 9, ly); }
         }
       } else { g.fillStyle = C.warn; g.textAlign = 'center'; g.fillText('nothing to measure', B3.x + B3.w / 2, B3.y + B3.h / 2); }
     }

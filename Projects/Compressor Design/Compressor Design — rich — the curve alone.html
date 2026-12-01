@@ -170,6 +170,8 @@ const CV_CORE = function () {
   // The gain is what is left when the input is taken from the output: 0 under the threshold, negative over it.
   // out − in is (T − in) × (1 − 1/R); written that way, rounding cannot push it above 0, and at 1:1 it is exactly 0.
   function gainDb(L, T, R) { return L > T ? (T - L) * (1 - 1 / R) : 0; }
+  // The fader the last step compares with: one multiplier for a whole note, the rule's gain at the note's peak.
+  function faderGain(P, T, R) { return lin(gainDb(P, T, R)); }
   // No memory: the level is the size of this one sample, and the gain is the rule's gain for that level.
   function shape(x, T, R) {
     const a = x < 0 ? -x : x; if (a < 1e-15) return x;
@@ -197,7 +199,7 @@ const CV_CORE = function () {
   // The phrase: eight plucked notes, each with its own peak level in dB.
   const NOTES = [[220.00, -6], [329.63, -24], [261.63, -12], [329.63, -24], [220.00, -3], [392.00, -18], [293.66, -9], [329.63, -24]];
   function phrase() {
-    const len = Math.round(0.375 * SR), at = Math.round(0.004 * SR), fade = Math.round(0.012 * SR), tau = 0.22 * SR;
+    const len = Math.round(0.375 * SR), at = Math.round(0.004 * SR), fade = Math.round(0.012 * SR), tau = 0.12 * SR;   // every note is under −18 dB before it ends
     const x = new Float32Array(len * NOTES.length), notes = [];
     NOTES.forEach((nt, k) => {
       const f = nt[0], P = nt[1], A = lin(P);
@@ -223,13 +225,15 @@ const CV_CORE = function () {
     for (let i = 0; i < n; i++) both[i] = quiet[i] + loud[i];
     return { quiet, loud, both, notes };
   }
-  return { SR, M, K, dB, lin, curve, gainDb, shape, measure, over, tone, phrase, pair, NOTES, PAIR };
+  return { SR, M, K, dB, lin, curve, gainDb, faderGain, shape, measure, over, tone, phrase, pair, NOTES, PAIR };
 };
 const CV = CV_CORE();
 </script>
 <script>
 // The audio thread. Its compressor is CV.shape and nothing else: the source of the core above is put in here whole,
 // so what plays is what the page draws and what the check measures. It reports the peaks it saw, in and out.
+// A change of threshold or ratio is crossfaded over 256 samples, old setting to new, so a control makes no sound
+// of its own; that gives the controls a ramp and the signal no memory.
 // No DynamicsCompressor follows it: a second compressor would be heard as this one. With R at 1 or more the
 // output is never larger than the input, and the master gain is a half.
 const WORKLET = `
@@ -237,14 +241,21 @@ const CV = (${CV_CORE.toString()})();
 class CurveAlone extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.T = -18; this.R = 1; this.n = 0; this.pi = 0; this.po = 0;
-    this.port.onmessage = (e) => { const d = e.data; if (typeof d.T === 'number') this.T = d.T; if (typeof d.R === 'number') this.R = d.R; };
+    this.cur = { T: -18, R: 1 }; this.old = null; this.next = null; this.f = 0; this.ran = false; this.n = 0; this.pi = 0; this.po = 0;
+    this.port.onmessage = (e) => {
+      const d = e.data, was = this.next || this.cur, s = { T: typeof d.T === 'number' ? d.T : was.T, R: typeof d.R === 'number' ? d.R : was.R };
+      if (s.T === was.T && s.R === was.R) return;
+      if (this.ran) this.next = s; else this.cur = s;
+    };
   }
   process(inputs, outputs) {
     const out = outputs[0]; if (!out || !out[0]) return true;
-    const x = inputs[0] && inputs[0][0], L = out[0], n = L.length, T = this.T, R = this.R;
+    const x = inputs[0] && inputs[0][0], L = out[0], n = L.length, FADE = 256; this.ran = true;
     for (let i = 0; i < n; i++) {
-      const v = x ? x[i] : 0, y = CV.shape(v, T, R); L[i] = y;
+      if (!this.old && this.next) { this.old = this.cur; this.cur = this.next; this.next = null; this.f = 0; }
+      const v = x ? x[i] : 0; let y = CV.shape(v, this.cur.T, this.cur.R);
+      if (this.old) { const a = (this.f + 1) / FADE; y = (1 - a) * CV.shape(v, this.old.T, this.old.R) + a * y; if (++this.f >= FADE) this.old = null; }
+      L[i] = y;
       const a = v < 0 ? -v : v, b = y < 0 ? -y : y; if (a > this.pi) this.pi = a; if (b > this.po) this.po = b;
     }
     for (let c = 1; c < out.length; c++) out[c].set(L);
@@ -265,10 +276,10 @@ registerProcessor('curve-alone', CurveAlone);
   const STEPS = [
     { key: 'wire', kind: 'tone', focus: -1, rail: 'a wire', title: 'A wire',
       say: 'Start with the ratio at 1:1. Every level comes out as it went in, so the box is a wire. The tone you hear is the tone that went in, the gain sits at 0 dB, and the spectrum is one line. Move the tone’s level and the only thing that changes is how loud it is. Any later step comes back to this one when its ratio is set to 1.',
-      hear: 'a 220 Hz tone through a ratio of 1:1',
+      hear: 'a 220.5 Hz tone through a ratio of 1:1',
       eq: ['y[n] = g[n] · x[n],   g = 1', '(each sample out) = (a gain) × (the same sample in); at 1:1 the gain is always 1, which is 0 dB'], eq2: ['', ''] },
     { key: 'rule', kind: 'tone', focus: 0, rail: 'the rule', title: 'The rule',
-      say: 'Now the fader gets its rule: a threshold at −18 dB and a ratio of 4:1. Under the threshold nothing happens. Over it, every 4 dB in gives 1 dB more out. The left-hand chart is that rule, level in against level out, and the dot is the tone’s peak. Push the tone past the threshold and read the numbers under the charts: level in, level out, and the gain, which is the gap between them. Press Play and you hear the tone turned down. You also hear something the rule did not mention.',
+      say: 'Now the fader gets its rule: a threshold and a ratio, −18 dB and 4:1 until you move them. Under the threshold nothing happens. Over it, at 4:1, every 4 dB in gives 1 dB more out. The left-hand chart is that rule, level in against level out, and the dot is the tone’s peak. Move the tone’s level across the threshold and read the numbers under the charts: level in, level out, and the gain, which is the gap between them. Press Play and you hear the tone turned down. You also hear something the rule did not mention.',
       hear: 'the tone through the rule; move its level, the threshold, the ratio',
       eq: ['out = in   (in ≤ T)        out = T + (in − T) ÷ R   (in > T)', '(level out) = (level in) under the threshold; over it, (the threshold) + (how far over) ÷ (the ratio)'],
       eq2: ['gain = out − in', '(the gain, in dB) = (level out) − (level in): zero under the threshold, below zero over it'] },
@@ -278,7 +289,7 @@ registerProcessor('curve-alone', CurveAlone);
       eq: ['L[n] = 20 · log10 |x[n]|', '(the level the rule sees) = (the size of this one sample, in decibels); no sample before it counts'],
       eq2: ['g[n] = 10 ^ (gain(L[n]) ÷ 20)', '(the gain on this sample) = (the rule’s gain for this sample’s own level), turned from decibels back into a multiplier'] },
     { key: 'harm', kind: 'tone', focus: 2, rail: 'harmonics', title: 'A bent wave is new harmonics',
-      say: 'A wave that has changed shape has changed spectrum. The right-hand chart shows what the bending added: harmonics at 3, 5, 7 and on, the odd multiples of the tone, because both halves of the wave are pressed the same way. Raise the ratio and they grow. At the top of the ratio’s travel it is ∞, the rule lies flat, and the box is a clipper: the wave is cut off at the threshold. The edge you heard two steps ago was these.',
+      say: 'A wave that has changed shape has changed spectrum. The right-hand chart shows what the bending added: harmonics at 3, 5, 7 and on, the odd multiples of the tone, because both halves of the wave are pressed the same way. Raise the ratio and they grow against what is left of the tone; the numbers under the charts give that share. At the top of the ratio’s travel it is ∞, the rule lies flat, and the box is a clipper: the wave is cut off at the threshold. The edge you heard two steps ago was these.',
       hear: 'the tone; raise the ratio to ∞ and it is a clipper',
       eq: ['R = ∞:   |y| = 10 ^ (T ÷ 20)   wherever |x| is over the threshold', 'at an infinite ratio every sample over the threshold comes out at the threshold: the wave is clipped there'],
       eq2: ['share of the first = √(power of everything else) ÷ √(power of the first harmonic)', 'the harmonics all together, as a share of the tone itself (total harmonic distortion)'] },
@@ -289,7 +300,7 @@ registerProcessor('curve-alone', CurveAlone);
     { key: 'test', kind: 'pair', focus: -1, rail: 'down, at a price', title: 'Turned down, at a price',
       say: 'The page makes a claim about a box like this one, and this step tests it. Two held notes go in, a quiet one at −24 dB and a loud one at −6 dB, so 18 dB apart. Before you look at any numbers, answer: coming out, are they still 18 dB apart, or closer together? Then compare two ways of obeying the same rule. One is this lesson’s box, the curve on every sample. The other is a fader moved once for each note to where the rule says, and left there. The page’s claim is under your answer.',
       hear: 'a quiet note, then a loud one, 18 dB apart',
-      eq: ['fader:   g = gain(the note’s peak),   held for the whole note', '(the fader’s gain) = (the rule’s gain for the note’s loudest point), one number a note, and it does not move inside the note'],
+      eq: ['fader:   g = 10 ^ (gain(the note’s peak) ÷ 20),   held for the whole note', '(the fader’s gain) = (the rule’s gain for the note’s loudest point), one number a note, and it does not move inside the note'],
       eq2: ['', ''] },
   ];
   const step = () => STEPS[S.step];
@@ -324,8 +335,8 @@ registerProcessor('curve-alone', CurveAlone);
     if (!ctx) return; const t = ctx.currentTime, r = R(), tc = fast ? 0.001 : 0.012, pair = step().kind === 'pair';
     G.node.port.postMessage({ T: S.T, R: r });
     G.level.gain.setTargetAtTime(CV.lin(S.P), t, tc);
-    G.fq.gain.setTargetAtTime(CV.lin(CV.gainDb(CV.PAIR.quiet, S.T, r)), t, tc);
-    G.fl.gain.setTargetAtTime(CV.lin(CV.gainDb(CV.PAIR.loud, S.T, r)), t, tc);
+    G.fq.gain.setTargetAtTime(CV.faderGain(CV.PAIR.quiet, S.T, r), t, tc);
+    G.fl.gain.setTargetAtTime(CV.faderGain(CV.PAIR.loud, S.T, r), t, tc);
     const fader = pair && S.ab === 'fader';
     G.curveBus.gain.setTargetAtTime(fader ? 0 : 1, t, 0.012); G.faderBus.gain.setTargetAtTime(fader ? 1 : 0, t, 0.012);
   }
@@ -346,13 +357,14 @@ registerProcessor('curve-alone', CurveAlone);
     voice = { items, t0, dur };
   }
   function stopSound() { playing = false; stopVoice(); liveM = null; $('play').textContent = 'Play'; $('live').textContent = ''; }
+  let busy = false;                                                      // a second click while the worklet loads does nothing
   async function play() {
-    soundErr = '';
+    if (busy) return; busy = true; soundErr = '';
     try { if (!ctx) await build(); if (ctx.state !== 'running') await ctx.resume(); }
-    catch (e) { soundErr = 'The sound did not start in this browser: ' + (e && e.message ? e.message : e); writeMeter(); return; }
-    playing = true; $('play').textContent = 'Stop'; startVoice();
+    catch (e) { busy = false; soundErr = 'The sound did not start in this browser: ' + (e && e.message ? e.message : e); writeMeter(); return; }
+    busy = false; playing = true; $('play').textContent = 'Stop'; startVoice();
   }
-  $('play').onclick = () => (playing ? stopSound() : play());
+  $('play').onclick = () => { if (busy) return; playing ? stopSound() : play(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stopSound(); });
   const refresh = () => { writeMeter(); push(false); };
 
@@ -421,7 +433,8 @@ registerProcessor('curve-alone', CurveAlone);
           + (gq === 0 ? 'The quiet note is under the threshold and comes out untouched. ' : `The quiet note is over the threshold too, and comes out at ${num(q.peak)} dB. `)
           + `The loud note’s peak comes out at <b>${num(l.peak)} dB</b>, where the rule puts it, so peaks that went in ${gapIn} dB apart come out <b>${num(gapPk)} dB</b> apart. By average level, the RMS, they come out <b>${num(gapRms)} dB</b> apart. The dynamics did change. `
           + `And the harmonics are there: the loud note’s 3rd harmonic is <b>${num(CV.dB(l.h[3] / l.h[1]))} dB</b> against its first, and its harmonics all together are <b>${num(100 * l.thd, 0)}%</b> of the first. `
-          + `The fader, moved once a note to where the same rule says, puts the peaks in the same places and adds no harmonics at all.`
+          + `The fader, moved once a note to where the same rule says, puts the peaks in the same places and adds no harmonics at all. `
+          + (() => { const d = l.rms - (CV.PAIR.loud + CV.dB(Math.SQRT1_2) + gl); return `Its two notes come out ${num(gapPk)} dB apart by peak and by average alike. The curve leaves the loud note <b>${num(d)} dB</b> louder on average than the fader does, so the switch above changes loudness a little as well as tone.`; })()
           + `<br><br>The page’s claim: with no memory a compressor still turns the loud down, and pays for it in harmonics, because the gain moves inside every cycle. It holds, each part of it. The harmonics are the price of having no memory: this gain moves inside every cycle, where a fader’s holds still. The knee softens them, and the detector and the ballistics after it slow the gain down until it moves like the fader. Which you notice first, the loud coming down or the harmonics, is for your ears, and the switch above is there for that.`;
       }
     }
@@ -515,7 +528,7 @@ registerProcessor('curve-alone', CurveAlone);
       else { const H = 352, { g, w } = fit(c, H); g.clearRect(0, 0, w, H); g.font = '10.5px JetBrains Mono, monospace'; drawStrip(g, w, H); }
     }
     let lv = '';
-    if (playing && liveM && !(kind === 'pair' && S.ab === 'fader') && liveM.pi > 1e-6) lv = `heard now, measured in the audio thread: peak in <b>${num(CV.dB(liveM.pi))} dB</b> · peak out <b>${num(CV.dB(liveM.po))} dB</b>`;
+    if (playing && liveM && !(kind === 'pair' && (S.ab === 'fader' || !S.ans)) && liveM.pi > 1e-6) lv = `heard now, measured in the audio thread: peak in <b>${num(CV.dB(liveM.pi))} dB</b> · peak out <b>${num(CV.dB(liveM.po))} dB</b>`;
     if (lv !== lastLive) { lastLive = lv; $('live').innerHTML = lv; }
   }
 

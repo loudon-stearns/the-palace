@@ -114,6 +114,27 @@
         "by": "the working session · placed by the Concierge",
         "round": "the scroll's Plan, first move: Hear the curve alone"
       },
+      "challenge": {
+        "date": "2026-12-01",
+        "by": "challenger · claude-fable-5-2 · a fresh read-only subagent of the working session, given the piece and the page; it recomputed the lesson's numbers with its own math and drove the page in headless Chromium; it cannot hear, and said so",
+        "verdicts": [
+          {
+            "file": "Compressor Design — rich — the curve alone.html",
+            "verdict": "keep",
+            "why": "In the challenger's words, as the working session relays them: \"Every number the lesson prints matches my own recomputation, and what plays is the core, sample for sample, in a real browser. I found no click, clipping, DC, doubled voice, or sound before a click. What is wrong is small and at the edges: the last step leaks its own answer, the A/B has an unstated level difference, one sentence is contradicted by its picture at deep thresholds, two controls step unsmoothed, and the check covers less than its PASS lines suggest. None of it needs a remake.\""
+          }
+        ],
+        "remade": [
+          {
+            "file": "Compressor Design — rich — the curve alone.html",
+            "date": "2026-12-01",
+            "kind": "repaired after the challenge; the phrase's sound changed",
+            "what": "The test step's live line now waits for the answer, as the picture does. The verdict says the fader's notes come out the same distance apart by peak and by average, and that the curve leaves the loud note 1.7 dB louder on average. A change of threshold or ratio is crossfaded over 256 samples in the worklet. The fader's gain is in the core and the check holds the page's two fader gains to it. The check asserts that neither page makes a DynamicsCompressor, and its header says what it does not reach. The plucks decay in 0.12 s where they took 0.22, so every note falls under the threshold before it ends; this changes how the phrase sounds, in both lessons. A second click on Play while the worklet loads does nothing. Left, and named by the challenger as staging to weigh, not defects: the last step carries two new things at once; steps 1 to 4 draw all three charts; the 12 ms fade-in softens the first pluck on the first pass only.",
+            "by": "the working session, from the challenger's report; placed by the Concierge",
+            "second_verdict": "none: the repairs have not been challenged again"
+          }
+        ]
+      },
       "made": "2026-11-30",
       "pieces": [
         {
@@ -201,13 +222,31 @@
         "round": "proposal-round-2026-11"
       },
       "challenge": {
-        "date": "2026-11-03",
-        "by": "challenger · claude-opus-5-5",
+        "date": "2026-12-01",
+        "by": "challenger · claude-fable-5-2 · a fresh read-only subagent of the working session, given the piece and the page; it recomputed the lesson's numbers with its own math and drove the page in headless Chromium; it cannot hear, and said so",
         "verdicts": [
           {
             "file": "Compressor Design — rich — the knee in the spectrum.html",
-            "verdict": "remake",
-            "why": "The strongest test on the face, and its findings recheck independently (corner ~−11 dB/oct, knee −15.6 to −19.3, no stop; cubic stops at the 3rd). But its tone loop is 88 200 samples of a 400-sample cycle, 220.5 cycles, so every 2 s the tone flips polarity with a slope jump (seam 2nd difference 127× anything inside): a corner in the piece about corners. Fix: n = 400 * Math.round(sec * SR / 400) in KN.tone, and a check that the loop is whole cycles."
+            "verdict": "keep",
+            "why": "Keep, with three repairs before it is played. In the challenger's words, as the working session relays them: \"The compressor is right: my own curve, gain, sample-bender and FFT agree with the lesson's cores to 0.007 dB at every harmonic I compared, the worklet plays what is drawn, and the page's claim holds (the corner settles at 12.0 dB/oct, the knee at 18.05 dB/oct out to the 65,536th harmonic, at every width I tried). What is wrong sits around that core: the last step's verdict is a fixed paragraph that prints false sentences at many reachable settings, the edges step clicks hard when a ratio button is pressed, and one edge sentence contradicts the page.\""
+          }
+        ],
+        "remade": [
+          {
+            "file": "Compressor Design — rich — the knee in the spectrum.html",
+            "date": "2026-11-03",
+            "kind": "the file was remade",
+            "what": "The first challenge, on 2026-11-03 by challenger · claude-opus-5-5, gave the piece as it then was a remake: The strongest test on the face, and its findings recheck independently (corner ~−11 dB/oct, knee −15.6 to −19.3, no stop; cubic stops at the 3rd). But its tone loop is 88 200 samples of a 400-sample cycle, 220.5 cycles, so every 2 s the tone flips polarity with a slope jump (seam 2nd difference 127× anything inside): a corner in the piece about corners. Fix: n = 400 * Math.round(sec * SR / 400) in KN.tone, and a check that the loop is whole cycles. Remade the same day (13fb0002).",
+            "by": "maker · claude-opus-5-5",
+            "second_verdict": "none at the time"
+          },
+          {
+            "file": "Compressor Design — rich — the knee in the spectrum.html",
+            "date": "2026-12-01",
+            "kind": "rebuilt on the first lesson, then repaired after the challenge",
+            "what": "Rebuilt on the first lesson's compressor on Loudon's \"Yes, rebuild it\", relayed by the working session (d3697a83), then challenged and repaired. The test's verdict is now worked out at the setting, in the core where the check runs it, and the fixed sentence about the 323rd to the 737th harmonic is gone. Every change of setting is crossfaded over 256 samples in the worklet. A ratio under 1 plays at the level of the tone going in, and the cubic at the knee's peak level. \"That is the step\" prints only at a width of 0. The edges step says the page names four edges of the formula. The phrase step says when the knee changes no note by 1 dB. One AudioContext however fast Play is clicked. Left, and named by the challenger: whether the knee is audible on the phrase at any width is for an ear; at phone width the table's one changing column is off to the right; the cubic first appears at the proof step.",
+            "by": "the working session, from the challenger's report; placed by the Concierge",
+            "second_verdict": "none: the repairs have not been challenged again"
           }
         ]
       },
@@ -218,10 +257,10 @@
           "origin": "made",
           "by": "maker · claude-opus-5-5 · Web Audio; rebuilt on the first lesson by the working session · Web Audio Worklet, 2026-12-01",
           "title": "The knee in the spectrum · from a straight line to whether the harmonics stop",
-          "caption": "**Do the knee's harmonics ever stop?** The first lesson's compressor with a width added to its corner. A 110 Hz tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound. Six steps: the straight line; the hard corner, which is the first lesson as it was, whose harmonics fall about 12 dB per octave; the quadratic knee, whose fall about 18; the page's four edge cases; the first lesson's phrase, where the knee turns down a note on the threshold that the corner leaves alone; and last you answer whether the knee's harmonics ever stop before the numbers show. They fall faster than the corner's and do not stop: the chart ends at the 255th, but they stay above −140 dB to somewhere between the 323rd and 737th; a cubic beside them stops at the 3rd harmonic.",
+          "caption": "**Do the knee's harmonics ever stop?** The first lesson's compressor with a width added to its corner. A 110 Hz tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound. Six steps: the straight line; the hard corner, which is the first lesson as it was, whose harmonics fall about 12 dB per octave; the quadratic knee, whose fall about 18; the page's four edge cases; the first lesson's phrase, where the knee turns down a note on the threshold that the corner leaves alone; and last you answer whether the knee's harmonics ever stop before the numbers show. They fall faster than the corner's and do not stop; a cubic beside them stops at the 3rd harmonic.",
           "near": "The quadratic is not arbitrary",
           "place": "band",
-          "height": 1460
+          "height": 1500
         }
       ],
       "made_against": "337564bfe7da",

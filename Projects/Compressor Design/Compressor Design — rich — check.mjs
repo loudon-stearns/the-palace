@@ -18,6 +18,8 @@
 // It pulls each page's core <script id="…-core"> out of the HTML, runs it in a Node sandbox, and compares
 // against equations written here on their own. PASS/FAIL per claim, INFO for numbers worth reading; exits 1
 // on any FAIL. Reads only; writes nothing.
+// What it does not reach: the pages' audio graphs beyond the lines named below, their pictures, and their words. Those
+// are seen in a browser (conform.mjs --browser, and a maker's or challenger's drive), and heard by a person.
 
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -249,10 +251,37 @@ console.log('— the knee, built on the curve —');
     const t = KN.tone().subarray(0, 4096), lvl = Math.pow(10, -6 / 20);
     const z = run(mk({ R: 0, W: 6, lvl }), t);
     check('R = 0: nothing plays', z.yL.every((v) => v === 0) && z.yR.every((v) => v === 0), `${z.n} samples of a −6 dB tone in, all zero out`);
-    const pkOut = Math.pow(10, KN.curve(-6, T, 0.5, 6) / 20), trim = 0.9 / pkOut, before = knee.posts.length, e = run(mk({ R: 0.5, W: 6, lvl, trim }), t); let top = 0, eg = 0;
+    const pkOut = Math.pow(10, KN.curve(-6, T, 0.5, 6) / 20), trim = KN.trim({ T, R: 0.5, W: 6, P: -6 }), before = knee.posts.length, e = run(mk({ R: 0.5, W: 6, lvl, trim }), t); let top = 0, eg = 0;
     for (let i = 0; i < e.n; i++) { top = Math.max(top, Math.abs(e.yL[i])); eg = Math.max(eg, Math.abs(e.yL[i] - Math.fround(KN.shape(t[i] * lvl, { T, R: 0.5, W: 6 }) * trim))); }
     const rep = knee.posts[knee.posts.length - 1];
-    check('R under 1: out is louder than in, the trim keeps what is played at 0.9 of full scale, and the peaks reported are the compressor’s own, before the trim', pkOut > 1 && Math.abs(top - 0.9) < 1e-3 && eg === 0 && knee.posts.length === before + 1 && Math.abs(rep.po - pkOut) < 1e-3 && Math.abs(rep.pi - lvl) < 1e-6, `the compressor’s peak ${dBv(pkOut).toFixed(2)} dB; played at ${top.toFixed(4)}; reported in ${dBv(rep.pi).toFixed(2)} dB, out ${dBv(rep.po).toFixed(2)} dB`);
+    check('R under 1: out is louder than in, the page’s own trim plays it at the level of the tone going in, and the peaks reported are the compressor’s own, before the trim', pkOut > 1 && Math.abs(top - lvl) < 1e-4 && eg === 0 && knee.posts.length === before + 1 && Math.abs(rep.po - pkOut) < 1e-3 && Math.abs(rep.pi - lvl) < 1e-6, `the compressor’s peak ${dBv(pkOut).toFixed(2)} dB; played at ${dBv(top).toFixed(2)} dB; reported in ${dBv(rep.pi).toFixed(2)} dB, out ${dBv(rep.po).toFixed(2)} dB`);
+    let one = true; for (const R of [1, 2, 4, Infinity]) for (const W of [0, 6, 24]) for (const P of [-30, -6, 0]) if (KN.trim({ T, R, W, P }) !== 1) one = false;
+    const ct = KN.trim({ kind: 'cubic', T, R: R4, W: 6, P: -6 }), cpk = (2 / 3) * lvl * ct;
+    check('with R at 1 or more nothing is trimmed, whatever the level; the cubic is played at the knee’s peak level', one && Math.abs(dBv(cpk) - KN.curve(-6, T, R4, 6)) < 1e-9, `the cubic’s trim ${dBv(ct).toFixed(2)} dB puts its peak at ${dBv(cpk).toFixed(2)} dB, the knee’s at ${KN.curve(-6, T, R4, 6).toFixed(2)} dB`);
+    // a change of setting while the tone plays: no step of its own, and after 256 samples it is the new setting exactly
+    const long = KN.tone().subarray(0, 8192), step = (y, a, b) => { let m = 0; for (let i = Math.max(1, a); i < b; i++) m = Math.max(m, Math.abs(y[i] - y[i - 1])); return m; };
+    const sw = (from, to) => { const p = mk({ lvl, ...from }), y = new Float32Array(8192); for (let i = 0; i < 8192; i += 128) { if (i === 4096) p.port.onmessage({ data: msg({ lvl, ...to }) }); const o = [new Float32Array(128), new Float32Array(128)]; p.process([[long.subarray(i, i + 128)]], [o]); y.set(o[0], i); }
+      const fresh = run(mk({ lvl, ...to }), long).yL; let after = 0; for (let i = 4096 + 256; i < 8192; i++) after = Math.max(after, Math.abs(y[i] - fresh[i]));
+      return { ratio: step(y, 4096, 4096 + 257) / Math.max(step(y, 2048, 4096), step(fresh, 4096 + 256, 8192)), after }; };
+    const t5 = KN.trim({ T, R: 0.5, W: 6, P: -6 }), cases = [['4 → 0.5', { W: 6 }, { W: 6, R: 0.5, trim: t5 }], ['0.5 → 0', { W: 6, R: 0.5, trim: t5 }, { W: 6, R: 0 }], ['0 → 4', { W: 6, R: 0 }, { W: 6 }], ['∞ → 0.5', { W: 6, R: Infinity }, { W: 6, R: 0.5, trim: t5 }], ['the knee → the cubic', { W: 6 }, { kind: 'cubic', W: 6, A: lvl, trim: ct }], ['the corner → the knee', {}, { W: 6 }]].map(([name, a, b]) => ({ name, ...sw(a, b) }));
+    check('a button pressed while the tone plays makes no sound of its own: the change is crossfaded, and 256 samples later what plays is the new setting exactly', cases.every((r) => r.ratio < 1.5 && r.after === 0), cases.map((r) => `${r.name}: largest step ${r.ratio.toFixed(2)}× the steady tone’s`).join('; '));
+  }
+  // 6 · past the chart's top, and the test's verdict worked out at the setting
+  {
+    const ownShape = (x, R, W) => { const a = Math.abs(x); if (a < 1e-15) return x; const Lv = 20 * Math.log10(a); return Math.sign(x) * Math.pow(10, own(Lv, T, R, W) / 20); };
+    const N = 65536, A = Math.pow(10, -6 / 20), y = new Float64Array(N); for (let i = 0; i < N; i++) y[i] = ownShape(A * Math.sin(2 * Math.PI * i / N), R4, 6);
+    const dft = (k) => { let s = 0, c = 0; for (let i = 0; i < N; i++) { s += y[i] * Math.sin(2 * Math.PI * k * i / N); c += y[i] * Math.cos(2 * Math.PI * k * i / N); } return 2 * Math.hypot(s, c) / N; };
+    const f = KN.far({ T, R: R4, W: 6, P: -6 }), b1 = dft(1), g1 = Math.abs(dBv(f.probe[0]) - dBv(dft(1025) / b1)), g4 = Math.abs(dBv(f.probe[1]) - dBv(dft(4097) / b1));
+    check('the look past the chart is right: the piece’s 1025th and 4097th harmonics are the ones a plain Fourier sum of the page’s curve finds', g1 < 0.01 && g4 < 0.01, `1025th ${dBv(f.probe[0]).toFixed(2)} dB, 4097th ${dBv(f.probe[1]).toFixed(2)} dB under the first; gaps ${g1.toExponential(1)} and ${g4.toExponential(1)} dB`);
+    const rows = []; for (const P of [-17, -12, -6, 0]) for (const W of [0.25, 1, 3, 6, 12, 24]) rows.push({ P, W, ...KN.verdict({ T, R: R4, W, P }) });
+    const wide = rows.filter((r) => r.W >= 1), fmt = (r) => `W ${r.W}, peak ${r.P}: ${r.slope === null ? 'lost' : (-r.slope).toFixed(1)}`;
+    check('the knee’s harmonics do not stop: between the 512th and the 8191st they are still falling about 18 dB per octave, where the corner’s fall about 12, at every width from 1 to 24 dB', rows.every((r) => r.is === 'both') && wide.every((r) => r.slope !== null && r.slope < -17 && r.slope > -19.5 && r.coSlope < -11.5 && r.coSlope > -12.5), `${wide.filter((r) => r.P === -6).map(fmt).join('; ')}; all 16: ${Math.min(...wide.map((r) => -r.slope)).toFixed(2)} to ${Math.max(...wide.map((r) => -r.slope)).toFixed(2)}; the corner ${Math.min(...wide.map((r) => -r.coSlope)).toFixed(2)} to ${Math.max(...wide.map((r) => -r.coSlope)).toFixed(2)}`);
+    info('a knee a quarter of a dB wide, between the 512th and the 8191st', rows.filter((r) => r.W === 0.25).map(fmt).join('; ') + ' dB per octave');
+    info('where the knee’s last harmonic above −140 dB is, by setting', rows.filter((r) => r.W >= 3).map((r) => `W ${r.W}, peak ${r.P}: ${r.reach}`).join('; '));
+    const v0 = KN.verdict({ T, R: R4, W: 0, P: -6 }), vp = KN.verdict({ T, R: R4, W: 6, P: -30 }), vc = KN.verdict({ T, R: R4, W: 6, P: -19 }), vb = KN.verdict({ T, R: R4, W: 6, P: -6 });
+    check('the test’s verdict is worked out at the setting: no width, a tone under the knee, and a tone under the threshold each say there is nothing to compare; over the threshold it gives the numbers', v0.is === 'no width' && vp.is === 'pure' && vc.is === 'corner pure' && vc.knTop === 185 && vb.is === 'both' && vb.faster && !vb.lost && vb.reach > 255, `W 0: ${v0.is}; peak −30: ${vp.is}; peak −19: ${vc.is}, the knee reaching the ${vc.knTop}th; peak −6: ${vb.is}, the knee ${(-vb.knFall).toFixed(1)} against the corner ${(-vb.coFall).toFixed(1)} dB per octave on the chart, last above −140 dB the ${vb.reach}th`);
+    const sl = (x, W) => (KN.curve(x + 1e-6, T, Infinity, W) - KN.curve(x - 1e-6, T, Infinity, W)) / 2e-6;
+    check('R = ∞ with a 6 dB knee: the slope runs from 1 down to 0 across the knee, and is a step only at W = 0', Math.abs(sl(T - 2.9, 6) - 0.983) < 0.01 && Math.abs(sl(T, 6) - 0.5) < 1e-6 && Math.abs(sl(T + 2.9, 6) - 0.017) < 0.01 && Math.abs(sl(T - 0.01, 0) - 1) < 1e-6 && Math.abs(sl(T + 0.01, 0)) < 1e-6, `W 6: ${sl(T - 2.9, 6).toFixed(2)}, ${sl(T, 6).toFixed(2)}, ${sl(T + 2.9, 6).toFixed(2)}; W 0: ${sl(T - 0.01, 0).toFixed(2)} then ${Math.abs(sl(T + 0.01, 0)).toFixed(2)}`);
   }
 }
 
@@ -314,7 +343,9 @@ console.log('— the curve alone —');
     check('the harmonics are there: a −6 dB note’s 3rd harmonic is 13 dB under its first, and all of them are 24% of it', Math.abs(dBv(ol.h[3] / ol.h[1]) + 13.3) < 0.1 && Math.abs(ol.thd - 0.243) < 0.005 && Math.abs(l.thd - ol.thd) < 0.001, `3rd ${dBv(ol.h[3] / ol.h[1]).toFixed(2)} dB; share ${(100 * ol.thd).toFixed(1)}% here, ${(100 * l.thd).toFixed(1)}% in the piece`);
     check('the loud comes down, as the page claims: peaks 18 dB apart come out 9 dB apart, where the rule puts them', Math.abs(l.peak - CV.curve(-6, T, R4)) < 1e-9 && Math.abs(q.peak + 24) < 1e-9 && Math.abs(gapPk - 9) < 1e-9 && Math.abs((ol.peak - oq.peak) - 9) < 1e-6, `loud note out at ${l.peak.toFixed(2)} dB, quiet at ${q.peak.toFixed(2)} dB; apart ${gapPk.toFixed(2)} dB in the piece, ${(ol.peak - oq.peak).toFixed(2)} dB here`);
     check('by average level they come out 10.7 dB apart: the curve leaves the loud note 1.7 dB louder than a fader would', Math.abs(gapRms - 10.68) < 0.05 && Math.abs(gapRms - (ol.rms - oq.rms)) < 0.01, `${gapRms.toFixed(2)} dB in the piece, ${(ol.rms - oq.rms).toFixed(2)} dB here; the fader’s gap is the peaks’, 9 dB`);
-    const g = lin(CV.gainDb(-6, T, R4)), fad = ownMeasure(-6, T, R4, (x) => g * x);
+    const g = CV.faderGain(-6, T, R4), fad = ownMeasure(-6, T, R4, (x) => g * x);
+    { const html = readFileSync(join(HERE, 'Compressor Design — rich — the curve alone.html'), 'utf8');
+      check('the fader the page plays is the core’s: one multiplier a note, the rule’s gain at the note’s peak, and 1 for a note under the threshold', Math.abs(g - lin(own(-6, T, R4, 1e-12) + 6)) < 1e-12 && CV.faderGain(-24, T, R4) === 1 && html.includes('G.fq.gain.setTargetAtTime(CV.faderGain(CV.PAIR.quiet, S.T, r)') && html.includes('G.fl.gain.setTargetAtTime(CV.faderGain(CV.PAIR.loud, S.T, r)'), `the loud note’s fader ${dBv(g).toFixed(2)} dB, the quiet note’s ${dBv(CV.faderGain(-24, T, R4)).toFixed(2)} dB; the page’s two fader gains are set from CV.faderGain`); }
     check('a fader moved once a note puts the peak in the same place and adds no harmonics', Math.abs(fad.peak - l.peak) < 1e-9 && fad.thd < 1e-6, `peak ${fad.peak.toFixed(2)} dB; everything but the first ${fad.thd.toExponential(1)} of it`);
   }
   // 6 · what plays is the core: the worklet, run here with a stub for the audio thread
@@ -332,6 +363,14 @@ console.log('— the curve alone —');
     check('the worklet is built from the core’s own source, with nothing copied by hand', !!w && src.includes(hole) && !/Math\.pow|log10/.test(src.replace(hole, '')), 'its compressor is the one line CV.shape(v, T, R)');
     check('what plays is what is drawn: the worklet’s output is the core’s, sample for sample, on the whole phrase', gap === 0 && lr === 0, `${n} samples in blocks of 128; worst gap ${gap}, left against right ${lr}`);
     check('the worklet reports the peaks it saw, and with nothing connected it is silent', posts.length === Math.floor(n / 4096) && Math.abs(posts[0].pi - pk) === 0 && posts[0].po <= posts[0].pi && (() => { const o = [new Float32Array(128), new Float32Array(128)]; new P().process([[]], [o]); return o[0].every((v) => v === 0); })(), `${posts.length} reports; the first: in ${dBv(posts[0].pi).toFixed(2)} dB, out ${dBv(posts[0].po).toFixed(2)} dB`);
+    { // a control moved while the tone plays: crossfaded, no step of its own, and 256 samples later the new setting exactly
+      const tn = CV.tone().subarray(0, 8192).map((v) => v * lin(-6)), stepOf = (y, a, b) => { let m = 0; for (let i = Math.max(1, a); i < b; i++) m = Math.max(m, Math.abs(y[i] - y[i - 1])); return m; };
+      const go = (from, to) => { const q = new P(); q.port.onmessage({ data: from }); const y = new Float32Array(8192); for (let i = 0; i < 8192; i += 128) { if (i === 4096) q.port.onmessage({ data: to }); const o = [new Float32Array(128), new Float32Array(128)]; q.process([[tn.subarray(i, i + 128)]], [o]); y.set(o[0], i); }
+        const f = new P(); f.port.onmessage({ data: to }); const fy = new Float32Array(8192); for (let i = 0; i < 8192; i += 128) { const o = [new Float32Array(128), new Float32Array(128)]; f.process([[tn.subarray(i, i + 128)]], [o]); fy.set(o[0], i); }
+        let after = 0; for (let i = 4096 + 256; i < 8192; i++) after = Math.max(after, Math.abs(y[i] - fy[i])); return { ratio: stepOf(y, 4096, 4096 + 257) / Math.max(stepOf(y, 2048, 4096), stepOf(fy, 4096 + 256, 8192)), after }; };
+      const mv = [['ratio 1 → 1.5', { T, R: 1 }, { T, R: 1.5 }], ['ratio 4 → ∞', { T, R: 4 }, { T, R: Infinity }], ['threshold −18 → −30', { T, R: 4 }, { T: -30, R: 4 }], ['threshold −30 → 0', { T: -30, R: 4 }, { T: 0, R: 4 }]].map(([name, a, b]) => ({ name, ...go(a, b) }));
+      check('a control moved while the tone plays makes no sound of its own: the change is crossfaded, and 256 samples later what plays is the new setting exactly', mv.every((r) => r.ratio < 1.5 && r.after === 0), mv.map((r) => `${r.name}: largest step ${r.ratio.toFixed(2)}× the steady tone’s`).join('; ')); }
+    check('no second compressor follows either lesson’s worklet', !html.includes('createDynamicsCompressor') && !readFileSync(join(HERE, 'Compressor Design — rich — the knee in the spectrum.html'), 'utf8').includes('createDynamicsCompressor'), 'neither page makes a DynamicsCompressor');
   }
   // 7 · the sounds are what the piece says they are
   {

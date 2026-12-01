@@ -68,6 +68,23 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="challenged-2026-12-01-the-first-two-lessons" -->
+### 2026-12-01 — The first two lessons, challenged, kept and repaired
+
+Two readers who made neither lesson went over them, one each: the curve alone, and the knee in the spectrum as rebuilt this afternoon. Each worked the numbers out for itself and drove the real page in a headless browser. Both verdicts were keep. No new word from Loudon is behind this; it finishes what the rebuild left unchecked, and he has still seen and heard neither lesson as it now stands.
+
+What they found was around the edges, and the working session repaired it. The first lesson's last step gave away its own answer before the guess; it now waits. The knee lesson's last step printed one fixed paragraph that went false when a slider moved; its verdict is now worked out at the setting. Pressing a ratio button used to click; every change of setting now crossfades.
+
+One repair changes what is heard. The phrase's plucked notes now die away faster, so that each falls under the threshold before it ends. The phrase sounds different in both lessons.
+
+Left as it is, and named: the first lesson's last step carries two new things at once; whether the knee can be heard on the phrase at any width is for an ear; on a phone the knee's table runs off to the right.
+
+**Artifacts:**
+- [the curve alone](Projects/Compressor Design/Compressor Design — rich — the curve alone.html)
+- [the knee in the spectrum](Projects/Compressor Design/Compressor Design — rich — the knee in the spectrum.html)
+
+<sub>hand-appended · two challenges and their repairs · sketch · proposal · the bundle's check 73 PASS, the piece checker 0 errors on both; the repairs have not been read by a challenger; seen in headless Chromium only; nobody has heard either lesson, the makers and the challengers included</sub>
+<!-- /scroll:entry -->
 <!-- scroll:entry id="rebuilt-2026-12-01-the-knee-in-the-spectrum" -->
 ### 2026-12-01 — The knee in the spectrum, rebuilt on the first lesson's compressor
 
