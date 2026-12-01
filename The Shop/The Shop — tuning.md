@@ -71,3 +71,11 @@ Found by five makers and their challengers working through `node Shop/shop.mjs r
 - from the light round's makers · 2026-11-30 · Again: `check` does not find an output in a subfolder. Blocked, Not Prompted's five jobs hash their outputs under `renders/` and `blender/`, and `check` on the folder reads 34 made files, 4 matching and 30 that nothing accounts for; some of the thirty are listed inputs under `kept/`, the same miss as the line above. Run by the Concierge on 2026-11-30. · owed a review
 - from the light round's makers · 2026-11-30 · Again: there is no quiet rerun. One piece, Blocked, Not Prompted, left four run lines and a lesson on ComfyUI's ledger, a line on Blender's and two on Drawn SVG's; the five pieces together left twelve on Drawn SVG's. A remake changes an output, so the lines cannot be avoided by care. · owed a review
 - from the Concierge · 2026-11-30 · A corrected claim does not reach provenance. Lao Tzu's `jobs.json` claim was corrected after its last run, so `provenance.json` and the section `present` writes from it still carry the earlier wording; and a comment-only edit to an input (Preset Oracle's `capture.mjs`) leaves its recorded hash stale with no way to say the change ran nothing. Both are noted by hand in the placed manifests. · owed a review
+
+## From the second light round's fourth five — 2026-12-01
+
+Carried here by the Concierge from placing the five pieces made through the bench on 2026-11-30 and 2026-12-01.
+
+- from the Concierge · 2026-12-01 · `present` links every output of every job on a Specialist's scroll, and nothing in a job file can leave one out. Steer the Generator's first job lists 37 copied BLUELINE files under `data/` as outputs, among them frames the piece keeps off its face, and a scroll shows a linked image in place. The bench wrote all 37 links to Drawn SVG's scroll; the Concierge took them out by hand and said so in the section, and presenting again would write them back. · owed a review
+- from the light round's makers · 2026-12-01 · Again: `check` does not find outputs in subfolders. Manim CE's twelve kill-test files, Wavetable Scanner's ten under `out/` and `v2/` and Steer the Generator's thirty-one read as files nothing accounts for, though their hashes match. Run by the Concierge on 2026-12-01: 4 of 16, 4 of 14 and 7 of 38. · owed a review
+

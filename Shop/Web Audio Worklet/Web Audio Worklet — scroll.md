@@ -56,6 +56,64 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-wavetable-scanner" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Wavetable Scanner's one piece
+
+The job the-current-waveform-line is the piece: placed on 2026-12-01 as a proposal in Wavetable Scanner's rich face, after a remake and a second verdict of keep with one fix to its words. The job the-bright-line is the first version, kept here, not placed. The other jobs are the renders and checks both stand on. The working session's word from Loudon on 2026-12-01 was to place it ("Place all five"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: Version 1 (render, worklet-check, centroids, the-bright-line) is kept as made and challenged (challenge.md: remake). Version 2 is render2, diff, colour and the-current-waveform-line, which is the piece now. worklet-check and centroids are the evidence of both. Nothing random: seed 0 is a placeholder.
+
+**What each piece claims, written before it was made:**
+- render: Not the piece: its base. The Sketch's own render of its centroid-sorted 6-frame table from the opening camera, at Position 0, 1 and 0.5, with the cursor plane's z, screen position, projected area and camera distance read out of the running page. Prediction written and hashed first (prediction.md, prediction.sha256); judged in judged.md.
+- worklet-check: Not the piece: a check. The page's own worklet source, run in Node at Position 0.5, gives the drawn cursor line (times the gain 0.55) to within 6e-8, at the vertices and between them at 220 Hz. Agreement is by construction; the check can only catch the two copies of the blend drifting apart, and a positive control (frames picked by rounding) shows it does. The compressor after the worklet is not modelled.
+- centroids: Not the piece: a check that the table the piece shows is sorted dull to bright by spectrum, as its label says, so that on it the colour sense and the spectrum sense of 'brightest' point at the same frame.
+- the-bright-line: The bright line in the landscape is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, shown in the instrument's own render and laid flat beside those two frames.
+- render2: Not the piece: the remake's base. The Sketch at device scale 2 (its own pixel-ratio cap), opening camera, table 2, Position 0.5, HUD hidden, drawn with the current waveform line visible and then hidden, nothing else changed.
+- diff: Not the piece: which pixels are the current waveform line (on/off difference, rules written in the script before the numbers), how they compare with the ridges near them, and the maker's amber tint laid on exactly those pixels.
+- colour: Not the piece: each ridge colour's luma on sRGB-encoded values and its relative luminance, labelled apart.
+- the-current-waveform-line: The remake. The current waveform line is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, found in the Sketch's own render by an on/off difference and tinted amber by the maker, then laid flat beside those two frames.
+
+**Each piece, and who has seen it:**
+- **render**, for Wavetable Scanner, Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames. · hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand) → Three.js · nobody has seen this yet
+- **worklet-check**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: Wavetable Scanner Sketch's AudioWorklet source, extracted from the page and run as written → Web Audio Worklet · nobody has heard this yet
+- **centroids**, for Wavetable Scanner, brightest at the back under a centroid sort · hand: centroids.py, an FFT of each frame of the Sketch's own decoded table · nobody has heard this yet
+- **the-bright-line**, for Wavetable Scanner, Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames. · Drawn SVG · nobody has seen this yet
+- **render2**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand) → Three.js · nobody has seen this yet
+- **diff**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: diff.py, an on/off pixel difference and a tint, numpy and Pillow · nobody has seen this yet
+- **colour**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: colour.py, arithmetic on the instrument's hex colours · nobody has heard this yet
+- **the-current-waveform-line**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · Drawn SVG · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [render: out/pos0.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/pos0.png)
+- [render: out/pos1.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/pos1.png)
+- [render: out/still.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/still.png)
+- [render: out/still-375-native.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/still-375-native.png)
+- [render: out/measure.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/measure.json)
+- [render: out/cursor-pos050.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/cursor-pos050.json)
+- [render: out/table.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/table.json)
+- [worklet-check: out/worklet_check.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/worklet_check.json)
+- [centroids: out/centroids.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/centroids.json)
+- [the-bright-line: the-bright-line.svg](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-bright-line.svg)
+- [the-bright-line: the-bright-line.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-bright-line.png)
+- [the-bright-line: out/look-375.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/look-375.png)
+- [render2: v2/on.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/on.png)
+- [render2: v2/off.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/off.png)
+- [render2: v2/render2.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/render2.json)
+- [diff: v2/mask.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/mask.png)
+- [diff: v2/diff.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/diff.json)
+- [diff: v2/tinted.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/tinted.png)
+- [colour: v2/colour.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/colour.json)
+- [the-current-waveform-line: the-current-waveform-line.svg](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-current-waveform-line.svg)
+- [the-current-waveform-line: the-current-waveform-line.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-current-waveform-line.png)
+- [the-current-waveform-line: v2/look-375.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/look-375.png)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/jobs.json)
+
+<sub>sketch, 8 jobs · every job made through the bench, 8 batches from 2026-11-30 by wavetable-scanner maker at 9ea8f06b, 06011a44 · folder Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/ · presented 2026-12-01 by the bench (Shop/shop.mjs present) on Web Audio Worklet's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="run-6b51e81946" -->
 ### 2026-11-15 — zoom-out, the block size: renderSizeHint 128 against 256, 512, 1024 in headless Chromium, and a page for the ear, probe
 

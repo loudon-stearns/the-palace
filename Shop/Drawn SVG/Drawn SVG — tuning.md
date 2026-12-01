@@ -93,3 +93,17 @@ What each drawing taught the Drawn SVG page. Each item names what the job showed
 - run · 2026-11-29 · the second light enrichment round (1 job: words-already-there; `Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/`), sketch · nothing new · by the bench
 - run · 2026-11-29 · the second light enrichment round (1 job: four-zones-v2; `Enrichment/light-round-2026-11-2/pieces/The Scroll/`), sketch · nothing new · by the bench
 - run · 2026-11-29 · the second light enrichment round (2 jobs: words-already-there, what-the-block-held; `Enrichment/light-round-2026-11-2/pieces/Blocked, Not Prompted/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: the-bright-line; `Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: notes-against-controls; `Enrichment/light-round-2026-11-2/pieces/Review Layer/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: notes-against-controls; `Enrichment/light-round-2026-11-2/pieces/Review Layer/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: the-reckoning; `Enrichment/light-round-2026-11-2/pieces/Seneca/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: the-reckoning; `Enrichment/light-round-2026-11-2/pieces/Seneca/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: eight-tests; `Enrichment/light-round-2026-11-2/pieces/Steer the Generator/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: eight-tests; `Enrichment/light-round-2026-11-2/pieces/Steer the Generator/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: notes-against-controls-v2; `Enrichment/light-round-2026-11-2/pieces/Review Layer/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: notes-against-controls-v2; `Enrichment/light-round-2026-11-2/pieces/Review Layer/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: the-reckoning-2; `Enrichment/light-round-2026-11-2/pieces/Seneca/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: the-current-waveform-line; `Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: the-reckoning-2; `Enrichment/light-round-2026-11-2/pieces/Seneca/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: one-clear-lead; `Enrichment/light-round-2026-11-2/pieces/Steer the Generator/`), sketch · nothing new · by the bench
+- run · 2026-12-01 · the second light enrichment round (1 job: where-the-lead-lives; `Enrichment/light-round-2026-11-2/pieces/Steer the Generator/`), sketch · nothing new · by the bench

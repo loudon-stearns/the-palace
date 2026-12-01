@@ -54,3 +54,5 @@ The first three were anticipated while the page was a stub; this build confirmed
 - read · 2026-11-29 · break the shader · the error box works well and tells him where to look · by the session holding the Shop baton · reviewed 2026-11-29 · no change: carried by his quoted words on Best used for; his answer reached the error box, not the context-loss restore
 - taken up · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-r128-against-r187/` · 2fb17ab7 · ledger: the three panes look the same with the box ticked · by the session holding the Shop baton
 - taken up · 2026-11-29 · `Shop/Three.js/proofs/2026-11-15-context-loss-and-glsl/` · 2fb17ab7 · ledger: the shader error box works well · by the session holding the Shop baton
+- run · 2026-11-30 · the second light enrichment round (1 job: render; `Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/`), sketch · nothing new · by the bench
+- run · 2026-11-30 · the second light enrichment round (1 job: render2; `Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/`), sketch · nothing new · by the bench

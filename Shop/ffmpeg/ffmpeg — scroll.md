@@ -53,6 +53,52 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-manim-ce" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Manim CE
+
+The job order-decides-2 is the piece, a looping WebP: placed on 2026-12-01 as a proposal in Manim CE's rich face, the second cut, kept on its second verdict. The job order-decides is the first cut, also kept by its challenger, and stays here, not placed. The job kill-test is the test the claim rests on. The working session's word from Loudon on 2026-12-01 was to place it ("Place all five"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: Two jobs, not the brief's one: the kill test's renders are made files and need their own provenance. No randomness, so seed is null. The kill test was first run by hand (render.log of that run was replaced when the bench re-ran it; the first run's MP4 hashes are kept in first-run-hashes.txt); its rule was hashed before that first render. order-decides-2 is the remake after the challenge (challenge.md); the first cut's files are kept as they were.
+
+**What each piece claims, written before it was made:**
+- kill-test: Written and hashed before the first render (kill-test/prediction.md, sha256 7b2b15e9…7a43): the original a94481f0 sync-arriving.py re-rendered freezes its arrows from about 0.5 s on; the same file with only driver = Mobject() and self.add(driver) moved before self.add(row) does not. If the swapped arrows freeze, the claim is dead.
+- order-decides: The maker's, from Manim CE 0.20.1's scene.py and one kill test: at the start of each play or wait, Manim paints once, as a still background, every mobject before the first one in the scene's list that is animated or has an updater. So the same in-place change from the same foreign updater freezes an arrow added before the driver and turns one added after it; always_redraw, the page's fix, also turns. Shown in one render of one scene. The page's claim is the anchor sentence.
+- order-decides-2: Second cut, after the challenge (keep): the same three dials, plus a still strip that draws the scene's list (left arrow · driver · middle arrow · right arrow) with a mark where 'painted once' ends and 'redrawn every frame' begins. The rule (maker's, from 0.20.1's scene.py, confirmed by the challenger's probe): the first mobject in the z-index-sorted, family-flattened list that is animated, carries an updater (itself or a submobject) or is in the foreground starts the redrawn part. Frames go straight to PNG, so the left arrow is identical in every frame at any difference.
+
+**Each piece, and who has seen it:**
+- **kill-test**, for Manim CE, In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving. · Manim CE: original.py and swapped.py, -ql, --disable_caching, one after the other → ffmpeg: cuts frames 0, 9, 15, 300 and 525 from each render → hand: diff.py applies the hashed pixel-diff rule to two crops · nobody has seen this yet
+- **order-decides**, for Manim CE, In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving. · Manim CE: loop.py, one scene, -qh with 2000x760 at 25 fps set in the source, --disable_caching, 75 frames → ffmpeg: cuts the MP4 into 75 PNG frames scaled to 1000 px wide (lanczos) → hand: img2webp (libwebp) assembles the frames as a lossless animated WebP, 40 ms a frame, looping; this Mac's ffmpeg has no WebP encoder → hand: check.py measures the WebP after assembly: frames, loop flag, durations, each arrow's angle in every frame · nobody has seen this yet
+- **order-decides-2**, for Manim CE, In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving. · Manim CE: loop2.py, -qh --format png, 2000x760 at 25 fps set in source, --disable_caching, 75 PNG frames → ffmpeg: scales the PNG frames to 1000 px wide (lanczos, rgb24 in and out; no video codec) → hand: img2webp (libwebp) assembles them as a lossless animated WebP, 40 ms a frame, looping → hand: check2.py measures the WebP after assembly, at any pixel difference · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [kill-test: kill-test/original.mp4](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/original.mp4)
+- [kill-test: kill-test/swapped.mp4](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/swapped.mp4)
+- [kill-test: kill-test/kill-test.json](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/kill-test.json)
+- [kill-test: kill-test/render.log](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/render.log)
+- [kill-test: kill-test/frames/original-0000.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0000.png)
+- [kill-test: kill-test/frames/original-0009.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0009.png)
+- [kill-test: kill-test/frames/original-0015.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0015.png)
+- [kill-test: kill-test/frames/original-0300.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0300.png)
+- [kill-test: kill-test/frames/original-0525.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0525.png)
+- [kill-test: kill-test/frames/swapped-0000.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0000.png)
+- [kill-test: kill-test/frames/swapped-0009.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0009.png)
+- [kill-test: kill-test/frames/swapped-0015.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0015.png)
+- [kill-test: kill-test/frames/swapped-0300.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0300.png)
+- [kill-test: kill-test/frames/swapped-0525.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0525.png)
+- [order-decides: order-decides.webp](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides.webp)
+- [order-decides: order-decides.mp4](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides.mp4)
+- [order-decides: check.json](Enrichment/light-round-2026-11-2/pieces/Manim CE/check.json)
+- [order-decides-2: order-decides-2.webp](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides-2.webp)
+- [order-decides-2: order-decides-2-frame31.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides-2-frame31.png)
+- [order-decides-2: check-2.json](Enrichment/light-round-2026-11-2/pieces/Manim CE/check-2.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Manim CE/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Manim CE/jobs.json)
+
+<sub>study, 3 jobs · every job made through the bench, 4 batches from 2026-11-30 by manim ce light maker at 9ea8f06b, 06011a44 · folder Enrichment/light-round-2026-11-2/pieces/Manim CE/ · presented 2026-12-01 by the bench (Shop/shop.mjs present) on ffmpeg's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-round-2026-11-walk" -->
 ### 2026-11-29 — One walk through the palace, second cut. 59 s: four notes first, then the walk they came from (five pages, four typed links, footsteps across each), what the walk turned up, and the four notes again.
 

@@ -53,6 +53,38 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-manim-ce" -->
+### 2026-11-30 — the second light enrichment round
+
+Made for this page through the Shop, beside: In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving.. Nothing here is wired into the page; that is still the page's call.
+
+The whole round, with what each piece claims and who has seen it, is on [Manim CE's scroll](Shop/Manim CE/Manim CE — scroll.md) and [ffmpeg's scroll](Shop/ffmpeg/ffmpeg — scroll.md). Nobody has seen any of these yet.
+
+**Artifacts:**
+- [kill-test: kill-test/original.mp4](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/original.mp4)
+- [kill-test: kill-test/swapped.mp4](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/swapped.mp4)
+- [kill-test: kill-test/kill-test.json](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/kill-test.json)
+- [kill-test: kill-test/render.log](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/render.log)
+- [kill-test: kill-test/frames/original-0000.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0000.png)
+- [kill-test: kill-test/frames/original-0009.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0009.png)
+- [kill-test: kill-test/frames/original-0015.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0015.png)
+- [kill-test: kill-test/frames/original-0300.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0300.png)
+- [kill-test: kill-test/frames/original-0525.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/original-0525.png)
+- [kill-test: kill-test/frames/swapped-0000.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0000.png)
+- [kill-test: kill-test/frames/swapped-0009.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0009.png)
+- [kill-test: kill-test/frames/swapped-0015.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0015.png)
+- [kill-test: kill-test/frames/swapped-0300.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0300.png)
+- [kill-test: kill-test/frames/swapped-0525.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/kill-test/frames/swapped-0525.png)
+- [order-decides: order-decides.webp](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides.webp)
+- [order-decides: order-decides.mp4](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides.mp4)
+- [order-decides: check.json](Enrichment/light-round-2026-11-2/pieces/Manim CE/check.json)
+- [order-decides-2: order-decides-2.webp](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides-2.webp)
+- [order-decides-2: order-decides-2-frame31.png](Enrichment/light-round-2026-11-2/pieces/Manim CE/order-decides-2-frame31.png)
+- [order-decides-2: check-2.json](Enrichment/light-round-2026-11-2/pieces/Manim CE/check-2.json)
+
+<sub>a link from the Shop · 3 pieces for Manim CE · folder Enrichment/light-round-2026-11-2/pieces/Manim CE/ · presented 2026-12-01 by the bench (Shop/shop.mjs present)</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-round-2026-11-wavetable" -->
 ### 2026-11-17 — Can a loop hold a bell? 44 s: a bell, one slice of it looped, the same bell with four tones moved onto the lines (heard back to back, twice), and one way back by FM.
 

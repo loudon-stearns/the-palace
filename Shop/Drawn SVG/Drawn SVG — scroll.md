@@ -50,6 +50,172 @@ _Loudon's standing direction for this page — never regenerated. A steward, if 
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-steer-the-generator" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Steer the Generator
+
+The job where-the-lead-lives is the piece (steer-the-generator-v3): placed on 2026-12-01 as a proposal in Steer the Generator's rich face, the second remake, made on Loudon's "Second remake" and kept on its third verdict. The jobs eight-tests and one-clear-lead are the first version and the first remake, neither kept, both left here and not placed. Nothing under data/ is placed or committed from here; it is byte copies of BLUELINE's tracked files. The working session's word from Loudon on 2026-12-01 was to place it ("Place all five"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: seed is null: nothing is generated. The renders are BLUELINE's kept FLUX frames of June 2026, copied byte for byte from commit fe9f4873. data/ holds 35 copied files; all are outputs of m3-records-rescored; eight-tests reads ruler-rerun.json and the four frames it shows. Two copied seed-lock frames (renders/B_seedlock.png, the same bytes as renders-gtf and renders-sweep's 482 px seed-lock, and renders-seq/B_s5_seedlock.png) show a bare-chested figure. They are scored, never shown, and they do not travel. The remake is job one-clear-lead (steer-the-generator-v2.*), made after challenge.md; eight-tests (steer-the-generator.*) is the first version, kept and not to be placed. The second remake, on Loudon's word of 2026-12-01, is job where-the-lead-lives (steer-the-generator-v3.*); v1 and v2 are kept and not to be placed. regions_sensitivity.py was written after looking and is not part of the preregistered verdict.
+
+**What each piece claims, written before it was made:**
+- m3-records-rescored: BLUELINE's consistency ruler, re-run unchanged on the M3 renders copied byte for byte from commit fe9f4873, gives every kept verdict number exactly (largest difference 0.0 on both scores); the two 482 px corrected-warp noises share 10476 of 15808 latent cells exactly.
+- eight-tests: Across BLUELINE's eight warped-against-seed-lock tests, re-scored with its own ruler, the warp was ahead in 2 and behind in 6 on likeness (embed_cos), and ahead in 1 and behind in 7 on colour (color_corr), one render each. The same warp with two random fills differed by 0.031 on likeness and 0.043 on colour.
+- one-clear-lead: Of BLUELINE's eight warped-against-seed-lock tests, re-scored with its own ruler, one lead was bigger than redrawing the warp's random cells moved the score: colour at 96 px, +0.228 against 0.043, where seed-lock lost frame A's hood and the warp kept it. On likeness the warp was 2 ahead and 6 behind, both leads within the redraw's 0.031; on colour 1 ahead and 7 behind.
+- where-the-lead-lives: On BLUELINE's colour score the warp was behind in 7 of 8 tests and ahead in 1, at 96 px. Restricted to my fixed halves, that lead is in the top half of the frame (sky, fog, head: +0.37) and not in the bottom half (body, ground: −0.01).
+
+**Each piece, and who has seen it:**
+- **m3-records-rescored**, for Steer the Generator, Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give. · hand: consistency_ruler (Projects/BLUELINE/render-backend/consistency_ruler.py, unchanged; rerun.py copies the M3 records from commit fe9f4873 by git show, checks each against the working tree, and re-scores every pair; ResNet18 weights from the local cache, no download) · nobody has seen this yet
+- **eight-tests**, for Steer the Generator, Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give. · Drawn SVG → hand: make.py applies preregistration.md's rule to ruler-rerun.json, lays out four kept frames and two dot strips as SVG and rasterises through headless Chrome · nobody has seen this yet
+- **one-clear-lead**, for Steer the Generator, Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give. · Drawn SVG → hand: make_v2.py applies preregistration.md's rule to ruler-rerun.json, lays out frame A and the 96 px seed-lock and warped frames with their colour scores as SVG, and rasterises through headless Chrome · nobody has seen this yet
+- **where-the-lead-lives**, for Steer the Generator, Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give. · hand: regions.py restricts BLUELINE's colour score (consistency_ruler.color_hist, cv2 compareHist CORREL) to regions fixed in preregistration-regions.md, with zero, positive and broken-on-purpose controls → Drawn SVG → hand: make_v3.py lays out the three 96 px frames with my split drawn on them and the two half gaps beside, as SVG rasterised through headless Chrome · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+*Taken out by hand by the Concierge on 2026-12-01: the 37 links the bench wrote here to the job m3-records-rescored's files under `data/`. They are byte copies of BLUELINE's tracked renders, some of them the bare-chested frames the piece keeps off its face, and a scroll shows a linked image in place. Presenting this folder again through the bench would write them back.*
+
+- [m3-records-rescored: ruler-rerun.json](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/ruler-rerun.json)
+- [eight-tests: steer-the-generator.svg](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator.svg)
+- [eight-tests: steer-the-generator.png](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator.png)
+- [eight-tests: steer-the-generator-check.json](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-check.json)
+- [one-clear-lead: steer-the-generator-v2.svg](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-v2.svg)
+- [one-clear-lead: steer-the-generator-v2.png](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-v2.png)
+- [one-clear-lead: steer-the-generator-v2-check.json](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-v2-check.json)
+- [where-the-lead-lives: regions.json](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/regions.json)
+- [where-the-lead-lives: regions-sensitivity.json](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/regions-sensitivity.json)
+- [where-the-lead-lives: region-masks.png](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/region-masks.png)
+- [where-the-lead-lives: steer-the-generator-v3.svg](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-v3.svg)
+- [where-the-lead-lives: steer-the-generator-v3.png](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-v3.png)
+- [where-the-lead-lives: steer-the-generator-v3-check.json](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/steer-the-generator-v3-check.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Steer the Generator/jobs.json)
+
+<sub>sketch, 4 jobs · every job made through the bench, 5 batches from 2026-11-30 by Steer the Generator maker at 9ea8f06b, 06011a44 · folder Enrichment/light-round-2026-11-2/pieces/Steer the Generator/ · presented 2026-12-01 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-wavetable-scanner" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Wavetable Scanner's one piece
+
+The job the-current-waveform-line is the piece: placed on 2026-12-01 as a proposal in Wavetable Scanner's rich face, after a remake and a second verdict of keep with one fix to its words. The job the-bright-line is the first version, kept here, not placed. The other jobs are the renders and checks both stand on. The working session's word from Loudon on 2026-12-01 was to place it ("Place all five"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: Version 1 (render, worklet-check, centroids, the-bright-line) is kept as made and challenged (challenge.md: remake). Version 2 is render2, diff, colour and the-current-waveform-line, which is the piece now. worklet-check and centroids are the evidence of both. Nothing random: seed 0 is a placeholder.
+
+**What each piece claims, written before it was made:**
+- render: Not the piece: its base. The Sketch's own render of its centroid-sorted 6-frame table from the opening camera, at Position 0, 1 and 0.5, with the cursor plane's z, screen position, projected area and camera distance read out of the running page. Prediction written and hashed first (prediction.md, prediction.sha256); judged in judged.md.
+- worklet-check: Not the piece: a check. The page's own worklet source, run in Node at Position 0.5, gives the drawn cursor line (times the gain 0.55) to within 6e-8, at the vertices and between them at 220 Hz. Agreement is by construction; the check can only catch the two copies of the blend drifting apart, and a positive control (frames picked by rounding) shows it does. The compressor after the worklet is not modelled.
+- centroids: Not the piece: a check that the table the piece shows is sorted dull to bright by spectrum, as its label says, so that on it the colour sense and the spectrum sense of 'brightest' point at the same frame.
+- the-bright-line: The bright line in the landscape is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, shown in the instrument's own render and laid flat beside those two frames.
+- render2: Not the piece: the remake's base. The Sketch at device scale 2 (its own pixel-ratio cap), opening camera, table 2, Position 0.5, HUD hidden, drawn with the current waveform line visible and then hidden, nothing else changed.
+- diff: Not the piece: which pixels are the current waveform line (on/off difference, rules written in the script before the numbers), how they compare with the ridges near them, and the maker's amber tint laid on exactly those pixels.
+- colour: Not the piece: each ridge colour's luma on sRGB-encoded values and its relative luminance, labelled apart.
+- the-current-waveform-line: The remake. The current waveform line is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, found in the Sketch's own render by an on/off difference and tinted amber by the maker, then laid flat beside those two frames.
+
+**Each piece, and who has seen it:**
+- **render**, for Wavetable Scanner, Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames. · hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand) → Three.js · nobody has seen this yet
+- **worklet-check**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: Wavetable Scanner Sketch's AudioWorklet source, extracted from the page and run as written → Web Audio Worklet · nobody has heard this yet
+- **centroids**, for Wavetable Scanner, brightest at the back under a centroid sort · hand: centroids.py, an FFT of each frame of the Sketch's own decoded table · nobody has heard this yet
+- **the-bright-line**, for Wavetable Scanner, Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames. · Drawn SVG · nobody has seen this yet
+- **render2**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand) → Three.js · nobody has seen this yet
+- **diff**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: diff.py, an on/off pixel difference and a tint, numpy and Pillow · nobody has seen this yet
+- **colour**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · hand: colour.py, arithmetic on the instrument's hex colours · nobody has heard this yet
+- **the-current-waveform-line**, for Wavetable Scanner, The audio and the picture cannot drift — they're the same arithmetic on the same numbers. · Drawn SVG · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [render: out/pos0.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/pos0.png)
+- [render: out/pos1.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/pos1.png)
+- [render: out/still.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/still.png)
+- [render: out/still-375-native.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/still-375-native.png)
+- [render: out/measure.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/measure.json)
+- [render: out/cursor-pos050.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/cursor-pos050.json)
+- [render: out/table.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/table.json)
+- [worklet-check: out/worklet_check.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/worklet_check.json)
+- [centroids: out/centroids.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/centroids.json)
+- [the-bright-line: the-bright-line.svg](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-bright-line.svg)
+- [the-bright-line: the-bright-line.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-bright-line.png)
+- [the-bright-line: out/look-375.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/look-375.png)
+- [render2: v2/on.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/on.png)
+- [render2: v2/off.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/off.png)
+- [render2: v2/render2.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/render2.json)
+- [diff: v2/mask.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/mask.png)
+- [diff: v2/diff.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/diff.json)
+- [diff: v2/tinted.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/tinted.png)
+- [colour: v2/colour.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/colour.json)
+- [the-current-waveform-line: the-current-waveform-line.svg](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-current-waveform-line.svg)
+- [the-current-waveform-line: the-current-waveform-line.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-current-waveform-line.png)
+- [the-current-waveform-line: v2/look-375.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/look-375.png)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/jobs.json)
+
+<sub>sketch, 8 jobs · every job made through the bench, 8 batches from 2026-11-30 by wavetable-scanner maker at 9ea8f06b, 06011a44 · folder Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/ · presented 2026-12-01 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-seneca" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Seneca
+
+The job the-reckoning-2 is the piece: placed on 2026-12-01 as a proposal in Seneca's rich face, after a remake and a second verdict of keep with one small fix. The job the-reckoning is the first version, kept here, not placed. The working session's word from Loudon on 2026-12-01 was to place it ("Place all five"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: the-reckoning-2 is the remake after challenge.md; the-reckoning is the first version, kept.
+
+**What each piece claims, written before it was made:**
+- the-reckoning: The maker's claim, not the page's: in On the Shortness of Life 3.2 Seneca's own list of what takes a life's time is a reckoning (computatio) without numbers. Seven takers come under one 'how much … took away' (a creditor, a mistress, a patron, a client, quarrels with a wife, punishing slaves, dutiful errands about the city), and two more come under 'add' (illness of our own making, what lay unused). The sum is 'you will see you have fewer years than you count'. The page's claim, beside it: people spend time on things that were never theirs to spend it on.
+- the-reckoning-2: The maker's claim, not the page's: in On the Shortness of Life 3.2 Seneca's own list of what takes a life's years is a reckoning (computatio). Seven takers come under one 'how much … has taken' (creditor, mistress, patron (rex, contested), client, quarrels with a wife, punishing slaves, running about the city on duty), and two of our own making come under 'add' (illnesses of our own making, what lay unused). The sum is 'you will see you have fewer years than you count'. In 3.3 the same 'how much … has taken' returns with a second list of passions. The page's claim, beside it: people spend time on things that were never theirs to spend it on.
+
+**Each piece, and who has seen it:**
+- **the-reckoning**, for Seneca, His central argument, made in *On the Shortness of Life*, is that most people don't actually run short of time; they spend it on things that were never theirs to spend it on — other people's errands, borrowed anxieties, postponement dressed as patience. · Drawn SVG → hand: make.py reads sources.json and hermes-3.txt (3.1–3.5 transcribed by hand from the page images of Hermes's 1905 Teubner text in evidence/, and checked against archive.org's OCR by check_transcription.py). It asserts every Latin string drawn occurs in Hermes 3.2, and that the rows under 'quantum' and 'adice' match the counts of those words in the Latin (7 and 2). It sets Seneca's Latin in Georgia Italic and this piece's glosses in JetBrains Mono, writes the SVG, and rasterises the PNG at 2x through headless Chrome. count_figure.py applies rule.md (hashed before counting) to test whether the reckoning figure runs beyond 3.2. · nobody has seen this yet
+- **the-reckoning-2**, for Seneca, His central argument, made in *On the Shortness of Life*, is that most people don't actually run short of time; they spend it on things that were never theirs to spend it on — other people's errands, borrowed anxieties, postponement dressed as patience. · Drawn SVG → hand: make2.py reads sources-2.json and hermes-3.txt (3.1–3.5 transcribed by hand from Hermes 1905's page images in evidence/, checked against archive.org's OCR by check_transcription.py). It asserts every Latin string drawn is in Hermes 3.2 (and the 3.3 line's Latin in 3.3), and that the rows under quantum and adice match those words' counts in 3.2 (7 and 2). Latin in Georgia Italic, this piece's glosses in JetBrains Mono; SVG, then PNG at 2x through headless Chrome. count_figure_2.py applies rule-2.md (hashed before it ran) to count the words of amount and taking in 3.1–3.5. · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [the-reckoning: reckoning.svg](Enrichment/light-round-2026-11-2/pieces/Seneca/reckoning.svg)
+- [the-reckoning: reckoning.png](Enrichment/light-round-2026-11-2/pieces/Seneca/reckoning.png)
+- [the-reckoning: reckoning-check.json](Enrichment/light-round-2026-11-2/pieces/Seneca/reckoning-check.json)
+- [the-reckoning: figure-count.json](Enrichment/light-round-2026-11-2/pieces/Seneca/figure-count.json)
+- [the-reckoning-2: reckoning-2.svg](Enrichment/light-round-2026-11-2/pieces/Seneca/reckoning-2.svg)
+- [the-reckoning-2: reckoning-2.png](Enrichment/light-round-2026-11-2/pieces/Seneca/reckoning-2.png)
+- [the-reckoning-2: reckoning-2-check.json](Enrichment/light-round-2026-11-2/pieces/Seneca/reckoning-2-check.json)
+- [the-reckoning-2: figure-count-2.json](Enrichment/light-round-2026-11-2/pieces/Seneca/figure-count-2.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Seneca/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Seneca/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 4 batches from 2026-11-30 by Seneca maker at 9ea8f06b, 06011a44 · folder Enrichment/light-round-2026-11-2/pieces/Seneca/ · presented 2026-12-01 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="shop-review-layer" -->
+### 2026-11-30 — the second light enrichment round
+
+the second light enrichment round: Review Layer, one piece
+
+The job notes-against-controls-v2 is the piece: placed on 2026-12-01 as a proposal in Review Layer's rich face, kept on its first verdict with one fix, which this job carries. The job notes-against-controls is the first version, kept here, not placed. The working session's word from Loudon on 2026-12-01 was to place it ("Place all five"); the bench records no words of his on the piece. See challenge.md beside this file.
+
+**What each piece claims, written before it was made:**
+- notes-against-controls: Two real review surfaces, counted by one rule written and hashed before the second was counted. The Murmuration prototype (git 7e2aa52b, 2026-06-05) had 9 controls of its own (8 sliders and an Engage button) and 12 note boxes, so its review surface had more inputs than the artifact. A Frustration plugin mock made by the VST Template (kept render, 2026-10-21, git ad2cea1d) also had 9 controls and got 6 note boxes: the whole, the header, the heroes, and one per panel. 3 of Murmuration's 8 sliders had a moment of their own; the page says 'one per slider'.
+- notes-against-controls-v2: Remake after challenge. Same counts by the same hashed rule: Murmuration (git 7e2aa52b) 9 controls, 12 note boxes; the Frustration mock (kept render, ad2cea1d) 9 controls, 6 note boxes. The equal nine rests on two clauses of the rule (Engage counted; a segmented choice once); the claim holds under every alternative recomputed here: Murmuration 8 to 11 controls against 12, Frustration 9 to 12 against 6. Nine of Murmuration's twelve moments are about its canvas, sound or framing; three carry a pin to a slider.
+
+**Each piece, and who has seen it:**
+- **notes-against-controls**, for Review Layer, The failure mode is the opposite — spraying a comment box onto every individual control until the review surface has more inputs than the artifact does, and the act of reviewing becomes heavier than the thing reviewed. · hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run → hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty → hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d → hand: counts by counting-rule.md (sha256 checked) into counts.json → Drawn SVG → hand: headless Chrome rasterises the SVG to PNG at 2x · nobody has seen this yet
+- **notes-against-controls-v2**, for Review Layer, The failure mode is the opposite — spraying a comment box onto every individual control until the review surface has more inputs than the artifact does, and the act of reviewing becomes heavier than the thing reviewed. · hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run → hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty → hand: load check of the render copy (p5, its canvas, the four fonts its text is set in), with two broken copies that must fail → hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d → hand: counts by counting-rule.md (sha256 checked) into counts.json → Drawn SVG → hand: headless Chrome rasterises the SVG to PNG at 2x · nobody has seen this yet
+
+Nobody has seen any of these yet.
+
+**Artifacts:**
+- [notes-against-controls: Review Layer — notes against controls.svg](Enrichment/light-round-2026-11-2/pieces/Review Layer/Review Layer — notes against controls.svg)
+- [notes-against-controls: Review Layer — notes against controls.png](Enrichment/light-round-2026-11-2/pieces/Review Layer/Review Layer — notes against controls.png)
+- [notes-against-controls: murmuration-7e2aa52b-render.png](Enrichment/light-round-2026-11-2/pieces/Review Layer/murmuration-7e2aa52b-render.png)
+- [notes-against-controls: counts.json](Enrichment/light-round-2026-11-2/pieces/Review Layer/counts.json)
+- [notes-against-controls-v2: Review Layer — notes against controls v2.svg](Enrichment/light-round-2026-11-2/pieces/Review Layer/Review Layer — notes against controls v2.svg)
+- [notes-against-controls-v2: Review Layer — notes against controls v2.png](Enrichment/light-round-2026-11-2/pieces/Review Layer/Review Layer — notes against controls v2.png)
+- [notes-against-controls-v2: murmuration-7e2aa52b-render-v2.png](Enrichment/light-round-2026-11-2/pieces/Review Layer/murmuration-7e2aa52b-render-v2.png)
+- [notes-against-controls-v2: counts-v2.json](Enrichment/light-round-2026-11-2/pieces/Review Layer/counts-v2.json)
+- [notes-against-controls-v2: load-check-v2.json](Enrichment/light-round-2026-11-2/pieces/Review Layer/load-check-v2.json)
+- [what made each file, and who has heard or seen it](Enrichment/light-round-2026-11-2/pieces/Review Layer/provenance.json)
+- [the jobs as written](Enrichment/light-round-2026-11-2/pieces/Review Layer/jobs.json)
+
+<sub>sketch, 2 jobs · every job made through the bench, 4 batches from 2026-11-30 by review-layer maker at 9ea8f06b, 06011a44 · folder Enrichment/light-round-2026-11-2/pieces/Review Layer/ · presented 2026-12-01 by the bench (Shop/shop.mjs present) on Drawn SVG's scroll</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-blocked-not-prompted" -->
 ### 2026-11-30 — the second light enrichment round
 

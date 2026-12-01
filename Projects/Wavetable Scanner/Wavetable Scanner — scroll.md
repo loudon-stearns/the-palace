@@ -119,6 +119,40 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shop-wavetable-scanner" -->
+### 2026-11-30 — the second light enrichment round
+
+Made for this page through the Shop, beside: Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames.; The audio and the picture cannot drift — they're the same arithmetic on the same numbers.; brightest at the back under a centroid sort. Nothing here is wired into the page; that is still the page's call.
+
+The whole round, with what each piece claims and who has seen it, is on [Three.js's scroll](Shop/Three.js/Three.js — scroll.md) and [Web Audio Worklet's scroll](Shop/Web Audio Worklet/Web Audio Worklet — scroll.md) and [Drawn SVG's scroll](Shop/Drawn SVG/Drawn SVG — scroll.md). Nobody has seen any of these yet.
+
+**Artifacts:**
+- [render: out/pos0.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/pos0.png)
+- [render: out/pos1.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/pos1.png)
+- [render: out/still.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/still.png)
+- [render: out/still-375-native.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/still-375-native.png)
+- [render: out/measure.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/measure.json)
+- [render: out/cursor-pos050.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/cursor-pos050.json)
+- [render: out/table.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/table.json)
+- [worklet-check: out/worklet_check.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/worklet_check.json)
+- [centroids: out/centroids.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/centroids.json)
+- [the-bright-line: the-bright-line.svg](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-bright-line.svg)
+- [the-bright-line: the-bright-line.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-bright-line.png)
+- [the-bright-line: out/look-375.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/out/look-375.png)
+- [render2: v2/on.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/on.png)
+- [render2: v2/off.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/off.png)
+- [render2: v2/render2.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/render2.json)
+- [diff: v2/mask.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/mask.png)
+- [diff: v2/diff.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/diff.json)
+- [diff: v2/tinted.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/tinted.png)
+- [colour: v2/colour.json](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/colour.json)
+- [the-current-waveform-line: the-current-waveform-line.svg](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-current-waveform-line.svg)
+- [the-current-waveform-line: the-current-waveform-line.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/the-current-waveform-line.png)
+- [the-current-waveform-line: v2/look-375.png](Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/v2/look-375.png)
+
+<sub>a link from the Shop · 8 pieces for Wavetable Scanner · folder Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/ · presented 2026-12-01 by the bench (Shop/shop.mjs present)</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="wavetable-scanner-steward-027" -->
 ### 2026-11-25 — cycle 12 — The Crossfade option and tables of 257+ frames now hold their level exactly, in the browser synth, the study page and the plugin.
 > shipped · level baton's move done · steward leans: close the baton
