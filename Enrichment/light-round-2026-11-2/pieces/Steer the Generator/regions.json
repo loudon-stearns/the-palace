@@ -1,0 +1,118 @@
+{
+  "rule": "preregistration-regions.md",
+  "box_A": [
+    256,
+    500,
+    573,
+    1141
+  ],
+  "skeleton_A": [
+    321,
+    642,
+    508,
+    1117
+  ],
+  "box_96": [
+    236,
+    411,
+    594,
+    1076
+  ],
+  "skeleton_96": [
+    310,
+    559,
+    520,
+    1051
+  ],
+  "whole_frame": {
+    "seedlock": 0.6506859643233992,
+    "warped": 0.8786973236650194
+  },
+  "zero": {
+    "seed_vs_seed": {
+      "figure": 0.0,
+      "background": 0.0,
+      "top": 0.0,
+      "bottom": 0.0
+    },
+    "warp_vs_warp": {
+      "figure": 0.0,
+      "background": 0.0,
+      "top": 0.0,
+      "bottom": 0.0
+    },
+    "A_vs_A": {
+      "figure": 1.0,
+      "background": 1.0,
+      "top": 1.0,
+      "bottom": 1.0
+    }
+  },
+  "control_bg_known": {
+    "figure": 0.0,
+    "background": 0.3535558804946528,
+    "top": 0.3587250536775636,
+    "bottom": 0.04778414816794896
+  },
+  "control_fig_known": {
+    "figure": 0.04770942866454697,
+    "background": 0.0,
+    "top": 0.04394256013086206,
+    "bottom": 0.0995799088603967
+  },
+  "control_bg_known_masks_swapped": {
+    "figure": -0.03324186424552528,
+    "background": 0.0
+  },
+  "guard_broken_on_purpose": {
+    "figure": 0.2388582949084952,
+    "background": 0.2388582949084952
+  },
+  "controls_pass": {
+    "zero": false,
+    "zero_A_vs_A_is_1": true,
+    "bg_known": true,
+    "fig_known": true,
+    "guard_broken_fails_bg_known": true
+  },
+  "zero_pass": true,
+  "gaps_96px": {
+    "figure": 0.04770942866454697,
+    "background": 0.3535558804946528,
+    "top": 0.37094623037384533,
+    "bottom": -0.011560198544658284
+  },
+  "scores_96px": {
+    "figure": {
+      "seedlock": 0.5598124306996525,
+      "warped": 0.6075218593641994
+    },
+    "background": {
+      "seedlock": 0.5493079682900085,
+      "warped": 0.9028638487846613
+    },
+    "top": {
+      "seedlock": 0.5652597654597113,
+      "warped": 0.9362059958335567
+    },
+    "bottom": {
+      "seedlock": 0.7292915403318773,
+      "warped": 0.717731341787219
+    }
+  },
+  "verdict": {
+    "0.02": "in both",
+    "0.05": "the lead is in the background",
+    "0.1": "the lead is in the background"
+  },
+  "mine_resnet_crops": {
+    "figure": {
+      "seedlock": 0.87545245885849,
+      "warped": 0.8970431089401245
+    },
+    "top": {
+      "seedlock": 0.9582822322845459,
+      "warped": 0.8624997138977051
+    }
+  }
+}

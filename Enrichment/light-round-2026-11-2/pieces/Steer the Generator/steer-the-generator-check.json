@@ -1,0 +1,129 @@
+{
+  "source": "ruler-rerun.json (BLUELINE consistency_ruler.py re-run on commit fe9f4873 files)",
+  "preregistration_sha256": "9a353d19a4f9e57fc622c5c8cfc77b46454d4cd05983c6f543101c6fbb12acdd",
+  "max_abs_diff_rerun_vs_verdicts": {
+    "embed_cos": 0.0,
+    "color_corr": 0.0
+  },
+  "fills": {
+    "cells": 15808,
+    "cells_equal": 10476,
+    "fraction_equal": 0.6627024291497976
+  },
+  "embed_cos": {
+    "yardstick_two_fills": 0.03122103214263916,
+    "rows": [
+      {
+        "row": "naive",
+        "gap": -0.23585635423660278,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "fill1",
+        "gap": -0.03533816337585449,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "fill2",
+        "gap": -0.004117131233215332,
+        "side": "behind",
+        "fill_rule": "within"
+      },
+      {
+        "row": "290",
+        "gap": 0.0013532042503356934,
+        "side": "ahead",
+        "fill_rule": "within"
+      },
+      {
+        "row": "169",
+        "gap": -0.027623534202575684,
+        "side": "behind",
+        "fill_rule": "within"
+      },
+      {
+        "row": "96",
+        "gap": 0.023025035858154297,
+        "side": "ahead",
+        "fill_rule": "within"
+      },
+      {
+        "row": "48",
+        "gap": -0.034653425216674805,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "chain",
+        "gap": -0.04891568422317505,
+        "side": "behind",
+        "fill_rule": "beyond"
+      }
+    ],
+    "ahead": 2,
+    "behind": 6,
+    "within": 4,
+    "beyond": 4,
+    "max_ahead": 0.023025035858154297
+  },
+  "color_corr": {
+    "yardstick_two_fills": 0.04262056907357259,
+    "rows": [
+      {
+        "row": "naive",
+        "gap": -0.36377075526669034,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "fill1",
+        "gap": -0.006848214391681429,
+        "side": "behind",
+        "fill_rule": "within"
+      },
+      {
+        "row": "fill2",
+        "gap": -0.04946878346525402,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "290",
+        "gap": -0.3819497896380758,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "169",
+        "gap": -0.5783899480939088,
+        "side": "behind",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "96",
+        "gap": 0.2280113593416202,
+        "side": "ahead",
+        "fill_rule": "beyond"
+      },
+      {
+        "row": "48",
+        "gap": -0.03913433416438483,
+        "side": "behind",
+        "fill_rule": "within"
+      },
+      {
+        "row": "chain",
+        "gap": -0.11936368697499522,
+        "side": "behind",
+        "fill_rule": "beyond"
+      }
+    ],
+    "ahead": 1,
+    "behind": 7,
+    "within": 2,
+    "beyond": 6,
+    "max_ahead": 0.2280113593416202
+  }
+}

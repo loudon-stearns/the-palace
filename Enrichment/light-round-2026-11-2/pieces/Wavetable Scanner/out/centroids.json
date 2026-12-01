@@ -1,0 +1,37 @@
+{
+ "source": "out/table.json (the Sketch, table index 2)",
+ "weighting": "FFT magnitude, DC removed",
+ "frames": [
+  {
+   "frame": 1,
+   "name": "cheeze_0003",
+   "centroid_harmonic": 2.168
+  },
+  {
+   "frame": 2,
+   "name": "aguitar_0001",
+   "centroid_harmonic": 4.933
+  },
+  {
+   "frame": 3,
+   "name": "birds_0001",
+   "centroid_harmonic": 7.304
+  },
+  {
+   "frame": 4,
+   "name": "vgsqu_0008",
+   "centroid_harmonic": 32.736
+  },
+  {
+   "frame": 5,
+   "name": "saw",
+   "centroid_harmonic": 53.861
+  },
+  {
+   "frame": 6,
+   "name": "bitreduced_0040",
+   "centroid_harmonic": 65.363
+  }
+ ],
+ "rising_every_step": true
+}

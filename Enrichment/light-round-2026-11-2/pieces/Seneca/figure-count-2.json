@@ -1,0 +1,51 @@
+{
+ "rule_sha256": "02d2a4955d3c703fc18c9143792ac303f804cb2ee6bd480e6a62f64f3b05c1f9",
+ "by_section": {
+  "3.1": {
+   "RECKON": {},
+   "HOW-MUCH": {
+    "quam multis": 1
+   },
+   "TAKE": {}
+  },
+  "3.2": {
+   "RECKON": {
+    "computationem": 1,
+    "duc": 1,
+    "adice": 2,
+    "numeras": 1
+   },
+   "HOW-MUCH": {
+    "quantum": 7
+   },
+   "TAKE": {
+    "abstulerit": 1
+   }
+  },
+  "3.3": {
+   "RECKON": {},
+   "HOW-MUCH": {
+    "quantum": 1,
+    "quotus": 1,
+    "quam multi": 1,
+    "quam exiguum": 1
+   },
+   "TAKE": {
+    "abstulerit": 1,
+    "diripuerint": 1
+   }
+  },
+  "3.4": {
+   "RECKON": {},
+   "HOW-MUCH": {
+    "quantum": 1
+   },
+   "TAKE": {}
+  },
+  "3.5": {
+   "RECKON": {},
+   "HOW-MUCH": {},
+   "TAKE": {}
+  }
+ }
+}

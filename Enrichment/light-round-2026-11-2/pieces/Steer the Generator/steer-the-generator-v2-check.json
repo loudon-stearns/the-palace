@@ -1,0 +1,76 @@
+{
+  "source": "ruler-rerun.json (BLUELINE consistency_ruler.py re-scoring the commit fe9f4873 renders)",
+  "preregistration_sha256": "9a353d19a4f9e57fc622c5c8cfc77b46454d4cd05983c6f543101c6fbb12acdd",
+  "shown": [
+    "renders-sweep/A.png",
+    "renders-sweep/B_t020_seedlock.png",
+    "renders-sweep/B_t020_warped.png"
+  ],
+  "scores_96px": {
+    "seedlock": {
+      "a": "renders-sweep/A.png",
+      "b": "renders-sweep/B_t020_seedlock.png",
+      "embed_cos": 0.9181390404701233,
+      "color_corr": 0.6506859643233992
+    },
+    "warped": {
+      "a": "renders-sweep/A.png",
+      "b": "renders-sweep/B_t020_warped.png",
+      "embed_cos": 0.9411640763282776,
+      "color_corr": 0.8786973236650194
+    }
+  },
+  "counts": {
+    "embed_cos": {
+      "yardstick_two_fills": 0.03122103214263916,
+      "gaps": {
+        "naive": -0.23585635423660278,
+        "fill1": -0.03533816337585449,
+        "fill2": -0.004117131233215332,
+        "290": 0.0013532042503356934,
+        "169": -0.027623534202575684,
+        "96": 0.023025035858154297,
+        "48": -0.034653425216674805,
+        "chain": -0.04891568422317505
+      },
+      "ahead": 2,
+      "behind": 6,
+      "leads": [
+        [
+          "290",
+          0.0013532042503356934,
+          "within"
+        ],
+        [
+          "96",
+          0.023025035858154297,
+          "within"
+        ]
+      ]
+    },
+    "color_corr": {
+      "yardstick_two_fills": 0.04262056907357259,
+      "gaps": {
+        "naive": -0.36377075526669034,
+        "fill1": -0.006848214391681429,
+        "fill2": -0.04946878346525402,
+        "290": -0.3819497896380758,
+        "169": -0.5783899480939088,
+        "96": 0.2280113593416202,
+        "48": -0.03913433416438483,
+        "chain": -0.11936368697499522
+      },
+      "ahead": 1,
+      "behind": 7,
+      "leads": [
+        [
+          "96",
+          0.2280113593416202,
+          "beyond"
+        ]
+      ]
+    }
+  },
+  "face_word_tokens": 72,
+  "face_number_tokens": 13
+}

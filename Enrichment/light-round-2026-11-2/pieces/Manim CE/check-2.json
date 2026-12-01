@@ -1,0 +1,44 @@
+{
+ "webp": "order-decides-2.webp",
+ "webp_sha256": "d0f69405c396dae515aea0a5a4e3de1fb03039fefc0b5d2e8d3c4c6c9ceda2cf",
+ "webp_bytes": 233436,
+ "route": "Manim --format png -> ffmpeg scale (rgb24) -> img2webp lossless; no video codec",
+ "size": [
+  1000,
+  380
+ ],
+ "frames": 75,
+ "loop": 0,
+ "durations_ms": [
+  40
+ ],
+ "loop_seconds": 3.0,
+ "left": {
+  "first_deg": 0.0,
+  "last_deg": 0.0,
+  "spread_deg": 0.0,
+  "step_deg_min": 0.0,
+  "step_deg_max": 0.0,
+  "seam_step_deg": 0.0
+ },
+ "middle": {
+  "first_deg": 0.0,
+  "last_deg": 355.2,
+  "spread_deg": 355.2,
+  "step_deg_min": 4.63,
+  "step_deg_max": 4.93,
+  "seam_step_deg": 4.8
+ },
+ "right": {
+  "first_deg": 0.0,
+  "last_deg": 355.14,
+  "spread_deg": 355.14,
+  "step_deg_min": 4.63,
+  "step_deg_max": 4.92,
+  "seam_step_deg": 4.86
+ },
+ "middle_vs_right_max_deg": 0.26,
+ "left_frames_differing_from_frame0_at_any_delta": 0,
+ "left_max_delta_vs_frame0": 0,
+ "pixels_outside_middle_and_right_dials_that_ever_change": 0
+}

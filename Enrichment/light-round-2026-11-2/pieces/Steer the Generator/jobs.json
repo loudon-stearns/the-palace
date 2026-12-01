@@ -1,0 +1,149 @@
+{
+  "made_for": "the second light enrichment round: Steer the Generator",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "m3-records-rescored",
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "BLUELINE's consistency ruler, re-run unchanged on the M3 renders copied byte for byte from commit fe9f4873, gives every kept verdict number exactly (largest difference 0.0 on both scores); the two 482 px corrected-warp noises share 10476 of 15808 latent cells exactly.",
+      "chain": [
+        "hand: consistency_ruler (Projects/BLUELINE/render-backend/consistency_ruler.py, unchanged; rerun.py copies the M3 records from commit fe9f4873 by git show, checks each against the working tree, and re-scores every pair; ResNet18 weights from the local cache, no download)"
+      ],
+      "seed": null,
+      "run": "../../../../_tools/ComfyUI/venv/bin/python rerun.py",
+      "outputs": [
+        "data/N_A.npy",
+        "data/N_warped_gtf.npy",
+        "data/renders-gtf/A.png",
+        "data/renders-gtf/B_seedlock.png",
+        "data/renders-gtf/B_warped_gtf.png",
+        "data/renders-gtf/m3-verdict.json",
+        "data/renders-seq/A.png",
+        "data/renders-seq/B_s1_seedlock.png",
+        "data/renders-seq/B_s1_warped.png",
+        "data/renders-seq/B_s2_seedlock.png",
+        "data/renders-seq/B_s2_warped.png",
+        "data/renders-seq/B_s3_seedlock.png",
+        "data/renders-seq/B_s3_warped.png",
+        "data/renders-seq/B_s4_seedlock.png",
+        "data/renders-seq/B_s4_warped.png",
+        "data/renders-seq/B_s5_seedlock.png",
+        "data/renders-seq/B_s5_warped.png",
+        "data/renders-seq/m3.7-verdict.json",
+        "data/renders-sweep/A.png",
+        "data/renders-sweep/B_t010_seedlock.png",
+        "data/renders-sweep/B_t010_warped.png",
+        "data/renders-sweep/B_t020_seedlock.png",
+        "data/renders-sweep/B_t020_warped.png",
+        "data/renders-sweep/B_t035_seedlock.png",
+        "data/renders-sweep/B_t035_warped.png",
+        "data/renders-sweep/B_t060_seedlock.png",
+        "data/renders-sweep/B_t060_warped.png",
+        "data/renders-sweep/B_t100_seedlock.png",
+        "data/renders-sweep/B_t100_warped.png",
+        "data/renders-sweep/m3.6-verdict.json",
+        "data/renders/A.png",
+        "data/renders/B_seedlock.png",
+        "data/renders/B_warped.png",
+        "data/renders/m3-verdict.json",
+        "data/sweep/N_warp_t100.npy",
+        "ruler-rerun.json"
+      ],
+      "inputs": [
+        "rerun.py"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "eight-tests",
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "Across BLUELINE's eight warped-against-seed-lock tests, re-scored with its own ruler, the warp was ahead in 2 and behind in 6 on likeness (embed_cos), and ahead in 1 and behind in 7 on colour (color_corr), one render each. The same warp with two random fills differed by 0.031 on likeness and 0.043 on colour.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make.py applies preregistration.md's rule to ruler-rerun.json, lays out four kept frames and two dot strips as SVG and rasterises through headless Chrome"
+      ],
+      "seed": null,
+      "run": "python3 make.py",
+      "outputs": [
+        "steer-the-generator.svg",
+        "steer-the-generator.png",
+        "steer-the-generator-check.json"
+      ],
+      "inputs": [
+        "preregistration.md",
+        "make.py",
+        "ruler-rerun.json",
+        "data/renders/A.png",
+        "data/renders/B_warped.png",
+        "data/renders-gtf/B_warped_gtf.png",
+        "data/renders-sweep/B_t100_warped.png"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "one-clear-lead",
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "Of BLUELINE's eight warped-against-seed-lock tests, re-scored with its own ruler, one lead was bigger than redrawing the warp's random cells moved the score: colour at 96 px, +0.228 against 0.043, where seed-lock lost frame A's hood and the warp kept it. On likeness the warp was 2 ahead and 6 behind, both leads within the redraw's 0.031; on colour 1 ahead and 7 behind.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make_v2.py applies preregistration.md's rule to ruler-rerun.json, lays out frame A and the 96 px seed-lock and warped frames with their colour scores as SVG, and rasterises through headless Chrome"
+      ],
+      "seed": null,
+      "run": "python3 make_v2.py",
+      "outputs": [
+        "steer-the-generator-v2.svg",
+        "steer-the-generator-v2.png",
+        "steer-the-generator-v2-check.json"
+      ],
+      "inputs": [
+        "preregistration.md",
+        "make_v2.py",
+        "ruler-rerun.json",
+        "data/renders-sweep/A.png",
+        "data/renders-sweep/B_t020_seedlock.png",
+        "data/renders-sweep/B_t020_warped.png",
+        "challenge.md"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "where-the-lead-lives",
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "On BLUELINE's colour score the warp was behind in 7 of 8 tests and ahead in 1, at 96 px. Restricted to my fixed halves, that lead is in the top half of the frame (sky, fog, head: +0.37) and not in the bottom half (body, ground: −0.01).",
+      "chain": [
+        "hand: regions.py restricts BLUELINE's colour score (consistency_ruler.color_hist, cv2 compareHist CORREL) to regions fixed in preregistration-regions.md, with zero, positive and broken-on-purpose controls",
+        "Drawn SVG",
+        "hand: make_v3.py lays out the three 96 px frames with my split drawn on them and the two half gaps beside, as SVG rasterised through headless Chrome"
+      ],
+      "seed": null,
+      "run": "../../../../_tools/ComfyUI/venv/bin/python regions.py && ../../../../_tools/ComfyUI/venv/bin/python regions_sensitivity.py && python3 make_v3.py",
+      "outputs": [
+        "data/pose/A_coil_openpose.png",
+        "data/pose/pose_t020.png",
+        "regions.json",
+        "regions-sensitivity.json",
+        "region-masks.png",
+        "steer-the-generator-v3.svg",
+        "steer-the-generator-v3.png",
+        "steer-the-generator-v3-check.json"
+      ],
+      "inputs": [
+        "preregistration-regions.md",
+        "regions.py",
+        "regions_sensitivity.py",
+        "make_v3.py",
+        "ruler-rerun.json",
+        "data/renders-sweep/A.png",
+        "data/renders-sweep/B_t020_seedlock.png",
+        "data/renders-sweep/B_t020_warped.png",
+        "challenge.md"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job where-the-lead-lives is the piece (steer-the-generator-v3): placed on 2026-12-01 as a proposal in Steer the Generator's rich face, the second remake, made on Loudon's \"Second remake\" and kept on its third verdict. The jobs eight-tests and one-clear-lead are the first version and the first remake, neither kept, both left here and not placed. Nothing under data/ is placed or committed from here; it is byte copies of BLUELINE's tracked files. The working session's word from Loudon on 2026-12-01 was to place it (\"Place all five\"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: seed is null: nothing is generated. The renders are BLUELINE's kept FLUX frames of June 2026, copied byte for byte from commit fe9f4873. data/ holds 35 copied files; all are outputs of m3-records-rescored; eight-tests reads ruler-rerun.json and the four frames it shows. Two copied seed-lock frames (renders/B_seedlock.png, the same bytes as renders-gtf and renders-sweep's 482 px seed-lock, and renders-seq/B_s5_seedlock.png) show a bare-chested figure. They are scored, never shown, and they do not travel. The remake is job one-clear-lead (steer-the-generator-v2.*), made after challenge.md; eight-tests (steer-the-generator.*) is the first version, kept and not to be placed. The second remake, on Loudon's word of 2026-12-01, is job where-the-lead-lives (steer-the-generator-v3.*); v1 and v2 are kept and not to be placed. regions_sensitivity.py was written after looking and is not part of the preregistered verdict."
+}

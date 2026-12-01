@@ -1,0 +1,159 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "order-decides": {
+      "page": "Manim CE",
+      "sentence": "In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving.",
+      "claim": "The maker's, from Manim CE 0.20.1's scene.py and one kill test: at the start of each play or wait, Manim paints once, as a still background, every mobject before the first one in the scene's list that is animated or has an updater. So the same in-place change from the same foreign updater freezes an arrow added before the driver and turns one added after it; always_redraw, the page's fix, also turns. Shown in one render of one scene. The page's claim is the anchor sentence.",
+      "chain": [
+        "Manim CE: loop.py, one scene, -qh with 2000x760 at 25 fps set in the source, --disable_caching, 75 frames",
+        "ffmpeg: cuts the MP4 into 75 PNG frames scaled to 1000 px wide (lanczos)",
+        "hand: img2webp (libwebp) assembles the frames as a lossless animated WebP, 40 ms a frame, looping; this Mac's ffmpeg has no WebP encoder",
+        "hand: check.py measures the WebP after assembly: frames, loop flag, durations, each arrow's angle in every frame"
+      ],
+      "run": "./make.sh",
+      "seed": null,
+      "inputs": {
+        "loop.py": "defa1733cb41dd6a",
+        "make.sh": "f523e3cf3cabf12d",
+        "check.py": "83ea8e4e9ef955a2",
+        "kill-test/kill-test.json": "90edbeea134ec1b7"
+      },
+      "outputs": {
+        "order-decides.webp": "17cbc2899297900a",
+        "order-decides.mp4": "88572c0f9a24c797",
+        "check.json": "56c318a5f8591b2b"
+      },
+      "made": "2026-11-30T19:29:09.055Z",
+      "seconds": 5.5,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "manim ce light maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "kill-test": {
+      "page": "Manim CE",
+      "sentence": "In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving.",
+      "claim": "Written and hashed before the first render (kill-test/prediction.md, sha256 7b2b15e9…7a43): the original a94481f0 sync-arriving.py re-rendered freezes its arrows from about 0.5 s on; the same file with only driver = Mobject() and self.add(driver) moved before self.add(row) does not. If the swapped arrows freeze, the claim is dead.",
+      "chain": [
+        "Manim CE: original.py and swapped.py, -ql, --disable_caching, one after the other",
+        "ffmpeg: cuts frames 0, 9, 15, 300 and 525 from each render",
+        "hand: diff.py applies the hashed pixel-diff rule to two crops"
+      ],
+      "run": "./kill-test/render.sh",
+      "seed": null,
+      "inputs": {
+        "kill-test/prediction.md": "7b2b15e9861046f8",
+        "kill-test/prediction.sha256": "d9168296f50d05c2",
+        "kill-test/original.py": "628c9b8ca5fd632a",
+        "kill-test/swapped.py": "dd94d59fd492a2a0",
+        "kill-test/render.sh": "9f221c474374fbaf",
+        "kill-test/diff.py": "eda4f2cce5c4494b"
+      },
+      "outputs": {
+        "kill-test/original.mp4": "54a26d53f9820fa4",
+        "kill-test/swapped.mp4": "1dca34fe0fb2aa60",
+        "kill-test/kill-test.json": "90edbeea134ec1b7",
+        "kill-test/render.log": "d746cdd74fd8f091",
+        "kill-test/frames/original-0000.png": "0cee1f919de5bdc4",
+        "kill-test/frames/original-0009.png": "be6c8f5e659455cc",
+        "kill-test/frames/original-0015.png": "94a949fa5a4b594c",
+        "kill-test/frames/original-0300.png": "5634a240fb4ad563",
+        "kill-test/frames/original-0525.png": "ee8028e126bfede9",
+        "kill-test/frames/swapped-0000.png": "07b05613e7285828",
+        "kill-test/frames/swapped-0009.png": "06642a1b9d16443b",
+        "kill-test/frames/swapped-0015.png": "62d02f0b84389b9b",
+        "kill-test/frames/swapped-0300.png": "19065bf252d2d21b",
+        "kill-test/frames/swapped-0525.png": "2bc3d12429b314aa"
+      },
+      "made": "2026-11-30T19:28:58.561Z",
+      "seconds": 63.8,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "manim ce light maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "order-decides-2": {
+      "page": "Manim CE",
+      "sentence": "In Manim CE 0.20.1, in-place point changes to a VMobject made from another mobject's updater never reach the render: the arrows freeze at `t=0` while the HUD keeps moving.",
+      "claim": "Second cut, after the challenge (keep): the same three dials, plus a still strip that draws the scene's list (left arrow · driver · middle arrow · right arrow) with a mark where 'painted once' ends and 'redrawn every frame' begins. The rule (maker's, from 0.20.1's scene.py, confirmed by the challenger's probe): the first mobject in the z-index-sorted, family-flattened list that is animated, carries an updater (itself or a submobject) or is in the foreground starts the redrawn part. Frames go straight to PNG, so the left arrow is identical in every frame at any difference.",
+      "chain": [
+        "Manim CE: loop2.py, -qh --format png, 2000x760 at 25 fps set in source, --disable_caching, 75 PNG frames",
+        "ffmpeg: scales the PNG frames to 1000 px wide (lanczos, rgb24 in and out; no video codec)",
+        "hand: img2webp (libwebp) assembles them as a lossless animated WebP, 40 ms a frame, looping",
+        "hand: check2.py measures the WebP after assembly, at any pixel difference"
+      ],
+      "run": "./make2.sh",
+      "seed": null,
+      "inputs": {
+        "loop2.py": "74e52650a90a628d",
+        "make2.sh": "30f87b5131193d95",
+        "check2.py": "43215d134557bec2",
+        "kill-test/kill-test.json": "90edbeea134ec1b7"
+      },
+      "outputs": {
+        "order-decides-2.webp": "d0f69405c396dae5",
+        "order-decides-2-frame31.png": "5fcd5a0a6084fdf4",
+        "check-2.json": "185bbdd41f1ca60c"
+      },
+      "made": "2026-11-30T19:42:47.894Z",
+      "seconds": 7.6,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "manim ce light maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T19:27:15.214Z",
+      "jobs": [
+        "order-decides"
+      ],
+      "by": "manim ce light maker",
+      "ledgers": {
+        "Manim CE": "one line on Shop/Manim CE/Manim CE — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:28:58.565Z",
+      "jobs": [
+        "kill-test"
+      ],
+      "by": "manim ce light maker",
+      "ledgers": {
+        "Manim CE": "one line on Shop/Manim CE/Manim CE — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:29:09.059Z",
+      "jobs": [
+        "order-decides"
+      ],
+      "by": "manim ce light maker",
+      "ledgers": {
+        "Manim CE": "one line on Shop/Manim CE/Manim CE — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:42:47.900Z",
+      "jobs": [
+        "order-decides-2"
+      ],
+      "by": "manim ce light maker",
+      "ledgers": {
+        "Manim CE": "one line on Shop/Manim CE/Manim CE — tuning.md",
+        "ffmpeg": "one line on Shop/ffmpeg/ffmpeg — tuning.md"
+      }
+    }
+  ]
+}

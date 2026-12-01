@@ -21,3 +21,12 @@ pieces/Preset Oracle/*.svg
 pieces/Blocked, Not Prompted/kept/
 pieces/Blocked, Not Prompted/renders/
 pieces/*/blender/blocking/*.blend1
+# Steer the Generator: data/ is byte copies of files tracked under Projects/BLUELINE/proofs/m3-warped-noise
+# (37 of 37, checked by blob hash on 2026-12-01); row608.png is a 3 MB check image box_check.py rebuilds.
+pieces/Steer the Generator/data/
+pieces/Steer the Generator/row608.png
+# Seneca: whole-book OCR dumps from archive.org (3 MB), named with their source in evidence/SOURCES.md;
+# and two chapters of Basore's 1932 translation as transcribed on Wikisource, whose copyright is unsettled
+# and none of which the piece draws. The page images the maker read are kept.
+pieces/Seneca/evidence/*-djvu*.txt
+pieces/Seneca/evidence/en-wikisource-basore-chapter-*.raw.txt

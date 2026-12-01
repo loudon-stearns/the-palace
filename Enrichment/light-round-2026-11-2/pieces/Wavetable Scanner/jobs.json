@@ -1,0 +1,188 @@
+{
+  "made_for": "the second light enrichment round: Wavetable Scanner's one piece",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "render",
+      "page": "Wavetable Scanner",
+      "sentence": "Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames.",
+      "claim": "Not the piece: its base. The Sketch's own render of its centroid-sorted 6-frame table from the opening camera, at Position 0, 1 and 0.5, with the cursor plane's z, screen position, projected area and camera distance read out of the running page. Prediction written and hashed first (prediction.md, prediction.sha256); judged in judged.md.",
+      "chain": [
+        "hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand)",
+        "Three.js"
+      ],
+      "seed": 0,
+      "run": "node render.mjs",
+      "outputs": [
+        "out/pos0.png",
+        "out/pos1.png",
+        "out/still.png",
+        "out/still-375-native.png",
+        "out/measure.json",
+        "out/cursor-pos050.json",
+        "out/table.json"
+      ],
+      "inputs": [
+        "render.mjs",
+        "prediction.md",
+        "../../../../Projects/Wavetable Scanner/wavetable_scanner.html"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "worklet-check",
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: a check. The page's own worklet source, run in Node at Position 0.5, gives the drawn cursor line (times the gain 0.55) to within 6e-8, at the vertices and between them at 220 Hz. Agreement is by construction; the check can only catch the two copies of the blend drifting apart, and a positive control (frames picked by rounding) shows it does. The compressor after the worklet is not modelled.",
+      "chain": [
+        "hand: Wavetable Scanner Sketch's AudioWorklet source, extracted from the page and run as written",
+        "Web Audio Worklet"
+      ],
+      "seed": 0,
+      "run": "node worklet_check.cjs",
+      "outputs": [
+        "out/worklet_check.json"
+      ],
+      "inputs": [
+        "worklet_check.cjs",
+        "out/table.json",
+        "out/cursor-pos050.json",
+        "../../../../Projects/Wavetable Scanner/wavetable_scanner.html"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "centroids",
+      "page": "Wavetable Scanner",
+      "sentence": "brightest at the back under a centroid sort",
+      "claim": "Not the piece: a check that the table the piece shows is sorted dull to bright by spectrum, as its label says, so that on it the colour sense and the spectrum sense of 'brightest' point at the same frame.",
+      "chain": [
+        "hand: centroids.py, an FFT of each frame of the Sketch's own decoded table"
+      ],
+      "seed": 0,
+      "run": "python3 centroids.py",
+      "outputs": [
+        "out/centroids.json"
+      ],
+      "inputs": [
+        "centroids.py",
+        "out/table.json"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "the-bright-line",
+      "page": "Wavetable Scanner",
+      "sentence": "Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames.",
+      "claim": "The bright line in the landscape is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, shown in the instrument's own render and laid flat beside those two frames.",
+      "chain": [
+        "Drawn SVG"
+      ],
+      "seed": 0,
+      "run": "node make_picture.mjs",
+      "outputs": [
+        "the-bright-line.svg",
+        "the-bright-line.png",
+        "out/look-375.png"
+      ],
+      "inputs": [
+        "make_picture.mjs",
+        "out/still.png",
+        "out/measure.json",
+        "out/table.json",
+        "out/cursor-pos050.json"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "render2",
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: the remake's base. The Sketch at device scale 2 (its own pixel-ratio cap), opening camera, table 2, Position 0.5, HUD hidden, drawn with the current waveform line visible and then hidden, nothing else changed.",
+      "chain": [
+        "hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand)",
+        "Three.js"
+      ],
+      "seed": 0,
+      "run": "node render2.mjs",
+      "outputs": [
+        "v2/on.png",
+        "v2/off.png",
+        "v2/render2.json"
+      ],
+      "inputs": [
+        "render2.mjs",
+        "../../../../Projects/Wavetable Scanner/wavetable_scanner.html"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "diff",
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: which pixels are the current waveform line (on/off difference, rules written in the script before the numbers), how they compare with the ridges near them, and the maker's amber tint laid on exactly those pixels.",
+      "chain": [
+        "hand: diff.py, an on/off pixel difference and a tint, numpy and Pillow"
+      ],
+      "seed": 0,
+      "run": "python3 diff.py",
+      "outputs": [
+        "v2/mask.png",
+        "v2/diff.json",
+        "v2/tinted.png"
+      ],
+      "inputs": [
+        "diff.py",
+        "v2/on.png",
+        "v2/off.png"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "colour",
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: each ridge colour's luma on sRGB-encoded values and its relative luminance, labelled apart.",
+      "chain": [
+        "hand: colour.py, arithmetic on the instrument's hex colours"
+      ],
+      "seed": 0,
+      "run": "python3 colour.py",
+      "outputs": [
+        "v2/colour.json"
+      ],
+      "inputs": [
+        "colour.py",
+        "out/measure.json"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "the-current-waveform-line",
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "The remake. The current waveform line is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, found in the Sketch's own render by an on/off difference and tinted amber by the maker, then laid flat beside those two frames.",
+      "chain": [
+        "Drawn SVG"
+      ],
+      "seed": 0,
+      "run": "node make_picture2.mjs",
+      "outputs": [
+        "the-current-waveform-line.svg",
+        "the-current-waveform-line.png",
+        "v2/look-375.png"
+      ],
+      "inputs": [
+        "make_picture2.mjs",
+        "v2/tinted.png",
+        "v2/diff.json",
+        "v2/render2.json",
+        "out/measure.json",
+        "out/table.json",
+        "out/cursor-pos050.json"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job the-current-waveform-line is the piece: placed on 2026-12-01 as a proposal in Wavetable Scanner's rich face, after a remake and a second verdict of keep with one fix to its words. The job the-bright-line is the first version, kept here, not placed. The other jobs are the renders and checks both stand on. The working session's word from Loudon on 2026-12-01 was to place it (\"Place all five\"); the bench records no words of his on the piece. See challenge.md beside this file. Before placing, the note here read: Version 1 (render, worklet-check, centroids, the-bright-line) is kept as made and challenged (challenge.md: remake). Version 2 is render2, diff, colour and the-current-waveform-line, which is the piece now. worklet-check and centroids are the evidence of both. Nothing random: seed 0 is a placeholder."
+}

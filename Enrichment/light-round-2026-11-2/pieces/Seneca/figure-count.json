@@ -1,0 +1,71 @@
+{
+ "rule_sha256": "a3b6b12011d9bf6b71dce65668029cf36e1c7eac97915bb591857e2d7a8900ba",
+ "by_section": {
+  "3.1": {
+   "RECKON": {},
+   "PROPERTY": {
+    "praedia": 1,
+    "finium": 1,
+    "possessores": 1,
+    "pecuniam": 1,
+    "dividere": 1,
+    "distribuit": 1,
+    "patrimonio": 1,
+    "profusissimi": 1,
+    "avaritia": 1
+   },
+   "LOSS": {
+    "iacturam": 1
+   },
+   "words_in_section": 81
+  },
+  "3.2": {
+   "RECKON": {
+    "computationem": 1,
+    "duc": 1,
+    "adice": 2,
+    "numeras": 1
+   },
+   "PROPERTY": {
+    "creditor": 1
+   },
+   "LOSS": {
+    "abstulerit": 1
+   },
+   "words_in_section": 68
+  },
+  "3.3": {
+   "RECKON": {},
+   "PROPERTY": {
+    "tuo": 1
+   },
+   "LOSS": {
+    "abstulerit": 1,
+    "diripuerint": 1,
+    "perderes": 1,
+    "relictum": 1
+   },
+   "words_in_section": 66
+  },
+  "3.4": {
+   "RECKON": {},
+   "PROPERTY": {
+    "abundanti": 1,
+    "donatur": 1
+   },
+   "LOSS": {
+    "perditis": 1
+   },
+   "words_in_section": 49
+  },
+  "3.5": {
+   "RECKON": {},
+   "PROPERTY": {
+    "praedem": 1
+   },
+   "LOSS": {},
+   "words_in_section": 78
+  }
+ },
+ "listed_words_never_found": []
+}

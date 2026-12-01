@@ -1,0 +1,22 @@
+{
+ "three_revision": "128",
+ "dsf": 2,
+ "errors": [],
+ "failed": [],
+ "pos": 0.5,
+ "pixelRatio": 2,
+ "canvas_css": [
+  1050,
+  520
+ ],
+ "cursor": {
+  "colour": "#00ff66",
+  "opacity": 1,
+  "transparent": false,
+  "linewidth_declared": 2
+ },
+ "frame6": {
+  "colour": "#00ff66",
+  "opacity": 0.85
+ }
+}

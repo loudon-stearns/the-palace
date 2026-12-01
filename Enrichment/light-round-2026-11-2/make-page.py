@@ -68,6 +68,10 @@ for page in order:
 
 # Pieces finished and waiting in the workshop for Loudon's look (process.md, changed 2026-11-29): not placed, not public.
 def field(text, name):
+    m = re.search(r"\*\*%s[:.]?\*\*[:.]?[ \t]*\n((?:[ \t]*- .+\n?)+)" % name, text)  # a bulleted block under the label
+    if m: return " ".join(re.sub(r"^[ \t]*- ", "", l).strip() for l in m.group(1).splitlines() if l.strip())
+    m = re.search(r"\*\*%s[:.]?\*\*[:.]?[ \t]*\n\s*\n(.+?)(?=\n\*\*|\n## |\Z)" % name, text, re.S)  # paragraphs under the label
+    if m: return re.sub(r"\s*\n\s*\n\s*", " ", m.group(1).strip())
     m = re.search(r"\*\*%s[:.]?\*\*[:.]?\s*(.+)" % name, text) or re.search(r"^## %s\s*\n+(.+?)(?=\n## |\Z)" % name, text, re.S | re.M)
     return re.sub(r"\s*\n\s*\n\s*", " ", m.group(1).strip()) if m else ""
 
@@ -77,7 +81,7 @@ for w in (json.load(open(wpath)) if os.path.exists(wpath) else []):
     folder = os.path.join(HERE, "pieces", w["folder"]); lt = open(os.path.join(folder, w["lines"])).read()
     ch = os.path.join(folder, "challenge.md"); n += 1
     title = field(lt, "Title") or lt.split("\n")[0].lstrip("# "); anchor = field(lt, "Anchor")
-    cards.append(f'<section class="piece waiting" id="p{n}"><header><span class="num">{n:02d}</span><h2>{html.escape(w["page"])}</h2><span class="state wait">waiting in the workshop · not placed · kept on its second verdict</span></header>'
+    cards.append(f'<section class="piece waiting" id="p{n}"><header><span class="num">{n:02d}</span><h2>{html.escape(w["page"])}</h2><span class="state wait">waiting in the workshop · not placed · {html.escape(w.get("state", "kept on its second verdict"))}</span></header>'
                  f'<h3>{html.escape(title)}</h3><p class="near">beside: {prose(anchor)}</p>{media(os.path.join(folder, w["picture"]))}'
                  f'<p class="cap">{prose(field(lt, "Caption"))}</p><p class="made"><b>Made with</b> {html.escape(w["made_with"])}</p>'
                  + (f'<details><summary>The challenge: both verdicts, as recorded in the workshop</summary><div class="acc">{account(ch)}</div></details>' if os.path.exists(ch) else "")

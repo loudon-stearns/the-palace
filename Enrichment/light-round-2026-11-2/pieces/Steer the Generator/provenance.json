@@ -1,0 +1,221 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "eight-tests": {
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "Across BLUELINE's eight warped-against-seed-lock tests, re-scored with its own ruler, the warp was ahead in 2 and behind in 6 on likeness (embed_cos), and ahead in 1 and behind in 7 on colour (color_corr), one render each. The same warp with two random fills differed by 0.031 on likeness and 0.043 on colour.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make.py applies preregistration.md's rule to ruler-rerun.json, lays out four kept frames and two dot strips as SVG and rasterises through headless Chrome"
+      ],
+      "run": "python3 make.py",
+      "seed": null,
+      "inputs": {
+        "preregistration.md": "9a353d19a4f9e57f",
+        "make.py": "be51306106ac5734",
+        "ruler-rerun.json": "39dde7d43ef98d29",
+        "data/renders/A.png": "4f069d1e4a9ccd42",
+        "data/renders/B_warped.png": "ef6255abb2a52991",
+        "data/renders-gtf/B_warped_gtf.png": "97edff04b567c18a",
+        "data/renders-sweep/B_t100_warped.png": "15cbc198e7fb59a8"
+      },
+      "outputs": {
+        "steer-the-generator.svg": "95258dd5cbe1e12c",
+        "steer-the-generator.png": "329a152a5024262e",
+        "steer-the-generator-check.json": "0391d231b81ba82c"
+      },
+      "made": "2026-11-30T19:33:26.265Z",
+      "seconds": 4.6,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "Steer the Generator maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "m3-records-rescored": {
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "BLUELINE's consistency ruler, re-run unchanged on the M3 renders copied byte for byte from commit fe9f4873, gives every kept verdict number exactly (largest difference 0.0 on both scores); the two 482 px corrected-warp noises share 10476 of 15808 latent cells exactly.",
+      "chain": [
+        "hand: consistency_ruler (Projects/BLUELINE/render-backend/consistency_ruler.py, unchanged; rerun.py copies the M3 records from commit fe9f4873 by git show, checks each against the working tree, and re-scores every pair; ResNet18 weights from the local cache, no download)"
+      ],
+      "run": "../../../../_tools/ComfyUI/venv/bin/python rerun.py",
+      "seed": null,
+      "inputs": {
+        "rerun.py": "ce8196da89f1d764"
+      },
+      "outputs": {
+        "data/N_A.npy": "977c084cebbac49f",
+        "data/N_warped_gtf.npy": "5cf812ced23b88f6",
+        "data/renders-gtf/A.png": "4f069d1e4a9ccd42",
+        "data/renders-gtf/B_seedlock.png": "3a12c8931e867026",
+        "data/renders-gtf/B_warped_gtf.png": "97edff04b567c18a",
+        "data/renders-gtf/m3-verdict.json": "fcc54d8e8193e9b1",
+        "data/renders-seq/A.png": "4f069d1e4a9ccd42",
+        "data/renders-seq/B_s1_seedlock.png": "a616101faf0aa871",
+        "data/renders-seq/B_s1_warped.png": "f52d8e0c6dd61928",
+        "data/renders-seq/B_s2_seedlock.png": "da244a8f96aa5589",
+        "data/renders-seq/B_s2_warped.png": "08fdb010353cdf7a",
+        "data/renders-seq/B_s3_seedlock.png": "c092de6f4dadfbd2",
+        "data/renders-seq/B_s3_warped.png": "0044b8cc4431a584",
+        "data/renders-seq/B_s4_seedlock.png": "0762462cb5b3981e",
+        "data/renders-seq/B_s4_warped.png": "42c8adf62882425e",
+        "data/renders-seq/B_s5_seedlock.png": "3a12c8931e867026",
+        "data/renders-seq/B_s5_warped.png": "030bd01eacaa10d0",
+        "data/renders-seq/m3.7-verdict.json": "cd8aec12597f766a",
+        "data/renders-sweep/A.png": "4f069d1e4a9ccd42",
+        "data/renders-sweep/B_t010_seedlock.png": "ff91f3af100918b0",
+        "data/renders-sweep/B_t010_warped.png": "3798777be68ed55e",
+        "data/renders-sweep/B_t020_seedlock.png": "a616101faf0aa871",
+        "data/renders-sweep/B_t020_warped.png": "965d4936327ed25f",
+        "data/renders-sweep/B_t035_seedlock.png": "cc99a05ebe265384",
+        "data/renders-sweep/B_t035_warped.png": "e69fc46346289a4d",
+        "data/renders-sweep/B_t060_seedlock.png": "c092de6f4dadfbd2",
+        "data/renders-sweep/B_t060_warped.png": "aaa8944f1b33febb",
+        "data/renders-sweep/B_t100_seedlock.png": "3a12c8931e867026",
+        "data/renders-sweep/B_t100_warped.png": "15cbc198e7fb59a8",
+        "data/renders-sweep/m3.6-verdict.json": "53d2333be894b897",
+        "data/renders/A.png": "4f069d1e4a9ccd42",
+        "data/renders/B_seedlock.png": "3a12c8931e867026",
+        "data/renders/B_warped.png": "ef6255abb2a52991",
+        "data/renders/m3-verdict.json": "08929409285fa4b9",
+        "data/sweep/N_warp_t100.npy": "3e5985a1b3937522",
+        "ruler-rerun.json": "39dde7d43ef98d29"
+      },
+      "made": "2026-11-30T19:33:21.414Z",
+      "seconds": 14.5,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "Steer the Generator maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "one-clear-lead": {
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "Of BLUELINE's eight warped-against-seed-lock tests, re-scored with its own ruler, one lead was bigger than redrawing the warp's random cells moved the score: colour at 96 px, +0.228 against 0.043, where seed-lock lost frame A's hood and the warp kept it. On likeness the warp was 2 ahead and 6 behind, both leads within the redraw's 0.031; on colour 1 ahead and 7 behind.",
+      "chain": [
+        "Drawn SVG",
+        "hand: make_v2.py applies preregistration.md's rule to ruler-rerun.json, lays out frame A and the 96 px seed-lock and warped frames with their colour scores as SVG, and rasterises through headless Chrome"
+      ],
+      "run": "python3 make_v2.py",
+      "seed": null,
+      "inputs": {
+        "preregistration.md": "9a353d19a4f9e57f",
+        "make_v2.py": "74d4ed5227438011",
+        "ruler-rerun.json": "39dde7d43ef98d29",
+        "data/renders-sweep/A.png": "4f069d1e4a9ccd42",
+        "data/renders-sweep/B_t020_seedlock.png": "a616101faf0aa871",
+        "data/renders-sweep/B_t020_warped.png": "965d4936327ed25f",
+        "challenge.md": "805b89cc30742cce"
+      },
+      "outputs": {
+        "steer-the-generator-v2.svg": "c43572be66b1e8e4",
+        "steer-the-generator-v2.png": "7da19f5f3e827401",
+        "steer-the-generator-v2-check.json": "20289a003a4c6c20"
+      },
+      "made": "2026-11-30T19:48:22.037Z",
+      "seconds": 2,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "Steer the Generator maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "where-the-lead-lives": {
+      "page": "Steer the Generator",
+      "sentence": "Flow-warped noise never beat seed-lock at the render — not at a 482 px jump, not swept across deltas, not in a cumulative sequence. The fancy control added nothing the simple shared latent didn't already give.",
+      "claim": "On BLUELINE's colour score the warp was behind in 7 of 8 tests and ahead in 1, at 96 px. Restricted to my fixed halves, that lead is in the top half of the frame (sky, fog, head: +0.37) and not in the bottom half (body, ground: −0.01).",
+      "chain": [
+        "hand: regions.py restricts BLUELINE's colour score (consistency_ruler.color_hist, cv2 compareHist CORREL) to regions fixed in preregistration-regions.md, with zero, positive and broken-on-purpose controls",
+        "Drawn SVG",
+        "hand: make_v3.py lays out the three 96 px frames with my split drawn on them and the two half gaps beside, as SVG rasterised through headless Chrome"
+      ],
+      "run": "../../../../_tools/ComfyUI/venv/bin/python regions.py && ../../../../_tools/ComfyUI/venv/bin/python regions_sensitivity.py && python3 make_v3.py",
+      "seed": null,
+      "inputs": {
+        "preregistration-regions.md": "ee3a6de847b85026",
+        "regions.py": "80b38fd4bf425d61",
+        "regions_sensitivity.py": "6320292d17f62f2a",
+        "make_v3.py": "ed4e00c0d6f6165c",
+        "ruler-rerun.json": "39dde7d43ef98d29",
+        "data/renders-sweep/A.png": "4f069d1e4a9ccd42",
+        "data/renders-sweep/B_t020_seedlock.png": "a616101faf0aa871",
+        "data/renders-sweep/B_t020_warped.png": "965d4936327ed25f",
+        "challenge.md": "20fcf7a50e143c2b"
+      },
+      "outputs": {
+        "data/pose/A_coil_openpose.png": "17857d6e154adfc0",
+        "data/pose/pose_t020.png": "9ccc870f1372d6dc",
+        "regions.json": "771c553c2b1f4aa6",
+        "regions-sensitivity.json": "8ca4ad1be677a0a5",
+        "region-masks.png": "0fc15e570f029c6a",
+        "steer-the-generator-v3.svg": "96020edc6ea0ffe9",
+        "steer-the-generator-v3.png": "df2d97ab138cd055",
+        "steer-the-generator-v3-check.json": "09199e71ce71d6c7"
+      },
+      "made": "2026-12-01T14:13:29.050Z",
+      "seconds": 7.9,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "Steer the Generator maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T19:32:46.117Z",
+      "jobs": [
+        "eight-tests"
+      ],
+      "by": "Steer the Generator maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:33:21.430Z",
+      "jobs": [
+        "m3-records-rescored"
+      ],
+      "by": "Steer the Generator maker",
+      "ledgers": {}
+    },
+    {
+      "at": "2026-11-30T19:33:26.275Z",
+      "jobs": [
+        "eight-tests"
+      ],
+      "by": "Steer the Generator maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:48:22.040Z",
+      "jobs": [
+        "one-clear-lead"
+      ],
+      "by": "Steer the Generator maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-12-01T14:13:29.054Z",
+      "jobs": [
+        "where-the-lead-lives"
+      ],
+      "by": "Steer the Generator maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

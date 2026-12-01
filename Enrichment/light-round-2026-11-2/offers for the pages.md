@@ -168,6 +168,57 @@ For [[Blender]]'s June test notes (`Shop/Blender/tests/gotchas-2026-06-13.md`) a
 8. "Both centered/eye-level/frontal" for the prompt-only control: at ten seeds, all ten figures faced the camera, three or four came from a mildly low camera by two readers' counts, and in the rest haze hides the camera's height. June's own seed 7 is side-on.
 9. June's prompt-only seed 7 did not reproduce on 2026-11-29 from the same graph, while seed 42 and the blocked fill did. Unexplained; the lesson is on ComfyUI's ledger.
 
+## Review Layer
+
+`pieces/Review Layer/challenge.md` and `lines.md`. Placed 2026-12-01. The piece and the page disagree on the first; the page was left as it is.
+
+1. § Granularity says the Murmuration prototype "carried twelve moments including one per slider". Counted in the prototype's source at 7e2aa52b, the last version before the file was deleted: 12 moments, and 3 of its 8 sliders carry a pin to a moment, two of those moments broader than their slider. The other nine are about the canvas (4), the sound (2) and framing (3). So the excess came mostly from moments that are not about controls, not from a box on every slider. The section's advice stands; Murmuration is not the example of it the page says. Counted by the maker; the challenger counted by the maker's rule before opening its counts and agreed on every number.
+2. The date. The prototype first landed on 2026-05-31 (4b60e17c) with no review layer; the overlay first appears in git on 2026-06-05 (7e2aa52b). An earlier build that was never committed cannot be shown either way. Read in git by the maker; the challenger read the same commits.
+
+## Seneca
+
+`pieces/Seneca/lines.md` and `challenge.md`. Placed 2026-12-01. The first three are the maker's, and the challenger found they hold.
+
+1. `People/Seneca.md`, Voice: "no quoted sentence below is his own wording". No sentence of his is quoted below, or anywhere on the page; the quotes are in the page's speech file.
+2. The speech file, item 1: the line given as "the standard consensus translation … confirmed" is neither Basore's nor Stewart's, the two translations read. Its edition is not named. The challenger's guess that it is Costa's Penguin wording is unchecked.
+3. `People/Seneca.md`, Voice: Gummere and Campbell, the translators named, translated only the Letters. *On the Shortness of Life*, the page's first recommendation, is in neither.
+4. From the challenger alone, not checked by the maker: "answered it directly, in *On the Happy Life*" is a scholarly inference and may want a hedge.
+
+## Manim CE
+
+`pieces/Manim CE/lines.md`. Placed 2026-12-01. Scope of all five: Manim CE 0.20.1, the Cairo renderer, one scene and one test whose prediction was hashed before the first render. The piece and the page disagree on the first; the page was left as it is, and until it changes the text wins.
+
+1. `Shop/Manim CE.md` line 197, "never reach the render". In the original sync-arriving script, the arrows changed from the driver's updater did not reach the render; with only the driver's two lines moved ahead of them, they did. So "never" is too strong. What decides it is whether the changed mobject stands after the first animated or updater-carrying mobject in the scene's list, sorted by z-index. Fixes that work: `always_redraw` and adding the driver first (both rendered by the maker); a higher z-index (read in the source by the maker, rendered by the challenger); the arrow's own updater (read in the source; a kept render committed beside such a script shows both arrows moved, by the maker's eye, and that it came from that version of the script rests on a shared commit, not a re-render).
+2. Line 197, "freeze at `t=0`". In that script the arrows froze in their frame-8 state, about 0.53 s, after the 0.5 s FadeIn redrew everything. The tuning ledger's item 3 says "at their `t=0` positions" too. Counted by the maker and by the challenger, agreeing.
+3. The tuning ledger's item 3 gives a cause the 0.20.1 source does not contain ("re-extracts geometry only for mobjects whose `become()` is called …"). The cause is the still background painted at the start of each play or wait. Commit `071ae3b7`'s message says the same as item 3. Read in the source by the maker and, first, by the challenger.
+4. The same claim stands outside the page, true of that script's order and not as a rule: `Kuramoto Coupling/sync-arriving.py` lines 104–107, and `Shop/Manim CE/tests/test-plan.md` line 60.
+5. For the bench, not the page: `shop check` reads provenance only in a file's own folder, so the twelve kill-test files read as unaccounted for though their hashes match. Already on the Shop's ledger; seen again there.
+
+## Wavetable Scanner
+
+`pieces/Wavetable Scanner/lines.md` and `challenge.md`. Placed 2026-12-01. The piece and the page disagree on the first; neither the page nor the instrument was changed.
+
+1. "Brightest at the back." The page, its gotchas file, both instrument pages and the Three.js card say the brightest frame sits at the back. The code puts the last frame, brightest by colour on every table and brightest by sound on a centroid-sorted one, at z = +2, and the opening camera is at (8, 5, 12), so that frame is the nearest ridge. Measured in two renders by the maker, from a prediction hashed first, and by the challenger in its own render; it holds for the opening view only, since the camera orbits. The fog comment has the same reversal. Every line, found by `git grep` and read by the maker:
+   - `Projects/Wavetable Scanner.md` 39 and 52;
+   - `Projects/Wavetable Scanner/Wavetable Scanner — gotchas.md` 74;
+   - `wavetable_scanner.html` 13–14 (comment), 137–138 (the lead every user reads: "the brightest at the back, the dullest at the front"), 404–405 and 484 (comments);
+   - `wavetable_scanner_study.html` 13–14, 141–142, 1076–1077, 1214;
+   - `Shop/Three.js.md` 172.
+   Already right: Sketch 383, Study 1055, and `piece/tour_live.src.html` 169. Either fix is open, and the choice is the project's: say "nearest" in the words, or flip the ramp or the camera in the code.
+2. Line 52's "brighter" current-waveform line is brighter than frames 1 to 5 and the same colour as the last frame, on every table; in the instrument it cannot be told from that frame's ridge by brightness. Measured by the maker and the challenger.
+3. From the challenger alone, inferred from the code and not measured: "cannot drift" holds for the arithmetic and the data; timing can differ by up to one animation frame plus one 128-sample block.
+
+## Steer the Generator
+
+`pieces/Steer the Generator/lines.md` and `challenge.md`. Placed 2026-12-01. Scope of the first two: BLUELINE's eight tests share one prompt, one starting noise and one pose pair, one render a side. The piece and the page sit in tension on the first; the page was left as it is.
+
+1. "Never beat" (`Steer the Generator.md` line 70) and "added nothing" are the project's reading, not the measurement. On whole-frame scores the warp led once on colour (+0.228 at 96 px) and twice on likeness (+0.023 at 96 px, +0.001 at 290 px). Re-scored by the maker with BLUELINE's own ruler, reproducing its verdict files exactly, and recomputed by the challenger. A truer line, in the challenger's words, offered: "Flow-warped noise never reliably beat seed-lock (one render per test, one prompt, one pose pair). Its one clear lead, on colour at 96 px, sat in the sky and fog of the frame's top half, not in the figure's body."
+2. The fog finding, for the page and for BLUELINE's record. At the one test where the warp led, the lead is in the top half of the frame (+0.37) and the bottom is level (−0.01), by the maker's halves, fixed and hashed before scoring, and by the challenger's, agreeing to within 0.006. By figure box the sign depends on the box: about −0.04 to +0.12 across every box either tried, against +0.26 to +0.47 outside, always positive. Neither claims the figure is level. One test, one render a side, one score.
+3. The same "never" stands in: `Projects/BLUELINE/BLUELINE — Context.md`:51; `BLUELINE — Motion and Flow.md`:79; `The Flow Field is the Spine.md`:64; `Projects/BLUELINE/proofs/m3-warped-noise/README.md`:65 and `m3.7-report.md`:41; `proofs/blueline-m1-m4-lesson.html`:293 and :343; `BLUELINE — scroll.md`:350; and the archived Production Plan:110. Found by the maker with `git grep`.
+4. In BLUELINE's record: m3.6-report's mean likeness gap "−0.009" recomputes to −0.0084; its "FLUX run-to-run variance" goes against re-renders that are byte-identical across pods; m3.7-report's seed-lock row "holds one hooded figure cleanly" where, by the challenger's reading, its frames show no hood from the first step; and `m3.6-verdict.json` and the sweep chart still read "warped >= seed-lock up to ~290px", a lead of 0.001.
+5. 138 tracked files under `Projects/BLUELINE` carry a home-folder path, against the project's own rule of 2026-11-03; most predate the rule. Counted by the maker. This line does not repeat the string.
+6. For Loudon, beyond the piece, from the challenger: the bare-chested seed-lock frames the piece keeps off its face are already tracked in the public repository at the same bytes, under the project's `renders` folders. The round's copy of them is not committed.
+
 ## What is not here
 
-For the first five pages the working session counted about thirty-five offers, with the makers' own reports in hand; this file holds thirty-one of those, from the five `challenge.md` files only. For the second five it holds seventeen. The third five and Comic and Cinema, gathered by the Concierge on 2026-11-30 from each piece's `challenge.md` and the maker's lines, add thirty; the Concierge re-derived none of them. The four Comic and Cinema's reader made at the line are still only in the session's record. Harvest Ceremony has a line and no piece, and nothing of it is here.
+For the first five pages the working session counted about thirty-five offers, with the makers' own reports in hand; this file holds thirty-one of those, from the five `challenge.md` files only. For the second five it holds seventeen. The third five and Comic and Cinema, gathered by the Concierge on 2026-11-30 from each piece's `challenge.md` and the maker's lines, add thirty; the Concierge re-derived none of them. The four Comic and Cinema's reader made at the line are still only in the session's record. Harvest Ceremony has a line and no piece, and nothing of it is here. The fourth five, gathered by the Concierge on 2026-12-01 the same way, add twenty, each with its scope and who verified it; the Concierge re-derived none of them.

@@ -40,3 +40,26 @@ Nothing is being made. The third five are finished and placed as proposals (`f5d
 1. Read `process.md`, then this file, then the newest file in `pauses/`.
 2. One reader per page from `brief-v3.md`; one challenger per piece from `challenge-v3.md`. A finished piece waits in the workshop for Loudon's look before it is placed.
 3. Makers and challengers ran on Opus. The working session and the Concierge are the Fable cost. A fresh Concierge was summoned for the Return on 2026-11-29; the one that placed the eight pieces has a window nearly two-thirds full.
+
+## 2026-11-30, after the fourth five (written by the working session)
+
+- **Placed:** fourteen pieces, all proposals. The third five were placed on Loudon's "place them all" (`f5dc18b9`, `45777c58`, `4503bb86`). Nothing pushed by the session.
+- **Fourth five** (Loudon: "Yes, next five"; briefs v4; lines in `lines-4.md`; `pauses/pause-4.md`):
+  - Waiting in the workshop, kept on a second verdict, unplaced, listed in `waiting.json`: Review Layer (`Review Layer — notes against controls v2.png`), Seneca (`reckoning-2.png`), Manim CE (`order-decides-2.webp`), Wavetable Scanner (`the-current-waveform-line.png`).
+  - **Steer the Generator is held, not kept.** Its one remake's second verdict was "not a keep": the colour lead it draws is in the fog, not the figure. A second remake or retire is Loudon's call.
+- **Uncommitted:** everything of the fourth five (five piece folders, `brief-v4.md`, `challenge-v4.md`, `lines-4.md`, `pauses/pause-4.md`, `waiting.json`, `make-page.py`, this note) and the bench's ledger lines it left (Drawn SVG, Manim CE, ffmpeg, Three.js, Web Audio Worklet). A Concierge commits them by path.
+- **Not yet written:** `brief-v5.md` and `challenge-v5.md`; the changes are listed in `pauses/pause-4.md`. The offers for the pages from this group are in each piece's `lines.md` and `challenge.md`, not yet gathered into `offers for the pages.md`.
+- **Waiting on Loudon:** the four pieces; Steer the Generator; the page faults listed in pause 4 (three placed-to-be pieces contradict a sentence on their own page); the BLUELINE path string in 138 tracked files and the bare-chested frames already public; and, from before, Harvest Ceremony's card, Walk Ceremony's second remake, the Kokoro record.
+- **Answered 2026-11-30:** the student's name in the Harvest archive ("if it is just their names, not a problem." / "the draft pitch is fine too. all good.").
+
+## 2026-12-01, Steer the Generator's second remake
+
+On the word "Second remake" the piece was made a third time (`steer-the-generator-v3.png`) and kept on its third verdict, with a words-only fix to its lines. It waits in the workshop with the other four of the fourth five: five wait, none is placed, none of the group is committed. What it taught, for brief v5: when two people's boxes disagree, move the edges one at a time before saying who is right; and say on what the comparison frame's region was drawn. The record is in the piece's `challenge.md`.
+
+## 2026-12-01, the fourth five placed (written by the Concierge)
+
+Nothing is being made and nothing waits. The fourth five are placed as proposals (`238e1dd0`), on Loudon's "Place all five" of 2026-12-01: Review Layer, Seneca, Manim CE, Wavetable Scanner and Steer the Generator. It is a yes to placing and approves no piece. The two sections above say "unplaced" and "none is placed"; that was true when they were written. `waiting.json` is empty and the round's page is rebuilt. Nineteen pieces are placed in all, every one a proposal, and the next push publishes the last eleven.
+
+Four of the five disagree with a sentence on their own page (Review Layer "one per slider", Manim CE "never", Wavetable Scanner "at the back", Steer the Generator "never beat"). No page was changed. Each manifest's note names the disagreement, and each is an offer in `offers for the pages.md`, with nineteen others from this group.
+
+Left out of git from this group, by `.gitignore`: Steer the Generator's `data/` (copies of BLUELINE's tracked renders) and `row608.png`; Seneca's whole-book OCR dumps and two chapters of Basore as transcribed on Wikisource.

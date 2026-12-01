@@ -1,0 +1,40 @@
+{
+ "frames": [
+  {
+   "frame": 1,
+   "colour": "#2d7a3d",
+   "luma_encoded": 0.397,
+   "relative_luminance": 0.148
+  },
+  {
+   "frame": 2,
+   "colour": "#249445",
+   "luma_encoded": 0.465,
+   "relative_luminance": 0.22
+  },
+  {
+   "frame": 3,
+   "colour": "#1baf4d",
+   "luma_encoded": 0.535,
+   "relative_luminance": 0.314
+  },
+  {
+   "frame": 4,
+   "colour": "#12c955",
+   "luma_encoded": 0.603,
+   "relative_luminance": 0.426
+  },
+  {
+   "frame": 5,
+   "colour": "#08e45d",
+   "luma_encoded": 0.672,
+   "relative_luminance": 0.563
+  },
+  {
+   "frame": 6,
+   "colour": "#00ff66",
+   "luma_encoded": 0.744,
+   "relative_luminance": 0.725
+  }
+ ]
+}

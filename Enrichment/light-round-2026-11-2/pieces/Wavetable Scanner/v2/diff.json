@@ -1,0 +1,47 @@
+{
+ "rules": {
+  "diff_threshold": 8,
+  "ridge_threshold_over_bg_green": 40,
+  "near_px": 40
+ },
+ "background_rgb": [
+  6.0,
+  13.0,
+  9.0
+ ],
+ "image_px": [
+  2100,
+  1042
+ ],
+ "line": {
+  "pixels": 1316,
+  "mean_green": 135.3,
+  "p90_green": 214,
+  "max_green": 237
+ },
+ "ridges_all": {
+  "pixels": 11617,
+  "mean_green": 100.4,
+  "p90_green": 158,
+  "max_green": 237
+ },
+ "ridges_near_line": {
+  "pixels": 3249,
+  "mean_green": 100.3,
+  "p90_green": 146,
+  "max_green": 218
+ },
+ "line_pixels_brighter_than_p90_of_near_ridges": 0.383,
+ "tint": {
+  "by": "maker, not the instrument",
+  "rgb": [
+   255,
+   180,
+   60
+  ],
+  "halo_px": 2,
+  "halo_alpha": 0.45,
+  "pixels_recoloured": 1316,
+  "halo_pixels": 4180
+ }
+}

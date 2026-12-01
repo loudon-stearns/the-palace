@@ -1,0 +1,42 @@
+{
+ "webp": "order-decides.webp",
+ "webp_sha256": "17cbc2899297900a2abe5ddd0d9a0452991fdcecb76fd68bddae7cbd08a69497",
+ "webp_bytes": 396856,
+ "mp4_sha256": "88572c0f9a24c797a60b44c7c4d9a4957ecb9d450fdaca997e2e49327c35aa8e",
+ "size": [
+  1000,
+  380
+ ],
+ "frames": 75,
+ "loop": 0,
+ "durations_ms": [
+  40
+ ],
+ "loop_seconds": 3.0,
+ "left": {
+  "first_deg": 0.0,
+  "last_deg": 0.0,
+  "spread_deg": 0.0,
+  "step_deg_min": 0.0,
+  "step_deg_max": 0.0,
+  "seam_step_deg": 0.0
+ },
+ "middle": {
+  "first_deg": 359.28,
+  "last_deg": 354.52,
+  "spread_deg": 355.27,
+  "step_deg_min": 4.46,
+  "step_deg_max": 5.06,
+  "seam_step_deg": 4.76
+ },
+ "right": {
+  "first_deg": 0.0,
+  "last_deg": 355.19,
+  "spread_deg": 355.19,
+  "step_deg_min": 4.61,
+  "step_deg_max": 5.09,
+  "seam_step_deg": 4.81
+ },
+ "middle_vs_right_max_deg": 0.9,
+ "left_frames_differing_from_frame0": 0
+}

@@ -1,0 +1,80 @@
+{
+  "made_for": "the second light enrichment round: Review Layer, one piece",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "notes-against-controls",
+      "page": "Review Layer",
+      "sentence": "The failure mode is the opposite — spraying a comment box onto every individual control until the review surface has more inputs than the artifact does, and the act of reviewing becomes heavier than the thing reviewed.",
+      "claim": "Two real review surfaces, counted by one rule written and hashed before the second was counted. The Murmuration prototype (git 7e2aa52b, 2026-06-05) had 9 controls of its own (8 sliders and an Engage button) and 12 note boxes, so its review surface had more inputs than the artifact. A Frustration plugin mock made by the VST Template (kept render, 2026-10-21, git ad2cea1d) also had 9 controls and got 6 note boxes: the whole, the header, the heroes, and one per panel. 3 of Murmuration's 8 sliders had a moment of their own; the page says 'one per slider'.",
+      "chain": [
+        "hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run",
+        "hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty",
+        "hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d",
+        "hand: counts by counting-rule.md (sha256 checked) into counts.json",
+        "Drawn SVG",
+        "hand: headless Chrome rasterises the SVG to PNG at 2x"
+      ],
+      "seed": null,
+      "run": "python3 make.py",
+      "outputs": [
+        "Review Layer — notes against controls.svg",
+        "Review Layer — notes against controls.png",
+        "murmuration-7e2aa52b-render.png",
+        "counts.json"
+      ],
+      "inputs": [
+        "counting-rule.md",
+        "counting-rule.sha256",
+        "murmuration-7e2aa52b.html",
+        "murmuration-4b60e17c.html",
+        "src/colors_and_type-7e2aa52b.css",
+        "src/palace-tokens-7e2aa52b.js",
+        "src/Frustration-Algorithm-ad2cea1d.h",
+        "src/Frustration-plugin-ad2cea1d.json",
+        "src/ui-ad2cea1d.py",
+        "src/frustration-review-ad2cea1d.png"
+      ],
+      "heard_by": null
+    },
+    {
+      "name": "notes-against-controls-v2",
+      "page": "Review Layer",
+      "sentence": "The failure mode is the opposite — spraying a comment box onto every individual control until the review surface has more inputs than the artifact does, and the act of reviewing becomes heavier than the thing reviewed.",
+      "claim": "Remake after challenge. Same counts by the same hashed rule: Murmuration (git 7e2aa52b) 9 controls, 12 note boxes; the Frustration mock (kept render, ad2cea1d) 9 controls, 6 note boxes. The equal nine rests on two clauses of the rule (Engage counted; a segmented choice once); the claim holds under every alternative recomputed here: Murmuration 8 to 11 controls against 12, Frustration 9 to 12 against 6. Nine of Murmuration's twelve moments are about its canvas, sound or framing; three carry a pin to a slider.",
+      "chain": [
+        "hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run",
+        "hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty",
+        "hand: load check of the render copy (p5, its canvas, the four fonts its text is set in), with two broken copies that must fail",
+        "hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d",
+        "hand: counts by counting-rule.md (sha256 checked) into counts.json",
+        "Drawn SVG",
+        "hand: headless Chrome rasterises the SVG to PNG at 2x"
+      ],
+      "seed": null,
+      "run": "python3 make2.py",
+      "outputs": [
+        "Review Layer — notes against controls v2.svg",
+        "Review Layer — notes against controls v2.png",
+        "murmuration-7e2aa52b-render-v2.png",
+        "counts-v2.json",
+        "load-check-v2.json"
+      ],
+      "inputs": [
+        "counting-rule.md",
+        "counting-rule.sha256",
+        "murmuration-7e2aa52b.html",
+        "murmuration-4b60e17c.html",
+        "src/colors_and_type-7e2aa52b.css",
+        "src/palace-tokens-7e2aa52b.js",
+        "src/Frustration-Algorithm-ad2cea1d.h",
+        "src/Frustration-plugin-ad2cea1d.json",
+        "src/ui-ad2cea1d.py",
+        "src/frustration-review-ad2cea1d.png",
+        "make.py"
+      ],
+      "heard_by": null
+    }
+  ],
+  "notes": "The job notes-against-controls-v2 is the piece: placed on 2026-12-01 as a proposal in Review Layer's rich face, kept on its first verdict with one fix, which this job carries. The job notes-against-controls is the first version, kept here, not placed. The working session's word from Loudon on 2026-12-01 was to place it (\"Place all five\"); the bench records no words of his on the piece. See challenge.md beside this file."
+}

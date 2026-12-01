@@ -1,0 +1,26 @@
+{
+  "passage": "De Brevitate Vitae 3.2",
+  "latin_source": "hermes-3.txt (Hermes, Teubner 1905, p. 282 line 26 to p. 283 line 4; page images in evidence/)",
+  "glosses_by": "this piece: literal, one sense each, chosen by the maker; not a published translation",
+  "opening": {"latin": "agedum, ad computationem aetatem tuam revoca. duc, quantum", "gloss": "Come, call your life back to a reckoning. Reckon how much"},
+  "groups": [
+    {"latin": "quantum", "gloss": "how much", "items": [
+      {"latin": "creditor", "gloss": "creditor"},
+      {"latin": "amica", "gloss": "mistress"},
+      {"latin": "rex", "gloss": "patron", "note": "rex, literally 'king'; Hermes's apparatus glosses it 'superior … patronus'"},
+      {"latin": "cliens", "gloss": "client"},
+      {"latin": "lis uxoria", "gloss": "quarrels with a wife"},
+      {"latin": "servorum coercitio", "gloss": "punishing slaves"},
+      {"latin": "officiosa per urbem discursatio", "gloss": "dutiful errands about the city"}
+    ], "verb": {"latin": "abstulerit", "gloss": "took away"}},
+    {"latin": "adice", "gloss": "add", "items": [
+      {"latin": "morbos, quos manu fecimus", "gloss": "illness we made by our own hand"},
+      {"latin": "quod sine usu iacuit", "gloss": "what lay unused"}
+    ]}
+  ],
+  "sum": {"latin": "videbis te pauciores annos habere quam numeras", "gloss": "you will see you have fewer years than you count"},
+  "basore_1932_for_comparison": {
+    "sum": "you will see that you have fewer years to your credit than you count",
+    "source": "evidence/en-wikisource-basore-chapter-III.raw.txt (Wikisource transcription; not checked against a scan)"
+  }
+}

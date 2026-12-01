@@ -1,0 +1,83 @@
+{
+ "passage": "De Brevitate Vitae 3.2, with one line for 3.3",
+ "latin_source": "hermes-3.txt (Hermes, Teubner 1905, pp. 282-283; page images in evidence/)",
+ "glosses_by": "this piece: literal, one sense each; not a published translation",
+ "groups": [
+  {
+   "latin": "quantum",
+   "gloss": "how much",
+   "items": [
+    {
+     "latin": "creditor",
+     "gloss": "creditor"
+    },
+    {
+     "latin": "amica",
+     "gloss": "mistress"
+    },
+    {
+     "latin": "rex",
+     "gloss": "patron*",
+     "note": "contested: Hermes prints rex (manuscript A) and defends it, 'recte', glossing it superior / patronus; Gertz 1886 prints reus, 'defendant', the reading of some manuscripts, D, and many editions; Stewart 1900 'king'; Basore 1932 'patron'"
+    },
+    {
+     "latin": "cliens",
+     "gloss": "client"
+    },
+    {
+     "latin": "lis uxoria",
+     "gloss": "quarrels with a wife"
+    },
+    {
+     "latin": "servorum coercitio",
+     "gloss": "punishing slaves"
+    },
+    {
+     "latin": "officiosa per urbem discursatio",
+     "gloss": "running about the city on duty"
+    }
+   ],
+   "verb": {
+    "latin": "abstulerit",
+    "gloss": "has taken away"
+   }
+  },
+  {
+   "latin": "adice",
+   "gloss": "add",
+   "items": [
+    {
+     "latin": "morbos, quos manu fecimus",
+     "gloss": "illnesses of our own making"
+    },
+    {
+     "latin": "quod sine usu iacuit",
+     "gloss": "what lay unused"
+    }
+   ]
+  }
+ ],
+ "sum": {
+  "latin": "videbis te pauciores annos habere quam numeras",
+  "gloss": "you will see you have fewer years than you count"
+ },
+ "next": {
+  "section": "3.3",
+  "latin": [
+   "quantum",
+   "vanus dolor",
+   "stulta laetitia",
+   "avida cupiditas",
+   "blanda conversatio",
+   "abstulerit"
+  ],
+  "lines": [
+   "3.3 asks again how much these have taken away:",
+   "useless sorrow, foolish joy, greedy desire, flattering company."
+  ]
+ },
+ "foot": [
+  "* patron: Hermes (1905) prints rex, 'king', which he reads as patron;",
+  "some editions print reus, 'defendant'. English: this piece's glosses."
+ ]
+}

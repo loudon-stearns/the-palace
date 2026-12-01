@@ -1,0 +1,18 @@
+{
+ "instrument": "Projects/Wavetable Scanner/wavetable_scanner.html",
+ "position": 0.5,
+ "gain": 0.55,
+ "sample_rate": 48000,
+ "tolerance": 0.000001,
+ "as_built": {
+  "at_vertices_max_abs": 5.418604076545819e-8,
+  "at_220hz_between_vertices_max_abs": 5.418609916318928e-8,
+  "pass": true
+ },
+ "positive_control": {
+  "edit": "worklet picks frames by Math.round instead of flooring",
+  "at_vertices_max_abs": 1.1889253638007422,
+  "fails_as_it_should": true
+ },
+ "not_modelled": "GainNode 1.0 and DynamicsCompressor (threshold -3 dB, knee 6, ratio 12) after the worklet"
+}

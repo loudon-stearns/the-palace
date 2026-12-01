@@ -1,0 +1,310 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "render": {
+      "page": "Wavetable Scanner",
+      "sentence": "Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames.",
+      "claim": "Not the piece: its base. The Sketch's own render of its centroid-sorted 6-frame table from the opening camera, at Position 0, 1 and 0.5, with the cursor plane's z, screen position, projected area and camera distance read out of the running page. Prediction written and hashed first (prediction.md, prediction.sha256); judged in judged.md.",
+      "chain": [
+        "hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand)",
+        "Three.js"
+      ],
+      "run": "node render.mjs",
+      "seed": 0,
+      "inputs": {
+        "render.mjs": "ebe3e7016fa48d10",
+        "prediction.md": "444d195b12129da1",
+        "../../../../Projects/Wavetable Scanner/wavetable_scanner.html": "c9c177bf000090c2"
+      },
+      "outputs": {
+        "out/pos0.png": "84ae3fb83ff852f8",
+        "out/pos1.png": "20845b9695e87b32",
+        "out/still.png": "c40aeed5c0a1482a",
+        "out/still-375-native.png": "2266413e4dc8ac2a",
+        "out/measure.json": "4d3caf1974ecf2e1",
+        "out/cursor-pos050.json": "6a6f0916e65392c4",
+        "out/table.json": "af8e4fa76f09bf8d"
+      },
+      "made": "2026-11-30T19:28:33.330Z",
+      "seconds": 3,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "worklet-check": {
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: a check. The page's own worklet source, run in Node at Position 0.5, gives the drawn cursor line (times the gain 0.55) to within 6e-8, at the vertices and between them at 220 Hz. Agreement is by construction; the check can only catch the two copies of the blend drifting apart, and a positive control (frames picked by rounding) shows it does. The compressor after the worklet is not modelled.",
+      "chain": [
+        "hand: Wavetable Scanner Sketch's AudioWorklet source, extracted from the page and run as written",
+        "Web Audio Worklet"
+      ],
+      "run": "node worklet_check.cjs",
+      "seed": 0,
+      "inputs": {
+        "worklet_check.cjs": "438cca82aabfd192",
+        "out/table.json": "af8e4fa76f09bf8d",
+        "out/cursor-pos050.json": "6a6f0916e65392c4",
+        "../../../../Projects/Wavetable Scanner/wavetable_scanner.html": "c9c177bf000090c2"
+      },
+      "outputs": {
+        "out/worklet_check.json": "425304d119cc5bc5"
+      },
+      "made": "2026-11-30T19:28:33.617Z",
+      "seconds": 0.1,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "the-bright-line": {
+      "page": "Wavetable Scanner",
+      "sentence": "Load a wavetable, see all its frames as a 3D ridge-landscape (each frame a `BufferGeometry` line, brightest at the back under a centroid sort), hold a sustained tone, and scan the cursor across the table to morph through the frames.",
+      "claim": "The bright line in the landscape is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, shown in the instrument's own render and laid flat beside those two frames.",
+      "chain": [
+        "Drawn SVG"
+      ],
+      "run": "node make_picture.mjs",
+      "seed": 0,
+      "inputs": {
+        "make_picture.mjs": "a2199808faed6e12",
+        "out/still.png": "c40aeed5c0a1482a",
+        "out/measure.json": "4d3caf1974ecf2e1",
+        "out/table.json": "af8e4fa76f09bf8d",
+        "out/cursor-pos050.json": "6a6f0916e65392c4"
+      },
+      "outputs": {
+        "the-bright-line.svg": "c258332747236f75",
+        "the-bright-line.png": "9d0b924c10dfcf83",
+        "out/look-375.png": "50df768c3fa553d1"
+      },
+      "made": "2026-11-30T19:28:35.300Z",
+      "seconds": 1.5,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "centroids": {
+      "page": "Wavetable Scanner",
+      "sentence": "brightest at the back under a centroid sort",
+      "claim": "Not the piece: a check that the table the piece shows is sorted dull to bright by spectrum, as its label says, so that on it the colour sense and the spectrum sense of 'brightest' point at the same frame.",
+      "chain": [
+        "hand: centroids.py, an FFT of each frame of the Sketch's own decoded table"
+      ],
+      "run": "python3 centroids.py",
+      "seed": 0,
+      "inputs": {
+        "centroids.py": "ed042d11dbf66e32",
+        "out/table.json": "af8e4fa76f09bf8d"
+      },
+      "outputs": {
+        "out/centroids.json": "20bcbc194a2da872"
+      },
+      "made": "2026-11-30T19:29:06.921Z",
+      "seconds": 0.2,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "render2": {
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: the remake's base. The Sketch at device scale 2 (its own pixel-ratio cap), opening camera, table 2, Position 0.5, HUD hidden, drawn with the current waveform line visible and then hidden, nothing else changed.",
+      "chain": [
+        "hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand)",
+        "Three.js"
+      ],
+      "run": "node render2.mjs",
+      "seed": 0,
+      "inputs": {
+        "render2.mjs": "8b76126a02928c75",
+        "../../../../Projects/Wavetable Scanner/wavetable_scanner.html": "c9c177bf000090c2"
+      },
+      "outputs": {
+        "v2/on.png": "9ebc0906d041433c",
+        "v2/off.png": "09f2c605ae652d0f",
+        "v2/render2.json": "a346269f60dde323"
+      },
+      "made": "2026-11-30T19:43:56.672Z",
+      "seconds": 2.3,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "diff": {
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: which pixels are the current waveform line (on/off difference, rules written in the script before the numbers), how they compare with the ridges near them, and the maker's amber tint laid on exactly those pixels.",
+      "chain": [
+        "hand: diff.py, an on/off pixel difference and a tint, numpy and Pillow"
+      ],
+      "run": "python3 diff.py",
+      "seed": 0,
+      "inputs": {
+        "diff.py": "1e902d3811df6841",
+        "v2/on.png": "9ebc0906d041433c",
+        "v2/off.png": "09f2c605ae652d0f"
+      },
+      "outputs": {
+        "v2/mask.png": "6cea722713f1e981",
+        "v2/diff.json": "2f06dcf2d2f4cd36",
+        "v2/tinted.png": "a9cc434ad64a0d89"
+      },
+      "made": "2026-11-30T19:44:14.046Z",
+      "seconds": 17.2,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "colour": {
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "Not the piece: each ridge colour's luma on sRGB-encoded values and its relative luminance, labelled apart.",
+      "chain": [
+        "hand: colour.py, arithmetic on the instrument's hex colours"
+      ],
+      "run": "python3 colour.py",
+      "seed": 0,
+      "inputs": {
+        "colour.py": "1828d26a492ec869",
+        "out/measure.json": "4d3caf1974ecf2e1"
+      },
+      "outputs": {
+        "v2/colour.json": "0890228bea517a20"
+      },
+      "made": "2026-11-30T19:44:14.235Z",
+      "seconds": 0,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "the-current-waveform-line": {
+      "page": "Wavetable Scanner",
+      "sentence": "The audio and the picture cannot drift — they're the same arithmetic on the same numbers.",
+      "claim": "The remake. The current waveform line is the blend being played: at Position 0.50 on the six-frame centroid-sorted table it is the halfway mix of frames 3 and 4, found in the Sketch's own render by an on/off difference and tinted amber by the maker, then laid flat beside those two frames.",
+      "chain": [
+        "Drawn SVG"
+      ],
+      "run": "node make_picture2.mjs",
+      "seed": 0,
+      "inputs": {
+        "make_picture2.mjs": "1504a19d9099bf5e",
+        "v2/tinted.png": "a9cc434ad64a0d89",
+        "v2/diff.json": "2f06dcf2d2f4cd36",
+        "v2/render2.json": "a346269f60dde323",
+        "out/measure.json": "4d3caf1974ecf2e1",
+        "out/table.json": "af8e4fa76f09bf8d",
+        "out/cursor-pos050.json": "6a6f0916e65392c4"
+      },
+      "outputs": {
+        "the-current-waveform-line.svg": "3335107110adad42",
+        "the-current-waveform-line.png": "ade7286dd1b8ebae",
+        "v2/look-375.png": "9fc3de4e446bc89f"
+      },
+      "made": "2026-11-30T19:44:15.787Z",
+      "seconds": 1.4,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "wavetable-scanner maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T19:28:33.334Z",
+      "jobs": [
+        "render"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {
+        "Three.js": "one line on Shop/Three.js/Three.js — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:28:33.621Z",
+      "jobs": [
+        "worklet-check"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {
+        "Web Audio Worklet": "one line on Shop/Web Audio Worklet/Web Audio Worklet — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:28:35.309Z",
+      "jobs": [
+        "the-bright-line"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:29:06.923Z",
+      "jobs": [
+        "centroids"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {}
+    },
+    {
+      "at": "2026-11-30T19:43:56.676Z",
+      "jobs": [
+        "render2"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {
+        "Three.js": "one line on Shop/Three.js/Three.js — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:44:14.049Z",
+      "jobs": [
+        "diff"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {}
+    },
+    {
+      "at": "2026-11-30T19:44:14.237Z",
+      "jobs": [
+        "colour"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {}
+    },
+    {
+      "at": "2026-11-30T19:44:15.792Z",
+      "jobs": [
+        "the-current-waveform-line"
+      ],
+      "by": "wavetable-scanner maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

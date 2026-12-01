@@ -1,0 +1,45 @@
+{
+ "latin_found_in_hermes_3_2": {
+  "creditor": true,
+  "amica": true,
+  "rex": true,
+  "cliens": true,
+  "lis uxoria": true,
+  "servorum coercitio": true,
+  "officiosa per urbem discursatio": true,
+  "quantum": true,
+  "abstulerit": true,
+  "morbos, quos manu fecimus": true,
+  "quod sine usu iacuit": true,
+  "adice": true,
+  "videbis te pauciores annos habere quam numeras": true
+ },
+ "overflow": [],
+ "words_in_picture": 94,
+ "rows": 9,
+ "items_per_verb": {
+  "quantum": 7,
+  "adice": 2
+ },
+ "quantum_in_3_2": 7,
+ "adice_in_3_2": 2,
+ "latin_found_in_hermes_3_3": [
+  "quantum",
+  "vanus dolor",
+  "stulta laetitia",
+  "avida cupiditas",
+  "blanda conversatio",
+  "abstulerit"
+ ],
+ "png_size": [
+  2000,
+  1416
+ ],
+ "frame": [
+  1000,
+  708
+ ],
+ "words": "ON THE SHORTNESS OF LIFE 3.2 creditor mistress patron* client quarrels with a wife punishing slaves running about the city on duty quantum how much abstulerit has taken away illnesses of our own making what lay unused adice add videbis te pauciores annos habere quam numeras you will see you have fewer years than you count 3.3 asks again how much these have taken away: useless sorrow, foolish joy, greedy desire, flattering company. * patron: Hermes (1905) prints rex, 'king', which he reads as patron; some editions print reus, 'defendant'. English: this piece's glosses.",
+ "latin_words_in_picture": 12,
+ "english_words_in_picture": 82
+}

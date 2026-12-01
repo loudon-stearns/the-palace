@@ -1,0 +1,284 @@
+{
+ "rule": "counting-rule.md",
+ "rule_sha256": "a22d15344f66bcfcb4e783ae1d98effcaee3e4d9062cc71aedafa77e5a7fc844",
+ "murmuration": {
+  "source": "murmuration-7e2aa52b.html (git 7e2aa52b, 2026-06-05)",
+  "note_boxes": 12,
+  "moments": [
+   {
+    "id": "concept",
+    "label": "Concept & framing (the lead)",
+    "tag": "text",
+    "sel": ".lead"
+   },
+   {
+    "id": "skin",
+    "label": "Visual design / Strobe skin",
+    "tag": "design",
+    "sel": ".topline"
+   },
+   {
+    "id": "field",
+    "label": "The wavetable field (heatmap)",
+    "tag": "canvas",
+    "sel": null
+   },
+   {
+    "id": "flock",
+    "label": "Flock rendering — darts, colour, tails",
+    "tag": "canvas",
+    "sel": null
+   },
+   {
+    "id": "attractor",
+    "label": "Attractor gesture (drag)",
+    "tag": "canvas",
+    "sel": null
+   },
+   {
+    "id": "predator",
+    "label": "Predator startle (click)",
+    "tag": "canvas",
+    "sel": null
+   },
+   {
+    "id": "hud",
+    "label": "Order-parameter HUD / state readout",
+    "tag": "ui",
+    "sel": null
+   },
+   {
+    "id": "phase",
+    "label": "Disorder η — the phase transition",
+    "tag": "control",
+    "sel": "#cEta"
+   },
+   {
+    "id": "pitch",
+    "label": "Pitch mapping (height + Doppler)",
+    "tag": "control",
+    "sel": "#cBase"
+   },
+   {
+    "id": "grain",
+    "label": "Grain character (shimmer, density)",
+    "tag": "control",
+    "sel": "#cGr"
+   },
+   {
+    "id": "corners",
+    "label": "The four wavetable corners (sine/saw/square/bell)",
+    "tag": "sound",
+    "sel": null
+   },
+   {
+    "id": "sound",
+    "label": "Overall sound & mix",
+    "tag": "sound",
+    "sel": null
+   }
+  ],
+  "moments_on_a_single_slider": [
+   {
+    "id": "phase",
+    "slider": "#cEta",
+    "slider_label": "Disorder η (phase transition)"
+   },
+   {
+    "id": "pitch",
+    "slider": "#cBase",
+    "slider_label": "Base note Hz"
+   },
+   {
+    "id": "grain",
+    "slider": "#cGr",
+    "slider_label": "Grain shimmer"
+   }
+  ],
+  "sliders": [
+   {
+    "id": "cN",
+    "label": "Boids"
+   },
+   {
+    "id": "cCoh",
+    "label": "Cohesion"
+   },
+   {
+    "id": "cSep",
+    "label": "Separation"
+   },
+   {
+    "id": "cEta",
+    "label": "Disorder η (phase transition)"
+   },
+   {
+    "id": "cBase",
+    "label": "Base note Hz"
+   },
+   {
+    "id": "cPit",
+    "label": "Pitch spread semis"
+   },
+   {
+    "id": "cGr",
+    "label": "Grain shimmer"
+   },
+   {
+    "id": "cVol",
+    "label": "Master"
+   }
+  ],
+  "buttons": [
+   "engage"
+  ],
+  "other_inputs": 0,
+  "controls": 9,
+  "gestures": [
+   "drag: attractor",
+   "click: predator"
+  ],
+  "panel_buttons_not_counted": [
+   "rv-copy",
+   "rv-dl",
+   "rv-hide",
+   "rv-clear",
+   "rv-tab"
+  ]
+ },
+ "frustration": {
+  "source": "src/Frustration-Algorithm-ad2cea1d.h and src/ui-ad2cea1d.py (git ad2cea1d, 2026-10-21); the kept render src/frustration-review-ad2cea1d.png reads '0 of 6 moments noted' (checked by eye)",
+  "controls": 9,
+  "parameters": [
+   {
+    "id": "B",
+    "name": "Stretch",
+    "kind": "Log",
+    "choices": null,
+    "group": "The edge",
+    "hero": true
+   },
+   {
+    "id": "K",
+    "name": "Coupling",
+    "kind": "Linear",
+    "choices": null,
+    "group": "The edge",
+    "hero": true
+   },
+   {
+    "id": "inertia",
+    "name": "Inertia",
+    "kind": "Log",
+    "choices": null,
+    "group": "Tone",
+    "hero": false
+   },
+   {
+    "id": "f0",
+    "name": "Pitch",
+    "kind": "Log",
+    "choices": null,
+    "group": "Tone",
+    "hero": false
+   },
+   {
+    "id": "voices",
+    "name": "Voices",
+    "kind": "Linear",
+    "choices": null,
+    "group": "Output",
+    "hero": false
+   },
+   {
+    "id": "level",
+    "name": "Level",
+    "kind": "Linear",
+    "choices": null,
+    "group": "Output",
+    "hero": false
+   },
+   {
+    "id": "partials",
+    "name": "Partials",
+    "kind": "Choice",
+    "choices": "40|64|96",
+    "group": "Partials",
+    "hero": false
+   },
+   {
+    "id": "pinned",
+    "name": "Pin partial 1",
+    "kind": "Toggle",
+    "choices": null,
+    "group": "Partials",
+    "hero": false
+   },
+   {
+    "id": "source",
+    "name": "Source",
+    "kind": "Choice",
+    "choices": "bright|warm",
+    "group": "Partials",
+    "hero": false
+   }
+  ],
+  "gestures": [],
+  "note_boxes": 6,
+  "moments": [
+   "The bench direction, as a whole",
+   "Header",
+   "The heroes: Stretch and Coupling",
+   "Panel: Tone",
+   "Panel: Output",
+   "Panel: Partials"
+  ],
+  "panels": [
+   "Tone",
+   "Output",
+   "Partials"
+  ],
+  "panel_buttons_not_counted": [
+   "Copy for Claude",
+   "Download .json",
+   "Download .md",
+   "Hide",
+   "Clear all",
+   "◇ Review tab"
+  ]
+ },
+ "alternative_counts": {
+  "murmuration": {
+   "the rule (sliders + Engage)": 9,
+   "sliders only": 8,
+   "sliders + Engage + 2 canvas gestures": 11,
+   "sliders + gestures, no Engage": 10
+  },
+  "frustration": {
+   "the rule (each parameter once)": 9,
+   "each segment of a segmented choice as its own button": 12
+  }
+ },
+ "murmuration_moments_by_subject": {
+  "framing": [
+   "Concept & framing (the lead)",
+   "Visual design / Strobe skin",
+   "Order-parameter HUD / state readout"
+  ],
+  "the canvas": [
+   "The wavetable field (heatmap)",
+   "Flock rendering — darts, colour, tails",
+   "Attractor gesture (drag)",
+   "Predator startle (click)"
+  ],
+  "a control": [
+   "Disorder η — the phase transition",
+   "Pitch mapping (height + Doppler)",
+   "Grain character (shimmer, density)"
+  ],
+  "the sound": [
+   "The four wavetable corners (sine/saw/square/bell)",
+   "Overall sound & mix"
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "v1_left_dial_max_delta_vs_frame0": 14,
+ "v1_left_dial_frames_differing_at_any_delta": 74,
+ "v1_title_band_max_delta_vs_frame0": 25,
+ "original_row_changed_px_vs_previous_frame_(>16)": {
+  "0->1": 705,
+  "1->2": 684,
+  "2->3": 700,
+  "3->4": 663,
+  "4->5": 759,
+  "5->6": 696,
+  "6->7": 752,
+  "7->8": 532,
+  "8->9": 2,
+  "9->10": 0,
+  "10->11": 0,
+  "11->12": 0,
+  "12->13": 0,
+  "13->14": 0
+ }
+}

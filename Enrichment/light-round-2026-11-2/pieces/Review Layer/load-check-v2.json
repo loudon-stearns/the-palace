@@ -1,0 +1,32 @@
+{
+ "render_copy": {
+  "p5": "function",
+  "canvas": 1,
+  "fonts": {
+   "Anton": "loaded",
+   "Cormorant Garamond": "loaded",
+   "JetBrains Mono": "loaded",
+   "Manrope": "loaded",
+   "Silkscreen": "unloaded"
+  },
+  "ok": true
+ },
+ "control_p5_broken": {
+  "p5": "undefined",
+  "canvas": 0,
+  "fonts": {
+   "Anton": "loaded",
+   "Cormorant Garamond": "loaded",
+   "JetBrains Mono": "loaded",
+   "Manrope": "loaded",
+   "Silkscreen": "unloaded"
+  },
+  "ok": false
+ },
+ "control_fonts_broken": {
+  "p5": "function",
+  "canvas": 1,
+  "fonts": {},
+  "ok": false
+ }
+}

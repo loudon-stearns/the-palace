@@ -1,0 +1,132 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "notes-against-controls": {
+      "page": "Review Layer",
+      "sentence": "The failure mode is the opposite — spraying a comment box onto every individual control until the review surface has more inputs than the artifact does, and the act of reviewing becomes heavier than the thing reviewed.",
+      "claim": "Two real review surfaces, counted by one rule written and hashed before the second was counted. The Murmuration prototype (git 7e2aa52b, 2026-06-05) had 9 controls of its own (8 sliders and an Engage button) and 12 note boxes, so its review surface had more inputs than the artifact. A Frustration plugin mock made by the VST Template (kept render, 2026-10-21, git ad2cea1d) also had 9 controls and got 6 note boxes: the whole, the header, the heroes, and one per panel. 3 of Murmuration's 8 sliders had a moment of their own; the page says 'one per slider'.",
+      "chain": [
+        "hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run",
+        "hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty",
+        "hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d",
+        "hand: counts by counting-rule.md (sha256 checked) into counts.json",
+        "Drawn SVG",
+        "hand: headless Chrome rasterises the SVG to PNG at 2x"
+      ],
+      "run": "python3 make.py",
+      "seed": null,
+      "inputs": {
+        "counting-rule.md": "a22d15344f66bcfc",
+        "counting-rule.sha256": "05b161bfffce2dbe",
+        "murmuration-7e2aa52b.html": "10f571fac67bdf86",
+        "murmuration-4b60e17c.html": "19451b7472fdcdf1",
+        "src/colors_and_type-7e2aa52b.css": "6793e5bbdbd8de03",
+        "src/palace-tokens-7e2aa52b.js": "c6832753d8ced962",
+        "src/Frustration-Algorithm-ad2cea1d.h": "0cc5034b5740b7a2",
+        "src/Frustration-plugin-ad2cea1d.json": "e81cf1cd76cc5e1e",
+        "src/ui-ad2cea1d.py": "dcc952d8fe2d75e0",
+        "src/frustration-review-ad2cea1d.png": "23145c77632fa7d6"
+      },
+      "outputs": {
+        "Review Layer — notes against controls.svg": "3fa8d0781619f442",
+        "Review Layer — notes against controls.png": "607929547b0be1f6",
+        "murmuration-7e2aa52b-render.png": "f3bdf74f09228846",
+        "counts.json": "13e6738ccd153eac"
+      },
+      "made": "2026-11-30T19:29:17.476Z",
+      "seconds": 5.5,
+      "host": "mac",
+      "commit_at_run": "9ea8f06b",
+      "by": "review-layer maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    },
+    "notes-against-controls-v2": {
+      "page": "Review Layer",
+      "sentence": "The failure mode is the opposite — spraying a comment box onto every individual control until the review surface has more inputs than the artifact does, and the act of reviewing becomes heavier than the thing reviewed.",
+      "claim": "Remake after challenge. Same counts by the same hashed rule: Murmuration (git 7e2aa52b) 9 controls, 12 note boxes; the Frustration mock (kept render, ad2cea1d) 9 controls, 6 note boxes. The equal nine rests on two clauses of the rule (Engage counted; a segmented choice once); the claim holds under every alternative recomputed here: Murmuration 8 to 11 controls against 12, Frustration 9 to 12 against 6. Nine of Murmuration's twelve moments are about its canvas, sound or framing; three carry a pin to a slider.",
+      "chain": [
+        "hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run",
+        "hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty",
+        "hand: load check of the render copy (p5, its canvas, the four fonts its text is set in), with two broken copies that must fail",
+        "hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d",
+        "hand: counts by counting-rule.md (sha256 checked) into counts.json",
+        "Drawn SVG",
+        "hand: headless Chrome rasterises the SVG to PNG at 2x"
+      ],
+      "run": "python3 make2.py",
+      "seed": null,
+      "inputs": {
+        "counting-rule.md": "a22d15344f66bcfc",
+        "counting-rule.sha256": "05b161bfffce2dbe",
+        "murmuration-7e2aa52b.html": "10f571fac67bdf86",
+        "murmuration-4b60e17c.html": "19451b7472fdcdf1",
+        "src/colors_and_type-7e2aa52b.css": "6793e5bbdbd8de03",
+        "src/palace-tokens-7e2aa52b.js": "c6832753d8ced962",
+        "src/Frustration-Algorithm-ad2cea1d.h": "0cc5034b5740b7a2",
+        "src/Frustration-plugin-ad2cea1d.json": "e81cf1cd76cc5e1e",
+        "src/ui-ad2cea1d.py": "dcc952d8fe2d75e0",
+        "src/frustration-review-ad2cea1d.png": "23145c77632fa7d6",
+        "make.py": "4b8b79a22b2fb193"
+      },
+      "outputs": {
+        "Review Layer — notes against controls v2.svg": "0a7c419f47f12da2",
+        "Review Layer — notes against controls v2.png": "f4ad2f42fe1e575c",
+        "murmuration-7e2aa52b-render-v2.png": "f94974ecbcb18a2e",
+        "counts-v2.json": "1ad16442271d7958",
+        "load-check-v2.json": "dee25b317b99ce94"
+      },
+      "made": "2026-11-30T19:39:18.280Z",
+      "seconds": 8.7,
+      "host": "mac",
+      "commit_at_run": "06011a44",
+      "by": "review-layer maker",
+      "runs": 2,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-11-30T19:28:53.438Z",
+      "jobs": [
+        "notes-against-controls"
+      ],
+      "by": "review-layer maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:29:17.479Z",
+      "jobs": [
+        "notes-against-controls"
+      ],
+      "by": "review-layer maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:38:45.006Z",
+      "jobs": [
+        "notes-against-controls-v2"
+      ],
+      "by": "review-layer maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-11-30T19:39:18.286Z",
+      "jobs": [
+        "notes-against-controls-v2"
+      ],
+      "by": "review-layer maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

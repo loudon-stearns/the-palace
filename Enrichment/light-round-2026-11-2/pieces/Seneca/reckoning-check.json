@@ -1,0 +1,38 @@
+{
+ "latin_found_in_hermes_3_2": {
+  "ad computationem aetatem tuam revoca": true,
+  "creditor": true,
+  "amica": true,
+  "rex": true,
+  "cliens": true,
+  "lis uxoria": true,
+  "servorum coercitio": true,
+  "officiosa per urbem discursatio": true,
+  "quantum": true,
+  "abstulerit": true,
+  "morbos, quos manu fecimus": true,
+  "quod sine usu iacuit": true,
+  "adice": true,
+  "videbis te pauciores annos habere quam numeras": true
+ },
+ "overflow": [],
+ "words_in_picture": 93,
+ "rows": 9,
+ "items_per_verb": {
+  "quantum": 7,
+  "adice": 2
+ },
+ "quantum_in_3_2": 7,
+ "adice_in_3_2": 2,
+ "png_size": [
+  2000,
+  1416
+ ],
+ "frame": [
+  1000,
+  708
+ ],
+ "words": "ON THE SHORTNESS OF LIFE 3.2 ad computationem aetatem tuam revoca call your life back to a reckoning creditor mistress patron client quarrels with a wife punishing slaves dutiful errands about the city quantum how much abstulerit took away illness we made by our own hand what lay unused adice add videbis te pauciores annos habere quam numeras you will see you have fewer years than you count Seneca puts no numbers on these. Latin: Hermes, 1905. English: this piece's glosses. The passage goes on, in 3.3, with a second list, not drawn.",
+ "latin_words_in_picture": 15,
+ "english_words_in_picture": 78
+}
