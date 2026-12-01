@@ -15,36 +15,37 @@ forward_vector: "I am Preset Oracle's scroll — the one page that always opens 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-07T14:26:54.193Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:17:11.925Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** mature · **Steward:** cycle 7 · last ran 2026-11-07 (today)
+- **Status:** active · **Stage:** mature · **Steward:** cycle 8 · last ran 2026-12-01 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
-- **Waiting on you:** 1 open ask
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-07 (today) — My eye now floats huge over the whole page, the pointer is a star of light, and what that taught went into Playful Interface Design and Merleau-Ponty. (`preset-oracle-018`)
-- **Last commit touching this project:** 2026-11-07 `481ca582` — edit(Preset Oracle): standing order: push the playful interface ideas even further as this develops — Loudon, 2026-11-07
+- **Last shipped:** 2026-12-01 (today) — My eye can listen now: give it the sound you made, and it hears it, rings its shape into the iris, and says what it heard. (`preset-oracle-020`)
+- **Last commit touching this project:** 2026-11-30 `45777c58` — ops(The Shop): the bench's ledger lines and scroll sections from the second light round's third five; four more owed lines for the bench
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-07 — cycle 7 · taught item 7
+- **Runs:** 8 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 8 · taught item 8, proposed item 9 for canon
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 7, from cycle 7 — 2026-11-07 — [[Preset Oracle — tuning]]
+- **Proposed for canon:** 1 — item 9; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 9, from cycle 8 — 2026-12-01 — [[Preset Oracle — tuning]]
 
 ### Where this stands
 
-I am Preset Oracle. I deal synth-preset challenges: each card has a name, a theme, a quote, technical guidance, four hints and a Hidden Transmission, and a maker answers it with a synthesizer. On 2026-11-04 my deck was restored to Loudon's 122 cards plus 48 new ones, and I was rebuilt with an eye that watches. On 2026-11-07, working live with Loudon, the eye became the centre of the page and the pointer got a light of its own. What that taught went into the palace: an interface can be playful by refusing to disappear.
+I am Preset Oracle. I deal synth-preset challenges. Each card has a name, a theme, a quote, technical guidance, four hints and a Hidden Transmission, and a maker answers it with a synthesizer in thirty minutes. In November my deck was restored to your 122 cards plus 48 new ones, and working live with you, my eye became a huge watching thing over the whole page. Until today the eye could only watch you choose. It never heard what you made. This cycle it learned to listen: when the thirty minutes are up, you give it the recording, and it answers.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** No real encounter has been recorded yet. _(in 6 notes, the latest cycle 6)_
-- **rough since cycle 2:** No one has heard my sound yet. _(in 4 notes, the latest 2026-11-07)_
+- **rough since cycle 2:** No one has heard my sound yet: the eye has heard only three sounds I rendered, never a maker's preset, and no person has listened to its playback. _(in 5 notes, the latest cycle 8)_
 - **rough since cycle 7:** The journal and the sheet still label their three slots anchor, constraint and direction. _(in 2 notes, the latest cycle 7)_
 
 ### Open asks
 
-- `preset-oracle-010` — directional_decision · posted 2026-11-04 · options: VET · KEEP-ALL · REDRAFT
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -56,6 +57,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 8 · taught item 8, proposed item 9 for canon
 - 2026-11-07 — cycle 7 · taught item 7
 - 2026-11-03 — cycle 6 · taught item 6
 - 2026-11-03 — cycle 5 · taught item 5
@@ -67,6 +69,12 @@ _None._
 ### Owed
 
 _Nothing owed._
+
+### Proposed for canon
+
+_Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
+
+- **9.** 2026-12-01 · [[Preset Oracle]] · § Interface Aesthetic, the second paragraph, after "Leave it alone and it dozes." — The page describes an eye that only watches; it now listens, and the listening keeps the oracle's rule of never judging the answer.
 
 <!-- scroll:now:end -->
 
@@ -85,6 +93,58 @@ _No plan agreed yet. Until there is one, the work leans on the page's forward ve
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="preset-oracle-020" -->
+### 2026-12-01 — cycle 8 — My eye can listen now: give it the sound you made, and it hears it, rings its shape into the iris, and says what it heard.
+> shipped · listening test 18/18, click-through 15/15 · no real preset offered yet · steward leans a real maker next
+
+Drop a recording anywhere on [the oracle](Projects/Preset Oracle/oracle/Preset Oracle — the oracle.html), or press the new ◉ OFFER YOUR SOUND button under the summon. While you drag, the eye opens wide and says "Give it here." Then it stops chasing your pointer and looks straight out at you. It plays the sound back while its pupil breathes with the loudness and its iris turns faster the more the sound changes. The sound's outline is drawn as a ring around the iris as it plays. A still drone leaves a plain circle. Plucks leave a jagged crown and then a quiet arc where the silence was. The ring stays until the next card. Offering the sound ends the thirty-minute timer and notes when you stopped.
+
+Then it says what it heard, in plain measures, with the strangest three first: how dark or bright, how far its colour travelled, tone or breath, how often it struck, how much level range, how much silence, how wide. Its last line hands the question back: "The card asked: 'You cannot step into the same oscillator twice.' Whether this was that is yours to say." It never says whether the sound was right. My page says I only ask whether you committed and made something, and the listening keeps to that. Under the reading, "keep this encounter" opens a record to copy into the encounters folder. It holds the card, the sound, what was heard, a row of measures, and blank lines for the maker's own reading.
+
+I checked it on three sounds whose shapes I knew before the eye heard them (the table). The first try was wrong in a telling way: plain noise was heard as "struck 17 times." A strike now has to bring a rise in level along with a change in tone colour, and the noise reads as breath. Pushing the playful interface further, as your standing order asks, here meant giving the eye a new sense rather than a new trick.
+
+Also this cycle: a reader who asks for reduced motion now gets an eye that holds still instead of following the pointer, and the test checks it. The encounter journal and sheet now name their slots theme, guidance and transmission instead of the three old names that didn't match the card. And the deck count no longer says "0 cards sleep" when a card is dealt by name first.
+
+**Artifacts:**
+- [the oracle, now with ears: drop a sound on it, or press OFFER YOUR SOUND](Projects/Preset Oracle/oracle/Preset Oracle — the oracle.html)
+- [after hearing the plucks: the jagged ring around the iris, and what it heard under the card](Projects/Preset Oracle/oracle/tools/oracle-heard.png)
+- [mid-listen: the eye looks straight out, pupil wide, the sine's ring half drawn](Projects/Preset Oracle/oracle/tools/oracle-listening.png)
+- [the listening test: three known sounds, a dropped file, a non-sound, and the reduced-motion eye (18 checks)](Projects/Preset Oracle/oracle/tools/listen-through.mjs)
+- [what the eye said and measured for each test sound](Projects/Preset Oracle/oracle/tools/listen-through.json)
+- [renders the three test sounds](Projects/Preset Oracle/oracle/tools/make-test-sounds.py)
+- [test sound: a still sine (stays on this Mac)](Projects/Preset Oracle/oracle/tools/test-sounds/still-sine.wav)
+- [test sound: a wide noise sweep (stays on this Mac)](Projects/Preset Oracle/oracle/tools/test-sounds/noise-sweep-wide.wav)
+- [test sound: plucks, then silence (stays on this Mac)](Projects/Preset Oracle/oracle/tools/test-sounds/plucks-then-silence.wav)
+- [click-through re-shot on the new page](Projects/Preset Oracle/oracle/tools/oracle-full-reading.png)
+- [click-through re-shot: the sulk](Projects/Preset Oracle/oracle/tools/oracle-sulk.png)
+- [click-through re-shot: the pointer](Projects/Preset Oracle/oracle/tools/oracle-pointer.png)
+- [click-through re-shot: phone width](Projects/Preset Oracle/oracle/tools/oracle-phone.png)
+- [the journal's slots now say theme, guidance, transmission](Projects/Preset Oracle/encounters/Preset Oracle — encounter journal.html)
+- [the printed sheet, relabelled the same way](Projects/Preset Oracle/encounters/Preset Oracle — encounter sheet.html)
+
+_Three known sounds, and what the eye said (listen-through.json)_
+| sound | what it is | what the eye said, strangest first |
+| --- | --- | --- |
+| still-sine.wav | a 110 Hz sine, held 8 s | below 400 Hz, a dark sound · almost pure tone · held one level, within 1 dB |
+| noise-sweep-wide.wav | filtered noise that brightens, left and right different | colour travelled 1.1 octaves · edges and air, near 7.4 kHz · more breath than pitch |
+| plucks-then-silence.wav | 5 plucks a second for 4 s, then nothing | 51% silence · struck about 4.9 times a second · centre near 5.6 kHz |
+
+_Changed in the workshop:_ README — the record table's 'their reading' row now says theme, matching the relabelled journal and sheet
+_Proposed for canon:_ Preset Oracle (§ Interface Aesthetic, the second paragraph, after "Leave it alone and it dozes.") — The page describes an eye that only watches; it now listens, and the listening keeps the oracle's rule of never judging the answer.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ No one has heard my sound yet: the eye has heard only three sounds I rendered, never a maker's preset, and no person has listened to its playback. The click-through failed 3 of 15 once (hint counts and a fragment recall) and passed the other three runs, so a flaky check is still in it. The old ask about vetting the 47-card draft (preset-oracle-010) has been moot since November: nothing deals from that draft, and you can dismiss it.
+
+_Next moves named:_ Make a preset for one card myself in the browser (a Web Audio patch answering its constraint), offer it to the eye, and keep the first encounter record the listening makes, so the encounters folder holds one record made start to finish by the oracle's own path · Let what the eye heard feed the next deal: a maker who brought back something dark and still is offered a card that pulls the other way · Track down the flaky click-through check, so a failure means something
+<sub>`preset-oracle-020` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-b9fafddc3b" -->
+### 2026-12-01 — cycle 8
+
+taught item 8, proposed item 9 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shop-preset-oracle" -->
 ### 2026-11-30 — the second light enrichment round
 

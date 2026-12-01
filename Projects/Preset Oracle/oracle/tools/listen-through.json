@@ -1,0 +1,66 @@
+{
+  "ran": "2026-12-01T16:29:22.482Z",
+  "readings": {
+    "still-sine.wav": [
+      "It listened for 0:08.",
+      "Most of its weight sat below 400 Hz. A dark sound, felt more than heard.",
+      "Almost pure tone. Close to a bare sine.",
+      "It held one level, within 1 dB, the whole way.",
+      "The card asked: “You cannot step into the same oscillator twice.” Whether this was that is yours to say."
+    ],
+    "noise-sweep-wide.wav": [
+      "It listened for 0:08.",
+      "Its colour travelled 1.1 octaves while it played.",
+      "Edges and air: its centre sat up near 7.4 kHz.",
+      "More breath than pitch: it was mostly noise.",
+      "The card asked: “You cannot step into the same oscillator twice.” Whether this was that is yours to say."
+    ],
+    "plucks-then-silence.wav": [
+      "It listened for 0:08.",
+      "It left room: 51% of it was silence.",
+      "It struck about 4.9 times a second.",
+      "Edges and air: its centre sat up near 5.6 kHz.",
+      "The card asked: “You cannot step into the same oscillator twice.” Whether this was that is yours to say."
+    ]
+  },
+  "measures": {
+    "still-sine.wav": {
+      "dur": 8,
+      "peak": -11.091025971799148,
+      "cen": 115.69784483277022,
+      "oct": 0.005618121573723656,
+      "flat": 2.41964721357319e-9,
+      "onsets": 1,
+      "strikes": 0.12555803571428573,
+      "range": 0.16849182133188023,
+      "silence": 0,
+      "width": 0
+    },
+    "noise-sweep-wide.wav": {
+      "dur": 8,
+      "peak": -14.630220558497253,
+      "cen": 7443.042426760676,
+      "oct": 1.145979807234248,
+      "flat": 0.17292869468178337,
+      "onsets": 0,
+      "strikes": 0,
+      "range": 17.838444241553738,
+      "silence": 0,
+      "width": 0.9976465016180577
+    },
+    "plucks-then-silence.wav": {
+      "dur": 8,
+      "peak": -10.33679005681321,
+      "cen": 5566.241886773675,
+      "oct": 0.478384416467847,
+      "flat": 0.01083430027269752,
+      "onsets": 19,
+      "strikes": 4.87060546875,
+      "range": 29.86363377228753,
+      "silence": 0.5102040816326531,
+      "width": 0
+    }
+  },
+  "passed": 18,
+  "of": 18
+}

@@ -101,7 +101,7 @@ const Q = [
   ["The instrument", "what synth, what preset or init patch you started from", 1],
   ["The moves", "what you did to the signal, in the order you did it", 4],
   ["The recording", "the file name of the phrase you played", 1],
-  ["Your reading", "what the anchor meant to you, not the textbook — and where it is in your patch", 5],
+  ["Your reading", "what the theme meant to you, not the textbook — and where it is in your patch", 5],
   ["The surprise", "where what you meant and what you heard came apart", 4],
   ["The miss", "anything you tried and threw away (the good failures teach)", 3],
 ];
@@ -118,9 +118,9 @@ function deal(n) {
     out.push(`<section class="sheet">
       <div class="head"><span>Preset Oracle · encounter sheet</span><span>sheet ${i + 1} of ${n}</span></div>
       <div class="card"><p class="name">${esc(c.name)}</p><dl>
-        <dt>anchor</dt><dd>${esc(c.anchor)}</dd>
-        <dt>constraint</dt><dd>${esc(c.constraint)}</dd>
-        <dt>direction</dt><dd>${esc(c.direction)}</dd></dl></div>
+        <dt>theme</dt><dd>${esc(c.anchor)}</dd>
+        <dt>guidance</dt><dd>${esc(c.constraint)}</dd>
+        <dt>transmission</dt><dd>${esc(c.direction)}</dd></dl></div>
       <p class="rule">Thirty to forty-five minutes. Commit to a choice. Stop adjusting. The oracle does not judge whether you are right — only whether you made something.</p>
       <div class="clock">Started at <span></span> Committed at <span></span> Name or initials <span style="width:11em"></span></div>
       ${Q.map(([h, hint, n]) => `<div class="q"><div class="label"><b>${h}</b> — <i>${hint}</i></div><div class="lines" style="--n:${n}"></div></div>`).join("")}

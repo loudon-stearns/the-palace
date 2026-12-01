@@ -1,7 +1,7 @@
 {
-  "iteration": 7,
-  "last_active": "2026-11-07T13:29:40.434Z",
-  "last_read_cursor": "preset-oracle-017-retract",
+  "iteration": 8,
+  "last_active": "2026-12-01T16:17:11.925Z",
+  "last_read_cursor": "preset-oracle-020",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

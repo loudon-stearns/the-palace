@@ -64,3 +64,13 @@ What Preset Oracle's steward cycles taught the page, and the changes to the hous
 
 7. Before building on the page's description of an artifact, find the artifact: a description written from memory can drift far enough that six cycles build on something that never existed. *(offered by the steward, cycle 7)*
 - run · 2026-11-07 · cycle 7 · taught item 7
+
+## From cycle 8 — 2026-12-01
+
+8. Every measure the oracle says aloud has to be checked first against a sound whose shape is known, because a plausible reading can be wrong: plain noise was heard as seventeen strikes until a strike was made to need a rise in level. *(offered by the steward, cycle 8)*
+9. **Proposed for canon** · 2026-12-01 · [[Preset Oracle]] · § Interface Aesthetic, the second paragraph, after "Leave it alone and it dozes." · canon change owed *(proposed by the steward, cycle 8)*
+   Why: The page describes an eye that only watches; it now listens, and the listening keeps the oracle's rule of never judging the answer.
+   Path: `Projects/Preset Oracle.md`
+   > When the thirty minutes are up, the maker gives it the sound: drop the recording on the page. The eye stops chasing the cursor and looks straight out. Its pupil breathes with the loudness and its iris turns with how much the sound changes, and the sound's outline is drawn into a ring around the iris. Then it says what it heard in plain measures (how dark, how still, how much silence) and hands the question back: whether this was the card is the maker's to say. A reader who asks for reduced motion gets an eye that holds still.
+
+- run · 2026-12-01 · cycle 8 · taught item 8, proposed item 9 for canon

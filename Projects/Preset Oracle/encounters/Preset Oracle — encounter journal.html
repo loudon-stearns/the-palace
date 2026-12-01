@@ -108,18 +108,18 @@ label, input[type="range"] {user-select: none; -webkit-user-select: none;}
   <div class="card glitch" id="card">
     <p class="name" id="c-name">—</p>
     <dl>
-      <dt>anchor</dt><dd id="c-anchor">—</dd>
-      <dt>constraint</dt><dd id="c-constraint">—</dd>
-      <dt>direction</dt><dd id="c-direction">—</dd>
+      <dt>theme</dt><dd id="c-anchor">—</dd>
+      <dt>guidance</dt><dd id="c-constraint">—</dd>
+      <dt>transmission</dt><dd id="c-direction">—</dd>
     </dl>
   </div>
   <button class="primary" id="draw">draw a card</button>
   <button id="ownToggle">I drew from the oracle itself</button>
   <div id="own">
     <label><b>Preset name</b> as the oracle gave it</label><input id="o-name">
-    <label><b>Philosophical anchor</b></label><input id="o-anchor">
-    <label><b>Technical constraint</b></label><input id="o-constraint">
-    <label><b>Stylistic direction</b></label><input id="o-direction">
+    <label><b>Theme</b></label><input id="o-anchor">
+    <label><b>Technical guidance</b></label><input id="o-constraint">
+    <label><b>Hidden Transmission</b></label><input id="o-direction">
     <button id="useOwn">use this card</button>
   </div>
   <p class="note">This journal deals only the cards cleared for students, <span id="deckCount">a few</span> so far, drawn from the challenges the Preset Oracle page names. The full oracle held 140; if you drew there, type your card in.</p>
@@ -145,9 +145,9 @@ label, input[type="range"] {user-select: none; -webkit-user-select: none;}
     <textarea id="moves"></textarea>
     <label><b>The recording</b> — a file name or link to the phrase you played</label>
     <input id="recording">
-    <label><b>Your reading</b> — what the anchor meant to you, and how that became a sound</label>
+    <label><b>Your reading</b> — what the theme meant to you, and how that became a sound</label>
     <textarea id="reading"></textarea>
-    <div class="hint">Not the textbook meaning. Yours. If the anchor is conatus: what is the striving, and where is it in your patch?</div>
+    <div class="hint">Not the textbook meaning. Yours. If the theme is conatus: what is the striving, and where is it in your patch?</div>
     <label><b>The surprise</b> — where what you meant and what you heard came apart</label>
     <textarea id="surprise"></textarea>
     <label><b>The miss</b> — anything you tried and threw away (optional; the good failures teach)</label>
@@ -245,9 +245,9 @@ document.getElementById("make").onclick = () => {
     "",
     "# " + card.name,
     "",
-    "> **Anchor** · " + card.anchor + "  ",
-    "> **Constraint** · " + card.constraint + "  ",
-    "> **Direction** · " + card.direction,
+    "> **Theme** · " + card.anchor + "  ",
+    "> **Guidance** · " + card.constraint + "  ",
+    "> **Transmission** · " + card.direction,
     "",
     block("The instrument", v("instrument")),
     block("The moves", v("moves")),

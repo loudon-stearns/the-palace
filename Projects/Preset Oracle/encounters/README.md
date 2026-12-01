@@ -23,7 +23,7 @@ The four hooks come from the glassblower proof, where they were first named:
 | The instrument | what the maker reached for first, the habit the card had to get past |
 | The moves | the decisions, in order: where the constraint bit |
 | The recording | the phrase itself, the only part that isn't a description |
-| Their reading | what the anchor meant to *them*, and how it became a sound |
+| Their reading | what the theme meant to *them*, and how it became a sound |
 | The surprise | where intent and result came apart: the place the learning happened |
 | The miss | what was tried and thrown away; the good failures |
 | Minutes to commit | whether the deliberate incompleteness held |
