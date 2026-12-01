@@ -49,7 +49,7 @@ The open rulings. None is answered:
 3. Whether the three maker-written readings on The Lens's page two get woken through the real lens.
 4. "A face opens on a hook" (Enrichment step 2, v2.10) and "No hook is a remake" (the challenger brief) are rules, written the morning he asked for fewer. Does one want loosening? Unasked.
 5. The split with the handoffs session: DSP in Looping Dimensions, the five nominated faces (Enrichment's other baton), and Playful Interface Design's baton, open on the board.
-6. Is the wide pass still wanted? Unasked; and, by his word of 2026-11-11, any further making of these is brainstormed with him, as a mode of collaboration, not run alone.
+6. Is the wide pass still wanted? Unasked; and, by his word of 2026-11-11, any further making of these is brainstormed with him, as a mode of collaboration, not run alone. Asked on 2026-12-01 whether that sentence should become a named way of working, he said: "Leave it where it is." Asked the same day and not answered, so still open: whether this baton is still wanted now that the Shop work has moved on, and whether the makers' briefs (in this session's transcript only, maker spawns near lines 1050–1092 of the jsonl) should be filed whole in the workshop.
 
 Said to him at the close and not answered, so open and not agreed: the Concierge wrote and checked every house write that day. And the five makers were briefed and sent by a session that was a child; they were not told to read ELDER.
 
