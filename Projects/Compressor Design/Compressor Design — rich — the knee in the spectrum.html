@@ -3,7 +3,7 @@
   title: Compressor Design — rich — the knee in the spectrum
   born: 2026-11-03
   links: [[Compressor Design]] (connects-to · rich-face-piece) · listed in [[Compressor Design — rich.json]] · the knee is [[Quadratic Interpolation in DSP]]'s parabola; the wall at R = ∞ is walked in [[Boundary-Crossing Instruments]]' ratio-and-slope piece, not here
-  forward_vector: I am the walk up to the section's Fourier claim. A tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound: first the straight line and one spectral line; then the hard corner and harmonics falling 12 dB an octave; then the quadratic knee and 18; then the page's four edge cases; and last the question the page answers too quickly, whether the knee's harmonics ever stop, with a cubic beside it that does stop. I change only when the section I serve does.
+  forward_vector: I am the walk up to the knee section's claim, and the first lesson's compressor with one thing added, a width for its corner. A tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound: first the straight line and one spectral line; then the hard corner and harmonics falling 12 dB an octave; then the quadratic knee and 18; then the page's four edge cases; and last the test of what the page says, that a knee makes the harmonics fall faster than a corner does and no width makes them stop, with a cubic beside it that does stop. I change only when the section I serve does.
   sound: nothing plays until Play is clicked; the AudioContext is made on that click. Changing step stops the sound. Every tone is made in this page by the core below and matched in level; at R = 0 nothing plays.
   check: Projects/Compressor Design/Compressor Design — rich — check.mjs runs this page's core in Node.
 -->
@@ -114,7 +114,7 @@ label, input[type="range"] {user-select: none; -webkit-user-select: none;}
 <main>
   <div class="eyebrow">Compressor Design · the knee · five steps</div>
   <h1>The knee in the spectrum</h1>
-  <p class="lead">The section says a hard knee is infinitely broadband and the quadratic knee has bounded Fourier content. Here a pure tone goes through the page’s own curve, and you watch and hear what the curve’s shape does to its spectrum. Five steps, from a straight line to the question of whether the knee’s harmonics ever stop. Nothing plays until you press Play.</p>
+  <p class="lead">This is the first lesson’s compressor with one thing added: a width for its corner. At a width of 0 it is that lesson again. Here a pure tone goes through the page’s own curve, and you watch and hear what the curve’s shape does to its spectrum. Five steps, from a straight line to the question of whether the knee’s harmonics ever stop. Nothing plays until you press Play.</p>
 
   <nav class="rail" aria-label="Steps" id="rail"></nav>
 
@@ -232,7 +232,7 @@ const KN = (() => {
       eq: ['slope above the knee = 1 ÷ R', 'R = 0.5 → 2 (expansion) · R = 1 → 1 (nothing) · R = 4 → 0.25 · R = ∞ → 0 (a limiter) · R = 0 → 1 ÷ 0'],
       eq2: ['W = 0:  (in − T + 0)² ÷ (2 · 0)', 'the knee term divides by the width, so a width of zero takes a branch to the hard corner'] },
     { key: 'test', rail: 'does it stop', title: 'Does it stop?',
-      say: 'The page says the quadratic knee has bounded Fourier content. Set the knee as wide or as narrow as you like, then answer: do its harmonics stop somewhere, or keep falling forever? A cubic is here for comparison, a gentle curve written in the signal itself rather than in decibels. Answer first, then look.',
+      say: 'The page makes a claim about these harmonics, and it is under your answer. Set the knee as wide or as narrow as you like, then answer: do its harmonics stop somewhere, or keep falling forever? A cubic is here for comparison, a gentle curve written in the signal itself rather than in decibels. Answer first, then look.',
       hear: 'the corner, the knee or the cubic',
       eq: ['cubic: y = x − x³ ÷ (3A²)', '(out) = (in) − (in, cubed) ÷ (three times the peak, squared): on a sine, harmonics 1 and 3 and nothing above'],
       eq2: ['', ''] },
@@ -331,7 +331,7 @@ const KN = (() => {
       else {
         const kn = stats({ T, R: S.R, W: S.W, P: S.P }), co = stats({ T, R: S.R, W: 0, P: S.P });
         const right = S.ans === 'fall';
-        h += `<br><br>${right ? 'You said they keep falling, and the numbers agree.' : 'You said they stop; the numbers say otherwise.'} Measured at W = ${S.W} dB, R = ${fmtR(S.R)}: the knee’s harmonics fall <b>${(-kn.f).toFixed(1)} dB per octave</b> and the highest still above −140 dB on this chart is the <b>${nth(kn.top)}</b>, and the chart’s top is not the end: past it they stay above −140 dB to somewhere between the 323rd and the 737th, depending on width and level; the corner’s fall <b>${(-co.f).toFixed(1)}</b>. The knee falls faster than the corner, and it does not stop. Its content is not bounded. Only the cubic stops, at the 3rd, because it is a polynomial in the signal itself; the page’s knee is a polynomial in decibels, and a decibel is a logarithm of the signal.`;
+        h += `<br><br>${right ? 'You said they keep falling, and the numbers agree.' : 'You said they stop; the numbers say otherwise.'} Measured at W = ${S.W} dB, R = ${fmtR(S.R)}: the knee’s harmonics fall <b>${(-kn.f).toFixed(1)} dB per octave</b> and the highest still above −140 dB on this chart is the <b>${nth(kn.top)}</b>, and the chart’s top is not the end: past it they stay above −140 dB to somewhere between the 323rd and the 737th, depending on width and level; the corner’s fall <b>${(-co.f).toFixed(1)}</b>. The knee falls faster than the corner, and it does not stop. That is the page’s claim: a knee makes the harmonics fall faster than a corner does, and no width makes them stop. Change the width and ask again. Only the cubic stops, at the 3rd, because it is a polynomial in the signal itself; the page’s knee is a polynomial in decibels, and a decibel is a logarithm of the signal.`;
       }
     }
     $('meter').innerHTML = h;

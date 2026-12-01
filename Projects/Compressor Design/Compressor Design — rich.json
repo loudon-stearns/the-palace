@@ -212,14 +212,14 @@
           "origin": "made",
           "by": "maker · claude-opus-5-5 · Web Audio",
           "title": "The knee in the spectrum · from a straight line to whether the harmonics stop",
-          "caption": "**Does the quadratic knee have bounded Fourier content?** A 110 Hz tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound. Five steps: the straight line and one spectral line; the hard corner, whose harmonics fall about 12 dB per octave; the quadratic knee, whose fall about 18; the page's four edge cases (R below 1, R = ∞, R = 0, W = 0); and last you answer whether the knee's harmonics ever stop before the numbers show. They fall faster than the corner's and do not stop: the chart ends at the 255th, but they stay above −140 dB to somewhere between the 323rd and 737th; a cubic beside them stops at the 3rd harmonic.",
+          "caption": "**Do the knee's harmonics ever stop?** A 110 Hz tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound. Five steps: the straight line and one spectral line; the hard corner, whose harmonics fall about 12 dB per octave; the quadratic knee, whose fall about 18; the page's four edge cases (R below 1, R = ∞, R = 0, W = 0); and last you answer whether the knee's harmonics ever stop before the numbers show. They fall faster than the corner's and do not stop: the chart ends at the 255th, but they stay above −140 dB to somewhere between the 323rd and 737th; a cubic beside them stops at the 3rd harmonic.",
           "near": "The quadratic is not arbitrary",
           "place": "band",
           "height": 1340
         }
       ],
-      "made_against": "9c9a0cbdbcdb",
-      "stamped": "2026-11-03"
+      "made_against": "337564bfe7da",
+      "stamped": "2026-12-01"
     }
   ]
 }

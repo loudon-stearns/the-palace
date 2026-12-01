@@ -1,7 +1,7 @@
 // Compressor Design — rich — check.mjs
 // born: 2026-11-03 · checks [[Compressor Design]]'s four rich-face pieces: "the window you can hear",
 // "one ring two clocks", "the knee in the spectrum" and "the curve alone"
-// forward_vector: I re-run, headless, every claim the three pieces make about their own engines and about
+// forward_vector: I re-run, headless, every claim the four pieces make about their own engines and about
 // the sections they serve: that the ring's running sum is the window's sum and lets go of the first sample in;
 // that 100, 500 and 1000 samples sort from twitchy to sluggish on the two measures the piece shows; that the
 // window's attack and release are one straight shape and slide~'s never arrive; that the ring's exit is the

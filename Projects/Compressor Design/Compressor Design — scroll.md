@@ -68,6 +68,20 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="verdict-2026-12-01-the-knee-in-the-spectrum" -->
+### 2026-12-01 — The knee in the spectrum: kept, and re-aimed at the page as it now reads
+
+The Plan's second move, rounding the corner, asks for Loudon's verdict on the knee lesson. The working session opened the lesson for him, told him its history and that its opening still quoted a claim the page no longer makes, and asked: keep it and re-aim it, or send it back? It relays his whole answer: "Keep, re-aim it". Whether he pressed Play first is not on record.
+
+Re-aimed, in words only: the lesson now opens as the first lesson's compressor with one thing added, a width for its corner, and its last step tests the claim the knee section makes today, that a knee makes the harmonics fall faster than a corner does and no width makes them stop. The sound, the drawing and the measuring are what they were. Its caption on the rich face now asks whether the knee's harmonics ever stop.
+
+He has not read the new words, only the working session's description of them, so the section stays a proposal until he says otherwise. The two lessons agree by a check, not by shared code: the knee lesson at a width of 0 gives the first lesson's curve, and bends a sample the same way.
+
+**Artifacts:**
+- [the knee in the spectrum](Projects/Compressor Design/Compressor Design — rich — the knee in the spectrum.html)
+
+<sub>hand-appended · verdict and reworded lesson · sketch · proposal · the bundle's check 53 PASS, the piece checker 0 errors; nobody is on record as having heard it, and no challenger has read the new words</sub>
+<!-- /scroll:entry -->
 <!-- scroll:entry id="changed-2026-12-01-the-curves-claim" -->
 ### 2026-12-01 — The curve's claim changed to what its lesson measured
 
