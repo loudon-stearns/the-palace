@@ -111,7 +111,7 @@ The edges of the formula are where it teaches most:
 
 ## The detector
 
-Here the compressor gets a memory. The level stops being one sample and becomes a measurement over a stretch of time, and that is what turns the distortion into dynamics.
+Here the compressor gets a memory. The level stops being one sample and becomes a measurement over a stretch of time, and the gain stops following the wave and starts following the note.
 
 Two measurements are standard. Peak follows the size of the waveform, |x|. RMS follows its energy: square the samples, average them, take the root.
 
