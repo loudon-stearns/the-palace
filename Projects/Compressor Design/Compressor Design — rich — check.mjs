@@ -1,6 +1,7 @@
 // Compressor Design — rich — check.mjs
 // born: 2026-11-03 · checks [[Compressor Design]]'s four rich-face pieces: "the window you can hear",
-// "one ring two clocks", "the knee in the spectrum" and "the curve alone"
+// "one ring two clocks", "the knee in the spectrum" and "the curve alone" (the knee is built on the curve: it carries
+// that lesson's core word for word, and the block "the knee, built on the curve" holds the two together)
 // forward_vector: I re-run, headless, every claim the four pieces make about their own engines and about
 // the sections they serve: that the ring's running sum is the window's sum and lets go of the first sample in;
 // that 100, 500 and 1000 samples sort from twitchy to sluggish on the two measures the piece shows; that the
@@ -34,7 +35,15 @@ const core = (file, id, name) => {
 };
 const CD = core('the window you can hear', 'cd-core', 'CD');
 const RB = core('one ring two clocks', 'rb-core', 'RB');
-const KN = core('the knee in the spectrum', 'kn-core', 'KN');
+// the knee lesson is built on the first lesson's core, so its two core scripts run together, in the page's order
+const cores = (file, ids, names) => {
+  const html = readFileSync(join(HERE, `Compressor Design — rich — ${file}.html`), 'utf8');
+  const src = ids.map((id) => { const m = html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`)); if (!m) throw new Error(`no <script id="${id}"> in ${file}`); return m[1]; }).join('\n');
+  const E = { Math, Float64Array, Float32Array, Int32Array, JSON, Number, String, Object, Array, isFinite };
+  vm.createContext(E); vm.runInContext(src + names.map((n) => `\nthis.${n} = ${n};`).join(''), E);
+  return E;
+};
+const { KN, KN_CORE } = cores('the knee in the spectrum', ['cv-core', 'kn-core'], ['KN', 'KN_CORE']);
 const CV = core('the curve alone', 'cv-core', 'CV');
 const CV_CORE = core('the curve alone', 'cv-core', 'CV_CORE');
 
@@ -157,7 +166,7 @@ const T = -18;
   check('the knee’s harmonics do not stop: a harmonic above −140 dB near the 255th, every width', soft.every((r) => r.top >= 237), soft.map((r) => `W ${r.W}: harmonic ${r.top}, the 255th at ${r.h255.toFixed(0)} dB`).join('; '));
   { const b0 = KN.harmonics({ T, R: 4, W: 0, P: -6 }), b1 = KN.harmonics({ T, R: 4, W: 1, P: -6 }), d31 = KN.dB(b1[31]) - KN.dB(b0[31]), d255 = KN.dB(b1[255]) - KN.dB(b0[255]);
     check('a 1 dB knee hardly moves the low harmonics; the steeper fall shows near the top', Math.abs(d31) < 1 && d255 < -10, `against the corner: 31st ${d31.toFixed(1)} dB, 255th ${d255.toFixed(1)} dB`); }
-  { const y = KN.tone({ T, R: 1, W: 0, P: -6 }), n = y.length; let inside = 0;
+  { const y = KN.tone(), n = y.length; let inside = 0;
     for (let i = 1; i < n - 1; i++) inside = Math.max(inside, Math.abs(y[i + 1] - 2 * y[i] + y[i - 1]));
     const seam = Math.abs(y[0] - 2 * y[n - 1] + y[n - 2]);
     check('the looped tone is whole cycles, so its seam has no corner of its own', n % 400 === 0 && seam <= inside * 1.01, `${n} samples = ${n / 400} cycles; second difference at the seam ${seam.toExponential(2)}, largest inside ${inside.toExponential(2)}`); }
@@ -171,11 +180,80 @@ const T = -18;
   // the edges
   const inf = KN.curve(-6, T, Infinity, 0), sl = (x, R) => (KN.curve(x + 1e-6, T, R, 0) - KN.curve(x - 1e-6, T, R, 0)) / 2e-6;
   check('R = ∞: the curve is flat above the threshold (a clamp), and its slope is the step, 1 then 0', inf === T && Math.abs(sl(T - 1, Infinity) - 1) < 1e-6 && Math.abs(sl(T + 1, Infinity)) < 1e-6, `out at −6 dB in: ${inf} dB; slope ${sl(T - 1, Infinity).toFixed(3)} below, ${sl(T + 1, Infinity).toFixed(3)} above`);
-  check('R = 0: 1 ÷ R is infinite and nothing plays', !isFinite(KN.curve(-6, T, 0, 6)) && KN.tone({ T, R: 0, W: 6, P: -6 }) === null, `curve at −6 dB in: ${KN.curve(-6, T, 0, 6)}; tone: ${KN.tone({ T, R: 0, W: 6, P: -6 })}`);
+  check('R = 0: 1 ÷ R is infinite, and the curve has no finite value above the knee', !isFinite(KN.curve(-6, T, 0, 6)) && KN.curve(-30, T, 0, 6) === -30, `curve at −6 dB in: ${KN.curve(-6, T, 0, 6)}; at −30 dB in: ${KN.curve(-30, T, 0, 6)}`);
   const up = KN.curve(-6, T, 0.5, 6) - -6, under = KN.curve(-30, T, 0.5, 6) - -30;
   check('R < 1: louder out than in above the threshold, untouched below it (upward expansion)', up > 0 && under === 0, `at −6 dB in: +${up.toFixed(2)} dB; at −30 dB in: ${under} dB`);
   const raw = (x, W) => x + (1 / 4 - 1) * (x - T + W / 2) ** 2 / (2 * W);
   check('W = 0: the knee term alone is 0 ÷ 0, so the hard corner needs a branch', Number.isNaN(raw(T, 0)), `knee term at the threshold with W = 0: ${raw(T, 0)}`);
+}
+
+console.log('— the knee, built on the curve —');
+{
+  const T = -18, R4 = 4, dBv = (v) => 20 * Math.log10(Math.max(v, 1e-30));
+  const script = (file, id) => { const html = readFileSync(join(HERE, `Compressor Design — rich — ${file}.html`), 'utf8'); const m = html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`)); return m ? m[1] : null; };
+  // 1 · one compressor: the knee lesson carries the first lesson's core, and calls it
+  {
+    const a = script('the curve alone', 'cv-core'), b = script('the knee in the spectrum', 'cv-core'), kn = script('the knee in the spectrum', 'kn-core') || '';
+    check('the knee lesson carries the first lesson’s core word for word', !!a && a === b, `${a ? a.length : 0} characters, ${a === b ? 'identical' : 'DIFFERENT'}`);
+    check('outside the knee, and at W = 0, the knee lesson calls the first lesson’s rule, gain and shape, and keeps no copy of them', kn.includes('CV.curve(L, T, R)') && kn.includes('CV.gainDb(L, T, R)') && kn.includes('CV.shape(x, o.T, o.R)') && !kn.includes('(L - T) / R'), 'three calls into CV, and no second T + (in − T)/R');
+  }
+  // 2 · the gain, and where the knee sits against the corner
+  {
+    let gap = 0, pos = -Infinity, wire = 0;
+    for (const R of [1, 1.5, 2, 4, 8, Infinity]) for (const W of [0, 1, 6, 12, 24]) for (let x = -60; x <= 0; x += 0.05) { const g = KN.gainDb(x, T, R, W); gap = Math.max(gap, Math.abs(g - (own(x, T, R, W || 1e-12) - x))); pos = Math.max(pos, g); if (R === 1) wire = Math.max(wire, Math.abs(g)); }
+    check('the knee lesson’s gain is out − in on the page’s three regions, never above 0 dB while R ≥ 1, and 0 at 1:1 whatever the width', gap < 1e-9 && pos <= 0 && wire === 0, `worst gap ${gap.toExponential(2)} dB; largest gain ${pos} dB; at 1:1, ${wire}`);
+    let above = -Infinity, where = 0, form = 0;
+    for (const R of [2, 4, 8, Infinity]) for (const W of [1, 6, 12, 24]) {
+      let deep = 0, at = 0;
+      for (let k = 0; k <= 400; k++) { const x = T - W / 2 + k * W / 400, d = KN.gainDb(x, T, R, W) - CV.gainDb(x, T, R); above = Math.max(above, d); if (d < deep) { deep = d; at = x; } }
+      where = Math.max(where, Math.abs(at - T)); form = Math.max(form, Math.abs(deep - (1 / R - 1) * W / 8));
+    }
+    check('inside the knee the curve lies under the corner’s, most at the threshold, and there by (1 − 1/R) × W ÷ 8', above < 1e-9 && where < 1e-9 && form < 1e-9, `the knee is never above the corner (largest ${above.toExponential(1)} dB); deepest ${where.toExponential(1)} dB from the threshold; worst gap from the formula ${form.toExponential(1)} dB; at 4:1 and 6 dB wide, ${(KN.gainDb(T, T, R4, 6) - CV.gainDb(T, T, R4)).toFixed(4)} dB`);
+  }
+  // 3 · a note dying away under the threshold
+  {
+    const top = (o) => KN.reach(KN.harmonics(o));
+    const c = top({ T, R: R4, W: 0, P: T - 1 }), k = top({ T, R: R4, W: 6, P: T - 1 }), u = top({ T, R: R4, W: 6, P: T - 3.01 });
+    check('a tone 1 dB under the threshold comes clean through the corner and bent through a 6 dB knee; half the knee’s width under, it is clean again', c === 1 && k > 1 && u === 1, `highest harmonic above −140 dB: the corner ${c}, the knee ${k}, the knee 3 dB under ${u}`);
+  }
+  // 4 · the phrase's notes
+  {
+    const extra = (P, W) => KN.gainDb(P, T, R4, W) - CV.gainDb(P, T, R4), Ps = CV.NOTES.map((n) => n[1]);
+    const touched = (W) => [...new Set(Ps.filter((P) => extra(P, W) < -1e-9))].sort((a, b) => a - b);
+    check('of the phrase’s notes a 6 dB knee turns down only the one on the threshold more than the corner does, by 0.56 dB; a 24 dB knee reaches the quiet ones', touched(6).join() === '-18' && Math.abs(extra(-18, 6) + 0.5625) < 1e-12 && touched(24).includes(-24) && Math.abs(extra(-24, 24) + 0.5625) < 1e-12, `W 6: ${touched(6).map((P) => `${P}: ${extra(P, 6).toFixed(2)}`).join(', ')} dB; W 24: ${touched(24).map((P) => `${P}: ${extra(P, 24).toFixed(2)}`).join(', ')} dB`);
+  }
+  // 5 · what plays: both lessons' worklets, run here with a stub for the audio thread
+  {
+    const load = (file, fills) => {
+      const html = readFileSync(join(HERE, `Compressor Design — rich — ${file}.html`), 'utf8'), w = html.match(/const WORKLET = `([\s\S]*?)`;/);
+      let src = w ? w[1] : '', bare = src; for (const [hole, text] of fills) { src = src.replace(hole, () => text); bare = bare.replace(hole, () => ''); }
+      const posts = [], reg = {};
+      const W = { Math, Float64Array, Float32Array, AudioWorkletProcessor: class { constructor() { this.port = { postMessage: (m) => posts.push(m), onmessage: null }; } }, registerProcessor: (name, cls) => { reg[name] = cls; } };
+      vm.createContext(W); vm.runInContext(src, W);
+      return { reg, posts, bare, holes: !!w && fills.every(([hole]) => w[1].includes(hole)) };
+    };
+    const run = (p, x) => { const n = x.length - (x.length % 128), yL = new Float32Array(n), yR = new Float32Array(n); for (let i = 0; i < n; i += 128) { const o = [new Float32Array(128), new Float32Array(128)]; p.process([[x.subarray(i, i + 128)]], [o]); yL.set(o[0], i); yR.set(o[1], i); } return { yL, yR, n }; };
+    const first = load('the curve alone', [['${CV_CORE.toString()}', CV_CORE.toString()]]);
+    const knee = load('the knee in the spectrum', [['${CV_CORE.toString()}', CV_CORE.toString()], ['${KN_CORE.toString()}', KN_CORE.toString()]]);
+    const P1 = first.reg['curve-alone'], PK = knee.reg['knee-on-the-curve'], x = CV.phrase().x;
+    const msg = (o) => ({ kind: 'knee', T, R: R4, W: 0, A: 1, lvl: 1, trim: 1, ...o });
+    const mk = (o) => { const p = new PK(); p.port.onmessage({ data: msg(o) }); return p; };
+    check('the knee lesson’s worklet is built from the two cores’ own source, with nothing copied by hand', knee.holes && !/Math\.pow|log10/.test(knee.bare), 'its compressor is the one line KN.shape(v, o)');
+    const p1 = new P1(); p1.port.onmessage({ data: { T, R: R4 } });
+    const a = run(p1, x), b = run(mk({}), x); let same = 0, lr = 0;
+    for (let i = 0; i < a.n; i++) { same = Math.max(same, Math.abs(a.yL[i] - b.yL[i])); lr = Math.max(lr, Math.abs(b.yL[i] - b.yR[i])); }
+    check('back a section, in sound: at W = 0 the knee lesson plays what the first lesson plays, sample for sample, on the whole phrase', a.n === b.n && same === 0 && lr === 0, `${a.n} samples through both lessons’ worklets; worst gap ${same}, left against right ${lr}`);
+    const c = run(mk({ W: 6 }), x); let gap = 0, diff = 0;
+    for (let i = 0; i < c.n; i++) { gap = Math.max(gap, Math.abs(c.yL[i] - Math.fround(KN.shape(x[i], { T, R: R4, W: 6 })))); diff = Math.max(diff, Math.abs(c.yL[i] - b.yL[i])); }
+    check('with a 6 dB knee what plays is the core’s knee, sample for sample, and it is no longer the corner’s', gap === 0 && diff > 1e-4, `worst gap from the core ${gap}; furthest from the corner’s output ${diff.toExponential(2)}`);
+    const t = KN.tone().subarray(0, 4096), lvl = Math.pow(10, -6 / 20);
+    const z = run(mk({ R: 0, W: 6, lvl }), t);
+    check('R = 0: nothing plays', z.yL.every((v) => v === 0) && z.yR.every((v) => v === 0), `${z.n} samples of a −6 dB tone in, all zero out`);
+    const pkOut = Math.pow(10, KN.curve(-6, T, 0.5, 6) / 20), trim = 0.9 / pkOut, before = knee.posts.length, e = run(mk({ R: 0.5, W: 6, lvl, trim }), t); let top = 0, eg = 0;
+    for (let i = 0; i < e.n; i++) { top = Math.max(top, Math.abs(e.yL[i])); eg = Math.max(eg, Math.abs(e.yL[i] - Math.fround(KN.shape(t[i] * lvl, { T, R: 0.5, W: 6 }) * trim))); }
+    const rep = knee.posts[knee.posts.length - 1];
+    check('R under 1: out is louder than in, the trim keeps what is played at 0.9 of full scale, and the peaks reported are the compressor’s own, before the trim', pkOut > 1 && Math.abs(top - 0.9) < 1e-3 && eg === 0 && knee.posts.length === before + 1 && Math.abs(rep.po - pkOut) < 1e-3 && Math.abs(rep.pi - lvl) < 1e-6, `the compressor’s peak ${dBv(pkOut).toFixed(2)} dB; played at ${top.toFixed(4)}; reported in ${dBv(rep.pi).toFixed(2)} dB, out ${dBv(rep.po).toFixed(2)} dB`);
+  }
 }
 
 console.log('— the curve alone —');
@@ -197,7 +275,7 @@ console.log('— the curve alone —');
     check('the lesson’s rule is the page’s curve: out = in under T, T + (in − T)/R over it', worst < 1e-9, `worst gap ${worst.toExponential(2)} dB, ratios 1 to 20`);
     let back = 0, backS = 0;
     for (const R of [1, 2, 4, 8, Infinity]) { for (let x = -60; x <= 0; x += 0.05) back = Math.max(back, Math.abs(KN.curve(x, T, R, 0) - CV.curve(x, T, R))); for (let v = -1; v <= 1; v += 0.001) backS = Math.max(backS, Math.abs(KN.shape(v, { T, R, W: 0 }) - CV.shape(v, T, R))); }
-    check('back a section: the knee piece with W = 0 is this lesson’s curve, and bends a sample the same way', back === 0 && backS < 1e-14, `curve gap ${back}, sample gap ${backS.toExponential(1)}, ratios 1 to ∞`);
+    check('back a section: the knee piece with W = 0 is this lesson’s curve, and bends a sample the same way', back === 0 && backS === 0, `curve gap ${back}, sample gap ${backS.toExponential(1)}, ratios 1 to ∞`);
     let up = -Infinity, under = 0, diff = 0; for (const R of [1, 1.5, 4, 20, Infinity]) for (let x = -60; x <= 0; x += 0.05) { const g = CV.gainDb(x, T, R); up = Math.max(up, g); if (x <= T) under = Math.max(under, Math.abs(g)); diff = Math.max(diff, Math.abs(g - (own(x, T, R, 1e-12) - x))); }
     check('the gain is out − in, never above 0 dB while R ≥ 1, and exactly 0 under the threshold', up <= 0 && under === 0 && diff < 1e-9, `largest gain ${up} dB; largest under T ${under} dB; worst gap from the page’s out − in ${diff.toExponential(1)} dB`);
   }

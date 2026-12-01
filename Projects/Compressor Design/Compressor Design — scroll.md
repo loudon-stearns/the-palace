@@ -68,6 +68,22 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="rebuilt-2026-12-01-the-knee-in-the-spectrum" -->
+### 2026-12-01 — The knee in the spectrum, rebuilt on the first lesson's compressor
+
+The morning's re-aim changed the knee lesson's words and left it a tone through a curve, held to the first lesson only by a check. The working session told Loudon so and asked whether to rebuild it on the first lesson's compressor or approve it as it was. It relays his whole answer: "Yes, rebuild it".
+
+The rebuild came out larger than he was told. He was told it was about the size of the first lesson's last step. It is a new core built on the first lesson's, a worklet in place of a stored buffer, the gain drawn under the wave on every tone step, and a sixth step. He has not seen or heard it.
+
+What it is now: one compressor. The knee lesson carries the first lesson's core word for word and adds a width to its corner; at a width of 0 it plays what the first lesson plays, sample for sample, on the whole phrase. The new step sends the first lesson's eight notes through the corner or the knee. There the lesson measures something the entry's knee section does not say: inside the knee, levels near the threshold are turned down a little more than a corner turns them, most at the threshold, 0.56 dB at 4:1 with a 6 dB knee. That waits in the rich face's offers for him to take or decline.
+
+The Plan's second move, rounding the corner, is as it was written; whether it is done is his to say. The knee's section on the rich face is still a proposal.
+
+**Artifacts:**
+- [the knee in the spectrum](Projects/Compressor Design/Compressor Design — rich — the knee in the spectrum.html)
+
+<sub>hand-appended · lesson rebuilt · sketch · proposal · the bundle's check 64 PASS, the piece checker 0 errors; seen in headless Chromium only; nobody has heard it, its maker included; no challenger has read the rebuilt lesson; what a knee sounds like on a dying note is argued from the numbers, not from listening</sub>
+<!-- /scroll:entry -->
 <!-- scroll:entry id="verdict-2026-12-01-the-knee-in-the-spectrum" -->
 ### 2026-12-01 — The knee in the spectrum: kept, and re-aimed at the page as it now reads
 

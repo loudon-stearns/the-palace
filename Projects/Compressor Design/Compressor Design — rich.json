@@ -71,6 +71,12 @@
       "what": "'*The claim:* with no memory a compressor is a waveshaper, and what you hear is harmonics, not dynamics.' The lesson made for this section, the curve alone, tested it and found it half wrong. A −24 dB note and a −6 dB note through a −18 dB threshold at 4:1 come out with peaks 9.0 dB apart, not 18, where the rule puts them, and 10.7 dB apart by average level; the loud note's third harmonic is 13.3 dB under its first, and its harmonics together are 24% of it. Harmonics and dynamics both. Suggested: 'with no memory a compressor still turns the loud down, and pays for it in harmonics, because the gain moves inside every cycle.' The Plan's first move carried the same expectation ('the dynamics don't change').",
       "status": "taken",
       "note": "taken · the entry's claim in 78e9f307 and the Plan's first test line in da16cea5, on Loudon's \"Yes, change it\" of 2026-12-01, relayed by the working session; the Plan line's wording is the working session's, and the lesson's last step now tests the new claim"
+    },
+    {
+      "section": "The knee",
+      "kind": "claim-change",
+      "what": "§ The knee does not say that a knee turns the levels near the threshold down more than a corner does. The lesson rebuilt on the first lesson measures it: inside the knee the curve lies under the corner's, most at the threshold, by (1 − 1/R) × W ÷ 8, which is 0.56 dB at 4:1 with a 6 dB knee; and the knee starts acting W/2 under the threshold, so a tone 1 dB under the threshold comes out clean through the corner and bent through a 6 dB knee. In the first lesson's phrase a 6 dB knee turns down only the note on the threshold more than the corner does, and a 24 dB knee reaches the quiet notes. An addition to the section for Loudon to take or decline; no wording is suggested here.",
+      "status": "open"
     }
   ],
   "sections": [
@@ -210,12 +216,12 @@
         {
           "file": "Compressor Design — rich — the knee in the spectrum.html",
           "origin": "made",
-          "by": "maker · claude-opus-5-5 · Web Audio",
+          "by": "maker · claude-opus-5-5 · Web Audio; rebuilt on the first lesson by the working session · Web Audio Worklet, 2026-12-01",
           "title": "The knee in the spectrum · from a straight line to whether the harmonics stop",
-          "caption": "**Do the knee's harmonics ever stop?** A 110 Hz tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound. Five steps: the straight line and one spectral line; the hard corner, whose harmonics fall about 12 dB per octave; the quadratic knee, whose fall about 18; the page's four edge cases (R below 1, R = ∞, R = 0, W = 0); and last you answer whether the knee's harmonics ever stop before the numbers show. They fall faster than the corner's and do not stop: the chart ends at the 255th, but they stay above −140 dB to somewhere between the 323rd and 737th; a cubic beside them stops at the 3rd harmonic.",
+          "caption": "**Do the knee's harmonics ever stop?** The first lesson's compressor with a width added to its corner. A 110 Hz tone through the page's own curve, with no detector in front, so the curve's shape goes straight into the sound. Six steps: the straight line; the hard corner, which is the first lesson as it was, whose harmonics fall about 12 dB per octave; the quadratic knee, whose fall about 18; the page's four edge cases; the first lesson's phrase, where the knee turns down a note on the threshold that the corner leaves alone; and last you answer whether the knee's harmonics ever stop before the numbers show. They fall faster than the corner's and do not stop: the chart ends at the 255th, but they stay above −140 dB to somewhere between the 323rd and 737th; a cubic beside them stops at the 3rd harmonic.",
           "near": "The quadratic is not arbitrary",
           "place": "band",
-          "height": 1340
+          "height": 1460
         }
       ],
       "made_against": "337564bfe7da",
