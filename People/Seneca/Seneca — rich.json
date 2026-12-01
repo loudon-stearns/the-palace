@@ -1,0 +1,83 @@
+{
+  "title": "Seneca — rich",
+  "born": "2026-12-01",
+  "links": [
+    {
+      "target": "[[Seneca]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Seneca's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Seneca",
+  "tier": "sketch",
+  "made": "2026-11-30",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made as if it were the only page: one maker who read the page whole, and one challenger who was given nothing of the maker's reasoning and read it again after each change. Made in Enrichment/light-round-2026-11-2/pieces/Seneca/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The picture holds 94 words, over the fifty the round aims for; the account says what was cut and what the last fourteen pay for. Placed on 2026-12-01 by the Concierge. The working session asked Loudon \"Place the five waiting pieces on their pages as proposals: place all five, or not yet?\"; his answer, relayed: \"Place all five\". That is a yes to placing. What was handed to the Concierge does not say whether he looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "How his mind moves",
+      "made_against": "e7519f49f12a",
+      "made": "2026-11-30",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-12-01",
+        "by": "maker · the Seneca maker, a dispatched child · second light round, made 2026-11-30; placed by the Concierge on 2026-12-01",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-30",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Seneca/challenge.md",
+        "verdicts": [
+          {
+            "file": "Seneca — rich — the reckoning.png",
+            "verdict": "remake",
+            "why": "Of the first \"Fewer years than you count\" (reckoning.png), which stays in the workshop: a small remake. The picture was accurate about the Latin and every number held. But the honest line quoted Hermes's note with an ellipsis that hid a dispute: the word drawn as \"patron\", rex, is contested, and another edition prints reus. The gloss \"errands\" is this page's own word and is in neither published translation read, so it leaned toward the page. \"Illnesses\" is plural in the Latin. The counting rule behind \"the reckoning belongs to 3.2 alone\" left out quantum, the word the picture puts at the reckoning's head; counted, the questioning runs on into 3.3. And the caption folded the list under the page's frame where two of its nine items are harms of our own making."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Seneca — rich — the reckoning.png",
+            "date": "2026-11-30",
+            "what": "A new face. \"Patron\" carries a mark, and the foot says which Latin the picture follows, how its editor reads rex, and that some editions print reus. \"Running about the city on duty\" replaces \"errands\"; \"illnesses\" is plural. A second counting rule, hashed before the count ran, puts the words of computing in 3.2 and shows the asking about amount returning in 3.3, which now has two lines in the picture. The caption says \"what takes the years\" and names the two harms of our own making. The maker verified each point in its own page images first, corrected the challenger once (the variant is reus, not reos), and declined its other form, a match of the page's three phrases to three passages, as a guess about the page's author. After the second verdict the maker applied its one small fix: the verb label and the 3.3 lead made English (\"has taken away\"), and a two-line foot that attributes the Latin and the English.",
+            "by": "the Seneca maker, the same maker",
+            "second_verdict": "keep, with one small fix: The challenger said it had been wrong on three facts (reos for reus, what the italic ending marks, and the edition's city). Each change checks against the files, and its own count gives the maker's table. The rejection of the three-phrase form is fair. The picture lands on the claim. What stood: \"how much has taken\" is not English, and the remake had cut the two things the face needs most, which Latin text it follows and that the English is the piece's own."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Seneca — rich — the reckoning.png",
+          "origin": "made",
+          "by": "Drawn SVG → hand: make2.py reads sources-2.json and hermes-3.txt (3.1–3.5 transcribed by hand from Hermes 1905's page images in evidence/, checked against archive.org's OCR by check_transcription.py). It asserts every Latin string drawn is in Hermes 3.2 (and the 3.3 line's Latin in 3.3), and that the rows under quantum and adice match those words' counts in 3.2 (7 and 2). Latin in Georgia Italic, this piece's glosses in JetBrains Mono; SVG, then PNG at 2x through headless Chrome. count_figure_2.py applies rule-2.md (hashed before it ran) to count the words of amount and taking in 3.1–3.5. · bench job the-reckoning-2, 2026-11-30, by the Seneca maker · copied from Enrichment/light-round-2026-11-2/pieces/Seneca/provenance.json, which records no one as having seen it",
+          "title": "Fewer years than you count",
+          "caption": "- **The page says** that most people do not run short of time; they spend it on things that were never theirs to spend it on.\n- **This piece shows** Seneca's own list of what takes the years, from *On the Shortness of Life* 3.2. He calls a man of a hundred to a reckoning (*computatio*).\n  - Seven takers come under one \"how much … has taken away\": a creditor, a mistress, a patron, a client, quarrels with a wife, punishing slaves, running about the city on duty.\n  - Two more come under \"add\", and both are harms of our own making: illnesses we caused, and time that lay unused.\n  - The sum: \"you will see you have fewer years than you count.\"\n  - In 3.3 he asks again how much has been taken away, by a second list: useless sorrow, foolish joy, greedy desire, flattering company.",
+          "near": "they spend it on things that were never theirs to spend it on",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Seneca/",
+            "job": "the-reckoning-2",
+            "output": "reckoning-2.png",
+            "hash": "59d31b200db72d25",
+            "commit_at_run": "06011a44"
+          }
+        },
+        {
+          "file": "Seneca — rich — the reckoning — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Seneca/lines.md; workshop-only paragraphs and the offers for the page left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "they spend it on things that were never theirs to spend it on",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-12-01"
+    }
+  ]
+}

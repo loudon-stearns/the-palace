@@ -1,0 +1,95 @@
+{
+  "title": "Steer the Generator — rich",
+  "born": "2026-12-01",
+  "links": [
+    {
+      "target": "[[Steer the Generator]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Steer the Generator's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Steer the Generator",
+  "tier": "sketch",
+  "made": "2026-12-01",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made as if it were the only page: one maker who read the page whole, and one challenger who was given nothing of the maker's reasoning and read it again after each change. Made in Enrichment/light-round-2026-11-2/pieces/Steer the Generator/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The piece and a sentence on its page sit in tension. The page says flow-warped noise \"never beat\" seed-lock; on BLUELINE's own whole-frame scores it led once on colour and twice, barely, on likeness, one render a side, and the piece shows where that one clear lead lives. A truer line is offered, \"never reliably beat\", with its scope. The page's text was not changed: that is Loudon's call, and the offer is in the round's offers for the pages. The picture holds 75 words and 8 numbers, over the fifty aimed for. It was remade twice: the round's process gives one remake, and the second was made on Loudon's word of 2026-12-01, \"Second remake\". All three frames on the face are clothed; nothing from the workshop's data folder is placed. Placed on 2026-12-01 by the Concierge. The working session asked Loudon \"Place the five waiting pieces on their pages as proposals: place all five, or not yet?\"; his answer, relayed: \"Place all five\". That is a yes to placing. What was handed to the Concierge does not say whether he looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "The negatives that earned it (the evidence)",
+      "made_against": "d3885ac2e11e",
+      "made": "2026-12-01",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-12-01",
+        "by": "maker · the Steer the Generator maker, a dispatched child · second light round, made 2026-12-01; placed by the Concierge on 2026-12-01",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-30",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Steer the Generator/challenge.md",
+        "verdicts": [
+          {
+            "file": "Steer the Generator — rich — where the one lead lives.png",
+            "verdict": "remake",
+            "why": "Of the first version, \"Eight tests, one gap each\" (steer-the-generator.png), which stays in the workshop: remake. The numbers were right and every gap recomputed identically. But the face said the wrong thing loudest: the eye landed on the rainbow-striped frame of a broken method, which a stranger may take for what warping does, and then on bold red counts that read as \"the page is wrong\". The half of the maker's rule that carries the meaning, whether a lead is bigger than the scores move between two makings of one test, was only in the caption. \"8 tests\" included a broken method and one test made twice, and the tests share frames, one prompt, one starting noise and one pose pair. The anchor never says what seed-lock or the warp is, and neither did the face."
+          },
+          {
+            "file": "Steer the Generator — rich — where the one lead lives.png",
+            "verdict": "remake",
+            "why": "Of the first remake, \"the one lead bigger than a redraw\" (steer-the-generator-v2.png), which stays in the workshop: not a keep, do not place it as it stands. Every change checked against the files, and the two definitions were the best new thing. But the picture showed the exception as if it were the case, and set a colour score under the frame that kept its hood, as if the score measured the hood. Measured by the challenger under a mask, the whole colour lead sat outside the figure: about level inside its figure boxes, and +0.36 to +0.47 outside them. \"Bigger than a redraw\" compared a number measured at one step size with a test at another. The round allows one remake, so the working session held the piece for Loudon's word."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Steer the Generator — rich — where the one lead lives.png",
+            "date": "2026-11-30",
+            "what": "The first remake, 2026-11-30, not kept: three frames at the 96 px test with a colour match under each, and the two definitions the page never gives. The rainbow frame was taken off the face and owned as a broken method. Its verdict is the second in this block.",
+            "by": "the Steer the Generator maker, the same maker",
+            "second_verdict": "not a keep: see the second verdict above."
+          },
+          {
+            "file": "Steer the Generator — rich — where the one lead lives.png",
+            "date": "2026-12-01",
+            "what": "The second remake, 2026-12-01, on Loudon's word. The maker wrote and hashed its regions before scoring any: the two halves of the frame, and a figure box drawn from each frame's pose skeleton, never from the rendered pixels. Its controls gave zero for a frame against itself, the built-in pattern for two hybrids, and a failure, as it should, with the masks ignored. The face now gives seven behind and one ahead first, shows the one lead by halves (+0.37 in the top, −0.01 in the bottom), puts no score under a frame, and drops \"a redraw\". The maker's figure box did not come out level, so the face shows only the halves. After the third verdict the maker fixed its account in words only: which hoods the split crosses, and that the figure's sign also turns on how frame A's region is drawn.",
+            "by": "the Steer the Generator maker, the same maker",
+            "third_verdict": "keep, with one small fix in the lines: The exception is named as the exception before the eye reaches the frames, and the red +0.37 is the measured claim; the piece no longer leans against the page, it shows the exception and takes it apart. Recomputed the challenger's own way: top +0.371, bottom −0.012, whole frame +0.228. On the figure box the challenger said it had been wrong to call \"the figure is level\" robust: the gap there is small and its sign depends on the box, while the gap outside is large and keeps its sign. With the head's columns masked the top half still leads. What stood: one sentence about which hoods the split crosses. A stranger will not know \"96 px\" or \"colour score\", and the two half gaps do not add to the whole."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Steer the Generator — rich — where the one lead lives.png",
+          "origin": "made",
+          "by": "hand: regions.py restricts BLUELINE's colour score (consistency_ruler.color_hist, cv2 compareHist CORREL) to regions fixed in preregistration-regions.md, with zero, positive and broken-on-purpose controls → Drawn SVG → hand: make_v3.py lays out the three 96 px frames with my split drawn on them and the two half gaps beside, as SVG rasterised through headless Chrome · bench job where-the-lead-lives, 2026-12-01, by the Steer the Generator maker · copied from Enrichment/light-round-2026-11-2/pieces/Steer the Generator/provenance.json, which records no one as having seen it",
+          "title": "Where the one lead lives",
+          "caption": "The page: flow-warped noise never beat seed-lock.\n\nSeed-lock reuses frame A's starting noise for the next pose. Flow-warped noise moves that same noise along the motion first. BLUELINE scored eight tests of the two with a colour score: how closely each frame's hue and saturation match frame A's. The warp was behind in seven and ahead in one, at 96 px into the motion, by +0.228 (whole frame, one render each).\n\nSplit each frame into a top and a bottom half, and score each half alone with the same colour score. The lead is all in the top half, where the sky, the fog and the head are: +0.37. In the bottom half, where the body and the ground are, the two are level: −0.01.\n\nBLUELINE's report reads this lead as noise. The eight tests share one prompt, one starting noise and one pose pair.",
+          "near": "Flow-warped noise never beat seed-lock",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Steer the Generator/",
+            "job": "where-the-lead-lives",
+            "output": "steer-the-generator-v3.png",
+            "hash": "df2d97ab138cd055",
+            "commit_at_run": "06011a44"
+          }
+        },
+        {
+          "file": "Steer the Generator — rich — where the one lead lives — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Steer the Generator/lines.md; workshop-only paragraphs and the offers for the page left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "Flow-warped noise never beat seed-lock",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-12-01"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+---
+title: "Wavetable Scanner — rich — the current waveform line — what is real"
+born: 2026-12-01
+links:
+  - target: "[[Wavetable Scanner]]"
+    type: connects-to
+    label: rich-face-of
+forward_vector: "I keep, whole and in the maker's words, what is real and what is a choice in the piece beside me, so a reader of the face can tell a finding from a decision."
+---
+
+**What is real and what is a choice**
+
+**Real**
+
+- The 3D half is the Sketch's own pixels: `Projects/Wavetable Scanner/wavetable_scanner.html`, unchanged since `7b9f853e`.
+  - Drawn by Chrome at device scale 2, which is the instrument's own pixel-ratio cap.
+  - three r128 was loaded from its pinned CDN URLs, with no failed requests and no page errors (`v2/render2.json`).
+  - The page was steered only through its `window.__wavetable` seam. No sound was started.
+- The flat half draws the line's 1024 vertices as the page computed them (`out/cursor-pos050.json`), and frames 3 and 4 as the page decoded them (`out/table.json`).
+
+**Choices**
+
+- **The amber is mine, not the instrument's.**
+  - Which pixels are the line came from an on/off difference: the same camera, the same Position, with only `cursorLine.visible` changed. A pixel counts if any channel moved by more than 8 of 255; that rule was written in `diff.py` before the numbers.
+  - Those 1,316 device pixels are recoloured `rgb(255,180,60)`, with a 2 px halo of 4,180 pixels blended at 45 %.
+  - Outside the halo, the render's pixels are the instrument's. Over it, though, I drew ten SVG elements, listed from `the-current-waveform-line.svg`:
+    - three leader lines (to frame 1, frame 6 and the line);
+    - two dots (on frame 1 and frame 6);
+    - five texts: "frame 1 of 6", "frame 6 of 6", "current waveform line", and the two-line note "amber is the maker's; the instrument / draws it in frame 6's green".
+  - Above and below the render, the headline and the whole flat panel are mine as well: the panel label, its three paths and its legend.
+  - The pixel count depends on the renderer. I found 1,316 pixels in this Mac's Chrome. The challenger found 1,420 in another Chromium, 1,309 of them shared with mine. Under both renderers the line is the same and the tint finds it.
+- **What the picture shows of line 52.** Beside the sentence "the same arithmetic on the same numbers", the picture shows only the drawing's side: the line the renderer computes. The worklet's side is asserted on the face ("being played") and shown only in the check below (`out/worklet_check.json`), not in the picture.
+- **Why the tint.** The instrument draws the line `#00ff66` at opacity 1, and frame 6 `#00ff66` at opacity 0.85. Its declared `linewidth: 2` draws 1 px.
+  - The line's pixels have mean green 135, against 100 for the ridges within 40 px of it (`v2/diff.json`).
+  - Only 38 % of the line's pixels are brighter than the 90th percentile of those ridges. Untinted, it cannot be told from them.
+- **The flat line's amber** is mine too, so that one subject has one colour. The dashes and dots on frames 3 and 4 are mine; in the instrument both are solid.
+- **Position 0.50** gives an exact half. Any Position between frames places the line between two ridges, so I kept this one.
+- **Crop:** device px x 600–1520, y 280–810, scaled ×1.087. Device scale 2 gave cleaner lines than the first version's 1× pixels enlarged ×2.17.
+- **The table:** AKWF centroid-sorted, six frames, chosen so that on it the two senses of "brightest" name the same frame.
+  - **Colour:** follows index on every table.
+    - Luma on sRGB-encoded values: 0.397 → 0.744.
+    - Relative luminance: 0.148 → 0.725.
+    - Both are from the hex colours, before frame opacity (`v2/colour.json`). The first version printed the luma and wrongly called it "luminance".
+  - **Spectrum:** follows only under a centroid sort. On this table the centroid rises at every step: 2.17, 4.93, 7.30, 32.74, 53.86, 65.36 harmonics (`out/centroids.json`).
+- **Front and back.** These come from a prediction hashed before the first render (`prediction.md`, sha256 `444d195b…f62c`), judged in `judged.md`:
+  - Position 0: the plane is at z −2, camera distance 16.88, area 19,194 px².
+  - Position 1: z +2, distance 13.75, area 36,496 px² (`out/measure.json`).
+- **The worklet check agrees by construction.** The page's worklet source, run in Node, divided by its gain of 0.55, equals the drawn line to 5.4e-8, both at the vertices and between them at 220 Hz (`out/worklet_check.json`).
+  - It can only catch the blend's two copies, in the worklet string and in `updateCursor`, drifting apart. A positive control that picks frames by rounding fails by 1.19.
+  - It is the worklet's output, before the page's GainNode (1.0) and DynamicsCompressor (threshold −3 dB, knee 6, ratio 12). Neither is modelled.
+- **The page's "brighter" line** is brighter than frames 1 to 5 and the same colour as frame 6, on every table.
+- **At phone width (375 px)** the amber line and the labels read, but the two-line note under "current waveform line" (17 px in the 1000 px picture, 375/1000 of that on a phone) does not. The caption carries the same words (`v2/look-375.png`).
+- **Words in the picture:** 47.
+
+**Not a sound**
+
+The challenger offered a sound as optional, and I did not make one. A held blend at Position 0.50 sounds like a sustained tone. It cannot put "the picture is the sound" to the ear, because a listener cannot hear that a waveform matches a drawing. The check above is where that sameness is shown. A sound would also be one more unheard thing.
+
+**Leaking in**
+
+None. Beside [[1D Wavetable Scanning]]'s "switch or scan": that piece is a five-step player on the same six frames. It asks what blending does to the sound that picking cannot. This piece is a still of the scanner's own landscape. It asks where the line in that picture comes from, and it has no sound and nothing to operate.

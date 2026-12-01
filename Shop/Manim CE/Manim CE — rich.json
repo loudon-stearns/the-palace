@@ -1,0 +1,83 @@
+{
+  "title": "Manim CE — rich",
+  "born": "2026-12-01",
+  "links": [
+    {
+      "target": "[[Manim CE]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Manim CE's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Manim CE",
+  "tier": "sketch",
+  "made": "2026-11-30",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made as if it were the only page: one maker who read the page whole, and one challenger who was given nothing of the maker's reasoning and read it again after each change. Made in Enrichment/light-round-2026-11-2/pieces/Manim CE/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The piece and a sentence on its page disagree. The page says in-place changes made from another mobject's updater \"never reach the render\" in Manim CE 0.20.1; in the one scene and one test here they did reach it once the driver was added first, so what decided it was the order. The page's text was not changed: that is Loudon's call, the offer is in the round's offers for the pages, and until the page changes the text wins. Placed on 2026-12-01 by the Concierge. The working session asked Loudon \"Place the five waiting pieces on their pages as proposals: place all five, or not yet?\"; his answer, relayed: \"Place all five\". That is a yes to placing. What was handed to the Concierge does not say whether he looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Gotchas",
+      "made_against": "92ff20e95fca",
+      "made": "2026-11-30",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-12-01",
+        "by": "maker · the Manim CE maker, a dispatched child · second light round, made 2026-11-30; placed by the Concierge on 2026-12-01",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-30",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Manim CE/challenge.md",
+        "verdicts": [
+          {
+            "file": "Manim CE — rich — the order decides.webp",
+            "verdict": "keep",
+            "why": "Of the first cut (order-decides.webp), which stays in the workshop: keep. The claim is true by Manim's source, by the test whose prediction was hashed first, and by the challenger's own probe, and the piece reproduces byte for byte. No picture change was required; the lines had to change in two places. \"The left arrow differs from frame 0 in 0 of 75 frames\" held only at the check's threshold, because the frames had passed through an h264 video: at any difference it differed in 74 of 75. And the rule as worded left out that the list is sorted by z-index and flattened to parts. \"The driver\" was named in the labels and never drawn, and the bottom of the frame was empty."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Manim CE — rich — the order decides.webp",
+            "date": "2026-11-30",
+            "what": "A second cut, the maker's choice after a keep. The frames go from Manim straight to PNG into a lossless WebP, with no video codec, so \"0 of 75\" now holds at any pixel difference. A still strip under the dials draws the scene's list, the driver as a dashed box, with a mark between \"painted once\" and \"redrawn every frame\". The caption says in plain words what the driver is, and the rule is worded as the source has it. The maker verified the challenger's claims its own way; one did not hold as stated, that a mobject changed only by a scene updater freezes wherever it sits. After the second verdict the maker fixed one line of its account (frames 1 to 8, not 0 to 8) and looked at a kept render it had described without seeing; the file placed is unchanged since that verdict.",
+            "by": "the Manim CE maker, the same maker",
+            "second_verdict": "keep, with one small wording fix in the lines: Judged as a new piece, all 75 frames pulled. The challenger said it had been wrong on the scene-updater statement, and rendered a probe that shows the order decides there too. The driver now has a place in the picture. Rebuilt byte-identical; at any difference the left arrow changes in 0 of 75 frames. The strip is true in order and in where the boundary falls; it is a simplification that teaches nothing false, and the account owns it. Not verified by the challenger: that the two-phasor renders moved."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Manim CE — rich — the order decides.webp",
+          "origin": "made",
+          "by": "Manim CE: loop2.py, -qh --format png, 2000x760 at 25 fps set in source, --disable_caching, 75 PNG frames → ffmpeg: scales the PNG frames to 1000 px wide (lanczos, rgb24 in and out; no video codec) → hand: img2webp (libwebp) assembles them as a lossless animated WebP, 40 ms a frame, looping → hand: check2.py measures the WebP after assembly, at any pixel difference · bench job order-decides-2, 2026-11-30, by the Manim CE maker · copied from Enrichment/light-round-2026-11-2/pieces/Manim CE/provenance.json, which records no one as having seen it",
+          "title": "The order decides",
+          "caption": "Watch the left arrow: it never moves. All three arrows run on one clock in one render of one scene. The left and middle arrows are turned in place by the same function, called from another mobject's updater; that mobject is the driver, which draws nothing. The strip underneath shows where each stands in the scene's list. That place is the only difference between the left and middle arrows.\n\n- **The page says** (§ Gotchas, Animating): in Manim CE 0.20.1, in-place changes made from another mobject's updater never reach the render, and the fix is `always_redraw`.\n- **This maker found**, in 0.20.1's own source and in this one scene: at the start of each play or wait, Manim paints once, as a still background, everything before the first mobject that is animated, carries an updater (itself or one of its parts), or is in the foreground. Everything from that mobject on is redrawn every frame. The list is the scene's mobjects and their parts, sorted by z-index. Here every z-index is 0, so it is the order they were added.",
+          "near": "in-place point changes to a VMobject made from another mobject's updater",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Manim CE/",
+            "job": "order-decides-2",
+            "output": "order-decides-2.webp",
+            "hash": "d0f69405c396dae5",
+            "commit_at_run": "06011a44"
+          }
+        },
+        {
+          "file": "Manim CE — rich — the order decides — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Manim CE/lines.md; workshop-only paragraphs and the offers for the page left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "in-place point changes to a VMobject made from another mobject's updater",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-12-01"
+    }
+  ]
+}

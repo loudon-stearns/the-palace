@@ -1,0 +1,83 @@
+{
+  "title": "Wavetable Scanner — rich",
+  "born": "2026-12-01",
+  "links": [
+    {
+      "target": "[[Wavetable Scanner]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Wavetable Scanner's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Wavetable Scanner",
+  "tier": "sketch",
+  "made": "2026-11-30",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made as if it were the only page: one maker who read the page whole, and one challenger who was given nothing of the maker's reasoning and read it again after each change. Made in Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The piece and its page disagree on one point. The page says the brightest frame sits \"at the back\"; in the view the instrument opens on, by two renders, the last and brightest-coloured frame is the nearest ridge, and the camera orbits. The page's text and the instrument were not changed: that is Loudon's and the project's call, and the offer, file by file, is in the round's offers for the pages. Placed on 2026-12-01 by the Concierge. The working session asked Loudon \"Place the five waiting pieces on their pages as proposals: place all five, or not yet?\"; his answer, relayed: \"Place all five\". That is a yes to placing. What was handed to the Concierge does not say whether he looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Specialists",
+      "made_against": "7b06c0a6ba9c",
+      "made": "2026-11-30",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-12-01",
+        "by": "maker · the wavetable-scanner maker, a dispatched child · second light round, made 2026-11-30; placed by the Concierge on 2026-12-01",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-30",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/challenge.md",
+        "verdicts": [
+          {
+            "file": "Wavetable Scanner — rich — the current waveform line.png",
+            "verdict": "remake",
+            "why": "Of the first version, \"the bright line\" (the-bright-line.png), which stays in the workshop: remake. The piece is true and the gap is real, since the page has no picture of the instrument. But the 3D half did not show its own subject: the eye went to frame 6, and the line could not be traced, because the instrument draws it in the same green as frame 6 and one pixel wide. \"The bright line\" is the maker's noun where the page's is \"current waveform line\", and it sat beside \"brightest colour\" on a frame of the very same colour. The claim belongs to the sentence at line 52, not where the piece was anchored. One number was mislabelled: 0.397 to 0.744 is luma on encoded values, not luminance."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Wavetable Scanner — rich — the current waveform line.png",
+            "date": "2026-11-30",
+            "what": "A new picture. The instrument was rendered again at its own pixel cap, once with the line visible and once hidden, and exactly the pixels that differ are recoloured amber with a soft halo; the face says the amber is the maker's and that the instrument draws the line in frame 6's green. The noun is the page's, \"brightest\" is off the face, and the anchor is the line-52 sentence. The luminance is corrected and both measures named. The maker checked the challenger's extra fault lines, and two of its line numbers did not hold. It declined the sound the challenger offered as optional: a held blend is a sustained tone, and an ear cannot hear that a waveform matches a drawing. After the second verdict the maker fixed its account in words only: it now lists the ten elements drawn over the render, and says the pixel count depends on the renderer and that the picture shows only the drawing's side of \"the same arithmetic\".",
+            "by": "the wavetable-scanner maker, the same maker",
+            "second_verdict": "keep, with one small fix to the lines: Read cold, the eye lands on the title and then the amber line through the landscape, which is the claim. The mask re-run its own way finds the same 1,316 pixels, and a second renderer finds the same line with a slightly different count. Outside the tint no pixel differs from the untinted render. The challenger said its Study line numbers had been one too low. Does the picture show what the line-52 sentence names: half. It shows the drawing's side; that the worklet does the same is asserted on the face and proved off it. What stood: the account said every pixel outside the halo is the instrument's, when the labels, leader lines and dots are the maker's too."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Wavetable Scanner — rich — the current waveform line.png",
+          "origin": "made",
+          "by": "render2: hand: Wavetable Scanner Sketch (wavetable_scanner.html), the project's own instrument, served as committed and steered only through its window.__wavetable seam in headless Chrome (the bench has no roster line for a project's instrument, so it goes as hand) → Three.js; diff: hand: diff.py, an on/off pixel difference and a tint, numpy and Pillow; worklet-check: hand: Wavetable Scanner Sketch's AudioWorklet source, extracted from the page and run as written → Web Audio Worklet; then the-current-waveform-line: Drawn SVG · bench job the-current-waveform-line, 2026-11-30, by the wavetable-scanner maker · copied from Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/provenance.json, which records no one as having seen it",
+          "title": "The current waveform line is the blend being played",
+          "caption": "The landscape's \"current waveform\" line is the waveform the worklet is playing. At Position 0.50 on the six-frame centroid-sorted table, it is the halfway mix of frames 3 and 4, shown in the Sketch's own render and laid flat beside those two frames. The amber is the maker's: the instrument draws the line in the same green as frame 6. *(Maker's reading, not the page's: in the opening view, frame 6, the brightest colour, is the ridge nearest you; the camera orbits.)*",
+          "near": "they're the same arithmetic on the same numbers",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/",
+            "job": "the-current-waveform-line",
+            "output": "the-current-waveform-line.png",
+            "hash": "ade7286dd1b8ebae",
+            "commit_at_run": "06011a44"
+          }
+        },
+        {
+          "file": "Wavetable Scanner — rich — the current waveform line — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Wavetable Scanner/lines.md; workshop-only paragraphs and the offers for the page left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "they're the same arithmetic on the same numbers",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-12-01"
+    }
+  ]
+}

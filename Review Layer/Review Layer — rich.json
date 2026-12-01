@@ -1,0 +1,83 @@
+{
+  "title": "Review Layer — rich",
+  "born": "2026-12-01",
+  "links": [
+    {
+      "target": "[[Review Layer]]",
+      "type": "connects-to",
+      "label": "rich-face-of"
+    },
+    {
+      "target": "[[Light Enrichment]]",
+      "type": "connects-to",
+      "label": "made-by"
+    }
+  ],
+  "forward_vector": "I am the manifest of Review Layer's rich face: what was made for each section, and the fingerprint of the words each piece was made against, so the page can say when a piece may lag the text. I grow when the entry is enriched again; I never hold the entry's words.",
+  "entry": "Review Layer",
+  "tier": "sketch",
+  "made": "2026-11-30",
+  "round": 1,
+  "note": "A light face, from the second light round: one small thing beside one sentence. Made as if it were the only page: one maker who read the page whole, and one challenger who was given nothing of the maker's reasoning and read it again after each change. Made in Enrichment/light-round-2026-11-2/pieces/Review Layer/, where the scripts, the jobs and their provenance stay, and kept there until Loudon's word; what made it is copied here from that provenance and not guessed. The piece and a sentence on its page disagree. The page says Murmuration \"carried twelve moments including one per slider\"; counted in the prototype's source, it had twelve moments and three of its eight sliders carry a pin to one. The page's text was not changed: that is Loudon's call, and the offer is in the round's offers for the pages. Placed on 2026-12-01 by the Concierge. The working session asked Loudon \"Place the five waiting pieces on their pages as proposals: place all five, or not yet?\"; his answer, relayed: \"Place all five\". That is a yes to placing. What was handed to the Concierge does not say whether he looked at each, and it approves no piece. The section is a proposal until he approves it.",
+  "sections": [
+    {
+      "heading": "Granularity: one moment per natural unit",
+      "made_against": "6236a75864f0",
+      "made": "2026-11-30",
+      "status": "proposal",
+      "proposed": {
+        "date": "2026-12-01",
+        "by": "maker · the review-layer maker, a dispatched child · second light round, made 2026-11-30; placed by the Concierge on 2026-12-01",
+        "round": "light-round-2026-11-2"
+      },
+      "challenge": {
+        "date": "2026-11-30",
+        "by": "challenger · second light round, one challenger for this one piece · read-only dispatch; condensed by the working session in Enrichment/light-round-2026-11-2/pieces/Review Layer/challenge.md",
+        "verdicts": [
+          {
+            "file": "Review Layer — rich — notes against controls.png",
+            "verdict": "keep",
+            "why": "Keep, with one small fix to the caption, the honest line and the face. The gap is real: the page's § Granularity is abstract and a reader never sees Murmuration. Counted by the maker's rule before opening its counts, every number agreed, in both sources. But \"nine controls each\" in the title comes from two clauses of the counting rule, counting Engage and counting each segmented choice once, and the honest line did not own that; the claim itself holds under every reasonable count. \"Also has nine controls\" should be \"had\", since the plugin has 22 today. Two of the mock's nine controls sit under the review panel in the picture and the face did not say so. And the render loads p5 and fonts from the network with nothing to notice a failed load. The piece does not lean toward its page; it corrects it."
+          }
+        ],
+        "remade": [
+          {
+            "file": "Review Layer — rich — notes against controls.png",
+            "date": "2026-11-30",
+            "what": "The small fix, applied by the maker, with no remake before it and no further verdict: the picture placed is the fixed one, and the first stays in the workshop. The caption says \"had\", and one sentence, marked as the maker's count, says that nine of Murmuration's twelve moments were about its canvas, its sound or its framing. The honest line says the equal nine is the rule's and that the direction holds under each count, which the maker recounted from the sources. The face says \"8 sliders + Engage\" and \"2 hidden by the review panel\". The render is now preceded by a load check; the maker's first font check passed a made-up font name, so it was replaced and proved to fail on two broken copies.",
+            "by": "the review-layer maker, the same maker",
+            "after": "No third reading by the challenger. The working session looked at the fixed picture at size."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "file": "Review Layer — rich — notes against controls.png",
+          "origin": "made",
+          "by": "hand: Murmuration.html at 7e2aa52b and the design-system files it loaded, recovered from git and checked against git on every run → hand: Murmuration prototype (the project's own page) rendered by headless Chrome at 1640x1060 with its review panel open and every note box empty → hand: load check of the render copy (p5, its canvas, the four fonts its text is set in), with two broken copies that must fail → hand: VST Template ui.py, its kept review render frustration-review.png and Frustration's parameter table, at ad2cea1d → hand: counts by counting-rule.md (sha256 checked) into counts.json → Drawn SVG → hand: headless Chrome rasterises the SVG to PNG at 2x · bench job notes-against-controls-v2, 2026-11-30, by the review-layer maker · copied from Enrichment/light-round-2026-11-2/pieces/Review Layer/provenance.json, which records no one as having seen it",
+          "title": "Nine controls each: twelve note boxes, then six",
+          "caption": "Two review surfaces from the palace's own builds, counted the same way. The Murmuration prototype had nine controls of its own and twelve note boxes, so its review surface had more inputs than the artifact did. A Frustration plugin mock from the VST Template also had nine controls, and it got six note boxes: one for the whole, one for the header, one for the two big knobs, and one for each panel. By this count, nine of Murmuration's twelve moments were about its canvas, its sound or its framing, and three carry a pin to a slider.",
+          "near": "has more inputs than the artifact does",
+          "place": "band",
+          "made_in": {
+            "workshop": "Enrichment/light-round-2026-11-2/pieces/Review Layer/",
+            "job": "notes-against-controls-v2",
+            "output": "Review Layer — notes against controls v2.png",
+            "hash": "f4ad2f42fe1e575c",
+            "commit_at_run": "06011a44"
+          }
+        },
+        {
+          "file": "Review Layer — rich — notes against controls — what is real.md",
+          "origin": "made",
+          "by": "the maker's own lines, whole, from Enrichment/light-round-2026-11-2/pieces/Review Layer/lines.md; workshop-only paragraphs and the offers for the page left out; placed by the Concierge",
+          "title": "What is real and what is a choice",
+          "caption": "The maker's account of the piece above: what was measured, what was chosen, and what leaked in from a neighbour.",
+          "near": "has more inputs than the artifact does",
+          "place": "band"
+        }
+      ],
+      "stamped": "2026-12-01"
+    }
+  ]
+}
