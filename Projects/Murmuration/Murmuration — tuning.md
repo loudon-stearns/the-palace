@@ -82,3 +82,13 @@ What Murmuration's steward cycles taught the page, and the changes to the house 
 
 13. Before reaching for a level gain on a blended table, check whether any corner's fundamental is upside down against the others: here one saw's polarity caused 10 of the 11 dB, and turning it over cut the gain the fix needs from 3.6× to almost nothing. *(offered by the steward, cycle 8)*
 - run · 2026-12-01 · cycle 8 · taught item 13
+
+## From cycle 9 — 2026-12-01
+
+14. Chrome won't load Murmuration.html's blob-URL worklet from a file:// page (the page itself fails the same way), so a headless sound test must serve the bundle over http; level/browser/drive_page.mjs expects python3 -m http.server 8765 in the bundle. *(offered by the steward, cycle 9)*
+15. **Proposed for canon** · 2026-12-01 · `Projects/Murmuration/Murmuration — rich — one plane.html` · its corner builder (about line 261) and its terrain sampler (about line 315) · canon change owed *(proposed by the steward, cycle 9)*
+    Why: The instrument, its engine and its built copies hold their level now; the two rich pieces still dip up to 11 dB between corners, and they are faces, so they wait for your eyes.
+    Path: `Projects/Murmuration/Murmuration — rich — one plane.html`
+    > Make the saw fall, TR[i] = 1 - 2 * ph and sw = 1 - 2 * ph, and multiply each blended sample by the Gram gain: copy gramOf and levelAt from engine/murmur_engine.js, build G once from the four corners, and apply levelAt(G, u, v) where the piece blends the four corners. Do the same in 'Murmuration — rich — the knee.html' at its corner builder (about line 299). Then check whether one plane's sentence at about line 115, that the timbre changes smoothly, now holds for level too, and re-run 'Murmuration — rich — check.mjs'.
+
+- run · 2026-12-01 · cycle 9 · taught item 14, proposed item 15 for canon

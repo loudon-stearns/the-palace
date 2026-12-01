@@ -61,7 +61,7 @@ class Field {
     this.cells.length = n;
     for (let i = 0; i < n; i++) {
       const o = this.cells[i], k = i * 4, u = f[k], v = f[k + 1], amp = f[k + 2], pc = f[k + 3];
-      if (u !== o.u || v !== o.v) { o.u = u; o.v = v; o.pan = u; o.tab = new Float32Array(L); for (let j = 0; j < L; j++) { const top = this.TL[j] + u * (this.TR[j] - this.TL[j]), bot = this.BL[j] + u * (this.BR[j] - this.BL[j]); o.tab[j] = top + v * (bot - top); } }
+      if (u !== o.u || v !== o.v) { o.u = u; o.v = v; o.pan = u; o.tab = new Float32Array(L); const lv = E.levelAt(this.G, u, v); for (let j = 0; j < L; j++) { const top = this.TL[j] + u * (this.TR[j] - this.TL[j]), bot = this.BL[j] + u * (this.BR[j] - this.BL[j]); o.tab[j] = (top + v * (bot - top)) * lv; } }
       // the Shepard pair: hi = base·2^(pc−½), lo an octave below; crossing the top of the circle
       // relabels them (new hi = old lo, at the same frequency), so swap phase and level.
       if (o.pc >= 0 && Math.abs(pc - o.pc) > 0.5) { o.ph = [o.ph[1], o.ph[0]]; o.g = [o.g[1], o.g[0]]; }
@@ -94,9 +94,9 @@ class Field {
 
 function corners() {   // = buildCorners() in the page / murmur_engine.js
   const TL = new Float32Array(L), TR = new Float32Array(L), BL = new Float32Array(L), BR = new Float32Array(L);
-  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 2 * ph - 1; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
+  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 1 - 2 * ph; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
   let mx = 0; for (let i = 0; i < L; i++) mx = Math.max(mx, Math.abs(BR[i])); if (mx > 0) for (let i = 0; i < L; i++) BR[i] /= mx;
-  return { TL, TR, BL, BR };
+  return { TL, TR, BL, BR, G: E.gramOf([TL, TR, BL, BR]) };
 }
 
 module.exports = { FGX, FGY, FNC, mapField, Field };

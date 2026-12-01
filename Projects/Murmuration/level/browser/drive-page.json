@@ -1,0 +1,19 @@
+{
+ "grains": {
+  "state": "running",
+  "map": "order",
+  "rms_dbfs": -17.37541735838757,
+  "nonfinite": 0
+ },
+ "density": {
+  "state": "running",
+  "map": "density",
+  "rms_dbfs": -8.72169502312458,
+  "nonfinite": 0
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)",
+  "Failed to load resource: the server responded with a status of 404 (File not found)",
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}

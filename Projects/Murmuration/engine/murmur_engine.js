@@ -179,9 +179,19 @@ function mapBoids(boids, P, mem) {
 
 function buildCorners() {
   const TL = new Float32Array(L), TR = new Float32Array(L), BL = new Float32Array(L), BR = new Float32Array(L);
-  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 2 * ph - 1; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
+  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 1 - 2 * ph; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
   let mx = 0; for (let i = 0; i < L; i++) mx = Math.max(mx, Math.abs(BR[i])); if (mx > 0) for (let i = 0; i < L; i++) BR[i] /= mx;
-  return { TL, TR, BL, BR };
+  return { TL, TR, BL, BR, G: gramOf([TL, TR, BL, BR]) };
+}
+
+// the corners' Gram matrix (each corner's samples times each other corner's, averaged) and the
+// Gram gain that holds a blend's power on the straight line between the corners' powers:
+// g = sqrt(sum w_i P_i / w^T G w). Power, not loudness as the ear weighs it. = level() in plugin/src/Algorithm.h
+function gramOf(C) { const G = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], n = C[0].length; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { let acc = 0; for (let i = 0; i < n; i++) acc += C[a][i] * C[b][i]; G[a][b] = acc / n; } return G; }
+function levelAt(G, u, v) {
+  const w = [(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v];
+  let num = 0, den = 0; for (let a = 0; a < 4; a++) { num += w[a] * G[a][a]; for (let b = 0; b < 4; b++) den += w[a] * w[b] * G[a][b]; }
+  return Math.sqrt(num / den);
 }
 
 // = GranularProcessor in the page's worklet (Math.random → seeded stream)
@@ -190,7 +200,7 @@ class Grains {
   setFlock(f, n) {
     while (this.voices.length < n) this.voices.push({ u: 0.5, v: 0.5, freq: 110, gain: 0, grainHz: 40, pan: 0.5, phase: this.rng(), gp: this.rng() });
     this.voices.length = n;
-    for (let i = 0; i < n; i++) { const o = this.voices[i], k = i * 6; o.u = f[k]; o.v = f[k + 1]; o.freq = f[k + 2]; o.gain = f[k + 3]; o.grainHz = f[k + 4]; o.pan = f[k + 5]; }
+    for (let i = 0; i < n; i++) { const o = this.voices[i], k = i * 6; o.u = f[k]; o.v = f[k + 1]; o.lv = levelAt(this.G, o.u, o.v); o.freq = f[k + 2]; o.gain = f[k + 3]; o.grainHz = f[k + 4]; o.pan = f[k + 5]; }
   }
   process(outL, outR, n) {
     const invSr = 1 / this.sr, { TL, TR, BL, BR } = this, norm = this.master / Math.sqrt(Math.max(1, this.voices.length));
@@ -203,7 +213,7 @@ class Grains {
         const stl = TL[i0] + fr * (TL[i1] - TL[i0]), str = TR[i0] + fr * (TR[i1] - TR[i0]);
         const sbl = BL[i0] + fr * (BL[i1] - BL[i0]), sbr = BR[i0] + fr * (BR[i1] - BR[i0]);
         const top = stl + o.u * (str - stl), bot = sbl + o.u * (sbr - sbl);
-        const smp = (top + o.v * (bot - top)) * env * o.gain;
+        const smp = (top + o.v * (bot - top)) * o.lv * env * o.gain;
         accL += smp * Math.cos(o.pan * Math.PI * 0.5); accR += smp * Math.sin(o.pan * Math.PI * 0.5);
         o.phase += o.freq * invSr; if (o.phase >= 1) o.phase -= 1;
         o.gp += o.grainHz * invSr;
@@ -223,4 +233,4 @@ function writeWav16(path, L_, R_, sr) {
   fs.writeFileSync(path, pcm);
 }
 
-module.exports = { SEE_R, SEED, WIDTH, HEIGHT, MAX_SPEED, FPS, mulberry32, Flock, AuthoredCloud, cloudStats, mapBoids, Grains, writeWav16 };
+module.exports = { gramOf, levelAt, SEE_R, SEED, WIDTH, HEIGHT, MAX_SPEED, FPS, mulberry32, Flock, AuthoredCloud, cloudStats, mapBoids, Grains, writeWav16 };

@@ -30,39 +30,6 @@
   row of glass columns, one per rung, rising with that rung's audio load toward the red
   ceiling at 100%. No library, no storage, no fetch: it runs sandboxed in the board.
 -->
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="Murmuration%20%E2%80%94%20icon.png">
-<style data-furniture="_ops/loudon-live/design-system/controls.css 2026-11-03">
-/* The browser's furniture, re-dressed: inlined from _ops/loudon-live/design-system/controls.css on 2026-11-03 (_ops/furniture-fanout/furnish.py).
-   In a layer, so every rule this page writes wins. Left out, because the page dresses it: button, textarea. */
-@layer furniture {
-:where(*) { --fx-bg: var(--bg, #0a0a0f); --fx-bg-elev-1: #12121a; --fx-bg-elev-2: #1a1a28; --fx-bg-elev-3: #22222e; --fx-fg-1: var(--fg, #e8e8f0); --fx-fg-2: #c8c8d8; --fx-fg-3: var(--dim, #8a8aa0); --fx-fg-4: #4a4a5a; --fx-fg-on-accent: #0a0a0f; --fx-border: var(--line, #4a4a5e); --fx-border-soft: rgba(255,255,255,0.06); --fx-border-hover: rgba(232,184,74,0.55); --fx-accent: var(--acc, #e8b84a); --fx-accent-soft: rgba(232,184,74,0.10); --fx-accent-line: rgba(232,184,74,0.50); --fx-danger: #ff2a2a; --fx-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; --fx-r-xs: 1px; --fx-r-sm: 2px; --fx-r-md: 4px; --fx-r-pill: 999px; --fx-s-1: 4px; --fx-s-2: 8px; --fx-s-3: 12px; --fx-s-4: 16px; --fx-s-5: 20px; --fx-s-6: 24px; --fx-t-fast: 120ms; --fx-ease: cubic-bezier(.4, 0, .2, 1); --fx-lh-normal: 1.5; --fx-t-eyebrow: 11px; --fx-tr-eyebrow: 0.18em; --fx-t-caption: 13px; --fx-shadow-2: inset 0 1px 0 rgba(255,255,255,0.07), 0 6px 16px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.50); --fx-shadow-3: inset 0 1px 0 rgba(255,255,255,0.10), 0 18px 40px -8px rgba(0,0,0,0.70), 0 4px 10px rgba(0,0,0,0.45); }
-:root { color-scheme: dark; }
-::-webkit-scrollbar {width: 11px; height: 11px;}
-::-webkit-scrollbar-track {background: linear-gradient(to right, transparent calc(50% - .5px), var(--fx-border-soft) calc(50% - .5px), var(--fx-border-soft) calc(50% + .5px), transparent calc(50% + .5px));}
-::-webkit-scrollbar-track:horizontal {background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--fx-border-soft) calc(50% - .5px), var(--fx-border-soft) calc(50% + .5px), transparent calc(50% + .5px));}
-::-webkit-scrollbar-thumb {background: var(--fx-fg-4); border: 0 solid transparent; border-width: 0 2.5px; background-clip: padding-box; border-radius: 0;}
-::-webkit-scrollbar-thumb:horizontal {border-width: 2.5px 0;}
-::-webkit-scrollbar-thumb:hover {background-color: var(--fx-fg-3);}
-::-webkit-scrollbar-thumb:active {background-color: var(--fx-accent);}
-::-webkit-scrollbar-corner {background: transparent;}
-::-webkit-scrollbar-button {display: none; width: 0; height: 0;}
-@supports not selector(::-webkit-scrollbar) {* {scrollbar-width: thin; scrollbar-color: var(--fx-fg-4) transparent;}
-*:hover {scrollbar-color: var(--fx-fg-3) transparent;}}
-::selection {background: var(--fx-accent); color: var(--fx-fg-on-accent); text-shadow: none;}
-:focus {outline: none;}
-:focus-visible {outline: 1px solid var(--fx-accent); outline-offset: 2px; border-radius: var(--fx-r-xs);}
-textarea {resize: vertical; min-height: 3.5em;}
-textarea::-webkit-resizer {background: linear-gradient(135deg, transparent 0 58%, var(--fx-fg-4) 58% 64%, transparent 64% 76%, var(--fx-fg-4) 76% 82%, transparent 82%); background-clip: content-box;}
-input[type="number"] {-moz-appearance: textfield;}
-input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button {-webkit-appearance: none; margin: 0;}
-.num, td, th, time, output {font-variant-numeric: tabular-nums;}
-[style*="overflow"], .scroll, .scroller {overscroll-behavior: contain; scrollbar-gutter: stable;}
-* {-webkit-tap-highlight-color: transparent;}
-label {user-select: none; -webkit-user-select: none;}
-@media (prefers-reduced-motion: reduce) {*, *::before, *::after {animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;}}
-}
-</style>
 <style>
   :root { --bg:#0b0d12; --fg:#e8e6df; --dim:#8b8a85; --line:#2a2d36; --acc:#e9b45a; --hot:#e0645a; --ok:#7fc8a0; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:13px/1.4 ui-monospace,Menlo,monospace; overflow:hidden; }
@@ -270,9 +237,19 @@ function mapBoids(boids, P, mem) {
 
 function buildCorners() {
   const TL = new Float32Array(L), TR = new Float32Array(L), BL = new Float32Array(L), BR = new Float32Array(L);
-  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 2 * ph - 1; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
+  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 1 - 2 * ph; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
   let mx = 0; for (let i = 0; i < L; i++) mx = Math.max(mx, Math.abs(BR[i])); if (mx > 0) for (let i = 0; i < L; i++) BR[i] /= mx;
-  return { TL, TR, BL, BR };
+  return { TL, TR, BL, BR, G: gramOf([TL, TR, BL, BR]) };
+}
+
+// the corners' Gram matrix (each corner's samples times each other corner's, averaged) and the
+// Gram gain that holds a blend's power on the straight line between the corners' powers:
+// g = sqrt(sum w_i P_i / w^T G w). Power, not loudness as the ear weighs it. = level() in plugin/src/Algorithm.h
+function gramOf(C) { const G = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], n = C[0].length; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { let acc = 0; for (let i = 0; i < n; i++) acc += C[a][i] * C[b][i]; G[a][b] = acc / n; } return G; }
+function levelAt(G, u, v) {
+  const w = [(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v];
+  let num = 0, den = 0; for (let a = 0; a < 4; a++) { num += w[a] * G[a][a]; for (let b = 0; b < 4; b++) den += w[a] * w[b] * G[a][b]; }
+  return Math.sqrt(num / den);
 }
 
 // = GranularProcessor in the page's worklet (Math.random → seeded stream)
@@ -281,7 +258,7 @@ class Grains {
   setFlock(f, n) {
     while (this.voices.length < n) this.voices.push({ u: 0.5, v: 0.5, freq: 110, gain: 0, grainHz: 40, pan: 0.5, phase: this.rng(), gp: this.rng() });
     this.voices.length = n;
-    for (let i = 0; i < n; i++) { const o = this.voices[i], k = i * 6; o.u = f[k]; o.v = f[k + 1]; o.freq = f[k + 2]; o.gain = f[k + 3]; o.grainHz = f[k + 4]; o.pan = f[k + 5]; }
+    for (let i = 0; i < n; i++) { const o = this.voices[i], k = i * 6; o.u = f[k]; o.v = f[k + 1]; o.lv = levelAt(this.G, o.u, o.v); o.freq = f[k + 2]; o.gain = f[k + 3]; o.grainHz = f[k + 4]; o.pan = f[k + 5]; }
   }
   process(outL, outR, n) {
     const invSr = 1 / this.sr, { TL, TR, BL, BR } = this, norm = this.master / Math.sqrt(Math.max(1, this.voices.length));
@@ -294,7 +271,7 @@ class Grains {
         const stl = TL[i0] + fr * (TL[i1] - TL[i0]), str = TR[i0] + fr * (TR[i1] - TR[i0]);
         const sbl = BL[i0] + fr * (BL[i1] - BL[i0]), sbr = BR[i0] + fr * (BR[i1] - BR[i0]);
         const top = stl + o.u * (str - stl), bot = sbl + o.u * (sbr - sbl);
-        const smp = (top + o.v * (bot - top)) * env * o.gain;
+        const smp = (top + o.v * (bot - top)) * o.lv * env * o.gain;
         accL += smp * Math.cos(o.pan * Math.PI * 0.5); accR += smp * Math.sin(o.pan * Math.PI * 0.5);
         o.phase += o.freq * invSr; if (o.phase >= 1) o.phase -= 1;
         o.gp += o.grainHz * invSr;
@@ -314,7 +291,7 @@ function writeWav16(path, L_, R_, sr) {
   fs.writeFileSync(path, pcm);
 }
 
-module.exports = { SEE_R, SEED, WIDTH, HEIGHT, MAX_SPEED, FPS, mulberry32, Flock, AuthoredCloud, cloudStats, mapBoids, Grains, writeWav16 };
+module.exports = { gramOf, levelAt, SEE_R, SEED, WIDTH, HEIGHT, MAX_SPEED, FPS, mulberry32, Flock, AuthoredCloud, cloudStats, mapBoids, Grains, writeWav16 };
 
 return module.exports; })();
 </script>
@@ -515,9 +492,19 @@ function mapBoids(boids, P, mem) {
 
 function buildCorners() {
   const TL = new Float32Array(L), TR = new Float32Array(L), BL = new Float32Array(L), BR = new Float32Array(L);
-  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 2 * ph - 1; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
+  for (let i = 0; i < L; i++) { const ph = i / L, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 1 - 2 * ph; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
   let mx = 0; for (let i = 0; i < L; i++) mx = Math.max(mx, Math.abs(BR[i])); if (mx > 0) for (let i = 0; i < L; i++) BR[i] /= mx;
-  return { TL, TR, BL, BR };
+  return { TL, TR, BL, BR, G: gramOf([TL, TR, BL, BR]) };
+}
+
+// the corners' Gram matrix (each corner's samples times each other corner's, averaged) and the
+// Gram gain that holds a blend's power on the straight line between the corners' powers:
+// g = sqrt(sum w_i P_i / w^T G w). Power, not loudness as the ear weighs it. = level() in plugin/src/Algorithm.h
+function gramOf(C) { const G = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], n = C[0].length; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { let acc = 0; for (let i = 0; i < n; i++) acc += C[a][i] * C[b][i]; G[a][b] = acc / n; } return G; }
+function levelAt(G, u, v) {
+  const w = [(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v];
+  let num = 0, den = 0; for (let a = 0; a < 4; a++) { num += w[a] * G[a][a]; for (let b = 0; b < 4; b++) den += w[a] * w[b] * G[a][b]; }
+  return Math.sqrt(num / den);
 }
 
 // = GranularProcessor in the page's worklet (Math.random → seeded stream)
@@ -526,7 +513,7 @@ class Grains {
   setFlock(f, n) {
     while (this.voices.length < n) this.voices.push({ u: 0.5, v: 0.5, freq: 110, gain: 0, grainHz: 40, pan: 0.5, phase: this.rng(), gp: this.rng() });
     this.voices.length = n;
-    for (let i = 0; i < n; i++) { const o = this.voices[i], k = i * 6; o.u = f[k]; o.v = f[k + 1]; o.freq = f[k + 2]; o.gain = f[k + 3]; o.grainHz = f[k + 4]; o.pan = f[k + 5]; }
+    for (let i = 0; i < n; i++) { const o = this.voices[i], k = i * 6; o.u = f[k]; o.v = f[k + 1]; o.lv = levelAt(this.G, o.u, o.v); o.freq = f[k + 2]; o.gain = f[k + 3]; o.grainHz = f[k + 4]; o.pan = f[k + 5]; }
   }
   process(outL, outR, n) {
     const invSr = 1 / this.sr, { TL, TR, BL, BR } = this, norm = this.master / Math.sqrt(Math.max(1, this.voices.length));
@@ -539,7 +526,7 @@ class Grains {
         const stl = TL[i0] + fr * (TL[i1] - TL[i0]), str = TR[i0] + fr * (TR[i1] - TR[i0]);
         const sbl = BL[i0] + fr * (BL[i1] - BL[i0]), sbr = BR[i0] + fr * (BR[i1] - BR[i0]);
         const top = stl + o.u * (str - stl), bot = sbl + o.u * (sbr - sbl);
-        const smp = (top + o.v * (bot - top)) * env * o.gain;
+        const smp = (top + o.v * (bot - top)) * o.lv * env * o.gain;
         accL += smp * Math.cos(o.pan * Math.PI * 0.5); accR += smp * Math.sin(o.pan * Math.PI * 0.5);
         o.phase += o.freq * invSr; if (o.phase >= 1) o.phase -= 1;
         o.gp += o.grainHz * invSr;
@@ -559,7 +546,7 @@ function writeWav16(path, L_, R_, sr) {
   fs.writeFileSync(path, pcm);
 }
 
-module.exports = { SEE_R, SEED, WIDTH, HEIGHT, MAX_SPEED, FPS, mulberry32, Flock, AuthoredCloud, cloudStats, mapBoids, Grains, writeWav16 };
+module.exports = { gramOf, levelAt, SEE_R, SEED, WIDTH, HEIGHT, MAX_SPEED, FPS, mulberry32, Flock, AuthoredCloud, cloudStats, mapBoids, Grains, writeWav16 };
 
 return module.exports; })();
 

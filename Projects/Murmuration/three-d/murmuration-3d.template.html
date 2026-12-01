@@ -70,7 +70,7 @@ const GX = 46, GY = 26, WW = 9.2, WH = 5.2;               // grid cells; world s
 const CORN = (() => { const c = buildCornersSmall(256); return c; })();
 function buildCornersSmall(n) {
   const TL = new Float32Array(n), TR = new Float32Array(n), BL = new Float32Array(n), BR = new Float32Array(n);
-  for (let i = 0; i < n; i++) { const ph = i / n, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 2 * ph - 1; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
+  for (let i = 0; i < n; i++) { const ph = i / n, t = ph * 2 * Math.PI; TL[i] = Math.sin(t); TR[i] = 1 - 2 * ph; BL[i] = ph < 0.5 ? 1 : -1; BR[i] = 0.6 * Math.sin(t) + 0.4 * Math.sin(2.76 * t) + 0.28 * Math.sin(5.4 * t) + 0.18 * Math.sin(8.93 * t); }
   let mx = 0; for (let i = 0; i < n; i++) mx = Math.max(mx, Math.abs(BR[i])); for (let i = 0; i < n; i++) BR[i] /= mx;
   return { TL, TR, BL, BR, n };
 }

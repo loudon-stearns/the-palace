@@ -1,0 +1,11 @@
+{
+ "when": "2026-12-01",
+ "engine: the saw falls, so the plain blend's worst point is under 1.1 dB": "-1.00 dB",
+ "engine: with the gain, every blend on the 41×41 grid within 0.01 dB of the line": "3.23e-14 dB",
+ "engine: no blend peaks above 1.12": "1.105",
+ "engine: the gain never exceeds 1.15": "1.122",
+ "engine: Gram matrix matches the plugin's, saw turned over": "4.97e-7",
+ "pad: the sine→saw midpoint cell sits on the line": "-5.14e-9 dB",
+ "page worklet: computes the same gain at the sine→saw midpoint": "1.0648",
+ "page worklet: runs and makes finite sound": true
+}
