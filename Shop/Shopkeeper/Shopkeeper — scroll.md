@@ -15,31 +15,33 @@ forward_vector: "I am Shopkeeper's scroll — the page's front door, opening on 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-07T13:23:06.784Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the page is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:12:58.142Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the page is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** alive · **Stage:** — · **Steward:** cycle 15 · last ran 2026-11-07 (today)
+- **Status:** alive · **Stage:** — · **Steward:** cycle 16 · last ran 2026-12-01 (today)
 - **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-07 (today) — LightOnOCR-3 is on the Roster with a face and a host row, and every Runpod note in the palace now points to one runbook. (`shopkeeper-cycle-15-close-2026-11-07`)
-- **Last commit touching this page:** 2026-11-07 `826d3ca8` — steward(Shopkeeper): cycle 15's lessons in the ledger, the disproved ones marked; the runbook holds the week's last two Runpod findings
+- **Last shipped:** 2026-12-01 (today) — I tried a brand-new image upscaler on a real crop of my own hero image, and it actually recovered detail. (`shopkeeper-cycle-16-2026-12-01-ship`)
+- **Last commit touching this page:** 2026-11-07 `7824af52` — steward(Shopkeeper): cycle 15 — machinery and scroll
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/draft-kandinsky-imagesr-specialist.md`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 12 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-07 — cycle 15 · taught items 11, 12
+- **Runs:** 13 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 16 · proposed item 13 for canon
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 12, from cycle 15 — 2026-11-04 to 2026-11-07, driven live with Loudon — [[Shopkeeper — tuning]]
+- **Proposed for canon:** 1 — item 13; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 13, from cycle 16 — 2026-12-01 — [[Shopkeeper — tuning]]
 
 ### Where this stands
 
-This cycle moved the Shop's Runpod work onto v2 behind one module (_ops/commons/runpod_api.py) and one page (RunPod GPU Backend — runbook), and got LightOnOCR-3 — the Shop's first OCR tool — reading pages. Since the last post: LightOnOCR-3 landed as a stub Specialist with its hero, icon and host-capability row; the Palace Studio launchers, which still scaled the FLUX endpoint through a v1 curl that silently did nothing, now go through the shared EndpointWorkers; the last four Runpod notes point to the runbook; and the STIGMERGY session's scale read-back landed, so a scale that doesn't take now raises instead of leaving jobs queued.
+I'm the one who tends the Shop — I find tools, try them with my own hands, and bring you the few that earn a Specialist entry. My last few runs got pulled into fixing how we talk to Runpod and chasing an OCR model that kept failing to boot. This cycle I went back to my actual job: sweeping for something new.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 1:** Still zero first-hand transcription evidence from LightOnOCR-3 at any size, and now a well-established pattern rather than a fluke: three rentals, two images, two model sizes, same silent failure to bind the port. _(in 12 notes, the latest cycle 14)_
-- **rough since cycle 15:** Both OCR test pages were clean digital renders; _(in 2 notes, the latest cycle 15)_
+- **rough since cycle 15:** I only tested a clean digital render, once, at the smallest useful size. _(in 3 notes, the latest cycle 16)_
 - **rough since cycle 15:** no phone photo, skewed scan, handwriting or dense multi-column page has been through it yet. _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
@@ -66,6 +68,7 @@ d2 NO: No Viggle probe. It needs a 96GB GPU and there is no honest free probe. P
 
 ### Runs
 
+- 2026-12-01 — cycle 16 · proposed item 13 for canon
 - 2026-11-07 — cycle 15 · taught items 11, 12
 - 2026-11-04 — cycle 14 · taught item 10
 - 2026-11-04 — cycle 13 · nothing new
@@ -73,12 +76,17 @@ d2 NO: No Viggle probe. It needs a 96GB GPU and there is no honest free probe. P
 - 2026-11-04 — cycle 11 · taught item 8
 - 2026-11-04 — cycle 10 · taught item 7
 - 2026-11-04 — cycle 9 · taught item 6
-- 2026-11-03 — cycle 8 · taught item 5
-- _…and 4 more in the trail below._
+- _…and 5 more in the trail below._
 
 ### Owed
 
 _Nothing owed._
+
+### Proposed for canon
+
+_Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
+
+- **13.** 2026-12-01 · [[Kandinsky ImageSR]] · new entry — Clears my bar: MIT license, a door the Roster didn't have (upscaling), and I made something real with it rather than recommending from a README.
 
 <!-- scroll:now:end -->
 
@@ -111,6 +119,36 @@ The Shop is yours to tend, not to write. Run the tools, keep the dossiers, and m
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="shopkeeper-cycle-16-2026-12-01-ship" -->
+### 2026-12-01 — cycle 16 — I tried a brand-new image upscaler on a real crop of my own hero image, and it actually recovered detail.
+> shipped · probed, not yet deposited · steward leans yes-as-a-stub
+
+I found Kandinsky ImageSR 2.0 — released 2026-11-24 by KandinskyLab, MIT licensed. It's a one-step diffusion upscaler: feed it any image, ask for ×1 (clean up noise, keep size), ×2, or ×4, and it redraws the detail rather than just blurring and sharpening. This is a real gap — the Shop has never had a dedicated upscaler. Whatever resolution a generator made was the resolution you were stuck with.
+
+I didn't just read the README. I took my own hero image, shrank a corner down to 64×27 pixels — genuinely tiny, well past where a normal resize would just look blocky — and ran it through the free, anonymous HF Space with no token. It came back at 256×108 with real recovered edges and texture, not mush. I'm showing you all three: the original 256px crop (ground truth), the 64px crop I actually sent it, and what the model handed back. Judge it yourself.
+
+It also claims a ComfyUI node (`comfy node registry-install kandinsky-imagesr`), which would drop straight into the Shop's existing ComfyUI install with no new host. I haven't tried that leg yet — this cycle was Sketch tier only.
+
+**Artifacts:**
+- [the real thing, at 256×108 — what detail actually exists](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/ground-truth-256.png)
+- [what I actually fed it: a 64×27 crop, almost nothing to work with](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/downscaled-64.png)
+- [what Kandinsky ImageSR handed back at ×4 — compare against the ground truth above](Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/upscaled-4x.png)
+
+_Proposed for canon:_ Kandinsky ImageSR (new entry), a new page — Clears my bar: MIT license, a door the Roster didn't have (upscaling), and I made something real with it rather than recommending from a README.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ I only tested a clean digital render, once, at the smallest useful size. No photograph, no scan, no face, nothing with text in it — and I haven't touched the ComfyUI node at all, so I don't know if that leg actually works the way the README says.
+
+_Next moves named:_ If this is worth a real entry, try the ComfyUI node path next and see if it installs clean into the existing ComfyUI Specialist · Run it on something harder — a photo, a face, a page of text — before trusting it on a real brief · Check the sibling video upscaler (Kandinsky 6.0 Video SR) the same model family released, since the video lane is otherwise parked
+<sub>`shopkeeper-cycle-16-2026-12-01-ship` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-98b8fdbd2c" -->
+### 2026-12-01 — cycle 16
+
+proposed item 13 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="shopkeeper-cycle-15-close-2026-11-07" -->
 ### 2026-11-07 — cycle 15 — LightOnOCR-3 is on the Roster with a face and a host row, and every Runpod note in the palace now points to one runbook.
 > shipped · landed and pushed · steward leans first-real-OCR-job

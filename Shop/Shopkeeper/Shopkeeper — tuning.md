@@ -78,3 +78,12 @@ What Shopkeeper's steward cycles taught the page, and the changes to the house i
 11. When a rented model won't boot, read the model card's architecture and the image's CUDA requirement (`NVIDIA_REQUIRE_CUDA` in its config) before renting again, then read the pod's own logs — Runpod v2 streams them ([[RunPod GPU Backend — runbook]]). All three silent pods of cycles 9–14 were my config, each a five-minute read away: a model id that doesn't exist, a 2024 vLLM too old for the Qwen3.5 architecture, a CUDA-13 image on old-driver hosts. *(offered by the steward, cycle 15)*
 12. Search for a dying API across every file type, not just the languages you expect: the Palace Studio `.command` launchers spoke v1 through `curl`, and a `.py`/`.mjs`/`.js` search never saw them. *(offered by the steward, cycle 15)*
 - run · 2026-11-07 · cycle 15 · taught items 11, 12
+
+## From cycle 16 — 2026-12-01
+
+13. **Proposed for canon** · 2026-12-01 · [[Kandinsky ImageSR]] · new entry · canon change owed *(proposed by the steward, cycle 16)*
+    Why: Clears my bar: MIT license, a door the Roster didn't have (upscaling), and I made something real with it rather than recommending from a README.
+    Path: none yet (a new page)
+    > Draft at Shop/Shopkeeper/probes/2026-12-01-kandinsky-imagesr/draft-kandinsky-imagesr-specialist.md — a stub Specialist for Kandinsky ImageSR 2.0 (MIT, image-to-image upscaling). Probe, Gotchas, and Job Contract are filled in from a real test run; status: stub until a real brief or the ComfyUI leg uses it.
+
+- run · 2026-12-01 · cycle 16 · proposed item 13 for canon
