@@ -1,0 +1,1151 @@
+{
+ "card": "moog-bass",
+ "schedule": [
+  [
+   0.05,
+   0.48636363636363633,
+   36,
+   100
+  ],
+  [
+   0.5954545454545455,
+   1.0318181818181817,
+   36,
+   100
+  ],
+  [
+   1.6863636363636363,
+   1.9045454545454545,
+   31,
+   100
+  ],
+  [
+   1.959090909090909,
+   2.1772727272727272,
+   34,
+   100
+  ]
+ ],
+ "reference": {
+  "per_note": [
+   [
+    -19.98,
+    -3.24,
+    100
+   ],
+   [
+    -19.93,
+    -3.19,
+    100
+   ],
+   [
+    -26.05,
+    -3.29,
+    100
+   ],
+   [
+    -21.15,
+    -3.28,
+    100
+   ]
+  ],
+  "zipper": [
+   5.61,
+   5.61,
+   5.76,
+   5.67
+  ],
+  "features": {
+   "peak_dbfs": -3.19,
+   "rms_dbfs": -12.64,
+   "centroid_hz": 70.4
+  }
+ },
+ "synths": {
+  "vital": {
+   "as_mapped": {
+    "brightness_db": 20.88,
+    "flash_db": 18.54,
+    "loudness_db": 16.25,
+    "zipper_db": 2.02
+   },
+   "chose": {
+    "cut": 460.0,
+    "lvl2": 0.7071,
+    "res": 0.15,
+    "drive": 3.0,
+    "adecay": 1.0,
+    "arelease": 0.18,
+    "fdecay": 0.0986,
+    "depth_oct": 2.0,
+    "fsus": 0.3
+   },
+   "fitted": {
+    "brightness_db": 4.26,
+    "flash_db": 1.32,
+    "loudness_db": 1.32,
+    "zipper_db": 0.56
+   },
+   "without_drive": {
+    "brightness_db": 3.9,
+    "flash_db": 1.06,
+    "loudness_db": 1.23,
+    "zipper_db": 0.17
+   },
+   "per_note": [
+    [
+     -19.7,
+     -8.13,
+     100
+    ],
+    [
+     -19.67,
+     -8.09,
+     100
+    ],
+    [
+     -23.58,
+     -8.11,
+     100
+    ],
+    [
+     -20.33,
+     -8.55,
+     100
+    ]
+   ],
+   "zipper": [
+    6.2,
+    6.2,
+    6.28,
+    6.2
+   ],
+   "features": {
+    "peak_dbfs": -8.09,
+    "rms_dbfs": -14.95,
+    "centroid_hz": 56.1
+   },
+   "trail": {
+    "zipper": [
+     {
+      "lvl2": 0.35,
+      "brightness_db": 20.28,
+      "flash_db": 17.48,
+      "loudness_db": 16.03,
+      "zipper_db": -13.6
+     },
+     {
+      "lvl2": 0.5,
+      "brightness_db": 19.74,
+      "flash_db": 17.44,
+      "loudness_db": 16.52,
+      "zipper_db": -6.97
+     },
+     {
+      "lvl2": 0.7071,
+      "brightness_db": 20.88,
+      "flash_db": 18.54,
+      "loudness_db": 16.25,
+      "zipper_db": 2.02
+     },
+     {
+      "lvl2": 0.85,
+      "brightness_db": 23.01,
+      "flash_db": 21.39,
+      "loudness_db": 16.27,
+      "zipper_db": 10.15
+     },
+     {
+      "lvl2": 1.0,
+      "brightness_db": 22.3,
+      "flash_db": 23.54,
+      "loudness_db": 16.7,
+      "zipper_db": 19.75
+     }
+    ],
+    "cutoff": [
+     {
+      "cut": 150.0,
+      "brightness_db": 20.88,
+      "flash_db": 18.54,
+      "loudness_db": 16.25,
+      "zipper_db": 2.02
+     },
+     {
+      "cut": 220.0,
+      "brightness_db": 12.85,
+      "flash_db": 10.71,
+      "loudness_db": 16.27,
+      "zipper_db": 0.72
+     },
+     {
+      "cut": 320.0,
+      "brightness_db": 9.07,
+      "flash_db": 3.99,
+      "loudness_db": 16.07,
+      "zipper_db": 0.59
+     },
+     {
+      "cut": 460.0,
+      "brightness_db": 8.46,
+      "flash_db": 1.51,
+      "loudness_db": 16.02,
+      "zipper_db": 0.56
+     },
+     {
+      "cut": 650.0,
+      "brightness_db": 10.1,
+      "flash_db": 4.24,
+      "loudness_db": 15.89,
+      "zipper_db": 0.63
+     }
+    ],
+    "bite": [
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 2.0,
+      "fsus": 0.3,
+      "brightness_db": 8.56,
+      "flash_db": 1.24,
+      "loudness_db": 16.01,
+      "zipper_db": 0.56
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 2.0,
+      "fsus": 0.46,
+      "brightness_db": 8.46,
+      "flash_db": 1.51,
+      "loudness_db": 16.02,
+      "zipper_db": 0.56
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 2.0,
+      "fsus": 0.6,
+      "brightness_db": 8.91,
+      "flash_db": 1.76,
+      "loudness_db": 16.03,
+      "zipper_db": 0.6
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 3.0,
+      "fsus": 0.3,
+      "brightness_db": 8.33,
+      "flash_db": 5.28,
+      "loudness_db": 16.04,
+      "zipper_db": 0.56
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 3.0,
+      "fsus": 0.46,
+      "brightness_db": 9.31,
+      "flash_db": 5.46,
+      "loudness_db": 16.04,
+      "zipper_db": 0.62
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 3.0,
+      "fsus": 0.6,
+      "brightness_db": 10.34,
+      "flash_db": 5.6,
+      "loudness_db": 16.02,
+      "zipper_db": 0.68
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 4.5,
+      "fsus": 0.3,
+      "brightness_db": 9.22,
+      "flash_db": 6.63,
+      "loudness_db": 16.01,
+      "zipper_db": 0.62
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 4.5,
+      "fsus": 0.46,
+      "brightness_db": 10.9,
+      "flash_db": 6.69,
+      "loudness_db": 15.97,
+      "zipper_db": 0.7
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 4.5,
+      "fsus": 0.6,
+      "brightness_db": 11.89,
+      "flash_db": 6.72,
+      "loudness_db": 15.93,
+      "zipper_db": 0.75
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 6.0,
+      "fsus": 0.3,
+      "brightness_db": 10.36,
+      "flash_db": 7.0,
+      "loudness_db": 15.93,
+      "zipper_db": 0.68
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 6.0,
+      "fsus": 0.46,
+      "brightness_db": 11.98,
+      "flash_db": 6.97,
+      "loudness_db": 15.84,
+      "zipper_db": 0.75
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 6.0,
+      "fsus": 0.6,
+      "brightness_db": 12.73,
+      "flash_db": 6.93,
+      "loudness_db": 15.74,
+      "zipper_db": 0.76
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 2.0,
+      "fsus": 0.3,
+      "brightness_db": 8.38,
+      "flash_db": 1.63,
+      "loudness_db": 16.04,
+      "zipper_db": 0.56
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 2.0,
+      "fsus": 0.46,
+      "brightness_db": 8.42,
+      "flash_db": 1.83,
+      "loudness_db": 16.04,
+      "zipper_db": 0.56
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 2.0,
+      "fsus": 0.6,
+      "brightness_db": 8.93,
+      "flash_db": 1.99,
+      "loudness_db": 16.04,
+      "zipper_db": 0.6
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 3.0,
+      "fsus": 0.3,
+      "brightness_db": 8.37,
+      "flash_db": 5.53,
+      "loudness_db": 16.06,
+      "zipper_db": 0.57
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 3.0,
+      "fsus": 0.46,
+      "brightness_db": 9.4,
+      "flash_db": 5.64,
+      "loudness_db": 16.04,
+      "zipper_db": 0.63
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 3.0,
+      "fsus": 0.6,
+      "brightness_db": 10.4,
+      "flash_db": 5.73,
+      "loudness_db": 16.02,
+      "zipper_db": 0.68
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 4.5,
+      "fsus": 0.3,
+      "brightness_db": 9.42,
+      "flash_db": 6.7,
+      "loudness_db": 15.99,
+      "zipper_db": 0.64
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 4.5,
+      "fsus": 0.46,
+      "brightness_db": 11.0,
+      "flash_db": 6.73,
+      "loudness_db": 15.94,
+      "zipper_db": 0.71
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 4.5,
+      "fsus": 0.6,
+      "brightness_db": 11.94,
+      "flash_db": 6.75,
+      "loudness_db": 15.9,
+      "zipper_db": 0.75
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 6.0,
+      "fsus": 0.3,
+      "brightness_db": 10.55,
+      "flash_db": 6.95,
+      "loudness_db": 15.85,
+      "zipper_db": 0.69
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 6.0,
+      "fsus": 0.46,
+      "brightness_db": 12.05,
+      "flash_db": 6.91,
+      "loudness_db": 15.75,
+      "zipper_db": 0.75
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 6.0,
+      "fsus": 0.6,
+      "brightness_db": 12.75,
+      "flash_db": 6.87,
+      "loudness_db": 15.64,
+      "zipper_db": 0.75
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 2.0,
+      "fsus": 0.3,
+      "brightness_db": 8.32,
+      "flash_db": 1.96,
+      "loudness_db": 16.06,
+      "zipper_db": 0.56
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 2.0,
+      "fsus": 0.46,
+      "brightness_db": 8.55,
+      "flash_db": 2.08,
+      "loudness_db": 16.05,
+      "zipper_db": 0.59
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 2.0,
+      "fsus": 0.6,
+      "brightness_db": 9.08,
+      "flash_db": 2.18,
+      "loudness_db": 16.04,
+      "zipper_db": 0.62
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 3.0,
+      "fsus": 0.3,
+      "brightness_db": 8.75,
+      "flash_db": 5.71,
+      "loudness_db": 16.06,
+      "zipper_db": 0.62
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 3.0,
+      "fsus": 0.46,
+      "brightness_db": 9.74,
+      "flash_db": 5.77,
+      "loudness_db": 16.03,
+      "zipper_db": 0.67
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 3.0,
+      "fsus": 0.6,
+      "brightness_db": 10.6,
+      "flash_db": 5.83,
+      "loudness_db": 16.02,
+      "zipper_db": 0.7
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 4.5,
+      "fsus": 0.3,
+      "brightness_db": 10.02,
+      "flash_db": 6.74,
+      "loudness_db": 15.95,
+      "zipper_db": 0.7
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 4.5,
+      "fsus": 0.46,
+      "brightness_db": 11.3,
+      "flash_db": 6.75,
+      "loudness_db": 15.91,
+      "zipper_db": 0.74
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 4.5,
+      "fsus": 0.6,
+      "brightness_db": 12.08,
+      "flash_db": 6.76,
+      "loudness_db": 15.87,
+      "zipper_db": 0.76
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 6.0,
+      "fsus": 0.3,
+      "brightness_db": 11.08,
+      "flash_db": 6.88,
+      "loudness_db": 15.72,
+      "zipper_db": 0.75
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 6.0,
+      "fsus": 0.46,
+      "brightness_db": 12.25,
+      "flash_db": 6.85,
+      "loudness_db": 15.62,
+      "zipper_db": 0.76
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 6.0,
+      "fsus": 0.6,
+      "brightness_db": 12.84,
+      "flash_db": 6.82,
+      "loudness_db": 15.51,
+      "zipper_db": 0.73
+     }
+    ],
+    "amp": [
+     {
+      "adecay": 0.575,
+      "arelease": 0.0986,
+      "brightness_db": 8.56,
+      "flash_db": 1.24,
+      "loudness_db": 16.01,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 0.575,
+      "arelease": 0.15,
+      "brightness_db": 4.22,
+      "flash_db": 1.27,
+      "loudness_db": 4.14,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 0.4,
+      "arelease": 0.0986,
+      "brightness_db": 8.55,
+      "flash_db": 1.23,
+      "loudness_db": 16.14,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 0.8,
+      "arelease": 0.0986,
+      "brightness_db": 8.57,
+      "flash_db": 1.25,
+      "loudness_db": 15.89,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 0.8,
+      "arelease": 0.15,
+      "brightness_db": 4.22,
+      "flash_db": 1.28,
+      "loudness_db": 3.77,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 1.0,
+      "arelease": 0.18,
+      "brightness_db": 4.26,
+      "flash_db": 1.32,
+      "loudness_db": 1.32,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 0.575,
+      "arelease": 0.2,
+      "brightness_db": 4.3,
+      "flash_db": 1.31,
+      "loudness_db": 1.69,
+      "zipper_db": 0.56
+     },
+     {
+      "adecay": 0.575,
+      "arelease": 0.27,
+      "brightness_db": 4.42,
+      "flash_db": 1.37,
+      "loudness_db": 2.8,
+      "zipper_db": 0.56
+     }
+    ]
+   }
+  },
+  "serum": {
+   "as_mapped": {
+    "brightness_db": 9.32,
+    "flash_db": 8.9,
+    "loudness_db": 12.99,
+    "zipper_db": 0.18
+   },
+   "chose": {
+    "cut": 220.0,
+    "lvl2": 0.6,
+    "res": 0.2,
+    "drive": 0.15,
+    "adecay": 0.8,
+    "arelease": 0.15,
+    "fdecay": 0.25,
+    "depth_oct": 2.0,
+    "fsus": 0.3
+   },
+   "as_serum_shows": {
+    "mono_toggle": "On",
+    "a_wt_pos": "1",
+    "a_level": "60% [-8.9 dB]",
+    "a_octave_oct": "0",
+    "b_wt_pos": "5",
+    "b_level": "60% [-8.9 dB]",
+    "b_octave_oct": "-1",
+    "filter_1_type": "MG Low 24",
+    "filter_1_freq_hz": "223",
+    "filter_1_res": "20",
+    "filter_1_drive": "15",
+    "env_1_decay": "800 ms",
+    "env_1_sustain": "-3.1 dB",
+    "env_1_release": "150 ms",
+    "env_2_decay": "250 ms",
+    "env_2_sustain": "30%",
+    "mod_1_amount": "18%"
+   },
+   "fitted": {
+    "brightness_db": 3.05,
+    "flash_db": 1.92,
+    "loudness_db": 1.02,
+    "zipper_db": 0.27
+   },
+   "without_drive": {
+    "brightness_db": 3.05,
+    "flash_db": 1.93,
+    "loudness_db": 1.02,
+    "zipper_db": 0.24
+   },
+   "per_note": [
+    [
+     -20.68,
+     -11.46,
+     100
+    ],
+    [
+     -21.11,
+     -11.54,
+     100
+    ],
+    [
+     -24.41,
+     -11.47,
+     100
+    ],
+    [
+     -24.33,
+     -11.62,
+     100
+    ]
+   ],
+   "zipper": [
+    5.9,
+    5.88,
+    6.01,
+    5.94
+   ],
+   "features": {
+    "peak_dbfs": -11.46,
+    "rms_dbfs": -19.47,
+    "centroid_hz": 61.3
+   },
+   "read_back_rms_diff_db": -240.0,
+   "trail": {
+    "zipper": [
+     {
+      "lvl2": 0.4,
+      "brightness_db": 8.48,
+      "flash_db": 6.45,
+      "loudness_db": 12.47,
+      "zipper_db": -6.96
+     },
+     {
+      "lvl2": 0.5,
+      "brightness_db": 9.23,
+      "flash_db": 7.67,
+      "loudness_db": 12.81,
+      "zipper_db": -3.04
+     },
+     {
+      "lvl2": 0.6,
+      "brightness_db": 9.32,
+      "flash_db": 8.9,
+      "loudness_db": 12.99,
+      "zipper_db": 0.18
+     },
+     {
+      "lvl2": 0.7,
+      "brightness_db": 9.66,
+      "flash_db": 9.96,
+      "loudness_db": 13.16,
+      "zipper_db": 2.96
+     },
+     {
+      "lvl2": 0.8,
+      "brightness_db": 9.96,
+      "flash_db": 10.84,
+      "loudness_db": 13.36,
+      "zipper_db": 5.42
+     }
+    ],
+    "cutoff": [
+     {
+      "cut": 100.0,
+      "brightness_db": 15.79,
+      "flash_db": 17.21,
+      "loudness_db": 13.06,
+      "zipper_db": -0.07
+     },
+     {
+      "cut": 150.0,
+      "brightness_db": 9.32,
+      "flash_db": 8.9,
+      "loudness_db": 12.99,
+      "zipper_db": 0.18
+     },
+     {
+      "cut": 220.0,
+      "brightness_db": 8.05,
+      "flash_db": 2.72,
+      "loudness_db": 12.77,
+      "zipper_db": 0.3
+     },
+     {
+      "cut": 320.0,
+      "brightness_db": 10.56,
+      "flash_db": 2.63,
+      "loudness_db": 12.74,
+      "zipper_db": 0.36
+     },
+     {
+      "cut": 460.0,
+      "brightness_db": 12.81,
+      "flash_db": 4.31,
+      "loudness_db": 12.7,
+      "zipper_db": 0.39
+     }
+    ],
+    "bite": [
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 2.0,
+      "fsus": 0.3,
+      "brightness_db": 7.98,
+      "flash_db": 3.57,
+      "loudness_db": 12.78,
+      "zipper_db": 0.25
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 2.0,
+      "fsus": 0.46,
+      "brightness_db": 8.05,
+      "flash_db": 2.72,
+      "loudness_db": 12.77,
+      "zipper_db": 0.3
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 2.0,
+      "fsus": 0.6,
+      "brightness_db": 8.86,
+      "flash_db": 2.16,
+      "loudness_db": 12.76,
+      "zipper_db": 0.34
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 3.0,
+      "fsus": 0.3,
+      "brightness_db": 7.95,
+      "flash_db": 3.07,
+      "loudness_db": 12.76,
+      "zipper_db": 0.3
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 3.0,
+      "fsus": 0.46,
+      "brightness_db": 9.48,
+      "flash_db": 3.64,
+      "loudness_db": 12.76,
+      "zipper_db": 0.36
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 3.0,
+      "fsus": 0.6,
+      "brightness_db": 10.73,
+      "flash_db": 4.05,
+      "loudness_db": 12.76,
+      "zipper_db": 0.38
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 4.5,
+      "fsus": 0.3,
+      "brightness_db": 9.42,
+      "flash_db": 5.28,
+      "loudness_db": 12.76,
+      "zipper_db": 0.35
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 4.5,
+      "fsus": 0.46,
+      "brightness_db": 11.33,
+      "flash_db": 5.45,
+      "loudness_db": 12.76,
+      "zipper_db": 0.39
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 4.5,
+      "fsus": 0.6,
+      "brightness_db": 12.1,
+      "flash_db": 5.56,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 6.0,
+      "fsus": 0.3,
+      "brightness_db": 10.79,
+      "flash_db": 5.76,
+      "loudness_db": 12.76,
+      "zipper_db": 0.38
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 6.0,
+      "fsus": 0.46,
+      "brightness_db": 12.16,
+      "flash_db": 5.86,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.0986,
+      "depth_oct": 6.0,
+      "fsus": 0.6,
+      "brightness_db": 12.63,
+      "flash_db": 5.91,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 2.0,
+      "fsus": 0.3,
+      "brightness_db": 7.8,
+      "flash_db": 2.51,
+      "loudness_db": 12.77,
+      "zipper_db": 0.25
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 2.0,
+      "fsus": 0.46,
+      "brightness_db": 8.02,
+      "flash_db": 2.09,
+      "loudness_db": 12.76,
+      "zipper_db": 0.31
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 2.0,
+      "fsus": 0.6,
+      "brightness_db": 8.87,
+      "flash_db": 1.88,
+      "loudness_db": 12.76,
+      "zipper_db": 0.34
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 3.0,
+      "fsus": 0.3,
+      "brightness_db": 7.99,
+      "flash_db": 3.79,
+      "loudness_db": 12.76,
+      "zipper_db": 0.3
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 3.0,
+      "fsus": 0.46,
+      "brightness_db": 9.56,
+      "flash_db": 4.1,
+      "loudness_db": 12.76,
+      "zipper_db": 0.36
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 3.0,
+      "fsus": 0.6,
+      "brightness_db": 10.77,
+      "flash_db": 4.34,
+      "loudness_db": 12.76,
+      "zipper_db": 0.38
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 4.5,
+      "fsus": 0.3,
+      "brightness_db": 9.56,
+      "flash_db": 5.49,
+      "loudness_db": 12.76,
+      "zipper_db": 0.36
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 4.5,
+      "fsus": 0.46,
+      "brightness_db": 11.37,
+      "flash_db": 5.57,
+      "loudness_db": 12.76,
+      "zipper_db": 0.39
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 4.5,
+      "fsus": 0.6,
+      "brightness_db": 12.12,
+      "flash_db": 5.66,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 6.0,
+      "fsus": 0.3,
+      "brightness_db": 10.89,
+      "flash_db": 5.88,
+      "loudness_db": 12.76,
+      "zipper_db": 0.38
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 6.0,
+      "fsus": 0.46,
+      "brightness_db": 12.18,
+      "flash_db": 5.91,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.15,
+      "depth_oct": 6.0,
+      "fsus": 0.6,
+      "brightness_db": 12.63,
+      "flash_db": 5.93,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 2.0,
+      "fsus": 0.3,
+      "brightness_db": 7.73,
+      "flash_db": 1.93,
+      "loudness_db": 12.76,
+      "zipper_db": 0.28
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 2.0,
+      "fsus": 0.46,
+      "brightness_db": 8.16,
+      "flash_db": 1.83,
+      "loudness_db": 12.76,
+      "zipper_db": 0.32
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 2.0,
+      "fsus": 0.6,
+      "brightness_db": 9.01,
+      "flash_db": 1.81,
+      "loudness_db": 12.77,
+      "zipper_db": 0.35
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 3.0,
+      "fsus": 0.3,
+      "brightness_db": 8.35,
+      "flash_db": 4.27,
+      "loudness_db": 12.76,
+      "zipper_db": 0.33
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 3.0,
+      "fsus": 0.46,
+      "brightness_db": 9.82,
+      "flash_db": 4.43,
+      "loudness_db": 12.76,
+      "zipper_db": 0.37
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 3.0,
+      "fsus": 0.6,
+      "brightness_db": 10.89,
+      "flash_db": 4.55,
+      "loudness_db": 12.76,
+      "zipper_db": 0.39
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 4.5,
+      "fsus": 0.3,
+      "brightness_db": 10.0,
+      "flash_db": 5.63,
+      "loudness_db": 12.76,
+      "zipper_db": 0.37
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 4.5,
+      "fsus": 0.46,
+      "brightness_db": 11.51,
+      "flash_db": 5.68,
+      "loudness_db": 12.76,
+      "zipper_db": 0.4
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 4.5,
+      "fsus": 0.6,
+      "brightness_db": 12.16,
+      "flash_db": 5.73,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 6.0,
+      "fsus": 0.3,
+      "brightness_db": 11.18,
+      "flash_db": 5.92,
+      "loudness_db": 12.76,
+      "zipper_db": 0.4
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 6.0,
+      "fsus": 0.46,
+      "brightness_db": 12.24,
+      "flash_db": 5.94,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     },
+     {
+      "fdecay": 0.25,
+      "depth_oct": 6.0,
+      "fsus": 0.6,
+      "brightness_db": 12.65,
+      "flash_db": 5.95,
+      "loudness_db": 12.76,
+      "zipper_db": 0.41
+     }
+    ],
+    "amp": [
+     {
+      "adecay": 0.575,
+      "arelease": 0.0986,
+      "brightness_db": 7.73,
+      "flash_db": 1.93,
+      "loudness_db": 12.76,
+      "zipper_db": 0.28
+     },
+     {
+      "adecay": 0.575,
+      "arelease": 0.15,
+      "brightness_db": 3.05,
+      "flash_db": 1.91,
+      "loudness_db": 1.08,
+      "zipper_db": 0.27
+     },
+     {
+      "adecay": 0.4,
+      "arelease": 0.0986,
+      "brightness_db": 7.72,
+      "flash_db": 1.93,
+      "loudness_db": 12.78,
+      "zipper_db": 0.28
+     },
+     {
+      "adecay": 0.8,
+      "arelease": 0.0986,
+      "brightness_db": 7.74,
+      "flash_db": 1.93,
+      "loudness_db": 12.75,
+      "zipper_db": 0.28
+     },
+     {
+      "adecay": 0.8,
+      "arelease": 0.15,
+      "brightness_db": 3.05,
+      "flash_db": 1.92,
+      "loudness_db": 1.02,
+      "zipper_db": 0.27
+     },
+     {
+      "adecay": 1.0,
+      "arelease": 0.18,
+      "brightness_db": 3.1,
+      "flash_db": 1.89,
+      "loudness_db": 2.25,
+      "zipper_db": 0.27
+     },
+     {
+      "adecay": 0.575,
+      "arelease": 0.2,
+      "brightness_db": 3.17,
+      "flash_db": 1.87,
+      "loudness_db": 2.84,
+      "zipper_db": 0.27
+     },
+     {
+      "adecay": 0.575,
+      "arelease": 0.27,
+      "brightness_db": 3.41,
+      "flash_db": 1.83,
+      "loudness_db": 4.42,
+      "zipper_db": 0.27
+     }
+    ]
+   }
+  }
+ },
+ "err_units": "brightness: RMS dB between the lines of energy above 400 Hz, 40 ms windows; flash: RMS dB between each note's share of its first 20 ms above 600 Hz; loudness: RMS dB between the level lines, 40 ms windows; zipper: the square's fundamental (pitch/2) over the saw's (pitch), 80\u2013240 ms into each note, the synth's mean minus the reference's, dB; without_drive: the same take scored with the filter's drive at zero"
+}

@@ -29,7 +29,7 @@ What this cycle settled from evidence on this Mac, not the manual (2026-11-17):
 Still a reading, not a sighting: the filter-envelope amount as a share of the knob's ten octaves (20 Hz–20.48 kHz), the
 sub's Transpose index (1 = an octave down), and Clean's index (0) in the circuit list.
 """
-import sys, os, json, math, datetime, pathlib, shutil
+import sys, os, json, math, datetime, pathlib, shutil, importlib.util
 import yaml, mido
 
 HERE = pathlib.Path(__file__).parent
@@ -40,7 +40,8 @@ from generate_preset import set_any, set_mod, get_mods, set_text   # noqa: E402
 
 CARD = sys.argv[1] if len(sys.argv) > 1 else "house-bass"
 INIT = GPD / "decompressed-samples" / "Instruments__Wavetable.xml"
-OUT = HERE / "proofs" / f"{datetime.date.today().isoformat()}-on-wavetable"
+TAG = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "")
+OUT = HERE / "proofs" / f"{datetime.date.today().isoformat()}-on-wavetable{'-' + TAG if TAG else ''}"
 KNOB_OCTAVES = math.log2(20480 / 20)          # Filter 1 Freq runs 20 Hz to 20.48 kHz: ten octaves
 SLOT = {"amp_env": 0, "env2": 1, "env3": 2, "lfo1": 3, "lfo2": 4, "velocity": 5, "note": 6, "aftertouch": 8, "modwheel": 9, "slide": 12}
 
@@ -247,7 +248,7 @@ MOOG = {"fdecay": 0.0986, "adecay": 0.575, "arelease": 0.0986, "depth_oct": 2.0,
 
 def moog_bass(voc):
     T = lambda w: float(voc["time"][w])
-    fit = sorted((HERE / "proofs").glob("*-moog-bass/moog-bass-compare.json"))
+    fit = sorted((HERE / "proofs").glob("*-moog-bass*/moog-bass-compare.json"), key=lambda f: f.stat().st_mtime)   # the newest fit, a tagged folder included
     k = dict(MOOG)
     if fit:
         k.update({kk: v for kk, v in json.load(open(fit[-1]))["synths"]["vital"]["chose"].items() if kk in MOOG})
@@ -328,6 +329,12 @@ def midi_tied_line(card, path):
     mid.save(path)
 
 
+def moog_line(card, path):
+    """the Moog bass as the site's voice plays it, read by on-moog.py's schedule (its written rhythm since 2026-12-01), as a clip"""
+    spec = importlib.util.spec_from_file_location("on_moog", HERE / "on-moog.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    m.write_mid(m.schedule(card), card["render"]["tempo"], path)
+
+
 def midi_line(card, path):
     """the reference's mono line as a clip: one note per eighth, each held to 10 ms before the next, at the card's velocities"""
     r = card["render"]; tpb = 480; NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -386,7 +393,7 @@ def main():
         ok = (str(got).lower() == str(want).lower()) if isinstance(want, str) else abs(float(got) - float(want)) < 1e-6
         assert ok, (e["param"], got, want)
     adv = OUT / f"{name}.adv"; size = write_adv(xml, str(adv))
-    {"pluck-bass": midi_line, "acid-bass": midi_tied_line, "moog-bass": midi_line}.get(CARD, midi_pattern)(card, OUT / f"{CARD}-pattern.mid")
+    {"pluck-bass": midi_line, "acid-bass": midi_tied_line, "moog-bass": moog_line}.get(CARD, midi_pattern)(card, OUT / f"{CARD}-pattern.mid")
     shutil.copy(HERE / "renders" / f"{CARD}.wav", OUT / f"{CARD}-reference.wav")
     mods_after = {k: v for k, v in get_mods(xml).items()}
     json.dump({"card": CARD, "preset": adv.name, "bytes": size, "from": "Live 12 factory init Wavetable",

@@ -15,34 +15,35 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T14:36:03.741Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:04:19.482Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 10 · last ran 2026-12-01 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 11 · last ran 2026-12-01 (today)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — The plan's last step, three cards heard on three synths, is done. Should proving go on card by card, one new idea each? (`synth-templates-steward-031`)
-- **Last commit touching this project:** 2026-11-29 `b6caa209` — steward(Synth Templates): cycle 9 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Last shipped:** 2026-12-01 (today) — The site's voice now plays a card's written rhythm, and the Moog Bass is proved again on its real rhythm: two quarters, a rest, two eighths. (`synth-templates-steward-033`)
+- **Last commit touching this project:** 2026-12-01 `af77e70e` — steward(Synth Templates): cycle 10 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 10 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 10 · taught item 13, proposed item 14 for canon
+- **Runs:** 11 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 11 · taught item 15
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 8, 9, 14; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 14, from cycle 10 — 2026-12-01 — [[Synth Templates — tuning]]
+- **Latest lesson:** item 15, from cycle 11 — 2026-12-01 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and it plays on the project's own neutral voice on the site. The plan was to prove three cards on three real synths with you listening, each one idea past the last. That's done: on 30 November you said the house bass, the pluck bass and the acid bass all sound right on Vital, Serum 2 and Ableton Wavetable, and that both plugins load in Live with the preset. You said to move to the fourth, so this cycle built the Moog Bass. It's a saw with a square an octave under it at the same level, so the square's odd harmonics fill the gaps between the saw's and t…
+Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and it plays on the project's own neutral voice on the site. On 30 November you heard the house bass, pluck bass and acid bass on Vital, Serum 2 and Ableton Wavetable and said all three sound right. Earlier today I built the fourth card, the Moog Bass, but the site's voice played its 'quarter, quarter, eighth, eighth' as four even eighths. This cycle fixed that in the voice itself. The Moog Bass now plays as written: two quarters, a beat's rest, then two eighths, each a little short. I proved it again on Vital and Serum 2 on that rhythm and built a fr…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since 2026-11-01:** Filter keytracking is now on Vital and Wavetable but still left out on Serum 2. _(in 3 notes, the latest cycle 9)_
-- **rough since 2026-11-02:** Nobody has heard it. _(in 10 notes, the latest cycle 10)_
+- **rough since 2026-11-02:** Nobody has heard it. _(in 11 notes, the latest cycle 11)_
+- **rough since cycle 1:** Hoover Bass names four notes but only three lengths, so it still plays as eighths until the card is fixed. _(in 3 notes, the latest cycle 11)_
 - **rough since cycle 1:** Wavetable's PRD circuit number and its Note routing are read, not seen. _(in 6 notes, the latest cycle 10)_
-- **rough since cycle 3:** I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit. _(in 4 notes, the latest cycle 10)_
+- **rough since cycle 3:** I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit. _(in 5 notes, the latest cycle 11)_
 - **rough since cycle 9:** The card's 'quarter, quarter, eighth' plays as four eighths on the site's voice. _(in 2 notes, the latest cycle 10)_
 
 ### Open asks
@@ -66,6 +67,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 11 · taught item 15
 - 2026-12-01 — cycle 10 · taught item 13, proposed item 14 for canon
 - 2026-11-29 — cycle 9 · taught item 12
 - 2026-11-29 — cycle 8 · taught item 11
@@ -73,8 +75,7 @@ _None._
 - 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
 - 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
 - 2026-11-17 — cycle 4 · taught item 4
-- 2026-11-17 — cycle 3 · taught item 3
-- _…and 2 more in the trail below._
+- _…and 3 more in the trail below._
 
 ### Owed
 
@@ -119,6 +120,73 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-033" -->
+### 2026-12-01 — cycle 11 — The site's voice now plays a card's written rhythm, and the Moog Bass is proved again on its real rhythm: two quarters, a rest, two eighths.
+> shipped · four bass references re-rendered · new Moog sitting built · steward leans hear the new sitting, not the old
+
+I want the cards to sound the way they are written, and four bass cards weren't. The voice took its timing from one grid word, so any card that listed mixed note lengths came out as even eighths. Now it reads the list as one length per note. It does that only when the list has three or more lengths, at least two of them different, and one length for every note the card names, so 'eight sixteenths' still plays as a grid. 'A rest between' puts the bar's leftover beat where the length first changes, and 'slightly short' lifts each note at 80 %.
+
+Four references changed and were re-rendered: Moog Bass, 808 Bass (dotted quarter, eighth, two quarters), Saturated Bass (quarter, eighth, eighth, quarter, quarter) and Sub Bass (two quarters, two eighths). I checked the Moog schedule in the manifest: the last note lifts at 2.177 s, where the written rhythm puts it. The Moog script reads the rhythm by the same rules, and it lands on the same moment.
+
+The quarters reach the held part of the note, which the eighths never did, and that moved the fit. Serum 2's amp decay went from 575 to 800 ms and its filter decay from 150 to 250 ms. Vital's filter sustain went from 0.46 to 0.30. The two oscillators still lock: the square sits at the saw's own level on both synths, within 0.6 dB of the reference. The comparison picture shows the rhythm plainly, and both synths follow the reference's loudness line within about 1.3 dB. Vital's held tone sits about 3 dB darker than ours, as it did before.
+
+The new sitting is [the Live Set](open:Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/Moog Bass — one sitting.als). It runs the reference and then each synth in turn: Vital and Serum 2 live with their presets, and Wavetable from the new preset. Both plugin states play back their preset bit for bit. Your earlier sitting is untouched and still answers the ear question I asked this morning. This one is the card as it's meant to be played.
+
+**Artifacts:**
+- [Moog Bass on its written rhythm: the reference against Vital and Serum 2, brightness, loudness, each note's bite and the square under the saw](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/moog-bass-compare.png)
+- [the new sitting: reference, Vital, reference, Serum 2, reference, Wavetable, reference, at 110 bpm](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/Moog Bass — one sitting.als)
+- [the reference as written: quarter, quarter, a beat's rest, eighth, eighth](Projects/Synth Templates/workshop/renders/moog-bass.wav)
+- [Vital on the written rhythm](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/moog-bass-vital.wav)
+- [Serum 2 on the written rhythm](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/moog-bass-serum.wav)
+- [the refitted Vital preset](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/Moog Bass (Synth Templates).vital)
+- [the refitted Serum 2 preset](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/Moog Bass (Synth Templates).SerumPreset)
+- [the fit's numbers, with and without drive](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/moog-bass-compare.json)
+- [the written rhythm as MIDI](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/moog-bass-pattern.mid)
+- [the rhythm in beats, for the Live writer](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written/pattern.json)
+- [the Wavetable preset from the new Vital fit](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/Moog Bass (Synth Templates).adv)
+- [the sitting's reference](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/reference.wav)
+- [Vital matched in loudness](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/vital-matched.wav)
+- [Serum 2 matched in loudness](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/serum-matched.wav)
+- [the gains and fader settings](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/levels.json)
+- [the plugin states, each played back bit for bit against its preset](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/plugins.json)
+- [the sitting's rhythm](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/pattern.json)
+- [Vital's state for Live](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/vital.component)
+- [Serum 2's processor state for Live](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/serum.component)
+- [Serum 2's controller state for Live](Projects/Synth Templates/workshop/proofs/2026-12-01-moog-bass-as-written-in-live/serum.controller)
+- [the Wavetable preset as written](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable-moog-as-written/Moog Bass (Synth Templates).adv)
+- [every Wavetable value written, with how sure each is](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable-moog-as-written/moog-bass-wavetable.json)
+- [the Wavetable clip on the written rhythm](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable-moog-as-written/moog-bass-pattern.mid)
+- [the reference beside the Wavetable preset](Projects/Synth Templates/workshop/proofs/2026-12-01-on-wavetable-moog-as-written/moog-bass-reference.wav)
+- [808 Bass as written: dotted quarter, eighth, two quarters](Projects/Synth Templates/workshop/renders/808-bass.wav)
+- [Saturated Bass as written](Projects/Synth Templates/workshop/renders/saturated-bass.wav)
+- [Sub Bass as written](Projects/Synth Templates/workshop/renders/sub-bass.wav)
+- [spectrogram](Projects/Synth Templates/workshop/renders/808-bass.png)
+- [spectrogram](Projects/Synth Templates/workshop/renders/moog-bass.png)
+- [spectrogram](Projects/Synth Templates/workshop/renders/saturated-bass.png)
+- [spectrogram](Projects/Synth Templates/workshop/renders/sub-bass.png)
+- [the render schedules, the four changed merged back into all 292](Projects/Synth Templates/workshop/renders/manifest.json)
+- [features for all 292](Projects/Synth Templates/workshop/renders/features.json)
+- [today's sanity pass over the renders](Projects/Synth Templates/workshop/renders/SANITY-2026-12-01.md)
+- [the rhythm reader in readPattern and its playDemo branch](Projects/Synth Templates/workshop/build-site.py)
+- [the voice, rebuilt](Projects/Synth Templates/workshop/site/voice.js)
+- [schedule() reads the written rhythm; --tag names the folder](Projects/Synth Templates/workshop/on-moog.py)
+- [--tag, the newest Moog fit, the Moog clip from the schedule](Projects/Synth Templates/workshop/on-wavetable.py)
+
+_Changed in the workshop:_ README — documents the written-rhythm reader, the --tag folders, the spectrogram-rewrite trap after --only, the hoover mismatch and how the Moog fit moved
+
+_Left rough:_ Nobody has heard it. Hoover Bass names four notes but only three lengths, so it still plays as eighths until the card is fixed. I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit.
+
+_Next moves named:_ Fix the Hoover Bass card so its rhythm names one length per note, then re-render it · On your ear verdict for the new sitting, start the fifth card in the bass climb, adding one idea past the Moog · Carry Serum 2's all-or-nothing keytracking into the earlier cards' Serum rows, where it was left out
+<sub>`synth-templates-steward-033` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-ca5cb6e29e" -->
+### 2026-12-01 — cycle 11
+
+taught item 15
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-031" -->
 ### 2026-12-01 — cycle 10 — The plan's last step, three cards heard on three synths, is done. Should proving go on card by card, one new idea each?
 > still working · Moog Bass built · steward leans adopt

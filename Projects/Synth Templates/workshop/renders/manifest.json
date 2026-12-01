@@ -6,7 +6,7 @@
  "sample_rate_hz": 48000,
  "channels": 2,
  "bit_depth": 16,
- "rendered": "2026-11-03T14:29:11.294Z (14 re-rendered 2026-11-05T16:07:24.478Z after the pattern-grid fix)",
+ "rendered": "2026-12-01T15:06:30.543Z",
  "renders": [
   {
    "id": "808-bass",
@@ -35,12 +35,12 @@
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 2.407142857142857,
+    "last_note_off_s": 3.05,
     "release_s": 3.16,
     "reverb_s": 0,
     "delay_tail_s": 0,
-    "rendered_s": 9.727145833333333,
-    "written_s": 9.012583333333334,
+    "rendered_s": 10.370020833333333,
+    "written_s": 9.6554375,
     "raw_peak_dbfs": -9.12
    },
    "normalised_db": 0,
@@ -4379,13 +4379,13 @@
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 1.1272727272727272,
+    "last_note_off_s": 2.1772727272727272,
     "release_s": 0.0986,
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.5,
-    "written_s": 1.5723541666666667,
-    "raw_peak_dbfs": -2.54
+    "written_s": 2.6278125,
+    "raw_peak_dbfs": -3.19
    },
    "normalised_db": 0,
    "warnings": []
@@ -6514,13 +6514,13 @@
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 1.6131578947368421,
+    "last_note_off_s": 2.566315789473684,
     "release_s": 0.0986,
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 4,
-    "written_s": 2.04475,
-    "raw_peak_dbfs": -6.12
+    "written_s": 2.992125,
+    "raw_peak_dbfs": -5.93
    },
    "normalised_db": 0,
    "warnings": []
@@ -7796,13 +7796,13 @@
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 1.0375,
+    "last_note_off_s": 1.5375,
     "release_s": 0.0986,
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.5,
-    "written_s": 1.4572708333333333,
-    "raw_peak_dbfs": -6.58
+    "written_s": 1.9572708333333333,
+    "raw_peak_dbfs": -7.79
    },
    "normalised_db": 0,
    "warnings": []

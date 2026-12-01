@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synth Templates — the fourth card, Moog Bass, made into real presets on Vital and Serum 2, rendered and set beside the reference.
 
-usage: ~/.venvs/palace-vital/bin/python on-moog.py moog-bass [--fit]
+usage: ~/.venvs/palace-vital/bin/python on-moog.py moog-bass [--fit] [--tag=<suffix for the proofs folder>]
   needs the palace-vital venv (as on-plugins.py) and both plug-ins in /Library/Audio/Plug-Ins/VST3.
   writes proofs/<date>-moog-bass/: Moog Bass (Synth Templates).vital and .SerumPreset, moog-bass-<synth>.wav,
   moog-bass-compare.png (both synths against the reference), moog-bass-compare.json, moog-bass-pattern.mid, pattern.json (for on-live.mjs)
@@ -20,13 +20,13 @@ the house bass scripts' units and state codec through it. What the Moog bass add
   * the ladder: Vital's Ladder model at 24 dB, Serum 2's MG Low 24 (its Moog ladder), each with light drive. The site's voice has no
     drive in its filter (it draws drive only as an fx block), so the reference carries none: each synth's take is rendered with the
     card's light drive and once with none, and both are scored, so the ear can hear what the drive adds over the reference.
-The render pattern is read as the site's voice reads it: the words 'quarter, quarter, eighth, eighth' match no quarter-note cue in
-readPattern, so the voice plays the four notes as a mono line of eighths (C2 C2 G1 Bb1 at 110 bpm, each held to 10 ms before the next,
-every one at velocity 100), and so do the synths here. The card meant quarters and a rest; that is the voice's reading to fix, not this.
+The render pattern is read as the site's voice reads it. Until 2026-12-01 the voice heard 'quarter, quarter, eighth, eighth' as four
+eighths, and the first proof (proofs/2026-12-01-moog-bass/) was made that way; the voice now plays the written rhythm, quarter, quarter,
+a beat's rest, eighth, eighth, each lifted at 80 % ('slightly short'), and schedule() reads it with the same rules.
 --fit sweeps on each synth, in order: the second oscillator's level (to the zipper), then the cutoff (to the brightness line), then the filter envelope's decay, depth and
 sustain (to each note's flash and the brightness line), then the amp's decay and release (to the loudness line). Start points, finished by ear.
 """
-import sys, json, math, copy, datetime, pathlib, importlib.util
+import sys, re, json, math, copy, datetime, pathlib, importlib.util
 import numpy as np, yaml, mido, pedalboard
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
@@ -37,7 +37,8 @@ HERE = pathlib.Path(__file__).parent
 SR = 48000
 CARD = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "moog-bass"
 FIT = "--fit" in sys.argv
-OUT = HERE / "proofs" / f"{datetime.date.today().isoformat()}-{CARD}"
+TAG = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "")
+OUT = HERE / "proofs" / f"{datetime.date.today().isoformat()}-{CARD}{'-' + TAG if TAG else ''}"
 NAME = "Moog Bass (Synth Templates)"
 
 
@@ -52,14 +53,39 @@ feats, read = ov.feats, ov.read
 midi, per_note, norm, write_mid = op.midi, op.per_note, op.norm, op.write_mid
 
 
-# ---- the schedule: the voice's mono line, one note per eighth ------------------------------------------------------------
+# ---- the schedule: the voice's reading of the pattern ---------------------------------------------------------------------
+LEN = {"whole": 4, "half": 2, "quarter": 1, "eighth": 0.5, "8th": 0.5, "sixteenth": 0.25, "16th": 0.25}
+NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4}
+
+
+def rhythm(txt):
+    """readPattern's written rhythm (build-site.py, 2026-12-01), the same rules: the note lengths listed before the first ';', in beats,
+    read when there are three or more and two differ; a bar's shortfall goes where the length first changes if the pattern says
+    'a rest between'. Returns [(beats, rest_after)] or None."""
+    body = re.sub(r"^[^:]*:", "", txt.lower()).split(";")[0]; out = []
+    for piece in re.split(r",|\bthen\b|\band\b", body):
+        m = re.search(r"(?:\b(a|an|one|two|three|four)\s+)?(dotted\s+)?(whole|half|quarter|eighth|8th|sixteenth|16th)(?:[\s-]notes?|s)?\b", piece)
+        if m: out += [LEN[m[3]] * (1.5 if m[2] else 1)] * (NUM[m[1]] if m[1] else 1)
+    if len(out) < 3 or len(set(out)) < 2: return None
+    gap = max(0, 4 - sum(out)); at = next((i for i in range(1, len(out)) if out[i] != out[i - 1]), -1) if "rest between" in body and gap > 0 else -1
+    return [(d, gap if i == at - 1 else 0) for i, d in enumerate(out)]
+
+
 def schedule(card):
-    r = card["render"]; unit = 60 / r["tempo"] / 2; t0 = 0.05; ns = [midi(n) for n in r["note"]]
-    vs = r["velocity"] if isinstance(r["velocity"], list) else [r["velocity"]] * len(ns)
+    """the notes as the site's voice plays them: a written rhythm when it names one length per note ('slightly short' lifts each at 80 %),
+    otherwise a mono line of eighths, each held to 10 ms before the next (the reading before 2026-12-01)."""
+    r = card["render"]; beat = 60 / r["tempo"]; t0 = 0.05; ns = [midi(n) for n in r["note"]]
+    vs = r["velocity"] if isinstance(r["velocity"], list) else [r["velocity"]] * len(ns); R = rhythm(r["pattern"])
+    if R and len(R) == len(ns):
+        short = "slightly short" in r["pattern"]; t = t0; out = []
+        for (d, rest), n, v in zip(R, ns, vs):
+            dd = d * beat; out.append((t, t + (dd * 0.8 if short else dd - 0.01), n, v)); t += dd + rest * beat
+        return out
+    unit = beat / 2
     return [(t0 + i * unit, t0 + i * unit + (unit - 0.01 if i < len(ns) - 1 else unit * 0.95), n, v) for i, (n, v) in enumerate(zip(ns, vs))]
 
 
-def render(plugin, notes, dur=2.5):
+def render(plugin, notes, dur=3.0):
     lead = 0.5; msgs = []
     for on, off, n, v in notes:
         msgs += [mido.Message("note_on", note=n, velocity=v, time=on + lead), mido.Message("note_off", note=n, velocity=0, time=off + lead)]
@@ -199,7 +225,7 @@ def pattern_json(card, notes, path):
     bps = card["render"]["tempo"] / 60
     json.dump({"card": card["name"], "tempo": card["render"]["tempo"],
                "notes": [{"time": round(on * bps, 4), "duration": round((off - on) * bps, 4), "pitch": n, "velocity": v} for on, off, n, v in notes],
-               "from": f"cards/{CARD}.yaml render, read as the site voice reads a mono line of eighths (on-moog.py schedule): seconds times tempo/60"},
+               "from": f"cards/{CARD}.yaml render, read as the site voice reads it (on-moog.py schedule): seconds times tempo/60"},
               open(path, "w"), indent=1)
 
 

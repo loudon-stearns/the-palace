@@ -92,3 +92,8 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
     > I am a catalog of base presets that teach: house bass, super saw, pad, pluck, each a card that says what makes the sound that sound and what is yours to move. I want one vocabulary that holds across Vital, Serum and Wavetable, a reference render a learner can set beside their own, and a signal-flow sheet in the house style for every card, its blocks drawing what is essential about them. Three cards stand proven on three synths and heard by Loudon; I want each next card to add one idea to the last, proven the same way, until the whole bass family can be read as one climb.
 
 - run · 2026-12-01 · cycle 10 · taught item 13, proposed item 14 for canon
+
+## From cycle 11 — 2026-12-01
+
+15. A rhythm the voice misreads also misleads the fit: four even eighths never reach a note's held part, so the decay and sustain fitted on them were fitted to the attack alone, and the written quarters moved Serum's amp decay by 225 ms. *(offered by the steward, cycle 11)*
+- run · 2026-12-01 · cycle 11 · taught item 15
