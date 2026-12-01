@@ -15,13 +15,13 @@ forward_vector: "I am Compressor Design's scroll — the one page that always op
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-30T19:05:19.200Z from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T09:21:45-05:00 from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
 - **Status:** active · **Stage:** growing · **Steward:** none — this project has no permanent steward yet
-- **Plan:** agreed 2026-11-30 (today) · 0 made things since
+- **Plan:** agreed 2026-12-01 (today) · 0 made things since
 - **Waiting on you:** nothing
 - **Last shipped:** nothing on the board yet — but the bundle holds 4 media files (see the making trail)
-- **Last commit touching this project:** 2026-11-30 `5d688e80` — edit(Compressor Design): the Plan's open question is answered: the lessons are built in Web Audio; on Loudon's "Web Audio" of 2026-11-30, relayed
+- **Last commit touching this project:** 2026-12-01 `78e9f307` — edit(Compressor Design): The curve's claim changed to what its lesson measured: the loud comes down, at a price in harmonics; on Loudon's "Yes, change it" of 2026-12-01
 
 ### Where this stands
 
@@ -44,7 +44,7 @@ _Nothing decided on the board yet._
 
 **The moves ahead**
 
-1. **Hear the curve alone.** A compressor with no memory, threshold and ratio only, played as the distortion it is. Test: harmonics appear and the dynamics don't change.
+1. **Hear the curve alone.** A compressor with no memory, threshold and ratio only, played as the distortion it is. Test: the loud comes down, and harmonics appear with it.
 2. **Round the corner.** The knee. The lesson exists (the knee in the spectrum, sent back once and remade); this move is Loudon's verdict on it and re-basing it on the first lesson.
 3. **Give it a memory.** The detector: peak against RMS, the ring against the one-pole. Two lessons exist (the window you can hear; one ring, two clocks); this move adds peak against RMS and takes Loudon's verdict on the two.
 4. **Split rise from fall.** Attack and release, with a switch that moves the smoother from before the curve to after it. Test: same times, different envelope.
@@ -68,6 +68,33 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-2026-12-01T09-21-45-05-00" -->
+### 2026-12-01 — Plan revised: the first move's test follows the curve's new claim
+
+The first move's lesson, the curve alone, tested the entry's claim for The curve and found it half wrong, and on 2026-12-01 the claim was changed to what the lesson measured (78e9f307). The working session relays Loudon's answer to that change: "Yes, change it". He was shown the entry's new sentence word for word. For the Plan he was told only that the first move's test would change with it; the new test line is the working session's wording, and he has not read it. Only that one line changes: "Test: harmonics appear and the dynamics don't change." is now "Test: the loud comes down, and harmonics appear with it." The Concierge did not see the exchange.
+
+_The plan before this change:_
+
+> **Where this is going.** A full set of lessons on the digital compressor: one move per section of the entry, in the entry's order and under the entry's names, so a heading on the page, a move on the scroll and a lesson on the rich face are the same thing called the same thing. Each move makes one lesson: a whole compressor you can play, walked up in steps to a test of that section's claim, with a setting that returns it to the lesson before. The checks pile up, so a change made for a later lesson that breaks an earlier one fails. Three lessons already exist, for the knee and the detector.
+>
+> **The moves ahead**
+>
+> 1. **Hear the curve alone.** A compressor with no memory, threshold and ratio only, played as the distortion it is. Test: harmonics appear and the dynamics don't change.
+> 2. **Round the corner.** The knee. The lesson exists (the knee in the spectrum, sent back once and remade); this move is Loudon's verdict on it and re-basing it on the first lesson.
+> 3. **Give it a memory.** The detector: peak against RMS, the ring against the one-pole. Two lessons exist (the window you can hear; one ring, two clocks); this move adds peak against RMS and takes Loudon's verdict on the two.
+> 4. **Split rise from fall.** Attack and release, with a switch that moves the smoother from before the curve to after it. Test: same times, different envelope.
+> 5. **Give back what was taken.** Makeup, auto makeup and mix. Test: a blind comparison, first unmatched and then matched by ear.
+> 6. **Choose what it listens to.** Sidechain filter, key solo, external key, stereo link. Test: the soloed key is a different performance.
+> 7. **Let it see the peak coming.** Lookahead and the limiter, with the overshoot measured and the latency counted. True peak last.
+> 8. **Turn the arrow round.** Feedback against feedforward on the same blocks. Test: the measured ratio against 2 − 1/R.
+> 9. **Count what a moving gain costs.** Ripple on a low note, aliasing from a fast gain, with and without oversampling.
+> 10. **Re-aim the blocks.** Limiter, expander, gate, de-esser, ducker, multiband, dynamic EQ, each made from the earlier lessons' compressor. The analog characters are researched here before anything is claimed about them.
+> 11. **Bind the sequence.** One index in this order, one check that runs every lesson's tests, and a challenge round, after the model of Dissolutions' learning sequences.
+>
+> **The tool:** Web Audio, like the three lessons that exist. Loudon chose it on 2026-11-30.
+<sub>`plan-2026-12-01T09-21-45-05-00` · plan revised · agreed 2026-12-01T09:21:45-05:00 · the Concierge, on Loudon's word as relayed</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="made-2026-11-30-the-curve-alone" -->
 ### 2026-11-30 — The curve alone: the Plan's first lesson, made and not yet heard
 
