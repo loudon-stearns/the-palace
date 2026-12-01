@@ -217,14 +217,17 @@ function readPattern(c){
   if (hold === null && /held/.test(txt) && !unit) hold = Math.max(beat, length - tail);
   // A written rhythm (2026-12-01): "quarter, quarter, eighth, eighth" or "a dotted quarter, an eighth, then two quarters" is a list of
   // note lengths, one per note, read in beats. Read only when the list has at least two pieces and two different lengths, so "eight
-  // sixteenths" stays a grid, and played only when it names one length per note. Short of the bar, "a rest between" puts the gap where the length first changes; otherwise it trails.
+  // sixteenths" stays a grid, and played only when it names one length per note. A length named as a rest ("an eighth rest") is silence after
+  // the note before it, not a note (2026-12-01: Layered Sub Tone read five notes from four). Short of the bar, "a rest between" puts the gap where the length first changes; otherwise it trails.
   let rhythm = null; { const LEN = { whole: 4, half: 2, quarter: 1, eighth: 0.5, '8th': 0.5, sixteenth: 0.25, '16th': 0.25 };
-    const body = stripped.replace(/^[^:]*:/, '').split(';')[0]; const out = [];
+    const body = stripped.replace(/^[^:]*:/, '').split(';')[0]; const out = []; const named = [];
     for (const piece of body.split(/,|\bthen\b|\band\b/)){ const m = piece.match(/(?:\b(a|an|one|two|three|four)\s+)?(dotted\s+)?(whole|half|quarter|eighth|8th|sixteenth|16th)(?:[\s-]notes?|s)?\b/); if (!m) continue;
-      const n = m[1] ? num(m[1]) : 1; const d = LEN[m[3]] * (m[2] ? 1.5 : 1); for (let i = 0; i < n; i++) out.push(d); }
-    if (out.length >= 3 && new Set(out).size >= 2){ const sum = out.reduce((a, b) => a + b, 0); const gap = Math.max(0, 4 - sum);
+      const n = m[1] ? num(m[1]) : 1; const d = LEN[m[3]] * (m[2] ? 1.5 : 1);
+      if (/^\s*rests?\b/.test(piece.slice(m.index + m[0].length))){ if (out.length) named[out.length - 1] = (named[out.length - 1] || 0) + n * d; continue; }
+      for (let i = 0; i < n; i++) out.push(d); }
+    if (out.length >= 3 && new Set(out).size >= 2){ const sum = out.reduce((a, b) => a + b, 0) + named.reduce((a, b) => a + (b || 0), 0); const gap = Math.max(0, 4 - sum);
       const at = /rest between/.test(body) && gap > 0 ? out.findIndex((d, i) => i > 0 && d !== out[i - 1]) : -1;
-      rhythm = out.map((d, i) => ({ beats: d, rest: i === at - 1 ? gap : 0 })); } }
+      rhythm = out.map((d, i) => ({ beats: d, rest: (named[i] || 0) + (i === at - 1 ? gap : 0) })); } }
   return { bpm, beat, bar, unit, bars, hold, tail, length, txt, env, rhythm, slightlyShort: /slightly short/.test(txt),
     twice: /twice|two passes|then hard|soft, then/.test(txt), lastHeld: /last (note |one )?(held|left to ring|left ringing|rings)|left to ring|tail to silence/.test(txt),
     arp: /arpegg|up and down|upward|up then down|run up|strum|one note per/.test(txt), down: /and down|then down/.test(txt),

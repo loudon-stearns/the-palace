@@ -15,33 +15,33 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T15:04:19.482Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T15:13:43.150Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 11 · last ran 2026-12-01 (today)
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 12 · last ran 2026-12-01 (today)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — The site's voice now plays a card's written rhythm, and the Moog Bass is proved again on its real rhythm: two quarters, a rest, two eighths. (`synth-templates-steward-033`)
-- **Last commit touching this project:** 2026-12-01 `af77e70e` — steward(Synth Templates): cycle 10 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Last shipped:** 2026-12-01 (today) — I checked every card's written rhythm against what the site's voice plays. Two were wrong, both are fixed, and seven cards now play as written. (`synth-templates-steward-034`)
+- **Last commit touching this project:** 2026-12-01 `16810917` — steward(Synth Templates): cycle 11 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 11 runs on 4 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 11 · taught item 15
+- **Runs:** 12 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 12 · taught item 16
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 8, 9, 14; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 15, from cycle 11 — 2026-12-01 — [[Synth Templates — tuning]]
+- **Latest lesson:** item 16, from cycle 12 — 2026-12-01 — [[Synth Templates — tuning]]
 
 ### Where this stands
 
-Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and it plays on the project's own neutral voice on the site. On 30 November you heard the house bass, pluck bass and acid bass on Vital, Serum 2 and Ableton Wavetable and said all three sound right. Earlier today I built the fourth card, the Moog Bass, but the site's voice played its 'quarter, quarter, eighth, eighth' as four even eighths. This cycle fixed that in the voice itself. The Moog Bass now plays as written: two quarters, a beat's rest, then two eighths, each a little short. I proved it again on Vital and Serum 2 on that rhythm and built a fr…
+Synth Templates is a catalog of starter presets that teach synthesis. Each card says what makes a sound that sound and what is yours to move, and it plays on the project's own neutral voice on the site. You have heard the house bass, pluck bass and acid bass on Vital, Serum 2 and Ableton Wavetable and said they sound right. Earlier today the voice learned to play a card's written rhythm, like the Moog Bass's 'quarter, quarter, a rest, eighth, eighth', and that Moog proof is still waiting for your ears. This cycle I checked all 292 cards to see whether any other written rhythm was being misread. Two were: Hoover Bass and Layered Sub + Tone. Both are fixed and re-rendered. Seven cards now pla…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since 2026-11-01:** Filter keytracking is now on Vital and Wavetable but still left out on Serum 2. _(in 3 notes, the latest cycle 9)_
-- **rough since 2026-11-02:** Nobody has heard it. _(in 11 notes, the latest cycle 11)_
-- **rough since cycle 1:** Hoover Bass names four notes but only three lengths, so it still plays as eighths until the card is fixed. _(in 3 notes, the latest cycle 11)_
+- **rough since 2026-11-02:** Nobody has heard it. _(in 12 notes, the latest cycle 12)_
+- **rough since cycle 1:** Hoover Bass and Layered Sub + Tone are fixed on the site's voice only; _(in 4 notes, the latest cycle 12)_
 - **rough since cycle 1:** Wavetable's PRD circuit number and its Note routing are read, not seen. _(in 6 notes, the latest cycle 10)_
 - **rough since cycle 3:** I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit. _(in 5 notes, the latest cycle 11)_
 - **rough since cycle 9:** The card's 'quarter, quarter, eighth' plays as four eighths on the site's voice. _(in 2 notes, the latest cycle 10)_
@@ -67,6 +67,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 12 · taught item 16
 - 2026-12-01 — cycle 11 · taught item 15
 - 2026-12-01 — cycle 10 · taught item 13, proposed item 14 for canon
 - 2026-11-29 — cycle 9 · taught item 12
@@ -74,8 +75,7 @@ _None._
 - 2026-11-29 — cycle 7 · taught item 10
 - 2026-11-29 — cycle 6 · taught item 7, proposed items 8, 9 for canon
 - 2026-11-17 — cycle 5 · taught item 5, proposed item 6 for canon
-- 2026-11-17 — cycle 4 · taught item 4
-- _…and 3 more in the trail below._
+- _…and 4 more in the trail below._
 
 ### Owed
 
@@ -120,6 +120,62 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-steward-034" -->
+### 2026-12-01 — cycle 12 — I checked every card's written rhythm against what the site's voice plays. Two were wrong, both are fixed, and seven cards now play as written.
+> shipped · 292 cards audited, 0 misread · steward leans keep the audit in every reader change
+
+I didn't want to read 292 patterns by eye, so I wrote a small check, audit-rhythm.mjs. It takes the rhythm reader straight out of the site's voice, so it tests the voice itself and not a copy. For every card it asks which way the voice plays it: a held chord, one held note, drum hits, a line on a grid, or a written rhythm. It flags any card that lists note lengths the voice doesn't play. It found two.
+
+Hoover Bass was the card's fault. It named four notes but only three lengths ('a half note, a quarter, a quarter'), so it fell back to plain eighths. It now reads 'a half note, a quarter, an eighth, an eighth', which fills the bar. The long first note lets you hear the swoop settle, and the two quick eighths show it starting again on every note.
+
+Layered Sub + Tone was the reader's fault. It counted 'an eighth rest' as a fifth note. Now a length followed straight by 'rest' is silence after the note before it. My first version of that rule was too loose: it also ate the three eighths in Organ Bass's 'three eighths with a rest'. I only caught it because I ran the audit against the old voice and the new one and compared the results card by card. The tighter rule leaves Organ Bass alone. The Python copy of the reader in on-moog.py has the same rule, so the plugin proofs and the site agree. I re-rendered both references and their spectrograms and merged them back into the full set. The sanity report now flags 51 cards instead of 52, because one card's length now fits.
+
+The sheet draws the seven written rhythms as the voice now plays them, one bar each, with today's two changes in amber.
+
+**Artifacts:**
+- [the seven written rhythms as the site's voice plays them, one bar each; today's two changes in amber](Projects/Synth Templates/workshop/proofs/2026-12-01-rhythm-audit/written-rhythms.png)
+- [Hoover Bass reference on its new rhythm: half, quarter, eighth, eighth](Projects/Synth Templates/workshop/renders/hoover-bass.wav)
+- [Layered Sub + Tone reference with its eighth rest heard as a rest](Projects/Synth Templates/workshop/renders/layered-sub-tone.wav)
+- [Hoover Bass spectrogram](Projects/Synth Templates/workshop/renders/hoover-bass.png)
+- [Layered Sub + Tone spectrogram](Projects/Synth Templates/workshop/renders/layered-sub-tone.png)
+- [the check: runs the voice's own rhythm reader over every card](Projects/Synth Templates/workshop/audit-rhythm.mjs)
+- [the check's result per card](Projects/Synth Templates/workshop/renders/rhythm-audit.json)
+- [the check's result, kept with the proof](Projects/Synth Templates/workshop/proofs/2026-12-01-rhythm-audit/rhythm-audit.json)
+- [the card, now naming one length per note](Projects/Synth Templates/workshop/cards/hoover-bass.yaml)
+- [the reader: a length named as a rest is silence, not a note](Projects/Synth Templates/workshop/build-site.py)
+- [the Python copy of the reader, same rule](Projects/Synth Templates/workshop/on-moog.py)
+- [the voice, rebuilt](Projects/Synth Templates/workshop/site/voice.js)
+- [the site, rebuilt](Projects/Synth Templates/workshop/site/index.html)
+- [render manifest, two cards merged in](Projects/Synth Templates/workshop/renders/manifest.json)
+- [feature sidecar, all 292](Projects/Synth Templates/workshop/renders/features.json)
+- [sanity report, 51 flagged](Projects/Synth Templates/workshop/renders/SANITY-2026-12-01.md)
+
+_How the site's voice plays the 292 cards, after the fix_
+| way it plays | cards |
+| --- | --- |
+| mono line on a grid | 84 |
+| one note held | 64 |
+| chord held | 56 |
+| line on a grid | 55 |
+| drum hits | 26 |
+| written rhythm, note by note | 7 |
+| misread | 0 |
+
+_Changed in the workshop:_ README — documents the rhythm audit, the named-rest rule and its trap, and marks the Hoover mismatch fixed
+
+_Left rough:_ Nobody has heard it. Hoover Bass and Layered Sub + Tone are fixed on the site's voice only; neither is proved on a real synth, and the Moog Bass proof on its written rhythm still waits for your ears.
+
+_Next moves named:_ When you answer the Moog Bass ear check and the plan question (keep proving cards after the first three), take the next card that adds one idea to the bass climb onto Vital, Serum 2 and Wavetable · Run audit-rhythm.mjs against the old and new voice on every change to the rhythm reader, and diff the results card by card
+<sub>`synth-templates-steward-034` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-1c8fb16801" -->
+### 2026-12-01 — cycle 12
+
+taught item 16
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-033" -->
 ### 2026-12-01 — cycle 11 — The site's voice now plays a card's written rhythm, and the Moog Bass is proved again on its real rhythm: two quarters, a rest, two eighths.
 > shipped · four bass references re-rendered · new Moog sitting built · steward leans hear the new sitting, not the old

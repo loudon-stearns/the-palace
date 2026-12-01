@@ -6,7 +6,7 @@
  "sample_rate_hz": 48000,
  "channels": 2,
  "bit_depth": 16,
- "rendered": "2026-12-01T15:06:30.543Z",
+ "rendered": "2026-12-01T15:15:40.255Z",
  "renders": [
   {
    "id": "808-bass",
@@ -3089,20 +3089,20 @@
      "A1"
     ],
     "velocity": 110,
-    "pattern": "one bar: a half note, a quarter, a quarter; each held full length",
+    "pattern": "one bar: a half note, a quarter, an eighth, an eighth; each held full length",
     "length_s": 3
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 3.561111111111111,
+    "last_note_off_s": 1.8166666666666667,
     "release_s": 0.575,
     "reverb_s": 0,
     "delay_tail_s": 0,
-    "rendered_s": 5.711125,
-    "written_s": 5.028375,
-    "raw_peak_dbfs": 1
+    "rendered_s": 4,
+    "written_s": 3.2342291666666667,
+    "raw_peak_dbfs": 0.47
    },
-   "normalised_db": -2,
+   "normalised_db": -1.47,
    "warnings": []
   },
   {
@@ -3861,12 +3861,12 @@
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 1.021311475409836,
+    "last_note_off_s": 2.0072131147540984,
     "release_s": 0.0986,
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.5,
-    "written_s": 1.4034166666666668,
+    "written_s": 2.3841666666666668,
     "raw_peak_dbfs": -11.88
    },
    "normalised_db": 0,

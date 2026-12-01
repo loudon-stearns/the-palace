@@ -1,0 +1,2925 @@
+{
+ "written": "2026-12-01T15:15:31.826Z",
+ "rows": [
+  {
+   "id": "808-bass",
+   "name": "808 Bass",
+   "notes": 4,
+   "branch": "written rhythm",
+   "lengths": 4,
+   "beats": 4,
+   "pattern": "one bar: a dotted quarter, an eighth, then two quarters; the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "808-kick",
+   "name": "808 Kick",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four on the floor, one bar; the last hit left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "909-kick",
+   "name": "909 Kick",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four on the floor, one bar; the last hit left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "acid-bass",
+   "name": "Acid Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, one bar; notes 3 and 5 tied to the one before (slide), accents on 1, 4, 7",
+   "verdict": "ok"
+  },
+  {
+   "id": "acid-lead",
+   "name": "Acid Lead",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, one bar; notes 3 and 5 tied to the one before (slide), accents on 1, 4, 7",
+   "verdict": "ok"
+  },
+  {
+   "id": "acid-sequence",
+   "name": "Acid Sequence",
+   "notes": 16,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteen sixteenths, one bar, looped twice; rests at steps 4, 8, 12; slides into steps 3, 7, 10, 14 (tied to the step before); accents at 1, 5, 7, 10, 14",
+   "verdict": "ok"
+  },
+  {
+   "id": "additive-drawbars",
+   "name": "Additive Drawbars",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held six seconds while the octave bar, then the sub bar, are pulled out",
+   "verdict": "ok"
+  },
+  {
+   "id": "additive-organ-drawbars",
+   "name": "Additive Organ Drawbars",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord in four staccato quarter notes, then held a bar; the staccato shows the switch",
+   "verdict": "ok"
+  },
+  {
+   "id": "adsr-walkthrough",
+   "name": "ADSR Walkthrough",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two seconds, then released and left to fade",
+   "verdict": "ok"
+  },
+  {
+   "id": "aftertouch-filter",
+   "name": "Aftertouch → Filter",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars; pressure rises from none to full over bar one and falls back over bar two",
+   "verdict": "ok"
+  },
+  {
+   "id": "alarm",
+   "name": "Alarm",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars, cut off",
+   "verdict": "ok"
+  },
+  {
+   "id": "amplitude-modulation",
+   "name": "Amplitude Modulation",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note three times, two seconds each: depth little, half, full",
+   "verdict": "ok"
+  },
+  {
+   "id": "arpeggiated-chord",
+   "name": "Arpeggiated Chord",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one major chord per beat, four beats: C, F, G, C, each held a full beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "arpeggio",
+   "name": "Arpeggio",
+   "notes": 6,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, two bars, up then down over the held C major chord; the delay rings into the last beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "auto-pan-pad",
+   "name": "Auto-Pan Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the four notes entering one per beat, then the chord held through bar two",
+   "verdict": "ok"
+  },
+  {
+   "id": "auto-wah-lfo-filter",
+   "name": "Auto-Wah (LFO → Filter)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four seconds: about one full LFO cycle",
+   "verdict": "ok"
+  },
+  {
+   "id": "bagpipe",
+   "name": "Bagpipe",
+   "notes": 7,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the first note held throughout as the drone key; over it the tune, one note per beat, no gaps between notes",
+   "verdict": "ok"
+  },
+  {
+   "id": "banjo",
+   "name": "Banjo",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a forward roll, one note per 16th, each key held a 16th; two beats, then the tail",
+   "verdict": "ok"
+  },
+  {
+   "id": "bell",
+   "name": "Bell",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three notes a beat apart, each left to ring over the next",
+   "verdict": "ok"
+  },
+  {
+   "id": "brass-lead",
+   "name": "Brass Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, detached, one bar; the second pair accented so the filter opens further",
+   "verdict": "ok"
+  },
+  {
+   "id": "brass-pad",
+   "name": "Brass Pad",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as four quarter-note stabs, then held a bar, released",
+   "verdict": "ok"
+  },
+  {
+   "id": "cc-decay-on-percussive",
+   "name": "CC → Decay on Percussive",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths for one bar, each a 16th long, while the controller rises from short to long",
+   "verdict": "ok"
+  },
+  {
+   "id": "cc73-cc72-attack-and-release",
+   "name": "CC73 / CC72 Attack and Release",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths for two bars; bar one with attack and release short, bar two with both long",
+   "verdict": "ok"
+  },
+  {
+   "id": "cc74-brightness",
+   "name": "CC74 Brightness",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held four bars while the controller rises from zero to full and back",
+   "verdict": "ok"
+  },
+  {
+   "id": "celesta",
+   "name": "Celesta",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, an arpeggio up and down, each an eighth long",
+   "verdict": "ok"
+  },
+  {
+   "id": "chip-arp-lead",
+   "name": "Chip Arp Lead",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the three notes arpeggiated upward at 1/32 for two bars, as one held chord would be",
+   "verdict": "ok"
+  },
+  {
+   "id": "choir-pad",
+   "name": "Choir Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held three bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "chord-stab",
+   "name": "Chord Stab",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord on the offbeat eighths, one bar: rest hit rest hit rest hit rest hit, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "chorus",
+   "name": "Chorus",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one triad held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "clap",
+   "name": "Clap",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "backbeat, one bar: hits on 2 and 4, the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "clarinet",
+   "name": "Clarinet",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an arpeggio up, one note per beat, the last held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "clave",
+   "name": "Clave",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "son clave, one bar: 1, the and of 2, 4, then 2 and 3 of the second bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "clavinet",
+   "name": "Clavinet",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths with rests, one bar, every note a 16th long and chopped",
+   "verdict": "ok"
+  },
+  {
+   "id": "closed-hi-hat",
+   "name": "Closed Hi-Hat",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "straight eighths, one bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "comb-filter-for-thinning",
+   "name": "Comb Filter for Thinning",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars, a beat of rest, then the same note again with the delay mix at zero for comparison",
+   "verdict": "ok"
+  },
+  {
+   "id": "comb-filter",
+   "name": "Comb Filter",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held six seconds: three with the delay swept by hand, three by the LFO",
+   "verdict": "ok"
+  },
+  {
+   "id": "conga",
+   "name": "Conga",
+   "notes": 3,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two quarters high and one on the low drum, the tumbao's end; the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "cowbell",
+   "name": "Cowbell",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the clave rhythm, one bar: hits on 1, the and of 2, 4; last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "crash",
+   "name": "Crash",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit on the downbeat, left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "cs-80-brass",
+   "name": "CS-80 Brass",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held three bars: plain for one, pressed into for the second, released into the third",
+   "verdict": "ok"
+  },
+  {
+   "id": "daft-punk-vocoder",
+   "name": "Daft Punk Vocoder",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held two bars; the modulator, not rendered, is a spoken phrase over it",
+   "verdict": "ok"
+  },
+  {
+   "id": "dark-pad",
+   "name": "Dark Pad",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one low chord held three bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "detuned-dubstep-growl",
+   "name": "Detuned Dubstep Growl",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars; the LFO at an eighth for the first bar, a sixteenth for the second",
+   "verdict": "ok"
+  },
+  {
+   "id": "distorted-lead",
+   "name": "Distorted Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, alternating hard and soft; the last held a bar into the delay",
+   "verdict": "ok"
+  },
+  {
+   "id": "donk",
+   "name": "Donk",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "offbeat eighths, one bar: rest donk rest donk rest donk rest donk",
+   "verdict": "ok"
+  },
+  {
+   "id": "downlifter",
+   "name": "Downlifter",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one short note on the downbeat; the fall plays out on its own",
+   "verdict": "ok"
+  },
+  {
+   "id": "drive-by-velocity",
+   "name": "Drive by Velocity",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; hard notes on 1, 4 and 7",
+   "verdict": "ok"
+  },
+  {
+   "id": "drone",
+   "name": "Drone",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "D2 held from the start, A2 added after two bars, both held to the end, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "drum-bass-sub",
+   "name": "Drum & Bass Sub",
+   "notes": 6,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a half-time line over one bar: long notes, each sliding into the next",
+   "verdict": "ok"
+  },
+  {
+   "id": "dub-siren",
+   "name": "Dub Siren",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held a beat and a half, then released; the rest is echoes",
+   "verdict": "ok"
+  },
+  {
+   "id": "dx7-e-piano",
+   "name": "DX7 E.Piano",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord twice, soft then hard, each held a bar; released cleanly",
+   "verdict": "ok"
+  },
+  {
+   "id": "envelope-curves",
+   "name": "Envelope Curves",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note twice, each held two seconds and released: exponential, then linear",
+   "verdict": "ok"
+  },
+  {
+   "id": "envelope-follower-delay",
+   "name": "Envelope-Follower Delay",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, each a 16th long, the velocities uneven on purpose",
+   "verdict": "ok"
+  },
+  {
+   "id": "envelope-pitch-attack-blip",
+   "name": "Envelope → Pitch (Attack Blip)",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four quarter notes up the chord, each held full length",
+   "verdict": "ok"
+  },
+  {
+   "id": "euclidean-pluck",
+   "name": "Euclidean Pluck",
+   "notes": 3,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "E(5,8) at sixteenths, two bars: x . x x . x x . ; the chord re-struck on every x",
+   "verdict": "ok"
+  },
+  {
+   "id": "eurorack-west-coast-bongo",
+   "name": "Eurorack West-Coast Bongo",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighth notes, one bar, a hand-drum pattern with hard and soft hits",
+   "verdict": "ok"
+  },
+  {
+   "id": "evolving-pad",
+   "name": "Evolving Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord's four notes landing one per beat, held four bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "explosion",
+   "name": "Explosion",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit on the downbeat, left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "fast-lfo-into-audio-range",
+   "name": "Fast LFO into Audio Range",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four bars while the LFO rate rises steadily from 5 Hz to above 20 Hz",
+   "verdict": "ok"
+  },
+  {
+   "id": "feedback-delay-texture",
+   "name": "Feedback Delay Texture",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two plucks a bar apart, each a sixteenth long; the loop runs to the end",
+   "verdict": "ok"
+  },
+  {
+   "id": "feedback-fm",
+   "name": "Feedback FM",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held six seconds while feedback rises from none to heavy",
+   "verdict": "ok"
+  },
+  {
+   "id": "feedback-to-the-edge",
+   "name": "Feedback to the Edge",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit on beat 1, a 16th long, then rest; the repeats fill the rest of the render",
+   "verdict": "ok"
+  },
+  {
+   "id": "filter-model-test",
+   "name": "Filter Model Test",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four seconds; the mod wheel sweeps the cutoff down onto the note and back",
+   "verdict": "ok"
+  },
+  {
+   "id": "filter-slope",
+   "name": "Filter Slope",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note twice: 12 dB, then 24 dB",
+   "verdict": "ok"
+  },
+  {
+   "id": "filter-thunk",
+   "name": "Filter Thunk",
+   "notes": 6,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a triad arpeggiated hard, then the same soft; quarter notes",
+   "verdict": "ok"
+  },
+  {
+   "id": "filter-types",
+   "name": "Filter Types",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note four times, one per type: lowpass, highpass, bandpass, notch",
+   "verdict": "ok"
+  },
+  {
+   "id": "flanger",
+   "name": "Flanger",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four bars, enough for the LFO to make a full round trip twice",
+   "verdict": "ok"
+  },
+  {
+   "id": "flute-lead",
+   "name": "Flute Lead",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, detached so each attack is heard; the last held",
+   "verdict": "ok"
+  },
+  {
+   "id": "flute",
+   "name": "Flute",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four notes, one per beat, the last held a bar; the wheel pushed up through the held note",
+   "verdict": "ok"
+  },
+  {
+   "id": "fm-bass",
+   "name": "FM Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; each held almost full length",
+   "verdict": "ok"
+  },
+  {
+   "id": "fm-bright-lead",
+   "name": "FM Bright Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar; the last note held two bars to hear the index fall",
+   "verdict": "ok"
+  },
+  {
+   "id": "fm-electric-piano",
+   "name": "FM Electric Piano",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord twice: soft, then hard; each held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "fm-percussion",
+   "name": "FM Percussion",
+   "notes": 4,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four hits, quarters, one bar; the third accented",
+   "verdict": "ok"
+  },
+  {
+   "id": "fm-two-operator",
+   "name": "FM Two-Operator",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three held notes, two seconds each, index swept from little to full in each: ratio 1:1, 2:1, 1:3.5",
+   "verdict": "ok"
+  },
+  {
+   "id": "fm-vs-additive-two-sines",
+   "name": "FM vs Additive: Two Sines",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held three bars; the modulator level swept from little to full over the hold",
+   "verdict": "ok"
+  },
+  {
+   "id": "formant-vowels",
+   "name": "Formant Vowels",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held eight seconds while the peaks move a - e - i - o - u",
+   "verdict": "ok"
+  },
+  {
+   "id": "free-running-vs-retriggered-oscillator",
+   "name": "Free-Running vs Retriggered Oscillator",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eight repeated eighth notes with a gap between each, so eight identical starts are heard",
+   "verdict": "ok"
+  },
+  {
+   "id": "gated-pad",
+   "name": "Gated Pad",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one minor-seventh chord held two bars; the gate chops it in eighths",
+   "verdict": "ok"
+  },
+  {
+   "id": "glass-bell-pad",
+   "name": "Glass / Bell Pad",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an open chord held three bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "glitch-stutter",
+   "name": "Glitch / Stutter",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "gong-long-decay",
+   "name": "Gong (Long Decay)",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note, tapped as a 16th, left to ring; a second one two bars later",
+   "verdict": "ok"
+  },
+  {
+   "id": "granular-cloud",
+   "name": "Granular Cloud",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held the whole length, released near the end",
+   "verdict": "ok"
+  },
+  {
+   "id": "granular-pad",
+   "name": "Granular Pad",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held four bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "growl-bass",
+   "name": "Growl Bass",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two bars: a whole note, a whole note; the LFO slow enough to cross one vowel per bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "guitar-pluck",
+   "name": "Guitar Pluck",
+   "notes": 6,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an E major chord strummed low to high, one note per 16th, held a bar, then released and left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "hammond-b3",
+   "name": "Hammond B3",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as four staccato quarter notes, then held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "hard-sync-sweep",
+   "name": "Hard Sync Sweep",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four seconds: the sweep up over the attack, down over the decay",
+   "verdict": "ok"
+  },
+  {
+   "id": "harmonic-series-oscillator-stack",
+   "name": "Harmonic-Series Oscillator Stack",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one low note held three bars, so the beating or its absence has time to show",
+   "verdict": "ok"
+  },
+  {
+   "id": "harmonica",
+   "name": "Harmonica",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a blues turn, one note per beat, the last held a bar with the wheel pushed up through it",
+   "verdict": "ok"
+  },
+  {
+   "id": "harp",
+   "name": "Harp",
+   "notes": 11,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a pentatonic run up, one note per 32nd, each key held only its own 32nd; then the tail",
+   "verdict": "ok"
+  },
+  {
+   "id": "harpsichord",
+   "name": "Harpsichord",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, one bar, an arpeggio up and down, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "hoover-bass",
+   "name": "Hoover Bass",
+   "notes": 4,
+   "branch": "written rhythm",
+   "lengths": 4,
+   "beats": 4,
+   "pattern": "one bar: a half note, a quarter, an eighth, an eighth; each held full length",
+   "verdict": "ok"
+  },
+  {
+   "id": "hoover",
+   "name": "Hoover",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord stabbed twice as eighths, then held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "horn-section",
+   "name": "Horn Section",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two stabs a beat apart, each a quarter long, then the chord held two bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "horns-low-sustain",
+   "name": "Horns (Low Sustain)",
+   "notes": 3,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as four quarter-note stabs, then held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "house-bass",
+   "name": "House Bass",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "offbeat eighths, one bar: rest C2 rest C2 rest C2 rest C2, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "impact",
+   "name": "Impact",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit on the downbeat, left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "infinite-shimmer",
+   "name": "Infinite Shimmer",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held one bar, released; the loop runs to the end",
+   "verdict": "ok"
+  },
+  {
+   "id": "interval-stack-fifth",
+   "name": "Interval Stack (Fifth)",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three single keys, a bar each, so each key is heard as a two-note chord",
+   "verdict": "ok"
+  },
+  {
+   "id": "inverted-filter-envelope",
+   "name": "Inverted Filter Envelope",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four half notes up the chord, each held full length",
+   "verdict": "ok"
+  },
+  {
+   "id": "juno-pad",
+   "name": "Juno Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one major-seventh chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "jupiter-brass",
+   "name": "Jupiter Brass",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as two half notes, then once held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "kalimba",
+   "name": "Kalimba",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, up and down the tines, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "karplus-strong-damping",
+   "name": "Karplus-Strong Damping",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four plucks, quarter notes, the last left to ring; played twice: damping open, then dark",
+   "verdict": "ok"
+  },
+  {
+   "id": "karplus-strong-string",
+   "name": "Karplus-Strong String",
+   "notes": 6,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an arpeggio up, one note per eighth, every key released at once after the last; the strings ring on",
+   "verdict": "ok"
+  },
+  {
+   "id": "key-filter-cutoff-keytracking",
+   "name": "Key → Filter Cutoff (Keytracking)",
+   "notes": 9,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same broken triad in three octaves, eighths, low to high",
+   "verdict": "ok"
+  },
+  {
+   "id": "key-pan",
+   "name": "Key → Pan",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an arpeggio climbing in fifths, eighths, bottom to top, then the last note left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "keytracked-decay",
+   "name": "Keytracked Decay",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the four notes struck together, held a 16th, left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "keytracked-lfo-rate",
+   "name": "Keytracked LFO Rate",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord struck together, held two bars, released",
+   "verdict": "ok"
+  },
+  {
+   "id": "keytracking",
+   "name": "Keytracking",
+   "notes": 6,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the run up twice, quarter notes: keytracking none, then full",
+   "verdict": "ok"
+  },
+  {
+   "id": "kick-layered-click-body-sub",
+   "name": "Kick Layered (click/body/sub)",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four on the floor, one bar; the last hit left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "koto",
+   "name": "Koto",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an eight-note in-scale phrase, one note per eighth, each key held its own eighth; the last rings",
+   "verdict": "ok"
+  },
+  {
+   "id": "lately-bass",
+   "name": "Lately Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighth notes, one bar, a new-jack line; accents on 1, 4 and 6",
+   "verdict": "ok"
+  },
+  {
+   "id": "layered-sub-tone",
+   "name": "Layered Sub + Tone",
+   "notes": 4,
+   "branch": "written rhythm",
+   "lengths": 4,
+   "beats": 4,
+   "pattern": "one bar: two eighths, an eighth rest, an eighth, then a half note",
+   "verdict": "ok"
+  },
+  {
+   "id": "legato-glide-default",
+   "name": "Legato Glide Default",
+   "notes": 6,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighth notes: note 2 tied to 1 (slide), note 3 separate (jump), 4 tied to 3, 5 separate, 6 tied to 5",
+   "verdict": "ok"
+  },
+  {
+   "id": "lfo-pan",
+   "name": "LFO → Pan",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord played note by note across one bar, held through bar two, released; played twice so the random pans differ",
+   "verdict": "ok"
+  },
+  {
+   "id": "lo-fi-hip-hop-keys",
+   "name": "Lo-Fi Hip-Hop Keys",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord twice, lazily behind the beat, each held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "lo-fi-tape-pad",
+   "name": "Lo-Fi Tape Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held three bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "low-res-notch-on-bass",
+   "name": "Low-Res Notch on Bass",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar: C2 C2 C2 C2 Eb2 Eb2 F2 F2, each held most of its length",
+   "verdict": "ok"
+  },
+  {
+   "id": "marimba",
+   "name": "Marimba",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "mellotron-choir",
+   "name": "Mellotron Choir",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held three bars, its notes entering one after another a sixteenth apart",
+   "verdict": "ok"
+  },
+  {
+   "id": "mellotron-strings",
+   "name": "Mellotron Strings",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held for twelve seconds, well past the tape's end, then released",
+   "verdict": "ok"
+  },
+  {
+   "id": "metallic-hit",
+   "name": "Metallic Hit",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit on the downbeat, a second softer on beat three",
+   "verdict": "ok"
+  },
+  {
+   "id": "minimoog-lead",
+   "name": "Minimoog Lead",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "five eighth notes rising, the last held a bar; each glides from the one before",
+   "verdict": "ok"
+  },
+  {
+   "id": "mod-wheel-vibrato-depth",
+   "name": "Mod Wheel → Vibrato Depth",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars; the wheel rises from zero to full over the first bar and falls back over the second",
+   "verdict": "ok"
+  },
+  {
+   "id": "modulation-matrix",
+   "name": "Modulation Matrix",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note four times, two seconds each, with one route on at a time: pitch, filter, amp, pulse width",
+   "verdict": "ok"
+  },
+  {
+   "id": "modulation-template-init-patch",
+   "name": "Modulation Template (Init Patch)",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four quarter notes at three velocities, the last held with the wheel raised and pressure added",
+   "verdict": "ok"
+  },
+  {
+   "id": "mono-vs-poly-vs-legato",
+   "name": "Mono vs Poly vs Legato",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the four notes as overlapping quarters, each held into the next; played three times: poly, mono retrigger, mono legato",
+   "verdict": "ok"
+  },
+  {
+   "id": "moog-bass",
+   "name": "Moog Bass",
+   "notes": 4,
+   "branch": "written rhythm",
+   "lengths": 4,
+   "beats": 4,
+   "pattern": "one bar: quarter, quarter, eighth, eighth with a rest between; each note slightly short",
+   "verdict": "ok"
+  },
+  {
+   "id": "music-box",
+   "name": "Music Box",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, climbing two octaves, each a 16th long; the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "narrow-pulse-into-formant",
+   "name": "Narrow Pulse into Formant",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three notes a bar each, the wheel rising from bottom to top across the first and falling across the third",
+   "verdict": "ok"
+  },
+  {
+   "id": "natural-vibrato",
+   "name": "Natural Vibrato",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars, then released",
+   "verdict": "ok"
+  },
+  {
+   "id": "neuro-bass",
+   "name": "Neuro Bass",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two bars: a whole note, a whole note",
+   "verdict": "ok"
+  },
+  {
+   "id": "noise-bed",
+   "name": "Noise Bed",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one key held the whole length; the band walks on its own",
+   "verdict": "ok"
+  },
+  {
+   "id": "noise-colors",
+   "name": "Noise Colors",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three two-second bursts: white, pink, brown",
+   "verdict": "ok"
+  },
+  {
+   "id": "noise-for-softness",
+   "name": "Noise for Softness",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one open chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "noise-oscillator-with-its-own-envelope",
+   "name": "Noise Oscillator with Its Own Envelope",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three separate notes a bar each, then the three together held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "noise-percussion",
+   "name": "Noise Percussion",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar: hats on the high notes, a snare on the low ones, accents on 1, 3, 5, 7; the last hit left to decay",
+   "verdict": "ok"
+  },
+  {
+   "id": "noise-wash",
+   "name": "Noise Wash",
+   "notes": 2,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two keys held four bars, the second landing a bar after the first, released together, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "oberheim-pad",
+   "name": "Oberheim Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one minor-seventh chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "oboe",
+   "name": "Oboe",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a slow turn, one note per beat, the last held a bar with the wheel up",
+   "verdict": "ok"
+  },
+  {
+   "id": "ocean-waves",
+   "name": "Ocean Waves",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held, three or four waves, then released",
+   "verdict": "ok"
+  },
+  {
+   "id": "octave-stack-weight-and-shimmer",
+   "name": "Octave Stack (Weight and Shimmer)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held three bars; osc2 swept from off to equal and back over the hold",
+   "verdict": "ok"
+  },
+  {
+   "id": "one-shot-trigger-mode",
+   "name": "One-Shot / Trigger Mode",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighth notes, one bar, every note only a 32nd long",
+   "verdict": "ok"
+  },
+  {
+   "id": "open-hi-hat",
+   "name": "Open Hi-Hat",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "offbeat eighths, one bar: rest hit rest hit rest hit rest hit; the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "orchestra-hit",
+   "name": "Orchestra Hit",
+   "notes": 5,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord on beats 1 and the 'and' of 2, then once on beat 4, each a sixteenth long; the hall rings after",
+   "verdict": "ok"
+  },
+  {
+   "id": "orchestral-strings",
+   "name": "Orchestral Strings",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord's notes landing a half-beat apart, held three bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "organ-bass",
+   "name": "Organ Bass",
+   "notes": 4,
+   "branch": "written rhythm",
+   "lengths": 4,
+   "beats": 3.5,
+   "pattern": "one bar: a half note, then three eighths with a rest; each note cut dead at its end",
+   "verdict": "ok"
+  },
+  {
+   "id": "organ",
+   "name": "Organ",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as four staccato quarter notes, then held a bar and cut off",
+   "verdict": "ok"
+  },
+  {
+   "id": "oscillator-drift",
+   "name": "Oscillator Drift",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held four seconds with drift, then the same chord four seconds without",
+   "verdict": "ok"
+  },
+  {
+   "id": "oscillator-mix-saw-square-tri-sine",
+   "name": "Oscillator Mix (Saw/Square/Tri/Sine)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note four times, two seconds each: saw, square, triangle, sine",
+   "verdict": "ok"
+  },
+  {
+   "id": "pan-flute",
+   "name": "Pan Flute",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four notes falling, one per beat, the last held a bar and released into the room",
+   "verdict": "ok"
+  },
+  {
+   "id": "parallel-dual-low-pass",
+   "name": "Parallel: Dual Low-Pass",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held eight seconds, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "parallel-flexible-notch-with-horns",
+   "name": "Parallel: Flexible Notch with Horns",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, each held most of its beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "parallel-low-pass-and-band-pass-accent",
+   "name": "Parallel: Low-Pass and Band-Pass Accent",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; accents on 1, 4 and 7",
+   "verdict": "ok"
+  },
+  {
+   "id": "parallel-twin-peaks",
+   "name": "Parallel: Twin Peaks",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a scale up, eighths, then the last held",
+   "verdict": "ok"
+  },
+  {
+   "id": "percussive-organ",
+   "name": "Percussive Organ",
+   "notes": 3,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as repeated eighths, one bar, then held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "phase-distortion-lead",
+   "name": "Phase-Distortion Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar; the last harder and held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "phase-distortion",
+   "name": "Phase Distortion",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four seconds swept by hand from none to full, then three quarter notes with the envelope doing it",
+   "verdict": "ok"
+  },
+  {
+   "id": "phaser",
+   "name": "Phaser",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a fifth held four bars; the LFO makes two full trips",
+   "verdict": "ok"
+  },
+  {
+   "id": "piano-damper",
+   "name": "Piano (Damper)",
+   "notes": 3,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held a bar and released, then the chord as staccato eighths for a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "pitch-bend-range",
+   "name": "Pitch Bend Range",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the note held one bar with a full bend up and back, at a whole step; then at a minor third; then at an octave",
+   "verdict": "ok"
+  },
+  {
+   "id": "pizzicato",
+   "name": "Pizzicato",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, each key a 16th long; the last note left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "pluck-bass",
+   "name": "Pluck Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; hard on 1, 4 and 7",
+   "verdict": "ok"
+  },
+  {
+   "id": "pluck-strike-release-decay",
+   "name": "Pluck / Strike (Release = Decay)",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four notes up the chord, each a 16th long, then the top note held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "pluck",
+   "name": "Pluck",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, an arpeggio up and down, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "portamento-bass",
+   "name": "Portamento Bass",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one bar: C2 then a tied Eb2 (slide), a separate G2, a tied F2 (slide), a separate C2",
+   "verdict": "ok"
+  },
+  {
+   "id": "portamento-control-phantom-note",
+   "name": "Portamento Control (Phantom Note)",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three notes a bar each with silence between; CC84 set a fifth below before the first and third, nothing before the second",
+   "verdict": "ok"
+  },
+  {
+   "id": "portamento",
+   "name": "Portamento",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes; the second and fourth tied to the note before (they glide), the others detached (they jump)",
+   "verdict": "ok"
+  },
+  {
+   "id": "prophet-sync-lead",
+   "name": "Prophet Sync Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four quarter notes, the last held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "pulse-12-5",
+   "name": "Pulse 12.5%",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; the last note tied, held a beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "pulse-25",
+   "name": "Pulse 25%",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; the last note held a beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "pulse-50-square",
+   "name": "Pulse 50% (Square)",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; the last note tied, held a beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "pulse-width-sweep",
+   "name": "Pulse Width Sweep",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held eight seconds: the first four swept by hand from 0.5 to 0.05, the next four by the LFO",
+   "verdict": "ok"
+  },
+  {
+   "id": "pulsing-bass",
+   "name": "Pulsing Bass",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "C2 held for two bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "pwm-bass",
+   "name": "PWM Bass",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two bars: a whole note, a whole note",
+   "verdict": "ok"
+  },
+  {
+   "id": "pwm-lead",
+   "name": "PWM Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar; then D4 held two bars so the width drifts through a cycle",
+   "verdict": "ok"
+  },
+  {
+   "id": "pwm-pad",
+   "name": "PWM Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held three bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four bars, then released",
+   "verdict": "ok"
+  },
+  {
+   "id": "reese-bass",
+   "name": "Reese Bass",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two bars: a whole note, then a whole note; the beat shows in the hold",
+   "verdict": "ok"
+  },
+  {
+   "id": "resonance-sweep",
+   "name": "Resonance Sweep",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one low note held through a full LFO cycle, three times: resonance little, moderate, self-oscillating",
+   "verdict": "ok"
+  },
+  {
+   "id": "resonator-chime",
+   "name": "Resonator Chime",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four strikes, one per beat, each a sixteenth long; the rings overlap and fade",
+   "verdict": "ok"
+  },
+  {
+   "id": "retrigger-vs-free-lfo-chords",
+   "name": "Retrigger vs Free LFO (Chords)",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "C3, then E3 a beat later, then G3 a beat after that; all three held to the end of bar two, then released",
+   "verdict": "ok"
+  },
+  {
+   "id": "reverb-as-long-release",
+   "name": "Reverb as Long Release",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held two bars, released, three bars of tail",
+   "verdict": "ok"
+  },
+  {
+   "id": "reverse-swell-and-stop",
+   "name": "Reverse (Swell and Stop)",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held for a full bar so the swell completes, then silence; twice",
+   "verdict": "ok"
+  },
+  {
+   "id": "rhythmic-stab",
+   "name": "Rhythmic Stab",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord on beat 1 of a two-bar phrase, a sixteenth long; the delay carries the rest",
+   "verdict": "ok"
+  },
+  {
+   "id": "ride",
+   "name": "Ride",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a swung ride pattern, one bar: eighths, the beat accented; the last stroke left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "rimshot",
+   "name": "Rimshot",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths on the off-beats of 2 and 4, a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "ring-mod-lead",
+   "name": "Ring-Mod Lead",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, detached, three beats; the last held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "ring-modulation",
+   "name": "Ring Modulation",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note three times, two seconds each: ratio 1:1, 1.5:1, 2.37:1",
+   "verdict": "ok"
+  },
+  {
+   "id": "riser",
+   "name": "Riser",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four bars then released on the downbeat of bar five",
+   "verdict": "ok"
+  },
+  {
+   "id": "sample-and-hold-melody",
+   "name": "Sample-and-Hold Melody",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "A2 held two bars; the LFO steps the pitch every sixteenth, quantized to A minor pentatonic",
+   "verdict": "ok"
+  },
+  {
+   "id": "sample-and-hold",
+   "name": "Sample and Hold",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars; the filter steps every eighth",
+   "verdict": "ok"
+  },
+  {
+   "id": "saturated-bass",
+   "name": "Saturated Bass",
+   "notes": 5,
+   "branch": "written rhythm",
+   "lengths": 5,
+   "beats": 4,
+   "pattern": "one bar: quarter, eighth, eighth, quarter, quarter; hard on 1, 3 and the last",
+   "verdict": "ok"
+  },
+  {
+   "id": "saw-lead",
+   "name": "Saw Lead",
+   "notes": 7,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, legato, one bar; the last note held a bar with the wheel pushed up over it",
+   "verdict": "ok"
+  },
+  {
+   "id": "saxophone",
+   "name": "Saxophone",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an arpeggio up, one note per beat, the last held two bars with aftertouch pressed in through the hold",
+   "verdict": "ok"
+  },
+  {
+   "id": "screech-lead",
+   "name": "Screech Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar; the last note held with a pitch bend up an octave and back",
+   "verdict": "ok"
+  },
+  {
+   "id": "seinfeld-slap-bass",
+   "name": "Seinfeld Slap Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a one-bar lick in eighths and sixteenths with a rest on beat 2; the octave on beat 3 pops hardest",
+   "verdict": "ok"
+  },
+  {
+   "id": "self-oscillating-filter-as-oscillator",
+   "name": "Self-Oscillating Filter as Oscillator",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, each released after a 16th",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-bring-out-the-noise",
+   "name": "Serial: Bring Out the Noise",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four seconds; the mod wheel raises the band-pass resonance from none to high over the first two",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-dual-notch-pad",
+   "name": "Serial: Dual Notch Pad",
+   "notes": 5,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held ten seconds, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-extreme-48-db",
+   "name": "Serial: Extreme 48 dB",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, each held most of its beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-flexible-band-pass",
+   "name": "Serial: Flexible Band-Pass",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, each held most of its beat; the mod wheel rises through the bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-notch-then-low-pass",
+   "name": "Serial: Notch then Low-Pass",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, each held most of its beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-notch-vs-band-pass-tug",
+   "name": "Serial: Notch vs Band-Pass Tug",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar, each held most of its beat",
+   "verdict": "ok"
+  },
+  {
+   "id": "serial-source-and-resonator",
+   "name": "Serial: Source and Resonator",
+   "notes": 6,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "an ascending line of six notes, eighths, then the last held",
+   "verdict": "ok"
+  },
+  {
+   "id": "seven-cent-detune",
+   "name": "Seven-Cent Detune",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held three bars so the slow beat is heard going round",
+   "verdict": "ok"
+  },
+  {
+   "id": "sh-101-bass",
+   "name": "SH-101 Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, one bar, a sequencer line: each step a short gate with a gap before the next",
+   "verdict": "ok"
+  },
+  {
+   "id": "shaker",
+   "name": "Shaker",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "straight eighths, one bar, loud on the beat and soft between",
+   "verdict": "ok"
+  },
+  {
+   "id": "shimmer-pad",
+   "name": "Shimmer Pad",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "short-delay-comb-filter",
+   "name": "Short Delay = Comb Filter",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four beats; the wheel rides from bottom to top over the hold and back down",
+   "verdict": "ok"
+  },
+  {
+   "id": "sid-lead",
+   "name": "SID Lead",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; the last note tied, held a beat so the width sweep is heard",
+   "verdict": "ok"
+  },
+  {
+   "id": "sidechained-pad",
+   "name": "Sidechained Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one major-seventh chord held two bars; the LFO ducks it on every quarter",
+   "verdict": "ok"
+  },
+  {
+   "id": "simple-delay",
+   "name": "Simple Delay",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three notes on beats 1, 2 and 3 of one bar, each a 16th long, then a bar of rest for the echoes",
+   "verdict": "ok"
+  },
+  {
+   "id": "sine-lead",
+   "name": "Sine Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, every note tied to the next so each slides in; the last held a bar with the wheel pushed up",
+   "verdict": "ok"
+  },
+  {
+   "id": "siren",
+   "name": "Siren",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "sitar",
+   "name": "Sitar",
+   "notes": 11,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a slow scale up and back down in eighths, each key held its own eighth; drone on D under it; the last note rings",
+   "verdict": "ok"
+  },
+  {
+   "id": "snare",
+   "name": "Snare",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "backbeat, one bar: hits on 2 and 4, the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "soft-lead",
+   "name": "Soft Lead",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, legato, one bar; the last held into a bar of release",
+   "verdict": "ok"
+  },
+  {
+   "id": "square-lead",
+   "name": "Square Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three eighths then the fourth note held for the rest of the bar and a bar more, long enough for the vibrato to arrive",
+   "verdict": "ok"
+  },
+  {
+   "id": "square-saw-octave-up-zipper",
+   "name": "Square + Saw Octave Up (Zipper)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held three bars; osc2 swept from off to half over the hold",
+   "verdict": "ok"
+  },
+  {
+   "id": "square-sub-techno-bass",
+   "name": "Square-Sub Techno Bass",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two bars: a whole note, a whole note; the duck at quarters",
+   "verdict": "ok"
+  },
+  {
+   "id": "stacked-fifth-pad",
+   "name": "Stacked Fifth Pad",
+   "notes": 2,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "D3 held a bar, A3 added for a bar, both released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "standard-sustaining",
+   "name": "Standard Sustaining",
+   "notes": 3,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held two bars, released; then three quarter notes",
+   "verdict": "ok"
+  },
+  {
+   "id": "steel-drum",
+   "name": "Steel Drum",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, a calypso arpeggio, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "stereo-width-by-detune-and-filter",
+   "name": "Stereo Width by Detune and Filter",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one triad held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "stereo-width-by-l-r-delay",
+   "name": "Stereo Width by L/R Delay",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four plucks on the beats of one bar, each a 16th long, then a bar of rest",
+   "verdict": "ok"
+  },
+  {
+   "id": "stereo-width",
+   "name": "Stereo Width",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held six seconds while spread opens from none to full",
+   "verdict": "ok"
+  },
+  {
+   "id": "string-machine",
+   "name": "String Machine",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one minor chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "strings-long-sustaining",
+   "name": "Strings (Long Sustaining)",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "sub-bass",
+   "name": "Sub Bass",
+   "notes": 4,
+   "branch": "written rhythm",
+   "lengths": 4,
+   "beats": 3,
+   "pattern": "one bar: two quarter notes, then two eighths, each held full length",
+   "verdict": "ok"
+  },
+  {
+   "id": "sub-boom",
+   "name": "Sub Boom",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit on the downbeat, left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "sub-drone-with-overtones",
+   "name": "Sub Drone with Overtones",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one low note held the whole length, released at the end",
+   "verdict": "ok"
+  },
+  {
+   "id": "sub-oscillator",
+   "name": "Sub Oscillator",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held six seconds while the sub level rises from off to equal",
+   "verdict": "ok"
+  },
+  {
+   "id": "supersaw-lead",
+   "name": "Supersaw Lead",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; the last note held a beat into the reverb tail",
+   "verdict": "ok"
+  },
+  {
+   "id": "supersaw-pad",
+   "name": "Supersaw Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one minor-seventh chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "svf-morph-in-motion",
+   "name": "SVF Morph in Motion",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held eight seconds, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "sweep-filter-whoosh",
+   "name": "Sweep (Filter Whoosh)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars, released; the sweep rises and falls inside it",
+   "verdict": "ok"
+  },
+  {
+   "id": "sweep-pad",
+   "name": "Sweep Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held four bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "switch-organ",
+   "name": "Switch (Organ)",
+   "notes": 3,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as four staccato eighths, then held one bar and released dead",
+   "verdict": "ok"
+  },
+  {
+   "id": "sync-bass",
+   "name": "Sync Bass",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one bar: four quarters, each held nearly full length",
+   "verdict": "ok"
+  },
+  {
+   "id": "sync-lead",
+   "name": "Sync Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, detached, one bar; the last held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "synth-brass",
+   "name": "Synth Brass",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three stabs a beat apart, each a quarter long, then the chord held two bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "synth-piano",
+   "name": "Synth Piano",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord twice: soft, then hard; each held a bar and released",
+   "verdict": "ok"
+  },
+  {
+   "id": "synthwave-bass",
+   "name": "Synthwave Bass",
+   "notes": 16,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, one bar; each a 32nd long",
+   "verdict": "ok"
+  },
+  {
+   "id": "synthwave-pluck",
+   "name": "Synthwave Pluck",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighth notes, one bar, an arpeggio up and down; the delay runs on after",
+   "verdict": "ok"
+  },
+  {
+   "id": "tape-loop",
+   "name": "Tape Loop",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "tb-303-line",
+   "name": "TB-303 Line",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths, one bar; steps 3 and 7 tied to the step before (slide), accents on 1, 4, 6",
+   "verdict": "ok"
+  },
+  {
+   "id": "techno-rumble-kick",
+   "name": "Techno Rumble Kick",
+   "notes": 1,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four on the floor, two bars; the rumble left to ring after the last hit",
+   "verdict": "ok"
+  },
+  {
+   "id": "tempo-synced-filter-lfo",
+   "name": "Tempo-Synced Filter LFO",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars at 1/8, then two bars at 1/8 triplet, over a straight-eighth count",
+   "verdict": "ok"
+  },
+  {
+   "id": "the-funny-envelope",
+   "name": "The Funny Envelope",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held a bar; then the same note tapped as four 32nd-long eighths, left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "thunder",
+   "name": "Thunder",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one hit, left to roll out",
+   "verdict": "ok"
+  },
+  {
+   "id": "timbale",
+   "name": "Timbale",
+   "notes": 3,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two on the high drum, one on the low, quarters; the last left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "tom",
+   "name": "Tom",
+   "notes": 3,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a fill: high, mid, low, each a quarter; the low tom left to ring",
+   "verdict": "ok"
+  },
+  {
+   "id": "toy-piano",
+   "name": "Toy Piano",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar, a nursery arpeggio, each a 16th long",
+   "verdict": "ok"
+  },
+  {
+   "id": "trance-pluck",
+   "name": "Trance Pluck",
+   "notes": 8,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "sixteenths on the offbeats, one bar, each note a sixteenth long; a bar of silence after for the echoes",
+   "verdict": "ok"
+  },
+  {
+   "id": "trance-supersaw",
+   "name": "Trance Supersaw",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord as four stabs on the off-beats of one bar, each an eighth long, then the delay tail",
+   "verdict": "ok"
+  },
+  {
+   "id": "tremolo-chord",
+   "name": "Tremolo Chord",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one major-seventh chord held two bars, then released",
+   "verdict": "ok"
+  },
+  {
+   "id": "tremolo-lfo-amp",
+   "name": "Tremolo (LFO → Amp)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held three seconds",
+   "verdict": "ok"
+  },
+  {
+   "id": "triangle-bass-nes",
+   "name": "Triangle Bass (NES)",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; notes 1, 4 and 7 a 16th long, the rest full eighths",
+   "verdict": "ok"
+  },
+  {
+   "id": "triangle-chip-bass",
+   "name": "Triangle Chip Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; each an eighth long with a tiny gap",
+   "verdict": "ok"
+  },
+  {
+   "id": "trumpet",
+   "name": "Trumpet",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a fanfare: three short notes a beat apart, the last held two bars with the wheel pushed up through it",
+   "verdict": "ok"
+  },
+  {
+   "id": "ui-blip",
+   "name": "UI Blip",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two blips a beat apart",
+   "verdict": "ok"
+  },
+  {
+   "id": "uk-garage-organ-bass",
+   "name": "UK Garage Organ Bass",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "a two-step line over one bar: short notes off the beat with rests between, each sliding into the next",
+   "verdict": "ok"
+  },
+  {
+   "id": "unison-and-detune",
+   "name": "Unison and Detune",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note four times, two seconds each: 1 voice, then 2, 4, 8 with detune widening",
+   "verdict": "ok"
+  },
+  {
+   "id": "unison-voices-budget",
+   "name": "Unison × Voices Budget",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "C3 at beat one, E3 at beat two, G3 at beat three, all held to bar three; the C3 is cut off as the G3 lands",
+   "verdict": "ok"
+  },
+  {
+   "id": "velocity-amplitude-and-filter",
+   "name": "Velocity → Amplitude and Filter",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four quarter notes, each harder than the last",
+   "verdict": "ok"
+  },
+  {
+   "id": "velocity-attack-negative",
+   "name": "Velocity → Attack (Negative)",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note four times, each a quarter note, softer to harder",
+   "verdict": "ok"
+  },
+  {
+   "id": "velocity-filter-envelope-amount",
+   "name": "Velocity → Filter Envelope Amount",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four quarter notes, each harder than the last, held long enough to hear the body settle",
+   "verdict": "ok"
+  },
+  {
+   "id": "velocity-filter",
+   "name": "Velocity → Filter",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the same note four times, quarter notes, each harder than the last",
+   "verdict": "ok"
+  },
+  {
+   "id": "velocity-lfo-rate",
+   "name": "Velocity → LFO Rate",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord struck together at four velocities, held two bars, released",
+   "verdict": "ok"
+  },
+  {
+   "id": "velocity-pitch-envelope-amount",
+   "name": "Velocity → Pitch Envelope Amount",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; accents on 1, 4 and 7",
+   "verdict": "ok"
+  },
+  {
+   "id": "vibraphone",
+   "name": "Vibraphone",
+   "notes": 4,
+   "branch": "line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the four notes rolled up as quick sixteenths, then held two bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "vibrato-fade-in-lfo-attack",
+   "name": "Vibrato Fade-In (LFO Attack)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held two bars, then released; the fade-in is in the first half second",
+   "verdict": "ok"
+  },
+  {
+   "id": "vibrato-lfo-pitch",
+   "name": "Vibrato (LFO → Pitch)",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held three seconds so the vibrato has time to fade in",
+   "verdict": "ok"
+  },
+  {
+   "id": "vinyl-crackle",
+   "name": "Vinyl Crackle",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held four bars",
+   "verdict": "ok"
+  },
+  {
+   "id": "vocal-formant-lead",
+   "name": "Vocal / Formant Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, legato, one bar; the last held two bars while the wheel rises from bottom to top",
+   "verdict": "ok"
+  },
+  {
+   "id": "vocal-pad",
+   "name": "Vocal Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held four bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "voice-priority-last-top-bottom",
+   "name": "Voice Priority: Last / Top / Bottom",
+   "notes": 6,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two triads a bar each, C major then F major, all keys struck together; only the lowest note of each sounds",
+   "verdict": "ok"
+  },
+  {
+   "id": "volume-vs-expression-cc7-cc11",
+   "name": "Volume vs Expression (CC7 / CC11)",
+   "notes": 3,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one chord held four bars; the expression controller swells from half to full across bars one and two and falls back across three and four",
+   "verdict": "ok"
+  },
+  {
+   "id": "warm-analog-pad",
+   "name": "Warm Analog Pad",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one major-seventh chord held two bars, released, tail to silence",
+   "verdict": "ok"
+  },
+  {
+   "id": "waveshaping",
+   "name": "Waveshaping",
+   "notes": 3,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three notes, two seconds each, soft to hard, with drive at light; then the last held while drive sweeps to heavy",
+   "verdict": "ok"
+  },
+  {
+   "id": "wavetable-chip",
+   "name": "Wavetable Chip",
+   "notes": 8,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "eighths, one bar; notes 1, 4 and 6 a 16th long, the rest full eighths",
+   "verdict": "ok"
+  },
+  {
+   "id": "wavetable-position-sweep",
+   "name": "Wavetable Position Sweep",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held eight seconds: four swept by hand from start to end, four by the LFO",
+   "verdict": "ok"
+  },
+  {
+   "id": "wavetable-scan-lead",
+   "name": "Wavetable Scan Lead",
+   "notes": 4,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar; the last held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "whistle",
+   "name": "Whistle",
+   "notes": 5,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "quarter notes, one bar and a beat; the last held",
+   "verdict": "ok"
+  },
+  {
+   "id": "white-noise-burst",
+   "name": "White Noise Burst",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "four bursts on the beats, one bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "wind",
+   "name": "Wind",
+   "notes": 1,
+   "branch": "one note held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "one note held six bars, then released to a long tail",
+   "verdict": "ok"
+  },
+  {
+   "id": "wobble-bass",
+   "name": "Wobble Bass",
+   "notes": 2,
+   "branch": "mono line on a grid",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two bars: a whole note, a whole note; the LFO at eighths",
+   "verdict": "ok"
+  },
+  {
+   "id": "woodblock",
+   "name": "Woodblock",
+   "notes": 3,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "two high and one low, quarters; a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "wurlitzer",
+   "name": "Wurlitzer",
+   "notes": 4,
+   "branch": "chord held",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "the chord twice: soft, then hard; each held a bar",
+   "verdict": "ok"
+  },
+  {
+   "id": "zap-laser",
+   "name": "Zap / Laser",
+   "notes": 3,
+   "branch": "hits",
+   "lengths": 0,
+   "beats": null,
+   "pattern": "three zaps on the first three beats, each a 16th long",
+   "verdict": "ok"
+  }
+ ]
+}

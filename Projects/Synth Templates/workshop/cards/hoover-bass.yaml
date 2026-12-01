@@ -71,7 +71,7 @@ render:
   tempo: 135
   note: [E1, E1, G1, A1]
   velocity: 110
-  pattern: "one bar: a half note, a quarter, a quarter; each held full length"
+  pattern: "one bar: a half note, a quarter, an eighth, an eighth; each held full length"
   length_s: 3.0
 
 mappings: {}

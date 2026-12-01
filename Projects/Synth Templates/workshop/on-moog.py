@@ -62,13 +62,18 @@ def rhythm(txt):
     """readPattern's written rhythm (build-site.py, 2026-12-01), the same rules: the note lengths listed before the first ';', in beats,
     read when there are three or more and two differ; a bar's shortfall goes where the length first changes if the pattern says
     'a rest between'. Returns [(beats, rest_after)] or None."""
-    body = re.sub(r"^[^:]*:", "", txt.lower()).split(";")[0]; out = []
+    body = re.sub(r"^[^:]*:", "", txt.lower()).split(";")[0]; out = []; named = {}
     for piece in re.split(r",|\bthen\b|\band\b", body):
         m = re.search(r"(?:\b(a|an|one|two|three|four)\s+)?(dotted\s+)?(whole|half|quarter|eighth|8th|sixteenth|16th)(?:[\s-]notes?|s)?\b", piece)
-        if m: out += [LEN[m[3]] * (1.5 if m[2] else 1)] * (NUM[m[1]] if m[1] else 1)
+        if not m: continue
+        d = LEN[m[3]] * (1.5 if m[2] else 1); n = NUM[m[1]] if m[1] else 1
+        if re.match(r"\s*rests?\b", piece[m.end():]):    # "an eighth rest": silence after the note before
+            if out: named[len(out) - 1] = named.get(len(out) - 1, 0) + n * d
+            continue
+        out += [d] * n
     if len(out) < 3 or len(set(out)) < 2: return None
-    gap = max(0, 4 - sum(out)); at = next((i for i in range(1, len(out)) if out[i] != out[i - 1]), -1) if "rest between" in body and gap > 0 else -1
-    return [(d, gap if i == at - 1 else 0) for i, d in enumerate(out)]
+    gap = max(0, 4 - sum(out) - sum(named.values())); at = next((i for i in range(1, len(out)) if out[i] != out[i - 1]), -1) if "rest between" in body and gap > 0 else -1
+    return [(d, named.get(i, 0) + (gap if i == at - 1 else 0)) for i, d in enumerate(out)]
 
 
 def schedule(card):

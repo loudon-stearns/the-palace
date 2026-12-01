@@ -97,3 +97,8 @@ What Synth Templates's steward cycles taught the page, and the changes to the ho
 
 15. A rhythm the voice misreads also misleads the fit: four even eighths never reach a note's held part, so the decay and sustain fitted on them were fitted to the attack alone, and the written quarters moved Serum's amp decay by 225 ms. *(offered by the steward, cycle 11)*
 - run · 2026-12-01 · cycle 11 · taught item 15
+
+## From cycle 12 — 2026-12-01
+
+16. Check a change to the voice's reader by running the voice's own function over every card, before and after, and diffing what each card plays; a rule loose enough to fix one card silently broke another that no eye would have caught. *(offered by the steward, cycle 12)*
+- run · 2026-12-01 · cycle 12 · taught item 16
