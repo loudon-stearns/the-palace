@@ -229,12 +229,12 @@ console.log('— the curve alone —');
     const quiet = CV.measure(-24, T, R4), inf = CV.measure(-6, T, Infinity);
     check('a tone under the threshold comes out pure, and the harmonics grow with the ratio', quiet.thd < 1e-6 && inf.thd > m.thd && m.thd > CV.measure(-6, T, 2).thd, `everything but the first, as a share of it: 2:1 ${(100 * CV.measure(-6, T, 2).thd).toFixed(1)}%, 4:1 ${(100 * m.thd).toFixed(1)}%, ∞:1 ${(100 * inf.thd).toFixed(1)}%`);
   }
-  // 5 · the test, as the piece measures it: the claim is "harmonics, not dynamics"
+  // 5 · the test, as the piece measures it: the claim is "still turns the loud down, and pays for it in harmonics"
   {
     const q = CV.measure(-24, T, R4), l = CV.measure(-6, T, R4), oq = ownMeasure(-24, T, R4), ol = ownMeasure(-6, T, R4);
     const gapPk = l.peak - q.peak, gapRms = l.rms - q.rms;
     check('the harmonics are there: a −6 dB note’s 3rd harmonic is 13 dB under its first, and all of them are 24% of it', Math.abs(dBv(ol.h[3] / ol.h[1]) + 13.3) < 0.1 && Math.abs(ol.thd - 0.243) < 0.005 && Math.abs(l.thd - ol.thd) < 0.001, `3rd ${dBv(ol.h[3] / ol.h[1]).toFixed(2)} dB; share ${(100 * ol.thd).toFixed(1)}% here, ${(100 * l.thd).toFixed(1)}% in the piece`);
-    check('the dynamics change too, against the page’s claim: peaks 18 dB apart come out 9 dB apart, where the rule puts them', Math.abs(l.peak - CV.curve(-6, T, R4)) < 1e-9 && Math.abs(q.peak + 24) < 1e-9 && Math.abs(gapPk - 9) < 1e-9 && Math.abs((ol.peak - oq.peak) - 9) < 1e-6, `loud note out at ${l.peak.toFixed(2)} dB, quiet at ${q.peak.toFixed(2)} dB; apart ${gapPk.toFixed(2)} dB in the piece, ${(ol.peak - oq.peak).toFixed(2)} dB here`);
+    check('the loud comes down, as the page claims: peaks 18 dB apart come out 9 dB apart, where the rule puts them', Math.abs(l.peak - CV.curve(-6, T, R4)) < 1e-9 && Math.abs(q.peak + 24) < 1e-9 && Math.abs(gapPk - 9) < 1e-9 && Math.abs((ol.peak - oq.peak) - 9) < 1e-6, `loud note out at ${l.peak.toFixed(2)} dB, quiet at ${q.peak.toFixed(2)} dB; apart ${gapPk.toFixed(2)} dB in the piece, ${(ol.peak - oq.peak).toFixed(2)} dB here`);
     check('by average level they come out 10.7 dB apart: the curve leaves the loud note 1.7 dB louder than a fader would', Math.abs(gapRms - 10.68) < 0.05 && Math.abs(gapRms - (ol.rms - oq.rms)) < 0.01, `${gapRms.toFixed(2)} dB in the piece, ${(ol.rms - oq.rms).toFixed(2)} dB here; the fader’s gap is the peaks’, 9 dB`);
     const g = lin(CV.gainDb(-6, T, R4)), fad = ownMeasure(-6, T, R4, (x) => g * x);
     check('a fader moved once a note puts the peak in the same place and adds no harmonics', Math.abs(fad.peak - l.peak) < 1e-9 && fad.thd < 1e-6, `peak ${fad.peak.toFixed(2)} dB; everything but the first ${fad.thd.toExponential(1)} of it`);

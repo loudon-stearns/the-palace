@@ -68,6 +68,20 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="changed-2026-12-01-the-curves-claim" -->
+### 2026-12-01 — The curve's claim changed to what its lesson measured
+
+The first lesson tested the claim that closes the entry's section The curve and found it half wrong (the entry below, 2026-11-30). The working session put a new sentence to Loudon and relays his answer: "Yes, change it". So the section's claim now reads: with no memory a compressor still turns the loud down, and pays for it in harmonics, because the gain moves inside every cycle. He was shown that sentence word for word.
+
+The Plan's first test line changed with it, to "the loud comes down, and harmonics appear with it". That wording is the working session's; he was told the line would change, and has not read it.
+
+The lesson's last step now tests the new claim and finds it holds, each part: the loud note comes down to where the rule puts it, and the harmonics are there. Only its words changed. The sound, the drawing and the measuring are what they were.
+
+**Artifacts:**
+- [the curve alone](Projects/Compressor Design/Compressor Design — rich — the curve alone.html)
+
+<sub>hand-appended · lesson reworded · sketch · proposal · the bundle's check 53 PASS, the piece checker 0 errors; seen in headless Chromium only; nobody has heard it and no challenger has read it</sub>
+<!-- /scroll:entry -->
 <!-- scroll:entry id="plan-2026-12-01T09-21-45-05-00" -->
 ### 2026-12-01 — Plan revised: the first move's test follows the curve's new claim
 
