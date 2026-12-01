@@ -108,7 +108,12 @@
    "doubt": 0.25,
    "time_to_believe": 2.5,
    "far_hush": 18,
-   "entrain": 0,
+   "entrain": [
+    1,
+    0,
+    0,
+    0
+   ],
    "prior_shape": [
     0,
     1
@@ -125,7 +130,12 @@
     8,
     1.5
    ],
-   "level": -4
+   "level": [
+    -10,
+    -4,
+    -4,
+    -4
+   ]
   },
   {
    "name": "7 Last hypothesis: low A and E over the painted belief, then let go",

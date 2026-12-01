@@ -23,7 +23,7 @@
       "doubt": 0.25, "time_to_believe": 2.5, "far_hush": 18, "entrain": [0, 1], "prior_shape": 0, "prior_tone": 0, "register": 64, "register_width": 8, "level": [-4, -10],
       "notes": [[0, 15.75, 36, 105], [0, 15.75, 55, 85], [0, 15.75, 62, 85], [0, 15.75, 64, 80], [0, 15.75, 71, 75]] },
     { "name": "6 Let go: the belief fades into a painted prior humming A minor pentatonic", "bars": 4,
-      "doubt": 0.25, "time_to_believe": 2.5, "far_hush": 18, "entrain": 0, "prior_shape": [0, 1], "prior_tone": [0, 0.7], "register": [64, 57], "register_width": [8, 1.5], "level": -4,
+      "doubt": 0.25, "time_to_believe": 2.5, "far_hush": 18, "entrain": [1, 0, 0, 0], "prior_shape": [0, 1], "prior_tone": [0, 0.7], "register": [64, 57], "register_width": [8, 1.5], "level": [-10, -4, -4, -4],
       "notes": [] },
     { "name": "7 Last hypothesis: low A and E over the painted belief, then let go", "bars": 4,
       "doubt": 0.25, "time_to_believe": 2.5, "far_hush": 18, "entrain": 0, "prior_shape": 1, "prior_tone": 0.7, "register": 57, "register_width": 1.5, "level": -4,

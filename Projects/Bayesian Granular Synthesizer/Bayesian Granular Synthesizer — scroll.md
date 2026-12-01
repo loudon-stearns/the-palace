@@ -15,32 +15,32 @@ forward_vector: "I am Bayesian Granular Synthesizer's scroll — the one page th
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T16:46:25.427Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-01T16:52:26.742Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 8 · last ran 2026-12-01 (today)
-- **Plan:** agreed 2026-11-10 (22 days ago) · 4 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 9 · last ran 2026-12-01 (today)
+- **Plan:** agreed 2026-11-10 (22 days ago) · 5 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — Belief Cloud has a stage piece: a 93-second Live Set, the same score heard through the engine, and the helix moving beside it. (`bgs-steward-021`)
-- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
+- **Last shipped:** 2026-12-01 (today) — The stage piece now plays through the real Belief Cloud plugin, matching the engine within 0.1 dB, and a loud snap is gone from its score. (`bgs-steward-023`)
+- **Last commit touching this project:** 2026-12-01 `754c7939` — steward(Bayesian Granular Synthesizer): cycle 8 — SPINNING UP. HOME: [Bayesian Granular Synthesizer](?deck=STATE&entry=Pr…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-01 — cycle 8 · taught item 11, proposed items 12, 13 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-01 — cycle 9 · taught item 14
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 4 — items 7, 8, 12, 13; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 13, from cycle 8 — 2026-12-01 — [[Bayesian Granular Synthesizer — tuning]]
+- **Latest lesson:** item 14, from cycle 9 — 2026-12-01 — [[Bayesian Granular Synthesizer — tuning]]
 
 ### Where this stands
 
-Bayesian Granular Synthesizer is a grain cloud where the notes you hold are evidence. With nothing held it clicks. Hold a chord and the cloud slowly comes to believe it, and grains near your notes grow long and pure. Since 11 November it has been a real plugin, Belief Cloud, installed as VST3 and AU. The plan you adopted on 10 November had four steps: build the plugin (done), paint the prior on its screen (done), try grain entrainment, and finally take the stage with a Live Set and a short piece for Loudon Live with the helix on screen. On 30 November you kept Entrain as a playable knob, off by default. This cycle made the stage piece, A Chord Is a Hypothesis. It is a 93-second Live Set tha…
+Bayesian Granular Synthesizer is a grain cloud where the notes you hold are evidence. With nothing held it clicks; hold a chord and the cloud slowly comes to believe it. Since 11 November it has been a real plugin, Belief Cloud, installed as VST3 and AU. Of the plan you adopted on 10 November, the plugin, the painted prior and the Entrain knob are done. The last step is taking the stage: earlier today I made the stage piece, A Chord Is a Hypothesis, a 93-second Live Set in seven sections. But that take came from the bare engine, with every knob exact on every sample, which is not how Live plays it. This cycle I played the same score through the real plugin, the way Live drives it: knobs mov…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 1:** Nobody has listened yet, and nobody has played it in Live. _(in 6 notes, the latest cycle 8)_
-- **rough since cycle 2:** The Set hasn't been opened in Live either, and the take is the engine, not the plugin inside Live. _(in 2 notes, the latest cycle 8)_
+- **rough since cycle 1:** Nobody has listened yet, and nobody has played it in Live. _(in 7 notes, the latest cycle 9)_
+- **rough since cycle 2:** The plugin take ran in a test host, not inside Live, so Live's own automation timing and its Limiter aren't in it. _(in 3 notes, the latest cycle 9)_
 
 ### Open asks
 
@@ -60,6 +60,7 @@ _None._
 
 ### Runs
 
+- 2026-12-01 — cycle 9 · taught item 14
 - 2026-12-01 — cycle 8 · taught item 11, proposed items 12, 13 for canon
 - 2026-11-11 — cycle 7 · taught item 9, proposed item 10 for canon
 - 2026-11-11 — cycle 6 · taught item 6, proposed items 7, 8 for canon
@@ -107,6 +108,54 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="bgs-steward-023" -->
+### 2026-12-01 — cycle 9 — The stage piece now plays through the real Belief Cloud plugin, matching the engine within 0.1 dB, and a loud snap is gone from its score.
+> shipped · plugin take matches engine · only your ears and Live are left
+
+The template's test host can run the real plugin's audio callback, the same code Live calls. stage/render_plugin.py feeds it the stage score at Live's buffer size and compares the result with the engine take. They match: every section within 0.1 dB, 99.5 % of quarter seconds within 0.5 dB, worst 0.68 dB (in the Doubt section, where that knob only takes effect when the belief updates), waveform correlation 0.999. At 128-sample buffers it was closer still.
+
+The first comparison had one outlier, and it was a score problem, not a plugin problem. At the start of the sixth section (the chord lets go and the painted prior takes over), Entrain jumped from 1 to 0 and Level from −10 back to −4 dB on the same sample, while the locked chord was still ringing. That gave one quarter second 4.8 dB louder than the one before it, and the loudest moment of the piece (−3.4 dB) was that snap, not the music. The engine played the jump raw; the plugin smoothed it, so they disagreed by 0.8 dB there. I tried three ways of easing it and kept the one where the two knobs ride together over the section's first bar: Entrain fades out as Level comes back up, so the 7.5 dB that entrainment adds stays cancelled as it leaves. The piece now peaks at −5.8 dB, and the sixth section sits at −22.9 dB RMS, in the middle of the other sections' −21.5 to −24.1. The Live Set, the engine take, the helix replay and stage.html were all remade from the revised score; the Set passes the Live Set writer's own check.
+
+**Artifacts:**
+- [the stage piece through the real plugin, as Live would drive it: the take to listen to (stays on this Mac)](Projects/Bayesian Granular Synthesizer/stage/a-chord-is-a-hypothesis-plugin-512.wav)
+- [loudness every quarter second, plugin over engine, and the difference beneath](Projects/Bayesian Granular Synthesizer/stage/plugin-vs-engine-512.png)
+- [the Live Set, remade with the eased sixth section](Projects/Bayesian Granular Synthesizer/stage/A Chord Is a Hypothesis.als)
+- [the engine take, remade from the revised score (stays on this Mac)](Projects/Bayesian Granular Synthesizer/stage/a-chord-is-a-hypothesis.wav)
+- [the take with the belief helix beside it, rebuilt](Projects/Bayesian Granular Synthesizer/stage/stage.html)
+- [the script: score → real plugin → compared with the engine](Projects/Bayesian Granular Synthesizer/stage/render_plugin.py)
+- [the numbers behind the picture](Projects/Bayesian Granular Synthesizer/stage/plugin-vs-engine-512.json)
+- [the score, sixth section eased](Projects/Bayesian Granular Synthesizer/stage/score.json)
+- [the writer's knob automation, remade from the score](Projects/Bayesian Granular Synthesizer/stage/stage.live-set.json)
+- [section levels of the new engine take](Projects/Bayesian Granular Synthesizer/stage/stage-levels.json)
+- [helix replay frames, remade](Projects/Bayesian Granular Synthesizer/stage/frames.json)
+- [the stage folder's notes](Projects/Bayesian Granular Synthesizer/stage/README.md)
+
+_A Chord Is a Hypothesis — the real plugin (512-sample buffers) against the engine_
+| section | plugin dB RMS | engine dB RMS | difference |
+| --- | --- | --- | --- |
+| 1 Fog | −22.45 | −22.45 | 0.00 |
+| 2 Evidence | −23.03 | −23.03 | 0.00 |
+| 3 Doubt | −24.10 | −24.09 | −0.01 |
+| 4 Change of mind | −22.89 | −22.89 | 0.00 |
+| 5 Lock | −21.47 | −21.46 | −0.01 |
+| 6 Let go (before the fix) | −21.82 | −21.74 | −0.09 |
+| whole piece peak, after the fix | −5.9 | −5.8 | −0.1 |
+
+_Changed in the workshop:_ README — Adds the plugin render and how close it came, the eased sixth section and why, and narrows what isn't done to listening and Live.
+
+_Left rough:_ Nobody has listened yet, and nobody has played it in Live. The plugin take ran in a test host, not inside Live, so Live's own automation timing and its Limiter aren't in it. Both are now things only you can do: everything I can check from here matches.
+
+_Next moves named:_ Listen to the plugin take; if a section reads wrong by ear, I change the score and remake all four outputs from it in one command · Open A Chord Is a Hypothesis.als in Live 12 and press play: that is the first real performance · After that: a short program note for Loudon Live, and a 'play it yourself' version of the Set with the knobs left free
+<sub>`bgs-steward-023` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-e7e6a80a8a" -->
+### 2026-12-01 — cycle 9
+
+taught item 14
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="bgs-steward-021" -->
 ### 2026-12-01 — cycle 8 — Belief Cloud has a stage piece: a 93-second Live Set, the same score heard through the engine, and the helix moving beside it.
 > shipped · Set checked clean, not yet opened in Live · steward leans you open the Set

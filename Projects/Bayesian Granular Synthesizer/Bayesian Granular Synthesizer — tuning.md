@@ -83,3 +83,8 @@ What Bayesian Granular Synthesizer's steward cycles taught the page, and the cha
     >   - Progressed (2026-12-01, [[Bayesian Granular Synthesizer — scroll]]): a stage piece, *A Chord Is a Hypothesis* — a 93-second Live Set for Belief Cloud in seven sections (fog, evidence, doubt, change of mind, lock, let go into a painted prior, a last hypothesis), with the same score rendered through the engine and played beside the belief helix. Not yet heard or performed.
 
 - run · 2026-12-01 · cycle 8 · taught item 11, proposed items 12, 13 for canon
+
+## From cycle 9 — 2026-12-01
+
+14. A knob that jumps at a section boundary is played raw by the engine but smoothed by the plugin, so the score's loudest moment can be an artifact of the jump; two knobs that compensate each other (Entrain and Level) have to ride together, never one stepping while the other holds. *(offered by the steward, cycle 9)*
+- run · 2026-12-01 · cycle 9 · taught item 14

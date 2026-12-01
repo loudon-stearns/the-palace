@@ -1,5 +1,5 @@
 {
- "peak_db": -3.37,
+ "peak_db": -5.83,
  "secs": 92.5,
  "sections": [
   {
@@ -51,8 +51,8 @@
    "section": "6 Let go: the belief fades into a painted prior humming A minor pentatonic",
    "from_s": 66.7,
    "to_s": 80.0,
-   "rms_db": -21.7,
-   "peak_db": -3.4,
+   "rms_db": -22.9,
+   "peak_db": -5.8,
    "mean_grain_cycles": 8.2,
    "doubt_share": 0.71
   },

@@ -1,0 +1,72 @@
+{
+ "block": 512,
+ "secs": 92.5,
+ "plugin_peak_db": -5.93,
+ "engine_peak_db": -5.83,
+ "quarter_seconds": 370,
+ "quarter_second_diff_db": {
+  "median": 0.0,
+  "worst": 0.684,
+  "within_0_5": 0.995
+ },
+ "worst_quarter_at_s": 31.33,
+ "waveform_correlation": 0.9991,
+ "sections": [
+  {
+   "section": "1 Fog",
+   "from_s": 0.8,
+   "plugin_rms_db": -22.45,
+   "engine_rms_db": -22.45,
+   "diff_db": 0.0,
+   "plugin_peak_db": -7.75
+  },
+  {
+   "section": "2 Evidence",
+   "from_s": 6.7,
+   "plugin_rms_db": -23.03,
+   "engine_rms_db": -23.03,
+   "diff_db": -0.0,
+   "plugin_peak_db": -10.08
+  },
+  {
+   "section": "3 Doubt",
+   "from_s": 26.7,
+   "plugin_rms_db": -24.1,
+   "engine_rms_db": -24.09,
+   "diff_db": -0.01,
+   "plugin_peak_db": -9.05
+  },
+  {
+   "section": "4 Change of mind",
+   "from_s": 40.0,
+   "plugin_rms_db": -22.89,
+   "engine_rms_db": -22.89,
+   "diff_db": 0.0,
+   "plugin_peak_db": -8.24
+  },
+  {
+   "section": "5 Lock",
+   "from_s": 53.3,
+   "plugin_rms_db": -21.47,
+   "engine_rms_db": -21.46,
+   "diff_db": -0.01,
+   "plugin_peak_db": -8.31
+  },
+  {
+   "section": "6 Let go",
+   "from_s": 66.7,
+   "plugin_rms_db": -22.88,
+   "engine_rms_db": -22.87,
+   "diff_db": -0.01,
+   "plugin_peak_db": -5.93
+  },
+  {
+   "section": "7 Last hypothesis",
+   "from_s": 80.0,
+   "plugin_rms_db": -22.68,
+   "engine_rms_db": -22.69,
+   "diff_db": 0.0,
+   "plugin_peak_db": -7.98
+  }
+ ]
+}
