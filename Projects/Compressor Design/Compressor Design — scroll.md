@@ -68,6 +68,15 @@ Develop a full plan to create an entire set of lessons that demonstrate to great
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="changed-2026-12-02-the-knee-says-what-its-lesson-measured" -->
+### 2026-12-02 — The knee says what its lesson measured
+
+The knee lesson measured something the entry's section The knee did not say: a knee turns the levels near the threshold down more than a corner does. That has sat as an open offer on the rich face since the lesson was rebuilt (the entries below, 2026-12-01). The working session put a sentence to Loudon and relays his answer: "Yes, add it". So the section now carries one more sentence, after the one about the share growing as a square: "So inside its width a knee turns down a little more than the corner does, most at the threshold, by (1 − 1/R) × W ÷ 8 dB, and it starts half its width under." The wording is the working session's. He was shown it word for word.
+
+Nothing was made. The lesson already teaches this in its last step and the bundle's check holds it, so the piece stands as it was, and its section is stamped against the new prose. It is still a proposal: his yes was to the sentence, not to the lesson, which he has not yet seen or heard as it now stands. The offer is marked taken. One offer is left open, the one for Blood Compressor's page.
+
+<sub>hand-appended · entry sentence added · no piece changed · the bundle's check 73 PASS; the sentence's sum checked again apart from the lesson's code, at five ratios and four widths</sub>
+<!-- /scroll:entry -->
 <!-- scroll:entry id="challenged-2026-12-01-the-first-two-lessons" -->
 ### 2026-12-01 — The first two lessons, challenged, kept and repaired
 

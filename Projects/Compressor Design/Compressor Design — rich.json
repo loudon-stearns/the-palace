@@ -76,7 +76,8 @@
       "section": "The knee",
       "kind": "claim-change",
       "what": "§ The knee does not say that a knee turns the levels near the threshold down more than a corner does. The lesson rebuilt on the first lesson measures it: inside the knee the curve lies under the corner's, most at the threshold, by (1 − 1/R) × W ÷ 8, which is 0.56 dB at 4:1 with a 6 dB knee; and the knee starts acting W/2 under the threshold, so a tone 1 dB under the threshold comes out clean through the corner and bent through a 6 dB knee. In the first lesson's phrase a 6 dB knee turns down only the note on the threshold more than the corner does, and a 24 dB knee reaches the quiet notes. An addition to the section for Loudon to take or decline; no wording is suggested here.",
-      "status": "open"
+      "status": "taken",
+      "note": "taken · 2026-12-02, via chat · § The knee now says it, in one sentence after the one that ends \"…the square of how far into the knee the level has come\": \"So inside its width a knee turns down a little more than the corner does, most at the threshold, by (1 − 1/R) × W ÷ 8 dB, and it starts half its width under.\" The wording is the working session's; Loudon was shown it word for word and answered \"Yes, add it\", relayed by the working session. The lesson already taught it and the bundle's check holds it, so the piece is unchanged and its section is re-stamped, still a proposal"
     }
   ],
   "sections": [
@@ -263,8 +264,8 @@
           "height": 1500
         }
       ],
-      "made_against": "337564bfe7da",
-      "stamped": "2026-12-01"
+      "made_against": "236412799f4f",
+      "stamped": "2026-12-02"
     }
   ]
 }

@@ -96,7 +96,7 @@ The hard curve turns a corner at the threshold. A knee of width W dB rounds it.
 out = in + (1/R − 1) × (in − T + W/2)² / (2W)        |in − T| ≤ W/2
 ```
 
-Within half the knee's width either side of the threshold, the output is the input less a share of the full reduction, and the share grows as the square of how far into the knee the level has come.
+Within half the knee's width either side of the threshold, the output is the input less a share of the full reduction, and the share grows as the square of how far into the knee the level has come. So inside its width a knee turns down a little more than the corner does, most at the threshold, by (1 − 1/R) × W ÷ 8 dB, and it starts half its width under.
 
 The quadratic is not arbitrary. It is the one parabola that leaves the lower line and joins the upper with no jump in slope ([[Quadratic Interpolation in DSP]]). A hard knee is a sudden change in the curve's slope, and its harmonics fall about 12 dB per octave. The quadratic knee turns the slope gradually, so they fall about 18 dB per octave: not bounded, but quieter, sooner. That was measured on a tone through this curve with no detector in front. In a whole compressor the detector smooths the level first, and the knee shapes how the gain moves.
 
