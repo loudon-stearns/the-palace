@@ -62,6 +62,8 @@ forward_vector: "I am a catalog of base presets that teach: house bass, super sa
 
 ![[Synth Templates — hero.png]]
 
+**The catalog opens here:** [http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html](http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html). It is where the cards are read, played and reviewed. If the address does not load, the answers server is not running: from the palace folder run `node _ops/loudon-eval/eval-server.mjs` (or start the `answers` launch entry), then open the address again. Sending a review to the board also needs STIGMERGY running.
+
 A catalog of base default presets, called templates, that teach basic synthesis and give learners one language that holds across synthesizers. "House Bass: mono, square, percussive filter envelope." "Super Saw: poly, unison detuned saws, low-pass." Each is a card, and a card is three things.
 
 **The settings, split in two.** The *essential* settings are what make the sound that sound: the waveform, whether it is mono or poly, that the filter envelope has no sustain. The *taste* settings are what a player moves: cutoff, resonance amount, release length. The split is the lesson. A learner who can say which knobs are structural and which are theirs has understood the patch, not copied it. The words for ranges come from the perceptual regions [[Generative Audio Devices]] and [[Generative Preset Development]] already use, *snappy*, *dark*, *open*, *sub*, so the catalog speaks the vocabulary the palace's synth profiles will be labelled in.
