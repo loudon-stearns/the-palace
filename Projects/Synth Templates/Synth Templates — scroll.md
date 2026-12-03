@@ -120,6 +120,20 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-2026-12-02-card-review" -->
+### 2026-12-02 — The card review method: assess every card, then correct them all from the assessments
+
+Loudon: "I need to do more review on each. card, lets make a review method where I can assess the cards and we can then take the assessments to correct all cards, most of this is about how we are rendering the cards, but there may also be some specific issues with individual cards." Not a plan move; the plan stands as agreed.
+
+Every card page now carries a review panel: previous, next and next unreviewed (the ← and → keys and `u`), a note for the card, Clean, and issues. An issue is a short label coined once and attached to many cards with a click, filed under `sheet`, `sound`, `text` or `page`, and it can be marked as holding for every card. That shape follows his words: most of what is wrong is in how the cards are rendered, so the same fault should be named once and counted, not typed 292 times. The catalog marks each row and filters to Unreviewed or Has issues, and `#/reviews` is the worklist, ranked by how many cards carry each issue. It replaces the single free text box and its clipboard export.
+
+The way back is the palace's own ([[Review Layer]] § How the answers come back). The page loads `_ops/loudon-eval/answers.js`; opened through the answers server, **Send to the board** posts a `card-review` answer on Synth Templates, each send carrying only what changed since the last. `python3 workshop/reviews-report.py` folds the sends off the board into one worklist and lists the board notes to close with `take-answer.mjs`. The working copy stays in the browser (`synth-templates-reviews-v2`), per address, so the review is done at `http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html`. The README's Card review paragraph has the whole of it. Commit `dc458d9b`.
+
+**The miss, named.** The first version had a return path of its own, a `serve-site.py` with a PUT endpoint. Loudon, mid-build: "we have a general review layer for stigmergy, are we reusing our system?" It was not. The working session had searched the site's code for prior art, not the palace ([[Search Before You Build]]). The private server was removed before anything was committed, and the return path rebuilt on the answers server.
+
+_Left rough:_ No real send has happened. The panel, the catalog marks and the worklist were checked in the browser pane through 8211, the send logic with the poster stubbed, the copy fallback with the real `answers.js`, and the report against a scratch board and then the real one (292 cards, nothing sent yet). A real post to the board, the review note it should raise there, and the path from inside a rich face are unproved; his first Send is the first real one.
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-steward-034" -->
 ### 2026-12-01 — cycle 12 — I checked every card's written rhythm against what the site's voice plays. Two were wrong, both are fixed, and seven cards now play as written.
 > shipped · 292 cards audited, 0 misread · steward leans keep the audit in every reader change
