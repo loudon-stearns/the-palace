@@ -33,11 +33,13 @@ PORT = 4477
 BUTTONS = [
     ("SETUP",     "setup",     "frame live's window, then check the rig", ""),
     ("CHECK",     "check",     "preflight only -- changes nothing",       ""),
+    ("SCENES",    "scenes",    "build or repair the two body scenes",     ""),
     ("LEVELS",    "levels 5",  "watch real meters for 5s",                ""),
     ("SHOW",      "show",      "what is queued",                          ""),
-    ("TAKE",      "take",      "card up, roll, cut to live",              "hot"),
-    ("STOP",      "stop",      "end frame, stop, rename, advance",        "warn"),
     ("SKIP",      "skip",      "next section, nothing recorded",          ""),
+    ("TAKE",      "take",      "card up, roll, cut to live -- device view cam", "hot"),
+    ("TAKE CLIP", "take clip", "the same, cam sized for clip view",       "hot"),
+    ("STOP",      "stop",      "end frame, stop, rename, advance",        "warn"),
     ("PROCESS",   "process",   "normalise the day's takes",               ""),
     ("REMAINING", "remaining", "coverage by chapter",                     ""),
 ]

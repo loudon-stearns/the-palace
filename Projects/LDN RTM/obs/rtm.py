@@ -6,10 +6,12 @@ by hand. The checklist TSV is the queue; state lives in .rtm-state.json.
 
   python3 rtm.py check           preflight — verify the whole rig, change nothing
   python3 rtm.py setup           size + place the Live window, then check
+  python3 rtm.py scenes          build or repair the two body scenes, then check
   python3 rtm.py show            what's queued
   python3 rtm.py goto 29.3       jump to a section
   python3 rtm.py skip            move on without recording
-  python3 rtm.py take            card up, roll, cut to Live — then talk
+  python3 rtm.py take [clip]     card up, roll, cut to Live — then talk. `clip` cuts
+                                 to BODY CLIP, the cam sized for Live's Clip View
   python3 rtm.py stop            end frame, stop, rename, advance
   python3 rtm.py levels [secs]   watch real meters — proves signal is arriving
   python3 rtm.py process [--out DIR] [FILES...]
@@ -55,12 +57,27 @@ DELIVER_LUFS = -14.0    # stage 2: delivered level -- YouTube's own target
 PROGRAM_LUFS = MIC_LUFS - PROGRAM_GAP
 AUDIO_DEVICE_HINT = "MiniFuse"   # substring the production interface must match
 
+# Two body scenes, because Live's Info View is not one size. Its top edge moves with
+# Live's bottom view while its bottom stays put (measured 2026-09-02; the table is in
+# "LDN RTM — Live 12" § The frame). The cam covers it in either view, and the choice
+# is made per video, never mid-take: BODY is the default, BODY CLIP is for a video
+# whose subject is clip editing. Both boxes share their left, right and bottom edges
+# (the Clip View box's, set with a point to spare); only the top moves.
+BODIES = {
+    "BODY":      dict(view="Device / Effects", pos=(13, 767), bounds=(347, 258)),
+    "BODY CLIP": dict(view="Clip",             pos=(13, 688), bounds=(347, 337)),
+}
+DEFAULT_BODY = "BODY"
+
 EXPECT = {
     "canvas": (1920, 1080),
-    "scenes": {"TITLE", "BODY", "END"},
+    "scenes": {"TITLE", "END", *BODIES},
     "screen": dict(scale=0.5, crop=(0, 76, 272, 422), pos=(0, 0)),
-    "webcam": dict(pos=(13, 688), bounds=(347, 337), bounds_type="OBS_BOUNDS_SCALE_OUTER"),
 }
+# what SetSceneItemTransform accepts; the rest of a read-back transform is derived
+SETTABLE = ("positionX", "positionY", "rotation", "scaleX", "scaleY", "alignment",
+            "boundsType", "boundsAlignment", "boundsWidth", "boundsHeight",
+            "cropLeft", "cropRight", "cropTop", "cropBottom", "cropToBounds")
 
 
 # ── the queue ──────────────────────────────────────────────────────────────
@@ -111,6 +128,12 @@ def _near(a, b, tol=1.0):
     return abs(a - b) <= tol
 
 
+def _items(o, scene):
+    """Source names in a scene, bottom to top."""
+    its = o.call("GetSceneItemList", {"sceneName": scene})["sceneItems"]
+    return [i["sourceName"] for i in sorted(its, key=lambda i: i["sceneItemIndex"])]
+
+
 def check(o=None, quiet=False):
     """Verify the rig. Returns a list of problems; empty means ready."""
     bad, note = [], (lambda m: None if quiet else print(m))
@@ -132,36 +155,58 @@ def check(o=None, quiet=False):
         scenes = {s["sceneName"] for s in o.call("GetSceneList")["scenes"]}
         missing = EXPECT["scenes"] - scenes
         if missing:
-            bad.append(f"missing scenes: {sorted(missing)}")
-
-        st = o.transform("BODY", "Screen")
-        c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
-        if c != EXPECT["screen"]["crop"]:
-            bad.append(f"Screen crop {c}, expected {EXPECT['screen']['crop']}")
-        if not _near(st["scaleX"], 0.5, 0.001):
-            bad.append(f"Screen scale {st['scaleX']:.4f}, expected 0.5")
-        if (st["sourceWidth"], st["sourceHeight"]) != (4112, 2658):
-            bad.append(f"Screen source {st['sourceWidth']:.0f}x{st['sourceHeight']:.0f} "
-                       f"— display mode changed; re-measure the frame")
-        note(f"  Screen  crop{c} scale {st['scaleX']:.3f} src "
-             f"{st['sourceWidth']:.0f}x{st['sourceHeight']:.0f}")
+            bad.append(f"missing scenes: {sorted(missing)} — `rtm.py scenes` builds them")
 
         si = o.call("GetInputSettings", {"inputName": "Screen"})["inputSettings"]
         if si.get("type") != 2 or si.get("application") != "com.ableton.live":
             bad.append("Screen is not Application Capture on com.ableton.live "
                        "— other windows will record on top of Live")
 
-        wt = o.transform("BODY", "Webcam")
-        if not (_near(wt["boundsWidth"], 347) and _near(wt["boundsHeight"], 337)):
-            bad.append(f"Webcam bounds {wt['boundsWidth']:.0f}x{wt['boundsHeight']:.0f}, "
-                       f"expected 347x337 — the Info View is taller than the cam")
-        if not wt["cropToBounds"]:
-            bad.append("Webcam cropToBounds is off — the cam will spill past its box")
-        if wt["scaleX"] < 0:
-            bad.append("Webcam is mirrored — the LDN cap will read backwards")
-        note(f"  Webcam  pos({wt['positionX']:.0f},{wt['positionY']:.0f}) "
-             f"bounds {wt['boundsWidth']:.0f}x{wt['boundsHeight']:.0f} "
-             f"cropToBounds={wt['cropToBounds']}")
+        # every body scene carries the same sources -- the mics included, or a cut
+        # to BODY CLIP would cut the voice with it
+        want_items = _items(o, DEFAULT_BODY) if DEFAULT_BODY in scenes else []
+        for body, spec in BODIES.items():
+            if body not in scenes:
+                continue
+            got_items = _items(o, body)
+            if got_items != want_items:
+                bad.append(f"{body} carries {got_items}, expected {want_items} "
+                           f"(the same sources as {DEFAULT_BODY}, in order)")
+
+            st = o.transform(body, "Screen")
+            c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
+            if c != EXPECT["screen"]["crop"]:
+                bad.append(f"{body}: Screen crop {c}, expected {EXPECT['screen']['crop']}")
+            if not _near(st["scaleX"], 0.5, 0.001):
+                bad.append(f"{body}: Screen scale {st['scaleX']:.4f}, expected 0.5")
+            if (st["positionX"], st["positionY"]) != EXPECT["screen"]["pos"]:
+                bad.append(f"{body}: Screen at ({st['positionX']:.0f},{st['positionY']:.0f}), "
+                           f"expected {EXPECT['screen']['pos']}")
+            msg = (f"Screen source {st['sourceWidth']:.0f}x{st['sourceHeight']:.0f} "
+                   f"— display mode changed; re-measure the frame")
+            if (st["sourceWidth"], st["sourceHeight"]) != (4112, 2658) and msg not in bad:
+                bad.append(msg)       # one source, so one line, however many bodies
+            note(f"  {body:9s}  Screen  crop{c} scale {st['scaleX']:.3f} src "
+                 f"{st['sourceWidth']:.0f}x{st['sourceHeight']:.0f}")
+
+            wt = o.transform(body, "Webcam")
+            (px, py), (bw, bh) = spec["pos"], spec["bounds"]
+            if not (_near(wt["positionX"], px) and _near(wt["positionY"], py)
+                    and _near(wt["boundsWidth"], bw) and _near(wt["boundsHeight"], bh)):
+                bad.append(f"{body}: Webcam {wt['boundsWidth']:.0f}x{wt['boundsHeight']:.0f} "
+                           f"at ({wt['positionX']:.0f},{wt['positionY']:.0f}), expected "
+                           f"{bw}x{bh} at ({px},{py}) — the Info View in {spec['view']} "
+                           f"View would show past the cam")
+            if wt["boundsType"] != "OBS_BOUNDS_SCALE_OUTER":
+                bad.append(f"{body}: Webcam bounds type {wt['boundsType']}, "
+                           f"expected OBS_BOUNDS_SCALE_OUTER")
+            if not wt["cropToBounds"]:
+                bad.append(f"{body}: Webcam cropToBounds is off — the cam will spill past its box")
+            if wt["scaleX"] < 0:
+                bad.append(f"{body}: Webcam is mirrored — the LDN cap will read backwards")
+            note(f"  {body:9s}  Webcam  {wt['boundsWidth']:.0f}x{wt['boundsHeight']:.0f} "
+                 f"at ({wt['positionX']:.0f},{wt['positionY']:.0f})  "
+                 f"for Live's {spec['view']} View")
 
         for name, want_track in (("Boom Mic", 1), ("Minifuse LoopBack", 2)):
             r = o.call("GetInputAudioTracks", {"inputName": name}, tolerate=True)
@@ -197,6 +242,64 @@ def check(o=None, quiet=False):
 def cmd_check(_):
     print("preflight:")
     return 1 if check() else 0
+
+
+def cmd_scenes(_):
+    """Build or repair the body scenes over the socket, then check.
+
+    BODY is the source of truth for what a body scene carries: every other body is
+    given the same sources in the same order (the mics included), each item's
+    transform, visibility and lock copied from BODY, and then every body's cam is
+    set to its own box from BODIES. Safe to run again: it adds what is missing and
+    resets what drifted, and removes nothing -- an extra source is reported, not
+    deleted. Never hand-edit the scene JSON instead ([[OBS]] § Gotchas).
+    """
+    with Obs() as o:
+        if o.call("GetRecordStatus")["outputActive"]:
+            print("OBS is recording -- not touching scenes mid-take")
+            return 1
+        scenes = {s["sceneName"] for s in o.call("GetSceneList")["scenes"]}
+        if DEFAULT_BODY not in scenes:
+            print(f"no {DEFAULT_BODY} scene to build from")
+            return 1
+        src = sorted(o.call("GetSceneItemList", {"sceneName": DEFAULT_BODY})["sceneItems"],
+                     key=lambda i: i["sceneItemIndex"])
+        names = [i["sourceName"] for i in src]
+        for body in BODIES:
+            if body == DEFAULT_BODY:
+                continue
+            if body not in scenes:
+                o.call("CreateScene", {"sceneName": body})
+                print(f"  + scene {body}")
+            for it in src:
+                name = it["sourceName"]
+                if name not in _items(o, body):
+                    o.call("CreateSceneItem", {"sceneName": body, "sourceName": name})
+                    print(f"  + {body}: {name}")
+                tf = o.transform(DEFAULT_BODY, name)
+                keep = {k: tf[k] for k in SETTABLE if k in tf}
+                if tf.get("boundsType") == "OBS_BOUNDS_NONE":
+                    keep.pop("boundsWidth", None)     # the socket refuses a 0 box
+                    keep.pop("boundsHeight", None)
+                o.set_transform(body, name, **keep)
+                iid = o.item_id(body, name)
+                o.call("SetSceneItemEnabled", {"sceneName": body, "sceneItemId": iid,
+                                               "sceneItemEnabled": it["sceneItemEnabled"]})
+                o.call("SetSceneItemLocked", {"sceneName": body, "sceneItemId": iid,
+                                              "sceneItemLocked": it["sceneItemLocked"]})
+                o.call("SetSceneItemIndex", {"sceneName": body, "sceneItemId": iid,
+                                             "sceneItemIndex": it["sceneItemIndex"]})
+            extra = [n for n in _items(o, body) if n not in names]
+            if extra:
+                print(f"  ! {body} also carries {extra} -- left alone")
+        for body, spec in BODIES.items():
+            (px, py), (bw, bh) = spec["pos"], spec["bounds"]
+            o.set_transform(body, "Webcam", positionX=px, positionY=py,
+                            boundsType="OBS_BOUNDS_SCALE_OUTER",
+                            boundsWidth=bw, boundsHeight=bh, cropToBounds=True)
+            print(f"  {body:9s}  Webcam {bw}x{bh} at ({px},{py})  for Live's {spec['view']} View")
+        print("preflight:")
+        return 1 if check(o) else 0
 
 
 def cmd_setup(_):
@@ -281,7 +384,11 @@ def cmd_skip(_):
     return cmd_show(None)
 
 
-def cmd_take(_):
+def cmd_take(a):
+    if a and a[0] != "clip":
+        print("take takes nothing, or `clip` for the cam sized for Live's Clip View")
+        return 1
+    body = "BODY CLIP" if a else DEFAULT_BODY
     s, rs, r = current()
     write_card(r)
     TAKES.mkdir(parents=True, exist_ok=True)
@@ -297,8 +404,9 @@ def cmd_take(_):
         o.call("StartRecord")
         print(f"● recording   {r['num']}  {r['title']}")
         time.sleep(TITLE_HOLD)
-        o.call("SetCurrentProgramScene", {"sceneName": "BODY"})
-        print(f"  live — talk. `rtm.py stop` when you land the last word.")
+        o.call("SetCurrentProgramScene", {"sceneName": body})
+        print(f"  live on {body}, the cam for Live's {BODIES[body]['view']} View — talk. "
+              f"`rtm.py stop` when you land the last word.")
     return 0
 
 
@@ -457,7 +565,8 @@ def cmd_remaining(_):
     return 0
 
 
-COMMANDS = {"check": cmd_check, "setup": cmd_setup, "show": cmd_show, "goto": cmd_goto,
+COMMANDS = {"check": cmd_check, "setup": cmd_setup, "scenes": cmd_scenes,
+            "show": cmd_show, "goto": cmd_goto,
             "skip": cmd_skip, "take": cmd_take, "stop": cmd_stop,
             "process": cmd_process, "levels": cmd_levels, "remaining": cmd_remaining}
 
