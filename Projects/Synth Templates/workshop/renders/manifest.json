@@ -1,12 +1,12 @@
 {
- "set": "Synth Templates \u2014 reference renders",
- "generator": "render-refs.mjs \u2192 site/voice.js (the site's own Web Audio voice) via node-web-audio-api OfflineAudioContext",
+ "set": "Synth Templates — reference renders",
+ "generator": "render-refs.mjs → site/voice.js (the site's own Web Audio voice) via node-web-audio-api OfflineAudioContext",
  "vocabulary": "vocabulary.yaml as on disk (the browser's tuned copy is not used)",
  "master_compressor": "BYPASSED: node-web-audio-api 2.2.0 DynamicsCompressor is unstable on fast onsets (gain runs to 4e5 then NaN on a 1.6 ms step); the browser plays through a -12 dB threshold compressor, so peaks here are up to ~6 dB hotter than the page; a render whose float peak passes -1 dBFS is scaled on write to -1 dBFS (a plain gain, no limiter; normalised_db per render), so the 16-bit file never clips",
  "sample_rate_hz": 48000,
  "channels": 2,
  "bit_depth": 16,
- "rendered": "2026-12-01T15:15:40.255Z",
+ "rendered": "2026-12-03T14:31:00.725Z",
  "renders": [
   {
    "id": "808-bass",
@@ -68,7 +68,7 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 10.870020833333333,
-    "written_s": 9.252458333333333,
+    "written_s": 9.934208333333334,
     "raw_peak_dbfs": -9.12
    },
    "normalised_db": 0,
@@ -96,8 +96,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 5.48125,
-    "written_s": 3.4890625,
-    "raw_peak_dbfs": -7.79
+    "written_s": 3.507125,
+    "raw_peak_dbfs": -7.92
    },
    "normalised_db": 0,
    "warnings": []
@@ -142,8 +142,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3,
-    "written_s": 1.3956458333333333,
-    "raw_peak_dbfs": -3.21
+    "written_s": 1.3957083333333333,
+    "raw_peak_dbfs": -3.5
    },
    "normalised_db": 0,
    "warnings": []
@@ -189,7 +189,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.3985833333333333,
-    "raw_peak_dbfs": -3.47
+    "raw_peak_dbfs": -3.79
    },
    "normalised_db": 0,
    "warnings": []
@@ -250,8 +250,8 @@
     "reverb_s": 0,
     "delay_tail_s": 1.3636363636363635,
     "rendered_s": 5,
-    "written_s": 3.8908125,
-    "raw_peak_dbfs": -5.66
+    "written_s": 3.890833333333333,
+    "raw_peak_dbfs": -5.71
    },
    "normalised_db": 0,
    "warnings": []
@@ -351,7 +351,7 @@
   },
   {
    "id": "aftertouch-filter",
-   "name": "Aftertouch \u2192 Filter",
+   "name": "Aftertouch → Filter",
    "family": "LFO Behaviours",
    "tier": 2,
    "mode": "mono",
@@ -464,7 +464,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.1275833333333334,
-    "raw_peak_dbfs": -8.73
+    "raw_peak_dbfs": -9.45
    },
    "normalised_db": 0,
    "warnings": [
@@ -540,15 +540,15 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 12.13,
-    "written_s": 8.962291666666667,
-    "raw_peak_dbfs": -4.05
+    "written_s": 8.962270833333333,
+    "raw_peak_dbfs": -3.64
    },
    "normalised_db": 0,
    "warnings": []
   },
   {
    "id": "auto-wah-lfo-filter",
-   "name": "Auto-Wah (LFO \u2192 Filter)",
+   "name": "Auto-Wah (LFO → Filter)",
    "family": "Technique Demonstrations",
    "tier": 1,
    "mode": "mono",
@@ -650,10 +650,10 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.903583333333333,
-    "written_s": 3.1523958333333333,
-    "raw_peak_dbfs": 1.54
+    "written_s": 3.1483958333333333,
+    "raw_peak_dbfs": 1.71
    },
-   "normalised_db": -2.54,
+   "normalised_db": -2.71,
    "warnings": []
   },
   {
@@ -682,8 +682,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 14.407145833333333,
-    "written_s": 10.563333333333333,
-    "raw_peak_dbfs": -7.75
+    "written_s": 10.318416666666666,
+    "raw_peak_dbfs": -7.55
    },
    "normalised_db": 0,
    "warnings": []
@@ -721,7 +721,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.5906041666666666,
-    "raw_peak_dbfs": -4.6
+    "raw_peak_dbfs": -5.29
    },
    "normalised_db": 0,
    "warnings": []
@@ -761,7 +761,7 @@
   },
   {
    "id": "cc-decay-on-percussive",
-   "name": "CC \u2192 Decay on Percussive",
+   "name": "CC → Decay on Percussive",
    "family": "Performance Controls",
    "tier": 1,
    "mode": "mono",
@@ -790,8 +790,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 5,
-    "written_s": 3.3973333333333335,
-    "raw_peak_dbfs": -4.16
+    "written_s": 3.40725,
+    "raw_peak_dbfs": -5.54
    },
    "normalised_db": 0,
    "warnings": []
@@ -929,7 +929,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4.5,
     "written_s": 1,
-    "raw_peak_dbfs": -10.82
+    "raw_peak_dbfs": -11.41
    },
    "normalised_db": 0,
    "warnings": []
@@ -961,8 +961,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 20.779104166666666,
-    "written_s": 16.313979166666666,
-    "raw_peak_dbfs": -12.6
+    "written_s": 16.32775,
+    "raw_peak_dbfs": -12.88
    },
    "normalised_db": 0,
    "warnings": []
@@ -1054,8 +1054,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 5.547208333333334,
-    "written_s": 2.5541875,
-    "raw_peak_dbfs": -15.19
+    "written_s": 2.5382291666666665,
+    "raw_peak_dbfs": -15.61
    },
    "normalised_db": 0,
    "warnings": []
@@ -1088,7 +1088,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6,
     "written_s": 4.154229166666667,
-    "raw_peak_dbfs": -7.55
+    "raw_peak_dbfs": -7.74
    },
    "normalised_db": 0,
    "warnings": []
@@ -1189,8 +1189,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.1222083333333335,
-    "written_s": 2.2514791666666665,
-    "raw_peak_dbfs": -6.55
+    "written_s": 2.2510833333333333,
+    "raw_peak_dbfs": -6.58
    },
    "normalised_db": 0,
    "warnings": []
@@ -1337,10 +1337,10 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 10.870020833333333,
-    "written_s": 9.2680625,
-    "raw_peak_dbfs": 2.51
+    "written_s": 8.945645833333334,
+    "raw_peak_dbfs": -0.01
    },
-   "normalised_db": -3.51,
+   "normalised_db": -0.99,
    "warnings": []
   },
   {
@@ -1404,7 +1404,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6,
     "written_s": 4.3925833333333335,
-    "raw_peak_dbfs": -4.4
+    "raw_peak_dbfs": -4.58
    },
    "normalised_db": 0,
    "warnings": []
@@ -1435,8 +1435,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 20.155729166666667,
-    "written_s": 16.994395833333332,
-    "raw_peak_dbfs": -3.56
+    "written_s": 16.9945,
+    "raw_peak_dbfs": -3.53
    },
    "normalised_db": 0,
    "warnings": []
@@ -1502,7 +1502,7 @@
     "delay_tail_s": 1.6363636363636362,
     "rendered_s": 6.70175,
     "written_s": 6.304354166666666,
-    "raw_peak_dbfs": -4.9
+    "raw_peak_dbfs": -4.94
    },
    "normalised_db": 0,
    "warnings": []
@@ -1562,8 +1562,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 14.01875,
-    "written_s": 10.5346875,
-    "raw_peak_dbfs": -4.47
+    "written_s": 10.526979166666667,
+    "raw_peak_dbfs": -3.9
    },
    "normalised_db": 0,
    "warnings": []
@@ -1609,7 +1609,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.6532708333333335,
-    "raw_peak_dbfs": -3.6
+    "raw_peak_dbfs": -5
    },
    "normalised_db": 0,
    "warnings": []
@@ -1639,8 +1639,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 21,
-    "written_s": 11.453333333333333,
-    "raw_peak_dbfs": -2.11
+    "written_s": 11.377645833333334,
+    "raw_peak_dbfs": -2.35
    },
    "normalised_db": 0,
    "warnings": []
@@ -1702,8 +1702,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 2.25,
     "rendered_s": 6,
-    "written_s": 3.903020833333333,
-    "raw_peak_dbfs": -7.76
+    "written_s": 3.8946875,
+    "raw_peak_dbfs": -7.86
    },
    "normalised_db": 0,
    "warnings": []
@@ -1818,15 +1818,15 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 4,
-    "written_s": 2.3577083333333335,
-    "raw_peak_dbfs": -3.62
+    "written_s": 2.359625,
+    "raw_peak_dbfs": -3.55
    },
    "normalised_db": 0,
    "warnings": []
   },
   {
    "id": "envelope-pitch-attack-blip",
-   "name": "Envelope \u2192 Pitch (Attack Blip)",
+   "name": "Envelope → Pitch (Attack Blip)",
    "family": "Envelope Shapes",
    "tier": 1,
    "mode": "mono",
@@ -1852,7 +1852,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.6328541666666667,
-    "raw_peak_dbfs": -7.76
+    "raw_peak_dbfs": -8.86
    },
    "normalised_db": 0,
    "warnings": []
@@ -1883,8 +1883,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 1.6363636363636362,
     "rendered_s": 10.686375,
-    "written_s": 7.037916666666667,
-    "raw_peak_dbfs": -4.03
+    "written_s": 7.125104166666667,
+    "raw_peak_dbfs": -2.75
    },
    "normalised_db": 0,
    "warnings": []
@@ -1962,8 +1962,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 27.264291666666665,
-    "written_s": 24.0948125,
-    "raw_peak_dbfs": -2.54
+    "written_s": 24.094791666666666,
+    "raw_peak_dbfs": -2.83
    },
    "normalised_db": 0,
    "warnings": []
@@ -1990,8 +1990,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 13.63,
-    "written_s": 10.261854166666666,
-    "raw_peak_dbfs": -6.76
+    "written_s": 9.935375,
+    "raw_peak_dbfs": -6.44
    },
    "normalised_db": 0,
    "warnings": []
@@ -2052,7 +2052,7 @@
     "reverb_s": 0,
     "delay_tail_s": 2,
     "rendered_s": 13,
-    "written_s": 2.9759375,
+    "written_s": 2.9757708333333333,
     "raw_peak_dbfs": -11.41
    },
    "normalised_db": 0,
@@ -2262,8 +2262,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 11.8,
-    "written_s": 11.005916666666666,
-    "raw_peak_dbfs": -6.04
+    "written_s": 10.990916666666667,
+    "raw_peak_dbfs": -4.86
    },
    "normalised_db": 0,
    "warnings": []
@@ -2296,8 +2296,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 6.580541666666667,
-    "written_s": 5.806729166666667,
-    "raw_peak_dbfs": -9.86
+    "written_s": 5.808791666666667,
+    "raw_peak_dbfs": -9.85
    },
    "normalised_db": 0,
    "warnings": []
@@ -2329,8 +2329,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 6,
-    "written_s": 3.911875,
-    "raw_peak_dbfs": -9.77
+    "written_s": 3.914458333333333,
+    "raw_peak_dbfs": -10.16
    },
    "normalised_db": 0,
    "warnings": []
@@ -2376,7 +2376,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3.6322083333333333,
     "written_s": 2.850041666666667,
-    "raw_peak_dbfs": -8.35
+    "raw_peak_dbfs": -10.91
    },
    "normalised_db": 0,
    "warnings": []
@@ -2414,7 +2414,7 @@
     "delay_tail_s": 0,
     "rendered_s": 7,
     "written_s": 3.977145833333333,
-    "raw_peak_dbfs": -8.4
+    "raw_peak_dbfs": -10.45
    },
    "normalised_db": 0,
    "warnings": []
@@ -2638,10 +2638,10 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 8.156541666666667,
-    "written_s": 6.8934375,
-    "raw_peak_dbfs": 0.18
+    "written_s": 6.869416666666667,
+    "raw_peak_dbfs": 0.21
    },
-   "normalised_db": -1.18,
+   "normalised_db": -1.21,
    "warnings": []
   },
   {
@@ -2670,8 +2670,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 26.05,
-    "written_s": 20.2815,
-    "raw_peak_dbfs": -2.61
+    "written_s": 20.306229166666668,
+    "raw_peak_dbfs": -3.11
    },
    "normalised_db": 0,
    "warnings": []
@@ -2761,10 +2761,10 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 20.55,
-    "written_s": 18.880520833333332,
-    "raw_peak_dbfs": 0.79
+    "written_s": 18.94783333333333,
+    "raw_peak_dbfs": 0.45
    },
-   "normalised_db": -1.79,
+   "normalised_db": -1.45,
    "warnings": [
     "vocabulary: no amount word \"a fifth\", using 0.5",
     "vocabulary: no amount word \"a fifth\", using 0.5",
@@ -2800,8 +2800,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 30,
-    "written_s": 25.796833333333332,
-    "raw_peak_dbfs": -7
+    "written_s": 25.771625,
+    "raw_peak_dbfs": -7.09
    },
    "normalised_db": 0,
    "warnings": []
@@ -2990,7 +2990,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6,
     "written_s": 4.349125,
-    "raw_peak_dbfs": -12.96
+    "raw_peak_dbfs": -14.52
    },
    "normalised_db": 0,
    "warnings": []
@@ -3100,9 +3100,9 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 3.2342291666666667,
-    "raw_peak_dbfs": 0.47
+    "raw_peak_dbfs": 0.34
    },
-   "normalised_db": -1.47,
+   "normalised_db": -1.34,
    "warnings": []
   },
   {
@@ -3251,8 +3251,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 16.55,
-    "written_s": 13.5081875,
-    "raw_peak_dbfs": -7.68
+    "written_s": 13.491583333333333,
+    "raw_peak_dbfs": -7.28
    },
    "normalised_db": 0,
    "warnings": []
@@ -3284,8 +3284,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 15.798583333333333,
-    "written_s": 9.333,
-    "raw_peak_dbfs": -12.41
+    "written_s": 9.6649375,
+    "raw_peak_dbfs": -11.86
    },
    "normalised_db": 0,
    "warnings": []
@@ -3350,7 +3350,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6,
     "written_s": 5.2236875,
-    "raw_peak_dbfs": -7.88
+    "raw_peak_dbfs": -9.34
    },
    "normalised_db": 0,
    "warnings": []
@@ -3494,8 +3494,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 11.57,
-    "written_s": 8.699479166666666,
-    "raw_peak_dbfs": -3.11
+    "written_s": 8.820020833333333,
+    "raw_peak_dbfs": -2.3
    },
    "normalised_db": 0,
    "warnings": []
@@ -3529,8 +3529,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 9.838770833333333,
-    "written_s": 8.485125,
-    "raw_peak_dbfs": -4.93
+    "written_s": 8.723416666666667,
+    "raw_peak_dbfs": -6.37
    },
    "normalised_db": 0,
    "warnings": [
@@ -3554,7 +3554,7 @@
   },
   {
    "id": "key-filter-cutoff-keytracking",
-   "name": "Key \u2192 Filter Cutoff (Keytracking)",
+   "name": "Key → Filter Cutoff (Keytracking)",
    "family": "Performance Controls",
    "tier": 1,
    "mode": "poly",
@@ -3592,7 +3592,7 @@
   },
   {
    "id": "key-pan",
-   "name": "Key \u2192 Pan",
+   "name": "Key → Pan",
    "family": "Performance Controls",
    "tier": 1,
    "mode": "poly",
@@ -3723,7 +3723,7 @@
     "delay_tail_s": 0,
     "rendered_s": 8,
     "written_s": 3.705416666666667,
-    "raw_peak_dbfs": -8.18
+    "raw_peak_dbfs": -9.84
    },
    "normalised_db": 0,
    "warnings": []
@@ -3750,8 +3750,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 10.757104166666666,
-    "written_s": 9.92725,
-    "raw_peak_dbfs": -9.12
+    "written_s": 10.39825,
+    "raw_peak_dbfs": -9.07
    },
    "normalised_db": 0,
    "warnings": []
@@ -3834,7 +3834,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.689,
-    "raw_peak_dbfs": -5.67
+    "raw_peak_dbfs": -7.46
    },
    "normalised_db": 0,
    "warnings": []
@@ -3867,7 +3867,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3.5,
     "written_s": 2.3841666666666668,
-    "raw_peak_dbfs": -11.88
+    "raw_peak_dbfs": -12.54
    },
    "normalised_db": 0,
    "warnings": []
@@ -3902,14 +3902,14 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 2.1109166666666668,
-    "raw_peak_dbfs": -6.52
+    "raw_peak_dbfs": -7.42
    },
    "normalised_db": 0,
    "warnings": []
   },
   {
    "id": "lfo-pan",
-   "name": "LFO \u2192 Pan",
+   "name": "LFO → Pan",
    "family": "LFO Behaviours",
    "tier": 1,
    "mode": "poly",
@@ -4000,7 +4000,7 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 16.37,
-    "written_s": 15.744645833333333,
+    "written_s": 15.744625,
     "raw_peak_dbfs": -1.17
    },
    "normalised_db": 0,
@@ -4034,7 +4034,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 1.7337291666666668,
-    "raw_peak_dbfs": -7.84
+    "raw_peak_dbfs": -7.88
    },
    "normalised_db": 0,
    "warnings": []
@@ -4162,8 +4162,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 17.8375,
-    "written_s": 10.896791666666667,
-    "raw_peak_dbfs": -7.84
+    "written_s": 10.89675,
+    "raw_peak_dbfs": -7.66
    },
    "normalised_db": 0,
    "warnings": []
@@ -4190,8 +4190,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 7.8375,
-    "written_s": 2.41175,
-    "raw_peak_dbfs": -11.74
+    "written_s": 2.4665416666666666,
+    "raw_peak_dbfs": -11.69
    },
    "normalised_db": 0,
    "warnings": []
@@ -4225,14 +4225,14 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 4.262645833333333,
-    "raw_peak_dbfs": 1.92
+    "raw_peak_dbfs": 1.16
    },
-   "normalised_db": -2.92,
+   "normalised_db": -2.16,
    "warnings": []
   },
   {
    "id": "mod-wheel-vibrato-depth",
-   "name": "Mod Wheel \u2192 Vibrato Depth",
+   "name": "Mod Wheel → Vibrato Depth",
    "family": "LFO Behaviours",
    "tier": 1,
    "mode": "mono",
@@ -4385,7 +4385,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3.5,
     "written_s": 2.6278125,
-    "raw_peak_dbfs": -3.19
+    "raw_peak_dbfs": -3.24
    },
    "normalised_db": 0,
    "warnings": []
@@ -4421,8 +4421,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 8,
-    "written_s": 3.7166875,
-    "raw_peak_dbfs": -9.85
+    "written_s": 3.7480208333333334,
+    "raw_peak_dbfs": -10
    },
    "normalised_db": 0,
    "warnings": []
@@ -4454,7 +4454,7 @@
     "delay_tail_s": 0,
     "rendered_s": 8,
     "written_s": 1.294625,
-    "raw_peak_dbfs": -24.62
+    "raw_peak_dbfs": -24.74
    },
    "normalised_db": 0,
    "warnings": []
@@ -4540,8 +4540,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 20.55,
-    "written_s": 11.422354166666667,
-    "raw_peak_dbfs": -23.06
+    "written_s": 11.1625625,
+    "raw_peak_dbfs": -22.5
    },
    "normalised_db": 0,
    "warnings": []
@@ -4568,8 +4568,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 8,
-    "written_s": 7.16975,
-    "raw_peak_dbfs": -12.05
+    "written_s": 7.1701875,
+    "raw_peak_dbfs": -12.14
    },
    "normalised_db": 0,
    "warnings": []
@@ -4600,8 +4600,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 13.37,
-    "written_s": 12.2618125,
-    "raw_peak_dbfs": -7.29
+    "written_s": 12.292416666666666,
+    "raw_peak_dbfs": -7.34
    },
    "normalised_db": 0,
    "warnings": []
@@ -4632,8 +4632,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 9,
-    "written_s": 3.8278958333333333,
-    "raw_peak_dbfs": -6.2
+    "written_s": 3.828708333333333,
+    "raw_peak_dbfs": -6.08
    },
    "normalised_db": 0,
    "warnings": []
@@ -4678,8 +4678,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3,
-    "written_s": 1.8860208333333333,
-    "raw_peak_dbfs": -9.06
+    "written_s": 1.886,
+    "raw_peak_dbfs": -9.14
    },
    "normalised_db": 0,
    "warnings": []
@@ -4709,8 +4709,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 30,
-    "written_s": 22.821770833333332,
-    "raw_peak_dbfs": -23.18
+    "written_s": 22.6111875,
+    "raw_peak_dbfs": -23.47
    },
    "normalised_db": 0,
    "warnings": []
@@ -4777,7 +4777,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6,
     "written_s": 4.731729166666667,
-    "raw_peak_dbfs": -16.43
+    "raw_peak_dbfs": -16.5
    },
    "normalised_db": 0,
    "warnings": []
@@ -4804,8 +4804,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 23.55,
-    "written_s": 22.90075,
-    "raw_peak_dbfs": -13.97
+    "written_s": 22.900604166666668,
+    "raw_peak_dbfs": -13.78
    },
    "normalised_db": 0,
    "warnings": []
@@ -4860,7 +4860,7 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 4.075,
-    "written_s": 3.177625,
+    "written_s": 3.1929166666666666,
     "raw_peak_dbfs": -8.58
    },
    "normalised_db": 0,
@@ -4888,8 +4888,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 5.95,
-    "written_s": 3.2645208333333335,
-    "raw_peak_dbfs": -4.92
+    "written_s": 3.2703541666666665,
+    "raw_peak_dbfs": -4.71
    },
    "normalised_db": 0,
    "warnings": []
@@ -4922,10 +4922,10 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 8.6875,
-    "written_s": 6.403208333333334,
-    "raw_peak_dbfs": -0.16
+    "written_s": 6.337020833333334,
+    "raw_peak_dbfs": -0.36
    },
-   "normalised_db": -0.84,
+   "normalised_db": -0.64,
    "warnings": []
   },
   {
@@ -4956,7 +4956,7 @@
     "delay_tail_s": 0,
     "rendered_s": 19.3436875,
     "written_s": 16.11895833333333,
-    "raw_peak_dbfs": -4.07
+    "raw_peak_dbfs": -4.02
    },
    "normalised_db": 0,
    "warnings": []
@@ -4983,13 +4983,13 @@
    },
    "schedule": {
     "t0": 0.05,
-    "last_note_off_s": 1.3666666666666667,
+    "last_note_off_s": 2.373333333333333,
     "release_s": 0.00488,
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 4,
-    "written_s": 1.653,
-    "raw_peak_dbfs": -4.88
+    "written_s": 2.654333333333333,
+    "raw_peak_dbfs": -5.37
    },
    "normalised_db": 0,
    "warnings": []
@@ -5115,8 +5115,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 8.825,
-    "written_s": 6.4745625,
-    "raw_peak_dbfs": -7.11
+    "written_s": 6.429270833333334,
+    "raw_peak_dbfs": -9.12
    },
    "normalised_db": 0,
    "warnings": []
@@ -5148,8 +5148,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 17.87,
-    "written_s": 14.235166666666666,
-    "raw_peak_dbfs": -4.04
+    "written_s": 14.2656875,
+    "raw_peak_dbfs": -4.08
    },
    "normalised_db": 0,
    "warnings": []
@@ -5182,7 +5182,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 1,
-    "raw_peak_dbfs": -86.34
+    "raw_peak_dbfs": -84.98
    },
    "normalised_db": 0,
    "warnings": []
@@ -5335,7 +5335,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 2.630708333333333,
-    "raw_peak_dbfs": -9.01
+    "raw_peak_dbfs": -10.72
    },
    "normalised_db": 0,
    "warnings": []
@@ -5393,8 +5393,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 10,
-    "written_s": 1.9699791666666666,
-    "raw_peak_dbfs": -5.47
+    "written_s": 1.9750625,
+    "raw_peak_dbfs": -7.92
    },
    "normalised_db": 0,
    "warnings": []
@@ -5650,7 +5650,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 1.971375,
-    "raw_peak_dbfs": -6.22
+    "raw_peak_dbfs": -6.77
    },
    "normalised_db": 0,
    "warnings": []
@@ -5682,7 +5682,7 @@
     "delay_tail_s": 0,
     "rendered_s": 8,
     "written_s": 1.3727708333333333,
-    "raw_peak_dbfs": -5.39
+    "raw_peak_dbfs": -7.59
    },
    "normalised_db": 0,
    "warnings": []
@@ -5716,7 +5716,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 2.9332291666666666,
-    "raw_peak_dbfs": -8.35
+    "raw_peak_dbfs": -9.5
    },
    "normalised_db": 0,
    "warnings": []
@@ -5749,7 +5749,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 3.9895416666666668,
-    "raw_peak_dbfs": -5.34
+    "raw_peak_dbfs": -6.34
    },
    "normalised_db": 0,
    "warnings": []
@@ -5786,7 +5786,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.9291041666666666,
-    "raw_peak_dbfs": -8.48
+    "raw_peak_dbfs": -9.03
    },
    "normalised_db": 0,
    "warnings": []
@@ -5822,8 +5822,8 @@
     "reverb_s": 0,
     "delay_tail_s": 1.2000000000000002,
     "rendered_s": 6.4,
-    "written_s": 3.6082083333333332,
-    "raw_peak_dbfs": -3.77
+    "written_s": 3.4536041666666666,
+    "raw_peak_dbfs": -6.89
    },
    "normalised_db": 0,
    "warnings": []
@@ -5860,7 +5860,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.9267291666666666,
-    "raw_peak_dbfs": -8.81
+    "raw_peak_dbfs": -9.46
    },
    "normalised_db": 0,
    "warnings": []
@@ -5980,7 +5980,7 @@
     "delay_tail_s": 0,
     "rendered_s": 7,
     "written_s": 2.861645833333333,
-    "raw_peak_dbfs": -4.99
+    "raw_peak_dbfs": -6.73
    },
    "normalised_db": 0,
    "warnings": []
@@ -6040,8 +6040,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 17.77,
-    "written_s": 16.8245,
-    "raw_peak_dbfs": -4.05
+    "written_s": 16.826791666666665,
+    "raw_peak_dbfs": -4.97
    },
    "normalised_db": 0,
    "warnings": []
@@ -6072,9 +6072,9 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 4.295125,
-    "raw_peak_dbfs": 4.56
+    "raw_peak_dbfs": 1.07
    },
-   "normalised_db": -5.56,
+   "normalised_db": -2.07,
    "warnings": []
   },
   {
@@ -6137,10 +6137,10 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 16.53125,
-    "written_s": 13.3105,
-    "raw_peak_dbfs": 4.57
+    "written_s": 13.336,
+    "raw_peak_dbfs": 5.85
    },
-   "normalised_db": -5.57,
+   "normalised_db": -6.85,
    "warnings": []
   },
   {
@@ -6202,8 +6202,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 9.080541666666667,
-    "written_s": 7.4699583333333335,
-    "raw_peak_dbfs": -6.48
+    "written_s": 7.473791666666667,
+    "raw_peak_dbfs": -6.92
    },
    "normalised_db": 0,
    "warnings": []
@@ -6304,8 +6304,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 5.6615416666666665,
-    "written_s": 2.8996458333333335,
-    "raw_peak_dbfs": -14.52
+    "written_s": 2.867,
+    "raw_peak_dbfs": -13.39
    },
    "normalised_db": 0,
    "warnings": []
@@ -6332,8 +6332,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.0183125,
-    "written_s": 2.20575,
-    "raw_peak_dbfs": -13.87
+    "written_s": 2.204375,
+    "raw_peak_dbfs": -13.72
    },
    "normalised_db": 0,
    "warnings": []
@@ -6365,7 +6365,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5.8,
     "written_s": 4.913354166666666,
-    "raw_peak_dbfs": -7.25
+    "raw_peak_dbfs": -11.39
    },
    "normalised_db": 0,
    "warnings": []
@@ -6420,8 +6420,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 11.247208333333333,
-    "written_s": 9.853104166666666,
-    "raw_peak_dbfs": -2.76
+    "written_s": 9.782395833333334,
+    "raw_peak_dbfs": -1.37
    },
    "normalised_db": 0,
    "warnings": []
@@ -6520,7 +6520,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.992125,
-    "raw_peak_dbfs": -5.93
+    "raw_peak_dbfs": -5.87
    },
    "normalised_db": 0,
    "warnings": []
@@ -6556,7 +6556,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 3.9883125,
-    "raw_peak_dbfs": -5.57
+    "raw_peak_dbfs": -7.39
    },
    "normalised_db": 0,
    "warnings": []
@@ -6588,8 +6588,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 7,
-    "written_s": 4.1873125,
-    "raw_peak_dbfs": -6.75
+    "written_s": 4.1871875,
+    "raw_peak_dbfs": -7.18
    },
    "normalised_db": 0,
    "warnings": []
@@ -6622,9 +6622,9 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 4.024479166666667,
-    "raw_peak_dbfs": -0.92
+    "raw_peak_dbfs": -3.39
    },
-   "normalised_db": -0.08,
+   "normalised_db": 0,
    "warnings": []
   },
   {
@@ -6667,10 +6667,10 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 4,
-    "written_s": 2.4613125,
-    "raw_peak_dbfs": 1.28
+    "written_s": 2.4490833333333333,
+    "raw_peak_dbfs": 0.14
    },
-   "normalised_db": -2.28,
+   "normalised_db": -1.14,
    "warnings": [
     "vocabulary: no pitch_amount word \"little\", using 1200",
     "vocabulary: no pitch_amount word \"little\", using 1200",
@@ -6779,8 +6779,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 19.87,
-    "written_s": 16.201541666666667,
-    "raw_peak_dbfs": -6.13
+    "written_s": 16.187854166666668,
+    "raw_peak_dbfs": -5.9
    },
    "normalised_db": 0,
    "warnings": []
@@ -6813,7 +6813,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.462458333333333,
-    "raw_peak_dbfs": -4.32
+    "raw_peak_dbfs": -4.31
    },
    "normalised_db": 0,
    "warnings": []
@@ -6846,7 +6846,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.6589375,
-    "raw_peak_dbfs": -2.81
+    "raw_peak_dbfs": -3.11
    },
    "normalised_db": 0,
    "warnings": []
@@ -6879,7 +6879,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.6242916666666667,
-    "raw_peak_dbfs": -10.11
+    "raw_peak_dbfs": -12.29
    },
    "normalised_db": 0,
    "warnings": []
@@ -6912,7 +6912,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.74925,
-    "raw_peak_dbfs": -27.53
+    "raw_peak_dbfs": -28.25
    },
    "normalised_db": 0,
    "warnings": []
@@ -7012,7 +7012,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.4366041666666667,
-    "raw_peak_dbfs": -3.94
+    "raw_peak_dbfs": -5.1
    },
    "normalised_db": 0,
    "warnings": []
@@ -7048,8 +7048,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.5,
-    "written_s": 2.588604166666667,
-    "raw_peak_dbfs": -12.17
+    "written_s": 2.5852708333333334,
+    "raw_peak_dbfs": -11.85
    },
    "normalised_db": 0,
    "warnings": []
@@ -7080,8 +7080,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 19.227145833333335,
-    "written_s": 13.283520833333334,
-    "raw_peak_dbfs": -4.85
+    "written_s": 13.417916666666667,
+    "raw_peak_dbfs": -5.52
    },
    "normalised_db": 0,
    "warnings": []
@@ -7108,8 +7108,8 @@
     "reverb_s": 0,
     "delay_tail_s": 1.7999999999999998,
     "rendered_s": 6,
-    "written_s": 4.9852083333333335,
-    "raw_peak_dbfs": -6.1
+    "written_s": 4.982958333333333,
+    "raw_peak_dbfs": -5.9
    },
    "normalised_db": 0,
    "warnings": []
@@ -7146,7 +7146,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.2015833333333332,
-    "raw_peak_dbfs": -2.13
+    "raw_peak_dbfs": -4.6
    },
    "normalised_db": 0,
    "warnings": [
@@ -7191,8 +7191,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 13.679541666666667,
-    "written_s": 11.7204375,
-    "raw_peak_dbfs": -1
+    "written_s": 11.715104166666666,
+    "raw_peak_dbfs": -1.08
    },
    "normalised_db": 0,
    "warnings": []
@@ -7223,8 +7223,8 @@
     "reverb_s": 0,
     "delay_tail_s": 1.5,
     "rendered_s": 5,
-    "written_s": 2.502083333333333,
-    "raw_peak_dbfs": -4.62
+    "written_s": 2.5020625,
+    "raw_peak_dbfs": -6.62
    },
    "normalised_db": 0,
    "warnings": []
@@ -7257,7 +7257,7 @@
     "delay_tail_s": 0,
     "rendered_s": 8.033333333333333,
     "written_s": 7.134229166666667,
-    "raw_peak_dbfs": -8.9
+    "raw_peak_dbfs": -11.95
    },
    "normalised_db": 0,
    "warnings": []
@@ -7327,8 +7327,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 14.420020833333334,
-    "written_s": 9.6395,
-    "raw_peak_dbfs": -1.63
+    "written_s": 9.624166666666667,
+    "raw_peak_dbfs": -1.59
    },
    "normalised_db": 0,
    "warnings": [
@@ -7372,8 +7372,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 6.4,
-    "written_s": 3.3765625,
-    "raw_peak_dbfs": -2.17
+    "written_s": 3.370625,
+    "raw_peak_dbfs": -2.11
    },
    "normalised_db": 0,
    "warnings": []
@@ -7439,7 +7439,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 1.559125,
-    "raw_peak_dbfs": -7.1
+    "raw_peak_dbfs": -9.16
    },
    "normalised_db": 0,
    "warnings": []
@@ -7498,7 +7498,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 1.5194583333333334,
-    "raw_peak_dbfs": -6.34
+    "raw_peak_dbfs": -9.06
    },
    "normalised_db": 0,
    "warnings": []
@@ -7528,10 +7528,10 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 12.536666666666667,
-    "written_s": 9.366791666666666,
-    "raw_peak_dbfs": 0.94
+    "written_s": 9.37775,
+    "raw_peak_dbfs": 0.71
    },
-   "normalised_db": -1.94,
+   "normalised_db": -1.71,
    "warnings": []
   },
   {
@@ -7606,8 +7606,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 4.875,
-    "written_s": 3.1509375,
-    "raw_peak_dbfs": -9.76
+    "written_s": 3.1665625,
+    "raw_peak_dbfs": -9.58
    },
    "normalised_db": 0,
    "warnings": []
@@ -7671,8 +7671,8 @@
     "reverb_s": 0,
     "delay_tail_s": 1.6363636363636362,
     "rendered_s": 5.5,
-    "written_s": 2.8414166666666665,
-    "raw_peak_dbfs": -6.75
+    "written_s": 2.8465208333333334,
+    "raw_peak_dbfs": -6.97
    },
    "normalised_db": 0,
    "warnings": []
@@ -7736,8 +7736,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 13.170020833333334,
-    "written_s": 11.425125,
-    "raw_peak_dbfs": -5.82
+    "written_s": 11.425104166666667,
+    "raw_peak_dbfs": -6.66
    },
    "normalised_db": 0,
    "warnings": []
@@ -7802,7 +7802,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3.5,
     "written_s": 1.9572708333333333,
-    "raw_peak_dbfs": -7.79
+    "raw_peak_dbfs": -9.55
    },
    "normalised_db": 0,
    "warnings": []
@@ -7829,7 +7829,7 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 8.536666666666667,
-    "written_s": 5.838375,
+    "written_s": 5.9529375,
     "raw_peak_dbfs": -9.12
    },
    "normalised_db": 0,
@@ -7857,8 +7857,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 21.05,
-    "written_s": 16.885270833333333,
-    "raw_peak_dbfs": -9.49
+    "written_s": 17.191291666666668,
+    "raw_peak_dbfs": -8.9
    },
    "normalised_db": 0,
    "warnings": []
@@ -7922,8 +7922,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 10.460875,
-    "written_s": 7.6064375,
-    "raw_peak_dbfs": -3.39
+    "written_s": 7.542,
+    "raw_peak_dbfs": -3.28
    },
    "normalised_db": 0,
    "warnings": []
@@ -7955,8 +7955,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 13.62,
-    "written_s": 10.321291666666667,
-    "raw_peak_dbfs": -4.73
+    "written_s": 10.321270833333333,
+    "raw_peak_dbfs": -4.32
    },
    "normalised_db": 0,
    "warnings": []
@@ -7988,8 +7988,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 17.87,
-    "written_s": 14.6664375,
-    "raw_peak_dbfs": -6.83
+    "written_s": 14.666395833333333,
+    "raw_peak_dbfs": -7.1
    },
    "normalised_db": 0,
    "warnings": []
@@ -8016,8 +8016,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 7.87,
-    "written_s": 5.5333125,
-    "raw_peak_dbfs": -18.87
+    "written_s": 5.635041666666667,
+    "raw_peak_dbfs": -18.12
    },
    "normalised_db": 0,
    "warnings": []
@@ -8049,8 +8049,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 25.55,
-    "written_s": 22.074166666666667,
-    "raw_peak_dbfs": -6.09
+    "written_s": 22.180958333333333,
+    "raw_peak_dbfs": -6.4
    },
    "normalised_db": 0,
    "warnings": []
@@ -8115,7 +8115,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3.5,
     "written_s": 2.4624375,
-    "raw_peak_dbfs": -5.86
+    "raw_peak_dbfs": -7.15
    },
    "normalised_db": 0,
    "warnings": []
@@ -8148,7 +8148,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 3.9893125,
-    "raw_peak_dbfs": -5.79
+    "raw_peak_dbfs": -6.32
    },
    "normalised_db": 0,
    "warnings": []
@@ -8336,8 +8336,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 20.407145833333335,
-    "written_s": 17.260375,
-    "raw_peak_dbfs": -7.06
+    "written_s": 17.2601875,
+    "raw_peak_dbfs": -8.04
    },
    "normalised_db": 0,
    "warnings": []
@@ -8382,8 +8382,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3,
-    "written_s": 1.3840416666666666,
-    "raw_peak_dbfs": -2.8
+    "written_s": 1.384125,
+    "raw_peak_dbfs": -3.32
    },
    "normalised_db": 0,
    "warnings": []
@@ -8410,8 +8410,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 12.2,
-    "written_s": 8.415145833333334,
-    "raw_peak_dbfs": -6.43
+    "written_s": 8.361125,
+    "raw_peak_dbfs": -6.63
    },
    "normalised_db": 0,
    "warnings": []
@@ -8494,8 +8494,8 @@
     "reverb_s": 5,
     "delay_tail_s": 0,
     "rendered_s": 16.65,
-    "written_s": 16.09775,
-    "raw_peak_dbfs": -21.21
+    "written_s": 16.048958333333335,
+    "raw_peak_dbfs": -17.96
    },
    "normalised_db": 0,
    "warnings": []
@@ -8530,10 +8530,10 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 6.0181875,
-    "written_s": 3.2528125,
-    "raw_peak_dbfs": 0.95
+    "written_s": 3.2543125,
+    "raw_peak_dbfs": 1.23
    },
-   "normalised_db": -1.95,
+   "normalised_db": -2.23,
    "warnings": []
   },
   {
@@ -8562,8 +8562,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 6.0181875,
-    "written_s": 3.1039166666666667,
-    "raw_peak_dbfs": -7.19
+    "written_s": 3.0938125,
+    "raw_peak_dbfs": -7.11
    },
    "normalised_db": 0,
    "warnings": []
@@ -8645,8 +8645,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 1.3043478260869565,
     "rendered_s": 7.732625,
-    "written_s": 4.210020833333333,
-    "raw_peak_dbfs": -3.32
+    "written_s": 4.2473125,
+    "raw_peak_dbfs": -2.85
    },
    "normalised_db": 0,
    "warnings": []
@@ -8678,10 +8678,10 @@
     "reverb_s": 5,
     "delay_tail_s": 1.3043478260869565,
     "rendered_s": 10.22175,
-    "written_s": 6.302229166666667,
-    "raw_peak_dbfs": -0.13
+    "written_s": 6.319395833333333,
+    "raw_peak_dbfs": -0.3
    },
-   "normalised_db": -0.87,
+   "normalised_db": -0.7,
    "warnings": []
   },
   {
@@ -8711,15 +8711,15 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 7.8,
-    "written_s": 6.798729166666667,
-    "raw_peak_dbfs": -4.99
+    "written_s": 6.821729166666667,
+    "raw_peak_dbfs": -5.03
    },
    "normalised_db": 0,
    "warnings": []
   },
   {
    "id": "tremolo-lfo-amp",
-   "name": "Tremolo (LFO \u2192 Amp)",
+   "name": "Tremolo (LFO → Amp)",
    "family": "Technique Demonstrations",
    "tier": 1,
    "mode": "mono",
@@ -8777,7 +8777,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.8340208333333334,
-    "raw_peak_dbfs": -8.69
+    "raw_peak_dbfs": -9.03
    },
    "normalised_db": 0,
    "warnings": []
@@ -8814,7 +8814,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.9275625,
-    "raw_peak_dbfs": -8.68
+    "raw_peak_dbfs": -9.03
    },
    "normalised_db": 0,
    "warnings": []
@@ -8847,7 +8847,7 @@
     "delay_tail_s": 0,
     "rendered_s": 7,
     "written_s": 3.407770833333333,
-    "raw_peak_dbfs": -8.2
+    "raw_peak_dbfs": -8.24
    },
    "normalised_db": 0,
    "warnings": []
@@ -8912,7 +8912,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3.5,
     "written_s": 2.01625,
-    "raw_peak_dbfs": -6.95
+    "raw_peak_dbfs": -6.97
    },
    "normalised_db": 0,
    "warnings": []
@@ -8947,7 +8947,7 @@
   },
   {
    "id": "unison-voices-budget",
-   "name": "Unison \u00d7 Voices Budget",
+   "name": "Unison × Voices Budget",
    "family": "Voices, Tuning and Retrigger",
    "tier": 1,
    "mode": "poly",
@@ -8979,7 +8979,7 @@
   },
   {
    "id": "velocity-amplitude-and-filter",
-   "name": "Velocity \u2192 Amplitude and Filter",
+   "name": "Velocity → Amplitude and Filter",
    "family": "Performance Controls",
    "tier": 1,
    "mode": "poly",
@@ -9017,7 +9017,7 @@
   },
   {
    "id": "velocity-attack-negative",
-   "name": "Velocity \u2192 Attack (Negative)",
+   "name": "Velocity → Attack (Negative)",
    "family": "Envelope Shapes",
    "tier": 2,
    "mode": "poly",
@@ -9055,7 +9055,7 @@
   },
   {
    "id": "velocity-filter-envelope-amount",
-   "name": "Velocity \u2192 Filter Envelope Amount",
+   "name": "Velocity → Filter Envelope Amount",
    "family": "Performance Controls",
    "tier": 1,
    "mode": "poly",
@@ -9093,7 +9093,7 @@
   },
   {
    "id": "velocity-filter",
-   "name": "Velocity \u2192 Filter",
+   "name": "Velocity → Filter",
    "family": "Technique Demonstrations",
    "tier": 1,
    "mode": "mono",
@@ -9124,14 +9124,14 @@
     "delay_tail_s": 0,
     "rendered_s": 5,
     "written_s": 2.6322083333333333,
-    "raw_peak_dbfs": -4.78
+    "raw_peak_dbfs": -5.93
    },
    "normalised_db": 0,
    "warnings": []
   },
   {
    "id": "velocity-lfo-rate",
-   "name": "Velocity \u2192 LFO Rate",
+   "name": "Velocity → LFO Rate",
    "family": "LFO Behaviours",
    "tier": 2,
    "mode": "poly",
@@ -9169,7 +9169,7 @@
   },
   {
    "id": "velocity-pitch-envelope-amount",
-   "name": "Velocity \u2192 Pitch Envelope Amount",
+   "name": "Velocity → Pitch Envelope Amount",
    "family": "Performance Controls",
    "tier": 2,
    "mode": "mono",
@@ -9208,7 +9208,7 @@
     "delay_tail_s": 0,
     "rendered_s": 4,
     "written_s": 2.6485833333333333,
-    "raw_peak_dbfs": -6.18
+    "raw_peak_dbfs": -6.76
    },
    "normalised_db": 0,
    "warnings": []
@@ -9240,8 +9240,8 @@
     "reverb_s": 0.8,
     "delay_tail_s": 0,
     "rendered_s": 8.028458333333333,
-    "written_s": 6.908625,
-    "raw_peak_dbfs": -7.78
+    "written_s": 6.989354166666667,
+    "raw_peak_dbfs": -7.26
    },
    "normalised_db": 0,
    "warnings": []
@@ -9276,7 +9276,7 @@
   },
   {
    "id": "vibrato-lfo-pitch",
-   "name": "Vibrato (LFO \u2192 Pitch)",
+   "name": "Vibrato (LFO → Pitch)",
    "family": "Technique Demonstrations",
    "tier": 1,
    "mode": "mono",
@@ -9324,8 +9324,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 12.866666666666667,
-    "written_s": 12.216375,
-    "raw_peak_dbfs": -11.35
+    "written_s": 12.216479166666666,
+    "raw_peak_dbfs": -10.98
    },
    "normalised_db": 0,
    "warnings": []
@@ -9358,7 +9358,7 @@
     "delay_tail_s": 0,
     "rendered_s": 7,
     "written_s": 5.008958333333333,
-    "raw_peak_dbfs": -43.85
+    "raw_peak_dbfs": -43.77
    },
    "normalised_db": 0,
    "warnings": []
@@ -9390,8 +9390,8 @@
     "reverb_s": 2.5,
     "delay_tail_s": 0,
     "rendered_s": 24.415458333333333,
-    "written_s": 19.809041666666666,
-    "raw_peak_dbfs": -16.15
+    "written_s": 19.8485,
+    "raw_peak_dbfs": -15.84
    },
    "normalised_db": 0,
    "warnings": []
@@ -9426,7 +9426,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6,
     "written_s": 2.2731666666666666,
-    "raw_peak_dbfs": -5.13
+    "raw_peak_dbfs": -5.75
    },
    "normalised_db": 0,
    "warnings": []
@@ -9564,7 +9564,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1.8335625,
-    "raw_peak_dbfs": -8.88
+    "raw_peak_dbfs": -9.04
    },
    "normalised_db": 0,
    "warnings": []
@@ -9625,7 +9625,7 @@
     "delay_tail_s": 0,
     "rendered_s": 5.0653958333333335,
     "written_s": 4.307,
-    "raw_peak_dbfs": -6.02
+    "raw_peak_dbfs": -7.02
    },
    "normalised_db": 0,
    "warnings": []
@@ -9659,7 +9659,7 @@
     "delay_tail_s": 0,
     "rendered_s": 6.247208333333333,
     "written_s": 5.474625,
-    "raw_peak_dbfs": -10.97
+    "raw_peak_dbfs": -11.18
    },
    "normalised_db": 0,
    "warnings": []
@@ -9687,7 +9687,7 @@
     "delay_tail_s": 0,
     "rendered_s": 3,
     "written_s": 1,
-    "raw_peak_dbfs": -11.58
+    "raw_peak_dbfs": -11.48
    },
    "normalised_db": 0,
    "warnings": []
@@ -9714,8 +9714,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 21.77,
-    "written_s": 21.120520833333334,
-    "raw_peak_dbfs": -24.06
+    "written_s": 21.120625,
+    "raw_peak_dbfs": -23.21
    },
    "normalised_db": 0,
    "warnings": []
@@ -9781,8 +9781,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3,
-    "written_s": 1.8354166666666667,
-    "raw_peak_dbfs": -7.18
+    "written_s": 1.8354375,
+    "raw_peak_dbfs": -7.07
    },
    "normalised_db": 0,
    "warnings": []
@@ -9859,8 +9859,8 @@
     "reverb_s": 0,
     "delay_tail_s": 0,
     "rendered_s": 3.1847083333333335,
-    "written_s": 2.3648333333333333,
-    "raw_peak_dbfs": -8.92
+    "written_s": 2.3647708333333335,
+    "raw_peak_dbfs": -9.02
    },
    "normalised_db": 0,
    "warnings": []
