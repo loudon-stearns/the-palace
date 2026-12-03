@@ -449,10 +449,19 @@ export function answersUrl(palacePath) {
   return `${ANSWERS_ORIGIN}/${enc}`;
 }
 
-/** Now's door line: the site's address as a link, and what to do when it does not load. */
-export function siteDoorLine(sitePath) {
+/**
+ * The door's words: the site's address as a link, and what to do when it does
+ * not load. Now carries them as its first line; the deck shows the same words
+ * above the folded Now (app/src/components/projects/SiteDoor.jsx).
+ */
+export function siteDoorText(sitePath) {
   const url = answersUrl(sitePath);
-  return `- **The site opens here:** [${url}](${url}). If the address does not load, the answers server is not running: from the palace folder run \`node _ops/loudon-eval/eval-server.mjs\`, then open the address again.`;
+  return `**The site opens here:** [${url}](${url}). If the address does not load, the answers server is not running: from the palace folder run \`node _ops/loudon-eval/eval-server.mjs\`, then open the address again.`;
+}
+
+/** Now's door line: the door's words as a list item. */
+export function siteDoorLine(sitePath) {
+  return `- ${siteDoorText(sitePath)}`;
 }
 
 /** Last commit touching the entry file or its bundle. Never throws. */
