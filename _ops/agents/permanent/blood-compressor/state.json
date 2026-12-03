@@ -1,7 +1,7 @@
 {
-  "iteration": 14,
-  "last_active": "2026-12-03T14:18:19.319Z",
-  "last_read_cursor": "blood-compressor-032",
+  "iteration": 15,
+  "last_active": "2026-12-03T14:24:39.525Z",
+  "last_read_cursor": "blood-compressor-034",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

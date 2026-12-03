@@ -1,0 +1,177 @@
+{
+  "duration_s": 241.92,
+  "integrated_lufs": -22.7,
+  "true_peak_dbtp": -1.1,
+  "voice_lufs_target": -22.0,
+  "voices": {
+    "NARRATOR": "af_bella",
+    "BODY": "am_adam",
+    "ENGINEER": "am_michael"
+  },
+  "voice_levels": {
+    "NARRATOR": {
+      "lufs": -22.0,
+      "held_by": "loudness"
+    },
+    "BODY": {
+      "lufs": -22.0,
+      "held_by": "loudness"
+    },
+    "ENGINEER": {
+      "lufs": -23.5,
+      "held_by": "peak"
+    }
+  },
+  "cues": [
+    {
+      "at_s": 0.5,
+      "who": "ENGINEER",
+      "what": "Release. How long the compressor takes to let go once the si"
+    },
+    {
+      "at_s": 21.45,
+      "who": "NARRATOR",
+      "what": "Now the body."
+    },
+    {
+      "at_s": 23.5,
+      "who": "BODY",
+      "what": "When the pressure passes, I have to let go. The muscle in my"
+    },
+    {
+      "at_s": 37.53,
+      "who": "NARRATOR",
+      "what": "Release is heard in what sits between the hits. So this time"
+    },
+    {
+      "at_s": 46.75,
+      "who": "DEMO",
+      "what": "bypass"
+    },
+    {
+      "at_s": 52.15,
+      "who": "NARRATOR",
+      "what": "Now ten to one, with the release at forty milliseconds."
+    },
+    {
+      "at_s": 56.95,
+      "who": "DEMO",
+      "what": "r40"
+    },
+    {
+      "at_s": 62.35,
+      "who": "ENGINEER",
+      "what": "There. The chord heaves. Every hit pushes it down, and it sw"
+    },
+    {
+      "at_s": 70.58,
+      "who": "NARRATOR",
+      "what": "Measured, the vessel swings eighteen decibels on every beat,"
+    },
+    {
+      "at_s": 79.1,
+      "who": "BODY",
+      "what": "I could never do that. No muscle lets go in forty millisecon"
+    },
+    {
+      "at_s": 90.23,
+      "who": "NARRATOR",
+      "what": "Now the other way. A second and a half."
+    },
+    {
+      "at_s": 93.93,
+      "who": "DEMO",
+      "what": "r1500"
+    },
+    {
+      "at_s": 99.33,
+      "who": "ENGINEER",
+      "what": "The chord's flat. It never comes up. And the drums sound pre"
+    },
+    {
+      "at_s": 106.5,
+      "who": "BODY",
+      "what": "Because I am still holding the last hit when the next one ar"
+    },
+    {
+      "at_s": 116.18,
+      "who": "NARRATOR",
+      "what": "And the middle. Three hundred milliseconds, where the plugin"
+    },
+    {
+      "at_s": 121.25,
+      "who": "DEMO",
+      "what": "r300"
+    },
+    {
+      "at_s": 126.65,
+      "who": "NARRATOR",
+      "what": "Halfway open when the next hit comes, about seven decibels s"
+    },
+    {
+      "at_s": 137.15,
+      "who": "SFX",
+      "what": "long-exhale"
+    },
+    {
+      "at_s": 141.75,
+      "who": "NARRATOR",
+      "what": "There is one more knob. Not how long the release takes, but "
+    },
+    {
+      "at_s": 151.63,
+      "who": "BODY",
+      "what": "Startle me, and my pressure can stay up for minutes after th"
+    },
+    {
+      "at_s": 159.58,
+      "who": "ENGINEER",
+      "what": "Program-dependent release. The good compressors have it."
+    },
+    {
+      "at_s": 164.2,
+      "who": "NARRATOR",
+      "what": "Blood Compressor calls it the release curve. Turn it up, and"
+    },
+    {
+      "at_s": 174.13,
+      "who": "DEMO",
+      "what": "sigh"
+    },
+    {
+      "at_s": 179.53,
+      "who": "NARRATOR",
+      "what": "Turn it down, and the deeper the squeeze, the longer the wal"
+    },
+    {
+      "at_s": 190.4,
+      "who": "DEMO",
+      "what": "hold"
+    },
+    {
+      "at_s": 195.8,
+      "who": "ENGINEER",
+      "what": "The second one barely lets go at all."
+    },
+    {
+      "at_s": 199.05,
+      "who": "NARRATOR",
+      "what": "Sixteen decibels still held before each hit, against eight f"
+    },
+    {
+      "at_s": 209.23,
+      "who": "BODY",
+      "what": "That is what I mean by honest. I come back at the speed of w"
+    },
+    {
+      "at_s": 214.35,
+      "who": "NARRATOR",
+      "what": "Try it tonight. Put a pad under your drums, and the Blood Co"
+    },
+    {
+      "at_s": 235.5,
+      "who": "BODY",
+      "what": "Set it right and you will stop hearing me. I have been doing"
+    }
+  ]
+}

@@ -318,60 +318,96 @@ You are choosing how much of each hit survives. With me, its first moment always
 
 ## Scene 5 — "Release — the body is honest about its return" (20:00–24:30)
 
-**VIS07 → VIS08 transition** *(the attack sketch fades. New visual is a smooth muscle relaxation animation — the artery, having constricted, slowly opens back up. The opening is visibly *not* the mirror of the closing. The closing was a sharp clench; the opening is a long sigh. See visuals-spec.md.)*
+*Rewritten 2026-12-03 around what the plugin measures, and rendered: `lesson/scene-5-release/` (`scene.json` holds the same lines; change both together). The May draft had the body say "I do not pump"; the plugin's release goes down to 5 ms, faster than any muscle, and at 40 ms it pumps 18 dB a beat. The scene now says so.*
+
+**VIS07 → VIS08 transition** *(the attack sketch fades. The artery, having constricted, slowly opens back up. The opening is visibly not the mirror of the closing: a sharp clench, then a long sigh. See visuals-spec.md.)*
 
 **ENGINEER.**
-Release. The time the compressor takes to go from compressed back to no-compression after the signal falls below threshold.
-
-If attack is the most-fought-about parameter, release is the most-misunderstood. Engineers reach for short release times because they sound "active" — the meters bounce, the compressor "breathes." They reach for long release times when they want the compressor to "ride" the program material — to stay engaged across a vocal phrase rather than letting go between syllables.
-
-But release also produces *pumping* — the audible heaving of background noise during the release phase, where the noise floor rises and falls as the compressor lets go. Pumping is sometimes a defect. Sometimes it's the whole point.
+Release. How long the compressor takes to let go once the signal falls back under threshold. Attack is the knob people fight about. Release is the one they misunderstand. Short, and the meters bounce and the mix breathes. Long, and the compressor rides the whole phrase instead of letting go between syllables.
 
 **NARRATOR.**
 Now the body.
 
 **BODY.**
-When the pressure event passes — when the loud sound, the moment of stress, the spike — when it ends, I have to *let go*. The smooth muscle has to relax. The vessel has to open back up.
-
-Here is the asymmetry. *I can clench fast. I cannot let go fast.*
-
-Constriction is a contraction. Smooth muscle contraction is faster than smooth muscle relaxation by a factor of two or three. Once the muscle is engaged, returning it to baseline takes time. Calcium has to be pumped out of the cytoplasm. The actin and myosin filaments have to disengage. The wall has to lose its tone gradually.
-
-So my release is *always slower than my attack*. Always. The asymmetry isn't a design choice. It's biochemistry.
+When the pressure passes, I have to let go. The muscle in my walls has to relax, and that is slow work. Calcium has to be pumped back out of every cell. The fibres have to come apart. I can clench quickly. I cannot let go quickly.
 
 **NARRATOR.**
-This asymmetry exists in audio compressors too. Most analog compressors have releases ten to a hundred times slower than their attacks. A FET compressor like the 1176 can attack in twenty microseconds and release in fifty milliseconds — a 2,500-to-one ratio between the two. The body is in good company.
+Release is heard in what sits between the hits. So this time there is a quiet chord under the drums. First, the loop as it arrives.
+
+**DEMO — `bypass`** *(the drums with a quiet held chord under them, as they arrive)*
+
+**NARRATOR.**
+Now ten to one, with the release at forty milliseconds.
+
+**DEMO — `r40`** *(ratio 10, release 40 ms: the chord heaves on every hit)*
 
 **ENGINEER.**
-And the reason isn't just biochemistry. There's a *psychoacoustic* reason. If release is too fast — if the compressor lets go instantly the moment the signal drops below threshold — you hear the gain change as a *pumping* artifact. The compressor breathes audibly. Sometimes that breathing is musical. Often it's just distracting.
-
-**BODY.**
-I do not pump. My release is slow enough that you never feel the moment the wall relaxes. You feel it only in the long, slow falling of pressure between events. The transparency is the point.
-
-**SFX11 — long-exhale** *(a slow exhale sound, ~4s, processed wet, like wind leaving a vessel; treated as if heard through tissue rather than air)*
-
-**VIS08 — animated curve overlay** *(a graph appears showing release curves: linear, exponential, logarithmic, super-slow program-dependent. As the BODY speaks the next paragraphs, the curves animate. See visuals-spec.md.)*
+There. The chord heaves. Every hit pushes it down, and it swells straight back up before the next one. That's pumping.
 
 **NARRATOR.**
-There's one more dimension. The shape of the release curve.
-
-A *linear* release: the gain comes back in equal increments per millisecond. The compressor "rises" at constant rate.
-
-An *exponential* release: the gain comes back fast at first and slows down. Mathematically simple, biologically common — most physiological returns are exponential because they're driven by first-order kinetics, which is how a lot of biochemistry actually works.
-
-A *program-dependent* release: the release time changes based on how long and how hard the compressor was working. After a brief, light compression event, it lets go quickly. After a long, heavy event, it lets go slowly. This is the body's behavior — your blood pressure stays elevated for *minutes* after a startle, even though the startle is over in seconds. Your smooth muscle has been told to stay tight.
-
-Modern digital compressors implement program-dependent release explicitly. The body has had it for a long time.
+Measured, the vessel swings eighteen decibels on every beat, and is back within two of wide open before the next hit lands.
 
 **BODY.**
-A long time.
+I could never do that. No muscle lets go in forty milliseconds. But this device lets you turn the knob past what any body can, and that is where you hear it. Down there, I pump.
 
 **NARRATOR.**
-Set release too short and you hear the compressor working. Set release too long and the compressor never gets out of the way; subsequent peaks are compressed by a device that hasn't yet let go of the previous one.
+Now the other way. A second and a half.
 
-Set release in the right place and the compressor is invisible — present, working, but un-noticed. That is what the body has been doing inside you for the entire time you have been listening to this lesson.
+**DEMO — `r1500`** *(release 1.5 s: the chord stays pressed down)*
 
-**SFX12 — heartbeat-resurfacing** *(the heartbeat from the cold open, which has been absent or extremely subtle since Scene 1, gently returns — only 30% level, behind the voice)*
+**ENGINEER.**
+The chord's flat. It never comes up. And the drums sound pressed, like they're playing through a pillow.
+
+**BODY.**
+Because I am still holding the last hit when the next one arrives. Before every beat, the wall is still fifteen decibels closed. I never get out of the way.
+
+**NARRATOR.**
+And the middle. Three hundred milliseconds, where the plugin starts.
+
+**DEMO — `r300`** *(release 300 ms, the plugin's default: the beat breathes)*
+
+**NARRATOR.**
+Halfway open when the next hit comes, about seven decibels still held. The chord moves, but you feel it as the beat breathing, not as a machine.
+
+**SFX11 — long-exhale** *(a slow exhale, ~4 s, like wind leaving a vessel, heard through tissue rather than air)*
+
+**VIS08 — release curves** *(the squeeze traces of `letting-go.png` draw as the NARRATOR speaks: the sigh and the hold side by side.)*
+
+**NARRATOR.**
+There is one more knob. Not how long the release takes, but its shape. The body does not let go the same way after a small shock as after a big one.
+
+**BODY.**
+Startle me, and my pressure can stay up for minutes after the noise is gone. The harder I was squeezed, the longer I hold on.
+
+**ENGINEER.**
+Program-dependent release. The good compressors have it.
+
+**NARRATOR.**
+Blood Compressor calls it the release curve. Turn it up, and a deep squeeze lets go fast, and only the last few decibels linger. A sigh.
+
+**DEMO — `sigh`** *(release 600 ms, release curve +1: a sigh)*
+
+**NARRATOR.**
+Turn it down, and the deeper the squeeze, the longer the wall holds. A body after a fright. Same release time, six hundred milliseconds, both times.
+
+**DEMO — `hold`** *(release 600 ms, release curve −1: a body after a fright)*
+
+**ENGINEER.**
+The second one barely lets go at all.
+
+**NARRATOR.**
+Sixteen decibels still held before each hit, against eight for the sigh. Same knob setting. The depth of the squeeze decided how long it lasted.
+
+**BODY.**
+That is what I mean by honest. I come back at the speed of what happened to me.
+
+**NARRATOR.**
+Try it tonight. Put a pad under your drums, and the Blood Compressor across both. Start with the release short, and listen for the pad heaving. Bring it up until the heaving turns into breathing, and stop before the pad stops moving at all. Then turn the release curve both ways, and listen to how a big hit and a small one come back differently.
+
+**BODY.**
+Set it right and you will stop hearing me. I have been doing that the whole time you have been listening.
+
+**SFX12 — heartbeat-resurfacing** *(the heartbeat from the cold open gently returns, 30 % level, behind the voice)*
 
 **SFX03 — scene-transition-flutter**
 

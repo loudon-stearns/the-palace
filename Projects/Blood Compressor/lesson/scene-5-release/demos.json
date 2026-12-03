@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "bypass": 0.0,
+    "threshold": -30.0,
+    "ratio": 10.0,
+    "attack": 0.03,
+    "release": 0.3,
+    "rel_curve": 0.0,
+    "makeup": 0.0
+  },
+  "demos": {
+    "bypass": {
+      "setting": {
+        "bypass": 1.0
+      },
+      "peak_dbfs": -9.7
+    },
+    "r40": {
+      "setting": {
+        "release": 0.04
+      },
+      "deepest_db": -17.8,
+      "swing_db": 17.7,
+      "before_each_hit_db": -1.9,
+      "peak_dbfs": -1.5
+    },
+    "r1500": {
+      "setting": {
+        "release": 1.5
+      },
+      "deepest_db": -19.2,
+      "swing_db": 6.3,
+      "before_each_hit_db": -14.9,
+      "peak_dbfs": -5.6
+    },
+    "r300": {
+      "setting": {
+        "release": 0.3
+      },
+      "deepest_db": -18.2,
+      "swing_db": 13.6,
+      "before_each_hit_db": -7.4,
+      "peak_dbfs": -2.2
+    },
+    "sigh": {
+      "setting": {
+        "release": 0.6,
+        "rel_curve": 1.0
+      },
+      "deepest_db": -18.3,
+      "swing_db": 12.2,
+      "before_each_hit_db": -8.0,
+      "peak_dbfs": -3.1
+    },
+    "hold": {
+      "setting": {
+        "release": 0.6,
+        "rel_curve": -1.0
+      },
+      "deepest_db": -19.4,
+      "swing_db": 5.3,
+      "before_each_hit_db": -16.0,
+      "peak_dbfs": -6.1
+    }
+  },
+  "target_rms_dbfs": -24.6
+}

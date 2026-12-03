@@ -15,34 +15,34 @@ forward_vector: "I am Blood Compressor's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-03T14:18:19.319Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T14:24:39.525Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 14 · last ran 2026-12-03 (today)
-- **Plan:** agreed 2026-11-10 (24 days ago) · 4 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 15 · last ran 2026-12-03 (today)
+- **Plan:** agreed 2026-11-10 (24 days ago) · 5 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-03 (today) — The lesson's attack scene, rewritten around the punch you kept and rendered: three voices and five drum demos through the plugin, 3 min 40 s. (`blood-compressor-032`)
-- **Last commit touching this project:** 2026-11-11 `e60d031a` — steward(Blood Compressor): cycle 13 — SPINNING UP. HOME: [Blood Compressor](obsidian://open?vault=The%20Palac…
+- **Last shipped:** 2026-12-03 (today) — The lesson's release scene, rewritten to match the plugin and rendered: three voices and six drum-and-chord demos, 4 min 2 s. (`blood-compressor-034`)
+- **Last commit touching this project:** 2026-12-03 `2120dd86` — steward(Blood Compressor): cycle 14 — SPINNING UP. HOME: [Blood Compressor](?deck=STATE&entry=Projects/Blood …
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/Blood Compressor/plugin/out/check-report.json`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-03 — cycle 14 · taught item 9
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-03 — cycle 15 · taught item 10
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 2, 5, 7; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 9, from cycle 14 — 2026-12-03 — [[Blood Compressor — tuning]]
+- **Latest lesson:** item 10, from cycle 15 — 2026-12-03 — [[Blood Compressor — tuning]]
 
 ### Where this stands
 
-Blood Compressor is a compressor dressed as the body. Threshold is the systolic pressure that sets off the reflex, ratio is how stiff the vessel wall is, attack is the nerve's delay, release is the muscle letting go. Since 11 November it has been a VST3/AU on this Mac. On 30 November you chose KEEP-PUNCH: the 5 ms nerve delay is the character, there is no lookahead, and the lesson is built around it. The lesson is the last step on the plan: a Loudon Live session that teaches compression through the device, starting from the radio-play script written in May. That script's attack scene said attack on the floor would clamp the whole hit, and the plugin does the opposite. This cycle rewrote the…
+Blood Compressor is a compressor dressed as the body. Threshold is the systolic pressure that sets off the reflex, ratio is how stiff the vessel wall is, attack is the nerve's delay, and release is the muscle letting go. Since 11 November it has been a VST3/AU on this Mac. On 30 November you chose to keep the punch: the 5 ms nerve delay is the character, with no lookahead. The last step on the plan is the lesson, a Loudon Live session that teaches compression through the device, built from the radio-play script written in May. Earlier today the attack scene was rewritten and rendered. This cycle did the same for the scene after it, release. The May draft had the body say "I do not pump". Th…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has listened to the attack lesson yet, and only Loudon can do that. _(in 6 notes, the latest cycle 14)_
+- **rough since cycle 7:** Nobody has listened to the attack lesson yet, and only Loudon can do that, and now the release scene waits with it. _(in 7 notes, the latest cycle 15)_
 - **rough since cycle 7:** Vessel age is subtle on the drum loop (1.5 dB more squeeze), and the release curve has a test path but no listening take. _(in 2 notes, the latest cycle 11)_
 - **rough since cycle 10:** I didn't open it in Live, because yours may be running. _(in 2 notes, the latest cycle 13)_
+- **rough since cycle 14:** The exhale is a placeholder made from noise. _(in 2 notes, the latest cycle 15)_
 
 ### Open asks
 
@@ -61,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-12-03 — cycle 15 · taught item 10
 - 2026-12-03 — cycle 14 · taught item 9
 - 2026-11-11 — cycle 13 · taught item 8
 - 2026-11-11 — cycle 12 · taught item 6, proposed item 7 for canon
@@ -107,6 +108,57 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="blood-compressor-034" -->
+### 2026-12-03 — cycle 15 — The lesson's release scene, rewritten to match the plugin and rendered: three voices and six drum-and-chord demos, 4 min 2 s.
+> shipped · two of the lesson's scenes now rendered · steward leans scene 3, ratio, next
+
+I rewrote Scene 5 around what the plugin really does, then rendered it the same way as the attack scene: Kokoro voices with fixed seeds, and demos played through the plugin's own C++ engine. You can only hear release in what sits between the hits, so this loop has a quiet held chord under the drums. With the release at 40 ms, the vessel swings 17.7 dB on every beat and is within 1.9 dB of fully open before the next hit: the chord heaves. At 1.5 s it is still 14.9 dB closed before every hit, so the chord stays pressed down and the drums sound like they're played through a pillow. At the 300 ms default it's about halfway open, with 7.4 dB still held, and the beat breathes. Then the release curve, which is the scene's version of program-dependent release. Both demos use the same 600 ms release. With the curve turned up (a sigh), 8.0 dB is still held before each hit. With it turned down (a body after a fright), 16.0 dB is still held, because the deeper the squeeze, the longer the wall holds on. Whisper read the take back, and every line came back as written. The take is −22.7 LUFS and −1.1 dBTP. The script's Scene 5 now holds the same lines as the render. I also committed the plugin's latest check report, which the scroll flagged as left over: all 11 check paths pass, and only the timings and one path's peak (now the fixed test path's) changed.
+
+**Artifacts:**
+- [the release scene, 4 min 2 s — listen here](Projects/Blood Compressor/lesson/scene-5-release/scene-5-release.m4a)
+- [how the vessel lets go between hits: one bar of the squeeze for five releases](Projects/Blood Compressor/lesson/scene-5-release/letting-go.png)
+- [the full-quality take (stays on this Mac)](Projects/Blood Compressor/lesson/scene-5-release/scene-5-release.wav)
+- [demo: drums and chord as they arrive](Projects/Blood Compressor/lesson/scene-5-release/demos/bypass.wav)
+- [demo: release 40 ms, pumping](Projects/Blood Compressor/lesson/scene-5-release/demos/r40.wav)
+- [demo: release 300 ms](Projects/Blood Compressor/lesson/scene-5-release/demos/r300.wav)
+- [demo: release 1.5 s](Projects/Blood Compressor/lesson/scene-5-release/demos/r1500.wav)
+- [demo: 600 ms, curve up](Projects/Blood Compressor/lesson/scene-5-release/demos/sigh.wav)
+- [demo: 600 ms, curve down](Projects/Blood Compressor/lesson/scene-5-release/demos/hold.wav)
+- [what the scene measured, and what wasn't checked](Projects/Blood Compressor/lesson/scene-5-release/README.md)
+- [the scene's lines, in order](Projects/Blood Compressor/lesson/scene-5-release/scene.json)
+- [renders the six demos through the plugin's engine](Projects/Blood Compressor/lesson/scene-5-release/demos.py)
+- [voices the lines and mixes the take](Projects/Blood Compressor/lesson/scene-5-release/render.py)
+- [draws letting-go.png](Projects/Blood Compressor/lesson/scene-5-release/picture.py)
+- [the measured squeeze for each demo](Projects/Blood Compressor/lesson/scene-5-release/demos.json)
+- [each cue's start time and the loudness](Projects/Blood Compressor/lesson/scene-5-release/render.json)
+- [one bar of each squeeze, for the picture](Projects/Blood Compressor/lesson/scene-5-release/squeeze.npz)
+- [the plugin's latest check run, all 11 paths passing](Projects/Blood Compressor/plugin/out/check-report.json)
+
+_Scene 5 demos · threshold −30 dB, ratio 10, attack 30 ms · the vessel's own squeeze over two bars_
+| demo | release | swing per beat | still held before each hit |
+| --- | --- | --- | --- |
+| r40 | 40 ms | 17.7 dB | 1.9 dB — the chord heaves |
+| r300 | 300 ms (default) | 13.6 dB | 7.4 dB — the beat breathes |
+| r1500 | 1.5 s | 6.3 dB | 14.9 dB — never lets go |
+| sigh | 600 ms, curve +1 | 12.2 dB | 8.0 dB |
+| hold | 600 ms, curve −1 | 5.3 dB | 16.0 dB |
+
+_Changed in the workshop:_ Blood Compressor — script — radio-play-lesson — Scene 5 rewritten to match scene.json: the May draft's 'I do not pump' is false for a release that goes down to 5 ms.
+_Changed in the workshop:_ README — New: the rendered release scene, what its demos measured, and what wasn't checked.
+
+_Left rough:_ Nobody has listened to the attack lesson yet, and only Loudon can do that, and now the release scene waits with it. In the picture the sigh barely differs in shape from plain 300 ms, so whether the ear hears a sigh is open. The exhale is a placeholder made from noise.
+
+_Next moves named:_ Rewrite and render Scene 3, ratio, the scene before attack, so three of the middle scenes run together, checking the May lines against the plugin the way these two were. · Think about whether release should have a floor of its own, the way attack has the 5 ms nerve floor. The release scene leans on the fact that it doesn't, so this is a question for you, not a fix. · Once you have heard the two rendered scenes, stitch them with the transition flutter and the heartbeat's return.
+<sub>`blood-compressor-034` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-308c89c721" -->
+### 2026-12-03 — cycle 15
+
+taught item 10
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="blood-compressor-032" -->
 ### 2026-12-03 — cycle 14 — The lesson's attack scene, rewritten around the punch you kept and rendered: three voices and five drum demos through the plugin, 3 min 40 s.
 > shipped · nobody has heard it · steward leans release and whole-instrument scenes next

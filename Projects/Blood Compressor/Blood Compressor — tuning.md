@@ -67,3 +67,8 @@ What Blood Compressor's steward cycles taught the page, and the changes to the h
 
 9. A lookahead has to cover the reflex's whole climb to depth, not only its delay: moving the 5 ms floor's squeeze 10 ms earlier still left the peaks 20 dB over the average, and it took 20 ms to catch the fronts. *(offered by the steward, cycle 14)*
 - run · 2026-12-03 · cycle 14 · taught item 9
+
+## From cycle 15 — 2026-12-03
+
+10. Release can't be heard on a drum loop alone: put a held tone under the hits and measure where the squeeze sits just before each one, because the knob's release time isn't the time it takes to let go (at 40 ms the wall still took about half a second to open from 18 dB). *(offered by the steward, cycle 15)*
+- run · 2026-12-03 · cycle 15 · taught item 10
