@@ -120,6 +120,20 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-2026-12-03-pluck-bass-medium-short" -->
+### 2026-12-03 — Pluck Bass slowed so the note can be heard, on a new time word: medium short
+
+The question the entry below left for Loudon, answered. His review note: "envelopes are running too fast, we can't hear the note at all." Asked "Add a time word between short and medium for Pluck Bass, or use the existing words?", he said: "Add the word". Commit `6061b20c`. Not a plan move.
+
+**What his yes covers, and what it does not.** He agreed to a new word. Its name, `medium short`, and its numbers, 0.2 s on the Moog curve (between `short` at 0.099 s and `medium` at 0.575 s) and 0.13 s on the linear one, are the working session's, set by reasoning. He was told them and that he can rename or re-sit them; he has not answered on those. So the word sits in two tables he has heard, marked on its own line as ASSUMED and not yet heard, and the Vocabulary page now shows that mark on the word, with its own box to tick when he has sat it.
+
+**The card.** Pluck Bass's filter envelope decay and release go from `fast` to `short`, and its amplitude envelope decay from `short` to `medium short`; the essentials, the taste defaults and the listening cue follow ("A tick of brightness, then a short dull body that dies away before the next note"). The reference by its own measures, old card to new: tail 0.075 to 0.23 s, brightness centroid 145 to 178 Hz, peak −6.40 to −6.19 dBFS. The builder's closer look, one note at C2: within 20 dB of its peak for 65 ms before and 135 ms after, about nine cycles of the note where there were four. By the numbers, a brief pitch you can name. Only this sheet and this render changed; the other 291 are byte for byte as they were. His review note is closed against the commit, and with it all eleven notes from his first review.
+
+_Left rough:_ Nobody has heard the new card or the new word. **This undoes a verdict:** Loudon passed Pluck Bass by ear on Vital, Serum 2 and Wavetable on 2026-11-30, against the old, shorter card. The three presets were fitted to that card; `on-plugins.py:224` still starts from `T("short")` and `T("fast")`, and the card's own mapping rows still say "our 15 ms". They need refitting to the new card and his ears again. The steward's scripts and the mapping rows were not touched. Flagged to the steward on the board (`concierge-flag-synth-templates-20261203T162125Z`), which also lifts the hold the second flag put on this card. The Vocabulary page's Reset was not tested with the new mark.
+
+_A find, not acted on:_ 24 other cards have a struck or plucked amplitude envelope with a decay of `short` or faster, and are candidates for the new word as he reviews them. Drums: clap, clave, closed-hi-hat, conga, cowbell, fm-percussion, rimshot, shaker, woodblock, zap-laser. Bass: donk, square-sub-techno-bass, synthwave-bass. Envelope Shapes: reverse-swell-and-stop, the-funny-envelope. Sound Effects: ui-blip, white-noise-burst. And chord-stab, eurorack-west-coast-bongo, feedback-delay-texture, feedback-to-the-edge, noise-percussion, pizzicato, rhythmic-stab. The list is the builder's; a plain scan of the cards (amplitude envelope marked plucked, struck or percussive, decay `instant`, `fast` or `short`) finds 22 of them, all but synthwave-bass and reverse-swell-and-stop. None was changed.
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-2026-12-03-voice-second-pass" -->
 ### 2026-12-03 — The voice, second pass: real hard sync, a detune that is heard, a mixer with headroom, the computer keyboard as in Live
 
