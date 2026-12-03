@@ -177,11 +177,11 @@
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (15.770,-10.630) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (aenv-out) -- (15.000,-4.590) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-9.630) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.130) -- (11.370,-4.590) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (15.770,-10.630) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-5.377) {little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-5.377) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{TRANCE SUPERSAW} · tier 1 · poly · Genre Classics};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

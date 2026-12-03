@@ -140,15 +140,17 @@
 \draw[wire,->] (osc2-out) -- (1.800,0.450) -- (1.800,-0.700) -- (osc1-fm);
 \draw[wire,->] (osc1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (1.800,-11.290) -- (1.800,-11.910) -- (-1.830,-11.910) -- (-1.830,-6.070) -- (menv-amount);
 \draw[modwire,->] (menv-out) -- (1.800,-4.920) -- (1.800,-3.050) -- (-1.830,-3.050) -- (-1.830,-0.700) -- (osc2-level);
-\draw[tastewire,->] (keyboard-velocity) -- (1.800,-11.290) -- (1.800,-8.420) -- (-1.830,-8.420) -- (-1.830,-6.070) -- (menv-amount);
 \draw[modwire,->] (aenv-out) -- (6.200,-4.920) -- (6.200,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-10.290) -- (2.460,0.450) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.020,-10.290) -- (2.020,-8.640) -- (-2.050,-8.640) -- (-2.050,0.450) -- (osc2-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (1.910,-10.790) -- (1.910,-8.530) -- (-1.940,-8.530) -- (-1.940,-4.920) -- (menv-gate);
+\draw[modwire,->] (keyboard-pitch) -- (2.020,-10.290) -- (2.020,0.450) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.020,-10.290) -- (2.020,-12.130) -- (-2.050,-12.130) -- (-2.050,0.450) -- (osc2-pitch);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-10.790) -- (1.910,-12.020) -- (-1.940,-12.020) -- (-1.940,-4.920) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.790) -- (2.570,-4.920) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-1.875) {full};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-7.245) {moderate};
+\fill[ink] (2.020,-10.290) circle (1.4pt);
+\fill[ink] (1.910,-10.790) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-1.875) {amount full};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-8.990) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{FM BRIGHT LEAD} · tier 2 · mono · Leads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -159,10 +159,12 @@
 \draw[wire,->] (mix-out) -- (10.820,0.450) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (10.600,-8.940) -- (10.600,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.350,-14.090) -- (2.350,4.090) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-14.090) -- (2.460,0.450) -- (osc2-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-14.090) -- (2.570,4.090) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-14.090) -- (2.570,0.450) -- (osc2-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-14.090) -- (2.570,-3.190) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-14.590) -- (6.970,-8.940) -- (aenv-gate);
+\fill[ink] (2.570,0.450) circle (1.4pt);
+\fill[ink] (2.570,-3.190) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,5.59) {\textbf{ADDITIVE DRAWBARS} · tier 2 · poly · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,5.59) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

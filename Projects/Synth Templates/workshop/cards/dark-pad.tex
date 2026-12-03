@@ -180,9 +180,10 @@
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.100) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.140) -- (2.460,1.960) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.140) -- (2.570,1.960) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.140) -- (2.570,-1.060) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-11.640) -- (11.370,-6.100) -- (aenv-gate);
+\fill[ink] (2.570,-1.060) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{DARK PAD} · tier 1 · poly · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

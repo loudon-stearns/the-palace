@@ -139,14 +139,16 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-pitch) -- (2.460,-10.070) -- (2.460,0.450) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (6.860,-10.070) -- (6.860,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (fenv-out) -- (6.200,-4.810) -- (6.200,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.810) -- (10.600,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-pitch) -- (2.460,-10.070) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.570) -- (2.570,-4.810) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.570) -- (6.970,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.790,-5.002) {full};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {little};
+\fill[ink] (2.460,-10.070) circle (1.4pt);
+\fill[ink] (2.570,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.790,-5.002) {amount full};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{SELF-OSCILLATING FILTER AS OSCILLATOR} · tier 2 · mono · Filter Routings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

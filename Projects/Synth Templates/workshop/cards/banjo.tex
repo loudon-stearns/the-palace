@@ -172,14 +172,15 @@
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.890) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (menv-out) -- (1.800,-6.630) -- (1.800,-2.520) -- (noise-level);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.630) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.890) -- (2.570,2.270) -- (osc1-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-12.390) -- (1.800,-10.130) -- (-1.830,-10.130) -- (-1.830,-6.630) -- (menv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-12.390) -- (1.910,-10.680) -- (-2.380,-10.680) -- (-2.380,-6.630) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.390) -- (11.370,-6.630) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.890) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-4.575) {full};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.507) {some};
+\fill[ink] (1.910,-12.390) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-4.575) {amount full};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.507) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.7699999999999996) {\textbf{BANJO} · tier 2 · poly · Plucked Strings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.7699999999999996) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -171,14 +171,15 @@
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,1.960) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.580) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (menv-out) -- (1.800,-6.320) -- (1.800,0.810) -- (osc1-level);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.320) -- (15.000,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,1.960) -- (osc1-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-12.080) -- (1.800,-9.820) -- (-1.830,-9.820) -- (-1.830,-6.320) -- (menv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-12.080) -- (1.910,-10.370) -- (-2.380,-10.370) -- (-2.380,-6.320) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.080) -- (11.370,-6.320) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.580) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.755) {full};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.353) {some};
+\fill[ink] (1.910,-12.080) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.755) {amount full};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.353) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{SNARE} · tier 1 · mono · Drums and Percussion};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -185,11 +185,12 @@
 \draw[modwire,->] (lfo1-out) -- (10.600,-6.320) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (lfo2-out) -- (19.400,-6.320) -- (19.400,-4.560) -- (15.770,-4.560) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.320) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.580) -- (2.460,1.960) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,1.960) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,-1.060) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.080) -- (11.370,-6.320) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.127) {moderate};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (15.700,-2.343) {moderate};
+\fill[ink] (2.570,-1.060) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.127) {amount moderate};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (15.700,-2.343) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{PULSING BASS} · tier 1 · mono · Rhythmic and Sequenced};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

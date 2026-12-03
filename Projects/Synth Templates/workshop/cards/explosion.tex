@@ -194,12 +194,13 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.515) -- (2.570,2.115) -- (sub-pitch);
 \draw[modwire,->] (fenv-out) -- (10.600,-6.365) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.365) -- (15.000,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.515) -- (2.570,2.115) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-12.015) -- (6.970,-6.365) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.015) -- (11.370,-6.365) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.149) {full};
+\fill[ink] (6.970,-12.015) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.149) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.615) {\textbf{EXPLOSION} · tier 1 · mono · Sound Effects};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.615) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

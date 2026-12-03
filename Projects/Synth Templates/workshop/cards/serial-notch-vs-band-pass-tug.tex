@@ -177,8 +177,9 @@
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-10.070) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.570) -- (6.970,-4.810) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.570) -- (11.370,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {little};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.372) {moderate};
+\fill[ink] (6.970,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {amount little};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.372) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{SERIAL: NOTCH VS BAND-PASS TUG} · tier 3 · mono · Filter Routings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

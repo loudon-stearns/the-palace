@@ -181,9 +181,11 @@
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-10.290) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.860,-10.790) -- (6.860,-4.920) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.790) -- (11.370,-4.920) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.680,-5.112) {full};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.810) {generous};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (7.040,-8.680) {full};
+\fill[ink] (2.570,-10.290) circle (1.4pt);
+\fill[ink] (6.860,-10.790) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.680,-5.112) {amount full};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.810) {amount generous};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (7.040,-8.680) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{PARALLEL: LOW-PASS AND BAND-PASS ACCENT} · tier 2 · mono · Filter Routings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

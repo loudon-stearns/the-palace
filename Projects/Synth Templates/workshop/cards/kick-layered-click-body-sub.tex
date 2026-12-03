@@ -219,18 +219,21 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-pitch) -- (2.570,-14.970) -- (2.570,4.090) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-pitch) -- (2.570,-14.970) -- (2.570,0.450) -- (sub-pitch);
+\draw[tastewire,->] (keyboard-velocity) -- (15.770,-15.970) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (menv-out) -- (1.800,-9.380) -- (1.800,4.090) -- (osc1-pitch);
 \draw[modwire,->] (fenv-out) -- (10.600,-9.380) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-9.380) -- (15.000,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-pitch) -- (2.460,-14.970) -- (2.460,4.090) -- (osc1-pitch);
-\draw[tastewire,->] (keyboard-pitch) -- (2.570,-14.970) -- (2.570,0.450) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-15.470) -- (6.970,-9.380) -- (fenv-gate);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-15.470) -- (1.800,-12.880) -- (-1.830,-12.880) -- (-1.830,-9.380) -- (menv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-15.470) -- (1.910,-13.760) -- (-2.380,-13.760) -- (-2.380,-9.380) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-15.470) -- (11.370,-9.380) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (15.770,-15.970) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.645) {about an octave};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-4.657) {full};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-8.047) {some};
+\fill[amber] (2.570,0.450) circle (1.4pt);
+\fill[ink] (6.970,-15.470) circle (1.4pt);
+\fill[ink] (1.910,-15.470) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.645) {amount about an octave};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-4.657) {amount full};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-8.047) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,5.59) {\textbf{KICK LAYERED (CLICK/BODY/SUB)} · tier 2 · mono · Drums and Percussion};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,5.59) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -160,11 +160,11 @@
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (15.000,-6.565) -- (15.000,-0.125) -- (amp-level);
 \draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.605) -- (2.570,2.425) -- (osc1-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (11.370,-12.105) -- (11.370,-6.565) -- (aenv-gate);
 \draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.605) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.365) {some};
+\draw[modwire,->] (aenv-out) -- (15.000,-6.565) -- (15.000,-0.125) -- (amp-level);
+\draw[gatewire,->] (keyboard-gate) -- (11.370,-12.105) -- (11.370,-6.565) -- (aenv-gate);
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.365) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.925) {\textbf{CLOSED HI-HAT} · tier 1 · mono · Drums and Percussion};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.925) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

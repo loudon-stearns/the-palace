@@ -173,11 +173,13 @@
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (fenv-out) -- (10.600,-6.630) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.630) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.890) -- (2.460,2.270) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.890) -- (2.570,2.270) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.890) -- (2.570,-1.370) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-12.390) -- (6.970,-6.630) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.390) -- (11.370,-6.630) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.282) {moderate};
+\fill[ink] (2.570,-1.370) circle (1.4pt);
+\fill[ink] (6.970,-12.390) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.282) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.7699999999999996) {\textbf{MOOG BASS} · tier 1 · mono · Bass};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.7699999999999996) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -141,15 +141,18 @@
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (lfo1-out) -- (1.800,-4.920) -- (1.800,0.450) -- (osc1-pitch);
 \draw[modwire,->] (lfo1-out) -- (6.200,-4.920) -- (6.200,0.067) -- (filter1-cutoff);
-\draw[modwire,->] (lfo1-out) -- (1.910,-4.920) -- (1.910,-3.050) -- (11.370,-3.050) -- (11.370,-0.125) -- (amp-level);
-\draw[modwire,->] (lfo1-out) -- (2.020,-4.920) -- (2.020,-0.700) -- (osc1-pw);
+\draw[modwire,->] (lfo1-out) -- (1.800,-4.920) -- (1.800,-3.050) -- (11.370,-3.050) -- (11.370,-0.125) -- (amp-level);
+\draw[modwire,->] (lfo1-out) -- (1.910,-4.920) -- (1.910,-0.700) -- (osc1-pw);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.920) -- (10.600,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-10.290) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.790) -- (6.970,-4.920) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.235) {little};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.427) {generous};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (11.300,-1.587) {moderate};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (2.090,-3.654) {generous};
+\fill[ink] (1.800,-4.920) circle (1.4pt);
+\fill[ink] (1.800,-3.050) circle (1.4pt);
+\fill[ink] (1.910,-4.920) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-1.300) {amount little};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (6.270,-1.429) {amount generous};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (11.300,-1.587) {amount moderate};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.980,-1.966) {amount generous};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{MODULATION MATRIX} · tier 1 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

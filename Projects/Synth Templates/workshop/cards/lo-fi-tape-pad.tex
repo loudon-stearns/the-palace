@@ -209,11 +209,13 @@
 \draw[modwire,->] (lfo1-out) -- (1.800,-8.430) -- (1.800,3.470) -- (osc1-pitch);
 \draw[modwire,->] (lfo1-out) -- (1.910,-8.430) -- (1.910,0.450) -- (osc2-pitch);
 \draw[modwire,->] (aenv-out) -- (15.000,-8.430) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-13.690) -- (2.460,3.470) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-13.690) -- (2.570,3.470) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-13.690) -- (2.570,0.450) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-14.190) -- (11.370,-8.430) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.480) {little};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.980,-3.990) {little};
+\fill[ink] (1.800,-8.430) circle (1.4pt);
+\fill[ink] (2.570,0.450) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.480) {amount little};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.980,-3.990) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,4.97) {\textbf{LO-FI TAPE PAD} · tier 2 · poly · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,4.97) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

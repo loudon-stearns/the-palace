@@ -123,9 +123,10 @@
 \draw[modwire,->] (menv-out) -- (1.800,-4.700) -- (1.800,-0.125) -- (osc1-shape);
 \draw[modwire,->] (aenv-out) -- (6.200,-4.700) -- (6.200,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-9.850) -- (2.460,0.450) -- (osc1-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-10.350) -- (1.800,-8.200) -- (-1.830,-8.200) -- (-1.830,-4.700) -- (menv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (1.800,-10.350) -- (1.800,-11.470) -- (-1.830,-11.470) -- (-1.830,-4.700) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.350) -- (2.570,-4.700) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.412) {generous};
+\fill[ink] (1.800,-10.350) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.412) {amount generous};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{PHASE DISTORTION} · tier 3 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

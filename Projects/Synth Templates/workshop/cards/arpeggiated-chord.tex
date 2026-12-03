@@ -125,8 +125,9 @@
 \draw[modwire,->] (aenv-out) -- (6.200,-4.700) -- (6.200,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-9.850) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.350) -- (2.570,-4.700) -- (aenv-gate);
-\draw[modwire,->] (keyboard-pitch) -- (1.800,-9.850) -- (1.800,-8.200) -- (-1.830,-8.200) -- (-1.830,-5.850) -- (lfo1-reset);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {a fifth};
+\draw[modwire,->] (keyboard-pitch) -- (1.800,-9.850) -- (1.800,-8.640) -- (-2.380,-8.640) -- (-2.380,-5.850) -- (lfo1-reset);
+\fill[ink] (1.800,-9.850) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {amount a fifth};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{ARPEGGIATED CHORD} · tier 1 · mono · Chiptune};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

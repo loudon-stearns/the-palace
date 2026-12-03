@@ -142,13 +142,13 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-11.410) -- (1.800,-11.930) -- (-1.830,-11.930) -- (-1.830,-4.700) -- (lfo1-rate);
 \draw[modwire,->] (lfo1-out) -- (1.800,-4.700) -- (1.800,0.450) -- (osc1-pitch);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.700) -- (10.600,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-9.850) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.350) -- (6.970,-4.700) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-wheel) -- (1.800,-11.410) -- (1.800,-8.200) -- (-1.830,-8.200) -- (-1.830,-4.700) -- (lfo1-rate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {about an octave};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-6.450) {some};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {amount about an octave};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-8.315) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{SIREN} · tier 1 · mono · Sound Effects};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

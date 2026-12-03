@@ -153,17 +153,19 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (1.800,-11.510) -- (1.800,-12.130) -- (-1.830,-12.130) -- (-1.830,-6.180) -- (menv-amount);
 \draw[modwire,->] (menv-out) -- (1.800,-5.030) -- (1.800,0.450) -- (osc1-pitch);
 \draw[modwire,->] (fenv-out) -- (6.200,-5.030) -- (6.200,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (10.600,-5.030) -- (10.600,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.510) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-11.010) -- (2.570,-5.030) -- (fenv-gate);
-\draw[gatewire,->] (keyboard-gate) -- (1.910,-11.010) -- (1.910,-8.640) -- (-1.940,-8.640) -- (-1.940,-5.030) -- (menv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-11.010) -- (1.910,-12.240) -- (-1.940,-12.240) -- (-1.940,-5.030) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-11.010) -- (6.970,-5.030) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (1.800,-11.510) -- (1.800,-8.530) -- (-1.830,-8.530) -- (-1.830,-6.180) -- (menv-amount);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.290) {a fifth};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.482) {some};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-7.355) {some};
+\fill[ink] (2.570,-11.010) circle (1.4pt);
+\fill[ink] (1.910,-11.010) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.290) {amount a fifth};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.482) {amount some};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-9.155) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{KOTO} · tier 2 · poly · Plucked Strings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

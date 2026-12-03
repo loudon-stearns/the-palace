@@ -125,13 +125,13 @@
 \node[perf, fill=paper] (out) at (13.200000000000001,0.44999999999999996) {OUT}; \node[jack] (out-in) at (11.700000000000001,0.44999999999999996) {};
 \draw[wire,->] (osc1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (lfo1-out) -- (1.800,-4.700) -- (1.800,0.450) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-11.410) -- (1.800,-11.930) -- (-1.830,-11.930) -- (-1.830,-5.850) -- (lfo1-depth);
 \draw[modwire,->] (aenv-out) -- (6.200,-4.700) -- (6.200,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-9.850) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.350) -- (2.570,-4.700) -- (aenv-gate);
-\draw[tastewire,->] (lfo1-out) -- (1.800,-4.700) -- (1.800,0.450) -- (osc1-pitch);
-\draw[tastewire,->] (keyboard-wheel) -- (1.800,-11.410) -- (1.800,-8.200) -- (-1.830,-8.200) -- (-1.830,-5.850) -- (lfo1-depth);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {little};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-7.025) {little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {amount little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-8.890) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{PULSE 12.5\%} · tier 1 · mono · Chiptune};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

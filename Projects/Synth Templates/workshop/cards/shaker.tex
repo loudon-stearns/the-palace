@@ -124,10 +124,10 @@
 \draw[wire,->] (noise-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (11.370,-10.410) -- (11.370,-0.125) -- (amp-level);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.480) -- (10.600,-0.125) -- (amp-level);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-9.910) -- (6.970,-4.480) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (11.370,-10.410) -- (11.370,-0.125) -- (amp-level);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (11.300,-5.268) {some};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (11.300,-5.268) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{SHAKER} · tier 1 · mono · Drums and Percussion};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

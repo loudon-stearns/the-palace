@@ -188,12 +188,13 @@
 \draw[wire,->] (filter1-out) -- (filter2-in);
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (19.400,-6.210) -- (19.400,-0.125) -- (amp-level);
 \draw[tastewire,->] (lfo1-out) -- (10.600,-6.210) -- (10.600,0.067) -- (filter1-cutoff);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.360) -- (2.460,1.960) -- (osc1-pitch);
+\draw[modwire,->] (aenv-out) -- (19.400,-6.210) -- (19.400,-0.125) -- (amp-level);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.360) -- (2.570,1.960) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.360) -- (2.570,-1.060) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (15.770,-11.860) -- (15.770,-6.210) -- (aenv-gate);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.072) {little};
+\fill[ink] (2.570,-1.060) circle (1.4pt);
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.072) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{STEREO WIDTH BY DETUNE AND FILTER} · tier 1 · poly · Delay-Family Effects};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

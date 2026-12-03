@@ -157,9 +157,10 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.720) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.760) -- (2.460,2.580) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.760) -- (2.570,2.580) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.760) -- (2.570,-1.680) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.260) -- (11.370,-6.720) -- (aenv-gate);
+\fill[ink] (2.570,-1.680) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,4.08) {\textbf{INTERVAL STACK (FIFTH)} · tier 1 · poly · Voices, Tuning and Retrigger};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,4.08) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

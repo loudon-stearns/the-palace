@@ -221,18 +221,21 @@
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-13.580) -- (1.800,-14.100) -- (-1.830,-14.100) -- (-1.830,-7.690) -- (lfo1-depth);
+\draw[tastewire,->] (keyboard-pitch) -- (1.800,-12.020) -- (1.800,-10.810) -- (-2.380,-10.810) -- (-2.380,-6.540) -- (lfo1-rate);
 \draw[modwire,->] (lfo1-out) -- (1.800,-6.540) -- (1.800,1.960) -- (osc1-pitch);
 \draw[modwire,->] (lfo1-out) -- (1.910,-6.540) -- (1.910,-1.060) -- (osc2-pitch);
 \draw[modwire,->] (aenv-out) -- (19.400,-6.540) -- (19.400,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-12.020) -- (2.460,1.960) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-12.020) -- (2.570,1.960) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-12.020) -- (2.570,-1.060) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (15.770,-12.520) -- (15.770,-6.540) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-wheel) -- (1.800,-13.580) -- (1.800,-10.040) -- (-1.830,-10.040) -- (-1.830,-7.690) -- (lfo1-depth);
-\draw[tastewire,->] (keyboard-pitch) -- (1.910,-12.020) -- (1.910,-10.150) -- (-1.940,-10.150) -- (-1.940,-6.540) -- (lfo1-rate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.290) {little};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.980,-3.800) {little};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-8.865) {some};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-2.010,-8.345) {little};
+\fill[ink] (1.800,-6.540) circle (1.4pt);
+\fill[ink] (2.570,-1.060) circle (1.4pt);
+\fill[ink] (1.800,-12.020) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.290) {amount little};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.980,-3.800) {amount little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-12.177) {amount some};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-2.450,-8.675) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{ORCHESTRAL STRINGS} · tier 2 · poly · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (33.0,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

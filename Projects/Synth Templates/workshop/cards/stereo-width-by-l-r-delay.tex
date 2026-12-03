@@ -171,14 +171,15 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (lfo1-out) -- (15.000,-4.810) -- (15.000,-0.700) -- (fx-time);
 \draw[modwire,->] (fenv-out) -- (6.200,-4.810) -- (6.200,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.810) -- (10.600,-0.125) -- (amp-level);
-\draw[tastewire,->] (lfo1-out) -- (15.000,-4.810) -- (15.000,-0.700) -- (fx-time);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.070) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.570) -- (2.570,-4.810) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.570) -- (6.970,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {moderate};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (14.930,-2.755) {little};
+\fill[ink] (2.570,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (14.930,-2.755) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{STEREO WIDTH BY L/R DELAY} · tier 2 · mono · Delay-Family Effects};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

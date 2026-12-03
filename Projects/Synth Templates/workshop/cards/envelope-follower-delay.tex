@@ -191,8 +191,9 @@
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,1.960) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (15.660,-12.080) -- (15.660,-6.320) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.080) -- (11.370,-6.320) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (19.330,-3.510) {generous};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (15.840,-10.025) {generous};
+\fill[ink] (11.370,-12.080) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (19.330,-3.510) {amount generous};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (15.840,-10.025) {amount generous};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{ENVELOPE-FOLLOWER DELAY} · tier 3 · mono · Delay-Family Effects};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

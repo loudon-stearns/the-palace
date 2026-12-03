@@ -138,16 +138,17 @@
 \node[perf, fill=paper] (out) at (13.200000000000001,0.44999999999999996) {OUT}; \node[jack] (out-in) at (11.700000000000001,0.44999999999999996) {};
 \draw[wire,->] (osc1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (2.570,-11.850) -- (2.570,-6.070) -- (lfo1-depth);
 \draw[modwire,->] (lfo1-out) -- (6.200,-4.920) -- (6.200,-3.050) -- (2.570,-3.050) -- (2.570,0.450) -- (osc1-pitch);
 \draw[modwire,->] (menv-out) -- (1.800,-4.920) -- (1.800,-6.070) -- (lfo1-depth);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.920) -- (10.600,-3.050) -- (6.970,-3.050) -- (6.970,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.290) -- (2.460,0.450) -- (osc1-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-10.790) -- (1.800,-8.420) -- (-1.830,-8.420) -- (-1.830,-4.920) -- (menv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-10.790) -- (1.910,-9.080) -- (-2.380,-9.080) -- (-2.380,-4.920) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.790) -- (6.970,-4.920) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-wheel) -- (2.570,-11.850) -- (2.570,-6.070) -- (lfo1-depth);
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (2.640,-2.000) {little};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.870,-5.495) {full};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.640,-8.960) {full};
+\fill[ink] (1.910,-10.790) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (2.640,-2.000) {amount little};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.870,-5.495) {amount full};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.640,-8.960) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{VIBRATO (LFO → PITCH)} · tier 1 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

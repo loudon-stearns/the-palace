@@ -239,12 +239,14 @@
 \draw[modwire,->] (lfo1-out) -- (10.600,-8.850) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (lfo2-out) -- (1.800,-8.850) -- (1.800,3.780) -- (osc1-pitch);
 \draw[modwire,->] (aenv-out) -- (15.000,-8.850) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.350,-14.220) -- (2.350,3.780) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-14.220) -- (2.460,0.450) -- (osc2-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-14.220) -- (2.570,3.780) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-14.220) -- (2.570,0.450) -- (osc2-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-14.220) -- (2.570,-2.880) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-14.720) -- (11.370,-8.850) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-4.392) {some};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.535) {little};
+\fill[ink] (2.570,0.450) circle (1.4pt);
+\fill[ink] (2.570,-2.880) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-4.392) {amount some};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.535) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,5.28) {\textbf{DRONE} · tier 2 · poly or mono · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,5.28) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

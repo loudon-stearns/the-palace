@@ -187,17 +187,21 @@
 \draw[wire,->] (mix-out) -- (10.820,0.450) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (10.600,-9.270) -- (10.600,-0.125) -- (amp-level);
 \draw[tastewire,->] (lfo1-out) -- (1.800,-9.270) -- (1.800,4.090) -- (osc1-pitch);
 \draw[tastewire,->] (lfo1-out) -- (1.910,-9.270) -- (1.910,0.450) -- (osc2-pitch);
 \draw[tastewire,->] (lfo1-out) -- (2.020,-9.270) -- (2.020,-3.190) -- (sub-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.350,-14.750) -- (2.350,4.090) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-14.750) -- (2.460,0.450) -- (osc2-pitch);
+\draw[modwire,->] (aenv-out) -- (10.600,-9.270) -- (10.600,-0.125) -- (amp-level);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-14.750) -- (2.570,4.090) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-14.750) -- (2.570,0.450) -- (osc2-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-14.750) -- (2.570,-3.190) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-15.250) -- (6.970,-9.270) -- (aenv-gate);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.590) {little};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (1.980,-2.466) {little};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.090,-6.230) {little};
+\fill[amber] (1.800,-9.270) circle (1.4pt);
+\fill[amber] (1.910,-9.270) circle (1.4pt);
+\fill[ink] (2.570,0.450) circle (1.4pt);
+\fill[ink] (2.570,-3.190) circle (1.4pt);
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.590) {amount little};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (1.980,-2.466) {amount little};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.090,-6.230) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,5.59) {\textbf{ORGAN} · tier 2 · poly · Keys and Mallets};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,5.59) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

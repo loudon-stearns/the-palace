@@ -157,14 +157,15 @@
 \draw[wire,->] (filter1-out) -- (filter2-in);
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (keyboard-velocity) -- (6.970,-11.070) -- (6.970,-0.700) -- (filter1-drive);
 \draw[tastewire,->] (menv-out) -- (6.200,-4.810) -- (6.200,-0.700) -- (filter1-drive);
+\draw[modwire,->] (keyboard-velocity) -- (6.970,-11.070) -- (6.970,-0.700) -- (filter1-drive);
 \draw[modwire,->] (aenv-out) -- (15.000,-4.810) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.070) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.570) -- (2.570,-4.810) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.570) -- (11.370,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.900,-5.885) {full};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.755) {moderate};
+\fill[ink] (2.570,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.900,-5.885) {amount full};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.755) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{DRIVE BY VELOCITY} · tier 2 · mono · Filter Routings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

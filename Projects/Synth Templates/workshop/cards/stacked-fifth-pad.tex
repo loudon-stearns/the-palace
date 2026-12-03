@@ -193,9 +193,10 @@
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.410) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.450) -- (2.460,2.270) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.450) -- (2.570,2.270) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.450) -- (2.570,-1.370) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-11.950) -- (11.370,-6.410) -- (aenv-gate);
+\fill[ink] (2.570,-1.370) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.7699999999999996) {\textbf{STACKED FIFTH PAD} · tier 1 · poly · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.7699999999999996) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

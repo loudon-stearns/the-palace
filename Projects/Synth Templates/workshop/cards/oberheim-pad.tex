@@ -178,16 +178,18 @@
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (15.000,-6.585) -- (15.000,-0.125) -- (amp-level);
 \draw[tastewire,->] (lfo1-out) -- (1.800,-6.585) -- (1.800,2.115) -- (osc1-pitch);
 \draw[tastewire,->] (lfo1-out) -- (1.910,-6.585) -- (1.910,-1.215) -- (osc2-pitch);
-\draw[tastewire,->] (keyboard-wheel) -- (1.800,-13.515) -- (1.800,-10.085) -- (-1.830,-10.085) -- (-1.830,-7.735) -- (lfo1-depth);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.955) -- (2.460,2.115) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-13.515) -- (1.800,-14.035) -- (-1.830,-14.035) -- (-1.830,-7.735) -- (lfo1-depth);
+\draw[modwire,->] (aenv-out) -- (15.000,-6.585) -- (15.000,-0.125) -- (amp-level);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.955) -- (2.570,2.115) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.955) -- (2.570,-1.215) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.455) -- (11.370,-6.585) -- (aenv-gate);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.235) {little};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (1.980,-3.900) {little};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-8.910) {full};
+\fill[amber] (1.800,-6.585) circle (1.4pt);
+\fill[ink] (2.570,-1.215) circle (1.4pt);
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.235) {amount little};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (1.980,-3.900) {amount little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-10.885) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.615) {\textbf{OBERHEIM PAD} · tier 1 · poly · Genre Classics};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.615) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

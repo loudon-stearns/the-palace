@@ -173,19 +173,21 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (lfo1-out) -- (6.200,-5.140) -- (6.200,-3.050) -- (2.570,-3.050) -- (2.570,0.450) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-velocity) -- (6.970,-11.730) -- (6.970,-6.290) -- (fenv-amount);
 \draw[modwire,->] (fenv-out) -- (10.600,-5.140) -- (10.600,-3.050) -- (6.970,-3.050) -- (6.970,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-5.140) -- (15.000,-3.050) -- (11.370,-3.050) -- (11.370,-0.125) -- (amp-level);
 \draw[modwire,->] (menv-out) -- (1.800,-5.140) -- (1.800,-6.290) -- (lfo1-depth);
-\draw[tastewire,->] (lfo1-out) -- (6.200,-5.140) -- (6.200,-3.050) -- (2.570,-3.050) -- (2.570,0.450) -- (osc1-pitch);
-\draw[tastewire,->] (keyboard-velocity) -- (6.970,-11.730) -- (6.970,-6.290) -- (fenv-amount);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.730) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.860,-11.230) -- (6.860,-5.140) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-11.230) -- (11.370,-5.140) -- (aenv-gate);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-11.230) -- (1.800,-8.640) -- (-1.830,-8.640) -- (-1.830,-5.140) -- (menv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.900,-1.492) {moderate};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.870,-5.715) {full};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.640,-2.000) {little};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (7.040,-9.010) {some};
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-11.230) -- (1.910,-9.520) -- (-2.380,-9.520) -- (-2.380,-5.140) -- (menv-gate);
+\fill[ink] (6.860,-11.230) circle (1.4pt);
+\fill[ink] (1.910,-11.230) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.900,-1.492) {amount moderate};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (1.870,-5.715) {amount full};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.640,-2.000) {amount little};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (7.040,-9.010) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{SYNTH BRASS} · tier 1 · poly · Brass and Winds};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

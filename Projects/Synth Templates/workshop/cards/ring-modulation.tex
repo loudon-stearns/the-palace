@@ -126,8 +126,9 @@
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (6.200,-4.590) -- (6.200,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-9.630) -- (2.460,0.450) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (1.800,-9.630) -- (1.800,-8.090) -- (-1.830,-8.090) -- (-1.830,0.450) -- (osc2-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (1.800,-9.630) -- (1.800,-8.420) -- (-2.380,-8.420) -- (-2.380,0.450) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.130) -- (2.570,-4.590) -- (aenv-gate);
+\fill[ink] (1.800,-9.630) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{RING MODULATION} · tier 2 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

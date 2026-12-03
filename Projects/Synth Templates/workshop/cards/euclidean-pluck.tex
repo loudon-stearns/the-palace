@@ -196,15 +196,17 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.740) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (fenv-out) -- (10.600,-6.370) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.370) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.740) -- (2.460,1.900) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.740) -- (2.570,1.900) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.740) -- (2.570,-1.000) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-12.240) -- (6.970,-6.370) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.240) -- (11.370,-6.370) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.740) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.152) {moderate};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.432) {some};
+\fill[ink] (2.570,-1.000) circle (1.4pt);
+\fill[ink] (6.970,-12.240) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.152) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.432) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.3999999999999995) {\textbf{EUCLIDEAN PLUCK} · tier 3 · poly · Rhythmic and Sequenced};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.3999999999999995) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -172,12 +172,13 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (11.260,-12.515) -- (11.260,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-6.365) -- (15.000,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.515) -- (2.460,2.115) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.515) -- (2.570,2.115) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.515) -- (2.570,-1.215) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-12.015) -- (11.370,-6.365) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-velocity) -- (11.260,-12.515) -- (11.260,0.067) -- (filter1-cutoff);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (11.190,-6.224) {little};
+\fill[ink] (2.570,-1.215) circle (1.4pt);
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (11.190,-6.224) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.615) {\textbf{JUNO PAD} · tier 1 · poly · Genre Classics};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.615) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

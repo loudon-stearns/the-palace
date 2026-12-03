@@ -192,11 +192,13 @@
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (fenv-out) -- (10.600,-6.785) -- (10.600,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (19.400,-6.785) -- (19.400,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-12.045) -- (2.460,2.425) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-12.045) -- (2.570,2.425) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-12.045) -- (2.570,-1.525) -- (sub-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-12.545) -- (6.970,-6.785) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (15.770,-12.545) -- (15.770,-6.785) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.359) {moderate};
+\fill[ink] (2.570,-1.525) circle (1.4pt);
+\fill[ink] (6.970,-12.545) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-3.359) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.925) {\textbf{LAYERED SUB + TONE} · tier 2 · mono · Bass};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.925) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

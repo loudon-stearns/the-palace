@@ -138,10 +138,12 @@
 \draw[modwire,->] (menv-out) -- (2.020,-4.810) -- (2.020,0.450) -- (osc1-pitch);
 \draw[modwire,->] (aenv-out) -- (6.200,-4.810) -- (6.200,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.070) -- (2.460,0.450) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (1.910,-10.070) -- (1.910,-8.420) -- (-1.940,-8.420) -- (-1.940,0.450) -- (osc2-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (1.800,-10.570) -- (1.800,-8.310) -- (-1.830,-8.310) -- (-1.830,-4.810) -- (menv-gate);
+\draw[modwire,->] (keyboard-pitch) -- (1.800,-10.070) -- (1.800,-8.860) -- (-2.380,-8.860) -- (-2.380,0.450) -- (osc2-pitch);
+\draw[gatewire,->] (keyboard-gate) -- (1.910,-10.570) -- (1.910,-8.750) -- (-2.270,-8.750) -- (-2.270,-4.810) -- (menv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.570) -- (2.570,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.950,-2.180) {two octaves};
+\fill[ink] (1.800,-10.070) circle (1.4pt);
+\fill[ink] (1.910,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.950,-2.180) {amount two octaves};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{HARD SYNC SWEEP} · tier 2 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

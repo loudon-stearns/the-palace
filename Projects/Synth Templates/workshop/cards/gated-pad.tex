@@ -170,13 +170,13 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (6.970,-11.410) -- (6.970,-5.850) -- (lfo1-depth);
 \draw[modwire,->] (lfo1-out) -- (10.600,-4.700) -- (10.600,-0.125) -- (amp-level);
 \draw[modwire,->] (aenv-out) -- (15.000,-4.700) -- (15.000,-3.050) -- (11.370,-3.050) -- (11.370,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-9.850) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.350) -- (11.370,-4.700) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-wheel) -- (6.970,-11.410) -- (6.970,-5.850) -- (lfo1-depth);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.412) {full};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.900,-8.630) {full};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.412) {amount full};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.900,-8.630) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{GATED PAD} · tier 1 · poly · Rhythmic and Sequenced};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

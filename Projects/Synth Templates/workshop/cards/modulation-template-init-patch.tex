@@ -168,15 +168,19 @@
 \draw[modwire,->] (keyboard-velocity) -- (11.370,-12.390) -- (11.370,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-velocity) -- (6.750,-12.390) -- (6.750,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (keyboard-velocity) -- (2.570,-12.390) -- (2.570,-6.620) -- (fenv-amount);
-\draw[modwire,->] (keyboard-wheel) -- (1.800,-12.950) -- (1.800,-8.970) -- (-1.830,-8.970) -- (-1.830,-6.620) -- (lfo1-depth);
-\draw[modwire,->] (keyboard-at) -- (6.640,-13.450) -- (6.640,0.067) -- (filter1-cutoff);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.702) {some};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (6.930,-3.370) {half};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (11.300,-6.258) {moderate};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (6.820,-12.120) {some};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (2.640,-9.505) {some};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-7.795) {moderate};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.570,-6.692) {some};
+\draw[modwire,->] (keyboard-wheel) -- (1.800,-12.950) -- (1.800,-13.970) -- (-1.830,-13.970) -- (-1.830,-6.620) -- (lfo1-depth);
+\draw[modwire,->] (keyboard-at) -- (6.420,-13.450) -- (6.420,0.067) -- (filter1-cutoff);
+\fill[ink] (2.350,-11.390) circle (1.4pt);
+\fill[ink] (2.460,-11.890) circle (1.4pt);
+\fill[ink] (6.750,-12.390) circle (1.4pt);
+\fill[ink] (2.570,-12.390) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.702) {amount some};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (6.930,-3.370) {amount half};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (11.300,-6.258) {amount moderate};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.680,-6.162) {amount some};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (2.640,-9.505) {amount some};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-10.295) {amount moderate};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.350,-6.692) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{MODULATION TEMPLATE (INIT PATCH)} · tier 1 · poly · Performance Controls};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

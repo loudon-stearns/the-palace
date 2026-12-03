@@ -145,14 +145,15 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (2.570,-11.070) -- (2.570,-5.960) -- (fenv-amount);
 \draw[modwire,->] (fenv-out) -- (6.200,-4.810) -- (6.200,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.810) -- (10.600,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-velocity) -- (2.570,-11.070) -- (2.570,-5.960) -- (fenv-amount);
 \draw[modwire,->] (keyboard-pitch) -- (2.350,-10.070) -- (2.350,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.460,-10.570) -- (2.460,-4.810) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.570) -- (6.970,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {moderate};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.640,-8.515) {some};
+\fill[ink] (2.460,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {amount moderate};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (2.640,-8.515) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{BRASS LEAD} · tier 1 · mono · Leads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

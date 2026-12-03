@@ -57,16 +57,16 @@
 \node[settings] at (2.95,-2.58) {\textbf{wave noise} \\ \textbf{level full}};
 \node[block, minimum height=1.9cm] (mix) at (8.8,0.0) {};
 \node[title] at (mix.north) {MIXER};
-\node[jack] (mix-noise) at (7.300000000000001,0.44999999999999996) {};
-\node[plabel] at (7.380000000000001,0.44999999999999996) {noise oscillator};
+\node[jack] (mix-osc1) at (7.300000000000001,0.44999999999999996) {};
+\node[plabel] at (7.380000000000001,0.44999999999999996) {oscillator 1};
 \draw[inkthree, line width=0.3pt] (7.600,0.150) -- (9.450,0.150);
-\draw[ink, line width=2.2pt] (7.600,0.150) -- (9.450,0.150);
-\node[font=\tiny, text=inktwo, anchor=west, inner sep=1pt] at (9.500,0.150) {full};
-\node[jack] (mix-osc1) at (7.300000000000001,-0.15000000000000002) {};
-\node[plabel] at (7.380000000000001,-0.15000000000000002) {oscillator 1};
+\draw[ink, line width=2.2pt] (7.600,0.150) -- (8.525,0.150);
+\node[font=\tiny, text=inktwo, anchor=west, inner sep=1pt] at (9.500,0.150) {half};
+\node[jack] (mix-noise) at (7.300000000000001,-0.15000000000000002) {};
+\node[plabel] at (7.380000000000001,-0.15000000000000002) {noise oscillator};
 \draw[inkthree, line width=0.3pt] (7.600,-0.450) -- (9.450,-0.450);
-\draw[ink, line width=2.2pt] (7.600,-0.450) -- (8.525,-0.450);
-\node[font=\tiny, text=inktwo, anchor=west, inner sep=1pt] at (9.500,-0.450) {half};
+\draw[ink, line width=2.2pt] (7.600,-0.450) -- (9.450,-0.450);
+\node[font=\tiny, text=inktwo, anchor=west, inner sep=1pt] at (9.500,-0.450) {full};
 \node[jack] (mix-out) at (10.3,0.44999999999999996) {};
 \node[olabel] at (10.22,0.44999999999999996) {out};
 \node[block, minimum height=1.9cm] (amp) at (13.200000000000001,0.0) {};
@@ -156,8 +156,8 @@
 \draw[inkthree, line width=0.3pt] (-0.980,-12.420) -- (1.380,-12.420);
 \node[font=\tiny, text=inkthree, anchor=west, inner sep=1pt] at (-1.330,-12.420) {CC};
 \node[perf, fill=paper] (out) at (22.0,0.44999999999999996) {OUT}; \node[jack] (out-in) at (20.5,0.44999999999999996) {};
-\draw[wire,->] (noise-out) -- (6.310,-1.060) -- (6.310,0.450) -- (mix-noise);
-\draw[wire,->] (osc1-out) -- (6.420,1.960) -- (6.420,-0.150) -- (mix-osc1);
+\draw[wire,->] (noise-out) -- (6.420,-1.060) -- (6.420,-0.150) -- (mix-noise);
+\draw[wire,->] (osc1-out) -- (6.420,1.960) -- (6.420,0.450) -- (mix-osc1);
 \draw[wire,->] (mix-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
@@ -165,7 +165,7 @@
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.140) -- (2.570,1.960) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-11.640) -- (6.970,-6.100) -- (aenv-gate);
 \draw[modwire,->] (keyboard-wheel) -- (15.770,-12.700) -- (15.770,-0.700) -- (fx-time);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.700) {full};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.700) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{SHORT DELAY = COMB FILTER} · tier 1 · mono · Delay-Family Effects};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

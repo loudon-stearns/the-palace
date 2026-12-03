@@ -173,18 +173,21 @@
 \node[jack] (keyboard-velocity) at (1.5,-17.729999999999997) {};
 \node[olabel] at (1.42,-17.729999999999997) {velocity};
 \node[perf, fill=paper] (out) at (17.6,0.44999999999999996) {OUT}; \node[jack] (out-in) at (16.1,0.44999999999999996) {};
-\draw[wire,->] (osc1-out) -- (6.310,5.910) -- (6.310,0.450) -- (mix-osc1);
-\draw[wire,->] (osc2-out) -- (6.420,2.270) -- (6.420,-0.150) -- (mix-osc2);
+\draw[wire,->] (osc1-out) -- (6.420,5.910) -- (6.420,0.450) -- (mix-osc1);
+\draw[wire,->] (osc2-out) -- (6.310,2.270) -- (6.310,-0.150) -- (mix-osc2);
 \draw[wire,->] (sub-out) -- (6.200,-1.370) -- (6.200,-0.750) -- (mix-sub);
 \draw[wire,->] (noise-out) -- (6.420,-5.010) -- (6.420,-1.350) -- (mix-noise);
 \draw[wire,->] (mix-out) -- (10.820,0.450) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (10.600,-11.470) -- (10.600,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.240,-16.730) -- (2.240,5.910) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.350,-16.730) -- (2.350,2.270) -- (osc2-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-16.730) -- (2.460,-1.370) -- (sub-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-16.730) -- (2.570,5.910) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-16.730) -- (2.570,2.270) -- (osc2-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-16.730) -- (2.570,-1.370) -- (sub-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-16.730) -- (2.570,-5.010) -- (noise-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-17.230) -- (6.970,-11.470) -- (aenv-gate);
+\fill[ink] (2.570,2.270) circle (1.4pt);
+\fill[ink] (2.570,-1.370) circle (1.4pt);
+\fill[ink] (2.570,-5.010) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,7.409999999999999) {\textbf{HARMONIC-SERIES OSCILLATOR STACK} · tier 2 · poly · Voices, Tuning and Retrigger};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,7.409999999999999) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

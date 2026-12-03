@@ -41,6 +41,7 @@ def label_for(slot, blocks):
     if slot == "menv" and blocks.get("menv", {}).get("role"): return f"{str(blocks['menv']['role']).upper()} ENVELOPE"
     return LABEL[slot]
 PERF = set(PERFS)
+ROLE_WORDS = {"accent"}        # a route's `amount` that names a role, not a size: printed on the wire as it is, where a size reads "amount moderate"
 KB = "keyboard"                # the one module the performance inputs are drawn as
 KB_MAIN = ["pitch", "gate", "velocity"]                       # always drawn, wired or not, so the module reads the same on every sheet
 KB_CC = [("wheel", "mod wheel"), ("at", "aftertouch")]        # drawn only when the card routes them: the grammar's stand-ins for CCs
@@ -297,7 +298,7 @@ def main(path):
         if tgt in INS and param and param not in INS[tgt]: INS[tgt].append(param)
     for e in card["graph"]["audio"]:
         if len(e) == 3 and e[1] in INS and e[2] not in INS[e[1]]: INS[e[1]].append(e[2])
-    feeds = [e[0] for e in card["graph"]["audio"] if e[1] == "mix"]
+    feeds = sorted([e[0] for e in card["graph"]["audio"] if e[1] == "mix"], key=lambda s: -Y(s))   # the mixer's inputs stand in the order the sources stand on the page (Loudon, 2026-12-03: "match the vertical order of the oscillators to the vertical order of mixer inputs")
     for sl in [sl for sl in BH if sl != KB]: del BH[sl]              # layout() set the keyboard's height
     if "mix" in POS and feeds:
         INS["mix"] = feeds
@@ -329,7 +330,8 @@ def main(path):
   settings/.style={{font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width={W-0.1}cm}},
 }}""")
     A(r"\begin{document}\begin{tikzpicture}")
-    A(rf"\begin{{scope}}[on background layer]\fill[paper] (-{W/2+1.0},{LAYOUT['bottom']}) rectangle ({LAYOUT['right']},{LAYOUT['top']});\end{{scope}}")
+    def paper(): return rf"\begin{{scope}}[on background layer]\fill[paper] (-{W/2+1.0},{LAYOUT['bottom']}) rectangle ({LAYOUT['right']},{LAYOUT['top']});\end{{scope}}"
+    paper_line = len(L); A(paper())
     for slot, (x, y) in POS.items():
         if slot == KB:
             top = y + bh(KB)/2
@@ -378,26 +380,57 @@ def main(path):
     # ran along the next envelope's gate and read as feeding it; "perhaps turning the outputs up quicker"). A vertical run sits in
     # one of a gutter's lanes. An output turns up in the lane nearest its own module; a wire that comes in off a bus, or up from
     # the keyboard, rises in the lane nearest its target; so in the gap between two modules the first one's output has turned
-    # away before the second one's inputs arrive. Two runs may lie on one line only where they are one signal: both leaving the
-    # same output jack, or both arriving at the same input jack. Crossings are at right angles.
+    # away before the second one's inputs arrive. Two runs may lie on one line only where they are one signal: wires out of the
+    # same jack run as one trunk for as long as they turn the same corners, and part at a junction dot; or both arrive at the
+    # same input jack. Crossings are at right angles, and of the lanes that are free a wire takes the one that crosses least
+    # (Loudon, 2026-12-03, on the keyboard's wires: "a mess, very hard to follow what is going where").
     OFF = 0.11                                                       # spacing between parallel wires
-    SEGS = []                                                        # (route, (x0, y0, x1, y1), end): end is ("src", jack) on a wire's first run, ("dst", jack) on its last
+    SEGS = []                                                        # runs laid: (route, (x0, y0, x1, y1), source jack, the wire's corners up to this run, target jack on its last run)
+    CROSS = set()                                                    # the crossings on the sheet so far, as points
     MISSES = []
     def col_of(slot): return round(X(slot) / COL)
     def lane(g, i): return g * COL + W/2 + LANE0 + i * OFF           # gutter g lies right of column g; lane 0 is nearest that column
-    def runs(pts, src_end, dst_end):
-        ss = [(pts[i] + pts[i+1]) for i in range(len(pts) - 1) if pts[i] != pts[i+1]]
-        return [(sg, src_end if i == 0 else dst_end if i == len(ss) - 1 else None) for i, sg in enumerate(ss)]
-    def clash(rid, sg, end, near=0.1, gap=0.15):
-        """Would this run lie on, or run straight on from, a run of another wire?"""
-        x0, y0, x1, y1 = sg; vert = abs(x0 - x1) < 1e-9
-        for r, (a0, b0, a1, b1), e in SEGS:
-            if r == rid or (end is not None and e == end) or (abs(a0 - a1) < 1e-9) != vert: continue
+    def runs(pts, src, dst):
+        pp = [p for i, p in enumerate(pts) if i == 0 or p != pts[i-1]]
+        return [(pp[i] + pp[i+1], src, tuple(pp[:i+1]), dst if i == len(pp) - 2 else None) for i in range(len(pp) - 1)]
+    def clash(rid, run, near=0.1, gap=0.15):
+        """Would this run lie on, or run straight on from, a run of another wire that is not the same signal?"""
+        (x0, y0, x1, y1), src, pre, dst = run; vert = abs(x0 - x1) < 1e-9
+        for r, (a0, b0, a1, b1), s2, pre2, d2 in SEGS:
+            if r == rid or (abs(a0 - a1) < 1e-9) != vert: continue
+            if (s2 == src and pre2 == pre) or (dst is not None and d2 == dst): continue      # one trunk out of a jack; or one jack arrived at
             if vert and abs(x0 - a0) < near and min(max(y0, y1), max(b0, b1)) - max(min(y0, y1), min(b0, b1)) > -gap: return True
             if not vert and abs(y0 - b0) < near and min(max(x0, x1), max(a0, a1)) - max(min(x0, x1), min(a0, a1)) > -gap: return True
         return False
-    def clear(rid, rr): return not any(clash(rid, sg, e) for sg, e in rr)
-    def lay(rid, rr): SEGS.extend((rid, sg, e) for sg, e in rr)
+    def clear(rid, rr): return not any(clash(rid, run) for run in rr)
+    def crossed(rid, rr, eps=0.02):
+        """The crossings these runs would add to the sheet (a trunk two wires share crosses once)."""
+        new = set()
+        for (x0, y0, x1, y1), *_ in rr:
+            vert = abs(x0 - x1) < 1e-9
+            for r, (a0, b0, a1, b1), *_ in SEGS:
+                if r == rid or (abs(a0 - a1) < 1e-9) == vert: continue
+                if vert and min(a0, a1) + eps < x0 < max(a0, a1) - eps and min(y0, y1) + eps < b0 < max(y0, y1) - eps: new.add((round(x0, 3), round(b0, 3)))
+                if not vert and min(x0, x1) + eps < a0 < max(x0, x1) - eps and min(b0, b1) + eps < y0 < max(b0, b1) - eps: new.add((round(a0, 3), round(y0, 3)))
+        return new - CROSS
+    def lay(rid, rr): CROSS.update(crossed(rid, rr)); SEGS.extend((rid,) + run for run in rr)
+    def choose(r, cands, look=240):
+        """Of the candidate paths for a modulation wire that clash with nothing, the one that leaves fewest labels without a wire of
+        their own to sit beside, then adds fewest crossings; the earliest of those. Returns ((labels orphaned, crossings), path) or None."""
+        rid = ("m", r["k"]); best = None; seen = 0; had = r.get("pts"); labels = any(r2["lab"] for r2 in routes)
+        for c in cands:
+            rr = runs(c, r["a"], r["b"])
+            if not clear(rid, rr): continue
+            n = len(crossed(rid, rr)); seen += 1
+            if best is None or best[0][0] > 0 or n < best[0][1]:      # the labels are only counted where that could change the choice
+                u = 0
+                if labels:
+                    n0 = len(SEGS); SEGS.extend((rid,) + run for run in rr); r["pts"] = c
+                    u = orphans(); del SEGS[n0:]; r.pop("pts")
+                if best is None or (u, n) < best[0]: best = ((u, n), c)
+            if best[0] == (0, 0) or seen >= look: break
+        if had: r["pts"] = had
+        return best
     def drawn(pts, a_node, b_node):
         mid = [p for i, p in enumerate(pts[1:-1]) if p != pts[i]]
         return " -- ".join([f"({a_node})"] + [f"({x:.3f},{y:.3f})" for x, y in mid] + [f"({b_node})"])
@@ -409,7 +442,8 @@ def main(path):
             if bx - W/2 < max(x0, x1) and bx + W/2 > min(x0, x1) and by - hh < yy < by + hh: return True
         return False
     # audio wires: out jack → in jack; stacked sources bend in the gutter. The straight ones go down first; then the stack's bends,
-    # each in its own lane, the set of lanes chosen together so a source's output never runs on into another source's mixer input.
+    # each in its own lane, the set of lanes chosen together so a source's output never runs on into another source's mixer input
+    # and the bends do not cross (the mixer's inputs stand in the order of the stack).
     audio = []
     for n, e in enumerate(card["graph"]["audio"]):
         a, b = e[0], e[1]; jack = e[2] if len(e) == 3 else None
@@ -419,35 +453,36 @@ def main(path):
         if b == "out" or (not jack and b != "mix" and abs(Y(a) - Y(b)) < 1e-6): pts = [ap, tp]
         else: pts = None                                             # a bend, or an oscillator into another's jack (fm, sync): laid after, in a lane
         audio.append([("a", n), a, b, tgt, ap, tp, pts, jack])
-        if pts: lay(("a", n), runs(pts, ("src", f"{a}-out"), ("dst", tgt)))
+        if pts: lay(("a", n), runs(pts, f"{a}-out", tgt))
     bends = [au for au in audio if au[6] is None and not au[7]]
     def bend(au, i): vx = lane(col_of(au[1]), i); return [au[4], (vx, au[4][1]), (vx, au[5][1]), au[5]]
     def fits(combo):
-        """Lay the bends in these lanes; take them up again if one of them clashes."""
-        n0 = len(SEGS)
+        """Lay the bends in these lanes and say how many crossings that made; None, and take them up again, if one of them clashes."""
+        n0 = len(SEGS); c0 = set(CROSS)
         for au, i in zip(bends, combo):
-            rr = runs(bend(au, i), ("src", f"{au[1]}-out"), ("dst", au[3]))
-            if not clear(au[0], rr): del SEGS[n0:]; return False
+            rr = runs(bend(au, i), f"{au[1]}-out", au[3])
+            if not clear(au[0], rr): del SEGS[n0:]; CROSS.clear(); CROSS.update(c0); return None
             lay(au[0], rr)
-        return True
-    combos = sorted(itertools.product(range(NLANES), repeat=len(bends)), key=lambda c: (sum(abs(i - 2) for i in c), c))   # lane 2 is where the bend has always been
-    combo = next((c for c in combos if fits(c)), None)
-    if combo is None:
-        combo = (2,) * len(bends); MISSES.append("mixer bends")
-        for au in bends: lay(au[0], runs(bend(au, 2), ("src", f"{au[1]}-out"), ("dst", au[3])))
-    for au, i in zip(bends, combo): au[6] = bend(au, i)
+        n = len(CROSS) - len(c0); del SEGS[n0:]; CROSS.clear(); CROSS.update(c0)
+        return n
+    best = None
+    for combo in sorted(itertools.product(range(NLANES), repeat=len(bends)), key=lambda c: (sum(abs(i - 2) for i in c), c)):   # lane 2 is where the bend has always been
+        n = fits(combo)
+        if n is not None and (best is None or n < best[0]): best = (n, combo)
+        if n == 0: break
+    if best is None: best = (0, (2,) * len(bends)); MISSES.append("mixer bends")
+    for au, i in zip(bends, best[1]): au[6] = bend(au, i); lay(au[0], runs(au[6], f"{au[1]}-out", au[3]))
     for au in audio:
         rid, a, b, tgt, ap, tp, pts, jack = au
         if pts is None:
-            ends = (("src", f"{a}-out"), ("dst", tgt))
             if a == b:                                               # feedback: out, over the top of the block, and in again
                 over = Y(a) + bh(a)/2 + 0.25
                 cands = [[ap, (lane(col_of(a), 0), ap[1]), (lane(col_of(a), 0), over), (lane(col_of(a) - 1, i), over), (lane(col_of(a) - 1, i), tp[1]), tp] for i in reversed(range(NLANES))]
             elif col_of(a) == col_of(b) - 1:                         # the modulating oscillator sits in the column before: its output turns down at once
                 cands = [[ap, (lane(col_of(a), i), ap[1]), (lane(col_of(a), i), tp[1]), tp] for i in range(NLANES)]
             else: vx = X(b) - W/2 - 0.55; cands = [[ap, (vx, ap[1]), (vx, tp[1]), tp]]
-            pts = next((c for c in cands if clear(rid, runs(c, *ends))), cands[0])
-            lay(rid, runs(pts, *ends)); au[6] = pts
+            pts = next((c for c in cands if clear(rid, runs(c, f"{a}-out", tgt))), cands[0])
+            lay(rid, runs(pts, f"{a}-out", tgt)); au[6] = pts
     for rid, a, b, tgt, ap, tp, pts, jack in audio: A(rf"\draw[wire,->] " + drawn(pts, f"{a}-out", tgt) + ";")
     # modulation wires. Out, across, up (or down), in: three turns at most when the target's gutter lies ahead and the way is clear;
     # otherwise round by a bus: the band under the audio row's settings text for a modulator, the band over the keyboard for its jacks.
@@ -460,34 +495,25 @@ def main(path):
         style, col = ("modwire", "ink") if ess_route else ("tastewire", "amber")
         if param not in INS[tgt]: param = INS[tgt][0]                  # a route lands on the jack it names (the block grew one if it had none)
         if param == "gate": style = "gatewire"
-        lab = esc(m.get("amount", ""))
-        if str(m.get("polarity", "")).lower() in ("negative", "inverted", "-") or m.get("invert") is True: lab = ("$-$ " + lab).strip()   # a negative route reads "− amount" (2026-11-03)
+        # the label says what it measures, in the blocks' own wording: "amount moderate" (Loudon, 2026-12-03: "what does moderate
+        # mean on the keyboard velocity cable?"). A role word (accent) stands as it is. A negative route reads "amount − moderate".
+        word = str(m.get("amount", "")); lab = ""
+        neg = str(m.get("polarity", "")).lower() in ("negative", "inverted", "-") or m.get("invert") is True
+        if word: lab = ("$-$ " if neg else "") + esc(word) if word in ROLE_WORDS else "amount " + ("$-$ " if neg else "") + esc(word)
         sp = (X(src) + W/2, kb_port_y(kbp) if kbp else Y(src) + bh(src)/2 - JACK_TOP)   # leave at the out jack's own height: no diagonals
         tp = (X(tgt) - W/2, port_y(tgt, param, kind[tgt]))
-        routes.append(dict(k=k, src=src, tgt=tgt, kbp=kbp, style=style, col=col, lab=lab, sp=sp, tp=tp,
+        routes.append(dict(k=k, src=src, tgt=tgt, kbp=kbp, style=style, col=col, lab=lab, sp=sp, tp=tp, gt=col_of(tgt) - 1,
                            a=f"{KB}-{kbp}" if kbp else f"{src}-out", b=f"{tgt}-{param}"))
-    # the modulators' wires go down first, the one bound highest first (it takes the lane nearest its module and its last run passes
-    # over the others); then the keyboard's, the one bound lowest first (it rises nearest its target, the others pass behind it)
-    for r in sorted(routes, key=lambda r: (1, r["tp"][1], r["k"]) if r["kbp"] else (0, -r["tp"][1], r["k"])):
-        rid = ("m", r["k"]); (sx0, sy), (tx0, ty) = r["sp"], r["tp"]; ends = (("src", r["a"]), ("dst", r["b"]))
-        gs, gt = col_of(r["src"]), col_of(r["tgt"]) - 1                 # the gutter the wire leaves into, and the one it arrives from
-        first = list(range(NLANES)); last = first[::-1]
-        cands = []
-        if gt >= gs and not blocked(sx0, lane(gt, NLANES - 1), sy, skip=(r["src"], r["tgt"])):
-            cands += [[(sx0, sy), (lane(gt, i), sy), (lane(gt, i), ty), (tx0, ty)] for i in (last if r["kbp"] else first)]
-        band = LAYOUT["bus2"] if r["kbp"] else LAYOUT["bus"]
-        trio = sorted(((i1 + i2 + j, j, i1, i2) for i1 in range(NLANES) for i2 in range(NLANES) for j in range(max(len(routes), 1)) if not (gs == gt and first[i1] == last[i2])))
-        cands += [[(sx0, sy), (lane(gs, first[i1]), sy), (lane(gs, first[i1]), band - j * OFF), (lane(gt, last[i2]), band - j * OFF), (lane(gt, last[i2]), ty), (tx0, ty)] for _, j, i1, i2 in trio]
-        pts = next((c for c in cands if clear(rid, runs(c, *ends))), None)
-        if pts is None: pts = cands[0]; MISSES.append(f"{r['a']} > {r['b']}")
-        lay(rid, runs(pts, *ends)); r["pts"] = pts
-    LBOX = []
-    def label_at(pts, text):
-        """Beside the wire's last vertical run, where no other wire, label or block is: left of it and half way along if that is free.
-        Failing that, beside an earlier vertical run, then over a horizontal one."""
-        ln = 0.085 * len(text.replace("$-$", "-")) + 0.1
+    nbus = max(len(routes), 1)
+    LBOX = []                                                        # the boxes labels have taken
+    def label_at(r, text):
+        """(x, y, anchor, turn, its own?) for a wire's label. Beside a vertical stretch of the wire that is its own (no other wire out
+        of the same jack runs on it), where no wire, label or block is: the last such run first, left of it and half way along if
+        that is free. Then over a horizontal stretch of its own. Only failing those, beside a run it shares: and then the reader
+        cannot tell whose label it is, which is what the last value says."""
+        pts = r["pts"]; ln = 0.085 * len(text.replace("$-$", "-")) + 0.1
         def free(bx0, by0, bx1, by1):
-            for _, (x0, y0, x1, y1), _ in SEGS:
+            for _, (x0, y0, x1, y1), *_ in SEGS:
                 if min(x0, x1) < bx1 and max(x0, x1) > bx0 and min(y0, y1) < by1 and max(y0, y1) > by0: return False
             for (cx0, cy0, cx1, cy1) in LBOX:
                 if cx0 < bx1 and cx1 > bx0 and cy0 < by1 and cy1 > by0: return False
@@ -501,25 +527,115 @@ def main(path):
                 if hi - lo > ln + 0.1: c = min(max(c, lo + ln/2 + 0.05), hi - ln/2 - 0.05)
                 if not any(abs(c - c2) < 0.05 for c2 in out): out.append(c)
             return out
-        legs = [(pts[i], pts[i+1]) for i in range(len(pts) - 1) if pts[i] != pts[i+1]]
-        for (v, ya), (v2, yb) in [l for l in legs[::-1] if l[0][0] == l[1][0]]:
-            for yc in along(min(ya, yb), max(ya, yb)):
+        mates = [(p, q) for r2 in routes if r2 is not r and r2["a"] == r["a"] and "pts" in r2 for p, q in zip(r2["pts"], r2["pts"][1:]) if p != q]
+        def own(p, q):
+            """The stretches of this leg no mate lies on, longest first, as (fixed coordinate, lo, hi)."""
+            ax = 0 if p[0] == q[0] else 1; fixed = p[ax]; spans = [(min(p[1-ax], q[1-ax]), max(p[1-ax], q[1-ax]))]
+            for m, n in mates:
+                if m[ax] == n[ax] and abs(m[ax] - fixed) < 1e-6:
+                    lo2, hi2 = min(m[1-ax], n[1-ax]), max(m[1-ax], n[1-ax])
+                    spans = [sp for lo, hi in spans for sp in ((lo, min(hi, lo2)), (max(lo, hi2), hi)) if sp[1] - sp[0] > 0.05]
+            return sorted([(fixed, lo, hi) for lo, hi in spans], key=lambda sp: sp[1] - sp[2])
+        def beside(v, lo, hi, mine):
+            for yc in along(lo, hi):
                 for side in (-1, 1):
                     box = (v - 0.31, yc - ln/2, v - 0.06, yc + ln/2) if side < 0 else (v + 0.06, yc - ln/2, v + 0.31, yc + ln/2)
-                    if free(*box): LBOX.append(box); return v + side * 0.07, yc, "south" if side < 0 else "north", 90
-        for (xa, h), (xb, _) in sorted([l for l in legs if l[0][1] == l[1][1]], key=lambda l: -abs(l[0][0] - l[1][0])):
-            for xc in along(min(xa, xb), max(xa, xb)):
+                    if free(*box): LBOX.append(box); return v + side * 0.07, yc, "south" if side < 0 else "north", 90, mine
+        def over(h, lo, hi, mine):
+            for xc in along(lo, hi):
                 for side in (1, -1):
                     box = (xc - ln/2, h + 0.06, xc + ln/2, h + 0.31) if side > 0 else (xc - ln/2, h - 0.31, xc + ln/2, h - 0.06)
-                    if free(*box): LBOX.append(box); return xc, h + side * 0.07, "south" if side > 0 else "north", 0
+                    if free(*box): LBOX.append(box); return xc, h + side * 0.07, "south" if side > 0 else "north", 0, mine
+        legs = [(pts[i], pts[i+1]) for i in range(len(pts) - 1) if pts[i] != pts[i+1]]
+        vert = [l for l in legs[::-1] if l[0][0] == l[1][0]]; horiz = sorted([l for l in legs if l[0][1] == l[1][1]], key=lambda l: -abs(l[0][0] - l[1][0]))
+        vs = [sp for l in vert for sp in own(*l)]; hs = [sp for l in horiz for sp in own(*l) if sp[2] - sp[1] >= ln]
+        vs = [sp for sp in vs if sp[2] - sp[1] >= ln] + [sp for sp in vs if sp[2] - sp[1] < ln]
+        for sp in vs:
+            if (at := beside(*sp, True)): return at
+        for sp in hs:
+            if (at := over(*sp, True)): return at
+        for (v, ya), (_, yb) in vert:
+            if (at := beside(v, min(ya, yb), max(ya, yb), False)): return at
+        for (xa, h), (xb, _) in horiz:
+            if (at := over(h, min(xa, xb), max(xa, xb), False)): return at
         MISSES.append(f"label {text}")
         (v, ya), (_, yb) = pts[-3], pts[-2]
-        return v - 0.07, (ya + yb) / 2, "south", 90
-    for r in sorted(routes, key=lambda r: r["k"]):
+        return v - 0.07, (ya + yb) / 2, "south", 90, False
+    def orphans():
+        """Were the sheet finished as it stands, how many labels would have no stretch of wire that is theirs alone to sit beside."""
+        kept = LBOX[:]; del LBOX[:]; m0 = len(MISSES)
+        n = sum(not label_at(r2, r2["lab"])[4] for r2 in routes if r2["lab"] and "pts" in r2)
+        LBOX[:] = kept; del MISSES[m0:]
+        return n
+    def together(r, cands):
+        """Put first the paths that turn the same corners as a wire already laid from the same jack: one trunk, not two wires side by side."""
+        mates = [r2["pts"] for r2 in routes if r2["a"] == r["a"] and "pts" in r2]
+        def shared(c): return max([next((i for i, (p, q) in enumerate(zip(c, m)) if p != q), min(len(c), len(m))) for m in mates] + [0])
+        return sorted(cands, key=lambda c: -shared(c))
+    def put(r, cands, best=None):
+        best = best or choose(r, together(r, cands))
+        if best is None: best = (None, cands[0]); MISSES.append(f"{r['a']} > {r['b']}")
+        lay(("m", r["k"]), runs(best[1], r["a"], r["b"])); r["pts"] = best[1]
+    # the modulators' wires go down first, the one bound highest first (it takes the lane nearest its module and its last run passes
+    # over the others)
+    for r in sorted([r for r in routes if not r["kbp"]], key=lambda r: (-r["tp"][1], r["k"])):
+        (sx0, sy), (tx0, ty) = r["sp"], r["tp"]; gs, gt = col_of(r["src"]), r["gt"]     # the gutter the wire leaves into, and the one it arrives from
+        direct = []
+        if gt >= gs and not blocked(sx0, lane(gt, NLANES - 1), sy, skip=(r["src"], r["tgt"])):
+            direct = [[(sx0, sy), (lane(gt, i), sy), (lane(gt, i), ty), (tx0, ty)] for i in range(NLANES)]
+        trio = sorted((i1 + (NLANES - 1 - i2) + j, j, i1, i2) for i1 in range(NLANES) for i2 in range(NLANES) for j in range(nbus) if not (gs == gt and i1 == i2))
+        bus = [[(sx0, sy), (lane(gs, i1), sy), (lane(gs, i1), LAYOUT["bus"] - j * OFF), (lane(gt, i2), LAYOUT["bus"] - j * OFF), (lane(gt, i2), ty), (tx0, ty)] for _, j, i1, i2 in trio]
+        first = choose(r, together(r, direct)) if direct else None
+        if first and first[0][0] == 0: put(r, direct, first)           # the short way, unless it leaves a label with no wire of its own
+        else:
+            round_ = choose(r, together(r, direct + bus))
+            put(r, direct + bus, first if first and (round_ is None or round_[0][0] >= first[0][0]) else round_)
+    # then the keyboard's. A wire to column 1 or beyond runs out along its jack's height and rises beside its target, the one bound
+    # lowest first (the others pass behind it). A wire to column 0, which stands over the keyboard, has to come round: over the
+    # keyboard by the band above it, or under it. Round the top the jacks nest in their own order, pitch innermost; round the
+    # bottom the lowest jack is innermost. Every split is tried (the top s jacks over, the rest under) and the one that crosses
+    # least is kept; all over, if nothing is gained by going under.
+    kbr = [r for r in routes if r["kbp"]]; jacks = list(KBP)
+    wrapj = [p for p in jacks if any(r["kbp"] == p and r["gt"] < 0 for r in kbr)]
+    kb_bot = Y(KB) - bh(KB)/2
+    def keyboard(s):
+        for r in kbr: r.pop("pts", None)
+        over, under = wrapj[:s], wrapj[s:][::-1]
+        for r in sorted([r for r in kbr if r["gt"] < 0], key=lambda r: (r["kbp"] not in over, over.index(r["kbp"]) if r["kbp"] in over else under.index(r["kbp"]), -r["tp"][1])):
+            (sx0, sy), (tx0, ty) = r["sp"], r["tp"]; up = r["kbp"] in over
+            q = over.index(r["kbp"]) if up else under.index(r["kbp"])
+            i1p, i2p = (jacks.index(r["kbp"]), 2 + q) if up else (q, NLANES - 1 - q)
+            level = (lambda j: LAYOUT["bus2"] - (nbus - 1 - j) * OFF) if up else (lambda j: kb_bot - 0.22 - j * OFF)
+            trio = sorted((abs(i1 - i1p) + abs(i2 - i2p) + abs(j - q), j, i1, i2) for i1 in range(NLANES) for i2 in range(2, NLANES) for j in range(nbus if up else 6))
+            put(r, [[(sx0, sy), (lane(0, i1), sy), (lane(0, i1), level(j)), (lane(-1, i2), level(j)), (lane(-1, i2), ty), (tx0, ty)] for _, j, i1, i2 in trio])
+        for r in sorted([r for r in kbr if r["gt"] >= 0], key=lambda r: (r["tp"][1], r["k"])):
+            (sx0, sy), (tx0, ty) = r["sp"], r["tp"]
+            put(r, [[(sx0, sy), (lane(r["gt"], i), sy), (lane(r["gt"], i), ty), (tx0, ty)] for i in reversed(range(NLANES))])
+    n0, c0, m0 = len(SEGS), set(CROSS), len(MISSES); tries = []
+    for s in range(len(wrapj), -1, -1):
+        keyboard(s); tries.append((len(MISSES) - m0, orphans(), len(CROSS) - len(c0), -s))
+        del SEGS[n0:]; CROSS.clear(); CROSS.update(c0); del MISSES[m0:]
+    keyboard(-min(tries)[3])
+    low = min([y for _, (x0, y0, x1, y1), *_ in SEGS for y in (y0, y1)] + [LAYOUT["bottom"] + 1])
+    if low < LAYOUT["bottom"] + 0.2:                                 # wires went round under the keyboard: the paper comes down to hold them
+        LAYOUT["bottom"] = low - 0.3; L[paper_line] = paper()
+    # a junction dot wherever one signal parts three ways or more
+    for jack in dict.fromkeys(r["a"] for r in routes):
+        legs = [(r, p, q) for r in routes if r["a"] == jack for p, q in zip(r["pts"], r["pts"][1:]) if p != q]
+        for pt in dict.fromkeys(p for r in routes if r["a"] == jack for p in r["pts"][1:-1]):
+            ways = set(); cols = set()
+            for r, p, q in legs:
+                d = (q[0] > p[0]) - (q[0] < p[0]), (q[1] > p[1]) - (q[1] < p[1])
+                inside = (p[0] == q[0] == pt[0] and min(p[1], q[1]) < pt[1] < max(p[1], q[1])) or (p[1] == q[1] == pt[1] and min(p[0], q[0]) < pt[0] < max(p[0], q[0]))
+                if pt == p or inside: ways.add(d); cols.add(r["col"])
+                if pt == q or inside: ways.add((-d[0], -d[1])); cols.add(r["col"])
+            if len(ways) >= 3: r0 = routes[0]; r0.setdefault("dots", []).append(rf"\fill[{'ink' if 'ink' in cols else 'amber'}] ({pt[0]:.3f},{pt[1]:.3f}) circle (1.4pt);")
+    for r in sorted(routes, key=lambda r: (r["style"] != "tastewire", r["k"])):      # taste first: where a trunk carries both, it reads in ink
         A(rf"\draw[{r['style']},->] " + drawn(r["pts"], r["a"], r["b"]) + ";")
+    for d in (routes[0].get("dots", []) if routes else []): A(d)
     for r in sorted(routes, key=lambda r: r["k"]):
         if r["lab"]:
-            lx, ly, anchor, rot = label_at(r["pts"], r["lab"])
+            lx, ly, anchor, rot, _ = label_at(r, r["lab"])
             A(rf"\node[font=\tiny, text={r['col']}, anchor={anchor}, inner sep=1pt, rotate={rot}] at ({lx:.3f},{ly:.3f}) {{{r['lab']}}};")
     if MISSES: print(f"NO CLEAR LANE {pathlib.Path(path).stem}: " + "; ".join(MISSES), file=sys.stderr)
     A(rf"\node[anchor=north west, font=\scriptsize, text=inktwo] at (-{W/2+0.8},{LAYOUT['top']-0.2}) {{\textbf{{{esc(card['name']).upper()}}} · tier {card['tier']} · {esc(card['mode'])} · {esc(card['family'])}}};")

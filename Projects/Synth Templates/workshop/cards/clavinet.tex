@@ -159,16 +159,18 @@
 \draw[wire,->] (filter1-out) -- (filter2-in);
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-velocity) -- (15.770,-11.290) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (fenv-out) -- (10.600,-4.920) -- (10.600,0.067) -- (filter2-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-4.920) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-velocity) -- (6.970,-11.290) -- (6.970,-6.070) -- (fenv-amount);
-\draw[tastewire,->] (keyboard-velocity) -- (15.770,-11.290) -- (15.770,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-10.290) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.860,-10.790) -- (6.860,-4.920) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.790) -- (11.370,-4.920) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.427) {moderate};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (7.040,-8.680) {moderate};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-5.707) {some};
+\fill[ink] (6.970,-11.290) circle (1.4pt);
+\fill[ink] (6.860,-10.790) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.427) {amount moderate};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (7.040,-8.680) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-5.707) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{CLAVINET} · tier 2 · poly · Keys and Mallets};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -156,14 +156,15 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (lfo1-out) -- (1.800,-4.810) -- (1.800,-0.700) -- (osc1-pw);
 \draw[tastewire,->] (fenv-out) -- (6.200,-4.810) -- (6.200,0.067) -- (filter1-cutoff);
+\draw[modwire,->] (lfo1-out) -- (1.800,-4.810) -- (1.800,-0.700) -- (osc1-pw);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.810) -- (10.600,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.070) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.570) -- (2.570,-4.810) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.570) -- (6.970,-4.810) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.755) {moderate};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {some};
+\fill[ink] (2.570,-10.570) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.755) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.372) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{PWM BASS} · tier 2 · mono · Bass};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

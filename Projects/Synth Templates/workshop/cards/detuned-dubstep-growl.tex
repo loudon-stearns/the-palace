@@ -183,18 +183,21 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-12.070) -- (1.800,-12.590) -- (-1.830,-12.590) -- (-1.830,-5.030) -- (lfo1-rate);
 \draw[modwire,->] (lfo1-out) -- (1.910,-5.030) -- (1.910,0.067) -- (osc1-shape);
-\draw[modwire,->] (lfo1-out) -- (1.800,-5.030) -- (1.800,-3.050) -- (-1.830,-3.050) -- (-1.830,-0.700) -- (osc2-level);
+\draw[modwire,->] (lfo1-out) -- (1.910,-5.030) -- (1.910,-3.050) -- (-1.830,-3.050) -- (-1.830,-0.700) -- (osc2-level);
 \draw[modwire,->] (lfo1-out) -- (6.200,-5.030) -- (6.200,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (10.600,-5.030) -- (10.600,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-wheel) -- (1.800,-12.070) -- (1.800,-8.530) -- (-1.830,-8.530) -- (-1.830,-5.030) -- (lfo1-rate);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-10.510) -- (2.570,0.450) -- (osc1-pitch);
-\draw[modwire,->] (keyboard-pitch) -- (1.910,-10.510) -- (1.910,-8.640) -- (-1.940,-8.640) -- (-1.940,0.450) -- (osc2-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (1.800,-10.510) -- (1.800,-9.300) -- (-2.380,-9.300) -- (-2.380,0.450) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-11.010) -- (6.970,-5.030) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.840,-2.482) {generous};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-1.875) {moderate};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.482) {moderate};
-\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (-1.760,-6.780) {full};
+\fill[ink] (1.910,-5.030) circle (1.4pt);
+\fill[ink] (1.910,-3.050) circle (1.4pt);
+\fill[ink] (1.800,-10.510) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (1.840,-1.492) {amount generous};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-1.875) {amount moderate};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.482) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-10.322) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{DETUNED DUBSTEP GROWL} · tier 3 · mono · Genre Classics};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

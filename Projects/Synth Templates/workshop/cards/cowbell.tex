@@ -155,12 +155,13 @@
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (15.000,-6.365) -- (15.000,-0.125) -- (amp-level);
-\draw[tastewire,->] (keyboard-pitch) -- (2.460,-11.515) -- (2.460,2.115) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.515) -- (2.570,2.115) -- (osc1-pitch);
 \draw[tastewire,->] (keyboard-pitch) -- (2.570,-11.515) -- (2.570,-1.215) -- (osc2-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (11.370,-12.015) -- (11.370,-6.365) -- (aenv-gate);
 \draw[tastewire,->] (keyboard-velocity) -- (15.770,-12.515) -- (15.770,-0.125) -- (amp-level);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.320) {some};
+\draw[modwire,->] (aenv-out) -- (15.000,-6.365) -- (15.000,-0.125) -- (amp-level);
+\draw[gatewire,->] (keyboard-gate) -- (11.370,-12.015) -- (11.370,-6.365) -- (aenv-gate);
+\fill[amber] (2.570,-1.215) circle (1.4pt);
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (15.700,-6.320) {amount some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.615) {\textbf{COWBELL} · tier 1 · mono · Drums and Percussion};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.615) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

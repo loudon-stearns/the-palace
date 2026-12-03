@@ -129,11 +129,11 @@
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (6.860,-11.190) -- (6.860,0.067) -- (filter1-cutoff);
 \draw[modwire,->] (aenv-out) -- (10.600,-4.590) -- (10.600,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-9.630) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (6.970,-10.130) -- (6.970,-4.590) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-wheel) -- (6.860,-11.190) -- (6.860,0.067) -- (filter1-cutoff);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.790,-5.562) {moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.790,-5.562) {amount moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{FILTER MODEL TEST} · tier 2 · mono · Filter Routings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

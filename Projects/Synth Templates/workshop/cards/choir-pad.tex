@@ -207,9 +207,10 @@
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
 \draw[modwire,->] (aenv-out) -- (19.400,-6.255) -- (19.400,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.295) -- (2.460,2.115) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.295) -- (2.570,2.115) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.295) -- (2.570,-1.215) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (15.770,-11.795) -- (15.770,-6.255) -- (aenv-gate);
+\fill[ink] (2.570,-1.215) circle (1.4pt);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.615) {\textbf{CHOIR PAD} · tier 3 · poly · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (33.0,3.615) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

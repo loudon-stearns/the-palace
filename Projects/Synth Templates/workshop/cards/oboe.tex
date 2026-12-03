@@ -162,13 +162,13 @@
 \draw[wire,->] (filter1-out) -- (filter2-in);
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (15.000,-4.700) -- (15.000,-0.125) -- (amp-level);
 \draw[tastewire,->] (lfo1-out) -- (1.800,-4.700) -- (1.800,0.450) -- (osc1-pitch);
-\draw[tastewire,->] (keyboard-wheel) -- (1.800,-11.410) -- (1.800,-8.200) -- (-1.830,-8.200) -- (-1.830,-5.850) -- (lfo1-depth);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-11.410) -- (1.800,-11.930) -- (-1.830,-11.930) -- (-1.830,-5.850) -- (lfo1-depth);
+\draw[modwire,->] (aenv-out) -- (15.000,-4.700) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-9.850) -- (2.570,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.350) -- (11.370,-4.700) -- (aenv-gate);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {little};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-7.025) {full};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.125) {amount little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-8.890) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{OBOE} · tier 2 · mono · Brass and Winds};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

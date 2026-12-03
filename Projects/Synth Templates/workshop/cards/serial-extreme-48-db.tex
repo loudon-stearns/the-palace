@@ -171,16 +171,18 @@
 \draw[wire,->] (filter1-out) -- (filter2-in);
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (fenv-out) -- (6.200,-4.920) -- (6.200,0.067) -- (filter1-cutoff);
-\draw[modwire,->] (fenv-out) -- (6.310,-4.920) -- (6.310,-3.050) -- (11.370,-3.050) -- (11.370,0.067) -- (filter2-cutoff);
 \draw[tastewire,->] (lfo1-out) -- (10.600,-4.920) -- (10.600,0.067) -- (filter2-cutoff);
+\draw[modwire,->] (fenv-out) -- (6.200,-4.920) -- (6.200,0.067) -- (filter1-cutoff);
+\draw[modwire,->] (fenv-out) -- (6.200,-4.920) -- (6.200,-3.050) -- (11.370,-3.050) -- (11.370,0.067) -- (filter2-cutoff);
 \draw[modwire,->] (aenv-out) -- (15.000,-4.920) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (keyboard-pitch) -- (2.460,-10.290) -- (2.460,0.450) -- (osc1-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (2.570,-10.790) -- (2.570,-4.920) -- (fenv-gate);
 \draw[gatewire,->] (keyboard-gate) -- (11.370,-10.790) -- (11.370,-4.920) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.130,-2.427) {moderate};
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (11.300,-1.492) {moderate};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.427) {little};
+\fill[ink] (6.200,-3.050) circle (1.4pt);
+\fill[ink] (2.570,-10.790) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (6.270,-1.492) {amount moderate};
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (11.300,-1.492) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (10.530,-2.427) {amount little};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{SERIAL: EXTREME 48 DB} · tier 1 · mono · Filter Routings};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

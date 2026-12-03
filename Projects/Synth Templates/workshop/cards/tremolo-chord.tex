@@ -196,14 +196,15 @@
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
+\draw[tastewire,->] (keyboard-wheel) -- (11.370,-13.140) -- (11.370,-7.470) -- (lfo1-depth);
 \draw[modwire,->] (lfo1-out) -- (15.000,-6.320) -- (15.000,-0.125) -- (amp-level);
 \draw[modwire,->] (aenv-out) -- (19.400,-6.320) -- (19.400,-4.560) -- (15.770,-4.560) -- (15.770,-0.125) -- (amp-level);
-\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.580) -- (2.460,1.960) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,1.960) -- (osc1-pitch);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-11.580) -- (2.570,-1.060) -- (osc2-pitch);
 \draw[gatewire,->] (keyboard-gate) -- (15.770,-12.080) -- (15.770,-6.320) -- (aenv-gate);
-\draw[tastewire,->] (keyboard-wheel) -- (11.370,-13.140) -- (11.370,-7.470) -- (lfo1-depth);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (14.930,-3.223) {moderate};
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (11.300,-10.305) {full};
+\fill[ink] (2.570,-1.060) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (14.930,-3.223) {amount moderate};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (11.300,-10.305) {amount full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{TREMOLO CHORD} · tier 1 · poly · Rhythmic and Sequenced};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

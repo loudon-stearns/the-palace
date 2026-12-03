@@ -132,9 +132,11 @@
 \draw[modwire,->] (keyboard-pitch) -- (6.860,-9.850) -- (6.860,-5.467) -- (aenv-decay);
 \draw[modwire,->] (keyboard-pitch) -- (6.970,-9.850) -- (6.970,-5.850) -- (aenv-release);
 \draw[modwire,->] (keyboard-pitch) -- (2.570,-9.850) -- (2.570,0.450) -- (osc1-pitch);
-\draw[gatewire,->] (keyboard-gate) -- (6.750,-10.350) -- (6.750,-4.700) -- (aenv-gate);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=0] at (4.180,-9.780) {$-$ moderate};
-\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (7.040,-7.850) {$-$ moderate};
+\draw[gatewire,->] (keyboard-gate) -- (6.530,-10.350) -- (6.530,-4.700) -- (aenv-gate);
+\fill[ink] (6.860,-9.850) circle (1.4pt);
+\fill[ink] (2.570,-9.850) circle (1.4pt);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.790,-7.658) {amount $-$ moderate};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (7.040,-7.850) {amount $-$ moderate};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{KEYTRACKED DECAY} · tier 1 · poly · Envelope Shapes};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}
