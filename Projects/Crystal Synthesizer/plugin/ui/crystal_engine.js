@@ -35,6 +35,16 @@ const CE = (() => {
   const DISP = [0.044, 0.007, 0.039, 0.014, 0.018, 0.013, 0.014, 0.012, 0.012];
   const ratio = (c, k) => (k < RATIOS[c].length ? RATIOS[c][k] : 0.0);
   const qual = (c, k) => QM[c][k];
+  // Fire's arrival law, from the chain's dispersion curve (Algorithm.h's lag)
+  const lag = (c, r) => {
+    let top = 0.0;
+    for (let k = 0; k < K; k++) top = Math.max(top, ratio(c, k));
+    if (top <= 1.0) return 0.0;
+    const q = r / top, q0 = 1.0 / top;
+    const g = 1.0 - Math.sqrt(Math.max(0.0, 1.0 - q * q));
+    const g0 = 1.0 - Math.sqrt(1.0 - q0 * q0);
+    return (g - g0) / (1.0 - g0);
+  };
   const NUM_PROBES = 1 + 3 * V + K;
 
   function voice() {
@@ -87,7 +97,7 @@ const CE = (() => {
       const spreadS = v[P.fire] * 0.001 * (DISP[c] / D_DIAMOND);
       let dmax = 0;
       for (let k = 0; k < K; k++) {
-        const r = ratio(c, k), d = r > 0.0 ? Math.floor(spreadS * Math.log2(r) * sr) : 0;
+        const r = ratio(c, k), d = r > 0.0 ? Math.floor(spreadS * lag(c, r) * sr) : 0;
         vo.delay[k] = d; vo.delay[k + K] = d; dmax = Math.max(dmax, d);
       }
       vo.pulseEnd = dmax + vo.pulseN; vo.fresh = true;

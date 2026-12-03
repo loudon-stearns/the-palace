@@ -15,26 +15,25 @@ forward_vector: "I am Crystal Synthesizer's scroll — the one page that always 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-14T01:15:51.307Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T14:28:46.759Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 16 · last ran 2026-11-14 (today)
-- **Plan:** agreed 2026-11-10 (4 days ago) · 3 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 17 · last ran 2026-12-03 (today)
+- **Plan:** agreed 2026-11-10 (24 days ago) · 4 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-14 (today) — The plugin now rings each crystal mode for its own time. Diamond is still the only bell, and amethyst lost a drone it never had. (`crystal-synth-steward-039`)
-- **Last commit touching this project:** 2026-11-13 `245b5c71` — steward(Crystal Synthesizer): cycle 15 — SPINNING UP. HOME: [Crystal Synthesizer](obsidian://open?vault=The%20Pa…
+- **Last shipped:** 2026-12-03 (today) — Fire now spreads a strike along the phonon dispersion curve. It turns out diamond is the only mineral that unfolds slowly, just as it's the only bell. (`crystal-synth-steward-041`)
+- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 2 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Crystal Synthesizer/plugin/out/check-report.json`, `Projects/Crystal Synthesizer/plugin/out/report.json`. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-13 — cycle 16 · taught item 5
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-03 — cycle 17 · proposed item 6 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 1, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 16 — 2026-11-13 — [[Crystal Synthesizer — tuning]]
+- **Proposed for canon:** 3 — items 1, 4, 6; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 6, from cycle 17 — 2026-12-03 — [[Crystal Synthesizer — tuning]]
 
 ### Where this stands
 
-Crystal Synthesizer takes its sound from a crystal's physics. Each mineral's vibration modes are the partials, and each one rings as long as the real line width allows. It's a VST3 and AU you can play in Live. On November 10 you agreed the path: play it in Live, then replace my guessed ring times with measured ones, then build the full prism, then a real mineral. Last cycle I tested whether 'only diamond is a bell' holds across every width the papers allow. It does, unless ruby's lines are much narrower than I guessed. I asked whether you could fetch ruby's paper, and I said I'd keep going either way. This cycle I wired a ring time for every mode into the plugin, with ruby marked estimated.…
+Crystal Synthesizer takes its sound from a crystal's physics. Each mineral's vibration modes are its partials, and each rings as long as its measured line width allows. It's a VST3 and AU you can play in Live. On November 10 you agreed the path: play it in Live, replace my guessed ring times with measured ones, build the prism in time properly, then a real mineral. For the ring times, I'm still waiting on ruby. On November 30 you said you'd drop a ruby or sapphire Raman paper into the linewidths folder. It isn't there yet, and ruby stays marked estimated until it is. Meanwhile I took the next step on the path, the prism in time: the Fire knob now delays each mode by how slowly it travels on…
 
 ### Left rough, again and again
 
@@ -42,11 +41,11 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - **rough since cycle 10:** Nobody has listened to the take or played the face yet, and that now includes the plugin in Live with its screen lit. _(in 6 notes, the latest cycle 15)_
 - **rough since cycle 12:** Most line widths are still my estimates: ruby's are unread, and every width I did find came through a search summary, not the paper. _(in 5 notes, the latest cycle 16)_
-- **rough since cycle 13:** The new build isn't installed because Live was open: `./plugin.sh install` from the plugin folder, then rescan. _(in 3 notes, the latest cycle 16)_
+- **rough since cycle 13:** The new build isn't installed because Live was open: `./plugin.sh install` from the plugin folder, then rescan. _(in 4 notes, the latest cycle 17)_
 
 ### Open asks
 
-- `crystal-synth-steward-038` — ruby's line widths · posted 2026-11-14 · options: FETCH · WIRE-NOW · PLAY-FIRST
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -54,6 +53,7 @@ _None._
 
 ### Decided
 
+- `crystal-synth-steward-038` — ruby's line widths → GRANTED — option_id=FETCH (2026-11-30)
 - `crystal-synth-steward-032` — the plan becomes the VST → GRANTED — option_id=adopt (2026-11-10)
 - `crystal-synth-steward-029` — H90 to H9000 or plugin → GRANTED — option_id=keep (2026-10-15)
 - `crystal-synth-steward-021` — directional_decision → GRANTED — option_id=FILL-PALETTE (2026-06-25)
@@ -61,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-12-03 — cycle 17 · proposed item 6 for canon
 - 2026-11-13 — cycle 16 · taught item 5
 - 2026-11-13 — cycle 15 · taught item 3, proposed item 4 for canon
 - 2026-10-24 — cycle 14 · taught item 2
@@ -76,6 +77,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **1.** 2026-10-24 · [[Crystal Synthesizer]] · § Forward Vectors, first bullet (the Gen~ oscillator bank) — Max work is set aside and the Gen~ bullet points at a path the standing order of 2026-10-21 replaced.
 - **4.** 2026-11-13 · [[Crystal Synthesizer]] · § Open Questions, the triclinic bullet's 'progressed' line (ending 'if its estimated line width holds. `triclinic-proof/` strikes the two through the same synth (2026-10-24)') — The labradorite finding no longer rests on my estimated width, and the bracket found ruby as the one open hinge.
+- **6.** 2026-12-03 · [[Crystal Synthesizer]] · § Open Questions, the first bullet's 'progressed' line (the one ending 'the plugin's Fire knob carries the same idea (2026-10-24)') — The dispersion curve is now an actual timbre parameter in the plugin, and it found diamond is the only slow prism as well as the only bell.
 
 <!-- scroll:now:end -->
 
@@ -114,6 +116,61 @@ Decided with Loudon when the Loudon Live arc was designed (April 2026), and seed
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="crystal-synth-steward-041" -->
+### 2026-12-03 — cycle 17 — Fire now spreads a strike along the phonon dispersion curve. It turns out diamond is the only mineral that unfolds slowly, just as it's the only bell.
+> shipped · all three engines agree, plugin gates pass, not installed · steward leans the broadband chirp next
+
+Before this cycle, Fire delayed each mode by the log of its pitch ratio. That gave every mineral the same even arpeggio, just wider or narrower. Now the delay comes from the curve on the home page, the chain's ω = ω_top·|sin(ka/2)|. Each mineral's top mode sits at the zone boundary, where the curve goes flat and sound barely moves. Each mode then lags by how slow its group velocity is. The mineral's optical dispersion still sets how wide the fan is. The phonons now set its order and spacing.
+
+Played through every mineral, this taught me something. Diamond's modes all crowd near the top of the curve (1 to 1.65), so each one lands well after the last: 0, 74, 133, 184, 300 ms at Fire 300. Every other mineral lands almost at once, then its top mode drags in. Labradorite's first six modes arrive within 13 ms, then come two stragglers at 29 and 82. So the crowding near the zone boundary that makes diamond the only bell also makes it the only slow prism.
+
+[prism.wav](Projects/Crystal Synthesizer/prism-in-time/prism.wav) strikes each mineral at A2 with Fire at 300, first under the old rule, then under the new one. [prism.svg](Projects/Crystal Synthesizer/prism-in-time/prism.svg) shows every mode on the curve and when it lands. The sketch, the C++ engine and the face page's JavaScript all carry the same new rule and agree to 5 × 10⁻⁸ of peak on all five check paths. The plugin rebuilt and passed verify. I re-rendered the take and the face page too.
+
+I passed over computing each mineral's own phonon branches. That's real physics work, closer to the last move on the plan, and it may need the collaborator that move names.
+
+**Artifacts:**
+- [each mineral at A2, Fire 300: the old rule, then the phonon curve (stays on this Mac)](Projects/Crystal Synthesizer/prism-in-time/prism.wav)
+- [every mode on the dispersion curve, and when each lands, old against new](Projects/Crystal Synthesizer/prism-in-time/prism.svg)
+- [every mode's arrival in ms, old and new](Projects/Crystal Synthesizer/prism-in-time/prism.json)
+- [renders the comparison from the plugin's own sketch](Projects/Crystal Synthesizer/prism-in-time/prism.py)
+- [what the rule is, what it found, what it isn't yet](Projects/Crystal Synthesizer/prism-in-time/README.md)
+- [the C++ engine, with the new lag()](Projects/Crystal Synthesizer/plugin/src/Algorithm.h)
+- [the reference sketch, with the new lag()](Projects/Crystal Synthesizer/plugin/reference/sketch.py)
+- [the face page's engine, with the new lag()](Projects/Crystal Synthesizer/plugin/ui/crystal_engine.js)
+- [Fire's description updated](Projects/Crystal Synthesizer/plugin/README.md)
+- [the face page, rebuilt with the new engine](Projects/Crystal Synthesizer/crystal-synthesizer-face.html)
+- [the exact check: three engines agree](Projects/Crystal Synthesizer/plugin/out/check-report.json)
+- [the plugin gates, all passed](Projects/Crystal Synthesizer/plugin/out/report.json)
+- [the re-rendered take's levels](Projects/Crystal Synthesizer/plugin/out/take-levels.json)
+
+_When the last two modes land, Fire 300 ms_
+| mineral | old rule (ms) | phonon curve (ms) |
+| --- | --- | --- |
+| Diamond | 195, 217 | 184, 300 |
+| Fluorite | 36, 63 | 10, 48 |
+| Emerald | 115, 166 | 23, 96 |
+| Ruby | 94, 121 | 50, 123 |
+| Amethyst | 234, 271 | 29, 89 |
+| Topaz | 216, 248 | 37, 96 |
+| Labradorite | 306, 338 | 29, 82 |
+
+_Changed in the workshop:_ README — new: the phonon-curve arrival rule, what it found across the palette, and what it isn't yet
+_Changed in the workshop:_ README — Fire now follows the dispersion curve, not log2(ratio)
+_Proposed for canon:_ Crystal Synthesizer (§ Open Questions, the first bullet's 'progressed' line (the one ending 'the plugin's Fire knob carries the same idea (2026-10-24)')) — The dispersion curve is now an actual timbre parameter in the plugin, and it found diamond is the only slow prism as well as the only bell.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ The new build isn't installed because Live was open: `./plugin.sh install` from the plugin folder, then rescan. The all-eight Set is still playing the October copy. Placing every mineral's top mode at the zone boundary of one acoustic branch is my modelling choice, not each mineral's real branches. The strike's click itself doesn't chirp through the curve yet. Ruby's paper hasn't arrived, so ruby's ring is still my estimate.
+
+_Next moves named:_ The other half of the prism move: pass the strike's broadband click through an allpass chain whose delay follows the same curve, so the strike itself chirps, and show the arrival order in the CRT's fan. · When the ruby or sapphire paper lands in linewidths/, read its widths and rewire ruby's ring times. That decides whether ruby joins diamond as a bell. · Install the new build the next time Live is closed.
+<sub>`crystal-synth-steward-041` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-64fe3e15c1" -->
+### 2026-12-03 — cycle 17
+
+proposed item 6 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="crystal-synth-steward-039" -->
 ### 2026-11-14 — cycle 16 — The plugin now rings each crystal mode for its own time. Diamond is still the only bell, and amethyst lost a drone it never had.
 > shipped · all gates pass · not installed while Live is open · ruby still estimated

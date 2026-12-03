@@ -18,10 +18,14 @@ given the two optical properties the earlier proofs rendered as separate files:
   extraordinary right, by Width.
 
   FIRE (dispersion, the prism in time). Each mode's strike arrives late by
-      delay = fire * (D / 0.044) * log2(ratio)
-  where D is the mineral's optical dispersion (B-G line, diamond = 0.044). Higher
-  modes are "bluer" and slower, so a strike fans out into its partials the way a
-  prism fans white light into colours. Diamond fans widest; fluorite barely.
+      delay = fire * (D / 0.044) * lag(ratio)
+  where D is the mineral's optical dispersion (B-G line, diamond = 0.044) and lag
+  comes from the phonon dispersion curve of the chain, w = w_top |sin(ka/2)|, with
+  the crystal's top mode at the zone boundary: a mode is as late as its group
+  velocity is slow (1 - v_g), 0 for the fundamental, 1 for the top mode. So optics
+  sets how wide the fan is and the phonons set its order. Diamond's modes all sit
+  near the zone boundary and crawl in together; labradorite's sit on the steep part
+  and land almost at once, until the top one drags in last.
 
 The sketch follows Algorithm.h operation for operation. The per-sample resonator
 update runs across all voices and modes at once with numpy (vectorised across
@@ -81,6 +85,20 @@ def ratio(c, k):
 
 def qual(c, k):
     return QM[c][k]
+
+
+def lag(c, r):
+    """Fire's arrival law. The chain's dispersion relation w = w_top |sin(ka/2)| has
+    group velocity v_g = sqrt(1 - (w/w_top)^2): steep at the zone centre, flat at the
+    zone boundary, where the crystal's top mode is placed. A mode's lag grows as
+    1 - v_g, scaled so the fundamental lands first (0) and the top mode last (1)."""
+    top = max(ratio(c, k) for k in range(K))
+    if top <= 1.0:
+        return 0.0
+    q = r / top; q0 = 1.0 / top
+    g = 1.0 - math.sqrt(max(0.0, 1.0 - q * q))
+    g0 = 1.0 - math.sqrt(1.0 - q0 * q0)
+    return (g - g0) / (1.0 - g0)
 
 
 def probe_names():
@@ -181,7 +199,7 @@ class Engine:
         dmax = 0
         for k in range(K):
             r = ratio(c, k)
-            d = int(math.floor(spread_s * math.log2(r) * sr)) if r > 0.0 else 0
+            d = int(math.floor(spread_s * lag(c, r) * sr)) if r > 0.0 else 0
             self.delay[i, k] = d; self.delay[i, k + K] = d
             dmax = max(dmax, d)
         self.pulse_end[i] = dmax + self.pulse_n[i]

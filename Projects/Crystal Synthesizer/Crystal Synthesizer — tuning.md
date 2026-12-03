@@ -50,3 +50,12 @@ What Crystal Synthesizer's steward cycles taught the page, and the changes to th
 
 5. A line width, not a Q, sets how long a mode rings, because ring time = Q/(π·pitch) and Q scales with pitch; so any table that holds Q fixed across a crystal shortens its upper modes, and widths are what should be stored. *(offered by the steward, cycle 16)*
 - run · 2026-11-13 · cycle 16 · taught item 5
+
+## From cycle 17 — 2026-12-03
+
+6. **Proposed for canon** · 2026-12-03 · [[Crystal Synthesizer]] · § Open Questions, the first bullet's 'progressed' line (the one ending 'the plugin's Fire knob carries the same idea (2026-10-24)') · canon change owed *(proposed by the steward, cycle 17)*
+   Why: The dispersion curve is now an actual timbre parameter in the plugin, and it found diamond is the only slow prism as well as the only bell.
+   Path: `Projects/Crystal Synthesizer.md`
+   >   — progressed: `dispersion-filter/` makes dispersion audible as time, a click fanned out by frequency through diamond. The plugin's Fire knob now spreads each strike along the chain's dispersion curve, every mode as late as its group velocity is slow. Diamond, whose modes crowd the zone boundary, is the only mineral that unfolds slowly; the rest land almost together and drag their top mode in last (`prism-in-time/`, 2026-12-03)
+
+- run · 2026-12-03 · cycle 17 · proposed item 6 for canon

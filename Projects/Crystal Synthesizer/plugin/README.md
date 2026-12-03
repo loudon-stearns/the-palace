@@ -35,8 +35,13 @@ rendered as separate files now on knobs:
   (the take's diamond section has no side signal at all, −240 dB). Ordinary leans
   left, extraordinary right, by **Width**.
 - **Fire** (hero): dispersion, the prism in time. Each mode's strike arrives late by
-  `fire · (D / 0.044) · log2(ratio)`, D the mineral's optical dispersion. Diamond
-  fans widest, fluorite barely.
+  `fire · (D / 0.044) · lag(ratio)`, D the mineral's optical dispersion. `lag` comes
+  from the chain's phonon dispersion curve with the top mode at the zone boundary:
+  a mode is as late as its group velocity is slow (1 − v_g), 0 for the fundamental
+  and 1 for the top mode. Optics sets how wide the fan is, phonons set its order.
+  Diamond's modes all sit near the boundary and unfold over the whole fan; the
+  others land nearly together and their top mode drags in last
+  (`../prism-in-time/`, 2026-12-03; it was `log2(ratio)` before).
 - **Strike**: Hardness (pulse length), Vel to hardness (a hard hit is a shorter
   pulse, so brighter), Velocity (loudness).
 - **Ring**: Lifetime (multiplies every Q; 1 is the physics), Rolloff (strike

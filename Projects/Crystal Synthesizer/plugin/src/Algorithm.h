@@ -1,7 +1,8 @@
 // Algorithm.h — Crystal Synthesizer: eight struck crystals, each phonon mode a
 // resonator whose ring time comes from the mineral's Raman line width, every mode
 // split into an ordinary and an extraordinary ray by the mineral's birefringence,
-// and each mode's strike delayed by the mineral's dispersion (the prism in time).
+// and each mode's strike delayed along the phonon dispersion curve, by an amount
+// the mineral's optical dispersion sets (the prism in time).
 // reference/sketch.py says what each part does; this follows it operation for
 // operation.
 #pragma once
@@ -93,6 +94,21 @@ namespace algo
     inline constexpr double kDisp[9] = { 0.044, 0.007, 0.039, 0.014, 0.018, 0.013, 0.014, 0.012, 0.012 };
 
     inline double qual (int c, int k) { return kQM[c][k]; }
+
+    // Fire's arrival law, from the chain's dispersion relation w = w_top |sin(ka/2)|:
+    // group velocity v_g = sqrt(1 - (w/w_top)^2), so a mode's lag grows as 1 - v_g,
+    // zero at the zone centre and full at the zone boundary, where the top mode sits.
+    // Scaled so the fundamental lands first and the top mode lands last (0..1).
+    inline double lag (int c, double r)
+    {
+        double top = 0.0;
+        for (int k = 0; k < kModes; ++k) top = std::max (top, kRatios[c][k]);
+        if (top <= 1.0) return 0.0;
+        const double q = r / top, q0 = 1.0 / top;
+        const double g = 1.0 - std::sqrt (std::max (0.0, 1.0 - q * q));
+        const double g0 = 1.0 - std::sqrt (1.0 - q0 * q0);
+        return (g - g0) / (1.0 - g0);
+    }
 
     // ── 4. State and the per-sample update ─────────────────────────────────────
     struct Voice
@@ -211,7 +227,7 @@ namespace algo
             for (int k = 0; k < kModes; ++k)
             {
                 const double r = kRatios[c][k];
-                const long d = r > 0.0 ? (long) std::floor (spreadS * std::log2 (r) * sr) : 0;
+                const long d = r > 0.0 ? (long) std::floor (spreadS * lag (c, r) * sr) : 0;
                 vo.delay[(size_t) k] = d; vo.delay[(size_t) (k + kModes)] = d;
                 dmax = std::max (dmax, d);
             }
