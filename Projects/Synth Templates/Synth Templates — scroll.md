@@ -120,6 +120,24 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-2026-12-03-voice-second-pass" -->
+### 2026-12-03 — The voice, second pass: real hard sync, a detune that is heard, a mixer with headroom, the computer keyboard as in Live
+
+Three more of the notes Loudon sent during the first pass, fixed in the site's voice and its keys (`ac936b3c`), and the reference set written again (`3194b121`). The go-ahead is the same carried-forward reading as the sheets' second pass: his morning's "Fix them now", taken by the working session to cover these; not a fresh yes.
+
+- Reese Bass: "the sound distorts on some notes. A reece bass should be monophonic." The card was already mono; what he heard was tails stacking at note changes, cut since this morning. Looking further found two things. A lone oscillator's detune word had been ignored, so the Reese's two saws never beat; eleven cards carried one. And two full saws could add to twice full scale: the mixer now scales its sum so that everything lined up at once is one full-scale wave.
+- Sync Bass: "This sounds like a noisey mess during the first portion of the sound. Lets examine our sync algorhithm." Sync was being played as FM. It is now true hard sync for a saw slave, on all four sync cards; no card changed.
+- Neuro Bass: "make the keyboard respond to "qwerty" keyboard, including all ableton standards." The A row plays the white keys and the W row the black, `z` and `x` the octave, `c` and `v` the velocity in steps of 20, letters printed on the keys. The review panel's next-unreviewed key moved from `u` to `n`, because `u` is now a black key.
+
+His three notes are closed against the commit. The workshop README now describes all of today: the Keyboard module, the wire lanes and their two tests, the amount labels, the mixer's order, the mono cut, hard sync, the headroom rule, the keys, and the review's `detail`.
+
+**Measured, old voice against new** (the Concierge, seeded so the dice are the same on both sides). The four cards proven on real synths: Pluck Bass and Acid Bass identical in this pass; House Bass 3.52 dB lower and nothing else; Moog Bass 6.02 dB lower and nothing else. Across the set, raw peaks fell on about 121 cards (median −3.5 dB; Drone −11.3 dB), renders over full scale went from 16 to 4, and the sanity report flags 50 (51 before; clipping 11 to 9). The eleven detune cards and the four sync cards changed in timbre, not only level.
+
+**Pluck Bass is left open, and it is a question for Loudon.** His note: "envelopes are running too fast, we can't hear the note at all." The builder traced it to the card's own words, not the voice: the filter envelope's attack and decay, `instant` and `fast`, are 4.9 and 15.4 ms; the amplitude envelope's decay, `short`, is 98.6 ms; the resting cutoff, `dark`, is 150 Hz at C2. Above 200 Hz the note stays over −40 dBFS for 15 ms, and the whole note is within 20 dB of its peak for 65 ms. A click and a held key are sample-identical; the mono cut and the new levels are ruled out. The builder would change the filter envelope's decay from `fast` to `short` and lengthen the amplitude decay toward the 150 to 180 ms the steward's own fitted presets use, and notes that the time table has no word between `short` (0.099 s) and `medium` (0.575 s). The card was not touched: he passed it by ear on three synths on 2026-11-30, so whether the card or that verdict gives way is his to say.
+
+_Left rough:_ Nobody has heard any of it: not the sync, not the beating saws, not the quieter mix. **Every level-matched proof on a real synth made before 2026-12-03 is against the old reference**: levels moved on about 121 cards (House Bass and Moog Bass among them), timbre on the eleven detune cards and the four sync cards, and Acid Bass and Moog Bass by this morning's mono cut. Flagged to the steward on the board a second time (`concierge-flag-synth-templates-20261203T151301Z`). The pitch envelope only falls, so Hard Sync Sweep's rise is not played. Four renders still pass full scale: Resonator Chime, FM Electric Piano, Seinfeld Slap Bass, PWM Pad. The sync numbers (energy off the master's harmonics, Sync Bass 39.9 to 2.5 %) are the builder's and were not re-measured.
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-2026-12-03-sheets-second-pass" -->
 ### 2026-12-03 — The sheets, second pass: the mixer in the oscillators' order, Keyboard wires as trunks, labels that say amount
 
