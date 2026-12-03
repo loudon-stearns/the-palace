@@ -54,6 +54,24 @@ Arrival of the top mode, and of the mode before it, at Fire 300 ms:
 - Fire still delays each mode's strike. The strike's broadband click itself does not
   chirp through the curve yet; that is the other half of this move.
 
+## Shown in the CRT (cycle 18, 2026-12-03)
+
+The CRT's fan had kept the old law: it spread its rays by `log2(ratio)` while the
+sound followed the curve. Now `plugin/ui/visualizer.js` carries the same `lag`, and
+each ray leaves at the angle of its arrival: colour still says pitch (red the
+fundamental, violet the top), angle now says *when*. Diamond's rays spread evenly
+across the fan; labradorite's bunch beside the beam. Top left of the glass, the
+curve itself, `ω = |sin(ka/2)|`, with each mode a bead where it sits, lit as its
+strike lands: diamond's beads crowd the flat end, labradorite's climb the slope.
+
+`crt/` holds the face at four moments of its demo: diamond 80 ms and 300 ms into a
+strike at Fire 260 (the top ray not lit, then lit), labradorite 150 ms and 500 ms
+at Fire 150. The face page had gone blank since VST Template's 2026-11-13 change
+(the editor shows the CRT only if `window.editorVisualizer` exists when it lays
+out); `plugin/ui/build_face.py` now hands it a stand-in. The real plugin was never
+affected: `ui.py` names `CrystalScope` itself, and the rebuilt plugin's page
+carries the new fan.
+
 The three engines (`plugin/reference/sketch.py`, `plugin/src/Algorithm.h`,
 `plugin/ui/crystal_engine.js`) carry the same `lag`, and agree to 3–5 × 10⁻⁸ of
 peak on all five paths. The plugin builds and passes verify; it is not installed,

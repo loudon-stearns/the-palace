@@ -6,7 +6,7 @@
      from the parameter table the plugin hands over (pluginInfo), grouped by `group`, with `hero`
      parameters drawn large. The design standard is "VST Template — design standard.md" in the project bundle. -->
 <html lang="en" class="skin-graphite" data-direction="bench">
-<head>
+<head><script>window.editorVisualizer = { mount() {}, frame() {} };</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editor</title>
@@ -2374,9 +2374,14 @@ const CE = (() => {
 //    Axis angle knob tilts it against the beam. Turning the crystal about the beam
 //    changes nothing, as in optics, so the cell spins about the beam.
 //  - What leaves on the right is the sound. Each phonon mode is one coloured ray,
-//    lit by that mode's energy (probes m0..m8), and the rays fan by the mineral's
-//    dispersion times Fire: red the fundamental, violet the highest mode. Fire
-//    delays the higher modes, so a strike lights the fan red first, violet last.
+//    lit by that mode's energy (probes m0..m8), coloured by pitch (red the
+//    fundamental, violet the highest mode). The fan is the prism in time: each ray
+//    leaves at the angle of its lag on the phonon dispersion curve (the engine's
+//    lag, 0 first to arrive, 1 last), and Fire times the mineral's dispersion opens
+//    it. So the picture spreads the rays exactly as the sound spreads the arrivals:
+//    diamond's evenly, most minerals' bunched by the beam with the top ray far out.
+//  - Top left, the curve itself: ω = |sin(ka/2)| from zone centre to boundary,
+//    each mode a bead on it, lit as its strike lands.
 //  - Birefringence doubles everything. The extraordinary rays leave beside the
 //    ordinary ones and a ghost of the cell stands beside the cell, offset by the
 //    split; along the optic axis, or in a cubic mineral, the ghost folds back in.
@@ -2412,6 +2417,15 @@ const CrystalScope = (() => {
     { name: "Monoclinic", f: "KAlSi₃O₈", sys: "monoclinic · C2/m · orthoclase's optics · hypothesis", cell: [8.56, 12.96, 7.21, 90, 116.0, 90], shape: "box", col: [255, 215, 185], basis: "ccentred", n: 1.52 },
     { name: "Labradorite", f: "(Ca,Na)(Al,Si)₄O₈", sys: "triclinic · C1̄", cell: [8.17, 12.86, 7.11, 93.5, 116.1, 90.2], shape: "box", col: [140, 160, 170], basis: "none", n: 1.56 },
   ];
+  // Fire's arrival law (Algorithm.h's lag): the top mode at the zone boundary, a
+  // mode as late as its group velocity sqrt(1 − (ω/ω_top)²) is slow
+  const lag = (c, r) => {
+    const top = Math.max(...RATIOS[c]);
+    if (top <= 1.0) return 0.0;
+    const q = r / top, q0 = 1.0 / top;
+    const g = 1.0 - Math.sqrt(Math.max(0.0, 1.0 - q * q)), g0 = 1.0 - Math.sqrt(1.0 - q0 * q0);
+    return (g - g0) / (1.0 - g0);
+  };
   const NOTE = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 
   let el = null, cv = null, cx = null, W = 0, H = 0, dpr = 1;
@@ -2576,14 +2590,15 @@ const CrystalScope = (() => {
     const ent = [-1.05, 0, 0], ext = [1.05, 0, 0];
     const lmax = Math.log2(ratios[ratios.length - 1]) || 1;
     const fan = (0.06 + 0.55 * Math.sqrt(fire / 400)) * (DISP[c] / 0.044);
+    const lags = ratios.map(r => lag(c, r));
     const dev = (m.n - 1) * 0.22;
     const sep = split > 0 ? 0.08 + 0.55 * Math.sqrt(split / 0.06) : 0;
     const ray = (k, e) => {
-      const r = ratios[k], ang = -dev - fan * Math.log2(r) * 1.6;
+      const r = ratios[k], ang = -dev - fan * lags[k] * 1.6;
       const dir = [Math.cos(ang), Math.sin(ang), 0];
       const off = e ? [0, sep * 0.35, -sep] : [0, 0, 0];
       const a = add(ext, mul(off, 0.25)), b = add(add(ext, mul(dir, 4.2)), off);
-      return [a, b, ratios.length > 1 ? Math.log2(r) / lmax : 0];
+      return [a, b, ratios.length > 1 ? Math.log2(r) / lmax : 0];   // colour by pitch, angle by arrival
     };
     const segs = [[[-6, 0, 0], ent, 0.25 + 0.75 * glow, [255, 250, 240]]];
     const emax = Math.max(1e-9, ...modeE);
@@ -2715,6 +2730,25 @@ const CrystalScope = (() => {
       cx.fillText(NOTE[(midi % 12 + 12) % 12] + (Math.floor(midi / 12) - 1), W - 14, 22 + i * 13);
     });
     cx.textAlign = "left";
+    // the dispersion curve, top left: each mode a bead where it sits, lit as it lands
+    {
+      const x0 = 16, y0 = 46, cw = Math.min(130, W * 0.15), ch = cw * 0.55;
+      cx.strokeStyle = "rgba(150,160,200,0.22)"; cx.lineWidth = 1;
+      cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x0, y0 + ch); cx.lineTo(x0 + cw, y0 + ch); cx.stroke();
+      cx.strokeStyle = "rgba(200,208,235,0.5)"; cx.lineWidth = 1.4; cx.beginPath();
+      for (let i = 0; i <= 60; i++) { const kx = i / 60, y = Math.sin(Math.PI / 2 * kx); i ? cx.lineTo(x0 + cw * kx, y0 + ch - ch * y) : cx.moveTo(x0, y0 + ch); }
+      cx.stroke();
+      const top = Math.max(...ratios), lmx = Math.log2(top) || 1;
+      for (let k = 0; k < ratios.length; k++) {
+        const q = ratios[k] / top, kx = 2 / Math.PI * Math.asin(Math.min(1, q));
+        const lv = Math.min(1, Math.sqrt(modeE[k] * 4)), col = spectral(ratios.length > 1 ? Math.log2(ratios[k]) / lmx : 0);
+        cx.fillStyle = rgba(col, 0.25 + 0.75 * lv);
+        cx.beginPath(); cx.arc(x0 + cw * kx, y0 + ch - ch * q, 2.2 + 2.8 * lv, 0, 6.283); cx.fill();
+      }
+      cx.font = `${Math.max(8, big * 0.2)}px ${mono}`;
+      cx.fillStyle = "rgba(160,170,205,0.5)";
+      cx.fillText("phonon curve", x0, y0 + ch + 12);
+    }
     // the spectrum's key on the far right of the fan: which colour is which mode
     for (let k = 0; k < ratios.length; k++) {
       const [, b, u] = ray(k, 0), q = project(b);

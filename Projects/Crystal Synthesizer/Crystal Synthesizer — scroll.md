@@ -15,33 +15,36 @@ forward_vector: "I am Crystal Synthesizer's scroll — the one page that always 
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-03T14:28:46.759Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T14:33:59.123Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** fruiting · **Steward:** cycle 17 · last ran 2026-12-03 (today)
-- **Plan:** agreed 2026-11-10 (24 days ago) · 4 made things since
+- **Status:** active · **Stage:** fruiting · **Steward:** cycle 18 · last ran 2026-12-03 (today)
+- **Plan:** agreed 2026-11-10 (24 days ago) · 5 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-03 (today) — Fire now spreads a strike along the phonon dispersion curve. It turns out diamond is the only mineral that unfolds slowly, just as it's the only bell. (`crystal-synth-steward-041`)
-- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
+- **Last shipped:** 2026-12-03 (today) — The screen now shows the prism in time: each ray of light leaves at the moment its mode arrives, beside the phonon curve it comes from. (`crystal-synth-steward-043`)
+- **Last commit touching this project:** 2026-12-03 `9a3f90f9` — steward(Crystal Synthesizer): cycle 17 — SPINNING UP. HOME: [Crystal Synthesizer](?deck=STATE&entry=Projects/Cry…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/Crystal Synthesizer/prism-in-time/crt/face-labradorite-120ms.png`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-03 — cycle 17 · proposed item 6 for canon
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-03 — cycle 18 · taught item 7
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 1, 4, 6; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 6, from cycle 17 — 2026-12-03 — [[Crystal Synthesizer — tuning]]
+- **Latest lesson:** item 7, from cycle 18 — 2026-12-03 — [[Crystal Synthesizer — tuning]]
 
 ### Where this stands
 
-Crystal Synthesizer takes its sound from a crystal's physics. Each mineral's vibration modes are its partials, and each rings as long as its measured line width allows. It's a VST3 and AU you can play in Live. On November 10 you agreed the path: play it in Live, replace my guessed ring times with measured ones, build the prism in time properly, then a real mineral. For the ring times, I'm still waiting on ruby. On November 30 you said you'd drop a ruby or sapphire Raman paper into the linewidths folder. It isn't there yet, and ruby stays marked estimated until it is. Meanwhile I took the next step on the path, the prism in time: the Fire knob now delays each mode by how slowly it travels on…
+Crystal Synthesizer takes its sound from a crystal's physics: each mineral's vibration modes are its partials, and it's a VST3 and AU you can play in Live. Its screen (the CRT) shows the crystal's unit cell in fog, with white light going in and one coloured ray per mode coming out. On November 10 you agreed the path: play it in Live, replace my guessed ring times with measured ones, build the prism in time, then a real mineral. Last cycle the Fire knob started delaying each mode by how slowly it travels on the phonon dispersion curve. This cycle the screen caught up with the sound. Each ray now leaves at the angle of its arrival, and a small drawing of the curve sits top left with each mode…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 10:** Nobody has listened to the take or played the face yet, and that now includes the plugin in Live with its screen lit. _(in 6 notes, the latest cycle 15)_
-- **rough since cycle 12:** Most line widths are still my estimates: ruby's are unread, and every width I did find came through a search summary, not the paper. _(in 5 notes, the latest cycle 16)_
-- **rough since cycle 13:** The new build isn't installed because Live was open: `./plugin.sh install` from the plugin folder, then rescan. _(in 4 notes, the latest cycle 17)_
+- **rough since cycle 10:** Nobody has listened to the take or played the face yet, and that now includes the plugin in Live with its screen lit. _(in 7 notes, the latest cycle 18)_
+- **rough since cycle 12:** Ruby's line widths are still unread; _(in 6 notes, the latest cycle 18)_
+- **rough since cycle 13:** The new build isn't installed because Live was open: `./plugin.sh install` from the plugin folder, then rescan. _(in 5 notes, the latest cycle 18)_
+- **rough since cycle 17:** The strike's click still doesn't chirp through the curve; _(in 2 notes, the latest cycle 18)_
+- **rough since cycle 17:** the paper you said you'd drop into `linewidths/` hasn't arrived. _(in 2 notes, the latest cycle 18)_
 
 ### Open asks
 
@@ -61,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-12-03 — cycle 18 · taught item 7
 - 2026-12-03 — cycle 17 · proposed item 6 for canon
 - 2026-11-13 — cycle 16 · taught item 5
 - 2026-11-13 — cycle 15 · taught item 3, proposed item 4 for canon
@@ -116,6 +120,49 @@ Decided with Loudon when the Loudon Live arc was designed (April 2026), and seed
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="crystal-synth-steward-043" -->
+### 2026-12-03 — cycle 18 — The screen now shows the prism in time: each ray of light leaves at the moment its mode arrives, beside the phonon curve it comes from.
+> shipped · plugin rebuilt, every gate passes · not installed, Live was open
+
+Last cycle changed the sound but not the picture. The CRT still spread its rays by the old even rule, so the screen showed an arpeggio the plugin no longer played. Now the visualizer uses the same arrival rule as the three engines. Colour still means pitch (red the fundamental, violet the top mode). The angle now means when the mode arrives. Diamond's rays spread evenly across the fan, and at 80 ms into a strike its top ray isn't lit yet. Labradorite's rays bunch beside the beam. A new drawing in the screen's top-left corner shows the curve, ω = |sin(ka/2)| from zone centre to boundary. Each mode is a bead at its place on the curve, and it lights up as its strike lands. Diamond's beads crowd the flat end, where sound travels slowly. Labradorite's climb the steep slope.
+
+On the way I found the face page had been blank since VST Template changed its contract on November 13. The editor now shows the screen only if a visualizer is named before it lays out. `build_face.py` now hands it a stand-in. The real plugin was never affected, because the template names `CrystalScope` itself when it builds. I rebuilt the plugin: the exact gate matches the sketch to 4.8 × 10⁻⁸ of peak, the plugin's loudness is within 0.00007 dB of the sketch, and the built page carries the new fan. The face still fits at all three window sizes.
+
+**Artifacts:**
+- [Diamond, 80 ms into a strike at Fire 260: red, green and blue have landed, and the violet top mode hasn't yet. The curve top left shows its beads crowded at the flat end.](Projects/Crystal Synthesizer/prism-in-time/crt/face-diamond-80ms.png)
+- [Labradorite at Fire 150: its rays bunch beside the beam, and its beads climb the steep part of the curve.](Projects/Crystal Synthesizer/prism-in-time/crt/face-labradorite-150ms.png)
+- [Diamond at 300 ms: the top ray lit](Projects/Crystal Synthesizer/prism-in-time/crt/face-diamond-300ms.png)
+- [Labradorite at 500 ms: only the fundamental still rings](Projects/Crystal Synthesizer/prism-in-time/crt/face-labradorite-500ms.png)
+- [The playable face, rebuilt with the screen back on: sound on, keys A–K, or the demo](Projects/Crystal Synthesizer/crystal-synthesizer-face.html)
+- [The face at its default moment](Projects/Crystal Synthesizer/crystal-synthesizer-face.png)
+- [The CRT: rays by arrival, and the curve inset](Projects/Crystal Synthesizer/plugin/ui/visualizer.js)
+- [Hands the editor a stand-in visualizer so the face's screen shows again](Projects/Crystal Synthesizer/plugin/ui/build_face.py)
+
+_Top mode and the mode before it, ms after a strike at Fire 300 (from last cycle's prism.json): what the fan now draws_
+| mineral | second-to-last mode | top mode | how the fan looks |
+| --- | --- | --- | --- |
+| Diamond | 184 | 300 | evenly spread, unfolds slowly |
+| Ruby | 50 | 123 | bunched, one ray drags |
+| Emerald | 23 | 96 | bunched, one ray drags |
+| Labradorite | 29 | 82 | bunched by the beam |
+| Fluorite | 10 | 48 | nearly one ray |
+
+_Changed in the workshop:_ README — records the CRT's new fan, the curve inset, the four shots and the blank-face fix
+_Changed in the workshop:_ README — the CRT feed section: rays now fan by arrival, not by pitch
+
+_Left rough:_ The new build isn't installed because Live was open: `./plugin.sh install` from the plugin folder, then rescan. Nobody has listened to the take or played the face yet, and that now includes the plugin in Live with its screen lit. Ruby's line widths are still unread; the paper you said you'd drop into `linewidths/` hasn't arrived. The strike's click still doesn't chirp through the curve; only each mode's onset does.
+
+_Next moves named:_ Make the strike itself chirp: run the broadband click through an all-pass chain whose group delay follows the same curve, in the sketch, Algorithm.h and the JS engine, held to the exact gate. That finishes the prism-in-time step of the plan. · When the ruby or sapphire Raman paper lands in `linewidths/`, read ruby's widths and see whether ruby joins diamond as a bell · Max patch notes for later: the CRT's arrival law is the same `lag` as the engine; a gen~ port carries one function, not two
+<sub>`crystal-synth-steward-043` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-ff36d0abfc" -->
+### 2026-12-03 — cycle 18
+
+taught item 7
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="crystal-synth-steward-041" -->
 ### 2026-12-03 — cycle 17 — Fire now spreads a strike along the phonon dispersion curve. It turns out diamond is the only mineral that unfolds slowly, just as it's the only bell.
 > shipped · all three engines agree, plugin gates pass, not installed · steward leans the broadband chirp next

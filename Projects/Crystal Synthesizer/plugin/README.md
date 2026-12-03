@@ -83,8 +83,10 @@ envelope or a constant per note, so 60 Hz loses nothing a picture needs.
 What it draws is the entry's own February note for the interface: the unit cell of
 the chosen mineral, to its real axis ratios and angles, turning slowly in fog; a
 white beam in from the left; one coloured ray per phonon mode out to the right, lit
-by that mode's energy and fanned by the mineral's dispersion times Fire, red the
-fundamental, violet the top. With fire, a strike lights the fan red first. Under
+by that mode's energy, coloured by pitch (red the fundamental, violet the top), and
+fanned by arrival: each ray at the angle of its `lag` on the phonon curve, opened by
+the mineral's dispersion times Fire. With fire, a strike lights the fan red first.
+Top left, the curve itself, each mode a bead lit as it lands (2026-12-03). Under
 birefringence the extraordinary rays leave beside the ordinary ones and a dashed
 ghost of the cell stands beside it. The dashed line is the optic axis, tilted by the
 Axis angle. Atoms shiver in the sounding modes; a ring of light leaves each strike;

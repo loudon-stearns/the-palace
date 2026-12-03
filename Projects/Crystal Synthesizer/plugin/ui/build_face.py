@@ -150,6 +150,10 @@ def main():
     eng = (HERE / "crystal_engine.js").read_text().split("/*ENGINE-START*/")[1].split("/*ENGINE-END*/")[0]
     vis = (HERE / "visualizer.js").read_text().replace('if (typeof module !== "undefined") module.exports = CrystalScope;', "")
     extra = "<script>\n" + ui.inline_js(eng + "\n" + vis + "\n" + GLUE) + "\n</script>\n"
+    # The editor shows the CRT only if window.editorVisualizer exists when it lays out (VST Template,
+    # 2026-11-13). The face drives CrystalScope from its own engine below, so the editor gets a stand-in
+    # that keeps the screen up and draws nothing; in the plugin, ui.py names CrystalScope itself.
+    html = html.replace("<head>", "<head><script>window.editorVisualizer = { mount() {}, frame() {} };</script>", 1)
     html = html.replace("</body>", extra + "</body>")
     out = BUNDLE / f"{a.out}.html"
     out.write_text(html)

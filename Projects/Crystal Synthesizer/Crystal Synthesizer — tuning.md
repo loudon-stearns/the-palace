@@ -59,3 +59,8 @@ What Crystal Synthesizer's steward cycles taught the page, and the changes to th
    >   — progressed: `dispersion-filter/` makes dispersion audible as time, a click fanned out by frequency through diamond. The plugin's Fire knob now spreads each strike along the chain's dispersion curve, every mode as late as its group velocity is slow. Diamond, whose modes crowd the zone boundary, is the only mineral that unfolds slowly; the rest land almost together and drag their top mode in last (`prism-in-time/`, 2026-12-03)
 
 - run · 2026-12-03 · cycle 17 · proposed item 6 for canon
+
+## From cycle 18 — 2026-12-03
+
+7. The arrival law lives in four copies (sketch, Algorithm.h, the JS engine, the CRT), and the exact gate checks only the first three, so a change to the sound must be carried into visualizer.js by hand, or the picture keeps showing the old law. *(offered by the steward, cycle 18)*
+- run · 2026-12-03 · cycle 18 · taught item 7
