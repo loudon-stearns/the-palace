@@ -24,7 +24,7 @@
   settings/.style={font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width=2.9cm},
 }
 \begin{document}\begin{tikzpicture}
-\begin{scope}[on background layer]\fill[paper] (-2.5,-12.455) rectangle (24.4,4.125);\end{scope}
+\begin{scope}[on background layer]\fill[paper] (-2.5,-13.655) rectangle (24.4,4.125);\end{scope}
 \node[block, minimum height=1.9cm] (osc1) at (4.4,1.975) {};
 \node[title] at (osc1.north) {OSCILLATOR 1};
 \node[jack] (osc1-pitch) at (2.9000000000000004,2.425) {};
@@ -123,17 +123,43 @@
 \node[font=\tiny, text=inktwo, anchor=north west, inner sep=0pt] at (13.250,-7.665) {sustaining};
 \end{scope}
 \node[settings] at (11.750000000000002,-8.085) {\textcolor{amber}{attack fast -- slow} \\ \textcolor{amber}{release short -- long}};
-\node[perf] (key) at (0.0,-11.455) {KEYBOARD};
+\node[block, minimum height=1.9cm] (keyboard) at (0.0,-12.055) {};
+\node[title] at (keyboard.north) {KEYBOARD};
+\fill[paper] (-1.300,-12.555) rectangle (-0.040,-11.655);
+\draw[ink, line width=0.3pt] (-1.120,-12.555) -- (-1.120,-11.855);
+\draw[ink, line width=0.3pt] (-0.940,-12.555) -- (-0.940,-11.855);
+\draw[ink, line width=0.3pt] (-0.760,-12.555) -- (-0.760,-11.855);
+\draw[ink, line width=0.3pt] (-0.580,-12.555) -- (-0.580,-11.855);
+\draw[ink, line width=0.3pt] (-0.400,-12.555) -- (-0.400,-11.855);
+\draw[ink, line width=0.3pt] (-0.220,-12.555) -- (-0.220,-11.855);
+\fill[ink] (-1.170,-12.275) rectangle (-1.070,-11.855);
+\fill[ink] (-0.990,-12.275) rectangle (-0.890,-11.855);
+\fill[ink] (-0.630,-12.275) rectangle (-0.530,-11.855);
+\fill[ink] (-0.450,-12.275) rectangle (-0.350,-11.855);
+\fill[ink] (-0.270,-12.275) rectangle (-0.170,-11.855);
+\draw[ink, line width=0.4pt] (-1.300,-11.855) -- (-0.040,-11.855);
+\draw[ink, line width=0.4pt] (-1.210,-11.810) rectangle (-1.160,-11.700);
+\draw[ink, line width=0.4pt] (-1.110,-11.810) rectangle (-1.060,-11.700);
+\draw[ink, line width=0.4pt] (-0.170,-11.755) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.340,-11.755) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.510,-11.755) circle (0.045);
+\draw[ink, line width=0.7pt] (-1.300,-12.555) rectangle (-0.040,-11.655);
+\node[jack] (keyboard-pitch) at (1.5,-11.605) {};
+\node[olabel] at (1.42,-11.605) {pitch};
+\node[jack] (keyboard-gate) at (1.5,-12.105) {};
+\node[olabel] at (1.42,-12.105) {gate};
+\node[jack] (keyboard-velocity) at (1.5,-12.605) {};
+\node[olabel] at (1.42,-12.605) {velocity};
 \node[perf, fill=paper] (out) at (22.0,0.44999999999999996) {OUT}; \node[jack] (out-in) at (20.5,0.44999999999999996) {};
-\draw[wire,->] (osc1-out) -- (6.45,2.425) |- (mix-osc1);
-\draw[wire,->] (osc2-out) -- (6.45,-1.5250000000000001) |- (mix-osc2);
+\draw[wire,->] (osc1-out) -- (6.420,2.425) -- (6.420,0.450) -- (mix-osc1);
+\draw[wire,->] (osc2-out) -- (6.420,-1.525) -- (6.420,-0.150) -- (mix-osc2);
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (15.55,-6.565) -- (15.55,-0.125) -- (amp-level);
-\draw[modwire,->] (key.east) -- (2.2400000000000007,-11.455) -- (2.2400000000000007,2.425) -- (osc1-pitch);
-\draw[modwire,->] (key.east) -- (2.1300000000000003,-11.455) -- (2.1300000000000003,-1.5250000000000001) -- (osc2-pitch);
-\draw[gatewire,->] (key.east) -- (10.82,-11.455) -- (10.82,-6.565) -- (aenv-gate);
+\draw[modwire,->] (aenv-out) -- (15.000,-6.565) -- (15.000,-0.125) -- (amp-level);
+\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.605) -- (2.460,2.425) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.605) -- (2.570,-1.525) -- (osc2-pitch);
+\draw[gatewire,->] (keyboard-gate) -- (11.370,-12.105) -- (11.370,-6.565) -- (aenv-gate);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.925) {\textbf{SEVEN-CENT DETUNE} · tier 1 · poly · Voices, Tuning and Retrigger};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,3.925) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

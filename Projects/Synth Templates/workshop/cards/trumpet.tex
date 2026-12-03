@@ -24,7 +24,7 @@
   settings/.style={font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width=2.9cm},
 }
 \begin{document}\begin{tikzpicture}
-\begin{scope}[on background layer]\fill[paper] (-2.5,-11.799999999999999) rectangle (20.0,2.15);\end{scope}
+\begin{scope}[on background layer]\fill[paper] (-2.5,-13.459999999999999) rectangle (20.0,2.15);\end{scope}
 \node[block, minimum height=1.9cm] (osc1) at (4.4,0.0) {};
 \node[title] at (osc1.north) {OSCILLATOR 1};
 \node[jack] (osc1-pitch) at (2.9000000000000004,0.44999999999999996) {};
@@ -136,28 +136,56 @@
 \node[font=\tiny, text=inktwo, anchor=north west, inner sep=0pt] at (13.250,-6.350) {sustaining};
 \end{scope}
 \node[settings] at (11.750000000000002,-6.7700000000000005) {\textbf{attack fast} \\ \textbf{sustain held} \\ \textcolor{amber}{release short -- medium}};
-\node[perf] (key) at (0.0,-10.799999999999999) {KEYBOARD};
-\node[perf] (vel) at (4.4,-10.799999999999999) {VELOCITY};
-\node[perf] (wheel) at (8.8,-10.799999999999999) {MOD WHEEL};
+\node[block, minimum height=2.36cm] (keyboard) at (0.0,-11.629999999999999) {};
+\node[title] at (keyboard.north) {KEYBOARD};
+\fill[paper] (-1.300,-11.900) rectangle (-0.040,-11.000);
+\draw[ink, line width=0.3pt] (-1.120,-11.900) -- (-1.120,-11.200);
+\draw[ink, line width=0.3pt] (-0.940,-11.900) -- (-0.940,-11.200);
+\draw[ink, line width=0.3pt] (-0.760,-11.900) -- (-0.760,-11.200);
+\draw[ink, line width=0.3pt] (-0.580,-11.900) -- (-0.580,-11.200);
+\draw[ink, line width=0.3pt] (-0.400,-11.900) -- (-0.400,-11.200);
+\draw[ink, line width=0.3pt] (-0.220,-11.900) -- (-0.220,-11.200);
+\fill[ink] (-1.170,-11.620) rectangle (-1.070,-11.200);
+\fill[ink] (-0.990,-11.620) rectangle (-0.890,-11.200);
+\fill[ink] (-0.630,-11.620) rectangle (-0.530,-11.200);
+\fill[ink] (-0.450,-11.620) rectangle (-0.350,-11.200);
+\fill[ink] (-0.270,-11.620) rectangle (-0.170,-11.200);
+\draw[ink, line width=0.4pt] (-1.300,-11.200) -- (-0.040,-11.200);
+\draw[ink, line width=0.4pt] (-1.210,-11.155) rectangle (-1.160,-11.045);
+\draw[ink, line width=0.4pt] (-1.110,-11.155) rectangle (-1.060,-11.045);
+\draw[ink, line width=0.4pt] (-0.170,-11.100) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.340,-11.100) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.510,-11.100) circle (0.045);
+\draw[ink, line width=0.7pt] (-1.300,-11.900) rectangle (-0.040,-11.000);
+\node[jack] (keyboard-pitch) at (1.5,-10.95) {};
+\node[olabel] at (1.42,-10.95) {pitch};
+\node[jack] (keyboard-gate) at (1.5,-11.45) {};
+\node[olabel] at (1.42,-11.45) {gate};
+\node[jack] (keyboard-velocity) at (1.5,-11.95) {};
+\node[olabel] at (1.42,-11.95) {velocity};
+\node[jack] (keyboard-wheel) at (1.5,-12.51) {};
+\node[olabel] at (1.42,-12.51) {mod wheel};
+\draw[inkthree, line width=0.3pt] (-0.980,-12.230) -- (1.380,-12.230);
+\node[font=\tiny, text=inkthree, anchor=west, inner sep=1pt] at (-1.330,-12.230) {CC};
 \node[perf, fill=paper] (out) at (17.6,0.44999999999999996) {OUT}; \node[jack] (out-in) at (16.1,0.44999999999999996) {};
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (fenv-out) -- (10.75,-5.25) -- (10.75,-3.05) -- (6.750000000000001,-3.05) -- (6.750000000000001,0.06666666666666665) -- (filter1-cutoff);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.630000000000001,-1.4916666666666667) {moderate};
-\draw[modwire,->] (aenv-out) -- (15.26,-5.25) -- (15.26,-3.1599999999999997) -- (11.040000000000001,-3.1599999999999997) -- (11.040000000000001,-0.125) -- (amp-level);
-\draw[modwire,->] (menv-out) -- (6.57,-5.25) -- (6.57,-3.27) -- (2.1300000000000003,-3.27) -- (2.1300000000000003,0.44999999999999996) -- (osc1-pitch);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (2.0100000000000002,-1.4100000000000001) {a fifth};
-\draw[tastewire,->] (lfo1-out) -- (2.28,-5.25) -- (2.28,-3.38) -- (2.0200000000000005,-3.38) -- (2.0200000000000005,0.44999999999999996) -- (osc1-pitch);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.9000000000000004,-1.4649999999999999) {little};
-\draw[tastewire,->] (wheel.east) -- (11.19,-10.799999999999999) -- (11.19,-9.19) -- (-2.4899999999999998,-9.19) -- (-2.4899999999999998,-6.4) -- (lfo1-depth);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-2.61,-7.795) {full};
-\draw[tastewire,->] (vel.east) -- (6.9,-10.799999999999999) -- (6.9,-9.3) -- (6.200000000000001,-9.3) -- (6.200000000000001,-6.4) -- (fenv-amount);
-\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (6.080000000000001,-7.8500000000000005) {some};
-\draw[modwire,->] (key.east) -- (2.61,-10.799999999999999) -- (2.61,-9.41) -- (1.6900000000000004,-9.41) -- (1.6900000000000004,0.44999999999999996) -- (osc1-pitch);
-\draw[gatewire,->] (key.east) -- (2.7199999999999998,-10.799999999999999) -- (2.7199999999999998,-9.52) -- (5.98,-9.52) -- (5.98,-5.25) -- (fenv-gate);
-\draw[gatewire,->] (key.east) -- (2.83,-10.799999999999999) -- (2.83,-9.63) -- (10.27,-9.63) -- (10.27,-5.25) -- (aenv-gate);
-\draw[gatewire,->] (key.east) -- (2.94,-10.799999999999999) -- (2.94,-9.74) -- (1.3600000000000005,-9.74) -- (1.3600000000000005,-5.25) -- (menv-gate);
+\draw[modwire,->] (fenv-out) -- (10.600,-5.250) -- (10.600,-3.050) -- (6.970,-3.050) -- (6.970,0.067) -- (filter1-cutoff);
+\draw[modwire,->] (aenv-out) -- (15.000,-5.250) -- (15.000,-3.050) -- (11.370,-3.050) -- (11.370,-0.125) -- (amp-level);
+\draw[modwire,->] (menv-out) -- (6.200,-5.250) -- (6.200,-3.050) -- (2.570,-3.050) -- (2.570,0.450) -- (osc1-pitch);
+\draw[tastewire,->] (lfo1-out) -- (1.800,-5.250) -- (1.800,0.450) -- (osc1-pitch);
+\draw[tastewire,->] (keyboard-wheel) -- (1.800,-12.510) -- (1.800,-8.750) -- (-1.830,-8.750) -- (-1.830,-6.400) -- (lfo1-depth);
+\draw[tastewire,->] (keyboard-velocity) -- (6.970,-11.950) -- (6.970,-6.400) -- (fenv-amount);
+\draw[modwire,->] (keyboard-pitch) -- (2.460,-10.950) -- (2.460,0.450) -- (osc1-pitch);
+\draw[gatewire,->] (keyboard-gate) -- (6.860,-11.450) -- (6.860,-5.250) -- (fenv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (11.370,-11.450) -- (11.370,-5.250) -- (aenv-gate);
+\draw[gatewire,->] (keyboard-gate) -- (2.570,-11.450) -- (2.570,-5.250) -- (menv-gate);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.900,-1.492) {moderate};
+\node[font=\tiny, text=ink, anchor=north, inner sep=1pt, rotate=90] at (2.640,-2.000) {a fifth};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (1.730,-2.400) {little};
+\node[font=\tiny, text=amber, anchor=south, inner sep=1pt, rotate=90] at (-1.900,-7.575) {full};
+\node[font=\tiny, text=amber, anchor=north, inner sep=1pt, rotate=90] at (7.040,-9.175) {some};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{TRUMPET} · tier 2 · mono · Brass and Winds};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

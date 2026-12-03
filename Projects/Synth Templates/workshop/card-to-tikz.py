@@ -9,14 +9,18 @@ The layout grammar is fixed so every card reads the same way, like a modular pan
   sources stack on the left (osc1, osc2, sub, noise) → mix → filter1 → filter2 → amp → fx → out, one audio row;
   the audio row starts one column in, so column 0 is free for modulators of the oscillators;
   modulators sit in a row beneath, each in the column BEFORE what it modulates (the standard), and their wires leave on the right,
-  drop to a bus below the audio row's settings text, run along it, and rise in the gutter left of the target into its jack;
-  performance inputs (key, vel, wheel, aftertouch) sit along the bottom and route the same way.
+  turn up at once in the gutter beside them, and reach the target's jack directly or by a bus below the audio row's settings text;
+  no two wires share a line: each is laid in a free gutter lane against the wires already down (see "wires" in main);
+  the performance inputs are ONE module, KEYBOARD, bottom left (Loudon, 2026-12-02: "a single keyboard module with an icon of a
+  keyboard controller and it has outputs for pitch, velocity, gate and CC's"). It has no inputs; its outputs are named jacks on its
+  right edge: pitch, gate, velocity always, then under a CC rule the controllers the card routes (mod wheel, aftertouch). The card
+  grammar still writes key, vel, wheel, at as a route's `from`; kb_port() says which jack each leaves from.
 Only the blocks a card uses are drawn (Loudon, 2026-11-01: a diagram holds only what the preset needs), and the grid
 packs around them: the slot ORDER is fixed, the positions are computed per card.
 Colour is provenance: essentials in ink, taste in amber (Drafting Table).
 Every wire is orthogonal: horizontal and vertical runs only (Loudon, 2026-11-02: avoid angles unless necessary).
 """
-import sys, yaml, pathlib
+import sys, yaml, pathlib, itertools
 
 PALETTE = {"ink": "1a1916", "inktwo": "3a3a35", "inkthree": "6a6862", "rule": "b8b09a", "amber": "a8730a", "red": "c8261a", "paper": "f0eee5", "slab": "d8d4c6"}
 
@@ -37,6 +41,25 @@ def label_for(slot, blocks):
     if slot == "menv" and blocks.get("menv", {}).get("role"): return f"{str(blocks['menv']['role']).upper()} ENVELOPE"
     return LABEL[slot]
 PERF = set(PERFS)
+KB = "keyboard"                # the one module the performance inputs are drawn as
+KB_MAIN = ["pitch", "gate", "velocity"]                       # always drawn, wired or not, so the module reads the same on every sheet
+KB_CC = [("wheel", "mod wheel"), ("at", "aftertouch")]        # drawn only when the card routes them: the grammar's stand-ins for CCs
+KB_STEP = 0.5                  # vertical pitch of the keyboard's output jacks: each jack's wire leaves at its own height
+KB_GAP = 0.56                  # last main jack → first CC jack; the CC rule sits half way
+KBP = {}                       # port id → offset below the block's top edge, filled per card by kb_ports()
+def kb_ports(modulation):
+    KBP.clear()
+    for i, name in enumerate(KB_MAIN): KBP[name] = JACK_TOP + i * KB_STEP
+    cc = [c for c, _ in KB_CC if any(m["from"] == c for m in modulation)]
+    for j, c in enumerate(cc): KBP[c] = JACK_TOP + (len(KB_MAIN) - 1) * KB_STEP + KB_GAP + j * KB_STEP
+    return max(H, max(KBP.values()) + 0.3)                    # the block's height
+def kb_port(src, param):
+    """Which keyboard jack a route leaves from. key → *.gate is the gate; every other key route (pitch, a filter's cutoff for
+    keytracking, and the few that track something else) is the pitch."""
+    if src == "vel": return "velocity"
+    if src in ("wheel", "at"): return src
+    return "gate" if param == "gate" else "pitch"
+def kb_port_y(port): return Y(KB) + bh(KB)/2 - KBP[port]
 POS = {}                       # slot → (x, y), computed per card by layout()
 LAYOUT = {}                    # bus heights etc.
 
@@ -78,11 +101,10 @@ def layout(used, modulation, text_lines=None, extra_depth=0.0, audio=()):
         while c in taken: c += 1                                    # a second modulator on the same target shifts right
         taken.add(c); POS[m] = (c * COL, mod_y)
     LAYOUT["bus2"] = (mod_y - H / 2 - TEXT_H - 0.4) if mods else (LAYOUT["bus"] - 0.6)
-    perf_y = LAYOUT["bus2"] - LAYOUT["lanes"] - 0.6 - 0.35
-    perfs = [p for p in PERFS if p in used]
-    for i, p in enumerate(perfs): POS[p] = (i * COL, perf_y)
-    LAYOUT["top"] = max([y for (_, y) in POS.values()] + [AUDIO_Y]) + H / 2 + 1.2
-    LAYOUT["bottom"] = (perf_y - 1.0) if perfs else (LAYOUT["bus2"] - 0.6)
+    BH[KB] = kb_ports(modulation)
+    POS[KB] = (0.0, LAYOUT["bus2"] - LAYOUT["lanes"] - 0.6 - BH[KB] / 2)
+    LAYOUT["top"] = max([y for (s, y) in POS.values()] + [AUDIO_Y]) + H / 2 + 1.2
+    LAYOUT["bottom"] = POS[KB][1] - BH[KB] / 2 - 0.65
     LAYOUT["right"] = LAYOUT["out_x"] + W / 2 + 0.9
 
 def X(slot): return POS[slot][0]
@@ -109,6 +131,7 @@ MIX_ROW = 0.3 # height of one mixer row (a jack row or a level row)
 def bh(slot): return BH.get(slot, H)
 def mixer_height(n): return max(H, JACK_TOP + 2 * MIX_ROW * n + 0.2)
 JACK_TOP = 0.5   # first jack sits this far under the block's top edge; the out jack sits at the same height
+LANE0, NLANES = 0.3, 8   # a gutter's riser lanes: the first sits LANE0 right of the block on its left, and eight fit before the jacks of the block on its right
 
 def port_y(slot, name, kind=None):
     ins = INS.get(slot) or PORTS[kind][0]
@@ -240,10 +263,23 @@ def glyph(slot, b, kind, x, y):
     out.append(r"\end{scope}")
     return "\n".join(out)
 
+def kb_icon(x, top):
+    """A keyboard controller, small, in the module's upper left: a panel strip with two wheels and three knobs over seven white keys and five black."""
+    x0, y1 = x - W/2 + 0.2, top - 0.55; w, h, strip = 1.26, 0.9, 0.2
+    y0, ky1 = y1 - h, y1 - strip; kw = w / 7
+    out = [rf"\fill[paper] ({x0:.3f},{y0:.3f}) rectangle ({x0 + w:.3f},{y1:.3f});"]
+    for i in range(1, 7): out.append(rf"\draw[ink, line width=0.3pt] ({x0 + i*kw:.3f},{y0:.3f}) -- ({x0 + i*kw:.3f},{ky1:.3f});")
+    for i in (1, 2, 4, 5, 6): out.append(rf"\fill[ink] ({x0 + i*kw - 0.05:.3f},{ky1 - 0.42:.3f}) rectangle ({x0 + i*kw + 0.05:.3f},{ky1:.3f});")
+    out.append(rf"\draw[ink, line width=0.4pt] ({x0:.3f},{ky1:.3f}) -- ({x0 + w:.3f},{ky1:.3f});")
+    for j in range(2): out.append(rf"\draw[ink, line width=0.4pt] ({x0 + 0.09 + j*0.1:.3f},{ky1 + 0.045:.3f}) rectangle ({x0 + 0.14 + j*0.1:.3f},{y1 - 0.045:.3f});")
+    for j in range(3): out.append(rf"\draw[ink, line width=0.4pt] ({x0 + w - 0.13 - j*0.17:.3f},{ky1 + strip/2:.3f}) circle (0.045);")
+    out.append(rf"\draw[ink, line width=0.7pt] ({x0:.3f},{y0:.3f}) rectangle ({x0 + w:.3f},{y1:.3f});")
+    return "\n".join(out)
+
 def main(path):
     card = yaml.safe_load(open(path))
     blocks = card["graph"]["blocks"]
-    used = set(blocks) | {m["from"] for m in card["graph"].get("modulation", []) if m["from"] in PERF}
+    used = set(blocks)
     ess, taste = {}, {}
     for e in card.get("essentials", []): ess.setdefault(e["block"], []).append(f"{e['param']} {e['value']}")
     for t in card.get("taste", []): taste.setdefault(t["block"], []).append(f"{t['param']} {t['range']}")
@@ -253,7 +289,7 @@ def main(path):
     kind = {s: blocks.get(s, {}).get("kind", DEFAULT_KIND.get(s)) for s in POS}
     INS.clear()
     for sl in POS:
-        if sl in PERF: continue
+        if sl == KB: continue
         INS[sl] = list(PORTS[kind[sl]][0])
     # a jack a route names that the block does not list by default is added (an oscillator's fm or level, say)
     for m in card["graph"].get("modulation", []):
@@ -262,7 +298,7 @@ def main(path):
     for e in card["graph"]["audio"]:
         if len(e) == 3 and e[1] in INS and e[2] not in INS[e[1]]: INS[e[1]].append(e[2])
     feeds = [e[0] for e in card["graph"]["audio"] if e[1] == "mix"]
-    BH.clear()
+    for sl in [sl for sl in BH if sl != KB]: del BH[sl]              # layout() set the keyboard's height
     if "mix" in POS and feeds:
         INS["mix"] = feeds
         BH["mix"] = mixer_height(len(feeds))
@@ -295,10 +331,21 @@ def main(path):
     A(r"\begin{document}\begin{tikzpicture}")
     A(rf"\begin{{scope}}[on background layer]\fill[paper] (-{W/2+1.0},{LAYOUT['bottom']}) rectangle ({LAYOUT['right']},{LAYOUT['top']});\end{{scope}}")
     for slot, (x, y) in POS.items():
-        label = label_for(slot, blocks)
-        if slot in PERF:
-            A(rf"\node[perf] ({slot}) at ({x},{y}) {{{label}}};")
+        if slot == KB:
+            top = y + bh(KB)/2
+            A(rf"\node[block, minimum height={bh(KB)}cm] ({KB}) at ({x},{y}) {{}};")
+            A(rf"\node[title] at ({KB}.north) {{KEYBOARD}};")
+            A(kb_icon(x, top))
+            names = dict([(n, n) for n in KB_MAIN] + KB_CC)
+            for port, off in KBP.items():
+                A(rf"\node[jack] ({KB}-{port}) at ({x + W/2},{top - off}) {{}};")
+                A(rf"\node[olabel] at ({x + W/2 - 0.08},{top - off}) {{{names[port]}}};")
+            if len(KBP) > len(KB_MAIN):                               # the controllers sit under a thin rule tagged CC
+                ry = top - (JACK_TOP + (len(KB_MAIN) - 1) * KB_STEP + KB_GAP / 2)
+                A(rf"\draw[inkthree, line width=0.3pt] ({x - W/2 + 0.52:.3f},{ry:.3f}) -- ({x + W/2 - 0.12:.3f},{ry:.3f});")
+                A(rf"\node[font=\tiny, text=inkthree, anchor=west, inner sep=1pt] at ({x - W/2 + 0.17:.3f},{ry:.3f}) {{CC}};")
             continue
+        label = label_for(slot, blocks)
         A(rf"\node[block, minimum height={bh(slot)}cm] ({slot}) at ({x},{y}) {{}};")
         A(rf"\node[title] at ({slot}.north) {{{label}}};")
         ins, outname = INS[slot], PORTS[kind[slot]][1]
@@ -326,48 +373,155 @@ def main(path):
     ox = LAYOUT["out_x"]
     oy = AUDIO_Y + H/2 - JACK_TOP
     A(rf"\node[perf, fill=paper] (out) at ({ox},{oy}) {{OUT}}; \node[jack] (out-in) at ({ox - W/2},{oy}) {{}};")
-    # audio wires: out jack → in jack; stacked sources bend in the gutter
-    for e in card["graph"]["audio"]:
+    # ---- wires -------------------------------------------------------------------------------------------------------------
+    # Every wire is laid against the ones already down, so no two wires share a line (Loudon, 2026-12-03: an envelope's output
+    # ran along the next envelope's gate and read as feeding it; "perhaps turning the outputs up quicker"). A vertical run sits in
+    # one of a gutter's lanes. An output turns up in the lane nearest its own module; a wire that comes in off a bus, or up from
+    # the keyboard, rises in the lane nearest its target; so in the gap between two modules the first one's output has turned
+    # away before the second one's inputs arrive. Two runs may lie on one line only where they are one signal: both leaving the
+    # same output jack, or both arriving at the same input jack. Crossings are at right angles.
+    OFF = 0.11                                                       # spacing between parallel wires
+    SEGS = []                                                        # (route, (x0, y0, x1, y1), end): end is ("src", jack) on a wire's first run, ("dst", jack) on its last
+    MISSES = []
+    def col_of(slot): return round(X(slot) / COL)
+    def lane(g, i): return g * COL + W/2 + LANE0 + i * OFF           # gutter g lies right of column g; lane 0 is nearest that column
+    def runs(pts, src_end, dst_end):
+        ss = [(pts[i] + pts[i+1]) for i in range(len(pts) - 1) if pts[i] != pts[i+1]]
+        return [(sg, src_end if i == 0 else dst_end if i == len(ss) - 1 else None) for i, sg in enumerate(ss)]
+    def clash(rid, sg, end, near=0.1, gap=0.15):
+        """Would this run lie on, or run straight on from, a run of another wire?"""
+        x0, y0, x1, y1 = sg; vert = abs(x0 - x1) < 1e-9
+        for r, (a0, b0, a1, b1), e in SEGS:
+            if r == rid or (end is not None and e == end) or (abs(a0 - a1) < 1e-9) != vert: continue
+            if vert and abs(x0 - a0) < near and min(max(y0, y1), max(b0, b1)) - max(min(y0, y1), min(b0, b1)) > -gap: return True
+            if not vert and abs(y0 - b0) < near and min(max(x0, x1), max(a0, a1)) - max(min(x0, x1), min(a0, a1)) > -gap: return True
+        return False
+    def clear(rid, rr): return not any(clash(rid, sg, e) for sg, e in rr)
+    def lay(rid, rr): SEGS.extend((rid, sg, e) for sg, e in rr)
+    def drawn(pts, a_node, b_node):
+        mid = [p for i, p in enumerate(pts[1:-1]) if p != pts[i]]
+        return " -- ".join([f"({a_node})"] + [f"({x:.3f},{y:.3f})" for x, y in mid] + [f"({b_node})"])
+    def blocked(x0, x1, yy, skip=()):
+        """Does any block lie across the horizontal run from x0 to x1 at height yy?"""
+        for sl, (bx, by) in POS.items():
+            if sl in skip: continue
+            hh = bh(sl) / 2
+            if bx - W/2 < max(x0, x1) and bx + W/2 > min(x0, x1) and by - hh < yy < by + hh: return True
+        return False
+    # audio wires: out jack → in jack; stacked sources bend in the gutter. The straight ones go down first; then the stack's bends,
+    # each in its own lane, the set of lanes chosen together so a source's output never runs on into another source's mixer input.
+    audio = []
+    for n, e in enumerate(card["graph"]["audio"]):
         a, b = e[0], e[1]; jack = e[2] if len(e) == 3 else None
         tgt = "out-in" if b == "out" else (f"mix-{a}" if b == "mix" else f"{b}-{jack or 'in'}")
-        if b == "out" or (not jack and b != "mix" and abs(Y(a) - Y(b)) < 1e-6):
-            A(rf"\draw[wire,->] ({a}-out) -- ({tgt});")
-        else:
-            ay = Y(a) + bh(a)/2 - JACK_TOP
-            if jack: ty = port_y(b, jack, kind[b]); A(rf"\draw[wire,->] ({a}-out) -- ({X(b) - W/2 - 0.55},{ay}) -- ({X(b) - W/2 - 0.55},{ty}) -- ({tgt});")
-            else: A(rf"\draw[wire,->] ({a}-out) -- ({X(a) + W/2 + 0.55},{ay}) |- ({tgt});")
-    # modulation wires: east → drop to bus → along bus → up the gutter left of the target → into the jack
-    OFF = 0.11                                                       # spacing between parallel wires
+        ap = (X(a) + W/2, Y(a) + bh(a)/2 - JACK_TOP)
+        tp = (ox - W/2, oy) if b == "out" else (X(b) - W/2, port_y(b, a if b == "mix" else (jack or "in"), kind[b]))
+        if b == "out" or (not jack and b != "mix" and abs(Y(a) - Y(b)) < 1e-6): pts = [ap, tp]
+        else: pts = None                                             # a bend, or an oscillator into another's jack (fm, sync): laid after, in a lane
+        audio.append([("a", n), a, b, tgt, ap, tp, pts, jack])
+        if pts: lay(("a", n), runs(pts, ("src", f"{a}-out"), ("dst", tgt)))
+    bends = [au for au in audio if au[6] is None and not au[7]]
+    def bend(au, i): vx = lane(col_of(au[1]), i); return [au[4], (vx, au[4][1]), (vx, au[5][1]), au[5]]
+    def fits(combo):
+        """Lay the bends in these lanes; take them up again if one of them clashes."""
+        n0 = len(SEGS)
+        for au, i in zip(bends, combo):
+            rr = runs(bend(au, i), ("src", f"{au[1]}-out"), ("dst", au[3]))
+            if not clear(au[0], rr): del SEGS[n0:]; return False
+            lay(au[0], rr)
+        return True
+    combos = sorted(itertools.product(range(NLANES), repeat=len(bends)), key=lambda c: (sum(abs(i - 2) for i in c), c))   # lane 2 is where the bend has always been
+    combo = next((c for c in combos if fits(c)), None)
+    if combo is None:
+        combo = (2,) * len(bends); MISSES.append("mixer bends")
+        for au in bends: lay(au[0], runs(bend(au, 2), ("src", f"{au[1]}-out"), ("dst", au[3])))
+    for au, i in zip(bends, combo): au[6] = bend(au, i)
+    for au in audio:
+        rid, a, b, tgt, ap, tp, pts, jack = au
+        if pts is None:
+            ends = (("src", f"{a}-out"), ("dst", tgt))
+            if a == b:                                               # feedback: out, over the top of the block, and in again
+                over = Y(a) + bh(a)/2 + 0.25
+                cands = [[ap, (lane(col_of(a), 0), ap[1]), (lane(col_of(a), 0), over), (lane(col_of(a) - 1, i), over), (lane(col_of(a) - 1, i), tp[1]), tp] for i in reversed(range(NLANES))]
+            elif col_of(a) == col_of(b) - 1:                         # the modulating oscillator sits in the column before: its output turns down at once
+                cands = [[ap, (lane(col_of(a), i), ap[1]), (lane(col_of(a), i), tp[1]), tp] for i in range(NLANES)]
+            else: vx = X(b) - W/2 - 0.55; cands = [[ap, (vx, ap[1]), (vx, tp[1]), tp]]
+            pts = next((c for c in cands if clear(rid, runs(c, *ends))), cands[0])
+            lay(rid, runs(pts, *ends)); au[6] = pts
+    for rid, a, b, tgt, ap, tp, pts, jack in audio: A(rf"\draw[wire,->] " + drawn(pts, f"{a}-out", tgt) + ";")
+    # modulation wires. Out, across, up (or down), in: three turns at most when the target's gutter lies ahead and the way is clear;
+    # otherwise round by a bus: the band under the audio row's settings text for a modulator, the band over the keyboard for its jacks.
+    routes = []
     for k, m in enumerate(card["graph"].get("modulation", [])):
         src = m["from"]; tgt, _, param = m["to"].partition(".")
+        kbp = kb_port(src, param) if src in PERF else None             # the keyboard jack this route leaves from
+        if kbp: src = KB
         ess_route = m.get("essential", True)
         style, col = ("modwire", "ink") if ess_route else ("tastewire", "amber")
-        ins, _ = PORTS[kind[tgt]]
-        if param not in ins: param = ins[0]
+        if param not in INS[tgt]: param = INS[tgt][0]                  # a route lands on the jack it names (the block grew one if it had none)
         if param == "gate": style = "gatewire"
         lab = esc(m.get("amount", ""))
         if str(m.get("polarity", "")).lower() in ("negative", "inverted", "-") or m.get("invert") is True: lab = ("$-$ " + lab).strip()   # a negative route reads "− amount" (2026-11-03)
-        bus = (LAYOUT["bus2"] if src in PERF else LAYOUT["bus"]) - k * OFF   # each wire its own bus lane
-        sx = X(src) + W/2 + 0.45 + k * OFF                                   # and its own drop
-        sy = Y(src) if src in PERF else Y(src) + bh(src)/2 - JACK_TOP        # leave at the out jack's own height: no diagonals
-        gx = X(tgt) - W/2 - 0.55 - k * OFF   # gutter riser, just left of the target's jacks, its own lane
-        srcpt = f"{src}-out" if src not in PERF else f"{src}.east"
-        ty = port_y(tgt, param, kind[tgt])
-        def blocked(x0, x1, yy):
-            """Does any block lie across the horizontal run from x0 to x1 at height yy?"""
-            for sl, (bx, by) in POS.items():
-                if sl in (src, tgt): continue
-                hh = 0.35 if sl in PERF else bh(sl) / 2
-                if bx - W/2 < max(x0, x1) and bx + W/2 > min(x0, x1) and by - hh < yy < by + hh: return True
-            return False
-        if gx > sx - 0.2 and not blocked(sx, gx, sy):
-            # the gutter lies ahead of the source and the way is clear: out, across, up (or down), in — three turns at most
-            A(rf"\draw[{style},->] ({srcpt}) -- ({gx},{sy}) -- ({gx},{ty}) -- ({tgt}-{param});")
-            if lab: A(rf"\node[font=\tiny, text={col}, anchor=south, inner sep=1pt, rotate=90] at ({gx - 0.12},{(sy + ty)/2}) {{{lab}}};")
-        else:
-            # the target is behind or above the source's own column: go round by the bus
-            A(rf"\draw[{style},->] ({srcpt}) -- ({sx},{sy}) -- ({sx},{bus}) -- ({gx},{bus}) -- ({gx},{ty}) -- ({tgt}-{param});")
-            if lab: A(rf"\node[font=\tiny, text={col}, anchor=south, inner sep=1pt, rotate=90] at ({gx - 0.12},{(bus + ty)/2}) {{{lab}}};")
+        sp = (X(src) + W/2, kb_port_y(kbp) if kbp else Y(src) + bh(src)/2 - JACK_TOP)   # leave at the out jack's own height: no diagonals
+        tp = (X(tgt) - W/2, port_y(tgt, param, kind[tgt]))
+        routes.append(dict(k=k, src=src, tgt=tgt, kbp=kbp, style=style, col=col, lab=lab, sp=sp, tp=tp,
+                           a=f"{KB}-{kbp}" if kbp else f"{src}-out", b=f"{tgt}-{param}"))
+    # the modulators' wires go down first, the one bound highest first (it takes the lane nearest its module and its last run passes
+    # over the others); then the keyboard's, the one bound lowest first (it rises nearest its target, the others pass behind it)
+    for r in sorted(routes, key=lambda r: (1, r["tp"][1], r["k"]) if r["kbp"] else (0, -r["tp"][1], r["k"])):
+        rid = ("m", r["k"]); (sx0, sy), (tx0, ty) = r["sp"], r["tp"]; ends = (("src", r["a"]), ("dst", r["b"]))
+        gs, gt = col_of(r["src"]), col_of(r["tgt"]) - 1                 # the gutter the wire leaves into, and the one it arrives from
+        first = list(range(NLANES)); last = first[::-1]
+        cands = []
+        if gt >= gs and not blocked(sx0, lane(gt, NLANES - 1), sy, skip=(r["src"], r["tgt"])):
+            cands += [[(sx0, sy), (lane(gt, i), sy), (lane(gt, i), ty), (tx0, ty)] for i in (last if r["kbp"] else first)]
+        band = LAYOUT["bus2"] if r["kbp"] else LAYOUT["bus"]
+        trio = sorted(((i1 + i2 + j, j, i1, i2) for i1 in range(NLANES) for i2 in range(NLANES) for j in range(max(len(routes), 1)) if not (gs == gt and first[i1] == last[i2])))
+        cands += [[(sx0, sy), (lane(gs, first[i1]), sy), (lane(gs, first[i1]), band - j * OFF), (lane(gt, last[i2]), band - j * OFF), (lane(gt, last[i2]), ty), (tx0, ty)] for _, j, i1, i2 in trio]
+        pts = next((c for c in cands if clear(rid, runs(c, *ends))), None)
+        if pts is None: pts = cands[0]; MISSES.append(f"{r['a']} > {r['b']}")
+        lay(rid, runs(pts, *ends)); r["pts"] = pts
+    LBOX = []
+    def label_at(pts, text):
+        """Beside the wire's last vertical run, where no other wire, label or block is: left of it and half way along if that is free.
+        Failing that, beside an earlier vertical run, then over a horizontal one."""
+        ln = 0.085 * len(text.replace("$-$", "-")) + 0.1
+        def free(bx0, by0, bx1, by1):
+            for _, (x0, y0, x1, y1), _ in SEGS:
+                if min(x0, x1) < bx1 and max(x0, x1) > bx0 and min(y0, y1) < by1 and max(y0, y1) > by0: return False
+            for (cx0, cy0, cx1, cy1) in LBOX:
+                if cx0 < bx1 and cx1 > bx0 and cy0 < by1 and cy1 > by0: return False
+            for sl, (px, py) in POS.items():
+                if px - W/2 - 0.06 < bx1 and px + W/2 + 0.06 > bx0 and py - bh(sl)/2 - 0.06 < by1 and py + bh(sl)/2 + 0.06 > by0: return False
+            return True
+        def along(lo, hi):
+            out = []
+            for t in (0.5, 0.3, 0.7, 0.15, 0.85, 0.0, 1.0):
+                c = lo + t * (hi - lo)
+                if hi - lo > ln + 0.1: c = min(max(c, lo + ln/2 + 0.05), hi - ln/2 - 0.05)
+                if not any(abs(c - c2) < 0.05 for c2 in out): out.append(c)
+            return out
+        legs = [(pts[i], pts[i+1]) for i in range(len(pts) - 1) if pts[i] != pts[i+1]]
+        for (v, ya), (v2, yb) in [l for l in legs[::-1] if l[0][0] == l[1][0]]:
+            for yc in along(min(ya, yb), max(ya, yb)):
+                for side in (-1, 1):
+                    box = (v - 0.31, yc - ln/2, v - 0.06, yc + ln/2) if side < 0 else (v + 0.06, yc - ln/2, v + 0.31, yc + ln/2)
+                    if free(*box): LBOX.append(box); return v + side * 0.07, yc, "south" if side < 0 else "north", 90
+        for (xa, h), (xb, _) in sorted([l for l in legs if l[0][1] == l[1][1]], key=lambda l: -abs(l[0][0] - l[1][0])):
+            for xc in along(min(xa, xb), max(xa, xb)):
+                for side in (1, -1):
+                    box = (xc - ln/2, h + 0.06, xc + ln/2, h + 0.31) if side > 0 else (xc - ln/2, h - 0.31, xc + ln/2, h - 0.06)
+                    if free(*box): LBOX.append(box); return xc, h + side * 0.07, "south" if side > 0 else "north", 0
+        MISSES.append(f"label {text}")
+        (v, ya), (_, yb) = pts[-3], pts[-2]
+        return v - 0.07, (ya + yb) / 2, "south", 90
+    for r in sorted(routes, key=lambda r: r["k"]):
+        A(rf"\draw[{r['style']},->] " + drawn(r["pts"], r["a"], r["b"]) + ";")
+    for r in sorted(routes, key=lambda r: r["k"]):
+        if r["lab"]:
+            lx, ly, anchor, rot = label_at(r["pts"], r["lab"])
+            A(rf"\node[font=\tiny, text={r['col']}, anchor={anchor}, inner sep=1pt, rotate={rot}] at ({lx:.3f},{ly:.3f}) {{{r['lab']}}};")
+    if MISSES: print(f"NO CLEAR LANE {pathlib.Path(path).stem}: " + "; ".join(MISSES), file=sys.stderr)
     A(rf"\node[anchor=north west, font=\scriptsize, text=inktwo] at (-{W/2+0.8},{LAYOUT['top']-0.2}) {{\textbf{{{esc(card['name']).upper()}}} · tier {card['tier']} · {esc(card['mode'])} · {esc(card['family'])}}};")
     A(rf"\node[anchor=north east, font=\tiny, text=inkthree] at ({LAYOUT['right']-0.2},{LAYOUT['top']-0.2}) {{inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber}};")
     A(r"\end{tikzpicture}\end{document}")

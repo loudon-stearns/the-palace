@@ -24,7 +24,7 @@
   settings/.style={font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width=2.9cm},
 }
 \begin{document}\begin{tikzpicture}
-\begin{scope}[on background layer]\fill[paper] (-2.5,-10.26) rectangle (24.4,2.15);\end{scope}
+\begin{scope}[on background layer]\fill[paper] (-2.5,-11.459999999999999) rectangle (24.4,2.15);\end{scope}
 \node[block, minimum height=1.9cm] (noise) at (4.4,0.0) {};
 \node[title] at (noise.north) {NOISE OSCILLATOR};
 \node[jack] (noise-pitch) at (2.9000000000000004,0.44999999999999996) {};
@@ -111,16 +111,42 @@
 \node[font=\tiny, text=inktwo, anchor=north west, inner sep=0pt] at (13.250,-5.580) {plucked};
 \end{scope}
 \node[settings] at (11.750000000000002,-6.0) {\textbf{sustain zero} \\ \textcolor{amber}{decay medium -- very long}};
-\node[perf] (key) at (0.0,-9.26) {KEYBOARD};
+\node[block, minimum height=1.9cm] (keyboard) at (0.0,-9.86) {};
+\node[title] at (keyboard.north) {KEYBOARD};
+\fill[paper] (-1.300,-10.360) rectangle (-0.040,-9.460);
+\draw[ink, line width=0.3pt] (-1.120,-10.360) -- (-1.120,-9.660);
+\draw[ink, line width=0.3pt] (-0.940,-10.360) -- (-0.940,-9.660);
+\draw[ink, line width=0.3pt] (-0.760,-10.360) -- (-0.760,-9.660);
+\draw[ink, line width=0.3pt] (-0.580,-10.360) -- (-0.580,-9.660);
+\draw[ink, line width=0.3pt] (-0.400,-10.360) -- (-0.400,-9.660);
+\draw[ink, line width=0.3pt] (-0.220,-10.360) -- (-0.220,-9.660);
+\fill[ink] (-1.170,-10.080) rectangle (-1.070,-9.660);
+\fill[ink] (-0.990,-10.080) rectangle (-0.890,-9.660);
+\fill[ink] (-0.630,-10.080) rectangle (-0.530,-9.660);
+\fill[ink] (-0.450,-10.080) rectangle (-0.350,-9.660);
+\fill[ink] (-0.270,-10.080) rectangle (-0.170,-9.660);
+\draw[ink, line width=0.4pt] (-1.300,-9.660) -- (-0.040,-9.660);
+\draw[ink, line width=0.4pt] (-1.210,-9.615) rectangle (-1.160,-9.505);
+\draw[ink, line width=0.4pt] (-1.110,-9.615) rectangle (-1.060,-9.505);
+\draw[ink, line width=0.4pt] (-0.170,-9.560) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.340,-9.560) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.510,-9.560) circle (0.045);
+\draw[ink, line width=0.7pt] (-1.300,-10.360) rectangle (-0.040,-9.460);
+\node[jack] (keyboard-pitch) at (1.5,-9.41) {};
+\node[olabel] at (1.42,-9.41) {pitch};
+\node[jack] (keyboard-gate) at (1.5,-9.91) {};
+\node[olabel] at (1.42,-9.91) {gate};
+\node[jack] (keyboard-velocity) at (1.5,-10.41) {};
+\node[olabel] at (1.42,-10.41) {velocity};
 \node[perf, fill=paper] (out) at (22.0,0.44999999999999996) {OUT}; \node[jack] (out-in) at (20.5,0.44999999999999996) {};
 \draw[wire,->] (noise-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (filter2-in);
 \draw[wire,->] (filter2-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (key.east) -- (6.750000000000001,-9.26) -- (6.750000000000001,0.06666666666666665) -- (filter1-cutoff);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.630000000000001,-4.596666666666667) {full};
-\draw[modwire,->] (aenv-out) -- (15.440000000000001,-4.4799999999999995) -- (15.440000000000001,-0.125) -- (amp-level);
-\draw[gatewire,->] (key.east) -- (10.93,-9.26) -- (10.93,-4.4799999999999995) -- (aenv-gate);
+\draw[modwire,->] (keyboard-pitch) -- (6.970,-9.410) -- (6.970,0.067) -- (filter1-cutoff);
+\draw[modwire,->] (aenv-out) -- (15.000,-4.480) -- (15.000,-0.125) -- (amp-level);
+\draw[gatewire,->] (keyboard-gate) -- (11.370,-9.910) -- (11.370,-4.480) -- (aenv-gate);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.900,-4.672) {full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{KARPLUS-STRONG DAMPING} · tier 2 · poly · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (24.2,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -24,7 +24,7 @@
   settings/.style={font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width=2.9cm},
 }
 \begin{document}\begin{tikzpicture}
-\begin{scope}[on background layer]\fill[paper] (-2.5,-11.99) rectangle (28.8,3.66);\end{scope}
+\begin{scope}[on background layer]\fill[paper] (-2.5,-13.19) rectangle (28.8,3.66);\end{scope}
 \node[block, minimum height=1.9cm] (osc1) at (4.4,1.51) {};
 \node[title] at (osc1.north) {OSCILLATOR 1};
 \node[jack] (osc1-pitch) at (2.9000000000000004,1.96) {};
@@ -145,18 +145,44 @@
 \node[font=\tiny, text=inktwo, anchor=north west, inner sep=0pt] at (13.250,-7.200) {pad};
 \end{scope}
 \node[settings] at (11.750000000000002,-7.620000000000001) {\textbf{attack slow} \\ \textbf{release long} \\ \textcolor{amber}{attack slow -- very slow} \\ \textcolor{amber}{release long -- very long}};
-\node[perf] (key) at (0.0,-10.99) {KEYBOARD};
+\node[block, minimum height=1.9cm] (keyboard) at (0.0,-11.59) {};
+\node[title] at (keyboard.north) {KEYBOARD};
+\fill[paper] (-1.300,-12.090) rectangle (-0.040,-11.190);
+\draw[ink, line width=0.3pt] (-1.120,-12.090) -- (-1.120,-11.390);
+\draw[ink, line width=0.3pt] (-0.940,-12.090) -- (-0.940,-11.390);
+\draw[ink, line width=0.3pt] (-0.760,-12.090) -- (-0.760,-11.390);
+\draw[ink, line width=0.3pt] (-0.580,-12.090) -- (-0.580,-11.390);
+\draw[ink, line width=0.3pt] (-0.400,-12.090) -- (-0.400,-11.390);
+\draw[ink, line width=0.3pt] (-0.220,-12.090) -- (-0.220,-11.390);
+\fill[ink] (-1.170,-11.810) rectangle (-1.070,-11.390);
+\fill[ink] (-0.990,-11.810) rectangle (-0.890,-11.390);
+\fill[ink] (-0.630,-11.810) rectangle (-0.530,-11.390);
+\fill[ink] (-0.450,-11.810) rectangle (-0.350,-11.390);
+\fill[ink] (-0.270,-11.810) rectangle (-0.170,-11.390);
+\draw[ink, line width=0.4pt] (-1.300,-11.390) -- (-0.040,-11.390);
+\draw[ink, line width=0.4pt] (-1.210,-11.345) rectangle (-1.160,-11.235);
+\draw[ink, line width=0.4pt] (-1.110,-11.345) rectangle (-1.060,-11.235);
+\draw[ink, line width=0.4pt] (-0.170,-11.290) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.340,-11.290) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.510,-11.290) circle (0.045);
+\draw[ink, line width=0.7pt] (-1.300,-12.090) rectangle (-0.040,-11.190);
+\node[jack] (keyboard-pitch) at (1.5,-11.14) {};
+\node[olabel] at (1.42,-11.14) {pitch};
+\node[jack] (keyboard-gate) at (1.5,-11.64) {};
+\node[olabel] at (1.42,-11.64) {gate};
+\node[jack] (keyboard-velocity) at (1.5,-12.14) {};
+\node[olabel] at (1.42,-12.14) {velocity};
 \node[perf, fill=paper] (out) at (26.400000000000002,0.44999999999999996) {OUT}; \node[jack] (out-in) at (24.900000000000002,0.44999999999999996) {};
-\draw[wire,->] (osc1-out) -- (6.45,1.96) |- (mix-osc1);
-\draw[wire,->] (sub-out) -- (6.45,-1.06) |- (mix-sub);
+\draw[wire,->] (osc1-out) -- (6.420,1.960) -- (6.420,0.450) -- (mix-osc1);
+\draw[wire,->] (sub-out) -- (6.420,-1.060) -- (6.420,-0.150) -- (mix-sub);
 \draw[wire,->] (mix-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (fx-in);
 \draw[wire,->] (fx-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (15.55,-6.1000000000000005) -- (15.55,-0.125) -- (amp-level);
-\draw[modwire,->] (key.east) -- (2.2400000000000007,-10.99) -- (2.2400000000000007,1.96) -- (osc1-pitch);
-\draw[modwire,->] (key.east) -- (2.1300000000000003,-10.99) -- (2.1300000000000003,-1.06) -- (sub-pitch);
-\draw[gatewire,->] (key.east) -- (10.82,-10.99) -- (10.82,-6.1000000000000005) -- (aenv-gate);
+\draw[modwire,->] (aenv-out) -- (15.000,-6.100) -- (15.000,-0.125) -- (amp-level);
+\draw[modwire,->] (keyboard-pitch) -- (2.460,-11.140) -- (2.460,1.960) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-11.140) -- (2.570,-1.060) -- (sub-pitch);
+\draw[gatewire,->] (keyboard-gate) -- (11.370,-11.640) -- (11.370,-6.100) -- (aenv-gate);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,3.46) {\textbf{DARK PAD} · tier 1 · poly · Pads};
 \node[anchor=north east, font=\tiny, text=inkthree] at (28.6,3.46) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

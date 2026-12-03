@@ -24,7 +24,7 @@
   settings/.style={font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width=2.9cm},
 }
 \begin{document}\begin{tikzpicture}
-\begin{scope}[on background layer]\fill[paper] (-2.5,-10.479999999999999) rectangle (15.600000000000001,2.15);\end{scope}
+\begin{scope}[on background layer]\fill[paper] (-2.5,-11.679999999999998) rectangle (15.600000000000001,2.15);\end{scope}
 \node[block, minimum height=1.9cm] (osc1) at (4.4,0.0) {};
 \node[title] at (osc1.north) {OSCILLATOR 1};
 \node[jack] (osc1-pitch) at (2.9000000000000004,0.44999999999999996) {};
@@ -93,15 +93,41 @@
 \node[font=\tiny, text=inktwo, anchor=north west, inner sep=0pt] at (4.450,-5.690) {sustaining};
 \end{scope}
 \node[settings] at (2.95,-6.11) {\textcolor{amber}{release short -- long}};
-\node[perf] (key) at (0.0,-9.479999999999999) {KEYBOARD};
+\node[block, minimum height=1.9cm] (keyboard) at (0.0,-10.079999999999998) {};
+\node[title] at (keyboard.north) {KEYBOARD};
+\fill[paper] (-1.300,-10.580) rectangle (-0.040,-9.680);
+\draw[ink, line width=0.3pt] (-1.120,-10.580) -- (-1.120,-9.880);
+\draw[ink, line width=0.3pt] (-0.940,-10.580) -- (-0.940,-9.880);
+\draw[ink, line width=0.3pt] (-0.760,-10.580) -- (-0.760,-9.880);
+\draw[ink, line width=0.3pt] (-0.580,-10.580) -- (-0.580,-9.880);
+\draw[ink, line width=0.3pt] (-0.400,-10.580) -- (-0.400,-9.880);
+\draw[ink, line width=0.3pt] (-0.220,-10.580) -- (-0.220,-9.880);
+\fill[ink] (-1.170,-10.300) rectangle (-1.070,-9.880);
+\fill[ink] (-0.990,-10.300) rectangle (-0.890,-9.880);
+\fill[ink] (-0.630,-10.300) rectangle (-0.530,-9.880);
+\fill[ink] (-0.450,-10.300) rectangle (-0.350,-9.880);
+\fill[ink] (-0.270,-10.300) rectangle (-0.170,-9.880);
+\draw[ink, line width=0.4pt] (-1.300,-9.880) -- (-0.040,-9.880);
+\draw[ink, line width=0.4pt] (-1.210,-9.835) rectangle (-1.160,-9.725);
+\draw[ink, line width=0.4pt] (-1.110,-9.835) rectangle (-1.060,-9.725);
+\draw[ink, line width=0.4pt] (-0.170,-9.780) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.340,-9.780) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.510,-9.780) circle (0.045);
+\draw[ink, line width=0.7pt] (-1.300,-10.580) rectangle (-0.040,-9.680);
+\node[jack] (keyboard-pitch) at (1.5,-9.629999999999999) {};
+\node[olabel] at (1.42,-9.629999999999999) {pitch};
+\node[jack] (keyboard-gate) at (1.5,-10.129999999999999) {};
+\node[olabel] at (1.42,-10.129999999999999) {gate};
+\node[jack] (keyboard-velocity) at (1.5,-10.629999999999999) {};
+\node[olabel] at (1.42,-10.629999999999999) {velocity};
 \node[perf, fill=paper] (out) at (13.200000000000001,0.44999999999999996) {OUT}; \node[jack] (out-in) at (11.700000000000001,0.44999999999999996) {};
-\draw[wire,->] (osc2-out) -- (2.3500000000000005,0.44999999999999996) -- (2.3500000000000005,-0.7) -- (osc1-ring);
+\draw[wire,->] (osc2-out) -- (1.800,0.450) -- (1.800,-0.700) -- (osc1-ring);
 \draw[wire,->] (osc1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (aenv-out) -- (6.750000000000001,-4.59) -- (6.750000000000001,-0.125) -- (amp-level);
-\draw[modwire,->] (key.east) -- (2.2400000000000007,-9.479999999999999) -- (2.2400000000000007,0.44999999999999996) -- (osc1-pitch);
-\draw[modwire,->] (key.east) -- (2.17,-9.479999999999999) -- (2.17,-8.31) -- (-2.27,-8.31) -- (-2.27,0.44999999999999996) -- (osc2-pitch);
-\draw[gatewire,->] (key.east) -- (2.28,-9.479999999999999) -- (2.28,-8.42) -- (2.0200000000000005,-8.42) -- (2.0200000000000005,-4.59) -- (aenv-gate);
+\draw[modwire,->] (aenv-out) -- (6.200,-4.590) -- (6.200,-0.125) -- (amp-level);
+\draw[modwire,->] (keyboard-pitch) -- (2.460,-9.630) -- (2.460,0.450) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (1.800,-9.630) -- (1.800,-8.090) -- (-1.830,-8.090) -- (-1.830,0.450) -- (osc2-pitch);
+\draw[gatewire,->] (keyboard-gate) -- (2.570,-10.130) -- (2.570,-4.590) -- (aenv-gate);
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{RING MODULATION} · tier 2 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (15.400000000000002,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}

@@ -24,7 +24,7 @@
   settings/.style={font=\scriptsize, text=ink, align=left, anchor=north west, inner sep=1pt, text width=2.9cm},
 }
 \begin{document}\begin{tikzpicture}
-\begin{scope}[on background layer]\fill[paper] (-2.5,-10.479999999999999) rectangle (20.0,2.15);\end{scope}
+\begin{scope}[on background layer]\fill[paper] (-2.5,-11.679999999999998) rectangle (20.0,2.15);\end{scope}
 \node[block, minimum height=1.9cm] (osc1) at (4.4,0.0) {};
 \node[title] at (osc1.north) {OSCILLATOR 1};
 \node[jack] (osc1-pitch) at (2.9000000000000004,0.44999999999999996) {};
@@ -93,16 +93,42 @@
 \draw[inkthree, line width=0.3pt, dotted] (9.810,-5.601) -- (9.810,-5.153);
 \node[font=\tiny, text=inktwo, anchor=north west, inner sep=0pt] at (8.850,-5.690) {sustaining};
 \end{scope}
-\node[perf] (key) at (0.0,-9.479999999999999) {KEYBOARD};
+\node[block, minimum height=1.9cm] (keyboard) at (0.0,-10.079999999999998) {};
+\node[title] at (keyboard.north) {KEYBOARD};
+\fill[paper] (-1.300,-10.580) rectangle (-0.040,-9.680);
+\draw[ink, line width=0.3pt] (-1.120,-10.580) -- (-1.120,-9.880);
+\draw[ink, line width=0.3pt] (-0.940,-10.580) -- (-0.940,-9.880);
+\draw[ink, line width=0.3pt] (-0.760,-10.580) -- (-0.760,-9.880);
+\draw[ink, line width=0.3pt] (-0.580,-10.580) -- (-0.580,-9.880);
+\draw[ink, line width=0.3pt] (-0.400,-10.580) -- (-0.400,-9.880);
+\draw[ink, line width=0.3pt] (-0.220,-10.580) -- (-0.220,-9.880);
+\fill[ink] (-1.170,-10.300) rectangle (-1.070,-9.880);
+\fill[ink] (-0.990,-10.300) rectangle (-0.890,-9.880);
+\fill[ink] (-0.630,-10.300) rectangle (-0.530,-9.880);
+\fill[ink] (-0.450,-10.300) rectangle (-0.350,-9.880);
+\fill[ink] (-0.270,-10.300) rectangle (-0.170,-9.880);
+\draw[ink, line width=0.4pt] (-1.300,-9.880) -- (-0.040,-9.880);
+\draw[ink, line width=0.4pt] (-1.210,-9.835) rectangle (-1.160,-9.725);
+\draw[ink, line width=0.4pt] (-1.110,-9.835) rectangle (-1.060,-9.725);
+\draw[ink, line width=0.4pt] (-0.170,-9.780) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.340,-9.780) circle (0.045);
+\draw[ink, line width=0.4pt] (-0.510,-9.780) circle (0.045);
+\draw[ink, line width=0.7pt] (-1.300,-10.580) rectangle (-0.040,-9.680);
+\node[jack] (keyboard-pitch) at (1.5,-9.629999999999999) {};
+\node[olabel] at (1.42,-9.629999999999999) {pitch};
+\node[jack] (keyboard-gate) at (1.5,-10.129999999999999) {};
+\node[olabel] at (1.42,-10.129999999999999) {gate};
+\node[jack] (keyboard-velocity) at (1.5,-10.629999999999999) {};
+\node[olabel] at (1.42,-10.629999999999999) {velocity};
 \node[perf, fill=paper] (out) at (17.6,0.44999999999999996) {OUT}; \node[jack] (out-in) at (16.1,0.44999999999999996) {};
 \draw[wire,->] (osc1-out) -- (filter1-in);
 \draw[wire,->] (filter1-out) -- (amp-in);
 \draw[wire,->] (amp-out) -- (out-in);
-\draw[modwire,->] (key.east) -- (2.3500000000000005,-9.479999999999999) -- (2.3500000000000005,0.44999999999999996) -- (osc1-pitch);
-\draw[modwire,->] (key.east) -- (6.640000000000001,-9.479999999999999) -- (6.640000000000001,0.06666666666666665) -- (filter1-cutoff);
-\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.5200000000000005,-4.706666666666666) {full};
-\draw[modwire,->] (aenv-out) -- (10.93,-4.59) -- (10.93,-0.125) -- (amp-level);
-\draw[gatewire,->] (key.east) -- (6.420000000000001,-9.479999999999999) -- (6.420000000000001,-4.59) -- (aenv-gate);
+\draw[modwire,->] (keyboard-pitch) -- (2.570,-9.630) -- (2.570,0.450) -- (osc1-pitch);
+\draw[modwire,->] (keyboard-pitch) -- (6.860,-9.630) -- (6.860,0.067) -- (filter1-cutoff);
+\draw[modwire,->] (aenv-out) -- (10.600,-4.590) -- (10.600,-0.125) -- (amp-level);
+\draw[gatewire,->] (keyboard-gate) -- (6.970,-10.130) -- (6.970,-4.590) -- (aenv-gate);
+\node[font=\tiny, text=ink, anchor=south, inner sep=1pt, rotate=90] at (6.790,-4.782) {full};
 \node[anchor=north west, font=\scriptsize, text=inktwo] at (-2.3,1.95) {\textbf{KEYTRACKING} · tier 1 · mono · Technique Demonstrations};
 \node[anchor=north east, font=\tiny, text=inkthree] at (19.8,1.95) {inputs left, outputs right · audio solid · CV dashed · gate dotted · essentials in ink · taste in amber};
 \end{tikzpicture}\end{document}
