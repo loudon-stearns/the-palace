@@ -148,7 +148,7 @@ def block_sub(b):
     return " · ".join(parts)
 
 # ---- glyphs: what is essential about the module, drawn from card fields (schema 0.2) ----------------------
-TIME = {"instant": 0.02, "fast": 0.08, "short": 0.2, "medium": 0.4, "slow": 0.6, "long": 0.7, "very slow": 0.85, "very long": 0.9, "gated": 0.1}
+TIME = {"instant": 0.02, "fast": 0.08, "short": 0.2, "medium short": 0.3, "medium": 0.4, "slow": 0.6, "long": 0.7, "very slow": 0.85, "very long": 0.9, "gated": 0.1}
 LEVEL = {"zero": 0.0, "low": 0.3, "half": 0.5, "held": 0.72, "full": 1.0}
 
 LEVELS = {"off": 0.0, "quarter": 0.25, "little": 0.25, "half": 0.5, "equal to osc1": 1.0, "equal": 1.0, "full": 1.0, "unity": 1.0, "under unity": 0.8, "headroom": 0.8}

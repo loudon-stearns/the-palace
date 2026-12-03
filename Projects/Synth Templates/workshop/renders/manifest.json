@@ -5541,12 +5541,12 @@
    "schedule": {
     "t0": 0.05,
     "last_note_off_s": 2.0375,
-    "release_s": 0.0986,
+    "release_s": 0.2,
     "reverb_s": 0,
     "delay_tail_s": 0,
-    "rendered_s": 3.2347083333333333,
-    "written_s": 2.2365208333333335,
-    "raw_peak_dbfs": -6.4
+    "rendered_s": 3.4375,
+    "written_s": 2.4252083333333334,
+    "raw_peak_dbfs": -6.19
    },
    "normalised_db": 0,
    "warnings": []

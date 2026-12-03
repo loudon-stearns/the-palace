@@ -16,6 +16,15 @@ import json, pathlib, re, yaml
 HERE = pathlib.Path(__file__).parent
 catalog = json.load(open(HERE / "catalog.json"))
 vocab = yaml.safe_load(open(HERE / "vocabulary.yaml"))
+# A word whose own line in vocabulary.yaml carries a comment saying ASSUMED is not yet heard, even when its table is (2026-12-03: `medium short`
+# went into the heard time tables on "Add the word"). YAML drops comments, so the lines are read as text: {table: [word, ...]}.
+import re as _re
+vocab_assumed = {}; _table = None
+for _line in open(HERE / "vocabulary.yaml"):
+    _m = _re.match(r"^([A-Za-z_]\w*):", _line)
+    if _m: _table = _m.group(1); continue
+    _m = _re.match(r"^\s+(?:'([^']+)'|\"([^\"]+)\"|([^:#'\"]+?)):[^#]*#.*\bASSUMED\b", _line)
+    if _m and _table in vocab and (_m.group(1) or _m.group(2) or _m.group(3)) in vocab[_table]: vocab_assumed.setdefault(_table, []).append(_m.group(1) or _m.group(2) or _m.group(3))
 cards, svgs = {}, []
 sheets = HERE / "site" / "sheets"
 if sheets.is_dir() and not sheets.is_symlink():
@@ -720,13 +729,16 @@ const CATALOG = __CATALOG__;
 const CARDS = __CARDS__;
 const SVGS = __SVGS__;
 const VOCAB_FILE = __VOCAB__;
-const VKEY = 'synth-templates-vocab-v2'; let VOCAB = JSON.parse(JSON.stringify(VOCAB_FILE)); let HEARD = {};
+const VOCAB_ASSUMED = __VOCAB_ASSUMED__;   // words the file marks ASSUMED on their own line: not yet heard, even in a heard table
+const VKEY = 'synth-templates-vocab-v2'; let VOCAB = JSON.parse(JSON.stringify(VOCAB_FILE)); let HEARD = {}; let HEARDW = {};   // HEARDW: {table: {word: true}}, the assumed words ticked heard in this browser
 try {
   // v1 storage was sat when the voice's attack was linear: its time numbers move to time_linear, and the Moog time table starts from the file
   if (!localStorage.getItem(VKEY) && localStorage.getItem('synth-templates-vocab-v1')) { const o1 = JSON.parse(localStorage.getItem('synth-templates-vocab-v1')); const v = o1.values || {}; if (v.time) { v.time_linear = v.time; delete v.time; } const h = o1.heard || {}; if (h.time) { h.time_linear = h.time; delete h.time; } localStorage.setItem(VKEY, JSON.stringify({ values: v, heard: h })); }
-  const o = JSON.parse(localStorage.getItem(VKEY) || '{}'); for (const t in (o.values||{})) for (const w in o.values[t]) if (VOCAB[t] && w in VOCAB[t]) VOCAB[t][w] = o.values[t][w]; HEARD = o.heard || {};
+  const o = JSON.parse(localStorage.getItem(VKEY) || '{}'); for (const t in (o.values||{})) for (const w in o.values[t]) if (VOCAB[t] && w in VOCAB[t]) VOCAB[t][w] = o.values[t][w]; HEARD = o.heard || {}; HEARDW = o.heardWords || {};
 } catch(e){}
-function saveVocab(){ try { localStorage.setItem(VKEY, JSON.stringify({ values: VOCAB, heard: HEARD })); } catch(e){} }
+const wordAssumed = (t, w) => (VOCAB_ASSUMED[t] || []).includes(w) && !(HEARDW[t] && HEARDW[t][w]);
+const assumedLeft = t => (VOCAB_ASSUMED[t] || []).filter(w => wordAssumed(t, w)).length;
+function saveVocab(){ try { localStorage.setItem(VKEY, JSON.stringify({ values: VOCAB, heard: HEARD, heardWords: HEARDW })); } catch(e){} }
 const NCARDS = Object.keys(CARDS).length;
 
 // ---------- reviews: one document in this browser; what changed since the last send goes to the STIGMERGY board ----------
@@ -1247,10 +1259,11 @@ function toSlider(v, r){ const [a,b] = r.range; if (r.log) return (Math.log(Math
 function fromSlider(x, r){ const [a,b] = r.range; if (r.log) return Math.exp(Math.log(a) + x/1000 * (Math.log(b) - Math.log(a))); return a + x/1000 * (b - a); }
 function renderVocab(){
   stopAll();
-  const tabs = Object.keys(VTABLES).map(t => `<button class="btn ${t===vtab?'on':''} ${HEARD[t]?'':'assumedtab'}" data-vt="${t}">${t === 'time' ? 'time · moog' : t === 'time_linear' ? 'time · linear' : t.replace('_',' ')}${HEARD[t]?' ✓':''}</button>`).join('');
+  const tabs = Object.keys(VTABLES).map(t => `<button class="btn ${t===vtab?'on':''} ${HEARD[t]?'':'assumedtab'}" data-vt="${t}">${t === 'time' ? 'time · moog' : t === 'time_linear' ? 'time · linear' : t.replace('_',' ')}${HEARD[t]?' ✓':''}${HEARD[t] && assumedLeft(t) ? ` · ${assumedLeft(t)} assumed` : ''}</button>`).join('');
   const T = VTABLES[vtab]; const words = Object.keys(VOCAB[vtab]);
   const rows = words.map(w => { const v = VOCAB[vtab][w]; const fixed = v === null;
-    return `<tr class="vrow" data-w="${w}"><td class="vw">${esc(w)}</td>
+    const marked = (VOCAB_ASSUMED[vtab] || []).includes(w);   // the file says this word is not yet heard: it carries the mark until its own box is ticked
+    return `<tr class="vrow" data-w="${w}"><td class="vw">${esc(w)}${marked ? `<br><label class="hint" style="font-weight:400"><input type="checkbox" data-hw="${esc(w)}" ${wordAssumed(vtab, w) ? '' : 'checked'}> ${wordAssumed(vtab, w) ? '<span class="assumed">ASSUMED: not yet heard</span>' : 'heard'}</label>` : ''}</td>
       <td class="vs">${fixed ? '<span class="sub">resolved from decay</span>' : `<input type="range" min="0" max="1000" value="${toSlider(v, T).toFixed(0)}" data-w="${w}">`}</td>
       <td class="vv" id="vv-${w.replace(/\W/g,'_')}">${fmtNum(v, vtab)}${v !== null && VOCAB_FILE[vtab][w] !== v ? ' <span class="assumed">·</span>' : ''}</td>
       <td class="vp">${fixed ? '' : `<button class="btn" data-play="${w}">▶ hold to hear</button>`}</td></tr>`; }).join('');
@@ -1260,7 +1273,7 @@ function renderVocab(){
     <div class="toolbar">${tabs}</div>
     <div class="play"><h3 style="margin:0">${esc(T.title)}</h3><span class="hint">${esc(T.what)}</span></div>
     ${T.modes ? `<div class="play" style="background:none;padding-top:0"><span class="hint" style="margin-right:4px">hear each word</span>${Object.keys(T.modes).map(m => `<button class="btn ${vmode[vtab]===m?'on':''}" data-mode="${m}">as ${m}</button>`).join('')}<span class="hint" id="modewhat">${esc(T.modes[vmode[vtab]])}</span></div>` : ''}
-    <div class="play" style="background:none"><button class="btn primary" id="ladder">▶ Play the ladder</button><button class="btn" id="stop">Stop</button><label class="hint" style="margin-left:12px"><input type="checkbox" id="heard" ${HEARD[vtab]?'checked':''}> this table is heard: the words are true</label></div>
+    <div class="play" style="background:none"><button class="btn primary" id="ladder">▶ Play the ladder</button><button class="btn" id="stop">Stop</button><label class="hint" style="margin-left:12px"><input type="checkbox" id="heard" ${HEARD[vtab]?'checked':''}> this table is heard: the words are true</label>${assumedLeft(vtab) ? `<span class="hint assumed" style="margin-left:8px">${assumedLeft(vtab) === 1 ? 'One word was added since and is' : assumedLeft(vtab) + ' words were added since and are'} not yet heard. Tick its own box when it is true.</span>` : ''}</div>
     <table class="vtable">${rows}</table>
     <div class="export"><button class="btn primary" id="exportv">Export vocabulary.yaml</button><button class="btn" id="resetv">Reset this table to the file</button><span id="vmsg" style="font-size:12px;color:var(--ok);margin-left:8px"></span>
     <textarea id="vout" readonly style="margin-top:8px"></textarea></div>
@@ -1273,13 +1286,14 @@ function renderVocab(){
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { stopAll(); vmode[vtab] = b.dataset.mode; renderVocab(); }));
   document.getElementById('stop').addEventListener('click', stopAll);
   document.getElementById('heard').addEventListener('change', e => { HEARD[vtab] = e.target.checked; saveVocab(); renderVocab(); });
+  document.querySelectorAll('[data-hw]').forEach(b => b.addEventListener('change', e => { (HEARDW[vtab] = HEARDW[vtab] || {})[b.dataset.hw] = e.target.checked; saveVocab(); renderVocab(); }));
   document.getElementById('exportv').addEventListener('click', () => { const y = vocabYaml(); document.getElementById('vout').value = y; navigator.clipboard?.writeText(y).then(() => document.getElementById('vmsg').textContent = 'copied — paste to Claude, who writes vocabulary.yaml'); });
-  document.getElementById('resetv').addEventListener('click', () => { VOCAB[vtab] = JSON.parse(JSON.stringify(VOCAB_FILE[vtab])); HEARD[vtab] = false; saveVocab(); renderVocab(); });
+  document.getElementById('resetv').addEventListener('click', () => { VOCAB[vtab] = JSON.parse(JSON.stringify(VOCAB_FILE[vtab])); HEARD[vtab] = false; delete HEARDW[vtab]; saveVocab(); renderVocab(); });
 }
 function vocabYaml(){
   const today = new Date().toISOString().slice(0,10);
   let y = `# Synth Templates — range vocabulary, exported from the site ${today}\n# A table marked HEARD was sat by ear on the site's reference voice; a table marked ASSUMED still carries numbers set by reasoning.\n`;
-  for (const t of Object.keys(VOCAB)){ y += `${t}:   # ${HEARD[t] ? 'HEARD ' + today : 'ASSUMED'}\n`; for (const w of Object.keys(VOCAB[t])){ const v = VOCAB[t][w]; y += `  ${/[^a-z0-9 _-]/.test(w) || /^(on|off|yes|no)$/.test(w) ? JSON.stringify(w) : w}: ${v === null ? 'null' : v}\n`; } }
+  for (const t of Object.keys(VOCAB)){ y += `${t}:   # ${HEARD[t] ? 'HEARD ' + today : 'ASSUMED'}\n`; for (const w of Object.keys(VOCAB[t])){ const v = VOCAB[t][w]; y += `  ${/[^a-z0-9 _-]/.test(w) || /^(on|off|yes|no)$/.test(w) ? JSON.stringify(w) : w}: ${v === null ? 'null' : v}${(VOCAB_ASSUMED[t] || []).includes(w) ? (wordAssumed(t, w) ? '   # ASSUMED, not yet heard' : '   # heard ' + today + ' (was marked ASSUMED in the file)') : ''}\n`; } }
   return y;
 }
 // ---------- rung demos: a plain patch that exposes one word, played like a key ----------
@@ -1407,7 +1421,7 @@ route();
 </body></html>'''
 
 out = HERE / "site"; out.mkdir(exist_ok=True)
-html = (HTML.replace("__CATALOG__", json.dumps(catalog)).replace("__CARDS__", json.dumps(cards)).replace("__SVGS__", json.dumps(svgs)).replace("__VOCAB__", json.dumps(vocab)))
+html = (HTML.replace("__CATALOG__", json.dumps(catalog)).replace("__CARDS__", json.dumps(cards)).replace("__SVGS__", json.dumps(svgs)).replace("__VOCAB__", json.dumps(vocab)).replace("__VOCAB_ASSUMED__", json.dumps(vocab_assumed)))
 # carry the furniture across a rebuild: _ops/furniture-fanout/furnish.py inlined the design system's controls CSS after <title>
 # (2026-11-03); this build doesn't write it, so lift the block from the page it replaces and set it back in the same place
 prev = (out / "index.html").read_text() if (out / "index.html").exists() else ""

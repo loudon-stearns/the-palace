@@ -1,4 +1,4 @@
-# Synth Templates — range vocabulary, draft 0.6. A table marked HEARD was sat by Loudon by ear on the site's vocabulary page; the rest are ASSUMED (numbers set by reasoning). Move 1 of the plan earns them table by table.
+# Synth Templates — range vocabulary, draft 0.6. A table marked HEARD was sat by Loudon by ear on the site's vocabulary page; the rest are ASSUMED (numbers set by reasoning). A word whose own line says ASSUMED is not yet heard, even in a heard table: the Vocabulary page marks it, and the mark goes when the comment does. Move 1 of the plan earns them table by table.
 # The cards speak in these words. This file says what each word means to the reference voice. One word, one meaning, everywhere.
 # Sources for the word list: the archetype registry's perceptual regions (Generative Audio Devices) and Loudon's synthesis notes.
 #
@@ -14,6 +14,7 @@ time:            # envelope stages, seconds, on the MOOG curve (the standard) �
   instant: 0.00488
   fast: 0.0154
   short: 0.0986
+  medium short: 0.2     # ASSUMED 2026-12-03, not yet heard: added between short and medium for Pluck Bass (Loudon: "Add the word"); the number is set by reasoning
   medium: 0.575
   slow: 1.41
   long: 3.16
@@ -25,6 +26,7 @@ time_linear:     # the same words on a LINEAR curve, the second test — HEARD a
   instant: 0.00112
   fast: 0.01
   short: 0.0661
+  medium short: 0.13    # ASSUMED 2026-12-03, not yet heard: the linear twin of the Moog table's new word; the number is set by reasoning
   medium: 0.35
   slow: 0.9
   long: 1.6

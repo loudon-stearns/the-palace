@@ -2462,18 +2462,18 @@
    "normalised_db": 0
   },
   "pluck-bass": {
-   "peak_dbfs": -6.4,
-   "rms_dbfs": -27.27,
-   "crest_db": 20.87,
-   "centroid_hz": 145.4,
+   "peak_dbfs": -6.19,
+   "rms_dbfs": -25.22,
+   "crest_db": 19.03,
+   "centroid_hz": 177.5,
    "rise_s": 0.005,
-   "tail_s": 0.075,
+   "tail_s": 0.23,
    "width": 0.0,
    "lr_corr": 1.0,
-   "duration_s": 1.92,
+   "duration_s": 2.11,
    "onset_s": 0.05,
    "length_s_card": 2,
-   "raw_peak_dbfs": -6.4,
+   "raw_peak_dbfs": -6.19,
    "normalised_db": 0
   },
   "pluck-strike-release-decay": {
