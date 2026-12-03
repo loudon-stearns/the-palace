@@ -50,13 +50,13 @@ This is not a content format that happens to be thorough. It is **a learning met
 One video per manual section, numbered from the manual itself:
 
 ```
-LDN RTM · Live 12 · 28.14 Compressor
+LDN RTM · Live 12 · 29.9 Compressor
 LDN RTM · Serum 2 · 4.3 Warp Modes
 ```
 
 The address does five jobs at once and costs nothing. It is a public checklist — anyone can see how much is done. It is citable: a forum answer can say *see RTM Live 12 · 24.4* and it resolves. It sorts, so back-to-back viewing works without curation. It carries no promise, which keeps it inside the [[Loudon Live Design System]] nevers. And it makes the feat legible without Loudon ever mentioning it — the numbers do the bragging.
 
-The version token in the middle is load-bearing. An address only means something against a specific manual, so `Live 12` is a **finished, permanently-correct artifact** when Live 13 ships; the new version gets a short new series covering what changed, not a re-do of 250 videos. Same for Serum 2 → 3.
+The version token in the middle is load-bearing. Ableton can renumber within a version too, so each series page names the edition its numbers come from. An address only means something against a specific manual, so `Live 12` is a **finished, permanently-correct artifact** when Live 13 ships; the new version gets a short new series covering what changed, not a re-do of 250 videos. Same for Serum 2 → 3.
 
 ## Every knob, with an opinion on it
 

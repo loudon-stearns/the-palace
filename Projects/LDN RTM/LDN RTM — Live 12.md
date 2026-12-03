@@ -10,25 +10,25 @@ forward_vector: "I am series one, and my end state is every in-scope section of 
 
 # LDN RTM — Live 12
 
-Series one. Source: the Ableton Live 12 manual, 1009 pages, 42 chapters.
+Series one. Source: the Ableton Live 12 reference manual, **the edition dated 2026-10-01** — titled *Ableton Reference Manual Version 12*, 1039 pages, 43 chapters; Ableton names no point release in it, and the date is the one in Ableton's own address for the file: `https://cdn-resources.ableton.com/resources/pdfs/live-manual/12/2026-10-01/live12-manual-en.pdf`, SHA-256 `14adfbfed52dbd10a77f7f950b39ba6f51971a2452f1d995040bec22b5ff1fd0`. The copy on the recording Mac is `~/Downloads/Live 12 manual 2026-10-01/live12-manual-en.pdf`.
 
-**In scope:** chapters 2–30, 33, 36–41. **296 top-level sections**, 438 subsections beneath them. Batched to roughly **250 videos** — some sections merge (the nine User Library folder subsections are one video), some split (Wavetable wants five).
+**In scope:** chapters 2–31, 34, 37–42. **302 top-level sections**, 440 subsections beneath them. Batched to roughly **250 videos** — some sections merge (the nine User Library folder subsections are one video), some split (Wavetable wants five).
 
-**Out of scope:** ch. 31–32 Max for Live, ch. 34–35 Push 1 and 2, ch. 1 Welcome, ch. 42 Credits.
+**Out of scope:** ch. 32–33 Max for Live, ch. 35–36 Push 1 and 2, ch. 1 Welcome, ch. 43 Credits.
 
-The mass is in two chapters: **28 Audio Effects** (42 devices, 85 subsections) and **30 Instruments** (13 instruments, 93 subsections — Drift, Wavetable, Meld, Operator, and Sampler each sprawl).
+The mass is in two chapters: **29 Audio Effects** (42 devices, 85 subsections) and **31 Instruments** (13 instruments, 93 subsections — Drift, Wavetable, Meld, Operator, and Sampler each sprawl).
 
-Full section list with page spans: `LDN RTM — Live 12 checklist.tsv`.
+Full section list with page spans: `LDN RTM — Live 12 checklist.tsv`, cut from this edition's bookmarks. **Re-cut 2026-12-03 on Loudon's "Current manual"**, before any video was recorded: the first cut, of 2026-09-02, was against an earlier edition of 42 chapters and stays in git. This edition gives Using Plug-Ins a chapter of its own, 24, so every chapter from 24 on sits one higher than in that cut.
 
 ## Proposed order
 
 Not a schedule. Easiest units first, so the pipeline gets built on simple material and the hardest chapters arrive after the muscle exists.
 
-1. **ch. 29 MIDI Effects** — eight devices, all small, all self-contained. The pilot chunk.
-2. **ch. 28 Audio Effects** — the big one, ~70 videos. Classics first.
-3. **ch. 30 Instruments** — ~70 videos, and where deep synthesis knowledge is a genuine edge.
+1. **ch. 30 MIDI Effects** — eight devices, all small, all self-contained. The pilot chunk.
+2. **ch. 29 Audio Effects** — the big one, ~70 videos. Classics first.
+3. **ch. 31 Instruments** — ~70 videos, and where deep synthesis knowledge is a genuine edge.
 4. **The workflow chapters** — 3–11, conceptually sprawling and hardest to unitize.
-5. **The odds** — 12 MPE, 13 Audio→MIDI, 14 Grooves, 15 Tuning, 21 Comping, 22 Stem Separation, 27 Video, 33, 36–41.
+5. **The odds** — 12 MPE, 13 Audio→MIDI, 14 Grooves, 15 Tuning, 21 Comping, 22 Stem Separation, 28 Video, 34, 37–42.
 
 **Release order is recording order; the playlist and the numbering hold manual order.** That frees every recording day to take whatever is easiest, which is a real asset in month four.
 
