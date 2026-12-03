@@ -51,7 +51,10 @@ Every active project carries `[Entry]/[Entry] — scroll.md`. It is the one page
 get back *into* a project after time away or after a steward has moved it, and it always opens
 on the present. Four zones, delimited by HTML-comment markers so machinery can tell them apart:
 
-- **Now** — regenerated on every look, never hand-edited. Status, stage, the steward's cycle
+- **Now** — regenerated on every look, never hand-edited. When the page has a site, a
+  `workshop/site/index.html` in its folder, Now opens with a door: the site's address through the
+  answers server, and what to do when it does not load. STIGMERGY shows that same line above the
+  folded Now. Status, stage, the steward's cycle
   and last run, what is *waiting on you* (open asks), what is *ready to advance* (answers filed
   since the steward last ran, which no cycle has consumed yet), the last shipped thing and its
   age, a **stall** signal (two barren cycles in a row), and **drift** (cycles since the entry
