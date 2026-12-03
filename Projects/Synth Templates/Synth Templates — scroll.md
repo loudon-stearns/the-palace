@@ -15,14 +15,15 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-01T15:13:43.150Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T18:40:07.388Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 12 · last ran 2026-12-01 (today)
+- **The site opens here:** [http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html](http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html). If the address does not load, the answers server is not running: from the palace folder run `node _ops/loudon-eval/eval-server.mjs`, then open the address again.
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 12 · last ran 2026-12-01 (2 days ago)
 - **Plan:** agreed (no dated change on the trail yet) · **a proposed revision is waiting on you**
 - **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-01 (today) — I checked every card's written rhythm against what the site's voice plays. Two were wrong, both are fixed, and seven cards now play as written. (`synth-templates-steward-034`)
-- **Last commit touching this project:** 2026-12-01 `16810917` — steward(Synth Templates): cycle 11 — SPINNING UP. HOME: [Synth Templates](?deck=STATE&entry=Projects/Synth T…
+- **Last shipped:** 2026-12-01 (2 days ago) — I checked every card's written rhythm against what the site's voice plays. Two were wrong, both are fixed, and seven cards now play as written. (`synth-templates-steward-034`)
+- **Last commit touching this project:** 2026-12-03 `753e3ff8` — edit(Synth Templates): a door on the project page: the catalog's address near the top, and what to do when it does not load
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
 - **Runs:** 12 runs on 4 days, counted from the ledger's run lines
@@ -39,12 +40,14 @@ Synth Templates is a catalog of starter presets that teach synthesis. Each card 
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-11-01:** Filter keytracking is now on Vital and Wavetable but still left out on Serum 2. _(in 3 notes, the latest cycle 9)_
-- **rough since 2026-11-02:** Nobody has heard it. _(in 12 notes, the latest cycle 12)_
-- **rough since cycle 1:** Hoover Bass and Layered Sub + Tone are fixed on the site's voice only; _(in 4 notes, the latest cycle 12)_
-- **rough since cycle 1:** Wavetable's PRD circuit number and its Note routing are read, not seen. _(in 6 notes, the latest cycle 10)_
-- **rough since cycle 3:** I couldn't open the Set in Live myself, because Live stops on a question about recovering the Acid Bass Set, left by my last forced quit. _(in 5 notes, the latest cycle 11)_
-- **rough since cycle 9:** The card's 'quarter, quarter, eighth' plays as four eighths on the site's voice. _(in 2 notes, the latest cycle 10)_
+- **rough since 2026-11-02:** Nobody has heard the new card or the new word. _(in 16 notes, the latest 2026-12-03)_
+- **rough since 2026-11-02:** Whether the Keyboard should stand in its own left column is a question for Loudon, not yet asked of him here. _(in 2 notes, the latest 2026-12-03)_
+- **rough since 2026-11-02:** The Vocabulary page's Reset was not tested with the new mark. _(in 2 notes, the latest 2026-12-03)_
+- **rough since 2026-11-03:** The steward's scripts and the mapping rows were not touched. _(in 3 notes, the latest 2026-12-03)_
+- **rough since cycle 1:** He has not seen these sheets; _(in 7 notes, the latest 2026-12-03)_
+- **rough since cycle 1:** The pitch envelope only falls, so Hard Sync Sweep's rise is not played. _(in 2 notes, the latest 2026-12-03)_
+- **rough since cycle 3:** **This undoes a verdict:** Loudon passed Pluck Bass by ear on Vital, Serum 2 and Wavetable on 2026-11-30, against the old, shorter card. _(in 8 notes, the latest 2026-12-03)_
+- **rough since cycle 12:** **The fix moved the reference under two cards already matched on real synths.** Old voice against new: House Bass identical, Pluck Bass inaudibly different (−74.7 dBFS at most), Moog Bass −21.9 dBFS at note onsets, Acid… _(in 2 notes, the latest 2026-12-03)_
 
 ### Open asks
 
