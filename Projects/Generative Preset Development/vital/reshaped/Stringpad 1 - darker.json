@@ -1,0 +1,15 @@
+{
+ "preset": "Stringpad 1 - darker",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.762,
+ "features": {
+  "level_db": -18.0,
+  "centroid_hz": 567.0,
+  "motion": 0.169,
+  "rise_s": 3.214,
+  "width": 0.619,
+  "tail_s": 3.0
+ }
+}

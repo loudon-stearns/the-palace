@@ -1,0 +1,15 @@
+{
+ "preset": "Pressure - breathe",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.366,
+ "features": {
+  "level_db": -23.4,
+  "centroid_hz": 252.0,
+  "motion": 0.266,
+  "rise_s": 1.648,
+  "width": 0.489,
+  "tail_s": 3.0
+ }
+}

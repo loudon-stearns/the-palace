@@ -1,0 +1,15 @@
+{
+ "preset": "Stringpad 1 - strip",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.809,
+ "features": {
+  "level_db": -18.1,
+  "centroid_hz": 3078.0,
+  "motion": 0.121,
+  "rise_s": 3.359,
+  "width": 0.225,
+  "tail_s": 3.0
+ }
+}

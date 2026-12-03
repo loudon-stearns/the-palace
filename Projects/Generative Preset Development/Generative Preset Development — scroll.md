@@ -15,35 +15,35 @@ forward_vector: "I am Generative Preset Development's scroll — the one page th
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-14T01:22:43.737Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T14:38:19.701Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-14 (today)
-- **Plan:** agreed 2026-09-25 (49 days ago) · 6 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-12-03 (today)
+- **Plan:** agreed 2026-09-25 (69 days ago) · 7 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-14 (today) — Vital presets can now be reshaped by a word like 'darker' or 'breathe', and every change is rendered to check that it really happened. (`preset-steward-021`)
-- **Last commit touching this project:** 2026-11-13 `615fb09f` — steward(Generative Preset Development): cycle 11 — SPINNING UP. HOME: [Generative Preset Development](obsidian://open?vaul…
+- **Last shipped:** 2026-12-03 (today) — Before your ear sitting, I fixed the Wavetable kit: its LFO ladders were half driven by an envelope, because every script here had the hidden modulation slots one off. (`preset-steward-023`)
+- **Last commit touching this project:** 2026-11-13 `37ec7920` — steward(Generative Preset Development): cycle 12 — Vital presets can now be reshaped by a word like 'darker' or 'breathe',…
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 31 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Generative Preset Development/vital/reshaped/Caustics - before.json`, `Projects/Generative Preset Development/vital/reshaped/Caustics - brighter.json`, `Projects/Generative Preset Development/vital/reshaped/Caustics - brighter.reshape.json`, `Projects/Generative Preset Development/vital/reshaped/Caustics - brighter.vital`, `Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - before.json`, and 26 more. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 2 runs on 1 day, counted from the ledger's run lines
-- **Last run:** 2026-11-13 — cycle 12 · taught item 2
+- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
+- **Last run:** 2026-12-03 — cycle 13 · taught item 3
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 2, from cycle 12 — 2026-11-13 — [[Generative Preset Development — tuning]]
+- **Latest lesson:** item 3, from cycle 13 — 2026-12-03 — [[Generative Preset Development — tuning]]
 
 ### Where this stands
 
-This project teaches an AI to make presets for synths with a fixed layout, to describe them the way a synthesist would, and to reshape them on request. Ableton Wavetable came first. Its format is cracked, and the step still waiting there is one sitting in Live where your ears name the regions of each knob. Vital is the next synth on the plan. Its edge is that I can render a Vital preset myself without opening the synth, so I can measure a preset before you hear it. Last cycle, one prompt ('a pad that sounds like light through deep water') became three Vital presets that measure as unlike each other. This cycle built the reshaping half: take any Vital preset and a direction like 'darker and…
+This project teaches an AI to make presets for synths with a fixed layout, describe them the way a synthesist would, and reshape them on request. Ableton Wavetable came first. Its format is cracked, and the step still open there is one sitting in Live where your ears say where each knob changes character. For that I built an ear kit: folders of presets that change one setting at a time, plus a one-page sheet for your answers. On 30 November you chose to sit with it on your own and drop the answers file for me. Vital is the next synth, and last cycle it learned to reshape presets. Before your sitting, I checked a correction from the Synth Templates steward. It was right. Wavetable doesn't na…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 6:** 'Distinct' is only a measurement on paper: nobody has listened to any of the reshaped presets either, and menacing on a full pad and breathe from a fast attack still break their promises. _(in 4 notes, the latest cycle 12)_
+- **rough since cycle 6:** Nobody has listened to any of the reshaped or generated presets, Wavetable or Vital, and only you can do that. _(in 5 notes, the latest cycle 13)_
+- **rough since cycle 11:** The filter type, circuit and slope names follow Wavetable's menus and haven't been checked in Live. _(in 2 notes, the latest cycle 13)_
 
 ### Open asks
 
-- `preset-steward-014` — directional_decision · posted 2026-10-14 · options: SOLO · TOGETHER · NOT-YET
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -51,10 +51,11 @@ _None._
 
 ### Decided
 
-_Nothing decided on the board yet._
+- `preset-steward-014` — directional_decision → GRANTED — option_id=SOLO (2026-11-30)
 
 ### Runs
 
+- 2026-12-03 — cycle 13 · taught item 3
 - 2026-11-13 — cycle 12 · taught item 2
 - 2026-11-13 — cycle 11 · taught item 1
 
@@ -89,6 +90,105 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="preset-steward-023" -->
+### 2026-12-03 — cycle 13 — Before your ear sitting, I fixed the Wavetable kit: its LFO ladders were half driven by an envelope, because every script here had the hidden modulation slots one off.
+> shipped · kit rebuilt, pads regenerated, describer corrected · steward leans the kit is ready for your sitting
+
+**The check.** Synth Templates said the amp envelope sits in slot 0, which moves Env 2, Env 3, LFO 1 and LFO 2 to slots 1 to 4. I tested both orders on Live 12's 270 factory Wavetable presets. When a designer routes a source, they have nearly always set that source up. Under my old guess, Env 3's slot was routed while Env 3 sat untouched in 18% of those presets, no better than chance. Under the corrected order it was 5%, and LFO 1's slot is set up 99% of the time (table). Three other signs agree. Slot 9 drives an LFO's depth in 139 presets, which is the mod wheel fading vibrato in; my describer had called it 'an unnamed controller'. Slot 7 only ever lands on pitch, which is pitch bend. And the blank Wavetable's own routings read sensibly: velocity to volume, slide to wave position.
+
+**What the old guess broke.** The kit's three LFO ladders (free rate, synced rate, fade-in) sent their wobble through Env 3 and LFO 1. Half of each one was a single envelope swell, so you'd have been judging a muddier wobble than the label said. They now run on LFO 1 and LFO 2. The three 'light through deep water' pads were wrong the same way. Read with the true map, Caustics' life was one 3.8-second sweep per note rather than a slow drift. Now it drifts: LFO 1 at 0.37 Hz moves the wave, and LFO 2 opens the filter. The reshaper's 'breathe' has been redone too.
+
+**Two filter mistakes, fixed with it.** The describer called every high-pass a band-pass. Filter type 1 is high-pass. Each one in the samples is a second filter at 60–280 Hz cleaning the low end. It also read the 12/24 dB slope out of the circuit number, when slope is its own switch.
+
+Every script now reads one shared map, `wavetable_ids.py`. [The proof and the before-and-after](?deck=STATE&entry=Projects/Generative Preset Development/ableton-wavetable/slot-proof/README.md) holds the full account. Your kit is the same one-click thing as before: [the zip](open:Projects/Generative Preset Development/ableton-wavetable/wavetable-audition-kit.zip?reveal). Its decoder preset (Z00) will confirm the slot order when you open its Matrix tab, and the ear sheet now has a box for the amp envelope.
+
+This cycle's commit also carries the 31 Vital reshape files that last cycle made but never listed.
+
+**Artifacts:**
+- [start here: the test, what the old map broke, and what's still unconfirmed](Projects/Generative Preset Development/ableton-wavetable/slot-proof/README.md)
+- [the ear kit, rebuilt: LFO ladders on LFO 1 and 2, decoder expectations corrected](Projects/Generative Preset Development/ableton-wavetable/wavetable-audition-kit.zip)
+- [the answer sheet, now with the amp envelope among the decoder's sources](Projects/Generative Preset Development/ableton-wavetable/audition-kit/ear-sheet.html)
+- [the kit's rung-to-value map, now naming slots 3 and 4 as the LFOs](Projects/Generative Preset Development/ableton-wavetable/audition-kit/kit_manifest.json)
+- [the one shared map: source slots, filter type, circuit and slope](Projects/Generative Preset Development/ableton-wavetable/wavetable_ids.py)
+- [the test over 270 factory presets](Projects/Generative Preset Development/ableton-wavetable/slot-proof/touched_test.py)
+- [its numbers](Projects/Generative Preset Development/ableton-wavetable/slot-proof/touched_test.json)
+- [usage counts, and a self-modulation test that turned out void](Projects/Generative Preset Development/ableton-wavetable/slot-proof/census_270.py)
+- [its numbers](Projects/Generative Preset Development/ableton-wavetable/slot-proof/census_270.json)
+- [the 14 sample presets described before and after the fix](Projects/Generative Preset Development/ableton-wavetable/slot-proof/describe-before-after.txt)
+- [kit builder: LFO slots 3,4 by default; Basic Shapes' last frame named a square](Projects/Generative Preset Development/ableton-wavetable/build_audition_kit.py)
+- [sheet template with the Amp source](Projects/Generative Preset Development/ableton-wavetable/ear_sheet_template.html)
+- [describer on the shared map; high-pass, circuit and slope read separately](Projects/Generative Preset Development/ableton-wavetable/describe_preset.py)
+- [the structural analyzer reads the shared map too](Projects/Generative Preset Development/ableton-wavetable/analyze_preset.py)
+- [generator on the shared map](Projects/Generative Preset Development/ableton-wavetable/generate_preset.py)
+- [profile notes the corrected slot order](Projects/Generative Preset Development/ableton-wavetable/profile-draft/wavetable_profile_v0.1.json)
+- [the description cards, regenerated](Projects/Generative Preset Development/ableton-wavetable/descriptions/preset-descriptions.html)
+- [the descriptions as text, regenerated](Projects/Generative Preset Development/ableton-wavetable/descriptions/all-descriptions.txt)
+- [light through deep water 1, now drifting on its LFOs](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/LTDW 1 Caustics.adv)
+- [what it chose](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/LTDW 1 Caustics.json)
+- [light through deep water 2](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/LTDW 2 Shaft.adv)
+- [what it chose](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/LTDW 2 Shaft.json)
+- [light through deep water 3](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/LTDW 3 Refraction.adv)
+- [what it chose](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/LTDW 3 Refraction.json)
+- [the analyzer reading the three back](Projects/Generative Preset Development/ableton-wavetable/generated/light-through-deep-water/analyzer-readback.txt)
+- [Aqueous Pad made to breathe, on the real LFO 1](Projects/Generative Preset Development/ableton-wavetable/reshaped/Aqueous Pad - breathe.adv)
+- [its change log](Projects/Generative Preset Development/ableton-wavetable/reshaped/Aqueous Pad - breathe.json)
+- [its change log, rerun](Projects/Generative Preset Development/ableton-wavetable/reshaped/Aqueous Pad - darker + menacing.json)
+- [Refraction stripped and darkened, from the regenerated pad](Projects/Generative Preset Development/ableton-wavetable/reshaped/LTDW 3 Refraction - strip + darker.adv)
+- [its change log](Projects/Generative Preset Development/ableton-wavetable/reshaped/LTDW 3 Refraction - strip + darker.json)
+- [Vital reshape test (cycle 12, uncommitted until now)](Projects/Generative Preset Development/vital/reshaped/Caustics - before.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Caustics - brighter.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Caustics - brighter.reshape.json)
+- [Vital reshape: Caustics, brighter](Projects/Generative Preset Development/vital/reshaped/Caustics - brighter.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - before.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - darker + menacing.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - darker + menacing.reshape.json)
+- [Vital reshape: Pad Of Exile, darker and menacing](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - darker + menacing.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - darker.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - darker.reshape.json)
+- [Vital reshape: Pad Of Exile, darker](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - darker.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - menacing.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - menacing.reshape.json)
+- [Vital reshape: Pad Of Exile, menacing](Projects/Generative Preset Development/vital/reshaped/Pad Of Exile - menacing.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pressure - before.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pressure - breathe.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Pressure - breathe.reshape.json)
+- [Vital reshape: Pressure, breathe](Projects/Generative Preset Development/vital/reshaped/Pressure - breathe.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - before.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - breathe.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - breathe.reshape.json)
+- [Vital reshape: Sparkly pad, breathe](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - breathe.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - darker.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - darker.reshape.json)
+- [Vital reshape: Sparkly pad, darker](Projects/Generative Preset Development/vital/reshaped/Sparkly pad - darker.vital)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Stringpad 1 - before.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Stringpad 1 - darker.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Stringpad 1 - darker.reshape.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Stringpad 1 - strip.json)
+- [Vital reshape test](Projects/Generative Preset Development/vital/reshaped/Stringpad 1 - strip.reshape.json)
+- [Vital reshape: Stringpad 1, stripped (8 MB)](Projects/Generative Preset Development/vital/reshaped/Stringpad 1 - strip.vital)
+
+_270 factory Wavetable presets: when a slot is routed, how often is the source said to live there left untouched?_
+| source | old guess: slot | untouched | corrected: slot | untouched | all presets |
+| --- | --- | --- | --- | --- | --- |
+| Env 3 | 1 | 44 of 244 (18%) | 2 | 11 of 225 (5%) | 20% |
+| LFO 1 | 2 | 9 of 225 (4%) | 3 | 2 of 238 (1%) | 6% |
+| LFO 2 | 3 | 21 of 238 (9%) | 4 | 9 of 227 (4%) | 14% |
+
+_Changed in the workshop:_ README — new: the evidence for the corrected slot order, and everything the old order broke
+
+_Left rough:_ Nobody has listened to any of the reshaped or generated presets, Wavetable or Vital, and only you can do that. The slot order is backed by factory evidence but hasn't been read off the Matrix; the Z00 decoder in the kit settles it in one look. The filter type, circuit and slope names follow Wavetable's menus and haven't been checked in Live.
+
+_Next moves named:_ When your answers file lands, apply it: the feel-word daggers clear and the decoder reading either confirms wavetable_ids.py or corrects it in one place · Meanwhile, on Vital, where I can render without you: make the reshape directions that still break their promise ('menacing' on a full pad, 'breathe' from a fast attack) keep it, measured by render · Tell Synth Templates its order held on 270 presets, so its Wavetable builder and mine agree
+<sub>`preset-steward-023` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-3513caa8f2" -->
+### 2026-12-03 — cycle 13
+
+taught item 3
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="preset-steward-021" -->
 ### 2026-11-14 — cycle 12 — Vital presets can now be reshaped by a word like 'darker' or 'breathe', and every change is rendered to check that it really happened.
 > shipped · reshape test 7 of 10 kept · steward leans fix menace next, then the Vital describer

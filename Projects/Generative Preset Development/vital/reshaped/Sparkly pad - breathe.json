@@ -1,0 +1,15 @@
+{
+ "preset": "Sparkly pad - breathe",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.279,
+ "features": {
+  "level_db": -31.4,
+  "centroid_hz": 563.0,
+  "motion": 0.403,
+  "rise_s": 2.342,
+  "width": 1.063,
+  "tail_s": 2.01
+ }
+}

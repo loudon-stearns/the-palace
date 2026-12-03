@@ -25,9 +25,9 @@ What the script does with a recipe:
      and the preset name, and emits the .adv plus a sidecar .json saying exactly
      what it chose and why.
 
-Modulation slots: Wavetable stores 13 source slots per target. Their identities
-are a census guess until the Z00 decoder preset is read in Live (slot 1 = the
-busy envelope, slots 2/3 = LFO 1/2). SLOT below is the one place to fix them.
+Modulation slots: Wavetable stores 13 source slots per target, in the Matrix's
+column order. wavetable_ids.py names them (slot 0 Amp Env, 1 Env 2, 2 Env 3,
+3 LFO 1, 4 LFO 2); it is the one place to fix them.
 
 Run from ableton-wavetable/ :
     python3 generate_preset.py recipes/light-through-deep-water.json
@@ -47,13 +47,10 @@ INIT = os.path.join(HERE, "decompressed-samples", "Instruments__Wavetable.xml")
 ARCH = os.path.join(HERE, "profile-draft", "wavetable_archetypes_v0.1.json")
 PROFILE = os.path.join(HERE, "profile-draft", "wavetable_profile_v0.1.json")
 
-# Census guess — confirm with the Z00 decoder reading, then fix here only.
-# The two existing artifacts disagree on slots 0/1: the profile's corpus revision
-# calls slot 1 Envelope 2, the census file (which the analyzer reads) calls it
-# Envelope 3. Both agree slot 1 is the busy envelope and slots 2/3 are the LFOs.
-# So "env" means slot 1, and a recipe that routes it sets Env 2 AND Env 3 to the
-# same shape — the sound holds whichever one the decoder says it is.
-SLOT = {"env": 1, "env_other": 0, "lfo1": 2, "lfo2": 3}
+# Which source slot is which lives in wavetable_ids.py (corrected 2026-12-03:
+# slot 0 is the amp envelope, so Env 2/Env 3/LFO 1/LFO 2 are slots 1/2/3/4).
+# "env" is Env 2; a recipe that routes it also sets Env 3 to the same shape.
+from wavetable_ids import SLOT
 
 # which parameters each band family writes, and whether it lives on a log scale
 FAMILY_PARAMS = {

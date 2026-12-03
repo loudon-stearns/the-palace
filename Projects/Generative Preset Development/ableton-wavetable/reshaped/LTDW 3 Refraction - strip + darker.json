@@ -1,6 +1,6 @@
 {
  "source": "generated/light-through-deep-water/LTDW 3 Refraction.adv",
- "direction": "strip it to the core, then darker",
+ "direction": "strip + darker",
  "moves": [
   "strip",
   "darker"
@@ -33,10 +33,10 @@
  ],
  "mods_after": {
   "Voice_Oscillator2_Wavetables_WavePosition": {
-   "2": 0.25
+   "3": 0.25
   },
   "Voice_Oscillator2_Pan": {
-   "3": 0.3
+   "4": 0.3
   },
   "Voice_Global_AmpModulation": {
    "5": 0.5
@@ -47,9 +47,15 @@
   }
  },
  "slot_map_assumed": {
+  "amp_env": 0,
   "env": 1,
-  "env_other": 0,
-  "lfo1": 2,
-  "lfo2": 3
+  "env2": 1,
+  "env3": 2,
+  "env_other": 2,
+  "lfo1": 3,
+  "lfo2": 4,
+  "velocity": 5,
+  "note": 6,
+  "mod_wheel": 9
  }
 }

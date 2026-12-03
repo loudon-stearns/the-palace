@@ -1,6 +1,6 @@
 {
  "source": "decompressed-samples/Synth Pad__Aqueous Pad.xml",
- "direction": "push this toward something that breathes",
+ "direction": "breathe",
  "moves": [
   "breathe"
  ],
@@ -91,7 +91,7 @@
   },
   "Voice_Filter1_Frequency": {
    "1": 0.09375,
-   "2": 0.15,
+   "3": 0.15,
    "4": -0.125,
    "5": 0.0625,
    "8": 0.09375
@@ -114,7 +114,7 @@
    "9": 1.0
   },
   "Voice_Global_AmpModulation": {
-   "2": 0.25,
+   "3": 0.25,
    "5": 0.5
   },
   "Voice_Global_PitchModulation": {
@@ -123,9 +123,15 @@
   }
  },
  "slot_map_assumed": {
+  "amp_env": 0,
   "env": 1,
-  "env_other": 0,
-  "lfo1": 2,
-  "lfo2": 3
+  "env2": 1,
+  "env3": 2,
+  "env_other": 2,
+  "lfo1": 3,
+  "lfo2": 4,
+  "velocity": 5,
+  "note": 6,
+  "mod_wheel": 9
  }
 }

@@ -1,0 +1,15 @@
+{
+ "preset": "Pressure",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.551,
+ "features": {
+  "level_db": -18.8,
+  "centroid_hz": 239.0,
+  "motion": 0.123,
+  "rise_s": 2.017,
+  "width": 0.53,
+  "tail_s": 3.0
+ }
+}

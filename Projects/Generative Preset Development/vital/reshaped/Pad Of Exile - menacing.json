@@ -1,0 +1,15 @@
+{
+ "preset": "Pad Of Exile - menacing",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.825,
+ "features": {
+  "level_db": -20.5,
+  "centroid_hz": 3035.0,
+  "motion": 0.184,
+  "rise_s": 0.478,
+  "width": 0.992,
+  "tail_s": 3.0
+ }
+}

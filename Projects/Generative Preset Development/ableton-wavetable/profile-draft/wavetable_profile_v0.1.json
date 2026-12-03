@@ -1143,6 +1143,7 @@
     "target_rows": 52,
     "source_slots": 13,
     "source_slot_meaning": {
+      "current_2026_12_03": "slot 0 Amp Env, 1 Env 2, 2 Env 3, 3 LFO 1, 4 LFO 2, 5 Velocity, 6 Note, 7 Pitch Bend, 8 Aftertouch, 9 Mod Wheel, 10 Random (guess), 11 MPE Note PB, 12 MPE Slide. From wavetable_ids.py; evidence in slot-proof/README.md. Supersedes every candidate below, which were one slot off because slot 0 is the amp envelope. Not yet read off the Matrix (the Z00 decoder settles it).",
       "_note": "Source slot identity is inferred from usage patterns and Ableton's documented Wavetable mod-source list \u2014 needs ear-confirmation. Wavetable's mod sources per Ableton manual are: Env2, Env3, LFO1, LFO2, MIDI Note, Velocity, Aftertouch, Pitch Bend, ModWheel, Random, Note-On Random, plus internal flag sources.",
       "0_candidate": "Envelope 2",
       "1_candidate": "Envelope 3",

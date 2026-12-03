@@ -1,0 +1,15 @@
+{
+ "preset": "Pad Of Exile - darker + menacing",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.66,
+ "features": {
+  "level_db": -23.6,
+  "centroid_hz": 1613.0,
+  "motion": 0.241,
+  "rise_s": 0.482,
+  "width": 0.973,
+  "tail_s": 3.0
+ }
+}

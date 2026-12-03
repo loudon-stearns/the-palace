@@ -1,0 +1,71 @@
+{
+ "source": "/Users/loudonstearns/Music/Vital/inktome/Presets/Sparkly pad.vital",
+ "direction": "breathe",
+ "moves": [
+  "breathe"
+ ],
+ "changes": [
+  {
+   "param": "env_1_attack",
+   "move": "attack +1 band",
+   "before": "punchy (0.0005 s)",
+   "after": "soft (0.0715 s)"
+  },
+  {
+   "param": "lfo_4_sync",
+   "move": "LFO 4 free-running (seconds, not tempo)",
+   "before": "1",
+   "after": "0"
+  },
+  {
+   "param": "lfo_4_frequency",
+   "move": "LFO 4 to 'drifting', 0.12 Hz",
+   "before": "1",
+   "after": "-3.059"
+  },
+  {
+   "param": "modulation 2",
+   "move": "route",
+   "before": "empty",
+   "after": "lfo_4 -> osc_1_level at -0.25"
+  },
+  {
+   "param": "modulation 13",
+   "move": "route",
+   "before": "empty",
+   "after": "lfo_4 -> filter_2_cutoff at +0.12"
+  }
+ ],
+ "before": {
+  "level_db": -26.6,
+  "centroid_hz": 479.0,
+  "motion": 0.304,
+  "rise_s": 0.988,
+  "width": 0.987,
+  "tail_s": 1.77,
+  "low_share": 0.254,
+  "flatness": 0.0,
+  "crest_db": 14.09,
+  "level_swing_db": 6.25,
+  "onset_db": -2.26
+ },
+ "after": {
+  "level_db": -31.4,
+  "centroid_hz": 563.0,
+  "motion": 0.403,
+  "rise_s": 2.342,
+  "width": 1.063,
+  "tail_s": 2.01,
+  "low_share": 0.24,
+  "flatness": 0.0,
+  "crest_db": 16.95,
+  "level_swing_db": 9.33,
+  "onset_db": 1.73
+ },
+ "promises": {
+  "breathe": {
+   "promise": "moves more while held, and enters softer (first 150 ms down 3 dB)",
+   "kept": false
+  }
+ }
+}

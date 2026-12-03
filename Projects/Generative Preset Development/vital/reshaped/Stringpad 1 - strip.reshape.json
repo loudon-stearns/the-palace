@@ -1,0 +1,59 @@
+{
+ "source": "/Users/loudonstearns/Music/Vital/Billain/Presets/Pack 1/Stringpad 1.vital",
+ "direction": "strip",
+ "moves": [
+  "strip"
+ ],
+ "changes": [
+  {
+   "param": "osc_2_on",
+   "move": "strip",
+   "before": "1",
+   "after": "0"
+  },
+  {
+   "param": "osc_1_unison_voices",
+   "move": "strip to one voice",
+   "before": "4",
+   "after": "1"
+  },
+  {
+   "param": "chorus_on",
+   "move": "strip",
+   "before": "1",
+   "after": "0"
+  }
+ ],
+ "before": {
+  "level_db": -14.7,
+  "centroid_hz": 2658.0,
+  "motion": 0.106,
+  "rise_s": 2.946,
+  "width": 0.631,
+  "tail_s": 3.0,
+  "low_share": 0.216,
+  "flatness": 0.0163,
+  "crest_db": 14.34,
+  "level_swing_db": 8.51,
+  "onset_db": -52.34
+ },
+ "after": {
+  "level_db": -18.1,
+  "centroid_hz": 3078.0,
+  "motion": 0.121,
+  "rise_s": 3.359,
+  "width": 0.225,
+  "tail_s": 3.0,
+  "low_share": 0.0,
+  "flatness": 0.0075,
+  "crest_db": 13.88,
+  "level_swing_db": 12.03,
+  "onset_db": -49.76
+ },
+ "promises": {
+  "strip": {
+   "promise": "width falls by at least a third",
+   "kept": true
+  }
+ }
+}

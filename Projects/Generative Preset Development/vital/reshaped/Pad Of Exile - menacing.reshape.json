@@ -1,0 +1,77 @@
+{
+ "source": "/Users/loudonstearns/Music/Vital/Navi Retlav Studio/Presets/Pack 2/Pad Of Exile.vital",
+ "direction": "menacing",
+ "moves": [
+  "menacing"
+ ],
+ "changes": [
+  {
+   "param": "filter_1_resonance",
+   "move": "resonance +1 band",
+   "before": "flat (0.16)",
+   "after": "coloured (0.46)"
+  },
+  {
+   "param": "filter_1_drive",
+   "move": "filter drive +8 dB",
+   "before": "0.5",
+   "after": "8.5"
+  },
+  {
+   "param": "distortion_on",
+   "move": "distortion on",
+   "before": "1",
+   "after": "1"
+  },
+  {
+   "param": "distortion_drive",
+   "move": "distortion drive to 8 dB",
+   "before": "0",
+   "after": "8"
+  },
+  {
+   "param": "distortion_mix",
+   "move": "distortion mix up, it was dry",
+   "before": "0",
+   "after": "0.6"
+  },
+  {
+   "param": "osc",
+   "move": "sub",
+   "before": "all three oscillators in use",
+   "after": "no sub added"
+  }
+ ],
+ "before": {
+  "level_db": -23.8,
+  "centroid_hz": 2722.0,
+  "motion": 0.162,
+  "rise_s": 0.494,
+  "width": 1.04,
+  "tail_s": 3.0,
+  "low_share": 0.012,
+  "flatness": 0.0237,
+  "crest_db": 15.26,
+  "level_swing_db": 3.22,
+  "onset_db": -24.04
+ },
+ "after": {
+  "level_db": -20.5,
+  "centroid_hz": 3035.0,
+  "motion": 0.184,
+  "rise_s": 0.478,
+  "width": 0.992,
+  "tail_s": 3.0,
+  "low_share": 0.001,
+  "flatness": 0.0402,
+  "crest_db": 14.28,
+  "level_swing_db": 2.62,
+  "onset_db": -23.38
+ },
+ "promises": {
+  "menacing": {
+   "promise": "more energy under 150 Hz, and driven (crest falls 1 dB)",
+   "kept": false
+  }
+ }
+}

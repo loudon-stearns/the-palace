@@ -150,11 +150,17 @@
    }
   ]
  },
- "bytes": 3536,
+ "bytes": 3538,
  "slot_map_assumed": {
+  "amp_env": 0,
   "env": 1,
-  "env_other": 0,
-  "lfo1": 2,
-  "lfo2": 3
+  "env2": 1,
+  "env3": 2,
+  "env_other": 2,
+  "lfo1": 3,
+  "lfo2": 4,
+  "velocity": 5,
+  "note": 6,
+  "mod_wheel": 9
  }
 }

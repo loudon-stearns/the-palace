@@ -34,14 +34,10 @@ CENSUS_PATH = os.path.join(HERE, "profile-draft", "mod_slot_census.json")
 # Source-slot KIND inferred from the corpus census, not ear-confirmed. Loaded
 # from the census file so the two artifacts can never drift.
 def load_slot_kinds():
-    try:
-        c = json.load(open(CENSUS_PATH))
-    except FileNotFoundError:
-        return {}
-    kinds = {}
-    for row in c["census"]:
-        kinds[row["slot"]] = (row["candidate_label"], row["inferred_kind"])
-    return kinds
+    """Slot -> (source name, how sure). From wavetable_ids.py, the shared map;
+    the census file's labels were one slot off (corrected 2026-12-03)."""
+    import wavetable_ids as wid
+    return {i: (n, wid.SURE[i]) for i, n in wid.SOURCES.items()}
 
 
 def manual(root, tag):
@@ -175,7 +171,7 @@ def describe(path, slot_kinds):
                 cand = slot_kinds.get(i, ("slot %d" % i, ""))[0]
                 routes.append("%s <- %s (depth %+.3f)" % (target, cand, v))
     if routes:
-        lines.append("  MODULATION (%d live routings; source = census KIND, not ear-confirmed):" % len(routes))
+        lines.append("  MODULATION (%d live routings; source from wavetable_ids.py, factory evidence, not yet read off the Matrix):" % len(routes))
         for rstr in routes[:14]:
             lines.append("      " + rstr)
         if len(routes) > 14:

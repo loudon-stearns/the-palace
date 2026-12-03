@@ -1,0 +1,59 @@
+{
+ "source": "/Users/loudonstearns/Music/Vital/Billain/Presets/Pack 1/Stringpad 1.vital",
+ "direction": "darker",
+ "moves": [
+  "darker"
+ ],
+ "changes": [
+  {
+   "param": "modulation_4_amount",
+   "move": "cutoff knob already dark; lfo_1's push on it cut to 40%",
+   "before": "0.4067",
+   "after": "0.1627"
+  },
+  {
+   "param": "modulation_5_amount",
+   "move": "cutoff knob already dark; macro_control_2's push on it cut to 40%",
+   "before": "1",
+   "after": "0.4"
+  },
+  {
+   "param": "filter_2_cutoff",
+   "move": "cutoff -1 band",
+   "before": "bright (21096 Hz)",
+   "after": "open (1991 Hz)"
+  }
+ ],
+ "before": {
+  "level_db": -15.7,
+  "centroid_hz": 2459.0,
+  "motion": 0.132,
+  "rise_s": 3.586,
+  "width": 0.665,
+  "tail_s": 3.0,
+  "low_share": 0.305,
+  "flatness": 0.012,
+  "crest_db": 14.06,
+  "level_swing_db": 7.06,
+  "onset_db": -52.08
+ },
+ "after": {
+  "level_db": -18.0,
+  "centroid_hz": 567.0,
+  "motion": 0.169,
+  "rise_s": 3.214,
+  "width": 0.619,
+  "tail_s": 3.0,
+  "low_share": 0.48,
+  "flatness": 0.0,
+  "crest_db": 13.72,
+  "level_swing_db": 8.05,
+  "onset_db": -52.16
+ },
+ "promises": {
+  "darker": {
+   "promise": "brightness falls at least 1/3 octave",
+   "kept": true
+  }
+ }
+}

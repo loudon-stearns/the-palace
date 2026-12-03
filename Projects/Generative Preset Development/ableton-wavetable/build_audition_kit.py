@@ -21,15 +21,17 @@ MIDI and MPE tabs and read which named source shows which percentage; that
 settles the slot identities the corpus census could only guess, by eye.
 
 Base patch: the factory init Wavetable (decompressed XML), Osc 1 alone on the
-last frame of Basic Shapes (a harmonically rich wave — a filter on a sine only
-changes its level), filter 1 low-pass wide open, amp envelope 1 ms / sustain
+last frame of Basic Shapes, which is a square (frames run sine, triangle,
+saw, square: Synth Templates measured the factory WAV). Its odd harmonics give a
+filter something to cut; on a sine a filter only changes the level, filter 1 low-pass wide open, amp envelope 1 ms / sustain
 full / 100 ms release. Each ladder then changes only what it is testing.
 
-Run from ableton-wavetable/ :  python3 build_audition_kit.py [--lfo-slots 2,3]
+Run from ableton-wavetable/ :  python3 build_audition_kit.py [--lfo-slots 3,4]
 Writes audition-kit/<ladder folder>/<code> <what> <value>.adv and
 audition-kit/kit_manifest.json (the code -> value map apply_bands.py reads).
 """
 import argparse
+from wavetable_ids import SOURCES
 import json
 import os
 import re
@@ -229,7 +231,7 @@ def build(lfo_slots):
     manifest = {
         "built_from": "decompressed-samples/Instruments__Wavetable.xml (factory init Wavetable)",
         "lfo_slots_used": lfo_slots,
-        "base_patch": "Osc1 alone at Basic Shapes last frame (pos 1.0); Filter1 LP wide open; amp env 1 ms / sustain 1 / 100 ms release",
+        "base_patch": "Osc1 alone at Basic Shapes last frame, a square (pos 1.0); Filter1 LP wide open; amp env 1 ms / sustain 1 / 100 ms release",
         "how_to_sit": "Load the first rung of a ladder onto a MIDI track, press hot-swap (the swap icon on the device title bar), hold or repeat a note, and arrow down through the folder. Write the rung code where the character changes.",
         "ladders": {},
     }
@@ -270,14 +272,8 @@ def build(lfo_slots):
     manifest["decoder"] = {
         "file": "Z decoder/Z00 slot decoder.adv",
         "how": "Load it, open the Matrix tab, then MIDI and MPE. On the Filter 1 Freq row, each source shows a percentage: slot index = percentage - 1. Write down which source shows 1% ... 13%.",
-        "my_prediction_untested": {
-            "0": "Env 2", "1": "Env 3", "2": "LFO 1", "3": "LFO 2",
-            "5": "Velocity (init routes slot 5 -> Amp at 50%, Wavetable's default velocity-to-volume)",
-            "7": "Pitch Bend (init routes slot 7 -> Pitch at 0.0417 = 2 of 48 semitones)",
-            "11": "MPE Note PB (init routes slot 11 -> Pitch at 100%)",
-            "9": "a resting controller such as Press or Aftertouch, NOT per-note Random as the census guessed: the init routes slot 9 -> Osc 1 Pos at 100%, and the default Wavetable plays a steady tone every note",
-            "12": "MPE Slide (init routes it -> Osc 1 Pos at 33%)",
-        },
+        "expected": {str(i): name for i, name in SOURCES.items()},
+        "expected_from": "wavetable_ids.py: factory-preset evidence (slot-proof/), not yet read off the Matrix. If the Matrix disagrees, fix wavetable_ids.py and rebuild with --lfo-slots",
     }
     json.dump(manifest, open(os.path.join(OUT, "kit_manifest.json"), "w"), indent=1)
 
@@ -293,7 +289,7 @@ def build(lfo_slots):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lfo-slots", default="2,3",
+    ap.add_argument("--lfo-slots", default="3,4",
                     help="modulation slot indices that are LFO 1 / LFO 2 (rebuild after the decoder reading)")
     a = ap.parse_args()
     m, n = build([int(s) for s in a.lfo_slots.split(",")])

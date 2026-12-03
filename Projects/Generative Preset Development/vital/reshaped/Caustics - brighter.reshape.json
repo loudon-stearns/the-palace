@@ -1,0 +1,47 @@
+{
+ "source": "/Users/loudonstearns/Documents/The Palace/Projects/Generative Preset Development/vital/generated/light-through-deep-water/Caustics.vital",
+ "direction": "brighter",
+ "moves": [
+  "brighter"
+ ],
+ "changes": [
+  {
+   "param": "filter_1_cutoff",
+   "move": "cutoff +1 band",
+   "before": "warm (433 Hz)",
+   "after": "open (1369 Hz)"
+  }
+ ],
+ "before": {
+  "level_db": -20.8,
+  "centroid_hz": 425.0,
+  "motion": 0.328,
+  "rise_s": 1.285,
+  "width": 0.701,
+  "tail_s": 2.21,
+  "low_share": 0.156,
+  "flatness": 0.0,
+  "crest_db": 12.69,
+  "level_swing_db": 7.06,
+  "onset_db": -52.47
+ },
+ "after": {
+  "level_db": -20.8,
+  "centroid_hz": 947.0,
+  "motion": 0.304,
+  "rise_s": 3.156,
+  "width": 0.67,
+  "tail_s": 1.97,
+  "low_share": 0.143,
+  "flatness": 0.0,
+  "crest_db": 13.42,
+  "level_swing_db": 5.57,
+  "onset_db": -51.34
+ },
+ "promises": {
+  "brighter": {
+   "promise": "brightness rises at least 1/3 octave",
+   "kept": true
+  }
+ }
+}

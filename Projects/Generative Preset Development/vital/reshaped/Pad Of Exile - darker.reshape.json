@@ -1,0 +1,47 @@
+{
+ "source": "/Users/loudonstearns/Music/Vital/Navi Retlav Studio/Presets/Pack 2/Pad Of Exile.vital",
+ "direction": "darker",
+ "moves": [
+  "darker"
+ ],
+ "changes": [
+  {
+   "param": "filter_1_cutoff",
+   "move": "cutoff -1 band",
+   "before": "warm (417 Hz)",
+   "after": "dark (132 Hz)"
+  }
+ ],
+ "before": {
+  "level_db": -23.5,
+  "centroid_hz": 2679.0,
+  "motion": 0.155,
+  "rise_s": 0.569,
+  "width": 0.978,
+  "tail_s": 3.0,
+  "low_share": 0.009,
+  "flatness": 0.0227,
+  "crest_db": 15.82,
+  "level_swing_db": 3.05,
+  "onset_db": -19.11
+ },
+ "after": {
+  "level_db": -26.7,
+  "centroid_hz": 1416.0,
+  "motion": 0.231,
+  "rise_s": 0.588,
+  "width": 0.889,
+  "tail_s": 3.0,
+  "low_share": 0.049,
+  "flatness": 0.001,
+  "crest_db": 16.01,
+  "level_swing_db": 5.41,
+  "onset_db": -17.54
+ },
+ "promises": {
+  "darker": {
+   "promise": "brightness falls at least 1/3 octave",
+   "kept": true
+  }
+ }
+}

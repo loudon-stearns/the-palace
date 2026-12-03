@@ -1,0 +1,77 @@
+{
+ "source": "/Users/loudonstearns/Documents/The Palace/Projects/Generative Preset Development/vital/generated/light-through-deep-water/Pressure.vital",
+ "direction": "breathe",
+ "moves": [
+  "breathe"
+ ],
+ "changes": [
+  {
+   "param": "env_1_attack",
+   "move": "attack +1 band",
+   "before": "soft (0.0734 s)",
+   "after": "swell (1.12 s)"
+  },
+  {
+   "param": "lfo_4_sync",
+   "move": "LFO 4 free-running (seconds, not tempo)",
+   "before": "1",
+   "after": "0"
+  },
+  {
+   "param": "lfo_4_frequency",
+   "move": "LFO 4 to 'drifting', 0.12 Hz",
+   "before": "1",
+   "after": "-3.059"
+  },
+  {
+   "param": "modulation 2",
+   "move": "route",
+   "before": "empty",
+   "after": "lfo_4 -> osc_1_level at -0.25"
+  },
+  {
+   "param": "modulation 3",
+   "move": "route",
+   "before": "empty",
+   "after": "lfo_4 -> osc_2_level at -0.25"
+  },
+  {
+   "param": "modulation 4",
+   "move": "route",
+   "before": "empty",
+   "after": "lfo_4 -> filter_1_cutoff at +0.12"
+  }
+ ],
+ "before": {
+  "level_db": -18.8,
+  "centroid_hz": 239.0,
+  "motion": 0.123,
+  "rise_s": 2.017,
+  "width": 0.53,
+  "tail_s": 3.0,
+  "low_share": 0.522,
+  "flatness": 0.0,
+  "crest_db": 11.16,
+  "level_swing_db": 4.6,
+  "onset_db": 1.44
+ },
+ "after": {
+  "level_db": -23.4,
+  "centroid_hz": 252.0,
+  "motion": 0.266,
+  "rise_s": 1.648,
+  "width": 0.489,
+  "tail_s": 3.0,
+  "low_share": 0.492,
+  "flatness": 0.0,
+  "crest_db": 11.26,
+  "level_swing_db": 5.13,
+  "onset_db": -37.71
+ },
+ "promises": {
+  "breathe": {
+   "promise": "moves more while held, and enters softer (first 150 ms down 3 dB)",
+   "kept": true
+  }
+ }
+}

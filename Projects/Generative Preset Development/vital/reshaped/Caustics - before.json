@@ -1,0 +1,15 @@
+{
+ "preset": "Caustics",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.577,
+ "features": {
+  "level_db": -20.8,
+  "centroid_hz": 425.0,
+  "motion": 0.328,
+  "rise_s": 1.285,
+  "width": 0.701,
+  "tail_s": 2.21
+ }
+}

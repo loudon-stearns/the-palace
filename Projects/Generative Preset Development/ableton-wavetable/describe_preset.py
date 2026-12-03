@@ -34,6 +34,7 @@ import xml.etree.ElementTree as ET
 
 import analyze_preset as v1
 import corpus_bands as cb
+import wavetable_ids as wid
 
 # Oscillator effect mode, resolved this cycle from the corpus itself: in every
 # one of the 14 decompressed factory presets, the live modulation targets on an
@@ -46,11 +47,6 @@ FX_MODE = {
     "2": ("Classic", "pulse width", "hard sync"),
     "3": ("Modern", "warp", "fold"),
 }
-FILTER_CIRCUIT = {  # documentary, from wavetable_enum_map_v0.1.json
-    "0": "clean 12 dB", "1": "clean 24 dB", "2": "OSR 12 dB",
-    "3": "OSR 24 dB", "4": "MS2 24 dB",
-}
-FILTER_TYPE = {"0": "low-pass", "1": "band-pass", "2": "morphing"}
 ROUTING = {"0": "in series", "1": "in parallel", "2": "split"}
 LFO_SHAPE = {"0": "sine", "1": "triangle", "2": "rising saw", "3": "falling saw",
              "4": "square", "5": "stepped random", "6": "smooth random"}
@@ -63,14 +59,14 @@ UNISON = {"1": "classic detune", "2": "shimmer", "3": "noise",
 INIT_PATH = os.path.join(v1.HERE, "decompressed-samples", "Instruments__Wavetable.xml")
 _init = None
 
-# Slot 9 is labelled "Random (per note)" by the corpus census, but the init
-# patch plays a steady tone with slot 9 on Osc 1 Pos at 100%, and 7 of 14
-# factory presets route slot 9 at exactly 100% onto an LFO's depth (the classic
-# "controller fades the vibrato in" move). That reads as a performance
-# controller, not randomness. Named honestly until the Z00 decoder is read.
-SLOT_RENAME = {9: "an unnamed controller (slot 9)"}
-PERFORMANCE = {"Velocity", "MIDI Note (key tracking)", "Aftertouch", "Pitch Bend",
-               "Mod Wheel", "an unnamed controller (slot 9)"}
+# Source slots and filter switches come from wavetable_ids.py, the one map every
+# script here shares. The prose below speaks of "Envelope 2", "MIDI Note (key
+# tracking)" and so on, so the shared names are translated once, here.
+_PROSE = {"Env 2": "Envelope 2", "Env 3": "Envelope 3", "Note": "MIDI Note (key tracking)",
+          "Random": "Random (per note)", "Amp Env": "the amp envelope",
+          "MPE Note PB": "per-note pitch bend (MPE)", "MPE Slide": "slide (MPE)"}
+SLOT_NAME = {i: _PROSE.get(n, n) for i, n in wid.SOURCES.items()}
+PERFORMANCE = {_PROSE.get(n, n) for n in wid.PERFORMANCE}
 
 # How much a destination says about the sound, for ranking the motion.
 def weight(target):
@@ -195,7 +191,6 @@ def pct(x):
 def facts(path):
     """Everything the prose needs, as plain data."""
     root = load_root(path)
-    slot_kinds = v1.load_slot_kinds()
     base = os.path.basename(path).rsplit(".", 1)[0].split("__")[-1]
     name = base if path.endswith(".adv") else (attr(root, "UserName") or base)
     d = {"name": name, "file": os.path.basename(path),
@@ -231,6 +226,8 @@ def facts(path):
         d["filters"].append({
             "n": n, "type": v1.manual(root, "Voice_Filter%d_Type" % n),
             "circuit": v1.manual(root, "Voice_Filter%d_CircuitLpHp" % n),
+            "circuit_bp": v1.manual(root, "Voice_Filter%d_CircuitBpNoMo" % n),
+            "slope": v1.manual(root, "Voice_Filter%d_Slope" % n),
             "freq": f(root, "Voice_Filter%d_Frequency" % n),
             "res": f(root, "Voice_Filter%d_Resonance" % n),
             "drive": f(root, "Voice_Filter%d_Drive" % n, 0) or 0,
@@ -270,7 +267,7 @@ def facts(path):
                 continue
             v = v1.fnum(el.attrib.get("Value", "0"), 0)
             if abs(v) > 1e-9:
-                src = SLOT_RENAME.get(i) or slot_kinds.get(i, ("slot %d" % i, ""))[0]
+                src = SLOT_NAME.get(i, "slot %d" % i)
                 d["routes"].append({"target": target, "source": src, "slot": i, "depth": v})
     return d
 
@@ -305,7 +302,7 @@ def source_name(d, src, used):
             return "Env %d (%s rise, %s fall)" % (e, secs(env["a"]), secs(env["d"]))
         return "Env %d" % e
     return {"MIDI Note (key tracking)": "the note played", "Velocity": "velocity",
-            "Random (per note)": "a per-note random value"}.get(src, src.lower())
+            "Random (per note)": "a per-note random value"}.get(src, src[0].lower() + src[1:])
 
 
 def verb_for(target, depth):
@@ -410,9 +407,10 @@ def filter_paragraph(d):
     if not fl:
         return "No filter is engaged; the raw tables go straight to the amp."
     def one(x):
-        ftype = FILTER_TYPE.get(str(x["type"]), "filter")
-        circ = FILTER_CIRCUIT.get(str(x["circuit"]), "") if str(x["type"]) == "0" else ""
-        words = " ".join(w for w in (feel("cutoff", x["freq"]) if x["freq"] else "", circ, ftype) if w)
+        kind = wid.filter_words(x["type"], x["circuit"], x.get("circuit_bp"), x.get("slope"))
+        # the cutoff feel-words were set on low-pass; on any other shape they mislead
+        fw = feel("cutoff", x["freq"]) if x["freq"] and str(x["type"]) == "0" else ""
+        words = " ".join(w for w in (fw, kind) if w)
         s = "%s at %s" % (an(words), hz(x["freq"]) if x["freq"] else "?")
         if x["res"] is not None and x["res"] >= cb.splits("resonance")[0]:
             s += " with %s resonance" % feel("resonance", x["res"])
@@ -537,13 +535,14 @@ def describe(path):
     paras = [verdict(d), source_paragraph(d), filter_paragraph(d), shape_paragraph(d),
              motion, playing_paragraph(d, live)]
     hedges = []
-    if any(r["source"].startswith("Envelope") for r in d["routes"]):
-        hedges.append("which hidden slot is Env 2 and which is Env 3 is the census's guess until the slot decoder is read")
+    if d["routes"]:
+        hedges.append("which hidden slot is which source comes from factory presets, not yet read off the Matrix")
     if any(l["sync"] for l in d["lfos"].values()):
         hedges.append("synced LFO divisions are not decoded yet")
     if cb.source("cutoff") != "ear":
         hedges.append("† marks a feel-word borrowed from how Ableton's factory presets set that knob, not yet set by ear")
-    hedges.append("filter circuit names follow Wavetable's menu order and are unconfirmed in Live")
+    if d["filters"]:
+        hedges.append("filter circuit names and the 12/24 dB slope follow Wavetable's menus and are unconfirmed in Live")
     foot = "How sure I am: " + "; ".join(hedges) + "."
     return d, head, paras, foot
 

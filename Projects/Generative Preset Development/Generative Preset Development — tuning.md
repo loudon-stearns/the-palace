@@ -31,3 +31,8 @@ Opened empty by the Weave of 2026-11-08 (bundle audit, Step 5d: a page that runs
 
 2. In Vital a switch being on doesn't mean you can hear it, and a knob's value isn't where the sound sits (a distortion can be on with its mix at zero, and a cutoff at 13 Hz can be opened by modulation), so a move has to be judged by its render, never by the setting it wrote. *(offered by the steward, cycle 12)*
 - run · 2026-11-13 · cycle 12 · taught item 2
+
+## From cycle 13 — 2026-12-03
+
+3. When a format doesn't name its slots, test the guess against the whole factory library on this Mac, not a hand-picked handful: a one-slot shift (the amp envelope in slot 0) passed every check on 14 presets and broke every routing the generator, reshaper and ear kit wrote. *(offered by the steward, cycle 13)*
+- run · 2026-12-03 · cycle 13 · taught item 3

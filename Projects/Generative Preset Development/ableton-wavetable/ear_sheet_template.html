@@ -45,7 +45,7 @@
 
 <section>
   <h2>Z00 · the slot decoder</h2>
-  <p class="how">Load <code>Z decoder/Z00 slot decoder.adv</code>. Open the Matrix tab, then MIDI, then MPE. On the Filter 1 Freq row each source shows a small percentage. Type the percentage you see next to each source (blank if it is not there).</p>
+  <p class="how">Load <code>Z decoder/Z00 slot decoder.adv</code>. Open the Matrix tab, then MIDI, then MPE. On the Filter 1 Freq row each source shows a small percentage (the Amp envelope is a source too: look for it first in the Matrix tab). Type the percentage you see next to each source (blank if it is not there).</p>
   <div class="zgrid" id="zgrid"></div>
 </section>
 
@@ -69,7 +69,7 @@ const VOCAB = {
   lfo_synced_rate:["fast","groove","slow"],
   lfo_attack:["instant","fade-in","slow-bloom"]
 };
-const SOURCES = ["Env 2","Env 3","LFO 1","LFO 2","Velocity","Note","Pitch Bend","Aftertouch","Mod Wheel","Random","Press","Slide","Note PB"];
+const SOURCES = ["Amp","Env 2","Env 3","LFO 1","LFO 2","Velocity","Note","Pitch Bend","Aftertouch","Mod Wheel","Random","Press","Slide","Note PB"];
 const A = {};
 const root = document.getElementById("ladders");
 const short = f => f.split("/").pop().replace(/\.adv$/,"").replace(/^\S+ /,"").replace(" (corpus split)","");

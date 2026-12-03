@@ -1,0 +1,15 @@
+{
+ "preset": "Sparkly pad - darker",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.275,
+ "features": {
+  "level_db": -28.8,
+  "centroid_hz": 376.0,
+  "motion": 0.271,
+  "rise_s": 0.142,
+  "width": 0.988,
+  "tail_s": 1.5
+ }
+}

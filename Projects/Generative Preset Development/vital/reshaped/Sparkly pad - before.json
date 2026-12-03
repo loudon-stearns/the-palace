@@ -1,0 +1,15 @@
+{
+ "preset": "",
+ "note": 48,
+ "chord": true,
+ "hold_s": 6.0,
+ "peak": 0.363,
+ "features": {
+  "level_db": -26.6,
+  "centroid_hz": 479.0,
+  "motion": 0.304,
+  "rise_s": 0.988,
+  "width": 0.987,
+  "tail_s": 1.77
+ }
+}
