@@ -107,6 +107,9 @@ td.badge span{border:1px solid var(--ok);color:var(--ok);padding:1px 5px}
 .key{width:34px;height:70px;border:1px solid var(--ink);background:var(--slab-face);box-shadow:inset 0 1px 0 var(--slab-light),0 1px 0 var(--slab-shade);cursor:pointer;font-size:10px;color:var(--ink-2);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;user-select:none}
 .key.black{background:var(--ink);color:var(--ground-100);height:48px;width:28px;margin:0 -15px;z-index:1;position:relative}
 .key.down{background:var(--accent);color:var(--on-accent)}
+.keys .oct{display:flex;flex-direction:column;gap:6px;align-items:stretch;align-self:stretch;justify-content:flex-end;margin-right:12px;flex:none}
+.keys .oct .row{display:flex;gap:6px}
+.keys .oct .hint{white-space:nowrap}
 .diagram{padding:12px;border-bottom:1px solid var(--rule);background:#f0eee5}
 .sheet-svg{width:100%;height:auto;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
@@ -156,6 +159,15 @@ td.badge span{border:1px solid var(--ok);color:var(--ok);padding:1px 5px}
 select.field{appearance:none;-webkit-appearance:none;padding-right:24px;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 textarea.field{display:block;width:100%;min-height:72px}
 .field[hidden]{display:none}
+textarea.field.auto{min-height:0;resize:none;overflow-y:hidden}
+textarea.field.auto.roomy{min-height:98px}
+.detail{white-space:pre-wrap;font-size:12px;line-height:18px;color:var(--ink-2)}
+.fhead{display:flex;gap:8px;align-items:baseline}
+.fhead h3{flex:1}
+.wide-ov{position:fixed;inset:0;z-index:60;background:var(--ground-100);display:flex;justify-content:center;padding:4vh 4vw}
+.wide-box{flex:1;max-width:1400px;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--ink);background:var(--ground-000)}
+.wide-box h3{margin:0}
+.wide-box textarea.field{flex:1;min-height:0;resize:none;font-size:15px;line-height:22px;padding:12px}
 .review [data-sendout]{margin-top:6px}
 .area{font-size:11px;line-height:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
 .chip{font:inherit;font-size:12px;line-height:16px;padding:3px 8px;border:1px solid var(--ink);background:var(--slab-face);color:var(--ink);border-radius:0;cursor:pointer;text-align:left;box-shadow:inset 0 1px 0 var(--slab-light),0 1px 0 var(--slab-shade)}
@@ -176,6 +188,8 @@ textarea.field{display:block;width:100%;min-height:72px}
 .review .attl{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
 .review .attl b{flex:1;color:var(--ink-bright)}
 .review .att .field{width:100%}
+.review .att textarea.field+textarea.field{margin-top:4px}
+.review .detail{margin:0 0 6px}
 .review .att .row .field{width:auto}
 td.rev{width:92px;text-align:right;font-size:12px;white-space:nowrap;color:var(--ink-bright);font-weight:600}
 td.rev .ok{color:var(--ok)}
@@ -188,7 +202,9 @@ td.rev .ok{color:var(--ok)}
 .wl .wlrow{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--rule-soft)}
 .wl .wlrow b{color:var(--ink-bright)}
 .wl details{border-top:1px solid var(--rule-soft)}
-.wl summary{display:flex;gap:12px;align-items:baseline;padding:6px 0;cursor:pointer}
+.wl summary{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:6px 0;cursor:pointer}
+.wl summary .detail{flex-basis:100%;margin:2px 0 0 70px}
+.wl .wlrow+.detail{margin:0 0 6px}
 .wl summary::-webkit-details-marker{display:none}
 .wl summary::before{content:'+';width:10px;flex:none;color:var(--ink-2)}
 .wl details[open]>summary::before{content:'-'}
@@ -224,8 +240,9 @@ function saveVocab(){ try { localStorage.setItem(VKEY, JSON.stringify({ values: 
 const NCARDS = Object.keys(CARDS).length;
 
 // ---------- reviews: one document in this browser; what changed since the last send goes to the STIGMERGY board ----------
-// The document: { schema, saved, issues: { id: { label, area, everywhere, created, updated? } }, cards: { cardId: { status: clean|issues, reviewed, issues: { issueId: note }, note } },
+// The document: { schema, saved, issues: { id: { label, area, everywhere, detail?, created, updated? } }, cards: { cardId: { status: clean|issues, reviewed, issues: { issueId: note }, note } },
 // removed: { issues: { id: time }, cards: { id: time } } }. An issue is a label coined once and attached to many cards; one marked everywhere counts for every card.
+// An issue's `detail` is its long account, written once and shown wherever the issue is (2026-12-03: "I need more space to type when there is a major issue"); additive, same schema.
 // A card has an entry only once it is reviewed. `reviewed` moves on every change to the card, so a merge can take the newer side.
 // `removed` remembers a cleared card or a deleted issue, so a merge with an older copy (an imported file, another tab) does not bring it back, and so a send can say it went.
 // This browser holds the working copy of the whole review; the board is the record ([[Review Layer]] § How the answers come back).
@@ -240,7 +257,7 @@ function hasContent(c){ return Object.keys(c.issues).length > 0 || c.note.trim()
 // tidyDoc: a note on an issue that no longer exists goes; content makes a card "issues"; an empty card stays only if it was marked clean
 function tidyDoc(o){ for (const [id, c] of Object.entries(o.cards)){ for (const k of Object.keys(c.issues)) if (!o.issues[k]) delete c.issues[k]; if (hasContent(c)) c.status = 'issues'; else if (c.status !== 'clean') delete o.cards[id]; } return o; }
 function normDoc(d){ const o = blankDoc(); if (!d || typeof d !== 'object' || Array.isArray(d)) return o; o.saved = typeof d.saved === 'string' ? d.saved : '';
-  for (const [id, i] of Object.entries(d.issues || {})) if (i && typeof i === 'object' && String(i.label || '').trim()){ o.issues[id] = { label: String(i.label).trim(), area: AREAS.includes(i.area) ? i.area : 'page', everywhere: !!i.everywhere, created: String(i.created || '') }; if (i.updated) o.issues[id].updated = String(i.updated); }
+  for (const [id, i] of Object.entries(d.issues || {})) if (i && typeof i === 'object' && String(i.label || '').trim()){ o.issues[id] = { label: String(i.label).trim(), area: AREAS.includes(i.area) ? i.area : 'page', everywhere: !!i.everywhere, created: String(i.created || '') }; if (i.updated) o.issues[id].updated = String(i.updated); if (typeof i.detail === 'string' && i.detail.trim()) o.issues[id].detail = i.detail; }
   for (const [id, c] of Object.entries(d.cards || {})) if (c && typeof c === 'object'){ const iss = {}; for (const [k, v] of Object.entries(c.issues || {})) iss[k] = String(v ?? ''); o.cards[id] = { status: c.status === 'clean' ? 'clean' : 'issues', reviewed: String(c.reviewed || ''), issues: iss, note: String(c.note ?? '') }; }
   for (const kind of ['issues', 'cards']) for (const [id, t] of Object.entries(d.removed?.[kind] || {})) o.removed[kind][id] = String(t);
   return tidyDoc(o); }
@@ -286,13 +303,14 @@ function deltaOf(ids, first, u){ const d = { schema: RSCHEMA, sent: nowISO(), is
   if (first){ for (const k of u.issues) d.issues[k] = { ...REV.issues[k] }; for (const id of u.goneCards) d.removed.cards[id] = REV.removed.cards[id]; for (const k of u.goneIssues) d.removed.issues[k] = REV.removed.issues[k]; }
   return d; }
 // deltaText: the same send as a short readable block: counts, each issue with its cards and their notes, then the card notes
+const detailLines = (i, pad) => (i.detail || '').trim() ? i.detail.trim().split('\n').map(l => (pad + l).trimEnd()) : [];   // an issue's description, its line breaks kept, indented under the issue
 function deltaText(d){ const L = [], one = t => t.trim().replace(/\s*\n\s*/g, ' / '), ids = Object.keys(d.cards), clean = ids.filter(id => d.cards[id].status === 'clean'), s = revStats(), gone = Object.keys(d.removed.cards), goneI = Object.keys(d.removed.issues);
   L.push('Card review' + (d.part ? ', part ' + d.part : '') + ': ' + ids.length + ' card' + (ids.length === 1 ? '' : 's') + ' in this send (' + clean.length + ' clean, ' + (ids.length - clean.length) + ' with issues)' + (gone.length ? ', ' + gone.length + ' cleared' : '') + '. ' + s.reviewed + ' of ' + s.total + ' reviewed so far.');
-  const every = Object.keys(d.issues).filter(k => d.issues[k].everywhere); if (every.length){ L.push('', 'On every card:'); every.forEach(k => L.push('- [' + d.issues[k].area + '] ' + d.issues[k].label)); }
+  const every = Object.keys(d.issues).filter(k => d.issues[k].everywhere); if (every.length){ L.push('', 'On every card:'); every.forEach(k => L.push('- [' + d.issues[k].area + '] ' + d.issues[k].label, ...detailLines(d.issues[k], '  '))); }
   const used = Object.keys(d.issues).map(k => ({ k, i: d.issues[k], on: ids.filter(id => k in d.cards[id].issues) })).filter(x => x.on.length).sort((a, b) => b.on.length - a.on.length || a.i.label.localeCompare(b.i.label));
-  if (used.length){ L.push('', 'Issues:'); used.forEach(x => L.push('- [' + x.i.area + '] ' + x.i.label + ' (' + x.on.length + '): ' + x.on.map(id => id + (d.cards[id].issues[x.k].trim() ? ' "' + one(d.cards[id].issues[x.k]) + '"' : '')).join(', '))); }
+  if (used.length){ L.push('', 'Issues:'); used.forEach(x => L.push('- [' + x.i.area + '] ' + x.i.label + ' (' + x.on.length + '): ' + x.on.map(id => id + (d.cards[id].issues[x.k].trim() ? ' "' + one(d.cards[id].issues[x.k]) + '"' : '')).join(', '), ...detailLines(x.i, '  '))); }
   const noted = ids.filter(id => d.cards[id].note.trim()); if (noted.length){ L.push('', 'Card notes:'); noted.forEach(id => L.push('- ' + id + ': ' + one(d.cards[id].note))); }
-  const loose = Object.keys(d.issues).filter(k => !d.issues[k].everywhere && !used.some(x => x.k === k)); if (loose.length) L.push('', 'Issues added or changed, on no card in this send: ' + loose.map(k => '[' + d.issues[k].area + '] ' + d.issues[k].label).join('; '));
+  const loose = Object.keys(d.issues).filter(k => !d.issues[k].everywhere && !used.some(x => x.k === k)); if (loose.length){ L.push('', 'Issues added or changed, on no card in this send:'); loose.forEach(k => L.push('- [' + d.issues[k].area + '] ' + d.issues[k].label, ...detailLines(d.issues[k], '  '))); }
   if (gone.length) L.push('', 'Cleared: ' + gone.join(', ')); if (goneI.length) L.push('', 'Issues deleted: ' + goneI.join(', '));
   return L.join('\n'); }
 // buildSends: everything unsent, as one send or, past SEND_BYTES, as parts (the cards halved until each part fits)
@@ -329,10 +347,11 @@ function touchCard(id){ return REV.cards[id] || (REV.cards[id] = { status: 'issu
 // settleCard: after any change to a card. Content makes it reviewed with issues; emptied, it goes back to unreviewed (Clean is always said, never assumed)
 function settleCard(id){ const c = REV.cards[id]; if (!c) return; if (hasContent(c)) c.status = 'issues'; else if (c.status !== 'clean'){ delete REV.cards[id]; REV.removed.cards[id] = nowISO(); return; } c.reviewed = nowISO(); delete REV.removed.cards[id]; }
 function toggleIssue(cardId, k){ if (!REV.issues[k]) return; const c = touchCard(cardId); if (k in c.issues) delete c.issues[k]; else c.issues[k] = ''; settleCard(cardId); saveReviews(); }
-function addIssue(label, area, everywhere){ label = String(label || '').trim().replace(/\s+/g, ' '); if (!label) return null; area = AREAS.includes(area) ? area : 'sheet';
-  const same = Object.keys(REV.issues).find(k => REV.issues[k].label.toLowerCase() === label.toLowerCase() && REV.issues[k].area === area); if (same) return same;   // the same words in the same area are the same issue
-  const id = newIssueId(label); REV.issues[id] = { label, area, everywhere: !!everywhere, created: nowISO() }; return id; }
-function editIssue(k, patch){ const i = REV.issues[k]; if (!i) return; if (patch.label !== undefined){ const l = String(patch.label).trim().replace(/\s+/g, ' '); if (l) i.label = l; } if (patch.area !== undefined && AREAS.includes(patch.area)) i.area = patch.area; if (patch.everywhere !== undefined) i.everywhere = !!patch.everywhere; i.updated = nowISO(); saveReviews(); }
+function addIssue(label, area, everywhere, detail){ label = String(label || '').trim().replace(/\s+/g, ' '); if (!label) return null; area = AREAS.includes(area) ? area : 'sheet'; detail = String(detail || '').trim();
+  const same = Object.keys(REV.issues).find(k => REV.issues[k].label.toLowerCase() === label.toLowerCase() && REV.issues[k].area === area);   // the same words in the same area are the same issue
+  if (same){ const i = REV.issues[same]; if (detail && detail !== (i.detail || '').trim()){ i.detail = (i.detail || '').trim() ? i.detail.trim() + '\n\n' + detail : detail; i.updated = nowISO(); } return same; }   // a description typed for it is added to the one it has, never dropped
+  const id = newIssueId(label); REV.issues[id] = { label, area, everywhere: !!everywhere, created: nowISO() }; if (detail) REV.issues[id].detail = detail; return id; }
+function editIssue(k, patch){ const i = REV.issues[k]; if (!i) return; if (patch.label !== undefined){ const l = String(patch.label).trim().replace(/\s+/g, ' '); if (l) i.label = l; } if (patch.area !== undefined && AREAS.includes(patch.area)) i.area = patch.area; if (patch.everywhere !== undefined) i.everywhere = !!patch.everywhere; if (patch.detail !== undefined){ const d = String(patch.detail); if (d.trim()) i.detail = d; else delete i.detail; } i.updated = nowISO(); saveReviews(); }
 function deleteIssue(k){ const i = REV.issues[k]; if (!i) return false; const n = issueCards(k).length;
   if (!confirm('Delete the issue "' + i.label + '"? ' + (n ? 'It is on ' + n + ' card' + (n === 1 ? '' : 's') + ', and its notes there go with it.' : 'No card carries it.'))) return false;
   for (const id of Object.keys(REV.cards)) if (k in REV.cards[id].issues){ delete REV.cards[id].issues[k]; settleCard(id); }
@@ -347,8 +366,8 @@ function worklist(){ const row = (id, k) => ({ id, name: CARDS[id].name, family:
 function worklistText(){ const W = worklist(), s = W.stats, L = []; const one = t => t.replace(/\s*\n\s*/g, ' / ');
   const cardLine = r => '- ' + r.name + ' (' + r.id + ')' + (r.note ? ': ' + one(r.note) : '') + (r.cardNote ? ' [card note: ' + one(r.cardNote) + ']' : '');
   L.push('# Synth Templates · review worklist · ' + nowISO().slice(0, 10), '', s.reviewed + ' of ' + s.total + ' cards reviewed: ' + s.clean + ' clean, ' + s.issues + ' with issues, ' + (s.total - s.reviewed) + ' unreviewed', '');
-  L.push('## On every card', ''); if (!W.every.length) L.push('(none)'); W.every.forEach(i => { L.push('- [' + i.area + '] ' + i.label + ' (' + i.id + ')'); i.cards.forEach(r => L.push('  ' + cardLine(r))); });
-  L.push('', '## Issues, most cards first', ''); if (!W.ranked.length) L.push('(none)', ''); W.ranked.forEach(i => { L.push('### ' + i.cards.length + ' · [' + i.area + '] ' + i.label + ' (' + i.id + ')'); i.cards.forEach(r => L.push(cardLine(r))); L.push(''); });
+  L.push('## On every card', ''); if (!W.every.length) L.push('(none)'); W.every.forEach(i => { L.push('- [' + i.area + '] ' + i.label + ' (' + i.id + ')', ...detailLines(i, '  ')); i.cards.forEach(r => L.push('  ' + cardLine(r))); });
+  L.push('', '## Issues, most cards first', ''); if (!W.ranked.length) L.push('(none)', ''); W.ranked.forEach(i => { L.push('### ' + i.cards.length + ' · [' + i.area + '] ' + i.label + ' (' + i.id + ')', ...detailLines(i, '')); if ((i.detail || '').trim() && i.cards.length) L.push(''); i.cards.forEach(r => L.push(cardLine(r))); L.push(''); });
   L.push('## Cards with only a note', ''); if (!W.noteOnly.length) L.push('(none)'); W.noteOnly.forEach(r => L.push('- ' + r.name + ' (' + r.id + '): ' + one(r.cardNote)));
   return L.join('\n') + '\n'; }
 function refreshReviewViews(){ const h = location.hash.replace(/^#\/?/, ''); if (curCard) drawReview(curCard); else if (h === 'reviews') renderReviews(); else if (h !== 'vocabulary') renderCatalog(); }
@@ -358,7 +377,7 @@ function onPress(el, fn){ if (!el) return; let pressed = false; const down = e =
 const app = document.getElementById('app');
 let curCard = null;   // the card on screen, or null on the catalog, the vocabulary and the worklist
 function setPage(kind){ app.classList.toggle('cardpage', kind === 'card'); app.parentNode.classList.toggle('wide', kind === 'card'); }   // a card page is wider: the review panel docks at its right
-function route(){ const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
+function route(){ closeWide(true); const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
 window.addEventListener('hashchange', route);
 
 // ---------- catalog ----------
@@ -422,7 +441,7 @@ function renderCard(id){
     <div class="cell" style="border-left:1px solid var(--rule);padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:right">tier ${c.tier} · ${esc(c.mode)}<br>${esc(c.status)} · schema ${esc(c.schema.split('/')[1])}</div></div>
     <div class="play"><button class="btn primary" id="demo">▶ Play the default</button><button class="btn" id="stop">Stop</button><span class="hint">Plays the card's render pattern (${esc(notes)} at ${c.render?.tempo||120} bpm) on the reference voice, from the card's own settings and the vocabulary draft. <span class="assumed">Vocabulary numbers are ASSUMED until sat by ear.</span></span></div>
     <aside class="review" id="review"></aside>
-    <div class="keys" id="keys"></div>
+    <div class="keys"><div class="oct"><span class="hint" id="oct-range"></span><div class="row"><button class="btn" id="oct-down" title="An octave down (z)">Oct −</button><button class="btn" id="oct-up" title="An octave up (x)">Oct +</button></div><span class="hint">Keys: z down, x up</span></div><div class="keys" id="keys" style="padding:0;border:0"></div></div>
     <div class="play" style="background:none"><span class="hint" id="midi">MIDI: …</span></div>
     <div class="diagram">${SVGS.includes(id) ? `<img class="sheet-svg" src="sheets/${id}.svg" alt="signal-flow sheet">` : '<div class="sub">no sheet rendered for this card</div>'}</div>
     <div class="two"><div><h3>Essentials · what makes it this sound</h3>${kv(c.essentials||[], 'ess')}</div><div><h3>Taste · what you move</h3>${kv(c.taste||[], 'taste')}</div></div>
@@ -459,6 +478,19 @@ function renderCard(id){
 // ---------- the review panel (on every card), its keys, and the worklist page ----------
 function escA(s){ return esc(s).replace(/"/g, '&quot;'); }
 let revEdit = false, revArea = 'sheet';   // the issue library open for editing; the area the next new issue starts in
+let revDraft = { label: '', detail: '', open: false, every: false };   // the new-issue form as typed so far, kept across the panel's redraws
+const revDescOpen = new Set();   // attached issues whose description field was opened by hand before anything was written in it
+// grow: a text field as tall as what is typed in it, up to 60% of the window; past that it scrolls. The panel's own scroll is held still.
+function grow(ta){ if (!ta || ta.hidden || !ta.offsetParent) return; const sc = ta.closest('.review'), st = sc ? sc.scrollTop : 0; const max = Math.round(window.innerHeight * 0.6);
+  ta.style.height = 'auto'; const h = ta.scrollHeight + (ta.offsetHeight - ta.clientHeight); ta.style.height = Math.min(h, max) + 'px'; ta.style.overflowY = h > max ? 'auto' : 'hidden'; if (sc) sc.scrollTop = st; }
+// the wide writing view: the same text in a large field over the page. It writes the same value as the small field, as typed; Done or Esc closes it,
+// the panel is redrawn from the document and the small field takes the focus back. While it is open the page keys do nothing (see the keydown below).
+let wideEl = null, wideSpec = null;
+function openWide(spec){ closeWide(true); const ov = document.createElement('div'); ov.className = 'wide-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', spec.heading);
+  ov.innerHTML = `<div class="wide-box"><div class="fhead"><h3>${esc(spec.heading)}</h3><span class="hint">Saved as you type. Esc closes.</span><button class="btn" data-done>Done</button></div><textarea class="field" placeholder="${escA(spec.placeholder || '')}"></textarea></div>`;
+  const ta = ov.querySelector('textarea'); ta.value = spec.value(); ta.addEventListener('input', () => spec.write(ta.value)); ov.querySelector('[data-done]').addEventListener('click', () => closeWide());
+  document.body.appendChild(ov); wideEl = ov; wideSpec = spec; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+function closeWide(quiet){ if (!wideEl) return; wideEl.remove(); wideEl = null; const spec = wideSpec; wideSpec = null; if (quiet) return; if (curCard) drawReview(curCard); const b = spec.back && spec.back(); if (b && !b.hidden) b.focus(); }
 function fmtWhen(t){ const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
 function verdictText(id){ const c = REV.cards[id]; if (!c) return 'Not reviewed'; if (c.status === 'clean') return '<b>Clean</b> · ' + fmtWhen(c.reviewed);
   const n = Object.keys(c.issues).length, parts = []; if (n) parts.push(n + (n === 1 ? ' issue' : ' issues')); if (c.note.trim()) parts.push('a note'); return '<b>Reviewed: ' + parts.join(' and ') + '</b> · ' + fmtWhen(c.reviewed); }
@@ -475,9 +507,13 @@ function drawReview(id){
   const chip = ([k, i]) => { const n = issueCards(k).length, on = mine.includes(k); return `<button class="chip${on ? ' on' : ''}" data-iss="${escA(k)}" title="${on ? 'Detach from this card' : 'Attach to this card'}">${esc(i.label)}${n ? `<small>${n}</small>` : ''}</button>`; };
   const groups = AREAS.map(a => `<div class="row"><span class="area" title="${AREAHINT[a]}">${a}</span>${lib.filter(([, i]) => i.area === a && !i.everywhere).map(chip).join('') || '<span class="hint">none yet</span>'}</div>`).join('');
   const every = lib.filter(([, i]) => i.everywhere);
-  const att = mine.map(k => { const i = REV.issues[k]; return `<div class="att"><div class="attl"><b>${esc(i.label)}</b><span class="area">${i.area}${i.everywhere ? ' · every card' : ''}</span><button class="chip" data-detach="${escA(k)}" title="Detach from this card">×</button></div><input type="text" class="field" data-note="${escA(k)}" value="${escA(c.issues[k])}" placeholder="what is particular here"></div>`; }).join('');
+  const hasD = i => !!(i.detail || '').trim(); const DESC = 'The full account of this issue: what is wrong, where it shows, what might fix it. Written once, shown wherever the issue is.';
+  // a textarea's first newline is dropped by the parser, so one is put in front of the text
+  const att = mine.map(k => { const i = REV.issues[k], open = hasD(i) || revDescOpen.has(k); return `<div class="att"><div class="attl"><b>${esc(i.label)}</b><span class="area">${i.area}${i.everywhere ? ' · every card' : ''}</span><button class="chip" data-describe="${escA(k)}" title="Write this issue's description"${open ? ' hidden' : ''}>describe it</button><button class="chip" data-wide="detail" data-k="${escA(k)}" title="Open the description in a large writing view"${open ? '' : ' hidden'}>expand</button><button class="chip" data-detach="${escA(k)}" title="Detach from this card">×</button></div><textarea class="field auto" rows="2" data-detail="${escA(k)}" placeholder="${escA(DESC)}"${open ? '' : ' hidden'}>\n${esc(i.detail || '')}</textarea><textarea class="field auto" rows="1" data-note="${escA(k)}" placeholder="what is particular here">\n${esc(c.issues[k])}</textarea></div>`; }).join('');
+  const everyChip = ([k, i]) => `<span class="every" title="${i.area}: ${AREAHINT[i.area]}">${esc(i.label)}</span>`;   // one with a description stands on its own line, the description under it
+  const everyHtml = (every.some(([, i]) => !hasD(i)) ? `<div class="row">${every.filter(([, i]) => !hasD(i)).map(everyChip).join('')}</div>` : '') + every.filter(([, i]) => hasD(i)).map(e => `<div class="row">${everyChip(e)}</div><div class="detail">${esc(e[1].detail.trim())}</div>`).join('');
   const areaOpts = sel => AREAS.map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${a}</option>`).join('');
-  const edit = !revEdit ? '' : (lib.map(([k, i]) => `<div class="att" data-edit="${escA(k)}"><input type="text" class="field" data-f="label" value="${escA(i.label)}" title="Rename" maxlength="80"><div class="row"><select class="field" data-f="area" title="Area">${areaOpts(i.area)}</select><label class="hint"><input type="checkbox" data-f="everywhere"${i.everywhere ? ' checked' : ''}>every card</label><button class="chip" data-del="${escA(k)}" style="margin-left:auto">Delete</button></div></div>`).join('') || '<div class="hint">no issues yet</div>');
+  const edit = !revEdit ? '' : (lib.map(([k, i]) => `<div class="att" data-edit="${escA(k)}"><input type="text" class="field" data-f="label" value="${escA(i.label)}" title="Rename" maxlength="80"><textarea class="field auto" rows="2" data-detail="${escA(k)}" title="Description" placeholder="description: the full account, optional">\n${esc(i.detail || '')}</textarea><div class="row"><select class="field" data-f="area" title="Area">${areaOpts(i.area)}</select><label class="hint"><input type="checkbox" data-f="everywhere"${i.everywhere ? ' checked' : ''}>every card</label><button class="chip" data-wide="detail" data-k="${escA(k)}" data-edit-wide title="Open the description in a large writing view" style="margin-left:auto">expand</button><button class="chip" data-del="${escA(k)}">Delete</button></div></div>`).join('') || '<div class="hint">no issues yet</div>');
   el.innerHTML = `
     <h3>Review</h3>
     <div class="row"><button class="btn" id="rv-prev"${at <= 0 ? ' disabled' : ''}>← Prev</button><button class="btn" id="rv-next"${at >= ORDER.length - 1 ? ' disabled' : ''}>Next →</button><button class="btn" id="rv-unrev">Next unreviewed</button></div>
@@ -485,21 +521,22 @@ function drawReview(id){
     <div class="pos" id="rv-count"></div>
     <div class="row"><button class="btn" id="rv-clean">Clean</button><button class="btn" id="rv-clear">Clear review</button></div>
     <div class="pos" id="rv-state"></div>
-    ${every.length ? `<h3>On every card · already noted</h3><div class="row">${every.map(([k, i]) => `<span class="every" title="${i.area}: ${AREAHINT[i.area]}">${esc(i.label)}</span>`).join('')}</div>` : ''}
+    ${every.length ? `<h3>On every card · already noted</h3>${everyHtml}` : ''}
     <h3>Issues on this card</h3>
     ${att || '<div class="hint">none attached</div>'}
     <h3>Issues · click one to attach it</h3>
     ${groups}
-    <div class="row"><input type="text" class="field grow" id="rv-new" placeholder="new issue: a short label" maxlength="80"><select class="field" id="rv-area" title="What the issue is about">${areaOpts(revArea)}</select></div>
-    <div class="row"><button class="btn" id="rv-add">Add</button><label class="hint"><input type="checkbox" id="rv-every">on every card</label><button class="btn${revEdit ? ' on' : ''}" id="rv-edit" style="margin-left:auto">Edit issues</button></div>
+    <div class="row"><input type="text" class="field grow" id="rv-new" value="${escA(revDraft.label)}" placeholder="new issue: a short label" maxlength="80"><select class="field" id="rv-area" title="What the issue is about">${areaOpts(revArea)}</select></div>
+    <textarea class="field auto roomy" id="rv-newdetail" placeholder="${escA(DESC)}"${revDraft.open ? '' : ' hidden'}>\n${esc(revDraft.detail)}</textarea>
+    <div class="row"><button class="btn" id="rv-add">Add</button><button class="chip${revDraft.open ? ' on' : ''}" id="rv-desc" title="Room to write the issue in full before adding it">describe it</button><button class="chip" id="rv-newwide" data-wide="new" title="Open the description in a large writing view"${revDraft.open ? '' : ' hidden'}>expand</button><label class="hint"><input type="checkbox" id="rv-every"${revDraft.every ? ' checked' : ''}>on every card</label><button class="btn${revEdit ? ' on' : ''}" id="rv-edit" style="margin-left:auto">Edit issues</button></div>
     ${edit}
-    <h3>Note for this card</h3>
-    <textarea class="field" id="rv-note" placeholder="Anything here that is not a reusable issue.">${esc(c?.note || '')}</textarea>
+    <div class="fhead"><h3>Note for this card</h3><button class="chip" data-wide="note" title="Open the note in a large writing view">expand</button></div>
+    <textarea class="field auto roomy" id="rv-note" placeholder="Anything here that is not a reusable issue.">\n${esc(c?.note || '')}</textarea>
     <h3>Send</h3>
     <div class="row"><button class="btn" id="rv-send" data-send>Send to the board</button><span class="hint" data-sendstate></span><a href="#/reviews" style="margin-left:auto">Worklist</a></div>
     <div class="pos" id="rv-said" data-said></div>
     <textarea class="field" data-sendout readonly hidden></textarea>
-    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, u for the next unreviewed, Esc to leave a field.</div>`;
+    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, u for the next unreviewed, Esc to leave a field. Enter in a note or a description starts a new line.</div>`;
   const $ = sel => el.querySelector(sel);
   $('#rv-prev').addEventListener('click', () => goCard(-1)); $('#rv-next').addEventListener('click', () => goCard(1)); $('#rv-unrev').addEventListener('click', goUnreviewed);
   $('#rv-clean').addEventListener('click', () => { markClean(id); drawReview(id); });
@@ -508,9 +545,22 @@ function drawReview(id){
   el.querySelectorAll('[data-detach]').forEach(b => b.addEventListener('click', () => { toggleIssue(id, b.dataset.detach); drawReview(id); }));
   el.querySelectorAll('[data-note]').forEach(inp => inp.addEventListener('input', () => { const cc = REV.cards[id]; if (!cc || !(inp.dataset.note in cc.issues)) return; cc.issues[inp.dataset.note] = inp.value; cc.reviewed = nowISO(); saveReviews(); refreshVerdict(id); }));
   // a new issue is attached to this card at once; one made for every card is not attached anywhere, it shows on all of them
-  const add = () => { const k = addIssue($('#rv-new').value, $('#rv-area').value, $('#rv-every').checked); if (!k){ $('#rv-new').focus(); return; } revArea = REV.issues[k].area; const cc = REV.cards[id];
+  const add = () => { const k = addIssue($('#rv-new').value, $('#rv-area').value, $('#rv-every').checked, $('#rv-newdetail').value); if (!k){ $('#rv-new').focus(); return; } revArea = REV.issues[k].area; const cc = REV.cards[id];
+    revDraft = { label: '', detail: '', open: false, every: false };
     if (!REV.issues[k].everywhere && !(cc && k in cc.issues)) toggleIssue(id, k); else saveReviews(); drawReview(id); };
   $('#rv-add').addEventListener('click', add); $('#rv-new').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); add(); } });
+  // the new-issue form is kept as typed, so a redraw of the panel (an issue attached, the wide view closed) does not lose it
+  $('#rv-new').addEventListener('input', e => { revDraft.label = e.target.value; }); $('#rv-newdetail').addEventListener('input', e => { revDraft.detail = e.target.value; }); $('#rv-every').addEventListener('change', e => { revDraft.every = e.target.checked; });
+  $('#rv-desc').addEventListener('click', () => { revDraft.open = !revDraft.open; const ta = $('#rv-newdetail'); ta.hidden = !revDraft.open; $('#rv-newwide').hidden = !revDraft.open; $('#rv-desc').classList.toggle('on', revDraft.open); if (revDraft.open){ grow(ta); ta.focus(); } });
+  // descriptions: typed in place, saved as typed; the same issue's other field on this panel follows
+  el.querySelectorAll('[data-detail]').forEach(ta => ta.addEventListener('input', () => { const k = ta.dataset.detail; editIssue(k, { detail: ta.value }); el.querySelectorAll('[data-detail]').forEach(o => { if (o !== ta && o.dataset.detail === k){ o.value = ta.value; grow(o); } }); }));
+  el.querySelectorAll('[data-describe]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.describe; revDescOpen.add(k); const box = b.closest('.att'), ta = box.querySelector('[data-detail]'); ta.hidden = false; box.querySelector('[data-wide]').hidden = false; b.hidden = true; grow(ta); ta.focus(); }));
+  const field = (sel, k, inEdit) => () => [...document.querySelectorAll('#review ' + sel)].find(o => (k === undefined || o.dataset.detail === k) && !!o.closest('[data-edit]') === !!inEdit) || null;
+  el.querySelectorAll('[data-wide]').forEach(b => b.addEventListener('click', () => { const what = b.dataset.wide, k = b.dataset.k;
+    if (what === 'note') openWide({ heading: card.name + ' · note for this card', placeholder: 'Anything here that is not a reusable issue.', value: () => REV.cards[id]?.note || '', write: v => { const cc = touchCard(id); cc.note = v; settleCard(id); saveReviews(); }, back: field('#rv-note') });
+    else if (what === 'new') openWide({ heading: 'New issue' + ($('#rv-new').value.trim() ? ' · ' + $('#rv-new').value.trim() : ''), placeholder: DESC, value: () => revDraft.detail, write: v => { revDraft.detail = v; }, back: field('#rv-newdetail') });
+    else if (REV.issues[k]) openWide({ heading: REV.issues[k].label + ' · ' + REV.issues[k].area, placeholder: DESC, value: () => REV.issues[k]?.detail || '', write: v => { if (REV.issues[k]) editIssue(k, { detail: v }); }, back: field('[data-detail]', k, 'editWide' in b.dataset) }); }));
+  el.querySelectorAll('textarea.auto').forEach(ta => { grow(ta); ta.addEventListener('input', () => grow(ta)); });
   $('#rv-area').addEventListener('change', e => { revArea = e.target.value; });
   $('#rv-edit').addEventListener('click', () => { revEdit = !revEdit; drawReview(id); });
   el.querySelectorAll('[data-edit]').forEach(row => { const k = row.dataset.edit;
@@ -522,11 +572,14 @@ function drawReview(id){
   $('#rv-send').addEventListener('click', sendToBoard);
   refreshVerdict(id); sendLine();
 }
-// keys on a card page: left and right for the previous and next card, u for the next unreviewed; never while typing in a field, never with a modifier held
+// keys on a card page: left and right for the previous and next card, u for the next unreviewed, z and x for the on-screen keyboard's octave (the DAW
+// convention); never while typing in a field, never with a modifier held
 document.addEventListener('keydown', e => {
+  if (wideEl){ if (e.key === 'Escape'){ e.preventDefault(); closeWide(); } return; }   // the wide writing view is open: the page keys rest
   if (!curCard || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target;
   if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)){ if (e.key === 'Escape') t.blur(); return; }
-  if (e.key === 'ArrowLeft') goCard(-1); else if (e.key === 'ArrowRight') goCard(1); else if (e.key === 'u' || e.key === 'U') goUnreviewed(); else return;
+  if (e.key === 'ArrowLeft') goCard(-1); else if (e.key === 'ArrowRight') goCard(1); else if (e.key === 'u' || e.key === 'U') goUnreviewed();
+  else if (!e.shiftKey && (e.key === 'z' || e.key === 'Z')){ if (!e.repeat) shiftOctave(-1); } else if (!e.shiftKey && (e.key === 'x' || e.key === 'X')){ if (!e.repeat) shiftOctave(1); } else return;
   e.preventDefault(); });
 // the worklist (#/reviews): the whole review as it stands in this browser, the Send, and where a backup file leaves and enters
 const HOME_URL = 'http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html';   // the page as the answers server serves it; a bare folder URL is a 404 there
@@ -536,8 +589,9 @@ function renderReviews(){
   const link = r => `<a href="#/card/${escA(r.id)}">${esc(r.name)}</a><small>${esc(r.id)} · ${esc(r.family)}</small>`;
   const rows = (list, noteOf) => `<table class="kv">${list.map(r => `<tr><td class="k">${link(r)}</td><td class="w">${noteOf(r)}</td></tr>`).join('')}</table>`;
   const issueNote = r => (esc(r.note) || '<span class="hint">no note</span>') + (r.cardNote ? `<i>card note: ${esc(r.cardNote)}</i>` : '');
-  const every = W.every.map(i => `<div class="wlrow"><span class="area">${i.area}</span><b>${esc(i.label)}</b><span class="hint">${esc(i.id)}</span></div>${i.cards.length ? rows(i.cards, issueNote) : ''}`).join('');
-  const ranked = W.ranked.map(i => `<details><summary><span class="n">${i.cards.length}</span><span class="lab">${esc(i.label)}</span><span class="area">${i.area}</span><span class="hint">${esc(i.id)}</span></summary>${i.cards.length ? rows(i.cards, issueNote) : '<div class="hint" style="margin:0 0 8px 70px">on no card yet</div>'}</details>`).join('');
+  const det = i => (i.detail || '').trim() ? `<div class="detail">${esc(i.detail.trim())}</div>` : '';
+  const every = W.every.map(i => `<div class="wlrow"><span class="area">${i.area}</span><b>${esc(i.label)}</b><span class="hint">${esc(i.id)}</span></div>${det(i)}${i.cards.length ? rows(i.cards, issueNote) : ''}`).join('');
+  const ranked = W.ranked.map(i => `<details><summary><span class="n">${i.cards.length}</span><span class="lab">${esc(i.label)}</span><span class="area">${i.area}</span><span class="hint">${esc(i.id)}</span>${det(i)}</summary>${i.cards.length ? rows(i.cards, issueNote) : '<div class="hint" style="margin:0 0 8px 70px">on no card yet</div>'}</details>`).join('');
   app.innerHTML = `
     <div class="cardhead"><div><div class="crumb"><a href="#/">← catalog</a></div><h1>Review worklist</h1><div class="sub">What the review found, grouped so one fix can reach many cards. An issue marked for every card is listed once, at the top.</div></div>
     <div class="cell" style="border-left:1px solid var(--rule);padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:right">${s.reviewed} of ${s.total} reviewed<br>${s.clean} clean · ${s.issues} with issues</div></div>
@@ -779,18 +833,30 @@ function playLadder(table){ stopAll(); const ac = audio(); let t = ac.currentTim
 function bindKeyButton(el, onDown){ let demo = null; const down = e => { e.preventDefault(); if (demo) demo.off(); demo = onDown(); el.classList.add('on'); }; const up = () => { if (demo){ demo.off(); demo = null; } el.classList.remove('on'); }; el.addEventListener('mousedown', down); el.addEventListener('touchstart', down, {passive:false}); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up); }
 // ---------- keyboard ----------
 const KEYNAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-function buildKeys(c){
-  const el = document.getElementById('keys'); el.innerHTML = '';
-  const base = c.family === 'Bass' ? 36 : c.family === 'Drums and Percussion' ? 45 : 60;   // C2, A2, or C4
-  for (let n = base; n <= base + 24; n++){
+// The keys show two octaves, C to C. They open centred on the card's render note or notes, so a bass card opens low, and each card opens at its
+// own place: a shift made on one card is not carried to the next. The octave buttons and z / x move the base an octave; a key held at that moment
+// is lifted first, because its element is about to go and its mouseup would never come. MIDI input does not read the base.
+let keyCard = null, keyBase = 48; const keysDown = new Set(); const KEY_LO = 0, KEY_HI = 96;   // the base runs C-1 to C7, so the top key stays inside MIDI's 0–127
+const keyName = n => KEYNAMES[n % 12] + (Math.floor(n / 12) - 1);
+function defaultKeyBase(c){ const r = c.render?.note; const ns = (Array.isArray(r) ? r : [r || 'C3']).map(nameToMidi); const mid = (Math.min(...ns) + Math.max(...ns)) / 2;
+  return Math.max(KEY_LO, Math.min(KEY_HI, 12 * Math.round(mid / 12) - 12)); }   // the C whose two octaves have their middle C nearest the middle of the render notes
+function liftKeys(){ for (const n of keysDown) noteOff('key' + n); keysDown.clear(); document.querySelectorAll('#keys .key.down').forEach(k => k.classList.remove('down')); }
+function shiftOctave(d){ if (!keyCard || !document.getElementById('keys')) return; const to = Math.max(KEY_LO, Math.min(KEY_HI, keyBase + 12 * d)); if (to === keyBase) return; liftKeys(); keyBase = to; drawKeys(); }
+function buildKeys(c){ liftKeys(); keyCard = c; keyBase = defaultKeyBase(c); drawKeys();
+  onPress(document.getElementById('oct-down'), () => shiftOctave(-1)); onPress(document.getElementById('oct-up'), () => shiftOctave(1)); }
+function drawKeys(){
+  const c = keyCard; const el = document.getElementById('keys'); if (!el) return; el.innerHTML = '';
+  for (let n = keyBase; n <= keyBase + 24; n++){
     const k = document.createElement('div'); const black = [1,3,6,8,10].includes(n % 12);
-    k.className = 'key' + (black ? ' black' : '');
-    const down = e => { e.preventDefault(); k.classList.add('down'); noteOn(c, n, 100, 'key' + n); };
-    const up = () => { k.classList.remove('down'); noteOff('key' + n); };
+    k.className = 'key' + (black ? ' black' : ''); if (n % 12 === 0) k.textContent = keyName(n);
+    const down = e => { e.preventDefault(); k.classList.add('down'); keysDown.add(n); noteOn(c, n, 100, 'key' + n); };
+    const up = () => { if (!keysDown.delete(n)) return; k.classList.remove('down'); noteOff('key' + n); };
     k.addEventListener('mousedown', down); k.addEventListener('mouseup', up); k.addEventListener('mouseleave', up);
-    k.addEventListener('touchstart', down, {passive:false}); k.addEventListener('touchend', up);
+    k.addEventListener('touchstart', down, {passive:false}); k.addEventListener('touchend', up); k.addEventListener('touchcancel', up);
     el.appendChild(k);
   }
+  const range = document.getElementById('oct-range'); if (range) range.textContent = keyName(keyBase) + ' – ' + keyName(keyBase + 24);
+  const dn = document.getElementById('oct-down'), upb = document.getElementById('oct-up'); if (dn) dn.disabled = keyBase <= KEY_LO; if (upb) upb.disabled = keyBase >= KEY_HI;
 }
 
 // ---------- MIDI ----------

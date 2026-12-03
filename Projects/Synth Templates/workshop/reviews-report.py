@@ -15,6 +15,7 @@ An issue is a label used on many cards, in one of four areas:
   sheet  the drawing (cards/*.svg, drawn by card-to-tikz.py)      sound  what the reference voice plays (the voice in build-site.py)
   text   essentials, taste, listening words (cards/*.yaml)        page   the card page itself (build-site.py)
 An issue marked everywhere holds for every card and is not attached to each.
+An issue may carry a detail: its long account, written once on the card page. It is printed under the issue's label and is in --json.
 
 Prints: the counts, the every-card issues, the issues by area ranked by how many cards carry them (each with its cards and
 their notes), and the cards that carry only a free note. --json prints the same grouping as one JSON object.
@@ -74,7 +75,7 @@ def build(doc, source):
         i = issues[iid]
         rows = carriers(iid)
         return {"id": iid, "label": i.get("label", iid), "area": i.get("area") if i.get("area") in AREAS else "page",
-                "everywhere": bool(i.get("everywhere")), "count": len(rows), "cards": rows}
+                "everywhere": bool(i.get("everywhere")), "detail": str(i.get("detail") or "").strip(), "count": len(rows), "cards": rows}
 
     entries = [entry(i) for i in issues]
     every = [e for e in entries if e["everywhere"]]
@@ -102,6 +103,10 @@ def text(r):
     out.append(f"{c['cards']} cards · {c['reviewed']} reviewed · {c['clean']} clean · {c['with_issues']} with issues · {c['unreviewed']} unreviewed")
     out.append("")
 
+    def detail_lines(e, indent):
+        for line in (e.get("detail") or "").splitlines():          # the issue's long account, its line breaks kept
+            out.append(f"{indent}{line}".rstrip())
+
     def card_lines(rows, indent):
         for row in rows:
             out.append(f"{indent}{row['id']}  ({row['name']})")
@@ -115,6 +120,7 @@ def text(r):
         out.append("  none")
     for e in r["every_card"]:
         out.append(f"  [{e['area']}] {e['label']}  ({e['id']})")
+        detail_lines(e, "      ")
         if e["cards"]:
             out.append("      also noted on:")
             card_lines(e["cards"], "        ")
@@ -130,6 +136,7 @@ def text(r):
         out.append(f"  {a.upper()} · {AREA_IS[a]}")
         for e in r["issues_by_area"][a]:
             out.append(f"    {e['count']:>3} card{'' if e['count'] == 1 else 's'}  {e['label']}  ({e['id']})")
+            detail_lines(e, "          | ")
             card_lines(e["cards"], "          ")
     out.append("")
 

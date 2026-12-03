@@ -13,9 +13,13 @@ let ctx = null, master = null, fxOut = null, fxCardId = null, offline = false;
 const state = { get ctx(){ return ctx; }, get master(){ return master; } };
 let voices = new Map();   // id → voice
 let monoVoice = null, heldMono = [];
+// Mono is one voice (2026-12-03, the 808 Bass review: "should be monophonic, but it plays back polyphonic"). lastMono is the last voice a mono card
+// started, whatever stage it is in: held, released and ringing, or a one-shot playing out. The next note cuts it at that note's own start time
+// (cutVoice), so a scheduled demo, an offline render and a live key all cut the same way. monoVoice is only the voice whose key is still down.
+let lastMono = null; const CUT_S = 0.005;   // the cut is a 5 ms linear fade on the voice's own output gain, before the effects, so reverb and delay tails ring on
 // useContext: adopt a context the caller made (Node's OfflineAudioContext for the reference renders); the page lets audio() make a live one
 // opts.compressor === false bypasses the master compressor: node-web-audio-api 2.2.0's DynamicsCompressor runs away on fast onsets (a 1.6 ms step → gain 4e5, then NaN), so the offline render has to go without it
-function useContext(ac, isOffline, opts){ ctx = ac; offline = !!isOffline; fxOut = null; fxCardId = null; voices = new Map(); monoVoice = null; heldMono = []; master = ctx.createGain(); master.gain.value = 0.5; if (opts?.compressor === false){ master.connect(ctx.destination); return ctx; } const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; master.connect(comp); comp.connect(ctx.destination); return ctx; }
+function useContext(ac, isOffline, opts){ ctx = ac; offline = !!isOffline; fxOut = null; fxCardId = null; voices = new Map(); monoVoice = null; heldMono = []; lastMono = null; master = ctx.createGain(); master.gain.value = 0.5; if (opts?.compressor === false){ master.connect(ctx.destination); return ctx; } const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; master.connect(comp); comp.connect(ctx.destination); return ctx; }
 function audio(){ if (!ctx) useContext(new (globalThis.AudioContext || globalThis.webkitAudioContext)(), false); if (!offline && ctx.state === 'suspended') ctx.resume(); return ctx; }
 
 function fxChain(c){
@@ -95,14 +99,15 @@ function releaseEnv(param, t, env, base, exp){
 function noteOn(c, midi, vel, id, when){
   const ac = audio(); const t = when ?? ac.currentTime; const B = c.graph.blocks; const mods = c.graph.modulation || [];
   const velScale = (vel || 100) / 100;
-  const mono = /mono/.test(c.mode);
+  const mono = /mono/.test(c.mode); const strict = mono && !/poly/.test(c.mode);   // 'poly or mono' keeps the reading it had: a held note is released when the next starts, and tails may overlap
   const legato = /legato/.test(c.mode) && monoVoice && heldMono.length > 0;
-  if (mono && monoVoice && !legato){ voiceOff(monoVoice, t); monoVoice = null; }
+  if (strict && !legato){ cutVoice(lastMono, t); lastMono = null; monoVoice = null; heldMono = []; }
+  else if (mono && monoVoice && !legato){ voiceOff(monoVoice, t); monoVoice = null; }
   if (mono && legato){
     // slide: retune the running voice, no new envelopes
     const glide = word('glide', B.osc1?.glide === 'legato' ? ((c.taste||[]).find(x=>x.block==='osc1'&&x.param==='glide')?.default || 'short') : B.osc1?.glide, 0.06);
     for (const [slot, src] of Object.entries(monoVoice.sources)) for (const o of src.freqParams){ const hz = noteToHz(midi) * Math.pow(2, B[slot].octave || 0) * (src.ratio || 1); o.frequency.cancelScheduledValues(t); o.frequency.setValueAtTime(o.frequency.value, t); o.frequency.exponentialRampToValueAtTime(hz, t + Math.max(glide, 0.005)); }
-    heldMono.push(id); monoVoice.ids.push(id); return;
+    heldMono.push(id); monoVoice.ids.push(id); voices.set(id, monoVoice); return;   // the slid-to key is the voice's key too: without the entry its release was never seen and the note stuck (found 2026-12-03)
   }
   const v = { ids: [id], sources: {}, nodes: [], envs: [], t0: t };
   const hz = noteToHz(midi);
@@ -136,7 +141,8 @@ function noteOn(c, midi, vel, id, when){
     filters.push({ slot: fs, stages, base }); v.nodes.push(...stages);
   }
   // amp
-  const amp = ac.createGain(); amp.gain.value = 0; node.connect(amp); const pan = ac.createStereoPanner(); amp.connect(pan); pan.connect(fx); v.amp = amp; v.pan = pan; v.nodes.push(amp, pan);
+  const amp = ac.createGain(); amp.gain.value = 0; node.connect(amp); const pan = ac.createStereoPanner(); amp.connect(pan); v.amp = amp; v.pan = pan; v.nodes.push(amp, pan);
+  if (strict){ const cut = ac.createGain(); pan.connect(cut); cut.connect(fx); v.cut = cut; v.nodes.push(cut); } else pan.connect(fx);   // a poly voice is wired as it always was
   const ampLevel = word('level', B.amp?.level || 'full', 0.8) * (0.4 + 0.6 * velScale) * polyGain();
   // envelopes and LFOs by route
   const envOf = slot => envTimes(B[slot]?.shape);
@@ -172,12 +178,24 @@ function noteOn(c, midi, vel, id, when){
   }
   if (!ampEnv){ ampEnv = { a: 0.005, d: 0.1, s: 1, r: 0.1 }; applyEnv(amp.gain, t, ampEnv, ampLevel, 0, false); v.envs.push({ param: amp.gain, env: ampEnv, base: 0, exp: false }); }
   v.ampEnv = ampEnv; v.oneShot = !!(B.aenv?.one_shot);
-  voices.set(id, v); if (mono){ monoVoice = v; heldMono = [id]; }
+  voices.set(id, v); if (mono){ monoVoice = v; heldMono = [id]; } if (strict) lastMono = v;
   if (v.oneShot){ const end = t + ampEnv.a + ampEnv.d + 0.05; voiceOff(v, end, true); if (mono){ monoVoice = null; heldMono = []; } }
   return v;
 }
+// cutVoice: silence a mono voice at t, in CUT_S. The fade is on v.cut, a gain no envelope writes to, so it does not matter what the amp envelope
+// has scheduled (a release that starts later, a one-shot's end) and nothing has to be cancelled: that is what lets it work offline, where
+// cancelAndHoldAtTime cannot be trusted. A voice already released keeps the oscillator stop its release set; one still held is stopped here.
+function cutVoice(v, t){
+  if (!v || !v.cut || v.wasCut) return; v.wasCut = true;
+  v.cut.gain.setValueAtTime(1, t); v.cut.gain.linearRampToValueAtTime(0, t + CUT_S);
+  if (v.released) return;
+  v.released = true; const end = t + CUT_S + 0.02;
+  for (const s of Object.values(v.sources)) for (const o of s.oscs) { try { o.stop(end); } catch(e){} }
+  if (!offline) setTimeout(() => { for (const n of v.nodes) { try { n.disconnect(); } catch(e){} } }, Math.max(0, end - ctx.currentTime) * 1000 + 200);
+  for (const id of v.ids) voices.delete(id);
+}
 function voiceOff(v, t, already){
-  const ac = ctx; for (const e of v.envs) releaseEnv(e.param, t, e.env, e.base, e.exp);
+  const ac = ctx; v.released = true; for (const e of v.envs) releaseEnv(e.param, t, e.env, e.base, e.exp);
   const end = t + Math.max(v.ampEnv.r, 0.05) * 2 + 0.1;   // the target curve needs ~6 time constants (2 × release) to reach silence
   for (const s of Object.values(v.sources)) for (const o of s.oscs) { try { o.stop(end); } catch(e){} }
   if (!offline) setTimeout(() => { for (const n of v.nodes) { try { n.disconnect(); } catch(e){} } }, (end - ac.currentTime) * 1000 + 200);
