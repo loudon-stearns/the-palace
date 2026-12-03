@@ -377,7 +377,7 @@ function onPress(el, fn){ if (!el) return; let pressed = false; const down = e =
 const app = document.getElementById('app');
 let curCard = null;   // the card on screen, or null on the catalog, the vocabulary and the worklist
 function setPage(kind){ app.classList.toggle('cardpage', kind === 'card'); app.parentNode.classList.toggle('wide', kind === 'card'); }   // a card page is wider: the review panel docks at its right
-function route(){ closeWide(true); const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
+function route(){ closeWide(true); liftKeys(); const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
 window.addEventListener('hashchange', route);
 
 // ---------- catalog ----------
@@ -441,7 +441,7 @@ function renderCard(id){
     <div class="cell" style="border-left:1px solid var(--rule);padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:right">tier ${c.tier} · ${esc(c.mode)}<br>${esc(c.status)} · schema ${esc(c.schema.split('/')[1])}</div></div>
     <div class="play"><button class="btn primary" id="demo">▶ Play the default</button><button class="btn" id="stop">Stop</button><span class="hint">Plays the card's render pattern (${esc(notes)} at ${c.render?.tempo||120} bpm) on the reference voice, from the card's own settings and the vocabulary draft. <span class="assumed">Vocabulary numbers are ASSUMED until sat by ear.</span></span></div>
     <aside class="review" id="review"></aside>
-    <div class="keys"><div class="oct"><span class="hint" id="oct-range"></span><div class="row"><button class="btn" id="oct-down" title="An octave down (z)">Oct −</button><button class="btn" id="oct-up" title="An octave up (x)">Oct +</button></div><span class="hint">Keys: z down, x up</span></div><div class="keys" id="keys" style="padding:0;border:0"></div></div>
+    <div class="keys"><div class="oct"><span class="hint" id="oct-range"></span><div class="row"><button class="btn" id="oct-down" title="An octave down (z)">Oct −</button><button class="btn" id="oct-up" title="An octave up (x)">Oct +</button></div><span class="hint">The letters on the keys play them.<br>z and x: octave. c and v: velocity.</span></div><div class="keys" id="keys" style="padding:0;border:0"></div></div>
     <div class="play" style="background:none"><span class="hint" id="midi">MIDI: …</span></div>
     <div class="diagram">${SVGS.includes(id) ? `<img class="sheet-svg" src="sheets/${id}.svg" alt="signal-flow sheet">` : '<div class="sub">no sheet rendered for this card</div>'}</div>
     <div class="two"><div><h3>Essentials · what makes it this sound</h3>${kv(c.essentials||[], 'ess')}</div><div><h3>Taste · what you move</h3>${kv(c.taste||[], 'taste')}</div></div>
@@ -536,7 +536,7 @@ function drawReview(id){
     <div class="row"><button class="btn" id="rv-send" data-send>Send to the board</button><span class="hint" data-sendstate></span><a href="#/reviews" style="margin-left:auto">Worklist</a></div>
     <div class="pos" id="rv-said" data-said></div>
     <textarea class="field" data-sendout readonly hidden></textarea>
-    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, u for the next unreviewed, Esc to leave a field. Enter in a note or a description starts a new line.</div>`;
+    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, n for the next unreviewed, Esc to leave a field. Enter in a note or a description starts a new line.</div>`;
   const $ = sel => el.querySelector(sel);
   $('#rv-prev').addEventListener('click', () => goCard(-1)); $('#rv-next').addEventListener('click', () => goCard(1)); $('#rv-unrev').addEventListener('click', goUnreviewed);
   $('#rv-clean').addEventListener('click', () => { markClean(id); drawReview(id); });
@@ -572,15 +572,27 @@ function drawReview(id){
   $('#rv-send').addEventListener('click', sendToBoard);
   refreshVerdict(id); sendLine();
 }
-// keys on a card page: left and right for the previous and next card, u for the next unreviewed, z and x for the on-screen keyboard's octave (the DAW
+// keys on a card page: left and right for the previous and next card, n for the next unreviewed (it was u until 2026-12-03, when u became a piano
+// key), and the computer keyboard as Ableton Live lays it out: the A row plays the white keys and the W row the black, z and x move the octave,
+// c and v the velocity (the DAW
 // convention); never while typing in a field, never with a modifier held
 document.addEventListener('keydown', e => {
   if (wideEl){ if (e.key === 'Escape'){ e.preventDefault(); closeWide(); } return; }   // the wide writing view is open: the page keys rest
-  if (!curCard || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target;
+  if (e.metaKey || e.ctrlKey || e.altKey){ liftTyped(); return; }   // a shortcut, not a note; and macOS sends no keyup for a letter let go while Cmd is down, so what is held is let go here
+  if (!curCard) return; const t = e.target;
   if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)){ if (e.key === 'Escape') t.blur(); return; }
-  if (e.key === 'ArrowLeft') goCard(-1); else if (e.key === 'ArrowRight') goCard(1); else if (e.key === 'u' || e.key === 'U') goUnreviewed();
-  else if (!e.shiftKey && (e.key === 'z' || e.key === 'Z')){ if (!e.repeat) shiftOctave(-1); } else if (!e.shiftKey && (e.key === 'x' || e.key === 'X')){ if (!e.repeat) shiftOctave(1); } else return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k === 'ArrowLeft') goCard(-1); else if (k === 'ArrowRight') goCard(1); else if (k === 'n'){ if (!e.repeat) goUnreviewed(); }
+  else if (e.shiftKey) return;
+  else if (k === 'z'){ if (!e.repeat) shiftOctave(-1); } else if (k === 'x'){ if (!e.repeat) shiftOctave(1); }
+  else if (k === 'c'){ if (!e.repeat) shiftVelocity(-1); } else if (k === 'v'){ if (!e.repeat) shiftVelocity(1); }
+  else if (!typeDown(e)) return;
   e.preventDefault(); });
+// A typed note ends when its key comes up, wherever the focus has gone by then; and everything held ends when the window loses the keyboard,
+// because the keyup that would have ended it goes to another window.
+document.addEventListener('keyup', e => typeUp(e.code));
+window.addEventListener('blur', () => liftKeys());
+document.addEventListener('visibilitychange', () => { if (document.hidden) liftKeys(); });
 // the worklist (#/reviews): the whole review as it stands in this browser, the Send, and where a backup file leaves and enters
 const HOME_URL = 'http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html';   // the page as the answers server serves it; a bare folder URL is a 404 there
 function renderReviews(){
@@ -833,14 +845,30 @@ function playLadder(table){ stopAll(); const ac = audio(); let t = ac.currentTim
 function bindKeyButton(el, onDown){ let demo = null; const down = e => { e.preventDefault(); if (demo) demo.off(); demo = onDown(); el.classList.add('on'); }; const up = () => { if (demo){ demo.off(); demo = null; } el.classList.remove('on'); }; el.addEventListener('mousedown', down); el.addEventListener('touchstart', down, {passive:false}); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up); }
 // ---------- keyboard ----------
 const KEYNAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-// The keys show two octaves, C to C. They open centred on the card's render note or notes, so a bass card opens low, and each card opens at its
+// The keys show two octaves, C to C, and each key the computer keyboard plays carries its letter. They open centred on the card's render note or notes, so a bass card opens low, and each card opens at its
 // own place: a shift made on one card is not carried to the next. The octave buttons and z / x move the base an octave; a key held at that moment
 // is lifted first, because its element is about to go and its mouseup would never come. MIDI input does not read the base.
 let keyCard = null, keyBase = 48; const keysDown = new Set(); const KEY_LO = 0, KEY_HI = 96;   // the base runs C-1 to C7, so the top key stays inside MIDI's 0–127
 const keyName = n => KEYNAMES[n % 12] + (Math.floor(n / 12) - 1);
 function defaultKeyBase(c){ const r = c.render?.note; const ns = (Array.isArray(r) ? r : [r || 'C3']).map(nameToMidi); const mid = (Math.min(...ns) + Math.max(...ns)) / 2;
   return Math.max(KEY_LO, Math.min(KEY_HI, 12 * Math.round(mid / 12) - 12)); }   // the C whose two octaves have their middle C nearest the middle of the render notes
-function liftKeys(){ for (const n of keysDown) noteOff('key' + n); keysDown.clear(); document.querySelectorAll('#keys .key.down').forEach(k => k.classList.remove('down')); }
+// The computer keyboard, laid out as in Ableton Live (2026-12-03, the Neuro Bass review: "make the keyboard respond to qwerty keyboard, including all
+// ableton standards"). A is the C at the left of the on-screen keys, so the sixteen letters always land on keys that are showing, and they move with
+// the octave. A key held sounds until it comes up; the keyboard's own repeat starts nothing; several at once are a chord. `typed` remembers which
+// physical key (event.code) started which note, so the right note ends even if Shift or Caps Lock changed the letter in between.
+const QWERTY = { a:0, w:1, s:2, e:3, d:4, f:5, t:6, g:7, y:8, h:9, u:10, j:11, k:12, o:13, l:14, p:15 };
+const LETTER_AT = Object.fromEntries(Object.entries(QWERTY).map(([k, off]) => [off, k.toUpperCase()]));
+const VELS = [1, 20, 40, 60, 80, 100, 120, 127]; let keyVel = 100;   // c and v step by 20, as in Live; the mouse plays at the same velocity
+const typed = new Map();
+const keyEl = n => document.querySelector('#keys .key[data-n="' + n + '"]');
+function typeDown(e){ const off = QWERTY[e.key.toLowerCase()]; if (off === undefined || !keyCard || !document.getElementById('keys')) return false;
+  const n = keyBase + off; if (e.repeat || typed.has(e.code) || [...typed.values()].includes(n)) return true;
+  typed.set(e.code, n); noteOn(keyCard, n, keyVel, 'typed' + n); keyEl(n)?.classList.add('down'); return true; }
+function typeUp(code){ const n = typed.get(code); if (n === undefined) return; typed.delete(code); noteOff('typed' + n); if (!keysDown.has(n)) keyEl(n)?.classList.remove('down'); }
+function liftTyped(){ for (const [code] of [...typed]) typeUp(code); }
+function shiftVelocity(d){ if (!keyCard || !document.getElementById('keys')) return; keyVel = VELS[Math.max(0, Math.min(VELS.length - 1, VELS.indexOf(keyVel) + d))]; drawKeyInfo(); }
+function drawKeyInfo(){ const range = document.getElementById('oct-range'); if (range) range.textContent = keyName(keyBase) + ' – ' + keyName(keyBase + 24) + ', velocity ' + keyVel; }
+function liftKeys(){ liftTyped(); for (const n of keysDown) noteOff('key' + n); keysDown.clear(); document.querySelectorAll('#keys .key.down').forEach(k => k.classList.remove('down')); }
 function shiftOctave(d){ if (!keyCard || !document.getElementById('keys')) return; const to = Math.max(KEY_LO, Math.min(KEY_HI, keyBase + 12 * d)); if (to === keyBase) return; liftKeys(); keyBase = to; drawKeys(); }
 function buildKeys(c){ liftKeys(); keyCard = c; keyBase = defaultKeyBase(c); drawKeys();
   onPress(document.getElementById('oct-down'), () => shiftOctave(-1)); onPress(document.getElementById('oct-up'), () => shiftOctave(1)); }
@@ -848,14 +876,17 @@ function drawKeys(){
   const c = keyCard; const el = document.getElementById('keys'); if (!el) return; el.innerHTML = '';
   for (let n = keyBase; n <= keyBase + 24; n++){
     const k = document.createElement('div'); const black = [1,3,6,8,10].includes(n % 12);
-    k.className = 'key' + (black ? ' black' : ''); if (n % 12 === 0) k.textContent = keyName(n);
-    const down = e => { e.preventDefault(); k.classList.add('down'); keysDown.add(n); noteOn(c, n, 100, 'key' + n); };
-    const up = () => { if (!keysDown.delete(n)) return; k.classList.remove('down'); noteOff('key' + n); };
+    k.className = 'key' + (black ? ' black' : ''); k.dataset.n = n; const letter = LETTER_AT[n - keyBase];
+    if (black) k.textContent = letter || '';
+    else { const top = document.createElement('span'), foot = document.createElement('span'); top.textContent = letter || ''; foot.textContent = n % 12 === 0 ? keyName(n) : '';   // a white key's letter sits at its top, clear of the black keys; a C keeps its name at the foot
+      k.style.flexDirection = 'column'; k.style.alignItems = 'center'; k.style.justifyContent = 'space-between'; k.style.paddingTop = '4px'; k.append(top, foot); }
+    const down = e => { e.preventDefault(); k.classList.add('down'); keysDown.add(n); noteOn(c, n, keyVel, 'key' + n); };
+    const up = () => { if (!keysDown.delete(n)) return; if (![...typed.values()].includes(n)) k.classList.remove('down'); noteOff('key' + n); };
     k.addEventListener('mousedown', down); k.addEventListener('mouseup', up); k.addEventListener('mouseleave', up);
     k.addEventListener('touchstart', down, {passive:false}); k.addEventListener('touchend', up); k.addEventListener('touchcancel', up);
     el.appendChild(k);
   }
-  const range = document.getElementById('oct-range'); if (range) range.textContent = keyName(keyBase) + ' – ' + keyName(keyBase + 24);
+  drawKeyInfo();
   const dn = document.getElementById('oct-down'), upb = document.getElementById('oct-up'); if (dn) dn.disabled = keyBase <= KEY_LO; if (upb) upb.disabled = keyBase >= KEY_HI;
 }
 

@@ -84,22 +84,59 @@ function fxChain(c){
 }
 
 function makeOsc(ac, b, hz, t){
-  // one source block → {node (output gain), oscs[], gainParam}; unison fans out detuned copies
+  // one source block → {node (output gain), oscs[], freqParams[], peak}; unison fans out detuned copies
+  // A lone oscillator with a detune word is tuned that many cents sharp (2026-12-03: it was left at zero, so the Reese's two saws never beat).
+  // peak is how far the block's own sum can rise above one full-scale wave when its copies line up: √n for a stack of n at 1/√n each.
   const out = ac.createGain(); const wave = b.wave || 'saw'; const oscs = [];
   const n = Math.max(1, parseInt(b.unison) || 1); const spread = word('detune', b.detune, n > 1 ? 30 : 0);
   if (wave === 'noise'){
     const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random()*2-1;
-    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(out); src.start(t); oscs.push(src); return { node: out, oscs, freqParams: [] };
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(out); src.start(t); oscs.push(src); return { node: out, oscs, freqParams: [], peak: 1 };
   }
   const type = { saw: 'sawtooth', square: 'square', pulse: 'square', triangle: 'triangle', sine: 'sine' }[wave] || 'sawtooth';
   const freqParams = [];
   for (let i = 0; i < n; i++){
     const o = ac.createOscillator(); o.type = type; o.frequency.value = hz * Math.pow(2, (b.octave || 0));
-    const cents = n > 1 ? (i / (n-1) - 0.5) * spread : 0; o.detune.value = cents;
+    const cents = n > 1 ? (i / (n-1) - 0.5) * spread : spread; o.detune.value = cents;
     const g = ac.createGain(); g.gain.value = 1 / Math.sqrt(n); const p = ac.createStereoPanner(); p.pan.value = n > 1 ? (i / (n-1) - 0.5) * 1.4 : 0;
     o.connect(g); g.connect(p); p.connect(out); o.start(t); oscs.push(o); freqParams.push(o);
   }
-  return { node: out, oscs, freqParams };
+  return { node: out, oscs, freqParams, peak: Math.sqrt(n) };
+}
+
+// ---------- hard sync (2026-12-03, the Sync Bass review: "a noisey mess during the first portion of the sound. Lets examine our sync algorhithm") ----------
+// Until now a sync edge was played as FM. This is the real thing for a saw slave: its phase restarts each time the master completes a cycle.
+// A synced saw at slave/master ratio r is, exactly, a sum of saws at the MASTER's pitch: with J = ceil(r) - 1 resets inside a master cycle,
+//     slave(φ) = (r - J) · saw(φ) + Σ j=1..J saw(φ - j/r)          (plus a constant, which is dropped)
+// that is, one saw at the master's pitch and J copies of it, each delayed by j slave periods. Every term is the context's own band-limited
+// sawtooth, so the sum is band-limited by construction: no naive phase reset, nothing to alias, and no worklet (it runs the same in the
+// browser and in node-web-audio-api's offline context). A delay line interpolates, which softens the very top a little; that is the cost.
+// The slave's pitch moves the timbre, so it has to be modulated: `bus` carries the slave's pitch offset in cents, and whatever would have
+// written an oscillator's detune (the pitch envelope, an LFO) writes bus.offset instead. Waveshapers turn that one signal into each term's
+// delay time and gain, so a sweep is continuous. A copy whose reset has not entered the cycle yet (r ≤ j) is switched off; at the moment it
+// switches on its delay is one whole master cycle, where it equals the undelayed saw, and the undelayed saw's gain steps down by the same 1.
+// Limits: the delays are set from the pitch the note starts on (a later glide moves the pitch but not the reset points); the first master
+// cycle of a note is short of the copies still in the delay lines; a slave that is not a saw falls back to the old FM reading, with a warning.
+function makeSyncSaw(ac, hzM, hzS, t, cLo, cHi){
+  const out = ac.createGain(); const T0 = 1 / hzM, r0 = hzS / hzM; const rOf = c => r0 * Math.pow(2, c / 1200);
+  const osc = ac.createOscillator(); osc.type = 'sawtooth'; osc.frequency.value = hzM;
+  const bus = ac.createConstantSource(); bus.offset.value = 0; const kept = [osc, bus];
+  const J = Math.max(0, Math.ceil(rOf(cHi) - 1e-9) - 1); const a0 = ac.createGain(); osc.connect(a0); a0.connect(out);
+  if (cHi - cLo < 1e-6){                                   // the slave's pitch never moves: fixed delays, no shapers
+    const Jr = Math.max(0, Math.ceil(r0 - 1e-9) - 1); a0.gain.value = r0 - Jr;
+    for (let j = 1; j <= Jr; j++){ const d = ac.createDelay(T0 * 1.1 + 0.005); d.delayTime.value = j / hzS; osc.connect(d); d.connect(out); }
+  } else {
+    const N = 4097, span = cHi - cLo; const scale = ac.createGain(); scale.gain.value = 2 / span; bus.connect(scale);
+    const bias = ac.createConstantSource(); bias.offset.value = -1 - cLo * 2 / span; kept.push(bias); const pos = ac.createGain(); scale.connect(pos); bias.connect(pos);   // pos: the offset mapped onto the shapers' -1..1
+    const a0c = new Float32Array(N), gc = [], dc = []; for (let j = 1; j <= J; j++){ gc.push(new Float32Array(N)); dc.push(new Float32Array(N)); }
+    for (let i = 0; i < N; i++){ const r = rOf(cLo + span * i / (N - 1)); let on = 0; for (let j = 1; j <= J; j++){ const live = r > j ? 1 : 0; gc[j - 1][i] = live; dc[j - 1][i] = Math.min(j / (hzM * r), T0); on += live; } a0c[i] = r - on; }
+    const shape = (curve, param) => { const ws = ac.createWaveShaper(); ws.curve = curve; pos.connect(ws); ws.connect(param); };
+    a0.gain.value = 0; shape(a0c, a0.gain);
+    for (let j = 1; j <= J; j++){ const d = ac.createDelay(T0 * 1.1 + 0.005); d.delayTime.value = 0; const g = ac.createGain(); g.gain.value = 0; osc.connect(d); d.connect(g); g.connect(out); shape(dc[j - 1], d.delayTime); shape(gc[j - 1], g.gain); }
+  }
+  for (const n of kept) n.start(t);
+  const still = { still: true, value: hzS, cancelScheduledValues(){}, setValueAtTime(){}, exponentialRampToValueAtTime(){}, linearRampToValueAtTime(){}, setTargetAtTime(){} };   // the slave has no frequency of its own to retune: the pair moves with the master
+  return { node: out, oscs: kept, freqParams: [{ frequency: still, detune: bus.offset }], carrier: osc, peak: 1 };
 }
 
 function envTimes(shape){ const a = word('time', shape?.a, 0.01), d = word('time', shape?.d, 0.3), s = word('level', shape?.s, 0.7); let r = shape?.r === 'same as decay' ? d : word('time', shape?.r, 0.2); return { a, d, s, r }; }
@@ -144,19 +181,39 @@ function noteOn(c, midi, vel, id, when){
   const sourceSlots = ['osc1','osc2','sub','noise'].filter(s => B[s]);
   const audioEdges = c.graph.audio;
   const feedsOsc = {}; audioEdges.forEach(e => { if (e.length === 3) feedsOsc[e[0]] = { to: e[1], jack: e[2] }; });
+  const ratioOf = b => { let ratio = 1; if (b.ratio) { const m = String(b.ratio).split(':'); if (m.length === 2) ratio = parseFloat(m[0]) / parseFloat(m[1]); } return ratio; };
+  // a sync edge reads [master, slave, sync]: the master sets the pitch and is not heard, the slave is heard (every card with one is written this way)
+  const syncMaster = {}; for (const [m, f] of Object.entries(feedsOsc)) if (f.jack === 'sync' && B[m] && B[f.to]){
+    if ((B[f.to].wave || 'saw') === 'saw' && !(parseInt(B[f.to].unison) > 1)) syncMaster[f.to] = m; else console.warn(`sync: ${f.to} is not a single saw, so the edge is played as FM`); }
+  // how far the routes onto a block's pitch can move it, in cents (the same numbers the routes below use)
+  const pitchSpan = slot => { let lo = 0, hi = 0; for (const m of mods){ if (m.to !== slot + '.pitch') continue;
+      if (m.from === 'menv'){ const cents = word('pitch_amount', m.amount || 'about an octave', 1200); lo = Math.min(lo, cents); hi = Math.max(hi, cents); }
+      else if (/^lfo/.test(m.from) && B[m.from]){ const depthWord = (c.taste||[]).find(x => x.block === m.from && x.param === 'depth')?.default || m.amount || 'little'; const cents = Math.abs(word('amount', depthWord, 0.5) / 5 * 100); lo -= cents; hi += cents; } }
+    return [lo, hi]; };
   for (const s of sourceSlots){
-    const b = B[s]; let ratio = 1; if (b.ratio) { const m = String(b.ratio).split(':'); if (m.length === 2) ratio = parseFloat(m[0]) / parseFloat(m[1]); }
+    if (syncMaster[s] || Object.values(syncMaster).includes(s)) continue;
+    const b = B[s]; const ratio = ratioOf(b);
     const src = makeOsc(ac, b, hz * ratio, t); src.ratio = ratio; v.sources[s] = src; v.nodes.push(src.node);
+  }
+  for (const [sl, m] of Object.entries(syncMaster)){
+    const bm = B[m], bs = B[sl]; const hzM = hz * ratioOf(bm) * Math.pow(2, bm.octave || 0), hzS = hz * ratioOf(bs) * Math.pow(2, (bs.octave || 0) + word('detune', bs.detune, 0) / 1200);
+    const [lo, hi] = pitchSpan(sl); const src = makeSyncSaw(ac, hzM, hzS, t, lo, hi); src.ratio = ratioOf(bs); v.sources[sl] = src; v.nodes.push(src.node);
+    v.sources[m] = { node: ac.createGain(), oscs: [], freqParams: [src.carrier], ratio: ratioOf(bm), peak: 0 };   // the master is the pitch of the pair: what retunes it retunes the saw the slave is made of
   }
   // mixer levels (taste default or essential 'level' for that source), FM routing
   const levelWord = s => (c.essentials||[]).find(e=>e.block===s&&e.param==='level')?.value ?? (c.taste||[]).find(e=>e.block===s&&e.param==='level')?.default ?? B[s].level ?? 'full';
-  const mix = ac.createGain(); v.mixNode = mix;
+  const mix = ac.createGain(); v.mixNode = mix; let peakSum = 0;
   for (const s of sourceSlots){
     const src = v.sources[s];
-    if (feedsOsc[s]){                       // modulator oscillator → carrier frequency (FM) or sync (approximated as FM)
-      const tgt = v.sources[feedsOsc[s].to]; const idx = word('fm_index', B[s].level || 'half', 3); const g = ac.createGain(); g.gain.value = idx * hz * src.ratio; src.node.connect(g); tgt.freqParams.forEach(o => g.connect(o.frequency)); src.indexGain = g; src.indexBase = g.gain.value;
-    } else { src.node.gain.value = word('level', levelWord(s), 1); src.node.connect(mix); }
+    if (syncMaster[feedsOsc[s]?.to] === s) continue;   // a sync master: nothing of it is heard, and the slave was built on its pitch above
+    if (feedsOsc[s]){                       // modulator oscillator → carrier frequency (FM); a sync edge onto a slave that is not a saw is still read this way
+      const tgt = v.sources[feedsOsc[s].to]; const idx = word('fm_index', B[s].level || 'half', 3); const g = ac.createGain(); g.gain.value = idx * hz * src.ratio; src.node.connect(g); tgt.freqParams.forEach(o => { if (!o.frequency.still) g.connect(o.frequency); }); src.indexGain = g; src.indexBase = g.gain.value;
+    } else { const lv = word('level', levelWord(s), 1); src.node.gain.value = lv; src.node.connect(mix); peakSum += Math.abs(lv) * (src.peak || 1); }
   }
+  // Mixer headroom (2026-12-03, the Reese Bass review: "the sound distorts on some notes"). Sources that beat, and the copies in a unison stack, line
+  // up from time to time and their peaks add, so two full saws reached twice full scale and clipped the output. The mixer now scales its sum so
+  // that everything lined up at once is one full-scale wave: a card's level words set the balance between its sources, never the overload.
+  mix.gain.value = 1 / Math.max(1, peakSum);
   // filters
   let node = mix; const filters = [];
   for (const fs of ['filter1','filter2']){
@@ -810,7 +867,7 @@ function onPress(el, fn){ if (!el) return; let pressed = false; const down = e =
 const app = document.getElementById('app');
 let curCard = null;   // the card on screen, or null on the catalog, the vocabulary and the worklist
 function setPage(kind){ app.classList.toggle('cardpage', kind === 'card'); app.parentNode.classList.toggle('wide', kind === 'card'); }   // a card page is wider: the review panel docks at its right
-function route(){ closeWide(true); const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
+function route(){ closeWide(true); liftKeys(); const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
 window.addEventListener('hashchange', route);
 
 // ---------- catalog ----------
@@ -874,7 +931,7 @@ function renderCard(id){
     <div class="cell" style="border-left:1px solid var(--rule);padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:right">tier ${c.tier} · ${esc(c.mode)}<br>${esc(c.status)} · schema ${esc(c.schema.split('/')[1])}</div></div>
     <div class="play"><button class="btn primary" id="demo">▶ Play the default</button><button class="btn" id="stop">Stop</button><span class="hint">Plays the card's render pattern (${esc(notes)} at ${c.render?.tempo||120} bpm) on the reference voice, from the card's own settings and the vocabulary draft. <span class="assumed">Vocabulary numbers are ASSUMED until sat by ear.</span></span></div>
     <aside class="review" id="review"></aside>
-    <div class="keys"><div class="oct"><span class="hint" id="oct-range"></span><div class="row"><button class="btn" id="oct-down" title="An octave down (z)">Oct −</button><button class="btn" id="oct-up" title="An octave up (x)">Oct +</button></div><span class="hint">Keys: z down, x up</span></div><div class="keys" id="keys" style="padding:0;border:0"></div></div>
+    <div class="keys"><div class="oct"><span class="hint" id="oct-range"></span><div class="row"><button class="btn" id="oct-down" title="An octave down (z)">Oct −</button><button class="btn" id="oct-up" title="An octave up (x)">Oct +</button></div><span class="hint">The letters on the keys play them.<br>z and x: octave. c and v: velocity.</span></div><div class="keys" id="keys" style="padding:0;border:0"></div></div>
     <div class="play" style="background:none"><span class="hint" id="midi">MIDI: …</span></div>
     <div class="diagram">${SVGS.includes(id) ? `<img class="sheet-svg" src="sheets/${id}.svg" alt="signal-flow sheet">` : '<div class="sub">no sheet rendered for this card</div>'}</div>
     <div class="two"><div><h3>Essentials · what makes it this sound</h3>${kv(c.essentials||[], 'ess')}</div><div><h3>Taste · what you move</h3>${kv(c.taste||[], 'taste')}</div></div>
@@ -969,7 +1026,7 @@ function drawReview(id){
     <div class="row"><button class="btn" id="rv-send" data-send>Send to the board</button><span class="hint" data-sendstate></span><a href="#/reviews" style="margin-left:auto">Worklist</a></div>
     <div class="pos" id="rv-said" data-said></div>
     <textarea class="field" data-sendout readonly hidden></textarea>
-    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, u for the next unreviewed, Esc to leave a field. Enter in a note or a description starts a new line.</div>`;
+    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, n for the next unreviewed, Esc to leave a field. Enter in a note or a description starts a new line.</div>`;
   const $ = sel => el.querySelector(sel);
   $('#rv-prev').addEventListener('click', () => goCard(-1)); $('#rv-next').addEventListener('click', () => goCard(1)); $('#rv-unrev').addEventListener('click', goUnreviewed);
   $('#rv-clean').addEventListener('click', () => { markClean(id); drawReview(id); });
@@ -1005,15 +1062,27 @@ function drawReview(id){
   $('#rv-send').addEventListener('click', sendToBoard);
   refreshVerdict(id); sendLine();
 }
-// keys on a card page: left and right for the previous and next card, u for the next unreviewed, z and x for the on-screen keyboard's octave (the DAW
+// keys on a card page: left and right for the previous and next card, n for the next unreviewed (it was u until 2026-12-03, when u became a piano
+// key), and the computer keyboard as Ableton Live lays it out: the A row plays the white keys and the W row the black, z and x move the octave,
+// c and v the velocity (the DAW
 // convention); never while typing in a field, never with a modifier held
 document.addEventListener('keydown', e => {
   if (wideEl){ if (e.key === 'Escape'){ e.preventDefault(); closeWide(); } return; }   // the wide writing view is open: the page keys rest
-  if (!curCard || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target;
+  if (e.metaKey || e.ctrlKey || e.altKey){ liftTyped(); return; }   // a shortcut, not a note; and macOS sends no keyup for a letter let go while Cmd is down, so what is held is let go here
+  if (!curCard) return; const t = e.target;
   if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)){ if (e.key === 'Escape') t.blur(); return; }
-  if (e.key === 'ArrowLeft') goCard(-1); else if (e.key === 'ArrowRight') goCard(1); else if (e.key === 'u' || e.key === 'U') goUnreviewed();
-  else if (!e.shiftKey && (e.key === 'z' || e.key === 'Z')){ if (!e.repeat) shiftOctave(-1); } else if (!e.shiftKey && (e.key === 'x' || e.key === 'X')){ if (!e.repeat) shiftOctave(1); } else return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k === 'ArrowLeft') goCard(-1); else if (k === 'ArrowRight') goCard(1); else if (k === 'n'){ if (!e.repeat) goUnreviewed(); }
+  else if (e.shiftKey) return;
+  else if (k === 'z'){ if (!e.repeat) shiftOctave(-1); } else if (k === 'x'){ if (!e.repeat) shiftOctave(1); }
+  else if (k === 'c'){ if (!e.repeat) shiftVelocity(-1); } else if (k === 'v'){ if (!e.repeat) shiftVelocity(1); }
+  else if (!typeDown(e)) return;
   e.preventDefault(); });
+// A typed note ends when its key comes up, wherever the focus has gone by then; and everything held ends when the window loses the keyboard,
+// because the keyup that would have ended it goes to another window.
+document.addEventListener('keyup', e => typeUp(e.code));
+window.addEventListener('blur', () => liftKeys());
+document.addEventListener('visibilitychange', () => { if (document.hidden) liftKeys(); });
 // the worklist (#/reviews): the whole review as it stands in this browser, the Send, and where a backup file leaves and enters
 const HOME_URL = 'http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html';   // the page as the answers server serves it; a bare folder URL is a 404 there
 function renderReviews(){
@@ -1266,14 +1335,30 @@ function playLadder(table){ stopAll(); const ac = audio(); let t = ac.currentTim
 function bindKeyButton(el, onDown){ let demo = null; const down = e => { e.preventDefault(); if (demo) demo.off(); demo = onDown(); el.classList.add('on'); }; const up = () => { if (demo){ demo.off(); demo = null; } el.classList.remove('on'); }; el.addEventListener('mousedown', down); el.addEventListener('touchstart', down, {passive:false}); el.addEventListener('mouseup', up); el.addEventListener('mouseleave', up); el.addEventListener('touchend', up); el.addEventListener('touchcancel', up); }
 // ---------- keyboard ----------
 const KEYNAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-// The keys show two octaves, C to C. They open centred on the card's render note or notes, so a bass card opens low, and each card opens at its
+// The keys show two octaves, C to C, and each key the computer keyboard plays carries its letter. They open centred on the card's render note or notes, so a bass card opens low, and each card opens at its
 // own place: a shift made on one card is not carried to the next. The octave buttons and z / x move the base an octave; a key held at that moment
 // is lifted first, because its element is about to go and its mouseup would never come. MIDI input does not read the base.
 let keyCard = null, keyBase = 48; const keysDown = new Set(); const KEY_LO = 0, KEY_HI = 96;   // the base runs C-1 to C7, so the top key stays inside MIDI's 0–127
 const keyName = n => KEYNAMES[n % 12] + (Math.floor(n / 12) - 1);
 function defaultKeyBase(c){ const r = c.render?.note; const ns = (Array.isArray(r) ? r : [r || 'C3']).map(nameToMidi); const mid = (Math.min(...ns) + Math.max(...ns)) / 2;
   return Math.max(KEY_LO, Math.min(KEY_HI, 12 * Math.round(mid / 12) - 12)); }   // the C whose two octaves have their middle C nearest the middle of the render notes
-function liftKeys(){ for (const n of keysDown) noteOff('key' + n); keysDown.clear(); document.querySelectorAll('#keys .key.down').forEach(k => k.classList.remove('down')); }
+// The computer keyboard, laid out as in Ableton Live (2026-12-03, the Neuro Bass review: "make the keyboard respond to qwerty keyboard, including all
+// ableton standards"). A is the C at the left of the on-screen keys, so the sixteen letters always land on keys that are showing, and they move with
+// the octave. A key held sounds until it comes up; the keyboard's own repeat starts nothing; several at once are a chord. `typed` remembers which
+// physical key (event.code) started which note, so the right note ends even if Shift or Caps Lock changed the letter in between.
+const QWERTY = { a:0, w:1, s:2, e:3, d:4, f:5, t:6, g:7, y:8, h:9, u:10, j:11, k:12, o:13, l:14, p:15 };
+const LETTER_AT = Object.fromEntries(Object.entries(QWERTY).map(([k, off]) => [off, k.toUpperCase()]));
+const VELS = [1, 20, 40, 60, 80, 100, 120, 127]; let keyVel = 100;   // c and v step by 20, as in Live; the mouse plays at the same velocity
+const typed = new Map();
+const keyEl = n => document.querySelector('#keys .key[data-n="' + n + '"]');
+function typeDown(e){ const off = QWERTY[e.key.toLowerCase()]; if (off === undefined || !keyCard || !document.getElementById('keys')) return false;
+  const n = keyBase + off; if (e.repeat || typed.has(e.code) || [...typed.values()].includes(n)) return true;
+  typed.set(e.code, n); noteOn(keyCard, n, keyVel, 'typed' + n); keyEl(n)?.classList.add('down'); return true; }
+function typeUp(code){ const n = typed.get(code); if (n === undefined) return; typed.delete(code); noteOff('typed' + n); if (!keysDown.has(n)) keyEl(n)?.classList.remove('down'); }
+function liftTyped(){ for (const [code] of [...typed]) typeUp(code); }
+function shiftVelocity(d){ if (!keyCard || !document.getElementById('keys')) return; keyVel = VELS[Math.max(0, Math.min(VELS.length - 1, VELS.indexOf(keyVel) + d))]; drawKeyInfo(); }
+function drawKeyInfo(){ const range = document.getElementById('oct-range'); if (range) range.textContent = keyName(keyBase) + ' – ' + keyName(keyBase + 24) + ', velocity ' + keyVel; }
+function liftKeys(){ liftTyped(); for (const n of keysDown) noteOff('key' + n); keysDown.clear(); document.querySelectorAll('#keys .key.down').forEach(k => k.classList.remove('down')); }
 function shiftOctave(d){ if (!keyCard || !document.getElementById('keys')) return; const to = Math.max(KEY_LO, Math.min(KEY_HI, keyBase + 12 * d)); if (to === keyBase) return; liftKeys(); keyBase = to; drawKeys(); }
 function buildKeys(c){ liftKeys(); keyCard = c; keyBase = defaultKeyBase(c); drawKeys();
   onPress(document.getElementById('oct-down'), () => shiftOctave(-1)); onPress(document.getElementById('oct-up'), () => shiftOctave(1)); }
@@ -1281,14 +1366,17 @@ function drawKeys(){
   const c = keyCard; const el = document.getElementById('keys'); if (!el) return; el.innerHTML = '';
   for (let n = keyBase; n <= keyBase + 24; n++){
     const k = document.createElement('div'); const black = [1,3,6,8,10].includes(n % 12);
-    k.className = 'key' + (black ? ' black' : ''); if (n % 12 === 0) k.textContent = keyName(n);
-    const down = e => { e.preventDefault(); k.classList.add('down'); keysDown.add(n); noteOn(c, n, 100, 'key' + n); };
-    const up = () => { if (!keysDown.delete(n)) return; k.classList.remove('down'); noteOff('key' + n); };
+    k.className = 'key' + (black ? ' black' : ''); k.dataset.n = n; const letter = LETTER_AT[n - keyBase];
+    if (black) k.textContent = letter || '';
+    else { const top = document.createElement('span'), foot = document.createElement('span'); top.textContent = letter || ''; foot.textContent = n % 12 === 0 ? keyName(n) : '';   // a white key's letter sits at its top, clear of the black keys; a C keeps its name at the foot
+      k.style.flexDirection = 'column'; k.style.alignItems = 'center'; k.style.justifyContent = 'space-between'; k.style.paddingTop = '4px'; k.append(top, foot); }
+    const down = e => { e.preventDefault(); k.classList.add('down'); keysDown.add(n); noteOn(c, n, keyVel, 'key' + n); };
+    const up = () => { if (!keysDown.delete(n)) return; if (![...typed.values()].includes(n)) k.classList.remove('down'); noteOff('key' + n); };
     k.addEventListener('mousedown', down); k.addEventListener('mouseup', up); k.addEventListener('mouseleave', up);
     k.addEventListener('touchstart', down, {passive:false}); k.addEventListener('touchend', up); k.addEventListener('touchcancel', up);
     el.appendChild(k);
   }
-  const range = document.getElementById('oct-range'); if (range) range.textContent = keyName(keyBase) + ' – ' + keyName(keyBase + 24);
+  drawKeyInfo();
   const dn = document.getElementById('oct-down'), upb = document.getElementById('oct-up'); if (dn) dn.disabled = keyBase <= KEY_LO; if (upb) upb.disabled = keyBase >= KEY_HI;
 }
 

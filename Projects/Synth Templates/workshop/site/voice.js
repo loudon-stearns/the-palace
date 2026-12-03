@@ -56,22 +56,59 @@ function fxChain(c){
 }
 
 function makeOsc(ac, b, hz, t){
-  // one source block → {node (output gain), oscs[], gainParam}; unison fans out detuned copies
+  // one source block → {node (output gain), oscs[], freqParams[], peak}; unison fans out detuned copies
+  // A lone oscillator with a detune word is tuned that many cents sharp (2026-12-03: it was left at zero, so the Reese's two saws never beat).
+  // peak is how far the block's own sum can rise above one full-scale wave when its copies line up: √n for a stack of n at 1/√n each.
   const out = ac.createGain(); const wave = b.wave || 'saw'; const oscs = [];
   const n = Math.max(1, parseInt(b.unison) || 1); const spread = word('detune', b.detune, n > 1 ? 30 : 0);
   if (wave === 'noise'){
     const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random()*2-1;
-    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(out); src.start(t); oscs.push(src); return { node: out, oscs, freqParams: [] };
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(out); src.start(t); oscs.push(src); return { node: out, oscs, freqParams: [], peak: 1 };
   }
   const type = { saw: 'sawtooth', square: 'square', pulse: 'square', triangle: 'triangle', sine: 'sine' }[wave] || 'sawtooth';
   const freqParams = [];
   for (let i = 0; i < n; i++){
     const o = ac.createOscillator(); o.type = type; o.frequency.value = hz * Math.pow(2, (b.octave || 0));
-    const cents = n > 1 ? (i / (n-1) - 0.5) * spread : 0; o.detune.value = cents;
+    const cents = n > 1 ? (i / (n-1) - 0.5) * spread : spread; o.detune.value = cents;
     const g = ac.createGain(); g.gain.value = 1 / Math.sqrt(n); const p = ac.createStereoPanner(); p.pan.value = n > 1 ? (i / (n-1) - 0.5) * 1.4 : 0;
     o.connect(g); g.connect(p); p.connect(out); o.start(t); oscs.push(o); freqParams.push(o);
   }
-  return { node: out, oscs, freqParams };
+  return { node: out, oscs, freqParams, peak: Math.sqrt(n) };
+}
+
+// ---------- hard sync (2026-12-03, the Sync Bass review: "a noisey mess during the first portion of the sound. Lets examine our sync algorhithm") ----------
+// Until now a sync edge was played as FM. This is the real thing for a saw slave: its phase restarts each time the master completes a cycle.
+// A synced saw at slave/master ratio r is, exactly, a sum of saws at the MASTER's pitch: with J = ceil(r) - 1 resets inside a master cycle,
+//     slave(φ) = (r - J) · saw(φ) + Σ j=1..J saw(φ - j/r)          (plus a constant, which is dropped)
+// that is, one saw at the master's pitch and J copies of it, each delayed by j slave periods. Every term is the context's own band-limited
+// sawtooth, so the sum is band-limited by construction: no naive phase reset, nothing to alias, and no worklet (it runs the same in the
+// browser and in node-web-audio-api's offline context). A delay line interpolates, which softens the very top a little; that is the cost.
+// The slave's pitch moves the timbre, so it has to be modulated: `bus` carries the slave's pitch offset in cents, and whatever would have
+// written an oscillator's detune (the pitch envelope, an LFO) writes bus.offset instead. Waveshapers turn that one signal into each term's
+// delay time and gain, so a sweep is continuous. A copy whose reset has not entered the cycle yet (r ≤ j) is switched off; at the moment it
+// switches on its delay is one whole master cycle, where it equals the undelayed saw, and the undelayed saw's gain steps down by the same 1.
+// Limits: the delays are set from the pitch the note starts on (a later glide moves the pitch but not the reset points); the first master
+// cycle of a note is short of the copies still in the delay lines; a slave that is not a saw falls back to the old FM reading, with a warning.
+function makeSyncSaw(ac, hzM, hzS, t, cLo, cHi){
+  const out = ac.createGain(); const T0 = 1 / hzM, r0 = hzS / hzM; const rOf = c => r0 * Math.pow(2, c / 1200);
+  const osc = ac.createOscillator(); osc.type = 'sawtooth'; osc.frequency.value = hzM;
+  const bus = ac.createConstantSource(); bus.offset.value = 0; const kept = [osc, bus];
+  const J = Math.max(0, Math.ceil(rOf(cHi) - 1e-9) - 1); const a0 = ac.createGain(); osc.connect(a0); a0.connect(out);
+  if (cHi - cLo < 1e-6){                                   // the slave's pitch never moves: fixed delays, no shapers
+    const Jr = Math.max(0, Math.ceil(r0 - 1e-9) - 1); a0.gain.value = r0 - Jr;
+    for (let j = 1; j <= Jr; j++){ const d = ac.createDelay(T0 * 1.1 + 0.005); d.delayTime.value = j / hzS; osc.connect(d); d.connect(out); }
+  } else {
+    const N = 4097, span = cHi - cLo; const scale = ac.createGain(); scale.gain.value = 2 / span; bus.connect(scale);
+    const bias = ac.createConstantSource(); bias.offset.value = -1 - cLo * 2 / span; kept.push(bias); const pos = ac.createGain(); scale.connect(pos); bias.connect(pos);   // pos: the offset mapped onto the shapers' -1..1
+    const a0c = new Float32Array(N), gc = [], dc = []; for (let j = 1; j <= J; j++){ gc.push(new Float32Array(N)); dc.push(new Float32Array(N)); }
+    for (let i = 0; i < N; i++){ const r = rOf(cLo + span * i / (N - 1)); let on = 0; for (let j = 1; j <= J; j++){ const live = r > j ? 1 : 0; gc[j - 1][i] = live; dc[j - 1][i] = Math.min(j / (hzM * r), T0); on += live; } a0c[i] = r - on; }
+    const shape = (curve, param) => { const ws = ac.createWaveShaper(); ws.curve = curve; pos.connect(ws); ws.connect(param); };
+    a0.gain.value = 0; shape(a0c, a0.gain);
+    for (let j = 1; j <= J; j++){ const d = ac.createDelay(T0 * 1.1 + 0.005); d.delayTime.value = 0; const g = ac.createGain(); g.gain.value = 0; osc.connect(d); d.connect(g); g.connect(out); shape(dc[j - 1], d.delayTime); shape(gc[j - 1], g.gain); }
+  }
+  for (const n of kept) n.start(t);
+  const still = { still: true, value: hzS, cancelScheduledValues(){}, setValueAtTime(){}, exponentialRampToValueAtTime(){}, linearRampToValueAtTime(){}, setTargetAtTime(){} };   // the slave has no frequency of its own to retune: the pair moves with the master
+  return { node: out, oscs: kept, freqParams: [{ frequency: still, detune: bus.offset }], carrier: osc, peak: 1 };
 }
 
 function envTimes(shape){ const a = word('time', shape?.a, 0.01), d = word('time', shape?.d, 0.3), s = word('level', shape?.s, 0.7); let r = shape?.r === 'same as decay' ? d : word('time', shape?.r, 0.2); return { a, d, s, r }; }
@@ -116,19 +153,39 @@ function noteOn(c, midi, vel, id, when){
   const sourceSlots = ['osc1','osc2','sub','noise'].filter(s => B[s]);
   const audioEdges = c.graph.audio;
   const feedsOsc = {}; audioEdges.forEach(e => { if (e.length === 3) feedsOsc[e[0]] = { to: e[1], jack: e[2] }; });
+  const ratioOf = b => { let ratio = 1; if (b.ratio) { const m = String(b.ratio).split(':'); if (m.length === 2) ratio = parseFloat(m[0]) / parseFloat(m[1]); } return ratio; };
+  // a sync edge reads [master, slave, sync]: the master sets the pitch and is not heard, the slave is heard (every card with one is written this way)
+  const syncMaster = {}; for (const [m, f] of Object.entries(feedsOsc)) if (f.jack === 'sync' && B[m] && B[f.to]){
+    if ((B[f.to].wave || 'saw') === 'saw' && !(parseInt(B[f.to].unison) > 1)) syncMaster[f.to] = m; else console.warn(`sync: ${f.to} is not a single saw, so the edge is played as FM`); }
+  // how far the routes onto a block's pitch can move it, in cents (the same numbers the routes below use)
+  const pitchSpan = slot => { let lo = 0, hi = 0; for (const m of mods){ if (m.to !== slot + '.pitch') continue;
+      if (m.from === 'menv'){ const cents = word('pitch_amount', m.amount || 'about an octave', 1200); lo = Math.min(lo, cents); hi = Math.max(hi, cents); }
+      else if (/^lfo/.test(m.from) && B[m.from]){ const depthWord = (c.taste||[]).find(x => x.block === m.from && x.param === 'depth')?.default || m.amount || 'little'; const cents = Math.abs(word('amount', depthWord, 0.5) / 5 * 100); lo -= cents; hi += cents; } }
+    return [lo, hi]; };
   for (const s of sourceSlots){
-    const b = B[s]; let ratio = 1; if (b.ratio) { const m = String(b.ratio).split(':'); if (m.length === 2) ratio = parseFloat(m[0]) / parseFloat(m[1]); }
+    if (syncMaster[s] || Object.values(syncMaster).includes(s)) continue;
+    const b = B[s]; const ratio = ratioOf(b);
     const src = makeOsc(ac, b, hz * ratio, t); src.ratio = ratio; v.sources[s] = src; v.nodes.push(src.node);
+  }
+  for (const [sl, m] of Object.entries(syncMaster)){
+    const bm = B[m], bs = B[sl]; const hzM = hz * ratioOf(bm) * Math.pow(2, bm.octave || 0), hzS = hz * ratioOf(bs) * Math.pow(2, (bs.octave || 0) + word('detune', bs.detune, 0) / 1200);
+    const [lo, hi] = pitchSpan(sl); const src = makeSyncSaw(ac, hzM, hzS, t, lo, hi); src.ratio = ratioOf(bs); v.sources[sl] = src; v.nodes.push(src.node);
+    v.sources[m] = { node: ac.createGain(), oscs: [], freqParams: [src.carrier], ratio: ratioOf(bm), peak: 0 };   // the master is the pitch of the pair: what retunes it retunes the saw the slave is made of
   }
   // mixer levels (taste default or essential 'level' for that source), FM routing
   const levelWord = s => (c.essentials||[]).find(e=>e.block===s&&e.param==='level')?.value ?? (c.taste||[]).find(e=>e.block===s&&e.param==='level')?.default ?? B[s].level ?? 'full';
-  const mix = ac.createGain(); v.mixNode = mix;
+  const mix = ac.createGain(); v.mixNode = mix; let peakSum = 0;
   for (const s of sourceSlots){
     const src = v.sources[s];
-    if (feedsOsc[s]){                       // modulator oscillator → carrier frequency (FM) or sync (approximated as FM)
-      const tgt = v.sources[feedsOsc[s].to]; const idx = word('fm_index', B[s].level || 'half', 3); const g = ac.createGain(); g.gain.value = idx * hz * src.ratio; src.node.connect(g); tgt.freqParams.forEach(o => g.connect(o.frequency)); src.indexGain = g; src.indexBase = g.gain.value;
-    } else { src.node.gain.value = word('level', levelWord(s), 1); src.node.connect(mix); }
+    if (syncMaster[feedsOsc[s]?.to] === s) continue;   // a sync master: nothing of it is heard, and the slave was built on its pitch above
+    if (feedsOsc[s]){                       // modulator oscillator → carrier frequency (FM); a sync edge onto a slave that is not a saw is still read this way
+      const tgt = v.sources[feedsOsc[s].to]; const idx = word('fm_index', B[s].level || 'half', 3); const g = ac.createGain(); g.gain.value = idx * hz * src.ratio; src.node.connect(g); tgt.freqParams.forEach(o => { if (!o.frequency.still) g.connect(o.frequency); }); src.indexGain = g; src.indexBase = g.gain.value;
+    } else { const lv = word('level', levelWord(s), 1); src.node.gain.value = lv; src.node.connect(mix); peakSum += Math.abs(lv) * (src.peak || 1); }
   }
+  // Mixer headroom (2026-12-03, the Reese Bass review: "the sound distorts on some notes"). Sources that beat, and the copies in a unison stack, line
+  // up from time to time and their peaks add, so two full saws reached twice full scale and clipped the output. The mixer now scales its sum so
+  // that everything lined up at once is one full-scale wave: a card's level words set the balance between its sources, never the overload.
+  mix.gain.value = 1 / Math.max(1, peakSum);
   // filters
   let node = mix; const filters = [];
   for (const fs of ['filter1','filter2']){
