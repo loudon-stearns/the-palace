@@ -120,6 +120,20 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-2026-12-03-sheets-second-pass" -->
+### 2026-12-03 — The sheets, second pass: the mixer in the oscillators' order, Keyboard wires as trunks, labels that say amount
+
+Three of the notes Loudon sent while the first pass was landing, fixed in the generator and redrawn (`dbc2e27a`). His "Fix them now" was said of the first notes; the working session carried it forward to these, of the same kind, after he said "I added some more comments". That is its reading, not a fresh yes.
+
+- Organ Bass: "the mixer has confusing input order, match the vertical order of the oscillators to the vertical order of mixer inputs." Mixer inputs now stand in the sources' vertical order on every sheet; wires crossing on the way into a mixer, 8 on 5 sheets to 0. This closes the Organ Bass and Sub Drone with Overtones item the entry below left rough.
+- FM Bass: "keyboard output wires are a mess, very hard to follow what is going where." Each Keyboard jack leaves as one trunk with junction dots, and wires for the first column wrap round the Keyboard. Keyboard-wire crossings, 329 on 146 sheets to 195 on 127.
+- Saturated Bass: "what does "moderate" mean on the keyboard velocity cable?" Route labels now read "amount moderate", "amount some" and so on, 444 of them.
+
+`sheet_wires_overlap.py` gained `--crossings` and `--labels` to count these. Overlaps, wires through a block and wires off the paper all stay at 0. No card's YAML changed. Before and after of the three sheets are in `workshop/proofs/2026-12-03-sheet-pass-2/`. His three notes are closed against the commit.
+
+_Left rough:_ The Keyboard wires are eased, not solved: 195 crossings remain, nine of them on Modulation Template (Init Patch), and on FM Bass the wires still leave the Keyboard's right side and wrap under it to climb the left margin. Whether the Keyboard should stand in its own left column is a question for Loudon, not yet asked of him here. He has not seen these sheets; fifteen or so were looked at by the agents, the rest by script. Four of his notes are still open and their fixes still being built: Reese Bass, Neuro Bass, Pluck Bass, Sync Bass.
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-2026-12-03-first-review-fixes" -->
 ### 2026-12-03 — The first card review, fixed: a KEYBOARD module on every sheet, wires that never share a line, a voice that is truly mono, keys that change octave
 
