@@ -15,17 +15,17 @@ forward_vector: "I am LDN RTM's scroll — the one page that always opens on whe
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-10-25T01:29:17.452Z from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T18:37:57.668Z from the board, the steward's runtime, the entry's frontmatter and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
 - **Status:** active · **Stage:** sprout · **Steward:** none — this project has no permanent steward yet
 - **Plan:** none agreed yet — the work leans on the forward vector
 - **Waiting on you:** nothing
 - **Last shipped:** nothing on the board yet — but the bundle holds 5 media files (see the making trail)
-- **Last commit touching this project:** 2026-10-14 `bb48d0f5` — enrich(faces): 23 entries get a face — the 2026-10-14 face batch
+- **Last commit touching this project:** 2026-12-03 `fc3f155b` — edit(LDN RTM): where the rig stands: built with its control panel and tested on OBS 32; before the pilot, the two cam scenes and a fresh check on OBS 33.0.1 join the list
 
 ### Where this stands
 
-LDN RTM reads one product's manual whole, tests every claim, and covers it one short video per section. The rig is built and tested end to end; before the pilot chunk it still needs RTM Sandbox.als, one take with real audio, and one video watched at speed. The same rig records Loudon's audio commentary on student projects, for the students. RTM is one part of Loud'n Live, his teaching and coaching face.
+LDN RTM reads one product's manual whole, tests every claim, and covers it one short video per section. Series one is cut from the Live 12 manual's 2026-10-01 edition, so video one is 30.1 Arpeggiator. The rig is built, its control panel included, and was tested end to end on OBS 32; before the pilot chunk it needs the two cam scenes built, a fresh check on OBS 33.0.1, RTM Sandbox.als, one take with real audio, and one video watched at speed. The same rig records Loudon's audio commentary on student projects, for the students. RTM is one part of Loud'n Live, his teaching and coaching face.
 
 ### Open asks
 
