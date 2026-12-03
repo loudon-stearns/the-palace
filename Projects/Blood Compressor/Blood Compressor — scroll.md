@@ -15,38 +15,38 @@ forward_vector: "I am Blood Compressor's scroll — the one page that always ope
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-11T13:39:01.781Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-03T14:18:19.319Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 13 · last ran 2026-11-11 (today)
-- **Plan:** agreed 2026-11-10 (1 day ago) · 3 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 14 · last ran 2026-12-03 (today)
+- **Plan:** agreed 2026-11-10 (24 days ago) · 4 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-11 (today) — After a listen to the ear check set: keep the nerve-delay punch as the character, or add a lookahead switch? (`blood-compressor-030`)
-- **Last commit touching this project:** 2026-11-11 `dc48046c` — steward(Blood Compressor): cycle 12 — SPINNING UP. HOME: [Blood Compressor](obsidian://open?vault=The%20Palac…
+- **Last shipped:** 2026-12-03 (today) — The lesson's attack scene, rewritten around the punch you kept and rendered: three voices and five drum demos through the plugin, 3 min 40 s. (`blood-compressor-032`)
+- **Last commit touching this project:** 2026-11-11 `e60d031a` — steward(Blood Compressor): cycle 13 — SPINNING UP. HOME: [Blood Compressor](obsidian://open?vault=The%20Palac…
 - **Signal:** steady
+- **Left uncommitted:** ⚠ 1 file in the bundle that no cycle declared, so no cycle commits it — `Projects/Blood Compressor/plugin/out/check-report.json`. Look, then commit or clear it.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-11 — cycle 13 · taught item 8
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-03 — cycle 14 · taught item 9
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 3 — items 2, 5, 7; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 13 — 2026-11-11 — [[Blood Compressor — tuning]]
+- **Latest lesson:** item 9, from cycle 14 — 2026-12-03 — [[Blood Compressor — tuning]]
 
 ### Where this stands
 
-Blood Compressor is a compressor dressed as the body. Threshold is the systolic pressure that sets off the reflex, ratio is how stiff the vessel wall is, attack is the baroreceptor delay, and release is the smooth muscle letting go. Earlier today it became a real VST3 and AU, installed on this Mac with every automated check passing. The next step in the plan is yours: listen to it and play it, then decide whether the punch the 5 ms nerve delay leaves is the character, or whether a lookahead switch should join it. So this cycle I made that step one click. Open the Live set and press play. It runs the drum loop through the plugin in nine labelled sections, all at the same loudness, so you're…
+Blood Compressor is a compressor dressed as the body. Threshold is the systolic pressure that sets off the reflex, ratio is how stiff the vessel wall is, attack is the nerve's delay, release is the muscle letting go. Since 11 November it has been a VST3/AU on this Mac. On 30 November you chose KEEP-PUNCH: the 5 ms nerve delay is the character, there is no lookahead, and the lesson is built around it. The lesson is the last step on the plan: a Loudon Live session that teaches compression through the device, starting from the radio-play script written in May. That script's attack scene said attack on the floor would clamp the whole hit, and the plugin does the opposite. This cycle rewrote the…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** Nobody has played it in Live yet, and nobody has heard the attack lesson or the body take. _(in 5 notes, the latest cycle 13)_
+- **rough since cycle 7:** Nobody has listened to the attack lesson yet, and only Loudon can do that. _(in 6 notes, the latest cycle 14)_
 - **rough since cycle 7:** Vessel age is subtle on the drum loop (1.5 dB more squeeze), and the release curve has a test path but no listening take. _(in 2 notes, the latest cycle 11)_
-- **rough since cycle 8:** Nothing has been opened in Max or Live. _(in 2 notes, the latest cycle 9)_
 - **rough since cycle 10:** I didn't open it in Live, because yours may be running. _(in 2 notes, the latest cycle 13)_
 
 ### Open asks
 
-- `blood-compressor-030` — directional_decision · posted 2026-11-11 · options: KEEP-PUNCH · ADD-LOOKAHEAD · NOT-YET
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -54,12 +54,14 @@ _None._
 
 ### Decided
 
+- `blood-compressor-030` — directional_decision → GRANTED — option_id=KEEP-PUNCH (2026-11-30)
 - `blood-compressor-023` — the plan turns from Max toward the VST → GRANTED — option_id=adopt (2026-11-10)
 - `blood-compressor-016` — a first agreed plan for Blood Compressor → GRANTED — option_id=adopt; notes: "I am not seeing the visuals render on the example here, lets do a check and really get this working on the web version." (2026-10-15)
 - `blood-compressor-012` — directional_redirect → GRANTED — (no option_id); notes: "I am having trouble with the interactive blood vessel, the threshold parameter doesn't seem to be working properly, lets get this diagram really working great." (2026-06-24)
 
 ### Runs
 
+- 2026-12-03 — cycle 14 · taught item 9
 - 2026-11-11 — cycle 13 · taught item 8
 - 2026-11-11 — cycle 12 · taught item 6, proposed item 7 for canon
 - 2026-10-24 — cycle 11 · taught item 4, proposed item 5 for canon
@@ -105,6 +107,59 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="blood-compressor-032" -->
+### 2026-12-03 — cycle 14 — The lesson's attack scene, rewritten around the punch you kept and rendered: three voices and five drum demos through the plugin, 3 min 40 s.
+> shipped · nobody has heard it · steward leans release and whole-instrument scenes next
+
+**The scene.** The Engineer says what everyone knows: fast attack kills the punch. The Body says it can't react faster than its nerves, five milliseconds in this device. Then we listen. Bypass, then the attack on the floor, and the beat gets spikier. The Engineer is thrown. The Narrator measures it: the peaks went from 15 dB over the average to 26. The Body explains that by the time it felt the hit, the hit's front had already passed, so it clamped everything behind the front. Then 80 ms and 200 ms, and the kick gets its weight back. The Engineer brings up lookahead, and we hear it: the same squeeze, seeing 20 ms ahead, with every front caught. The Body says it can't do that, because nothing alive can. That is the character: a compressor that keeps the punch because it cannot see the future. The scene ends with a try-it-tonight on the real plugin.
+
+**The demos** are the check's drum loop through the plugin's own C++ engine, which matches the installed plugin to 5e-8 of peak. Settings: threshold −36 dB, ratio 10, release 300 ms. Each demo is brought to the same average level, so you compare the shape of the beat, not its loudness. The lookahead demo is not a plugin setting. It takes the gain the engine computed at the floor, moved earlier, and applies it to the same loop. That gain rebuilds the engine's own output to 3e-8, so it is the whole of what the vessel does. I first moved it 10 ms and the peaks still stood 20 dB over the average, because the reflex takes time to reach depth. A scan put the catch at 20 ms.
+
+**The voices:** NARRATOR af_bella, BODY am_adam, ENGINEER am_michael, as the script cast them, seeded. Whisper (large-v3-turbo) read the take back, and every line came back as written. The script's Scene 4 now holds the same lines as the take's scene.json.
+
+**Artifacts:**
+- [Scene 4, the take: three voices and five drum demos through the plugin, 3:40. Nobody has heard it.](Projects/Blood Compressor/lesson/scene-4-attack/scene-4-attack.m4a)
+- [One bar of each demo at the same average level: the floor's spike in red, the lookahead's flattened kick at the bottom.](Projects/Blood Compressor/lesson/scene-4-attack/five-beats.png)
+- [The same take as a 44.1 kHz wav; stays on this Mac.](Projects/Blood Compressor/lesson/scene-4-attack/scene-4-attack.wav)
+- [Demo 1: the beat as it arrives.](Projects/Blood Compressor/lesson/scene-4-attack/demos/bypass.wav)
+- [Demo 2: attack on the 5 ms floor, spikier.](Projects/Blood Compressor/lesson/scene-4-attack/demos/floor.wav)
+- [Demo 3: attack 80 ms.](Projects/Blood Compressor/lesson/scene-4-attack/demos/a80.wav)
+- [Demo 4: attack 200 ms.](Projects/Blood Compressor/lesson/scene-4-attack/demos/a200.wav)
+- [Demo 5: the floor seeing 20 ms ahead, what lookahead would do.](Projects/Blood Compressor/lesson/scene-4-attack/demos/foresight.wav)
+- [What the scene is, what was measured, what wasn't checked.](Projects/Blood Compressor/lesson/scene-4-attack/README.md)
+- [The scene's lines and cues, the take's source.](Projects/Blood Compressor/lesson/scene-4-attack/scene.json)
+- [Renders the five demos through the plugin's engine.](Projects/Blood Compressor/lesson/scene-4-attack/demos.py)
+- [Each demo's peak, level and peaks over the average.](Projects/Blood Compressor/lesson/scene-4-attack/demos.json)
+- [Voices the lines with Kokoro and mixes the take.](Projects/Blood Compressor/lesson/scene-4-attack/render.py)
+- [Each cue's start time and the take's measured loudness.](Projects/Blood Compressor/lesson/scene-4-attack/render.json)
+- [Draws five-beats.png.](Projects/Blood Compressor/lesson/scene-4-attack/picture.py)
+- [The radio-play script, with Scene 4 rewritten around the punch.](Projects/Blood Compressor/Blood Compressor — script — radio-play-lesson.md)
+
+_The five demos, matched to the same average level · threshold −36 dB, ratio 10, release 300 ms_
+| demo | what it is | peaks over the average |
+| --- | --- | --- |
+| bypass | the beat as it arrives | 14.6 dB |
+| floor | attack 5 ms, the nerve's floor | 25.6 dB |
+| a80 | attack 80 ms | 21.3 dB |
+| a200 | attack 200 ms | 19.3 dB |
+| foresight | the floor, seeing 20 ms ahead (not a plugin setting) | 13.7 dB |
+
+_Changed in the workshop:_ README — New: the rendered attack scene, what its demos measured, and what wasn't checked.
+_Changed in the workshop:_ Blood Compressor — script — radio-play-lesson — Scene 4 rewritten around KEEP-PUNCH: the May draft promised that attack on the floor would clamp the whole hit, and the plugin does the opposite.
+
+_Left rough:_ Nobody has listened to the attack lesson yet, and only Loudon can do that. The scene runs 3:40 against its 5:00 slot, the nerve zip and thump are placeholders made in code, and the other scenes of the radio play are still the May draft, not rendered.
+
+_Next moves named:_ Rewrite the release scene and the whole-instrument scene around the real plugin: the release curve, and the body knobs (a stressed body, breathing, an old wall) that the May script put off. Render them the same way, with demos through the engine. · Then render the cold open through the threshold and ratio scenes, so the whole radio play exists as a take you can hear in one sitting. · Max work stays paused; the lesson needs none.
+<sub>`blood-compressor-032` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-1b15b99e60" -->
+### 2026-12-03 — cycle 14
+
+taught item 9
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="blood-compressor-030" -->
 ### 2026-11-11 — cycle 13 — After a listen to the ear check set: keep the nerve-delay punch as the character, or add a lookahead switch?
 > still working · the set is ready to play · steward leans KEEP-PUNCH

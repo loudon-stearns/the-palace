@@ -1,0 +1,162 @@
+{
+  "duration_s": 219.74,
+  "integrated_lufs": -23.4,
+  "true_peak_dbtp": -0.8,
+  "voice_lufs_target": -22.0,
+  "voices": {
+    "NARRATOR": "af_bella",
+    "BODY": "am_adam",
+    "ENGINEER": "am_michael"
+  },
+  "voice_levels": {
+    "NARRATOR": {
+      "lufs": -22.7,
+      "held_by": "peak"
+    },
+    "BODY": {
+      "lufs": -22.0,
+      "held_by": "loudness"
+    },
+    "ENGINEER": {
+      "lufs": -24.6,
+      "held_by": "peak"
+    }
+  },
+  "cues": [
+    {
+      "at_s": 0.5,
+      "who": "ENGINEER",
+      "what": "Attack. The most fought-about knob on any compressor. It's h"
+    },
+    {
+      "at_s": 24.0,
+      "who": "NARRATOR",
+      "what": "Now the body."
+    },
+    {
+      "at_s": 26.05,
+      "who": "BODY",
+      "what": "When my stretch sensors feel the pressure rise, they have to"
+    },
+    {
+      "at_s": 46.5,
+      "who": "ENGINEER",
+      "what": "Fine. Five milliseconds is fast. Put it on the floor and you"
+    },
+    {
+      "at_s": 53.15,
+      "who": "NARRATOR",
+      "what": "Let's listen. First, the beat as it arrives."
+    },
+    {
+      "at_s": 57.38,
+      "who": "DEMO",
+      "what": "bypass"
+    },
+    {
+      "at_s": 62.78,
+      "who": "NARRATOR",
+      "what": "Now the vessel at full strength. Ten to one, and the attack "
+    },
+    {
+      "at_s": 68.4,
+      "who": "DEMO",
+      "what": "floor"
+    },
+    {
+      "at_s": 73.8,
+      "who": "ENGINEER",
+      "what": "That's spikier. That is not what a fast attack does."
+    },
+    {
+      "at_s": 78.25,
+      "who": "NARRATOR",
+      "what": "Measure it, and your ear is right. Before the compressor, th"
+    },
+    {
+      "at_s": 91.48,
+      "who": "BODY",
+      "what": "Because by the time I felt the hit, its front had already go"
+    },
+    {
+      "at_s": 101.03,
+      "who": "ENGINEER",
+      "what": "So your fastest setting is a transient shaper."
+    },
+    {
+      "at_s": 104.98,
+      "who": "BODY",
+      "what": "My fastest setting is a body in a hurry."
+    },
+    {
+      "at_s": 108.55,
+      "who": "SFX",
+      "what": "zip-thump"
+    },
+    {
+      "at_s": 110.22,
+      "who": "NARRATOR",
+      "what": "Now give the body time. Eighty milliseconds."
+    },
+    {
+      "at_s": 114.35,
+      "who": "DEMO",
+      "what": "a80"
+    },
+    {
+      "at_s": 119.75,
+      "who": "NARRATOR",
+      "what": "And two hundred."
+    },
+    {
+      "at_s": 122.07,
+      "who": "DEMO",
+      "what": "a200"
+    },
+    {
+      "at_s": 127.47,
+      "who": "NARRATOR",
+      "what": "Listen to the kick get its weight back. The body notices, an"
+    },
+    {
+      "at_s": 141.7,
+      "who": "ENGINEER",
+      "what": "All right. But my compressors don't have this problem. The g"
+    },
+    {
+      "at_s": 156.72,
+      "who": "NARRATOR",
+      "what": "Here is the same body, on the floor, but allowed to see twen"
+    },
+    {
+      "at_s": 163.57,
+      "who": "DEMO",
+      "what": "foresight"
+    },
+    {
+      "at_s": 168.97,
+      "who": "ENGINEER",
+      "what": "There it is. Every front caught."
+    },
+    {
+      "at_s": 172.02,
+      "who": "BODY",
+      "what": "I can't do that. Nothing alive can. I only know what has alr"
+    },
+    {
+      "at_s": 177.42,
+      "who": "NARRATOR",
+      "what": "And that is the character of this compressor. It keeps the p"
+    },
+    {
+      "at_s": 194.32,
+      "who": "NARRATOR",
+      "what": "Try it tonight. Put Blood Compressor on a drum loop. Ratio t"
+    },
+    {
+      "at_s": 213.4,
+      "who": "BODY",
+      "what": "You are choosing how much of each hit survives. With me, its"
+    }
+  ]
+}

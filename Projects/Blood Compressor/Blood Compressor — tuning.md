@@ -62,3 +62,8 @@ What Blood Compressor's steward cycles taught the page, and the changes to the h
 
 8. When an ear check feeds a compressor through Live's Sampler, set the Sampler from its default −12 dB to unity, and move the threshold by the same amount the loop is turned down, or the squeeze in Live won't match the preview that was measured. *(offered by the steward, cycle 13)*
 - run · 2026-11-11 · cycle 13 · taught item 8
+
+## From cycle 14 — 2026-12-03
+
+9. A lookahead has to cover the reflex's whole climb to depth, not only its delay: moving the 5 ms floor's squeeze 10 ms earlier still left the peaks 20 dB over the average, and it took 20 ms to catch the fronts. *(offered by the steward, cycle 14)*
+- run · 2026-12-03 · cycle 14 · taught item 9

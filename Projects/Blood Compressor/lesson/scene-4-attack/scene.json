@@ -1,0 +1,33 @@
+{
+  "title": "Scene 4 — Attack: a body that cannot see the future",
+  "voices": {"NARRATOR": "af_bella", "BODY": "am_adam", "ENGINEER": "am_michael"},
+  "cues": [
+    ["ENGINEER", "Attack. The most fought-about knob on any compressor. It's how long the compressor takes to clamp down once the signal crosses threshold. A fast attack, a millisecond or less, catches the front of a drum hit. A slow attack, fifty, a hundred, lets the front through and catches what comes after. Everybody knows this. Fast kills the punch. Slow keeps it."],
+    ["NARRATOR", "Now the body."],
+    ["BODY", "When my stretch sensors feel the pressure rise, they have to tell someone. The message runs up a nerve to the brainstem, and back down to the muscle in my walls. Nerves are fast. They are not instant. There is a floor below which I cannot react. In this device, the floor is five milliseconds. Turn the attack knob all the way down, and I still need my five."],
+    ["ENGINEER", "Fine. Five milliseconds is fast. Put it on the floor and you'll squash those drums flat."],
+    ["NARRATOR", "Let's listen. First, the beat as it arrives."],
+    ["DEMO", "bypass"],
+    ["NARRATOR", "Now the vessel at full strength. Ten to one, and the attack on the floor."],
+    ["DEMO", "floor"],
+    ["ENGINEER", "That's spikier. That is not what a fast attack does."],
+    ["NARRATOR", "Measure it, and your ear is right. Before the compressor, the peaks stood fifteen decibels above the average level. After it, twenty-six. The compressor made the drums more pointed, not less."],
+    ["BODY", "Because by the time I felt the hit, its front had already gone by. I clamped down on everything behind it. The crack got through. The weight of the drum didn't."],
+    ["ENGINEER", "So your fastest setting is a transient shaper."],
+    ["BODY", "My fastest setting is a body in a hurry."],
+    ["SFX", "zip-thump"],
+    ["NARRATOR", "Now give the body time. Eighty milliseconds."],
+    ["DEMO", "a80"],
+    ["NARRATOR", "And two hundred."],
+    ["DEMO", "a200"],
+    ["NARRATOR", "Listen to the kick get its weight back. The body notices, and then it acts. The front of each hit, and some of what follows, get through before the wall closes. At two hundred milliseconds the vessel only holds down the tail."],
+    ["ENGINEER", "All right. But my compressors don't have this problem. The good ones have lookahead. They delay the audio a few milliseconds, so the detector hears the hit before you do. The gain is already down when the front arrives."],
+    ["NARRATOR", "Here is the same body, on the floor, but allowed to see twenty milliseconds into the future."],
+    ["DEMO", "foresight"],
+    ["ENGINEER", "There it is. Every front caught."],
+    ["BODY", "I can't do that. Nothing alive can. I only know what has already happened to me."],
+    ["NARRATOR", "And that is the character of this compressor. It keeps the punch because it cannot see the future. Lookahead is a promise no body can keep: it hears the blow before it lands. The Blood Compressor hears it as it lands, the way you do, and answers a little late."],
+    ["NARRATOR", "Try it tonight. Put Blood Compressor on a drum loop. Ratio ten, threshold low. Start with the attack on the floor, and listen for the crack slipping past. Then bring it up slowly, and listen for the moment the drum's weight comes back. That is the moment the body has had time to notice, before it acts."],
+    ["BODY", "You are choosing how much of each hit survives. With me, its first moment always does."]
+  ]
+}

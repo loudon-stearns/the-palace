@@ -40,7 +40,7 @@ The three voices alternate per scene; the script names the speaker each cue. Tie
 | Scene 1 | "What a compressor is, told twice" | 4:30 | 6:00 |
 | Scene 2 | "Threshold — when the body notices" | 4:30 | 10:30 |
 | Scene 3 | "Ratio — how hard the wall pushes back" | 4:30 | 15:00 |
-| Scene 4 | "Attack — the delay between noticing and acting" | 5:00 | 20:00 |
+| Scene 4 | "Attack — a body that cannot see the future" | 5:00 | 20:00 |
 | Scene 5 | "Release — the body is honest about its return" | 4:30 | 24:30 |
 | Scene 6 | "The whole instrument, one demo" | 4:30 | 29:00 |
 | Outro | "Why this device exists" | 1:00 | 30:00 |
@@ -228,62 +228,89 @@ A whole orchestra of compressors, none of them set the same way.
 
 ---
 
-## Scene 4 — "Attack — the delay between noticing and acting" (15:00–20:00)
+## Scene 4 — "Attack — a body that cannot see the future" (15:00–20:00)
+
+*Rewritten 2026-12-03 around the punch, on Loudon's KEEP-PUNCH of 2026-11-30: the nerve delay is the character, no lookahead, and the lesson is built around it. The May draft promised that attack at the floor would clamp the whole hit; the plugin measured the opposite. A take of this scene, with its five drum demos rendered through the plugin's own engine, is in `lesson/scene-4-attack/` (`scene.json` holds the same lines; change both together). DEMO cues play the drum loop through Blood Compressor at threshold −36 dB, ratio 10, release 300 ms, each demo matched to the same average level.*
 
 **VIS06 → VIS07 transition** *(the graph fades. New visual is a baroreceptor firing — a single sensor cell, action potential running along the neuron — followed by the signal traveling up the vagus nerve to the brainstem and back to the smooth muscle. Time is visible as a horizontal axis; the delay between sensing and acting is marked with a labeled span. See visuals-spec.md)*
 
 **ENGINEER.**
-Attack. The most-fought-about parameter in the compressor family.
-
-Attack is the time the compressor takes to go from no-compression to full-compression once the signal crosses threshold. In a digital compressor it's a number, usually in milliseconds. A fast attack — one millisecond, half a millisecond — clamps the signal almost the instant it crosses threshold. A slow attack — fifty milliseconds, a hundred — lets the leading edge of the signal *through* before the compressor catches up.
-
-This is the part where engineers fight. Fast attack preserves level. Slow attack preserves *transient*. If you want the snap of a snare drum to come through, you set the attack slower than the snap. If you want every peak utterly contained, you set the attack as fast as the device will go.
-
-There is no right answer. There is only what you're trying to teach the listener about the source.
+Attack. The most fought-about knob on any compressor. It's how long the compressor takes to clamp down once the signal crosses threshold. A fast attack, a millisecond or less, catches the front of a drum hit. A slow attack, fifty, a hundred, lets the front through and catches what comes after. Everybody knows this. Fast kills the punch. Slow keeps it.
 
 **NARRATOR.**
 Now the body.
 
 **BODY.**
-When my baroreceptors fire, the signal travels up the vagus nerve, into the brainstem nucleus called the *nucleus tractus solitarius*, and then back out through the sympathetic and parasympathetic outflow to the smooth muscle in the artery walls.
-
-That round trip takes about one hundred and fifty milliseconds.
-
-So when your blood pressure spikes — really spikes, not the smooth changes I handle without alarm — there is a hundred-and-fifty-millisecond delay between the moment my baroreceptors feel the spike and the moment my muscle layer responds. During that one hundred and fifty milliseconds, the pressure is *uncompressed*. It is passing through.
+When my stretch sensors feel the pressure rise, they have to tell someone. The message runs up a nerve to the brainstem, and back down to the muscle in my walls. Nerves are fast. They are not instant. There is a floor below which I cannot react. In this device, the floor is five milliseconds. Turn the attack knob all the way down, and I still need my five.
 
 **ENGINEER.**
-That's your attack time.
+Fine. Five milliseconds is fast. Put it on the floor and you'll squash those drums flat.
+
+**NARRATOR.**
+Let's listen. First, the beat as it arrives.
+
+**DEMO 1 — bypass** *(two bars of the drum loop, untouched; its peaks stand 15 dB over its average)*
+
+**NARRATOR.**
+Now the vessel at full strength. Ten to one, and the attack on the floor.
+
+**DEMO 2 — floor** *(attack 5 ms: peaks 26 dB over the average)*
+
+**ENGINEER.** *(thrown)*
+That's spikier. That is not what a fast attack does.
+
+**NARRATOR.**
+Measure it, and your ear is right. Before the compressor, the peaks stood fifteen decibels above the average level. After it, twenty-six. The compressor made the drums more pointed, not less.
 
 **BODY.**
-That's my attack time. I cannot make it faster. Nerve conduction is finite. The brainstem has to actually receive the message. There is a floor, in seconds, below which I cannot react.
+Because by the time I felt the hit, its front had already gone by. I clamped down on everything behind it. The crack got through. The weight of the drum didn't.
+
+**ENGINEER.**
+So your fastest setting is a transient shaper.
+
+**BODY.** *(dry)*
+My fastest setting is a body in a hurry.
+
+**SFX09 — neural-zip** *(a quick zipping sound, ascending in pitch, ~120 ms, an action potential traveling)*
+
+**SFX10 — delayed-thump** *(after ~600 ms of nothing, a single low thump — the muscle answering. The gap is the listener's first felt experience of attack time.)*
 
 **NARRATOR.**
-This is why some audio compressors have a *minimum attack* time. You cannot dial them to zero. The designer is acknowledging that physical systems have reaction times — capacitors charge, op-amps slew, even the digital filters in the detector path have group delay. The body is honest about this. Some audio compressors are too.
+Now give the body time. Eighty milliseconds.
 
-**SFX09 — neural-zip** *(a quick zipping sound, ascending in pitch, ~120ms, simulating an action potential traveling — short, electric, a touch of biological wetness)*
-
-**SFX10 — delayed-thump** *(then, after a pause of ~600ms in the audio bed, a single low thump — the moment the muscle actually contracts. The delay between SFX09 and SFX10 is the listener's first felt experience of "attack time".)*
+**DEMO 3 — a80** *(attack 80 ms: peaks 21 dB over the average)*
 
 **NARRATOR.**
-Did you feel that? The gap between the signal arriving and the body responding?
+And two hundred.
 
-That's attack.
-
-In your compressor plugin, attack is a number. In your body, attack is the felt time between something happening and your body having a chance to respond. It is why you can sometimes feel your heart "catch up" after a startle — your sympathetic nervous system fires immediately, but your heart rate takes a few hundred milliseconds to actually rise. The delay is real, it's measurable, and it shapes the character of every cardiovascular event.
-
-**VIS07 — interactive moment** *(the p5.js sketch returns: a slider for attack time, from 1ms to 200ms. The pressure trace and the vessel constriction are both shown. As the slider moves, the gap between the trace exceeding threshold and the vessel responding visibly changes. Set attack to 0ms — vessel slams shut at the moment of threshold crossing, no breath. Set attack to 200ms — pressure visibly overshoots before the vessel catches up. See visuals-spec.md.)*
+**DEMO 4 — a200** *(attack 200 ms: peaks 19 dB over the average)*
 
 **NARRATOR.**
-Try this in your DAW tonight. Take a snare drum. Compress it at 8:1 ratio, threshold low enough that the snare hits are compressed. Now sweep the attack from one millisecond to fifty. Listen for the snap.
+Listen to the kick get its weight back. The body notices, and then it acts. The front of each hit, and some of what follows, get through before the wall closes. At two hundred milliseconds the vessel only holds down the tail.
 
-At one millisecond, the snare is flat — the compressor caught the entire transient.
-At ten milliseconds, the snare has a little snap back.
-At fifty, the snare has its full crack — the compressor only catches what's underneath.
+**ENGINEER.**
+All right. But my compressors don't have this problem. The good ones have lookahead. They delay the audio a few milliseconds, so the detector hears the hit before you do. The gain is already down when the front arrives.
 
-You are tuning *how fast the body responds*. And you are choosing how much of the original event survives.
+**NARRATOR.**
+Here is the same body, on the floor, but allowed to see twenty milliseconds into the future.
+
+**DEMO 5 — foresight** *(the floor's own squeeze, moved 20 ms earlier: peaks 14 dB over the average, the fronts caught. Not a plugin setting; the plugin has no lookahead and won't.)*
+
+**ENGINEER.**
+There it is. Every front caught.
 
 **BODY.** *(quietly)*
-You are choosing how much of the original event survives. That's most of what compression is.
+I can't do that. Nothing alive can. I only know what has already happened to me.
+
+**VIS07 — interactive moment** *(the vessel returns with one slider, attack, from 5 ms to 200 ms; it will not go below 5. The pressure trace and the vessel are both shown, and the span between the trace crossing threshold and the wall moving is labelled. At 5 ms the front of every pulse is visibly past before the wall closes; at 200 ms most of the pulse is.)*
+
+**NARRATOR.**
+And that is the character of this compressor. It keeps the punch because it cannot see the future. Lookahead is a promise no body can keep: it hears the blow before it lands. The Blood Compressor hears it as it lands, the way you do, and answers a little late.
+
+Try it tonight. Put Blood Compressor on a drum loop. Ratio ten, threshold low. Start with the attack on the floor, and listen for the crack slipping past. Then bring it up slowly, and listen for the moment the drum's weight comes back. That is the moment the body has had time to notice, before it acts.
+
+**BODY.**
+You are choosing how much of each hit survives. With me, its first moment always does.
 
 **SFX03 — scene-transition-flutter**
 
