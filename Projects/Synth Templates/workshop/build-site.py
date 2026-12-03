@@ -3,6 +3,10 @@
 
 usage: python3 build-site.py        (reads catalog.json, vocabulary.yaml, cards/*.yaml and cards/*.svg; writes site/index.html and site/voice.js)
 
+Every card page carries a review panel and #/reviews is the worklist. The review is kept in the browser (localStorage) and sent to the
+STIGMERGY board by _ops/loudon-eval/answers.js when the page is opened through the answers server (127.0.0.1:8211); each send carries
+only what changed since the last. reviews-report.py folds the sends on the board into one worklist.
+
 One HTML file plus voice.js (the reference voice, kept separate so render-refs.mjs can run the same code in Node), no build at runtime: the cards and the vocabulary are embedded; the sheets load from site/sheets.
 Drafting Table paper ground. The voice interprets a card's graph with the vocabulary's numbers; where a word is
 missing it falls back and says so in the console.
@@ -560,6 +564,58 @@ td.badge span{border:1px solid var(--ok);color:var(--ok);padding:1px 5px}
 .compare .kv td.w.ok{color:var(--ok)}
 .compare .kv td.n{text-align:right;font-weight:600;color:var(--ink-bright);white-space:nowrap}
 .compare .btn:disabled{opacity:.45;cursor:default}
+/* review: the panel on a card, the state in the catalog, the worklist. Tokens only; a chip is a small slab, a field is a recess */
+.hint{font-size:12px;color:var(--ink-2)}
+.btn:disabled,.chip:disabled{opacity:.45;cursor:default}
+.field{font:inherit;font-size:13px;line-height:18px;padding:4px 8px;border:1px solid var(--rule);background:var(--ground-100);color:var(--ink);border-radius:0;min-width:0}
+select.field{appearance:none;-webkit-appearance:none;padding-right:24px;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+textarea.field{display:block;width:100%;min-height:72px}
+.field[hidden]{display:none}
+.review [data-sendout]{margin-top:6px}
+.area{font-size:11px;line-height:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.chip{font:inherit;font-size:12px;line-height:16px;padding:3px 8px;border:1px solid var(--ink);background:var(--slab-face);color:var(--ink);border-radius:0;cursor:pointer;text-align:left;box-shadow:inset 0 1px 0 var(--slab-light),0 1px 0 var(--slab-shade)}
+.chip:active{box-shadow:none;transform:translateY(1px)}
+.chip.on{background:var(--ink);color:var(--on-accent);box-shadow:none}
+.chip small{margin-left:6px;font-size:11px;color:var(--ink-3)}
+.chip.on small{color:var(--rule-soft)}
+.every{font-size:12px;line-height:16px;padding:3px 8px;border:1px dashed var(--rule);color:var(--ink-2)}
+.review{padding:12px;border-bottom:1px solid var(--rule);font-size:13px;line-height:18px;background:var(--ground-000)}
+.review h3{margin:14px 0 4px}
+.review h3:first-child{margin-top:0}
+.review .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.review .row .area{width:52px;flex:none}
+.review .row .grow{flex:1}
+.review .pos{font-size:12px;line-height:18px;color:var(--ink-2)}
+.review .pos b{color:var(--ink-bright)}
+.review .att{border-top:1px solid var(--rule-soft);padding:6px 0}
+.review .attl{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.review .attl b{flex:1;color:var(--ink-bright)}
+.review .att .field{width:100%}
+.review .att .row .field{width:auto}
+td.rev{width:92px;text-align:right;font-size:12px;white-space:nowrap;color:var(--ink-bright);font-weight:600}
+td.rev .ok{color:var(--ok)}
+.fam.hide{display:none}
+.wl{padding:12px;border-bottom:1px solid var(--rule)}
+.wl .kv td.k{width:240px}
+.wl .kv td.k small{display:block;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.wl .kv td.w{white-space:pre-wrap}
+.wl .kv td.w i{display:block;font-style:normal;color:var(--ink-3);font-size:12px}
+.wl .wlrow{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--rule-soft)}
+.wl .wlrow b{color:var(--ink-bright)}
+.wl details{border-top:1px solid var(--rule-soft)}
+.wl summary{display:flex;gap:12px;align-items:baseline;padding:6px 0;cursor:pointer}
+.wl summary::-webkit-details-marker{display:none}
+.wl summary::before{content:'+';width:10px;flex:none;color:var(--ink-2)}
+.wl details[open]>summary::before{content:'-'}
+.wl summary .n{width:36px;flex:none;text-align:right;font-weight:600;color:var(--ink-bright)}
+.wl summary .lab{flex:1;font-weight:600;color:var(--ink-bright)}
+.wl details .kv{margin:0 0 8px 70px;width:calc(100% - 70px)}
+@media(min-width:1200px){
+.sheet.wide{max-width:1600px}
+#app.cardpage{display:grid;grid-template-columns:minmax(0,1fr) 360px}
+#app.cardpage>*{grid-column:1}
+#app.cardpage>.review{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:0;max-height:100vh;overflow-y:auto;border-left:2px solid var(--rule);border-bottom:0}
+}
 @media(max-width:760px){.two{grid-template-columns:1fr}.two>div+div{border-left:0;border-top:1px solid var(--rule)}td.mode,td.tier{display:none}.foot{grid-template-columns:1fr}}
 </style>
 </head>
@@ -567,6 +623,7 @@ td.badge span{border:1px solid var(--ok);color:var(--ok);padding:1px 5px}
 <div class="sheet"><div class="frame" id="app"></div></div>
 <script src="voice.js"></script>
 <script src="compare.js"></script>
+<script src="../../../../_ops/loudon-eval/answers.js"></script><!-- the way back to the board; loads when the page is opened through the answers server (or as a file), absent on a server rooted at site/ -->
 <script>
 const CATALOG = __CATALOG__;
 const CARDS = __CARDS__;
@@ -581,40 +638,173 @@ try {
 function saveVocab(){ try { localStorage.setItem(VKEY, JSON.stringify({ values: VOCAB, heard: HEARD })); } catch(e){} }
 const NCARDS = Object.keys(CARDS).length;
 
-// ---------- reviews (per card, in this browser) ----------
-const RKEY = 'synth-templates-reviews-v1'; let reviews = {}; try { reviews = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch(e){}
-function saveReviews(){ try { localStorage.setItem(RKEY, JSON.stringify(reviews)); } catch(e){} }
-function exportReviews(){ const ids = Object.keys(reviews).filter(k => reviews[k].trim()); let md = '## Synth Templates — card reviews ' + new Date().toISOString().slice(0,10) + '\n'; ids.forEach(id => md += '\n### ' + (CARDS[id]?.name || id) + ' (' + id + ')\n' + reviews[id].trim() + '\n'); if (!ids.length) md += '\n(no reviews yet)\n'; navigator.clipboard?.writeText(md).then(() => { const el = document.getElementById('revmsg'); if (el) el.textContent = ids.length + ' review' + (ids.length===1?'':'s') + ' copied — paste to Claude'; }); }
+// ---------- reviews: one document in this browser; what changed since the last send goes to the STIGMERGY board ----------
+// The document: { schema, saved, issues: { id: { label, area, everywhere, created, updated? } }, cards: { cardId: { status: clean|issues, reviewed, issues: { issueId: note }, note } },
+// removed: { issues: { id: time }, cards: { id: time } } }. An issue is a label coined once and attached to many cards; one marked everywhere counts for every card.
+// A card has an entry only once it is reviewed. `reviewed` moves on every change to the card, so a merge can take the newer side.
+// `removed` remembers a cleared card or a deleted issue, so a merge with an older copy (an imported file, another tab) does not bring it back, and so a send can say it went.
+// This browser holds the working copy of the whole review; the board is the record ([[Review Layer]] § How the answers come back).
+const RKEY = 'synth-templates-reviews-v2', RKEY_OLD = 'synth-templates-reviews-v1', RSCHEMA = 'synth-templates-reviews/1';
+const AREAS = ['sheet', 'sound', 'text', 'page'];
+const AREAHINT = { sheet: 'the drawing', sound: 'what the voice plays', text: 'essentials, taste, listening words', page: 'the card page itself' };
+const ORDER = CATALOG.families.flatMap(f => f.items.filter(it => CARDS[it.id]).map(it => it.id)); Object.keys(CARDS).forEach(id => { if (!ORDER.includes(id)) ORDER.push(id); });   // catalog order: family, then item
+const nowISO = () => new Date().toISOString();
+const ts = s => Date.parse(s) || 0;
+function blankDoc(){ return { schema: RSCHEMA, saved: '', issues: {}, cards: {}, removed: { issues: {}, cards: {} } }; }
+function hasContent(c){ return Object.keys(c.issues).length > 0 || c.note.trim() !== ''; }
+// tidyDoc: a note on an issue that no longer exists goes; content makes a card "issues"; an empty card stays only if it was marked clean
+function tidyDoc(o){ for (const [id, c] of Object.entries(o.cards)){ for (const k of Object.keys(c.issues)) if (!o.issues[k]) delete c.issues[k]; if (hasContent(c)) c.status = 'issues'; else if (c.status !== 'clean') delete o.cards[id]; } return o; }
+function normDoc(d){ const o = blankDoc(); if (!d || typeof d !== 'object' || Array.isArray(d)) return o; o.saved = typeof d.saved === 'string' ? d.saved : '';
+  for (const [id, i] of Object.entries(d.issues || {})) if (i && typeof i === 'object' && String(i.label || '').trim()){ o.issues[id] = { label: String(i.label).trim(), area: AREAS.includes(i.area) ? i.area : 'page', everywhere: !!i.everywhere, created: String(i.created || '') }; if (i.updated) o.issues[id].updated = String(i.updated); }
+  for (const [id, c] of Object.entries(d.cards || {})) if (c && typeof c === 'object'){ const iss = {}; for (const [k, v] of Object.entries(c.issues || {})) iss[k] = String(v ?? ''); o.cards[id] = { status: c.status === 'clean' ? 'clean' : 'issues', reviewed: String(c.reviewed || ''), issues: iss, note: String(c.note ?? '') }; }
+  for (const kind of ['issues', 'cards']) for (const [id, t] of Object.entries(d.removed?.[kind] || {})) o.removed[kind][id] = String(t);
+  return tidyDoc(o); }
+// mergeDocs: the issue library is the union by id (the newer edit of one id wins); per card the newer `reviewed` wins; a removal newer than what it removes holds
+function mergeDocs(a, b){ const o = blankDoc(); const stamp = i => Math.max(ts(i.updated), ts(i.created)); o.saved = ts(a.saved) >= ts(b.saved) ? a.saved : b.saved;
+  for (const kind of ['issues', 'cards']) for (const d of [a, b]) for (const [id, t] of Object.entries(d.removed?.[kind] || {})) if (!(id in o.removed[kind]) || ts(t) > ts(o.removed[kind][id])) o.removed[kind][id] = t;
+  for (const d of [a, b]) for (const [id, i] of Object.entries(d.issues || {})) if (!o.issues[id] || stamp(i) > stamp(o.issues[id])) o.issues[id] = { ...i };
+  for (const [id, t] of Object.entries(o.removed.issues)){ if (!o.issues[id]) continue; if (stamp(o.issues[id]) <= ts(t)) delete o.issues[id]; else delete o.removed.issues[id]; }
+  for (const d of [a, b]) for (const [id, c] of Object.entries(d.cards || {})) if (!o.cards[id] || ts(c.reviewed) > ts(o.cards[id].reviewed)) o.cards[id] = { ...c, issues: { ...c.issues } };
+  for (const [id, t] of Object.entries(o.removed.cards)){ if (!o.cards[id]) continue; if (ts(o.cards[id].reviewed) <= ts(t)) delete o.cards[id]; else delete o.removed.cards[id]; }
+  return tidyDoc(o); }
+function sortKeys(x){ if (Array.isArray(x)) return x.map(sortKeys); if (x && typeof x === 'object'){ const o = {}; for (const k of Object.keys(x).sort()) o[k] = sortKeys(x[k]); return o; } return x; }
+function docBody(d){ return JSON.stringify(sortKeys({ issues: d.issues, cards: d.cards, removed: d.removed })); }   // the document without its save time, for "did anything change"
+
+let REV = blankDoc(); try { REV = normDoc(JSON.parse(localStorage.getItem(RKEY) || 'null')); } catch(e){}
+function saveReviews(){ REV.saved = nowISO(); try { localStorage.setItem(RKEY, JSON.stringify(REV)); } catch(e){} sendLine(); }
+// the old reviews (v1: one string per card) become each card's note, once; the old key stays where it is
+function migrateOld(){ let n = 0; try { if (localStorage.getItem(RKEY + '-migrated-v1')) return 0; const old = JSON.parse(localStorage.getItem(RKEY_OLD) || '{}') || {};
+    for (const [id, text] of Object.entries(old)){ const t = String(text || '').trim(); if (!t) continue; const c = REV.cards[id];
+      if (!c) REV.cards[id] = { status: 'issues', reviewed: nowISO(), issues: {}, note: t }; else if (!c.note.includes(t)){ c.note = c.note.trim() ? c.note.trim() + '\n' + t : t; c.status = 'issues'; c.reviewed = nowISO(); } else continue;
+      delete REV.removed.cards[id]; n++; }
+    localStorage.setItem(RKEY + '-migrated-v1', nowISO()); } catch(e){}
+  return n; }
+if (migrateOld()) try { REV.saved = nowISO(); localStorage.setItem(RKEY, JSON.stringify(REV)); } catch(e){}
+
+// ---------- the way back: Send to the board (_ops/loudon-eval/answers.js, through the answers server on 8211) ----------
+// The board file is tracked in a public repository and every send is one line in it, so a send carries only what changed since the last
+// send that landed: the cards reviewed or changed, the issues new or changed (plus any those cards name), and what was cleared or deleted.
+// SENT is the ledger of what the board has: per card the `reviewed` time it went with, per issue its edit time. Anything that differs is not yet sent.
+// A send that the board confirms marks its cards and issues sent; any other outcome (the copy block, a failure) leaves them unsent. Nothing is cleared here on a send.
+const SKEY = RKEY + '-sent', BOARD = { page: 'Synth Templates', task: 'card-review' }, SEND_BYTES = 24000;   // the answers server takes 64 KB a post, and the board keeps the text twice: a larger send goes in parts
+let SENT = { cards: {}, issues: {}, last: null };
+function loadSent(){ try { const o = JSON.parse(localStorage.getItem(SKEY) || 'null') || {}; SENT = { cards: o.cards || {}, issues: o.issues || {}, last: o.last || null }; } catch(e){} }
+loadSent();
+const issueStamp = i => i.updated || i.created || '';
+function unsent(){ return { cards: ORDER.filter(id => REV.cards[id] && REV.cards[id].reviewed !== SENT.cards[id]), issues: Object.keys(REV.issues).filter(k => issueStamp(REV.issues[k]) !== SENT.issues[k]),
+  goneCards: Object.keys(REV.removed.cards).filter(id => !REV.cards[id] && id in SENT.cards), goneIssues: Object.keys(REV.removed.issues).filter(k => !REV.issues[k] && k in SENT.issues) }; }
+function sendStateText(){ const u = unsent(), n = u.cards.length + u.goneCards.length, m = u.issues.length + u.goneIssues.length;
+  if (n) return n + ' card' + (n === 1 ? '' : 's') + ' not yet sent'; if (m) return m + ' issue change' + (m === 1 ? '' : 's') + ' not yet sent'; return SENT.last ? 'all sent' : ''; }
+// deltaOf: the answers of one send. Each card goes whole, with every issue it names; the first part also carries the other issue changes and the removals
+function deltaOf(ids, first, u){ const d = { schema: RSCHEMA, sent: nowISO(), issues: {}, cards: {}, removed: { issues: {}, cards: {} } };
+  for (const id of ids){ const c = REV.cards[id]; d.cards[id] = { status: c.status, reviewed: c.reviewed, issues: { ...c.issues }, note: c.note }; for (const k of Object.keys(c.issues)) d.issues[k] = { ...REV.issues[k] }; }
+  if (first){ for (const k of u.issues) d.issues[k] = { ...REV.issues[k] }; for (const id of u.goneCards) d.removed.cards[id] = REV.removed.cards[id]; for (const k of u.goneIssues) d.removed.issues[k] = REV.removed.issues[k]; }
+  return d; }
+// deltaText: the same send as a short readable block: counts, each issue with its cards and their notes, then the card notes
+function deltaText(d){ const L = [], one = t => t.trim().replace(/\s*\n\s*/g, ' / '), ids = Object.keys(d.cards), clean = ids.filter(id => d.cards[id].status === 'clean'), s = revStats(), gone = Object.keys(d.removed.cards), goneI = Object.keys(d.removed.issues);
+  L.push('Card review' + (d.part ? ', part ' + d.part : '') + ': ' + ids.length + ' card' + (ids.length === 1 ? '' : 's') + ' in this send (' + clean.length + ' clean, ' + (ids.length - clean.length) + ' with issues)' + (gone.length ? ', ' + gone.length + ' cleared' : '') + '. ' + s.reviewed + ' of ' + s.total + ' reviewed so far.');
+  const every = Object.keys(d.issues).filter(k => d.issues[k].everywhere); if (every.length){ L.push('', 'On every card:'); every.forEach(k => L.push('- [' + d.issues[k].area + '] ' + d.issues[k].label)); }
+  const used = Object.keys(d.issues).map(k => ({ k, i: d.issues[k], on: ids.filter(id => k in d.cards[id].issues) })).filter(x => x.on.length).sort((a, b) => b.on.length - a.on.length || a.i.label.localeCompare(b.i.label));
+  if (used.length){ L.push('', 'Issues:'); used.forEach(x => L.push('- [' + x.i.area + '] ' + x.i.label + ' (' + x.on.length + '): ' + x.on.map(id => id + (d.cards[id].issues[x.k].trim() ? ' "' + one(d.cards[id].issues[x.k]) + '"' : '')).join(', '))); }
+  const noted = ids.filter(id => d.cards[id].note.trim()); if (noted.length){ L.push('', 'Card notes:'); noted.forEach(id => L.push('- ' + id + ': ' + one(d.cards[id].note))); }
+  const loose = Object.keys(d.issues).filter(k => !d.issues[k].everywhere && !used.some(x => x.k === k)); if (loose.length) L.push('', 'Issues added or changed, on no card in this send: ' + loose.map(k => '[' + d.issues[k].area + '] ' + d.issues[k].label).join('; '));
+  if (gone.length) L.push('', 'Cleared: ' + gone.join(', ')); if (goneI.length) L.push('', 'Issues deleted: ' + goneI.join(', '));
+  return L.join('\n'); }
+// buildSends: everything unsent, as one send or, past SEND_BYTES, as parts (the cards halved until each part fits)
+function buildSends(){ const u = unsent(); if (!u.cards.length && !u.issues.length && !u.goneCards.length && !u.goneIssues.length) return [];
+  const size = d => new Blob([JSON.stringify({ ...BOARD, answers: d, summary: deltaText(d), url: location.pathname })]).size;
+  const split = (ids, first) => { const d = deltaOf(ids, first, u); if (ids.length > 1 && size(d) > SEND_BYTES){ const h = Math.ceil(ids.length / 2); return split(ids.slice(0, h), first).concat(split(ids.slice(h), false)); } return [d]; };
+  const parts = split(u.cards, true); return parts.map((d, i) => { if (parts.length > 1) d.part = (i + 1) + ' of ' + parts.length; return { answers: d, text: deltaText(d) }; }); }
+function markSent(d, id){ for (const [c, r] of Object.entries(d.cards)) SENT.cards[c] = r.reviewed; for (const [k, i] of Object.entries(d.issues)) SENT.issues[k] = issueStamp(i);
+  for (const c of Object.keys(d.removed.cards)) delete SENT.cards[c]; for (const k of Object.keys(d.removed.issues)) delete SENT.issues[k];
+  SENT.last = { id: id || '', at: d.sent, cards: Object.keys(d.cards).length }; try { localStorage.setItem(SKEY, JSON.stringify(SENT)); } catch(e){} }
+// what the page says about a send, kept across redraws: [data-said] holds the last outcome, [data-sendstate] the count not yet sent, [data-send] is a Send button
+let sending = false, said = '';
+function saidNow(){ return said || (window.PalaceAnswers ? '' : 'At this address Send gives a block to copy. The board is reached through the answers server: see the worklist.'); }
+function say(t){ said = t; document.querySelectorAll('[data-said]').forEach(el => el.textContent = saidNow()); }
+function sendLine(){ const t = sendStateText(); document.querySelectorAll('[data-sendstate]').forEach(el => el.textContent = t); document.querySelectorAll('[data-send]').forEach(b => { b.disabled = sending; b.textContent = sending ? 'Sending…' : 'Send to the board'; }); document.querySelectorAll('[data-said]').forEach(el => el.textContent = saidNow()); }
+function showBlock(text){ const out = document.querySelector('[data-sendout]'); if (!out) return; out.value = text; out.hidden = false; out.focus(); out.select(); if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {}); }
+// sendToBoard: one send at a time; says plainly that it went; keeps everything unsent when it did not, and says why
+async function sendToBoard(){ if (sending) return; const sends = buildSends();
+  if (!sends.length){ say(SENT.last ? 'Nothing new to send: your last send is on the board.' : 'Nothing to send yet: review a card first.'); return; }
+  if (!window.PalaceAnswers){ showBlock(sends.map(x => x.text).join('\n\n')); say('Not sent: your review is kept. This page is not opened through the answers server, so it cannot reach the board. Copy the block and paste it in the chat.'); return; }
+  sending = true; sendLine(); let went = 0, cards = 0, why = '';
+  try { for (const x of sends){ const r = await window.PalaceAnswers.submit({ ...BOARD, answers: x.answers, text: x.text }); if (r && r.mode === 'posted'){ markSent(x.answers, r.id); went++; cards += Object.keys(x.answers.cards).length; } else { why = (r && r.reason) || 'The board did not confirm it.'; break; } } }
+  catch(e){ why = 'The send failed (' + ((e && e.message) || e) + ').'; }
+  sending = false;
+  say(went === sends.length ? 'Sent. ' + (cards ? cards + ' card' + (cards === 1 ? '' : 's') : 'The issue changes are') + ' on the board as a review note on ' + BOARD.page + '. Nothing here is cleared.'
+    : (went ? 'Only ' + went + ' of ' + sends.length + ' parts sent: the rest is kept. ' : 'Not sent: your review is kept. ') + why + ' Copy as text on the worklist still works.');
+  sendLine(); }
+window.addEventListener('storage', e => { if (e.key === SKEY){ loadSent(); sendLine(); return; } if (e.key !== RKEY) return; try { REV = normDoc(JSON.parse(e.newValue || 'null')); } catch(err){ return; } refreshReviewViews(); });   // another tab of this browser wrote
+
+function revStats(){ let clean = 0, iss = 0; for (const id of ORDER){ const c = REV.cards[id]; if (!c) continue; if (c.status === 'clean') clean++; else iss++; } return { total: ORDER.length, clean, issues: iss, reviewed: clean + iss }; }
+function issueCards(k){ return ORDER.filter(id => REV.cards[id] && k in REV.cards[id].issues); }
+function newIssueId(label){ const s = label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'issue'; let id = s, n = 2; while (REV.issues[id] || id in REV.removed.issues) id = s + '-' + (n++); return id; }   // a slug of the first label; it stays when the label changes
+function touchCard(id){ return REV.cards[id] || (REV.cards[id] = { status: 'issues', reviewed: '', issues: {}, note: '' }); }
+// settleCard: after any change to a card. Content makes it reviewed with issues; emptied, it goes back to unreviewed (Clean is always said, never assumed)
+function settleCard(id){ const c = REV.cards[id]; if (!c) return; if (hasContent(c)) c.status = 'issues'; else if (c.status !== 'clean'){ delete REV.cards[id]; REV.removed.cards[id] = nowISO(); return; } c.reviewed = nowISO(); delete REV.removed.cards[id]; }
+function toggleIssue(cardId, k){ if (!REV.issues[k]) return; const c = touchCard(cardId); if (k in c.issues) delete c.issues[k]; else c.issues[k] = ''; settleCard(cardId); saveReviews(); }
+function addIssue(label, area, everywhere){ label = String(label || '').trim().replace(/\s+/g, ' '); if (!label) return null; area = AREAS.includes(area) ? area : 'sheet';
+  const same = Object.keys(REV.issues).find(k => REV.issues[k].label.toLowerCase() === label.toLowerCase() && REV.issues[k].area === area); if (same) return same;   // the same words in the same area are the same issue
+  const id = newIssueId(label); REV.issues[id] = { label, area, everywhere: !!everywhere, created: nowISO() }; return id; }
+function editIssue(k, patch){ const i = REV.issues[k]; if (!i) return; if (patch.label !== undefined){ const l = String(patch.label).trim().replace(/\s+/g, ' '); if (l) i.label = l; } if (patch.area !== undefined && AREAS.includes(patch.area)) i.area = patch.area; if (patch.everywhere !== undefined) i.everywhere = !!patch.everywhere; i.updated = nowISO(); saveReviews(); }
+function deleteIssue(k){ const i = REV.issues[k]; if (!i) return false; const n = issueCards(k).length;
+  if (!confirm('Delete the issue "' + i.label + '"? ' + (n ? 'It is on ' + n + ' card' + (n === 1 ? '' : 's') + ', and its notes there go with it.' : 'No card carries it.'))) return false;
+  for (const id of Object.keys(REV.cards)) if (k in REV.cards[id].issues){ delete REV.cards[id].issues[k]; settleCard(id); }
+  delete REV.issues[k]; REV.removed.issues[k] = nowISO(); saveReviews(); return true; }
+function markClean(id){ const c = REV.cards[id]; if (c && hasContent(c)) return; REV.cards[id] = { status: 'clean', reviewed: nowISO(), issues: {}, note: '' }; delete REV.removed.cards[id]; saveReviews(); }
+function clearReview(id){ const c = REV.cards[id]; if (!c) return false; if (hasContent(c) && !confirm('Clear this review? Its issues and note on this card are removed.')) return false; delete REV.cards[id]; REV.removed.cards[id] = nowISO(); saveReviews(); return true; }
+// the worklist: every-card issues, then issues by how many cards carry them, then cards with only a note
+function worklist(){ const row = (id, k) => ({ id, name: CARDS[id].name, family: CARDS[id].family, note: k ? REV.cards[id].issues[k].trim() : '', cardNote: REV.cards[id].note.trim() });
+  const lib = Object.entries(REV.issues).map(([id, i]) => ({ id, ...i, cards: issueCards(id).map(c => row(c, id)) }));
+  return { stats: revStats(), every: lib.filter(i => i.everywhere), ranked: lib.filter(i => !i.everywhere).sort((a, b) => b.cards.length - a.cards.length || a.label.localeCompare(b.label)),
+    noteOnly: ORDER.filter(id => REV.cards[id] && !Object.keys(REV.cards[id].issues).length && REV.cards[id].note.trim()).map(id => row(id)) }; }
+function worklistText(){ const W = worklist(), s = W.stats, L = []; const one = t => t.replace(/\s*\n\s*/g, ' / ');
+  const cardLine = r => '- ' + r.name + ' (' + r.id + ')' + (r.note ? ': ' + one(r.note) : '') + (r.cardNote ? ' [card note: ' + one(r.cardNote) + ']' : '');
+  L.push('# Synth Templates · review worklist · ' + nowISO().slice(0, 10), '', s.reviewed + ' of ' + s.total + ' cards reviewed: ' + s.clean + ' clean, ' + s.issues + ' with issues, ' + (s.total - s.reviewed) + ' unreviewed', '');
+  L.push('## On every card', ''); if (!W.every.length) L.push('(none)'); W.every.forEach(i => { L.push('- [' + i.area + '] ' + i.label + ' (' + i.id + ')'); i.cards.forEach(r => L.push('  ' + cardLine(r))); });
+  L.push('', '## Issues, most cards first', ''); if (!W.ranked.length) L.push('(none)', ''); W.ranked.forEach(i => { L.push('### ' + i.cards.length + ' · [' + i.area + '] ' + i.label + ' (' + i.id + ')'); i.cards.forEach(r => L.push(cardLine(r))); L.push(''); });
+  L.push('## Cards with only a note', ''); if (!W.noteOnly.length) L.push('(none)'); W.noteOnly.forEach(r => L.push('- ' + r.name + ' (' + r.id + '): ' + one(r.cardNote)));
+  return L.join('\n') + '\n'; }
+function refreshReviewViews(){ const h = location.hash.replace(/^#\/?/, ''); if (curCard) drawReview(curCard); else if (h === 'reviews') renderReviews(); else if (h !== 'vocabulary') renderCatalog(); }
 // a sounding button fires on the press, like a piano key (Loudon, 2026-11-02), not on the release
 function onPress(el, fn){ if (!el) return; let pressed = false; const down = e => { e.preventDefault(); pressed = true; fn(e); }; el.addEventListener('mousedown', down); el.addEventListener('touchstart', down, {passive:false}); el.addEventListener('click', e => { if (pressed) { pressed = false; e.preventDefault(); return; } fn(e); }); }
 // ---------- routing ----------
 const app = document.getElementById('app');
-function route(){ const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); if (m && CARDS[m[1]]) renderCard(m[1]); else if (h === 'vocabulary') renderVocab(); else renderCatalog(); window.scrollTo(0,0); }
+let curCard = null;   // the card on screen, or null on the catalog, the vocabulary and the worklist
+function setPage(kind){ app.classList.toggle('cardpage', kind === 'card'); app.parentNode.classList.toggle('wide', kind === 'card'); }   // a card page is wider: the review panel docks at its right
+function route(){ const h = location.hash.replace(/^#\/?/, ''); const m = h.match(/^card\/(.+)$/); curCard = m && CARDS[m[1]] ? m[1] : null; said = ''; setPage(curCard ? 'card' : ''); if (curCard) renderCard(curCard); else if (h === 'vocabulary') renderVocab(); else if (h === 'reviews') renderReviews(); else renderCatalog(); window.scrollTo(0,0); }
 window.addEventListener('hashchange', route);
 
 // ---------- catalog ----------
-let q = '', onlyCards = false;
+let q = '', onlyCards = false, revFilter = '';   // revFilter: '' · 'none' (unreviewed) · 'issues'
+function revCell(id){ const c = REV.cards[id]; if (!c) return ['none', '']; if (c.status === 'clean') return ['clean', '<span class="ok" title="reviewed: clean">✓</span>']; const n = Object.keys(c.issues).length; return ['issues', `<span title="reviewed: ${n} issue${n === 1 ? '' : 's'}${c.note.trim() ? ' and a note' : ''}">${n ? n + (n === 1 ? ' issue' : ' issues') : 'note'}</span>`]; }
 function renderCatalog(){
   stopAll();
+  const st = revStats();
   const fams = CATALOG.families.map((f, fi) => `
     <div class="fam"><div class="famhead"><h2>${f.name}</h2><span class="note">${f.note}</span><span class="n">${f.items.filter(i=>CARDS[i.id]).length}/${f.items.length} cards</span></div>
-    <table>${f.items.map(it => `<tr class="item ${CARDS[it.id]?'has':''}" data-id="${it.id}" data-text="${(it.name+' '+it.essentials+' '+it.teaches+' '+it.classics+' '+f.name).toLowerCase().replace(/"/g,'')}">
+    <table>${f.items.map(it => { const [rev, mark] = CARDS[it.id] ? revCell(it.id) : ['', '']; return `<tr class="item ${CARDS[it.id]?'has':''}" data-id="${it.id}" data-rev="${rev}" data-text="${(it.name+' '+it.essentials+' '+it.teaches+' '+it.classics+' '+f.name).toLowerCase().replace(/"/g,'')}">
       <td class="name">${it.name}${it.classics?`<small>${it.classics}</small>`:''}</td><td class="mode">${it.mode}</td>
       <td class="ess">${it.essentials}<i>teaches: ${it.teaches}</i></td><td class="tier">${it.tier}</td>
-      <td class="badge">${CARDS[it.id]?'<span>card</span>':''}</td></tr>`).join('')}</table></div>`).join('');
+      <td class="badge">${CARDS[it.id]?'<span>card</span>':''}</td><td class="rev">${mark}</td></tr>`; }).join('')}</table></div>`).join('');
   app.innerHTML = `
     <div class="titleblock"><div><h1>Synth Templates</h1><div class="sub">A catalog of base presets that teach synthesis. Pick one that has a card to see its sheet and play it at its default settings.</div></div>
     <div class="cell">STUDY · 2026-11-02<br>${CATALOG.families.reduce((n,f)=>n+f.items.length,0)} TEMPLATES · ${NCARDS} CARDS</div></div>
-    <div class="toolbar"><input type="search" id="q" placeholder="search" value="${q}"><button class="btn ${onlyCards?'on':''}" id="onlycards">With cards</button><button class="btn" id="exportrev">Export reviews</button><a class="btn" href="#/vocabulary" style="display:inline-block">Vocabulary</a><span id="revmsg" style="font-size:12px;color:var(--ok)"></span><span class="count" id="count"></span></div>
+    <div class="toolbar"><input type="search" id="q" placeholder="search" value="${q}"><button class="btn ${onlyCards?'on':''}" id="onlycards">With cards</button><button class="btn ${revFilter==='none'?'on':''}" id="f-unrev">Unreviewed</button><button class="btn ${revFilter==='issues'?'on':''}" id="f-iss">Has issues</button><a class="btn" href="#/reviews" style="display:inline-block">Worklist</a><a class="btn" href="#/vocabulary" style="display:inline-block">Vocabulary</a><span class="hint">${st.reviewed} of ${st.total} reviewed</span><span class="hint" data-sendstate></span><span class="count" id="count"></span></div>
     ${fams}
     <div class="foot"><div>Synth Templates · workshop</div><div>Drafting Table · Paper</div><div>built from cards/*.yaml</div></div>`;
   document.getElementById('q').addEventListener('input', e => { q = e.target.value.toLowerCase(); filter(); });
-  document.getElementById('exportrev').addEventListener('click', exportReviews);
   document.getElementById('onlycards').addEventListener('click', e => { onlyCards = !onlyCards; e.target.classList.toggle('on', onlyCards); filter(); });
+  const fu = document.getElementById('f-unrev'), fi = document.getElementById('f-iss');
+  const setRev = v => { revFilter = revFilter === v ? '' : v; fu.classList.toggle('on', revFilter === 'none'); fi.classList.toggle('on', revFilter === 'issues'); filter(); };
+  fu.addEventListener('click', () => setRev('none')); fi.addEventListener('click', () => setRev('issues'));
   document.querySelectorAll('tr.item.has').forEach(tr => tr.addEventListener('click', () => location.hash = '#/card/' + tr.dataset.id));
-  filter();
+  filter(); sendLine();
 }
-function filter(){ let n = 0; document.querySelectorAll('tr.item').forEach(tr => { const vis = (!q || tr.dataset.text.includes(q)) && (!onlyCards || tr.classList.contains('has')); tr.classList.toggle('hide', !vis); if (vis) n++; }); document.getElementById('count').textContent = n + ' shown'; }
+// a review filter shows only cards in that state, and folds away a family it leaves empty
+function filter(){ let n = 0; document.querySelectorAll('tr.item').forEach(tr => { const vis = (!q || tr.dataset.text.includes(q)) && (!onlyCards || tr.classList.contains('has')) && (!revFilter || tr.dataset.rev === revFilter); tr.classList.toggle('hide', !vis); if (vis) n++; });
+  document.querySelectorAll('.fam').forEach(f => f.classList.toggle('hide', !!revFilter && !f.querySelector('tr.item:not(.hide)'))); document.getElementById('count').textContent = n + ' shown'; }
 
 // ---------- card page ----------
 const BLOCKNAME = {osc1:'Oscillator 1', osc2:'Oscillator 2', sub:'Sub oscillator', noise:'Noise oscillator', mix:'Mixer', filter1:'Filter 1', filter2:'Filter 2', amp:'Amplifier', fx:'Effects', fenv:'Filter envelope', aenv:'Amplitude envelope', menv:'Modulation envelope', lfo1:'LFO 1', lfo2:'LFO 2', key:'Keyboard', vel:'Velocity', wheel:'Mod wheel', at:'Aftertouch', mode:'Voice mode'};
@@ -646,6 +836,7 @@ function renderCard(id){
     <div class="cardhead"><div><div class="crumb"><a href="#/">← catalog</a> · ${esc(c.family)}</div><h1>${esc(c.name)}</h1><div class="sub">${esc(c.classics||'')}</div></div>
     <div class="cell" style="border-left:1px solid var(--rule);padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:right">tier ${c.tier} · ${esc(c.mode)}<br>${esc(c.status)} · schema ${esc(c.schema.split('/')[1])}</div></div>
     <div class="play"><button class="btn primary" id="demo">▶ Play the default</button><button class="btn" id="stop">Stop</button><span class="hint">Plays the card's render pattern (${esc(notes)} at ${c.render?.tempo||120} bpm) on the reference voice, from the card's own settings and the vocabulary draft. <span class="assumed">Vocabulary numbers are ASSUMED until sat by ear.</span></span></div>
+    <aside class="review" id="review"></aside>
     <div class="keys" id="keys"></div>
     <div class="play" style="background:none"><span class="hint" id="midi">MIDI: …</span></div>
     <div class="diagram">${SVGS.includes(id) ? `<img class="sheet-svg" src="sheets/${id}.svg" alt="signal-flow sheet">` : '<div class="sub">no sheet rendered for this card</div>'}</div>
@@ -669,16 +860,120 @@ function renderCard(id){
       <h3 style="margin-top:12px">Measurements · not grades</h3><table class="kv" id="cmp-diff"><tr><td class="w">peak, RMS and crest, ours against yours, in dB</td></tr></table>
       <h3 style="margin-top:12px">How does it sound to you beside ours?</h3><textarea id="cmp-notes" placeholder="Only you can answer. Saved in this browser, per card."></textarea>
     </div>
-    <div class="listen"><h3>Review · notes for fine-tuning this card</h3><textarea id="review" placeholder="What is wrong, what is missing, what to change. Saved in this browser; export all reviews from the catalog page.">${esc(reviews[c.id]||'')}</textarea></div>
     <div class="meta">${c.concepts?.length?`<b>Covers:</b> ${c.concepts.map(esc).join(' · ')}<br>`:''}${c.lineage?.length?`<b>Lineage:</b> ${c.lineage.map(esc).join(' · ')}<br>`:''}<b>Render:</b> ${esc(c.render?.pattern||'')}</div>
     <div class="foot"><div>Synth Templates · ${esc(c.id)}</div><div>Drafting Table · Paper</div><div>cards/${esc(c.id)}.yaml</div></div>`;
   onPress(document.getElementById('demo'), () => playDemo(c));
-  document.getElementById('review').addEventListener('input', e => { reviews[c.id] = e.target.value; saveReviews(); });
+  drawReview(c.id);
   midiStatus();
   document.getElementById('stop').addEventListener('click', stopAll);
   buildKeys(c);
   bindCompare(c);
   bindSynths();
+}
+
+// ---------- the review panel (on every card), its keys, and the worklist page ----------
+function escA(s){ return esc(s).replace(/"/g, '&quot;'); }
+let revEdit = false, revArea = 'sheet';   // the issue library open for editing; the area the next new issue starts in
+function fmtWhen(t){ const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function verdictText(id){ const c = REV.cards[id]; if (!c) return 'Not reviewed'; if (c.status === 'clean') return '<b>Clean</b> · ' + fmtWhen(c.reviewed);
+  const n = Object.keys(c.issues).length, parts = []; if (n) parts.push(n + (n === 1 ? ' issue' : ' issues')); if (c.note.trim()) parts.push('a note'); return '<b>Reviewed: ' + parts.join(' and ') + '</b> · ' + fmtWhen(c.reviewed); }
+// refreshVerdict: the parts of the panel that follow typing, without redrawing the field being typed in
+function refreshVerdict(id){ const v = document.getElementById('rv-state'); if (!v) return; const c = REV.cards[id]; v.innerHTML = verdictText(id);
+  const cl = document.getElementById('rv-clean'); cl.disabled = !!(c && hasContent(c)); cl.classList.toggle('on', !!c && c.status === 'clean'); cl.title = cl.disabled ? 'This card has issues or a note' : 'Reviewed, nothing wrong';
+  document.getElementById('rv-clear').disabled = !c; const st = revStats(); document.getElementById('rv-count').textContent = st.reviewed + ' of ' + st.total + ' reviewed'; }
+function goCard(d){ const id = ORDER[ORDER.indexOf(curCard) + d]; if (id) location.hash = '#/card/' + id; }
+function goUnreviewed(){ const n = ORDER.length, at = ORDER.indexOf(curCard); for (let k = 1; k < n; k++){ const id = ORDER[(at + k) % n]; if (!REV.cards[id]){ location.hash = '#/card/' + id; return; } }
+  const v = document.getElementById('rv-count'); if (v) v.textContent = REV.cards[curCard] ? 'every card is reviewed' : 'this is the last unreviewed card'; }
+function drawReview(id){
+  const el = document.getElementById('review'), card = CARDS[id]; if (!el || !card) return;
+  const c = REV.cards[id], at = ORDER.indexOf(id), lib = Object.entries(REV.issues), mine = c ? Object.keys(c.issues) : [];
+  const chip = ([k, i]) => { const n = issueCards(k).length, on = mine.includes(k); return `<button class="chip${on ? ' on' : ''}" data-iss="${escA(k)}" title="${on ? 'Detach from this card' : 'Attach to this card'}">${esc(i.label)}${n ? `<small>${n}</small>` : ''}</button>`; };
+  const groups = AREAS.map(a => `<div class="row"><span class="area" title="${AREAHINT[a]}">${a}</span>${lib.filter(([, i]) => i.area === a && !i.everywhere).map(chip).join('') || '<span class="hint">none yet</span>'}</div>`).join('');
+  const every = lib.filter(([, i]) => i.everywhere);
+  const att = mine.map(k => { const i = REV.issues[k]; return `<div class="att"><div class="attl"><b>${esc(i.label)}</b><span class="area">${i.area}${i.everywhere ? ' · every card' : ''}</span><button class="chip" data-detach="${escA(k)}" title="Detach from this card">×</button></div><input type="text" class="field" data-note="${escA(k)}" value="${escA(c.issues[k])}" placeholder="what is particular here"></div>`; }).join('');
+  const areaOpts = sel => AREAS.map(a => `<option value="${a}"${a === sel ? ' selected' : ''}>${a}</option>`).join('');
+  const edit = !revEdit ? '' : (lib.map(([k, i]) => `<div class="att" data-edit="${escA(k)}"><input type="text" class="field" data-f="label" value="${escA(i.label)}" title="Rename" maxlength="80"><div class="row"><select class="field" data-f="area" title="Area">${areaOpts(i.area)}</select><label class="hint"><input type="checkbox" data-f="everywhere"${i.everywhere ? ' checked' : ''}>every card</label><button class="chip" data-del="${escA(k)}" style="margin-left:auto">Delete</button></div></div>`).join('') || '<div class="hint">no issues yet</div>');
+  el.innerHTML = `
+    <h3>Review</h3>
+    <div class="row"><button class="btn" id="rv-prev"${at <= 0 ? ' disabled' : ''}>← Prev</button><button class="btn" id="rv-next"${at >= ORDER.length - 1 ? ' disabled' : ''}>Next →</button><button class="btn" id="rv-unrev">Next unreviewed</button></div>
+    <div class="pos"><b>${at + 1} of ${ORDER.length}</b> · ${esc(card.family)}</div>
+    <div class="pos" id="rv-count"></div>
+    <div class="row"><button class="btn" id="rv-clean">Clean</button><button class="btn" id="rv-clear">Clear review</button></div>
+    <div class="pos" id="rv-state"></div>
+    ${every.length ? `<h3>On every card · already noted</h3><div class="row">${every.map(([k, i]) => `<span class="every" title="${i.area}: ${AREAHINT[i.area]}">${esc(i.label)}</span>`).join('')}</div>` : ''}
+    <h3>Issues on this card</h3>
+    ${att || '<div class="hint">none attached</div>'}
+    <h3>Issues · click one to attach it</h3>
+    ${groups}
+    <div class="row"><input type="text" class="field grow" id="rv-new" placeholder="new issue: a short label" maxlength="80"><select class="field" id="rv-area" title="What the issue is about">${areaOpts(revArea)}</select></div>
+    <div class="row"><button class="btn" id="rv-add">Add</button><label class="hint"><input type="checkbox" id="rv-every">on every card</label><button class="btn${revEdit ? ' on' : ''}" id="rv-edit" style="margin-left:auto">Edit issues</button></div>
+    ${edit}
+    <h3>Note for this card</h3>
+    <textarea class="field" id="rv-note" placeholder="Anything here that is not a reusable issue.">${esc(c?.note || '')}</textarea>
+    <h3>Send</h3>
+    <div class="row"><button class="btn" id="rv-send" data-send>Send to the board</button><span class="hint" data-sendstate></span><a href="#/reviews" style="margin-left:auto">Worklist</a></div>
+    <div class="pos" id="rv-said" data-said></div>
+    <textarea class="field" data-sendout readonly hidden></textarea>
+    <div class="hint" style="margin-top:8px">Keys: ← → for the previous and next card, u for the next unreviewed, Esc to leave a field.</div>`;
+  const $ = sel => el.querySelector(sel);
+  $('#rv-prev').addEventListener('click', () => goCard(-1)); $('#rv-next').addEventListener('click', () => goCard(1)); $('#rv-unrev').addEventListener('click', goUnreviewed);
+  $('#rv-clean').addEventListener('click', () => { markClean(id); drawReview(id); });
+  $('#rv-clear').addEventListener('click', () => { if (clearReview(id)) drawReview(id); });
+  el.querySelectorAll('[data-iss]').forEach(b => b.addEventListener('click', () => { toggleIssue(id, b.dataset.iss); drawReview(id); }));
+  el.querySelectorAll('[data-detach]').forEach(b => b.addEventListener('click', () => { toggleIssue(id, b.dataset.detach); drawReview(id); }));
+  el.querySelectorAll('[data-note]').forEach(inp => inp.addEventListener('input', () => { const cc = REV.cards[id]; if (!cc || !(inp.dataset.note in cc.issues)) return; cc.issues[inp.dataset.note] = inp.value; cc.reviewed = nowISO(); saveReviews(); refreshVerdict(id); }));
+  // a new issue is attached to this card at once; one made for every card is not attached anywhere, it shows on all of them
+  const add = () => { const k = addIssue($('#rv-new').value, $('#rv-area').value, $('#rv-every').checked); if (!k){ $('#rv-new').focus(); return; } revArea = REV.issues[k].area; const cc = REV.cards[id];
+    if (!REV.issues[k].everywhere && !(cc && k in cc.issues)) toggleIssue(id, k); else saveReviews(); drawReview(id); };
+  $('#rv-add').addEventListener('click', add); $('#rv-new').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); add(); } });
+  $('#rv-area').addEventListener('change', e => { revArea = e.target.value; });
+  $('#rv-edit').addEventListener('click', () => { revEdit = !revEdit; drawReview(id); });
+  el.querySelectorAll('[data-edit]').forEach(row => { const k = row.dataset.edit;
+    row.querySelector('[data-f=label]').addEventListener('change', e => { editIssue(k, { label: e.target.value }); drawReview(id); });
+    row.querySelector('[data-f=area]').addEventListener('change', e => { editIssue(k, { area: e.target.value }); drawReview(id); });
+    row.querySelector('[data-f=everywhere]').addEventListener('change', e => { editIssue(k, { everywhere: e.target.checked }); drawReview(id); });
+    row.querySelector('[data-del]').addEventListener('click', () => { if (deleteIssue(k)) drawReview(id); }); });
+  $('#rv-note').addEventListener('input', e => { const cc = touchCard(id); cc.note = e.target.value; settleCard(id); saveReviews(); refreshVerdict(id); });
+  $('#rv-send').addEventListener('click', sendToBoard);
+  refreshVerdict(id); sendLine();
+}
+// keys on a card page: left and right for the previous and next card, u for the next unreviewed; never while typing in a field, never with a modifier held
+document.addEventListener('keydown', e => {
+  if (!curCard || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target;
+  if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)){ if (e.key === 'Escape') t.blur(); return; }
+  if (e.key === 'ArrowLeft') goCard(-1); else if (e.key === 'ArrowRight') goCard(1); else if (e.key === 'u' || e.key === 'U') goUnreviewed(); else return;
+  e.preventDefault(); });
+// the worklist (#/reviews): the whole review as it stands in this browser, the Send, and where a backup file leaves and enters
+const HOME_URL = 'http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html';   // the page as the answers server serves it; a bare folder URL is a 404 there
+function renderReviews(){
+  stopAll();
+  const W = worklist(), s = W.stats;
+  const link = r => `<a href="#/card/${escA(r.id)}">${esc(r.name)}</a><small>${esc(r.id)} · ${esc(r.family)}</small>`;
+  const rows = (list, noteOf) => `<table class="kv">${list.map(r => `<tr><td class="k">${link(r)}</td><td class="w">${noteOf(r)}</td></tr>`).join('')}</table>`;
+  const issueNote = r => (esc(r.note) || '<span class="hint">no note</span>') + (r.cardNote ? `<i>card note: ${esc(r.cardNote)}</i>` : '');
+  const every = W.every.map(i => `<div class="wlrow"><span class="area">${i.area}</span><b>${esc(i.label)}</b><span class="hint">${esc(i.id)}</span></div>${i.cards.length ? rows(i.cards, issueNote) : ''}`).join('');
+  const ranked = W.ranked.map(i => `<details><summary><span class="n">${i.cards.length}</span><span class="lab">${esc(i.label)}</span><span class="area">${i.area}</span><span class="hint">${esc(i.id)}</span></summary>${i.cards.length ? rows(i.cards, issueNote) : '<div class="hint" style="margin:0 0 8px 70px">on no card yet</div>'}</details>`).join('');
+  app.innerHTML = `
+    <div class="cardhead"><div><div class="crumb"><a href="#/">← catalog</a></div><h1>Review worklist</h1><div class="sub">What the review found, grouped so one fix can reach many cards. An issue marked for every card is listed once, at the top.</div></div>
+    <div class="cell" style="border-left:1px solid var(--rule);padding:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-align:right">${s.reviewed} of ${s.total} reviewed<br>${s.clean} clean · ${s.issues} with issues</div></div>
+    <div class="wl"><h3>On every card</h3>${every || '<div class="hint">none</div>'}</div>
+    <div class="wl"><h3>Issues · most cards first</h3>${ranked || '<div class="hint">none yet: open a card and attach an issue in its review panel</div>'}</div>
+    <div class="wl"><h3>Cards with only a note</h3>${W.noteOnly.length ? rows(W.noteOnly, r => esc(r.cardNote)) : '<div class="hint">none</div>'}</div>
+    <div class="toolbar" style="border-bottom:0"><button class="btn primary" id="wl-send" data-send>Send to the board</button><span class="hint" data-sendstate></span><button class="btn" id="wl-copy">Copy as text</button><button class="btn" id="wl-dl">Download reviews.json</button><button class="btn" id="wl-import">Import reviews.json</button><input type="file" id="wl-file" accept=".json,application/json" style="display:none"><span id="wl-msg" style="font-size:12px;color:var(--ok)"></span></div>
+    <div class="export" style="padding:0 12px 12px"><div class="pos" data-said style="margin-bottom:8px"></div><textarea id="wl-out" data-sendout readonly hidden></textarea>
+      <div class="hint">Do the review at <a href="${HOME_URL}">${HOME_URL}</a>: from there Send puts it on the STIGMERGY board as a review note on Synth Templates, and each send carries only what changed since the last. Opened anywhere else, Send falls back to a block to copy. The review is kept in this browser, per address: one begun on port 8230 does not show on 8211. Download there and Import here moves it; the file is also a backup to make by hand.</div></div>
+    <div class="foot"><div>Synth Templates · reviews</div><div>Drafting Table · Paper</div><div>sent to the board · kept in this browser</div></div>`;
+  const msg = t => { document.getElementById('wl-msg').textContent = t; };
+  document.getElementById('wl-dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(sortKeys({ ...REV, saved: REV.saved || nowISO() }), null, 2) + '\n'], { type: 'application/json' })); a.download = 'reviews.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg('reviews.json downloaded'); });
+  document.getElementById('wl-copy').addEventListener('click', () => { const t = worklistText(), out = document.getElementById('wl-out'); out.value = t; out.hidden = false; const byHand = () => { out.select(); msg('select the text below and copy it'); };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(() => msg('worklist copied'), byHand); else byHand(); });
+  document.getElementById('wl-send').addEventListener('click', sendToBoard);
+  document.getElementById('wl-import').addEventListener('click', () => document.getElementById('wl-file').click());
+  // import merges: per card the newer review wins, the issue library is the union
+  document.getElementById('wl-file').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; let d; try { d = JSON.parse(await f.text()); } catch(err){ msg(f.name + ' is not JSON'); return; }
+    if (!d || typeof d !== 'object' || Array.isArray(d) || d.schema !== RSCHEMA){ msg(f.name + ' is not a reviews file (its schema must be ' + RSCHEMA + ')'); return; }
+    const before = docBody(REV); REV = mergeDocs(REV, normDoc(d)); const changed = docBody(REV) !== before; if (changed) saveReviews(); renderReviews(); document.getElementById('wl-msg').textContent = changed ? f.name + ' merged in' : f.name + ' held nothing newer'; });
+  sendLine();
 }
 
 // ---------- compare yours (Plan move 5) ----------
