@@ -1,0 +1,32 @@
+{
+  "dry": {
+    "seconds": 2.6,
+    "hangs_past_strike_end_s_-30dB": 0.0,
+    "tail_centroid_hz": 1
+  },
+  "room": {
+    "seconds": 14.09,
+    "hangs_past_strike_end_s_-30dB": 3.0,
+    "tail_centroid_hz": 218
+  },
+  "shimmer": {
+    "seconds": 11.21,
+    "hangs_past_strike_end_s_-30dB": 3.78,
+    "tail_centroid_hz": 1876
+  },
+  "prism": {
+    "seconds": 9.15,
+    "hangs_past_strike_end_s_-30dB": 3.58,
+    "tail_centroid_hz": 625
+  },
+  "whole": {
+    "seconds": 11.15,
+    "hangs_past_strike_end_s_-30dB": 3.46,
+    "tail_centroid_hz": 625
+  },
+  "blind_order": {
+    "A": "room",
+    "B": "prism",
+    "C": "shimmer"
+  }
+}
