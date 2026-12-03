@@ -401,6 +401,60 @@ export function scanBundleMediaFiles(palaceRoot, bundleDir, { limit = 40 } = {})
   return out.sort((a, b) => String(b.mtime).localeCompare(String(a.mtime)));
 }
 
+// ── The door to a page's site ──────────────────────────────────────────────
+//
+// Loudon, 2026-12-03, asked whether the scroll's generator should emit a door
+// line for any project that has a site: "yes, create a sub session to create
+// and test this". He had asked twice how to reach the Synth Templates catalog,
+// because nothing where he lands pointed at it. So Now opens with the site's
+// address through the answers server (_ops/loudon-eval/eval-server.mjs, which
+// serves any palace file by its path) and what to do when it does not load.
+//
+// A page has a site when its bundle holds `workshop/site/index.html`. Nothing
+// is declared and no key is added: a site is workshop (CHILD § A page and its
+// folder), and `workshop/site/` is where Synth Templates' builder already
+// writes one. Proofs, studies, plugin UIs and rich-face pieces keep their
+// HTML elsewhere, so they never open a door.
+
+/** The answers server's origin — eval-server.mjs's DEFAULT_PORT, on loopback. */
+export const ANSWERS_ORIGIN = 'http://127.0.0.1:8211';
+/** Where a site's front page sits in a bundle. */
+export const SITE_PLACES = ['workshop/site/index.html'];
+
+/**
+ * The palace-relative path of the page's site, or null when it has none. Only
+ * a file the answers server will serve counts: none under a dotfolder or
+ * node_modules.
+ */
+export function findSite(palaceRoot, bundleDir) {
+  if (!palaceRoot || !bundleDir) return null;
+  for (const place of SITE_PLACES) {
+    const abs = join(bundleDir, place);
+    let isFile = false;
+    try { isFile = statSync(abs).isFile(); } catch { /* not there */ }
+    if (!isFile) continue;
+    const rel = relative(palaceRoot, abs).split(/[\\/]/);
+    if (rel[0] === '..' || rel.some((s) => s.startsWith('.') || s === 'node_modules')) continue;
+    return rel.join('/');
+  }
+  return null;
+}
+
+/**
+ * A palace path as the answers server's address: each segment percent-encoded,
+ * parentheses too, so the address survives inside a markdown link.
+ */
+export function answersUrl(palacePath) {
+  const enc = String(palacePath).split('/').map((s) => encodeURIComponent(s).replace(/\(/g, '%28').replace(/\)/g, '%29')).join('/');
+  return `${ANSWERS_ORIGIN}/${enc}`;
+}
+
+/** Now's door line: the site's address as a link, and what to do when it does not load. */
+export function siteDoorLine(sitePath) {
+  const url = answersUrl(sitePath);
+  return `- **The site opens here:** [${url}](${url}). If the address does not load, the answers server is not running: from the palace folder run \`node _ops/loudon-eval/eval-server.mjs\`, then open the address again.`;
+}
+
 /** Last commit touching the entry file or its bundle. Never throws. */
 export function lastGitTouch(palaceRoot, paths) {
   try {
@@ -420,7 +474,7 @@ export function lastGitTouch(palaceRoot, paths) {
  * `ledger` is ledger.js's readTuningState, `diary` its readDiaryState; either
  * may be null, and `kind` defaults from the entry's frontmatter (scrollKind).
  */
-export function computeNow({ home, board = [], state = null, history = [], meta = {}, entryText = '', tsNow, lastTouch = null, bundleMedia = [], plan = null, ledger = null, diary = null, kind = null, rough = [], leftovers = [] }) {
+export function computeNow({ home, board = [], state = null, history = [], meta = {}, entryText = '', tsNow, lastTouch = null, bundleMedia = [], plan = null, ledger = null, diary = null, kind = null, rough = [], leftovers = [], site = null }) {
   const own = ownMessages(board, home);
   const { stillPending, nowResolved } = reconcilePendingRequests(board, home);
   const lastActiveMs = state && state.last_active ? Date.parse(state.last_active) : NaN;
@@ -497,6 +551,8 @@ export function computeNow({ home, board = [], state = null, history = [], meta 
     last_touch: lastTouch,
     bundle_media_count: bundleMedia.length,
     leftovers,
+    // The palace path of the page's site (findSite), or null: Now's door line.
+    site: site || null,
     ts_now: tsNow,
   };
 }
@@ -709,6 +765,7 @@ export function renderNow(now, { home }) {
   L.push('');
   L.push(`> _Regenerated ${dash(now.ts_now)} from ${sourcesLine(now)}. This zone is machine-owned — the ${noun} is steered by the **Plan** and **Standing Orders** below, never here._`);
   L.push('');
+  if (now.site) L.push(siteDoorLine(now.site));
   const stewardBit = now.stewarded
     ? `**Steward:** cycle ${dash(now.iteration)} · last ran ${day(now.last_active)}${now.last_active ? ` (${ago(now.last_active, now.ts_now)})` : ''}`
     : pageEnded(now) ? `**Steward:** none — this ${noun} has ended (${pageEnded(now).how}) and takes no steward`
@@ -1185,7 +1242,7 @@ export function materializeScroll(opts) {
   // change lands on the trail. Then Now is computed against the plan as it stands.
   const adopted = applyAdoptedPlans(text, board, home);
   text = adopted.text;
-  const now = computeNow({ home, board, state, history, meta, entryText, tsNow, lastTouch, bundleMedia, plan: readPlanInfo(text), ledger, diary, kind, rough: recurringRough(text), leftovers });
+  const now = computeNow({ home, board, state, history, meta, entryText, tsNow, lastTouch, bundleMedia, plan: readPlanInfo(text), ledger, diary, kind, rough: recurringRough(text), leftovers, site: findSite(palaceRoot, bundleDir) });
   text = updateScrollText(text, { nowText: renderNow(now, { home }), newSections: [] }).text;
 
   if (!dryRun) {

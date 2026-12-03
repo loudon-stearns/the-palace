@@ -9,6 +9,7 @@ import {
   readConsolidationCycle, materializeScroll, scrollPathFor,
   readPlan, readPlanInfo, ensurePlanZone, applyPlan, adoptedPlanRevisions, writePlan,
   roughPhrases, leftRoughNotes, recurringRough, roughLine, pageEditLines,
+  ANSWERS_ORIGIN, findSite, answersUrl, siteDoorLine,
 } from '../../src/scroll-file.js';
 import { resolveBundleDir } from '../../src/entry-paths.js';
 
@@ -596,5 +597,107 @@ describe('page edits and proposals on the trail', () => {
     expect(isMakingMessage({ type: 'BROADCAST', payload: { kind: 'note', page_edits: [{ path: 'Projects/Demo/notes.md', why: 'x' }] } })).toBe(true);
     expect(isMakingMessage({ type: 'BROADCAST', payload: { kind: 'note', proposed_edits: [{ page: 'Demo', words: 'w' }] } })).toBe(true);
     expect(pageEditLines({ page_edits: [{ path: 'Projects/Demo/notes.md' }] })).toEqual(['_Changed in the workshop:_ notes — no reason given']);
+  });
+});
+
+describe('the door to a page\'s site (Loudon, 2026-12-03: "yes, create a sub session to create and test this")', () => {
+  let root;
+  afterEach(() => { if (root) rmSync(root, { recursive: true, force: true }); root = null; });
+
+  function project(home, { site = false, extraHtml = [] } = {}) {
+    root = root || mkdtempSync(path.join(tmpdir(), 'palace-door-'));
+    const bundle = path.join(root, 'Projects', home);
+    mkdirSync(bundle, { recursive: true });
+    writeFileSync(path.join(root, 'Projects', `${home}.md`), `---\ntype: project\nstatus: active\nstage: growing\n---\n# ${home}`);
+    if (site) {
+      mkdirSync(path.join(bundle, 'workshop', 'site'), { recursive: true });
+      writeFileSync(path.join(bundle, 'workshop', 'site', 'index.html'), '<!doctype html><title>site</title>');
+    }
+    for (const rel of extraHtml) {
+      mkdirSync(path.dirname(path.join(bundle, rel)), { recursive: true });
+      writeFileSync(path.join(bundle, rel), '<!doctype html>');
+    }
+    return bundle;
+  }
+  const doorCount = (t) => (t.match(/\*\*The site opens here:\*\*/g) || []).length;
+
+  test('the answers origin is eval-server.mjs\'s own port', async () => {
+    const { DEFAULT_PORT } = await import('../../../../loudon-eval/eval-server.mjs');
+    expect(ANSWERS_ORIGIN).toBe(`http://127.0.0.1:${DEFAULT_PORT}`);
+  });
+
+  test('a project with a site gets the door in Now, near the top, inside the zone', () => {
+    project('Synth Templates', { site: true });
+    const r = materializeScroll({ palaceRoot: root, home: 'Synth Templates', board: [], tsNow: '2026-12-03T12:00:00Z' });
+    const t = readFileSync(r.scrollPath, 'utf8');
+    const url = 'http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html';
+    expect(t).toContain(`- **The site opens here:** [${url}](${url}). If the address does not load, the answers server is not running: from the palace folder run \`node _ops/loudon-eval/eval-server.mjs\`, then open the address again.`);
+    expect(doorCount(t)).toBe(1);
+    const now = readZone(t, MARK.nowStart, MARK.nowEnd);
+    expect(now).toContain('**The site opens here:**');
+    // first line after the regenerated note, before the status line
+    expect(now.indexOf('**The site opens here:**')).toBeLessThan(now.indexOf('- **Status:**'));
+    expect(now.indexOf('_Regenerated ')).toBeLessThan(now.indexOf('**The site opens here:**'));
+  });
+
+  test('a project with no site gets no door; stray HTML in proofs, studies and plugin UIs opens none', () => {
+    project('Waveguide Synthesizer', { extraHtml: ['proofs/x/index.html', 'study-v1/index.html', 'plugin/ui/index.html', 'site/index.html', 'workshop/index.html', 'workshop/site/other.html'] });
+    const r = materializeScroll({ palaceRoot: root, home: 'Waveguide Synthesizer', board: [], tsNow: '2026-12-03T12:00:00Z' });
+    expect(doorCount(r.text)).toBe(0);
+    expect(r.nowView.site).toBe(null);
+    expect(findSite(root, path.join(root, 'Projects', 'Waveguide Synthesizer'))).toBe(null);
+  });
+
+  test('re-rendering is idempotent: the door survives every regeneration, exactly once, and the other zones are untouched', () => {
+    project('Synth Templates', { site: true });
+    const r1 = materializeScroll({ palaceRoot: root, home: 'Synth Templates', board: [], tsNow: '2026-12-03T12:00:00Z' });
+    const edited = readFileSync(r1.scrollPath, 'utf8').replace(ORDERS_PLACEHOLDER, 'Keep the catalog playable.');
+    writeFileSync(r1.scrollPath, edited);
+    const r2 = materializeScroll({ palaceRoot: root, home: 'Synth Templates', board: [], tsNow: '2026-12-03T13:00:00Z' });
+    const r3 = materializeScroll({ palaceRoot: root, home: 'Synth Templates', board: [], tsNow: '2026-12-03T13:00:00Z' });
+    const t2 = readFileSync(r2.scrollPath, 'utf8');
+    const t3 = readFileSync(r3.scrollPath, 'utf8');
+    expect(doorCount(t2)).toBe(1);
+    expect(t3).toBe(t2);
+    // each marker exactly once, in order; the plan, orders and trail unchanged by the door
+    for (const m of Object.values(MARK)) expect(t3.split(m).length - 1).toBe(1);
+    expect(t3.indexOf(MARK.nowEnd)).toBeLessThan(t3.indexOf(MARK.planStart));
+    expect(t3.indexOf(MARK.planEnd)).toBeLessThan(t3.indexOf(MARK.ordersStart));
+    expect(t3.indexOf(MARK.ordersEnd)).toBeLessThan(t3.indexOf(MARK.makingStart));
+    expect(readStandingOrders(t3)).toBe('Keep the catalog playable.');
+    expect(readPlan(t3)).toBe(readPlan(edited));
+    expect(t3.slice(t3.indexOf(MARK.planStart))).toBe(edited.slice(edited.indexOf(MARK.planStart)));
+    // the site going away takes the door with it
+    rmSync(path.join(root, 'Projects', 'Synth Templates', 'workshop'), { recursive: true, force: true });
+    const r4 = materializeScroll({ palaceRoot: root, home: 'Synth Templates', board: [], tsNow: '2026-12-03T14:00:00Z' });
+    expect(doorCount(r4.text)).toBe(0);
+  });
+
+  test('a path with spaces, an em dash and parentheses is percent-encoded, segment by segment', () => {
+    expect(answersUrl('Projects/Synth Templates/workshop/site/index.html')).toBe('http://127.0.0.1:8211/Projects/Synth%20Templates/workshop/site/index.html');
+    expect(answersUrl('Projects/A — B (draft)/workshop/site/index.html')).toBe('http://127.0.0.1:8211/Projects/A%20%E2%80%94%20B%20%28draft%29/workshop/site/index.html');
+    const home = 'Tract — Mirror (two)';
+    project(home, { site: true });
+    expect(findSite(root, path.join(root, 'Projects', home))).toBe(`Projects/${home}/workshop/site/index.html`);
+    const r = materializeScroll({ palaceRoot: root, home, board: [], tsNow: '2026-12-03T12:00:00Z', dryRun: true });
+    const url = 'http://127.0.0.1:8211/Projects/Tract%20%E2%80%94%20Mirror%20%28two%29/workshop/site/index.html';
+    expect(r.text).toContain(`[${url}](${url})`);
+    // the markdown link still parses as one link: no raw ")" inside the address
+    expect(/\[(http[^\]]+)\]\((http[^)]+)\)/.exec(r.text).slice(1)).toEqual([url, url]);
+  });
+
+  test('renderNow alone: the door shows only when the view carries a site', () => {
+    const base = computeNow({ home: 'X', board: [], tsNow: '2026-12-03T12:00:00Z', meta: { data: { type: 'project' } } });
+    expect(renderNow(base, { home: 'X' })).not.toContain('The site opens here');
+    const withSite = computeNow({ home: 'X', board: [], tsNow: '2026-12-03T12:00:00Z', meta: { data: { type: 'project' } }, site: 'Projects/X/workshop/site/index.html' });
+    expect(renderNow(withSite, { home: 'X' })).toContain(siteDoorLine('Projects/X/workshop/site/index.html'));
+  });
+
+  test('a site under a dotfolder is not served by the answers server, so it opens no door', () => {
+    root = mkdtempSync(path.join(tmpdir(), 'palace-door-'));
+    const bundle = path.join(root, '.hidden', 'Y');
+    mkdirSync(path.join(bundle, 'workshop', 'site'), { recursive: true });
+    writeFileSync(path.join(bundle, 'workshop', 'site', 'index.html'), 'x');
+    expect(findSite(root, bundle)).toBe(null);
   });
 });
