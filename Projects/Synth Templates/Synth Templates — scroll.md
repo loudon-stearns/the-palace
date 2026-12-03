@@ -123,6 +123,22 @@ Where this is going: a website generated from the cards, a catalog to choose fro
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="synth-templates-2026-12-03-flag-retraction-record" -->
+### 2026-12-03 — For the record: who withdrew the steward flag about the catalog's address
+
+Loudon, asked "Record on the Synth Templates trail who really posted the retraction: yes, record it, or leave it?": "Yes, record it".
+
+The flag `concierge-flag-synth-templates-20261203T175110Z` asked this project's steward to carry the catalog's address in each catch-up, because the scroll's Now had no door. It was withdrawn by the retraction `commons-scroll-door-74a0b0-1796323402832` at 2026-12-03T13:43:22-05:00, once the generator began writing the door as Now's first line. The reason on the retraction is sound and the withdrawal stands.
+
+**Its signature misleads.** The retraction is signed "Concierge" with the session id `concierge-synth-templates-2026-12-03`, which is the id of the Concierge who posted the flag. That Concierge did not post the retraction. The scroll-door session (branch `claude/scroll-door-74a0b0`) summoned a Concierge of its own, told it "you posted it", and that one retracted the flag through the commons board bridge from the scroll-door worktree, writing the first Concierge's session id on it by hand. So the name is true of a Concierge and the session id belongs to another. The board is append-only and a retraction is never itself withdrawn, so the line stays as it is and this entry is the correction.
+
+How that is known: the retraction's id carries the worktree's name, because the bridge builds its id from the folder it runs in (`_ops/commons/board.py`, `identity.agent_slug`); and the scroll-door session's own record holds both the instruction and the call that posted the line, at 18:43:22Z.
+
+**The order of events.** The retraction was already on the board when the first Concierge reported the flag as still standing, without checking the board. The working session passed that on, also without checking. Loudon was then asked "Withdraw that steward flag: yes, withdraw it, or leave it?" and answered "Yes, withdraw it", for a withdrawal already made more than 80 minutes earlier. Nothing was posted on that yes. The other three flags of 2026-12-03 to the steward stand.
+
+_Left rough:_ Not verified: whether the steward's cycle prompt leaves a withdrawn flag out. The board's reader marks it withdrawn; how the prompt builder filters its slice was not traced.
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="synth-templates-2026-12-03-pluck-bass-medium-short" -->
 ### 2026-12-03 — Pluck Bass slowed so the note can be heard, on a new time word: medium short
 
