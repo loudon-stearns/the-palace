@@ -111,7 +111,12 @@ def make_message(type: str, board: str, payload: dict, *,
                  from_: str = STEWARD_DEFAULT, to: str = "*",
                  session_id: str | None = None, model: str | None = None,
                  request_id: str | None = None, re: str | None = None) -> dict:
-    """Build a §9 envelope with a green stub-health block (Path-2 tooling; no API usage)."""
+    """Build a §9 envelope with a green stub-health block (Path-2 tooling; no API usage).
+
+    `session_id` is the agent's shared slug, reused across sessions on purpose and chosen by
+    the caller: it is never proof of where a line came from. The bridge writes the true
+    origin itself on post, as `health._orchestrator_metadata.posted_by` ({session, tree}),
+    over anything set here; `post()` returns it as `posted_by`."""
     slug = identity.agent_slug()
     # a monotonic-ish unique id without Date.now flakiness concerns (this is a normal script)
     stamp = datetime.now().astimezone()
