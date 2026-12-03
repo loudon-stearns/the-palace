@@ -15,6 +15,7 @@ import HeroBackdrop, { heroFileOf } from '../HeroBackdrop.jsx';
 import { RunningTag, QueuedTag } from './status.jsx';
 import MakingCard from './MakingCard.jsx';
 import WatchPane from './WatchPane.jsx';
+import SiteDoor from './SiteDoor.jsx';
 import RunCount, { defaultRunCount } from './RunCount.jsx';
 import { runEndedFeedback } from './steward-feedback.js';
 import { openQuestions } from '../../lib/scroll-answers.js';
@@ -330,6 +331,9 @@ export default function ScrollView({ home, row, worker, messages = [], onConfirm
               ))}
             </div>
           ) : null}
+          {/* The door to the page's site, outside the fold (2026-12-03; Loudon:
+              "Yes, lift it out"). Nothing when the page has no site. */}
+          <SiteDoor site={scroll.now && scroll.now.site} isPublic={IS_PUBLIC} onNavigate={onNavigate} />
           {/* The Now zone is written by the machine for the steward and the runs
               to read, so it sits folded (2026-10-18; Loudon: "looks important
               but not really needed for the human users"). What waits on him is

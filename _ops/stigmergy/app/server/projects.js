@@ -32,6 +32,7 @@ import { listProjectEntries, stewardIndex } from '../../orchestrator/src/scroll.
 import {
   MARK, computeNow, readZone, readStandingOrders, materializeScroll,
   readPlan, writePlan as writePlanFile, localIso, ordersPlaceholderFor, scrollKind,
+  answersUrl, siteDoorText,
 } from '../../orchestrator/src/scroll-file.js';
 import { resolveBundleDir, findEntryFile } from '../../orchestrator/src/entry-paths.js';
 import { listCeremonies } from '../../orchestrator/src/ceremony-scroll.js';
@@ -366,6 +367,9 @@ export function readScroll({ palaceRoot, home, write = false, now = new Date().t
       spec_changed: st && st.spec ? { ts: st.spec.ts, hash: st.spec.hash } : null,
       runs_since: st ? (st.version ? st.runs_since.length : st.runs.length) : 0,
       owed: st ? st.owed.map((o) => o.n) : [],
+      // The page's site (scroll-file.js findSite), or null: the deck shows its
+      // door above the folded Now, in the words Now itself carries.
+      site: nowView.site ? { path: nowView.site, url: answersUrl(nowView.site), text: siteDoorText(nowView.site) } : null,
     },
     // The tuning ledger, when the page keeps one: where a one-shot order goes,
     // and the orders already there.
