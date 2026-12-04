@@ -63,8 +63,12 @@ AUDIO_DEVICE_HINT = "MiniFuse"   # substring the production interface must match
 # is made per video, never mid-take: BODY is the default, BODY CLIP is for a video
 # whose subject is clip editing. Both boxes share their left, right and bottom edges
 # (the Clip View box's, set with a point to spare); only the top moves.
+# BODY's top re-measured 2026-12-04 on Live 12.4.16 at 150%: in Device View the Info
+# View's title strip starts at y 742 (body 767-1023, x 13-359), so the box starts a
+# point above it. The 767 of 2026-09-02 was the body's top, which left the title
+# strip showing above the cam.
 BODIES = {
-    "BODY":      dict(view="Device / Effects", pos=(13, 767), bounds=(347, 258)),
+    "BODY":      dict(view="Device / Effects", pos=(13, 741), bounds=(347, 284)),
     "BODY CLIP": dict(view="Clip",             pos=(13, 688), bounds=(347, 337)),
 }
 DEFAULT_BODY = "BODY"
