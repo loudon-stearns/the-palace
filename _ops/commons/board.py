@@ -114,9 +114,14 @@ def make_message(type: str, board: str, payload: dict, *,
     """Build a §9 envelope with a green stub-health block (Path-2 tooling; no API usage).
 
     `session_id` is the agent's shared slug, reused across sessions on purpose and chosen by
-    the caller: it is never proof of where a line came from. The bridge writes the true
-    origin itself on post, as `health._orchestrator_metadata.posted_by` ({session, tree}),
-    over anything set here; `post()` returns it as `posted_by`."""
+    the caller: it is never proof of where a line came from. The true origin is written at
+    the append, as `health._orchestrator_metadata.posted_by` = {session, tree, via}, over
+    anything set here: `session` is a hash of the harness session id (null outside one),
+    `tree` the checkout the post ran from (the working directory's, else the one the bridge
+    sits in), `via` the writer's entry script (`board-post.mjs` on this path). The rule's
+    home is the core's `blackboard/origin.js`, which stamps every board line whoever the
+    writer is; against an owner core older than that file the bridge stamps with its own
+    copy of the same rule. `post()` returns the stored stamp as `posted_by`."""
     slug = identity.agent_slug()
     # a monotonic-ish unique id without Date.now flakiness concerns (this is a normal script)
     stamp = datetime.now().astimezone()

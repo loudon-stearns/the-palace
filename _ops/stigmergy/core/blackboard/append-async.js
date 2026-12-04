@@ -4,8 +4,16 @@
 // atomic at the OS level on POSIX. For larger messages (>= 4KB), we use a
 // per-file promise queue to serialize concurrent writes so no lines are
 // interleaved or truncated.
+//
+// Like the sync appender in jsonl.js, `appendJsonLine` validates nothing and
+// refuses nothing, and stores a message that has a plain-object `health` with the
+// origin stamp (`health._orchestrator_metadata.posted_by`, see origin.js) written
+// over anything it came with. The stamp goes on a copy; the caller's object is
+// not touched. A record without a `health` (a digest verdict, say) is written
+// exactly as given. `serializeLine` stays pure: it stamps nothing.
 
 import { promises as fs } from 'node:fs';
+import { stampOrigin } from './origin.js';
 
 // Map<filePath, Promise<void>> — tracks the most recent write promise per file.
 // Writes chain onto the prior promise so they execute in order.
@@ -29,12 +37,15 @@ export function serializeLine(message) {
  * Writes are serialized per file path using a promise queue, so concurrent
  * calls to the same file never interleave.
  *
+ * The line written is `message` with the origin stamp (origin.js) when it has a
+ * `health`; `message` itself is left as it was. The returned line is what was stored.
+ *
  * @param {string} filePath — absolute path to the .jsonl file
  * @param {object} message — the message object to append
  * @returns {Promise<string>} — the serialized line (without the trailing \n)
  */
 export async function appendJsonLine(filePath, message) {
-  const line = serializeLine(message);
+  const line = serializeLine(stampOrigin(message));
 
   // Chain this write onto the previous promise for this path.
   const prev = _queue.get(filePath) || Promise.resolve();

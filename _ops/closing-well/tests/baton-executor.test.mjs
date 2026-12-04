@@ -15,6 +15,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync, realpathSync } from 'node:fs';
 import { join, dirname, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -251,6 +252,50 @@ test('a baton on main announces with no worktree coordinate; off main it needs o
     assert.equal(posted.payload.worktree, undefined);
     git('checkout', '-q', '-b', 'feature/x');
     assert.throws(() => runExecutor(tree, ['--board', board, '--post', '--qualifier', 'other']), /needs --wt-branch and --wt-dir/);
+  } finally {
+    rmSync(tree, { recursive: true, force: true });
+  }
+});
+
+// ── The origin stamp on the announce (2026-12-03) ──────────────────────────────
+// The executor posts through the OWNER's copy of board-post.mjs, whichever worktree it
+// is called from, and passes that child no working directory. The stamp the board's
+// appender writes (`health._orchestrator_metadata.posted_by`, core/blackboard/origin.js)
+// takes its `tree` from the working directory first, so an announce made from a worktree
+// names the worktree, not the owner whose copy of the script ran.
+
+test('an announce posted from a worktree is stamped with that worktree, not the owner', () => {
+  const tree = realpathSync(mkdtempSync(join(tmpdir(), 'baton-exec-stamp-')));
+  const board = join(tree, 'board.jsonl');
+  try {
+    writeFileSync(join(tree, 'Test Entry.md'), '# Test Entry\n');
+    writeFileSync(board, '');
+    mkdirSync(join(tree, '_ops', 'stigmergy'), { recursive: true });   // with `.git`, what makes a folder a palace checkout
+    const git = (...a) => execFileSync('git', a, { cwd: tree, env: ENV, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    git('init', '-q', '-b', 'main');
+    if (!git('rev-parse', '--path-format=absolute', '--git-common-dir').trim().startsWith(tree + sep)) throw new Error('git is not aimed at the scratch repo');
+    git('config', 'user.email', 't@t'); git('config', 'user.name', 't');
+    git('add', '-A'); git('commit', '-q', '-m', 'init');
+
+    const bodyFile = join(tree, 'body.md');
+    writeFileSync(bodyFile, '## Move\nA one-sentence move.\n');
+    const uuid = '11111111-2222-4333-8444-555555555555';
+    const out = execFileSync('node', [
+      EXECUTOR, '--entry', 'Test Entry', '--move', 'a one-sentence move', '--body-file', bodyFile,
+      '--session-id', 'test', '--owner', PALACE, '--tree', tree, '--board', board, '--post',
+    ], { encoding: 'utf8', stdio: 'pipe', cwd: tree, env: { ...ENV, CLAUDE_CODE_SESSION_ID: uuid } });
+    assert.match(out, /POSTED to/);
+
+    const raw = readFileSync(board, 'utf8').trim().split('\n').pop();
+    const by = JSON.parse(raw).health._orchestrator_metadata.posted_by;
+    const kebab = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+    assert.deepEqual(by, {
+      session: createHash('sha256').update(uuid).digest('hex').slice(0, 12),
+      tree: kebab(tree.split(sep).pop()),
+      via: 'board-post.mjs',
+    });
+    assert.ok(!raw.includes(uuid), 'the raw session id is on the board');
+    assert.equal(JSON.parse(raw).session_id, 'test', 'the caller\'s session_id is stored as given');
   } finally {
     rmSync(tree, { recursive: true, force: true });
   }
