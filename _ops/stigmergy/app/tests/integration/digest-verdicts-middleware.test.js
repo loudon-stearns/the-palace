@@ -65,6 +65,10 @@ describe('POST /api/digest/verdict', () => {
     const parsed = JSON.parse(lines[0]);
     expect(parsed.id).toBe(rec.id);
     expect(parsed.agree).toBe(true);
+    // A verdict is not a board message (no `health`), so the shared appender's origin
+    // stamp does not touch it: the stored line is the record as sent, byte for byte.
+    expect(lines[0]).toBe(JSON.stringify(rec));
+    expect(res.body.line).toBe(JSON.stringify(rec));
   });
 
   test('valid differ verdict with would_do → 200', async () => {

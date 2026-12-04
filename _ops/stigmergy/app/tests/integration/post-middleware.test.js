@@ -4,6 +4,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
 import request from 'supertest';
 import { listen, closeAll } from '../helpers/loopback.js';
 import { blackboardMiddleware } from '../../server/middleware.js';
@@ -293,5 +294,112 @@ describe('concurrent writes to the same file', () => {
     for (const line of lines) {
       expect(() => JSON.parse(line), `line not valid JSON: ${line}`).not.toThrow();
     }
+  });
+});
+
+// ── The origin stamp ────────────────────────────────────────────────────────
+// The POST route validates, then appends through core's appendJsonLine, and that
+// appender writes health._orchestrator_metadata.posted_by = {session, tree, via} from
+// the SERVER's process over anything in the body. So a line posted through the app
+// says it came through the app, whatever session_id / from / posted_by it claims.
+
+describe('a line posted through the app lands with the origin stamp', () => {
+  let tempRoot;
+  let base;
+  const UUID_A = '11111111-2222-4333-8444-555555555555';
+  const UUID_B = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+  const sha12 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
+  const kebab = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+  // tests/integration → app → stigmergy → _ops → the checkout this suite runs in.
+  const CHECKOUT = resolve(__dirname, '../../../../..');
+  const stampOf = (m) => m.health?._orchestrator_metadata?.posted_by;
+  const lastLine = (path) => readFileSync(path, 'utf8').split('\n').filter(Boolean).pop();
+  let savedSid;
+  let hadSid;
+
+  beforeAll(async () => {
+    hadSid = Object.prototype.hasOwnProperty.call(process.env, 'CLAUDE_CODE_SESSION_ID');
+    savedSid = process.env.CLAUDE_CODE_SESSION_ID;
+    tempRoot = makeTempPalace();
+    base = await listen(makeServer(tempRoot));
+  });
+
+  afterAll(async () => {
+    if (hadSid) process.env.CLAUDE_CODE_SESSION_ID = savedSid;
+    else delete process.env.CLAUDE_CODE_SESSION_ID;
+    await closeAll();
+    rmSync(tempRoot, { recursive: true, force: true });
+  });
+
+  const post = (path, msg) => request(base).post(path).set('Content-Type', 'application/json').send(JSON.stringify(msg));
+
+  test('POST /api/persistent: the stored line carries the server\'s stamp over a forged one', async () => {
+    process.env.CLAUDE_CODE_SESSION_ID = UUID_A;
+    const msg = makeValidMessage({ session_id: 'concierge', from: 'Concierge' });
+    msg.health._orchestrator_metadata = {
+      posted_by: { session: sha12(UUID_B), tree: 'someone-elses-tree', via: 'board-post.mjs' },
+    };
+    const res = await post('/api/persistent', msg);
+    expect(res.status).toBe(200);
+
+    const bbPath = resolve(tempRoot, '_ops/swarm/persistent/blackboard.jsonl');
+    const raw = lastLine(bbPath);
+    const stored = JSON.parse(raw);
+    const by = stampOf(stored);
+    expect(Object.keys(by)).toEqual(['session', 'tree', 'via']);
+    expect(by.session).toBe(sha12(UUID_A));
+    if (existsSync(resolve(CHECKOUT, '.git'))) expect(by.tree).toBe(kebab(CHECKOUT.split('/').pop()));
+    expect(by.via === null || /^[A-Za-z0-9._-]{1,40}$/.test(by.via)).toBe(true);
+    expect(by.via).not.toBe('board-post.mjs');
+
+    // nothing forged survives, and the raw session id is nowhere in the file
+    expect(raw).not.toContain('someone-elses-tree');
+    expect(raw).not.toContain(sha12(UUID_B));
+    expect(readFileSync(bbPath, 'utf8')).not.toContain(UUID_A);
+
+    // the caller's own words are stored as given, and the answer is the stored line
+    expect(stored.session_id).toBe('concierge');
+    expect(stored.from).toBe('Concierge');
+    expect(res.body.line).toBe(raw);
+  });
+
+  test('same session_id and from, the server under another harness session: another stamp', async () => {
+    const bbPath = resolve(tempRoot, '_ops/swarm/persistent/blackboard.jsonl');
+    process.env.CLAUDE_CODE_SESSION_ID = UUID_A;
+    await post('/api/persistent', makeValidMessage({ session_id: 'concierge', from: 'Concierge' }));
+    const a = JSON.parse(lastLine(bbPath));
+    process.env.CLAUDE_CODE_SESSION_ID = UUID_B;
+    await post('/api/persistent', makeValidMessage({ session_id: 'concierge', from: 'Concierge' }));
+    const b = JSON.parse(lastLine(bbPath));
+    delete process.env.CLAUDE_CODE_SESSION_ID;
+    await post('/api/persistent', makeValidMessage({ session_id: 'concierge', from: 'Concierge' }));
+    const c = JSON.parse(lastLine(bbPath));
+
+    expect([a.session_id, b.session_id, c.session_id]).toEqual(['concierge', 'concierge', 'concierge']);
+    expect(stampOf(a).session).toBe(sha12(UUID_A));
+    expect(stampOf(b).session).toBe(sha12(UUID_B));
+    expect(stampOf(c).session).toBeNull();           // a server started outside Claude
+    expect(stampOf(c).tree).toBe(stampOf(a).tree);
+    expect(stampOf(c).via).toBe(stampOf(a).via);
+  });
+
+  test('POST /api/sessions/:id: a per-session board line is stamped the same way', async () => {
+    process.env.CLAUDE_CODE_SESSION_ID = UUID_A;
+    const sessionId = 'stamp-session';
+    const res = await post(`/api/sessions/${sessionId}`, makeValidMessage({ session_id: sessionId }));
+    expect(res.status).toBe(200);
+    const stored = JSON.parse(lastLine(resolve(tempRoot, '_ops/swarm/sessions', sessionId, 'blackboard.jsonl')));
+    expect(stampOf(stored).session).toBe(sha12(UUID_A));
+    expect(Object.keys(stampOf(stored))).toEqual(['session', 'tree', 'via']);
+  });
+
+  test('a rejected message is still rejected, and nothing is written for it', async () => {
+    const bbPath = resolve(tempRoot, '_ops/swarm/persistent/blackboard.jsonl');
+    const before = readFileSync(bbPath, 'utf8');
+    const msg = makeValidMessage();
+    delete msg.from;
+    const res = await post('/api/persistent', msg);
+    expect(res.status).toBe(400);
+    expect(readFileSync(bbPath, 'utf8')).toBe(before);
   });
 });

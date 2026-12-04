@@ -3,6 +3,8 @@
 // jsonl.js        — readJsonl + sync appendMessage (the orchestrator/CLI path).
 // append-async.js — serializeLine + async appendJsonLine (promise-queued per
 //                   file; the app server's concurrency-safe write path).
+// origin.js       — the origin stamp both appenders write on a board message
+//                   (health._orchestrator_metadata.posted_by = {session, tree, via}).
 //
 // The blackboard is append-only; git is ground truth. There is one write path.
 // NOTE (deferred, audit §3): the sync `appendMessage` and async `appendJsonLine`
@@ -11,3 +13,4 @@
 // relocation this extraction is. Collapse them in a dedicated pass with its own tests.
 export * from './jsonl.js';
 export * from './append-async.js';
+export * from './origin.js';
