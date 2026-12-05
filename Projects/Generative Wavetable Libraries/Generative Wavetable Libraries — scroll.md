@@ -15,37 +15,39 @@ forward_vector: "I am Generative Wavetable Libraries's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-15T13:41:53.060Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-05T15:15:02.726Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 22 · last ran 2026-11-15 (today)
-- **Plan:** agreed 2026-09-25 (51 days ago) · 10 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 23 · last ran 2026-12-05 (today)
+- **Plan:** agreed 2026-09-25 (71 days ago) · 12 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-15 (today) — Any recording can now become a wavetable. Will you bring one of yours, a sung phrase or a played note, so a real performance gets tested? (`gwl-steward-057`)
-- **Last commit touching this project:** 2026-11-15 `f030343e` — steward(Generative Wavetable Libraries): cycle 21 — SPINNING UP. HOME: [Generative Wavetable Libraries](obsidian://open?vau…
+- **Last shipped:** 2026-12-05 (today) — Should the leveled tables replace the ones you heard? The AI family chain A/B is the one to listen to. (`gwl-steward-060`)
+- **Last commit touching this project:** 2026-11-19 `f59cfe77` — handoff(Generative Wavetable Libraries): Make the libraries' generators and packers level-true: bake the exact gain into in-between frames, stop peak-normalising per frame, measure dips against the power-linear target
 - **Signal:** steady
-- **Drift:** 13 cycles since the entry was last consolidated (cycle 9) — the entry body may lag; this scroll does not.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-15 — cycle 22 · taught item 7, proposed item 8 for canon
+- **Left uncommitted:** ⚠ 16 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Generative Wavetable Libraries/level-true/before/generate.py.orig`, `Projects/Generative Wavetable Libraries/level-true/before/pack_wavetable.py.orig`, `Projects/Generative Wavetable Libraries/level-true/before/scale_up.py.orig`, `Projects/Generative Wavetable Libraries/level-true/tables/ai_cycles/contact_sheet_centroid_order.png`, `Projects/Generative Wavetable Libraries/level-true/tables/ai_cycles/contact_sheet_family_chain.png`, and 11 more. Look, then commit or clear them.
+- **Drift:** 14 cycles since the entry was last consolidated (cycle 9) — the entry body may lag; this scroll does not.
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-05 — cycle 23 · taught item 9, proposed items 10, 11 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 3 — items 4, 6, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 22 — 2026-11-15 — [[Generative Wavetable Libraries — tuning]]
+- **Proposed for canon:** 5 — items 4, 6, 8, 10, 11; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 11, from cycle 23 — 2026-12-05 — [[Generative Wavetable Libraries — tuning]]
 
 ### Where this stands
 
-This project turns a conversation into a wavetable for Serum, Vital, Ableton and Surge. You've heard the crystal-lattice and Shepard tables and said they work. In October the chat interview ran on big AKWF folders and on cycles pulled from music-AI notes. On 10 November you made the one-frame blur the default because it took away the buzz, and every table was rebuilt with it. The plan's step after the interview is widening where the cycles come from. Palace synthesis, AKWF and an audio AI were done. The one missing source was a recording someone brings. This cycle built it. Give it any audio file, a sung phrase, a bass line or a spoken vowel, and it makes a table. Position means time throug…
+This project turns a conversation into a wavetable for Serum, Vital, Ableton and Surge. You've heard the crystal and Shepard tables and said they work. In November you made a one-frame blur along Position the default, because it took the buzz out, and every packed table was rebuilt with it. On November 19 you heard 'level through the blend' and asked that every wavetable project meet that standard. You left this page a baton: make the generators and packers keep their level, and measure it against the straight line in power. This cycle did that. Your recording (you picked SEND-ONE on November 30) isn't in user-cycles/brought/ yet. When it lands, the next cycle packs it.
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
 - **rough since cycle 16:** Only the three family chains are smoothed. _(in 2 notes, the latest cycle 19)_
-- **rough since cycle 16:** Nobody has heard it. _(in 5 notes, the latest cycle 22)_
-- **rough since cycle 16:** A noisy or chordal recording will mostly fail the agreement check, and there is no fallback yet. _(in 5 notes, the latest cycle 22)_
+- **rough since cycle 16:** Nobody has heard it. _(in 6 notes, the latest cycle 23)_
+- **rough since cycle 16:** Your recording hasn't arrived, so a real performance still hasn't been through the intake, and a noisy or chordal recording still has no fallback. _(in 6 notes, the latest cycle 23)_
+- **rough since cycle 16:** The leveled tables sit beside the shipped ones, waiting on your ears before they replace them. _(in 2 notes, the latest cycle 23)_
 
 ### Open asks
 
-- `gwl-steward-057` — directional_decision · posted 2026-11-15 · options: SEND-ONE · PICK-FROM-DROPBOX · SURGE-NEXT · REDIRECT
+- `gwl-steward-060` — sensory_verification · posted 2026-12-05 · options: SWAP-IN · KEEP-BESIDE · GRAINIER
 
 ### Answered, not yet consumed
 
@@ -53,6 +55,7 @@ _None._
 
 ### Decided
 
+- `gwl-steward-057` — directional_decision → GRANTED — option_id=SEND-ONE (2026-11-30)
 - `gwl-steward-050` — sensory_verification → GRANTED — option_id=KEEP-SIGMA-1 (2026-11-10)
 - `gwl-steward-043` — directional_decision → GRANTED — option_id=FAMILY-CHAIN; notes: "I did find a persistant buzz present that felt incorrect to me, can we work on smoothing the loop points?" (2026-10-15)
 - `gwl-steward-040` — directional_decision → GRANTED — option_id=SCALE-UP (2026-06-25)
@@ -60,11 +63,10 @@ _None._
 - `gwl-steward-034` — directional_decision → GRANTED — option_id=FLOQUET (2026-06-23)
 - `gwl-steward-031` — directional_decision → GRANTED — option_id=INTERVIEW-PIPELINE (2026-06-23)
 - `gwl-steward-029` — sensory_verification → GRANTED — (no option_id); notes: "they all work very well, propose a major build" (2026-06-23)
-- `gwl-steward-027` — directional_decision → GRANTED — option_id=VERIFY-IN-SYNTH; notes: "make it really easy to open the files in serum and ableton, open the folder and tell me exactly what you need tested and what I should be listening for
- " (2026-06-23)
 
 ### Runs
 
+- 2026-12-05 — cycle 23 · taught item 9, proposed items 10, 11 for canon
 - 2026-11-15 — cycle 22 · taught item 7, proposed item 8 for canon
 - 2026-11-15 — cycle 21 · taught item 5, proposed item 6 for canon
 - 2026-10-28 — cycle 20 · taught item 3, proposed item 4 for canon
@@ -81,6 +83,8 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **4.** 2026-10-28 · [[Generative Wavetable Libraries]] · § Single-Cycle Waveforms, a new last sentence — the page lists single cycles as a format family with nothing built, and now there is a tested writer for it
 - **6.** 2026-11-15 · [[Generative Wavetable Libraries]] · § What Requires Development, new bullet after 'Phase coherence across frames' — Loudon decided the open question in item 2: the blur is now the default and every packed table carries it
 - **8.** 2026-11-15 · `_ops/wavetable-libraries/skills/interview/SKILL.md` · § What questions Claude should ask, question 1, a new bullet after 'Captured audio (single-cycle extraction)' — the plan's last missing source now exists and works, and the interview should offer it
+- **10.** 2026-12-05 · [[Generative Wavetable Libraries]] · § What Requires Development, a new bullet after 'Smoothness along Position' — the November 19 level baton is done, and the page should say where the standard lives in this project
+- **11.** 2026-12-05 · [[Generative Wavetable Libraries]] · § Active Baton — remove the section, delete 'Generative Wavetable Libraries — baton — level.md', and close the handoff — all four steps of the baton are done and checked. Closing it is an elder's job, run with close-handoff.mjs, so the card leaves the board
 
 <!-- scroll:now:end -->
 
@@ -109,6 +113,94 @@ Loudon's direction from the board, approved as orders on 2026-09-25:
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="gwl-steward-060" -->
+### 2026-12-05 — cycle 23 — Should the leveled tables replace the ones you heard? The AI family chain A/B is the one to listen to.
+> still working · 29 leveled tables built beside the originals · steward leans SWAP-IN
+
+This project turns a conversation into a wavetable. In November you made a one-frame blur the default and every table was rebuilt with it. On November 19 you asked every wavetable project to keep its level through a blend. This cycle found that the blur itself was leaking level, 1 to 6 dB a frame, unevenly along Position. I fixed it in every packer. The fixed tables sit beside the ones you heard, and nothing was overwritten. The A/B plays the AI family chain as shipped, then with the level held. The tradeoff: the level rides evenly, the buzz measures 0.3 to 2 dB higher (still well under where it was before the blur), and each table comes out up to 1.6 dB quieter overall. I'm still working either way. Swapping in means 87 files move into the sets' tables/ folders.
+
+**Artifacts:**
+- [the AI family chain: shipped, a second of silence, then level held](Projects/Generative Wavetable Libraries/level-true/ai_cycles_family_chain_AB_shipped_then_level.wav)
+- [level along Position, shipped (red) against level held (green)](Projects/Generative Wavetable Libraries/level-true/level_ride.png)
+- [torus_singer.png](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer.png)
+- [torus_singer_walk_audition_sweep.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer_walk_audition_sweep.wav)
+- [torus_singer_walk_ableton.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer_walk_ableton.wav)
+- [torus_singer_walk.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer_walk.wav)
+- [torus_singer_time_audition_sweep.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer_time_audition_sweep.wav)
+- [torus_singer_time_ableton.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer_time_ableton.wav)
+- [torus_singer_time.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/torus_singer/torus_singer_time.wav)
+- [samantha_vowels.png](Projects/Generative Wavetable Libraries/user-cycles/tables/samantha_vowels/samantha_vowels.png)
+- [samantha_vowels_walk_audition_sweep.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/samantha_vowels/samantha_vowels_walk_audition_sweep.wav)
+- [samantha_vowels_walk_ableton.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/samantha_vowels/samantha_vowels_walk_ableton.wav)
+- [samantha_vowels_walk.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/samantha_vowels/samantha_vowels_walk.wav)
+- [samantha_vowels_time_audition_sweep.wav](Projects/Generative Wavetable Libraries/user-cycles/tables/samantha_vowels/samantha_vowels_time_audition_sweep.wav)
+<sub>`gwl-steward-060` · RESOURCE_REQUEST on TRICKSTER</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="gwl-steward-059" -->
+### 2026-12-05 — cycle 23 — Every table now keeps its level along Position. The leak was in last month's blur, not in the crossfade, and the leveled tables sit beside the originals.
+> shipped · all checks pass · leveled tables wait for your ears · steward leans swap them in
+
+**What I measured first.** I checked every shipped table for a dip when the synth crossfades between neighbouring frames. The deepest is 1.06 dB, and most are under 0.9 dB. Last month's align-and-blur had already made neighbours alike, so baking extra frames into the files wasn't needed.
+
+**Where the level was really going.** The blur itself is a blend of about seven frames. Where those frames disagree it loses power: a median 2.4 dB a frame on the FM cycles, and up to 6 dB on the AI cycles. It loses it unevenly, so every packed table's level rides up and down by 2.3 to 5.5 dB along Position, with holes wherever neighbours differ. The red line in [the picture](Projects/Generative Wavetable Libraries/level-true/level_ride.png) shows it.
+
+**The fix.** The packer now scales each blurred frame so its power is the weighted mean of the powers it blends. That's the same exact gain from your November piece, for many frames instead of two. It's on by default, every packer inherits it, and `--no-level` gives back the old tables. With the switch off, all 29 shipped tables rebuild identical, sample for sample. With it on, no frame changes shape, only its gain. The crystal generator's docstring claimed re-normalising each frame meant 'never dips'. It actually held the peak, not the level (frames sat −0.1 to +0.6 dB off the line). Running it now holds the level, and `--as-accepted` rebuilds your June table. The scale-up's dip measure now uses the straight line in power. The rich face's own check still passes.
+
+**What it cost.** The measured buzz rose 0.3 to 2.1 dB. The blur's thinning had landed exactly where neighbours jumped, so it was hiding a little of each jump. The family chains are still 9.5 to 16 dB under where they were before the blur.
+
+**Listen:** [the AI family chain A/B](Projects/Generative Wavetable Libraries/level-true/ai_cycles_family_chain_AB_shipped_then_level.wav). It plays 24 s as shipped, a second of silence, then 24 s with the level held. It moved the most, up to ±4.75 dB. Listen for short sags in the first half as the sweep passes a run of unlike frames, and whether the second half rides level through them. Then listen for any added grain. To try it in Serum, drag `level-true/tables/ai_cycles/tables/ai_cycles_family_chain.wav` next to the shipped one and sweep slowly. For Ableton, use the `_ableton.wav`.
+
+**Artifacts:**
+- [start here: the AI family chain as shipped, a second of silence, then with the level held](Projects/Generative Wavetable Libraries/level-true/ai_cycles_family_chain_AB_shipped_then_level.wav)
+- [level along Position, shipped (red) against level held (green), three tables](Projects/Generative Wavetable Libraries/level-true/level_ride.png)
+- [what was found, what changed, the proof, what to open](Projects/Generative Wavetable Libraries/level-true/BUILD.md)
+- [this project's copy of the exact gain](Projects/Generative Wavetable Libraries/level-true/level.py)
+- [measures every shipped table's crossfade dips against the power line](Projects/Generative Wavetable Libraries/level-true/survey.py)
+- [rebuilds the three packed sets with the level held, beside the shipped ones](Projects/Generative Wavetable Libraries/level-true/rebuild_beside.py)
+- [shipped against level held: buzz, level ride, dips, shape](Projects/Generative Wavetable Libraries/level-true/compare.py)
+- [the baton's checks, asserted](Projects/Generative Wavetable Libraries/level-true/check.py)
+- [draws level_ride.png](Projects/Generative Wavetable Libraries/level-true/figure.py)
+- [the AI family chain, level held, CLM for Serum or Vital](Projects/Generative Wavetable Libraries/level-true/tables/ai_cycles/tables/ai_cycles_family_chain.wav)
+- [the same for Ableton's Wavetable](Projects/Generative Wavetable Libraries/level-true/tables/ai_cycles/tables/ai_cycles_family_chain_ableton.wav)
+- [the crystal table, level held (CLM)](Projects/Generative Wavetable Libraries/level-true/crystal/crystal_bravais_level.wav)
+- [the crystal table, level held (Ableton)](Projects/Generative Wavetable Libraries/level-true/crystal/crystal_bravais_level_ableton.wav)
+- [the blur now holds each frame's level; --no-level turns it off](Projects/Generative Wavetable Libraries/akwf-import-pipeline/pack_wavetable.py)
+- [the exact gain between keyframes; --as-accepted for the June table](Projects/Generative Wavetable Libraries/crystal-bravais/generate.py)
+- [level_dips_db, against the straight line in power](Projects/Generative Wavetable Libraries/akwf-scale-up-fmsynth/scale_up.py)
+- [reports dips with the new measure](Projects/Generative Wavetable Libraries/user-cycles/bring_your_own.py)
+- [every shipped table's worst crossfade dip](Projects/Generative Wavetable Libraries/level-true/survey.json)
+- [all 29 tables, shipped against level held](Projects/Generative Wavetable Libraries/level-true/compare.json)
+- [the asserted numbers](Projects/Generative Wavetable Libraries/level-true/check.json)
+
+_Level held, measured (level = power, not loudness as the ear weighs it) · check.py, compare.json_
+| what | before | after |
+| --- | --- | --- |
+| blur's level loss, FM centroid | median −2.44 dB, worst −4.28 | 0.00 dB |
+| blur's level loss, AI cycles | median −1.13 dB, worst −6.02 | 0.00 dB |
+| level ride along Position, AI family chain | ±4.75 dB | follows the blended powers |
+| worst crossfade dip, any packed table | −1.06 dB | −1.00 dB |
+| crystal frames off the power line | −0.1 to +0.6 dB | 0.00 dB |
+| buzz, AI / FM / organ family chain | −34.9 / −36.6 / −38.9 dB | −32.8 / −35.6 / −38.0 dB |
+| switch off vs the 29 shipped tables | — | identical |
+
+_Changed in the workshop:_ BUILD — new workshop folder: the level baton's findings, changes, proof and what to open
+_Proposed for canon:_ Generative Wavetable Libraries (§ What Requires Development, a new bullet after 'Smoothness along Position') — the November 19 level baton is done, and the page should say where the standard lives in this project; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Generative Wavetable Libraries (§ Active Baton — remove the section, delete 'Generative Wavetable Libraries — baton — level.md', and close the handoff) — all four steps of the baton are done and checked. Closing it is an elder's job, run with close-handoff.mjs, so the card leaves the board; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody has heard it. The leveled tables sit beside the shipped ones, waiting on your ears before they replace them. The crystal change is under 0.6 dB, probably below hearing, so it has no A/B. Your recording hasn't arrived, so a real performance still hasn't been through the intake, and a noisy or chordal recording still has no fallback.
+
+_Next moves named:_ When you answer: move the leveled tables into each set's tables/ folder (all 87 files are built), or keep them beside. · When your recording lands in user-cycles/brought/: pack it, now with the level held, and report what broke. · Meanwhile, the intake's missing fallback for noisy or chordal recordings: keep the cycles that only part-agree, ranked by how steady they are.
+<sub>`gwl-steward-059` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-661431f618" -->
+### 2026-12-05 — cycle 23
+
+taught item 9, proposed items 10, 11 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="gwl-steward-057" -->
 ### 2026-11-15 — cycle 22 — Any recording can now become a wavetable. Will you bring one of yours, a sung phrase or a played note, so a real performance gets tested?
 > still working · intake built, tested only on synthetic sounds · steward leans SEND-ONE

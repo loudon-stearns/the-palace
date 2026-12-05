@@ -59,6 +59,14 @@ MAX_FILENAME_CHARS = 200
 # tables exactly as they were packed before.
 SMOOTH_SIGMA = 1.0
 
+# Hold each blurred frame's level (power) at the power-weighted mean of the
+# frames it blends. A blur is a sample-by-sample blend, and a blend of frames
+# that disagree loses power: at sigma 1 the AKWF FM centroid order lost a
+# median 2.4 dB a frame, 4.3 dB at worst, unevenly along Position. The exact
+# gain puts it back (the 2026-11-19 level baton; level-true/BUILD.md).
+# False gives back the tables exactly as they were packed before.
+SMOOTH_LEVEL = True
+
 
 # ---------------------------------------------------------------------------
 # File I/O
@@ -210,7 +218,8 @@ def align_rotations(frames: np.ndarray) -> np.ndarray:
     return np.array(out)
 
 
-def smooth_along_position(frames: np.ndarray, sigma: float = SMOOTH_SIGMA) -> np.ndarray:
+def smooth_along_position(frames: np.ndarray, sigma: float = SMOOTH_SIGMA,
+                          level: bool | None = None) -> np.ndarray:
     """Blur each frame gently into its neighbours, so a sweep glides.
 
     A sweep crossfades frame to frame. When neighbours differ a lot, each
@@ -218,7 +227,11 @@ def smooth_along_position(frames: np.ndarray, sigma: float = SMOOTH_SIGMA) -> np
     a flutter-buzz 4 to 15 Hz either side of every harmonic. A Gaussian
     across neighbouring frames (sigma in frames) makes each jump smaller.
     Frames are rotated into line first, so the blend never cancels.
+    With `level` (default SMOOTH_LEVEL) each blurred frame is then scaled so
+    its power is the same weighted mean of its neighbours' powers: the exact
+    gain, g = sqrt(sum w_i P_i / w'Gw), for a blend of many frames.
     """
+    level = SMOOTH_LEVEL if level is None else level
     frames = np.asarray(frames, dtype=np.float64)
     if sigma <= 0 or len(frames) < 2:
         return frames
@@ -228,7 +241,13 @@ def smooth_along_position(frames: np.ndarray, sigma: float = SMOOTH_SIGMA) -> np
     k /= k.sum()
     pad = np.concatenate([frames[:1].repeat(r, 0), frames, frames[-1:].repeat(r, 0)])
     out = np.array([np.tensordot(k, pad[j:j + 2 * r + 1], 1) for j in range(len(frames))])
-    return out - out.mean(axis=1, keepdims=True)
+    out = out - out.mean(axis=1, keepdims=True)
+    if level:
+        cen = pad - pad.mean(axis=1, keepdims=True)
+        target = np.convolve(np.mean(cen ** 2, axis=1), k[::-1], mode="valid")
+        have = np.mean(out ** 2, axis=1)
+        out *= np.sqrt(np.where(have > 1e-12, target / np.maximum(have, 1e-12), 1.0))[:, None]
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -283,7 +302,8 @@ def build_wavetable(input_folder: Path,
     # header flag is needed — the frame count is inferred from total length.
     if sigma > 0:
         ordered_cycles = list(smooth_along_position(np.array(ordered_cycles), sigma))
-        print(f"\nSmoothed along Position (sigma {sigma} frames).")
+        print(f"\nSmoothed along Position (sigma {sigma} frames"
+              f"{', level held' if SMOOTH_LEVEL else ''}).")
     wavetable = np.concatenate(ordered_cycles).astype(np.float32)
 
     # JOINT normalization: scale ONCE across the whole table so each frame's
@@ -340,7 +360,13 @@ def main():
         "--sigma", type=float, default=SMOOTH_SIGMA,
         help=f"Blur along Position, in frames (default: {SMOOTH_SIGMA}; 0 = off)."
     )
+    parser.add_argument(
+        "--no-level", action="store_true",
+        help="Blur without holding each frame's level (the tables as packed before 2026-12-05)."
+    )
     args = parser.parse_args()
+    global SMOOTH_LEVEL
+    SMOOTH_LEVEL = not args.no_level
 
     if not args.input_folder.is_dir():
         sys.exit(f"Not a folder: {args.input_folder}")

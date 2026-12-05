@@ -1,0 +1,330 @@
+[
+ {
+  "table": "akwf-scale-up-eorgan/tables/akwf_eorgan_centroid.wav",
+  "frames": 142,
+  "frame_size": 2048,
+  "worst_dip_db": -1.06,
+  "pairs_below_1db": 1,
+  "median_dip_db": -0.073
+ },
+ {
+  "table": "ai-cycles/tables/families/ai_cycles_family2_round-full.wav",
+  "frames": 77,
+  "frame_size": 2048,
+  "worst_dip_db": -0.91,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.101
+ },
+ {
+  "table": "ai-cycles/tables/ai_cycles_family_chain.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.89,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.058
+ },
+ {
+  "table": "loop-smoothing/tables/ai_cycles_family_chain_smooth.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.89,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.058
+ },
+ {
+  "table": "ai-cycles/tables/ai_cycles_family_chain_tilted.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.76,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.087
+ },
+ {
+  "table": "akwf-scale-up-eorgan/tables/akwf_eorgan_family_chain.wav",
+  "frames": 142,
+  "frame_size": 2048,
+  "worst_dip_db": -0.76,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.079
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/akwf_fmsynth_family_chain.wav",
+  "frames": 122,
+  "frame_size": 2048,
+  "worst_dip_db": -0.76,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.194
+ },
+ {
+  "table": "loop-smoothing/tables/akwf_eorgan_family_chain_smooth.wav",
+  "frames": 142,
+  "frame_size": 2048,
+  "worst_dip_db": -0.76,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.079
+ },
+ {
+  "table": "loop-smoothing/tables/akwf_fmsynth_family_chain_smooth.wav",
+  "frames": 122,
+  "frame_size": 2048,
+  "worst_dip_db": -0.76,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.194
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/akwf_fmsynth_centroid.wav",
+  "frames": 122,
+  "frame_size": 2048,
+  "worst_dip_db": -0.73,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.261
+ },
+ {
+  "table": "ai-cycles/tables/ai_cycles_walk.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.72,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.075
+ },
+ {
+  "table": "ai-cycles/tables/ai_cycles_centroid.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.71,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.12
+ },
+ {
+  "table": "akwf-scale-up-eorgan/tables/akwf_eorgan_family_chain_tilted.wav",
+  "frames": 142,
+  "frame_size": 2048,
+  "worst_dip_db": -0.71,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.066
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_marimba.wav",
+  "frames": 56,
+  "frame_size": 2048,
+  "worst_dip_db": -0.66,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.031
+ },
+ {
+  "table": "user-cycles/tables/torus_singer/torus_singer_time.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.64,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.0
+ },
+ {
+  "table": "akwf-scale-up-eorgan/tables/akwf_eorgan_walk.wav",
+  "frames": 142,
+  "frame_size": 2048,
+  "worst_dip_db": -0.63,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.075
+ },
+ {
+  "table": "ai-cycles/tables/families/ai_cycles_family3_warm-nasal.wav",
+  "frames": 75,
+  "frame_size": 2048,
+  "worst_dip_db": -0.56,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.075
+ },
+ {
+  "table": "user-cycles/tables/torus_singer/torus_singer_walk.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.53,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.0
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_violin.wav",
+  "frames": 170,
+  "frame_size": 2048,
+  "worst_dip_db": -0.52,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.04
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_marimba_hit.wav",
+  "frames": 56,
+  "frame_size": 2048,
+  "worst_dip_db": -0.51,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.027
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/akwf_fmsynth_walk.wav",
+  "frames": 122,
+  "frame_size": 2048,
+  "worst_dip_db": -0.51,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.163
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/families/akwf_fmsynth_family2_bright-full.wav",
+  "frames": 36,
+  "frame_size": 2048,
+  "worst_dip_db": -0.51,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.284
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_choir.wav",
+  "frames": 56,
+  "frame_size": 2048,
+  "worst_dip_db": -0.5,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.052
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_bass.wav",
+  "frames": 40,
+  "frame_size": 2048,
+  "worst_dip_db": -0.49,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.043
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/families/akwf_fmsynth_family5_glassy-full.wav",
+  "frames": 12,
+  "frame_size": 2048,
+  "worst_dip_db": -0.49,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.375
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_piano.wav",
+  "frames": 37,
+  "frame_size": 2048,
+  "worst_dip_db": -0.48,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.086
+ },
+ {
+  "table": "akwf-scale-up-eorgan/tables/families/akwf_eorgan_family1_round-full.wav",
+  "frames": 72,
+  "frame_size": 2048,
+  "worst_dip_db": -0.47,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.058
+ },
+ {
+  "table": "ai-cycles/tables/families/ai_cycles_family1_round-hollow.wav",
+  "frames": 104,
+  "frame_size": 2048,
+  "worst_dip_db": -0.46,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.016
+ },
+ {
+  "table": "akwf-scale-up-eorgan/tables/families/akwf_eorgan_family3_bright-nasal.wav",
+  "frames": 12,
+  "frame_size": 2048,
+  "worst_dip_db": -0.45,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.254
+ },
+ {
+  "table": "ai-cycles/tables/by-instrument/ai_cycles_asked_flute.wav",
+  "frames": 93,
+  "frame_size": 2048,
+  "worst_dip_db": -0.44,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.014
+ },
+ {
+  "table": "akwf-scale-up-eorgan/tables/families/akwf_eorgan_family2_warm-full.wav",
+  "frames": 58,
+  "frame_size": 2048,
+  "worst_dip_db": -0.44,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.096
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/families/akwf_fmsynth_family1_round-full.wav",
+  "frames": 54,
+  "frame_size": 2048,
+  "worst_dip_db": -0.43,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.074
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/families/akwf_fmsynth_family4_bright-hollow.wav",
+  "frames": 10,
+  "frame_size": 2048,
+  "worst_dip_db": -0.43,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.275
+ },
+ {
+  "table": "akwf-scale-up-fmsynth/tables/families/akwf_fmsynth_family3_warm-nasal.wav",
+  "frames": 10,
+  "frame_size": 2048,
+  "worst_dip_db": -0.18,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.038
+ },
+ {
+  "table": "user-cycles/tables/samantha_vowels/samantha_vowels_walk.wav",
+  "frames": 140,
+  "frame_size": 2048,
+  "worst_dip_db": -0.18,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.008
+ },
+ {
+  "table": "user-cycles/tables/samantha_vowels/samantha_vowels_time.wav",
+  "frames": 140,
+  "frame_size": 2048,
+  "worst_dip_db": -0.17,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.005
+ },
+ {
+  "table": "floquet-modes/floquet_modes.wav",
+  "frames": 64,
+  "frame_size": 2048,
+  "worst_dip_db": -0.02,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.011
+ },
+ {
+  "table": "user-cycles/tables/bass_gestures/bass_gestures_walk.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.01,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.002
+ },
+ {
+  "table": "crystal-bravais/crystal_bravais.wav",
+  "frames": 64,
+  "frame_size": 2048,
+  "worst_dip_db": -0.0,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.001
+ },
+ {
+  "table": "shepard-centroid/shepard_centroid.wav",
+  "frames": 64,
+  "frame_size": 2048,
+  "worst_dip_db": -0.0,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.002
+ },
+ {
+  "table": "user-cycles/tables/bass_gestures/bass_gestures_time.wav",
+  "frames": 256,
+  "frame_size": 2048,
+  "worst_dip_db": -0.0,
+  "pairs_below_1db": 0,
+  "median_dip_db": -0.0
+ }
+]

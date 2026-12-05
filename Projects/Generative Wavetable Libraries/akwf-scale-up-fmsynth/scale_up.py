@@ -175,8 +175,30 @@ def rms(x):
     return float(np.sqrt(np.mean(x ** 2)) + 1e-12)
 
 
+def level_dips_db(frames, n_t=33):
+    """How far a plain crossfade falls below the straight line in power, in dB,
+    the deepest point between each pair of neighbours (0 = holds its level).
+
+    This is the measure every level number in the palace uses since the
+    2026-11-19 level batons: power on the line (1-t)·Pa + t·Pb, not the mean
+    of the two RMS values. Level means power, not loudness as the ear weighs it.
+    """
+    f = np.asarray(frames, dtype=np.float64)
+    t = np.linspace(0, 1, n_t)
+    out = []
+    for a, b in zip(f[:-1], f[1:]):
+        Pa, Pb, C = np.mean(a * a), np.mean(b * b), np.mean(a * b)
+        line = (1 - t) * Pa + t * Pb
+        P = (1 - t) ** 2 * Pa + 2 * t * (1 - t) * C + t ** 2 * Pb
+        out.append(10 * np.log10(max(float(np.min(P / np.maximum(line, 1e-20))), 1e-12)))
+    return np.array(out)
+
+
 def morph_dips_db(frames):
     """Level of the 50/50 crossfade vs the mean of its two neighbours, in dB.
+
+    The older measure, kept because the rich face's check pins its numbers.
+    New measurements use level_dips_db, against the straight line in power.
 
     0 dB = the morph holds its level. Strongly negative = the two frames
     cancel halfway between them — you hear it as a hollow, thin dip in the
@@ -307,7 +329,7 @@ def rank_corr(a, b):
 
 def table_stats(frames, D, order, cents=None):
     steps = np.array([D[a, b] for a, b in zip(order[:-1], order[1:])])
-    dips = morph_dips_db(frames)
+    dips = level_dips_db(frames)
     extra = {}
     if cents is not None:
         # does turning Position up still mean "brighter"? 1.0 = always, 0 = no relation

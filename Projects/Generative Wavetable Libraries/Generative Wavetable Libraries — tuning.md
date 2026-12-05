@@ -61,3 +61,17 @@ What Generative Wavetable Libraries's steward cycles taught the page, and the ch
    > - A recording you have — any phrase, note or loop, in any common format. No cycles need cutting by hand: `Projects/Generative Wavetable Libraries/user-cycles/bring_your_own.py` follows the pitch, keeps one cycle from every steady moment, and packs them in the order they were played, so Position means time through the recording. Follow up: should Position keep the recording's own order (the default; it is smoothest whenever the sound changes gradually), or regroup the sounds as the smoothest path (better when the recording jumps between unrelated sounds)? Warn that a voice's vowels shift colour when the table is played far from the pitch they were sung at, and that noisy or chordal recordings give few cycles.
 
 - run · 2026-11-15 · cycle 22 · taught item 7, proposed item 8 for canon
+
+## From cycle 23 — 2026-12-05
+
+9. A blur along Position is itself a sample blend, so it loses level where neighbours disagree. Measuring only the host's crossfade between finished frames can't see that loss, because it's baked into the frames; measure each blurred frame against the powers it blends. *(offered by the steward, cycle 23)*
+10. **Proposed for canon** · 2026-12-05 · [[Generative Wavetable Libraries]] · § What Requires Development, a new bullet after 'Smoothness along Position' · canon change owed *(proposed by the steward, cycle 23)*
+    Why: the November 19 level baton is done, and the page should say where the standard lives in this project
+    Path: `Projects/Generative Wavetable Libraries.md`
+    > - **Level along Position**: blending frames sample by sample loses level (power) wherever they disagree. In a finished table the host's crossfade between neighbours loses at most about 1 dB, but the one-frame blur is itself a blend of about seven frames, and it thinned each frame by 1 to 6 dB, unevenly along Position. Every packer now gives each blurred frame the exact gain, `g = √(Σ wᵢPᵢ / wᵀGw)`, so its power is the weighted mean of the powers it blends (`pack_wavetable.py`, `SMOOTH_LEVEL`). The crystal generator holds its level between keyframes the same way (2026-12-05, `level-true/`). The leveled tables sit beside the shipped ones until Loudon hears them.
+11. **Proposed for canon** · 2026-12-05 · [[Generative Wavetable Libraries]] · § Active Baton — remove the section, delete 'Generative Wavetable Libraries — baton — level.md', and close the handoff · canon change owed *(proposed by the steward, cycle 23)*
+    Why: all four steps of the baton are done and checked. Closing it is an elder's job, run with close-handoff.mjs, so the card leaves the board
+    Path: `Projects/Generative Wavetable Libraries.md`
+    > (remove the section; the move landed in cycle 23, 2026-12-05: `level-true/BUILD.md`. The only thing still open is Loudon's choice to swap the leveled tables in, which is on the board as its own question.)
+
+- run · 2026-12-05 · cycle 23 · taught item 9, proposed items 10, 11 for canon

@@ -161,7 +161,7 @@ def measure(frames):
     return {"frames": len(frames),
             "median_step": round(float(np.median(steps)), 1),
             "big_jumps": int((steps > su.FAR_STEP).sum()),
-            "worst_morph_dip_db": round(float(su.morph_dips_db(su.align_rotations(frames)).min()), 1),
+            "worst_morph_dip_db": round(float(su.level_dips_db(su.align_rotations(frames)).min()), 1),
             "buzz_db_unsmoothed": round(float(offnote_db(su.to_ableton(su.align_rotations(frames)))), 1)}
 
 

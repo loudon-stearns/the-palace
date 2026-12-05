@@ -29,6 +29,7 @@ predictable sweeps with no phase drift between frames. Carry-through phase can
 be exposed later if the motion feels tame.
 """
 
+import sys
 import wave
 import struct
 import numpy as np
@@ -137,14 +138,22 @@ def build_keyframes(samples_per_frame=SAMPLES_PER_FRAME):
     return np.array(keyframes)  # shape (7, samples_per_frame)
 
 
-def interpolate_table(keyframes, n_frames):
+def interpolate_table(keyframes, n_frames, level=False):
     """
     Linearly interpolate the 7 keyframes into `n_frames` frames.
 
     The 7 keyframes are pinned to evenly spaced positions across [0, 1]; the
-    output frames sample that line uniformly. Each interpolated frame is
-    re-normalized so the morph between systems never dips in level (crossfading
-    two normalized cycles can otherwise lose amplitude mid-blend).
+    output frames sample that line uniformly.
+
+    With `level` (what running this script does since 2026-12-05; the
+    function's own default stays off, because the rich face's check pins the
+    accepted table through it) each in-between frame gets the exact gain, so its level (power, not loudness as the ear weighs it) sits
+    on the straight line between its two keyframes' powers, and the whole
+    table is then scaled once so its loudest sample is 1. Without it, each
+    frame is peak-normalized on its own, as the table Loudon accepted in
+    June was made. That holds the peak, not the level: those frames sit
+    -0.1 to +0.6 dB off the line, as each blend's crest factor happens to
+    fall (`level-true/BUILD.md`).
     """
     n_key = keyframes.shape[0]
     key_positions = np.linspace(0.0, 1.0, n_key)
@@ -157,8 +166,19 @@ def interpolate_table(keyframes, n_frames):
         idx = np.clip(idx, 0, n_key - 2)
         span = key_positions[idx + 1] - key_positions[idx]
         frac = 0.0 if span == 0 else (pos - key_positions[idx]) / span
-        blend = (1.0 - frac) * keyframes[idx] + frac * keyframes[idx + 1]
-        table[i] = normalize(blend)
+        a, b = keyframes[idx], keyframes[idx + 1]
+        blend = (1.0 - frac) * a + frac * b
+        if level:
+            # The exact gain: P(t) = (1-t)^2 Pa + 2t(1-t) C + t^2 Pb is the
+            # blend's power; the straight line is (1-t) Pa + t Pb.
+            Pa, Pb, C = np.mean(a * a), np.mean(b * b), np.mean(a * b)
+            P = (1 - frac) ** 2 * Pa + 2 * frac * (1 - frac) * C + frac ** 2 * Pb
+            line = (1 - frac) * Pa + frac * Pb
+            table[i] = blend * (np.sqrt(line / P) if P > 1e-12 else 1.0)
+        else:
+            table[i] = normalize(blend)
+    if level:
+        table = normalize(table)   # one scale for the whole table
     return table
 
 
@@ -185,9 +205,12 @@ def write_ableton_wav(table, path):
 
 
 def main():
+    # --as-accepted rebuilds the June table Loudon heard, each frame
+    # peak-normalized on its own; the default holds the level instead.
+    level = "--as-accepted" not in sys.argv
     # ---- Ableton fallback render (1024 samples/frame, 16-bit) ----
     keyframes_ab = build_keyframes(SAMPLES_PER_FRAME)
-    table_ab = interpolate_table(keyframes_ab, N_FRAMES)
+    table_ab = interpolate_table(keyframes_ab, N_FRAMES, level=level)
     n_samples_ab = write_ableton_wav(table_ab, OUT_NAME)
 
     print("Crystal Bravais wavetable — proof rendered")
@@ -204,7 +227,7 @@ def main():
 
     # ---- Serum / CLM render (2048 samples/frame, 32-bit float, clm chunk) ----
     keyframes_se = build_keyframes(SERUM_SAMPLES_PER_FRAME)
-    table_se = interpolate_table(keyframes_se, N_FRAMES)
+    table_se = interpolate_table(keyframes_se, N_FRAMES, level=level)
     serum_bytes = write_clm_wav(table_se, SERUM_OUT_NAME,
                                 sample_rate=SAMPLE_RATE)
     total_samples_se = N_FRAMES * SERUM_SAMPLES_PER_FRAME
