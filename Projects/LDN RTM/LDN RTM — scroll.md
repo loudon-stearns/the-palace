@@ -40,7 +40,17 @@ _Nothing decided on the board yet._
 ## Plan
 
 <!-- scroll:plan:start -->
-_No plan agreed yet. Until there is one, the work leans on the page's forward vector. A plan is agreed with Loudon — he writes it here, or a steward proposes one as an ask and it lands here when he says yes._
+_Agreed with Loudon 2026-12-05 — "Yes, write it". In his words: "don't let us forget to go back and fine tune the audio side of things, once we do these latest visual updates, I will use them in the creation of another arpeggiator take and then we can use that take to fine tune the audio side of things."_
+
+1. **Finish the visual updates.** Both are in progress.
+   - A new opener in a Loud'n Live look — Worn Broadcast first, with a weirder wild card beside it: his face, talking from the first frame, the device redrawn from the manual's screenshot, and the device's name. Built as an OBS browser source, filled from its URL.
+   - A ZOOM scene that fills the frame with the device in Live's Detail View, with BODY / ZOOM cuts from the panel.
+2. **Record a new Arpeggiator take (30.1)** with them.
+3. **Use that take to fine-tune the audio.**
+   - Set the voice chain's presets — RX 11 Voice De-noise, then Nectar 4, landed 2026-12-04 (`d316438d`) — with `rtm.py voice edit` or the panel's EDIT, and judge them with HEAR VOICE. Neither plugin has a saved state yet, so `process` refuses until both do, or runs with `--raw-voice`.
+   - Bring the MiniFuse mic gain down. Takes 1, 2 and 4 of 30.1 peaked at 0 dBFS: clipping at the preamp, which no plugin undoes. RX 11 De-clip may rescue the takes already made.
+   - Decide whether delivery should land on −14 LUFS exactly. It sits about 1 dB under, from single-pass loudnorm; a measuring pass and a trim would close the gap. The 48 kHz, −1.5 dBFS limiter fix landed 2026-12-04 (`4f9fb84e`).
+   - Check that Live's audio engine is on before a take. On 2026-12-05 Live's status bar read "The audio engine is off".
 <!-- scroll:plan:end -->
 
 ## Standing Orders
