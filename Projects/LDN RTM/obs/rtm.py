@@ -6,7 +6,7 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
 
   python3 rtm.py check           preflight — verify the whole rig, change nothing
   python3 rtm.py setup           size + place the Live window, then check
-  python3 rtm.py scenes          build or repair the two body scenes, then check
+  python3 rtm.py scenes          build or repair the two body scenes and ZOOM, then check
   python3 rtm.py show            what's queued, with its takes
   python3 rtm.py map [--json]    every section: what is done, what is left
   python3 rtm.py goto 29.3       jump to a section (29.3a for a part of one)
@@ -21,6 +21,15 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
   python3 rtm.py stop            end frame, stop, file the take, report on it — and
                                  stay, so the next take is one TAKE away
   python3 rtm.py abort           stop and file the take as a false start; stay
+  python3 rtm.py cut zoom|body|clip
+                                 cut to ZOOM, BODY or BODY CLIP -- never the cards. In
+                                 a take, logged as [seconds from start, scene] and
+                                 written to the take's sidecar as `cuts` at STOP
+  python3 rtm.py zoom [left|right|up|down|wider|narrower|reset]
+                                 ZOOM's box -- the device it fills the frame with:
+                                 show it, or move it a tenth of itself and put it on
+                                 ZOOM. Kept in the state file; refused while ZOOM is
+                                 on air in a take
   python3 rtm.py adopt           file takes named the old way ({slug}.mov, no -tN)
                                  as their section's next take, measured
   python3 rtm.py rate 30.1 2 4   rate take 2 of 30.1, 1–5 stars (0 clears)
@@ -514,7 +523,8 @@ def build_map():
     ts = takes.get(cur["num"], [])
     nxt = rs[i + 1] if i + 1 < len(rs) else None
     order = {k: n for n, k in enumerate(CHAPTERS)}     # the series file's order; a
-    return {                                            # chapter it omits comes after
+    zb = zoom_box()                                     # chapter it omits comes after
+    return {
         "series": {"id": SERIES_ID, "name": SERIES_NAME,
                    "source": {"title": SOURCE.get("title"), "label": SOURCE.get("label"),
                               "pdf": str(MANUAL) if MANUAL and MANUAL.exists() else None,
@@ -538,6 +548,9 @@ def build_map():
         "cap": {"soft": CAP_SOFT, "hard": CAP_HARD},
         "legacy": len(legacy(rs)),
         "voice": voice_map(),       # the chain `process` runs the mic through
+        # the scene the rolling take began on, so the panel's BODY goes back to it
+        "rolling": {"scene": s["rolling"].get("scene")} if s.get("rolling") else None,
+        "zoom": {"box": list(zb), "factor": round(zoom_layout(zb)["factor"], 2)},
     }
 
 
@@ -829,8 +842,28 @@ DEFAULT_BODY = "BODY"
 EXPECT = {
     "canvas": (1920, 1080),
     "scenes": {"TITLE", "END", *BODIES},
-    "screen": dict(scale=0.5, crop=(0, 76, 272, 422), pos=(0, 0)),
+    "screen": dict(scale=0.5, crop=(0, 76, 272, 422), pos=(0, 0), source=(4112, 2658)),
 }
+
+# ZOOM: Live's screen cropped to one box -- the device being taught -- and scaled up
+# to fill the frame, the cam small in a corner of its own. A take is cut to it and
+# back mid-sentence (`rtm.py cut zoom`, `cut body`), so it carries the same sources
+# as BODY, the mics included: they are scene items, not global audio, and a scene
+# without them is silence (OBS has no global audio set, checked 2026-12-05). It is
+# not a body: a missing or misbuilt ZOOM is a warning, never a reason to refuse a take.
+# The box is in BODY's canvas pixels -- what a frame of BODY shows -- and lives in the
+# state file, so it holds across takes and sessions; `rtm.py zoom` moves it.
+ZOOM = "ZOOM"
+# The Arpeggiator's panel in Device View, Live 12 at 150%, measured on the capture
+# 2026-12-05: source x 747-1840, y 1560-2123, inside the chain's dark frame.
+ZOOM_BOX = (374, 742, 921, 1024)
+ZOOM_STEP = 0.10            # a nudge moves or resizes the box by a tenth of itself
+ZOOM_MIN = (96, 54)         # the smallest box, in BODY's pixels
+ZOOM_CAM = (200, 164)       # BODY's cam shape (347x284), smaller
+ZOOM_MARGIN = 13            # BODY's cam sits 13 px in from the left; ZOOM's too
+ZOOM_MOVES = ("left", "right", "up", "down", "wider", "narrower", "reset")
+CUTS = {"body": "BODY", "clip": "BODY CLIP", "zoom": ZOOM}   # what `cut` may go to:
+                                                             # never TITLE or END
 # what SetSceneItemTransform accepts; the rest of a read-back transform is derived
 SETTABLE = ("positionX", "positionY", "rotation", "scaleX", "scaleY", "alignment",
             "boundsType", "boundsAlignment", "boundsWidth", "boundsHeight",
@@ -845,6 +878,176 @@ def _items(o, scene):
     """Source names in a scene, bottom to top."""
     its = o.call("GetSceneItemList", {"sceneName": scene})["sceneItems"]
     return [i["sourceName"] for i in sorted(its, key=lambda i: i["sceneItemIndex"])]
+
+
+def zoom_box():
+    """The ZOOM box from the state file, (x0, y0, x1, y1) in BODY's pixels; the default
+    when there is none, or what is there will not read as a box on the canvas."""
+    z = _state_file().get("zoom")
+    W, H = EXPECT["canvas"]
+    if isinstance(z, list) and len(z) == 4 and all(isinstance(v, (int, float)) for v in z):
+        x0, y0, x1, y1 = (int(round(v)) for v in z)
+        if 0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H \
+                and x1 - x0 >= ZOOM_MIN[0] and y1 - y0 >= ZOOM_MIN[1]:
+            return x0, y0, x1, y1
+    return ZOOM_BOX
+
+
+def _zoom_save(box):
+    raw = _state_file()
+    raw["zoom"] = list(box)
+    _write(STATE, json.dumps(raw, indent=2))
+
+
+def _zoom_moved(box, how):
+    """The box after one nudge: a tenth of its width (or height) at a time, kept on
+    the canvas and no smaller than ZOOM_MIN. Wider and narrower keep the left edge,
+    because a device starts at the left of its box; a box already at the right edge
+    grows leftwards instead."""
+    if how == "reset":
+        return ZOOM_BOX
+    W, H = EXPECT["canvas"]
+    x0, y0, x1, y1 = box
+    dx = max(1, round((x1 - x0) * ZOOM_STEP))
+    dy = max(1, round((y1 - y0) * ZOOM_STEP))
+    if how == "left":
+        x0, x1 = x0 - dx, x1 - dx
+    elif how == "right":
+        x0, x1 = x0 + dx, x1 + dx
+    elif how == "up":
+        y0, y1 = y0 - dy, y1 - dy
+    elif how == "down":
+        y0, y1 = y0 + dy, y1 + dy
+    elif how == "wider":
+        x1 += dx
+    elif how == "narrower":
+        x1 = max(x0 + ZOOM_MIN[0], x1 - dx)
+    if x0 < 0:                               # back onto the canvas, keeping the size
+        x0, x1 = 0, x1 - x0
+    if x1 > W:
+        x0, x1 = max(0, x0 - (x1 - W)), W
+    if y0 < 0:
+        y0, y1 = 0, y1 - y0
+    if y1 > H:
+        y0, y1 = max(0, y0 - (y1 - H)), H
+    return x0, y0, x1, y1
+
+
+def zoom_layout(box):
+    """Where ZOOM puts things for a box: the crop on the Screen source, its scale and
+    place on the canvas, the cam's box, and the zoom over BODY. The picture keeps its
+    shape and is as large as it can be without touching the cam, which sits in BODY's
+    corner (bottom left) in a band under the picture, or in a column beside it when
+    the box is tall -- whichever leaves the picture larger. Centred in what is left."""
+    W, H = EXPECT["canvas"]
+    sc = EXPECT["screen"]
+    k0, (cl, ct, _cr, _cb), (SW, SH) = sc["scale"], sc["crop"], sc["source"]
+    x0, y0, x1, y1 = box
+    crop = (round(cl + x0 / k0), round(ct + y0 / k0),
+            SW - round(cl + x1 / k0), SH - round(ct + y1 / k0))
+    sw, sh = SW - crop[0] - crop[2], SH - crop[1] - crop[3]
+    (cw, ch), m = ZOOM_CAM, ZOOM_MARGIN
+    below = min(W / sw, (H - ch - 2 * m) / sh)
+    beside = min((W - cw - 2 * m) / sw, H / sh)
+    k = max(below, beside)
+    w, h = sw * k, sh * k
+    if below >= beside:
+        x, y = (W - w) / 2, max(0.0, min((H - h) / 2, H - ch - 2 * m - h))
+    else:
+        x, y = max(cw + 2 * m, min((W - w) / 2, W - w)), (H - h) / 2
+    return {"crop": crop, "scale": k, "pos": (round(x), round(y)), "size": (w, h),
+            "cam": (m, H - m - ch, cw, ch), "factor": k / k0}
+
+
+def _zoom_line(box, lay):
+    x0, y0, x1, y1 = box
+    return (f"box ({x0},{y0})–({x1},{y1}), {x1 - x0}x{y1 - y0} of BODY's pixels · "
+            f"{lay['factor']:.2f}x BODY, {lay['scale']:.2f}x the capture's own pixels"
+            + ("" if lay["scale"] <= 1.0 else " (past native-sharp)"))
+
+
+def _zoom_apply(o, box):
+    """Put the box on ZOOM: the Screen item's crop, scale and place, and the cam's box.
+    Both are ZOOM's own scene items -- no source and no other scene is touched."""
+    lay = zoom_layout(box)
+    (l, t, r, b), (x, y), k = lay["crop"], lay["pos"], lay["scale"]
+    o.set_transform(ZOOM, "Screen", positionX=x, positionY=y, alignment=5, rotation=0.0,
+                    scaleX=k, scaleY=k, boundsType="OBS_BOUNDS_NONE",
+                    cropLeft=l, cropTop=t, cropRight=r, cropBottom=b, cropToBounds=False)
+    cx, cy, cw, ch = lay["cam"]
+    o.set_transform(ZOOM, "Webcam", positionX=cx, positionY=cy, alignment=5,
+                    boundsType="OBS_BOUNDS_SCALE_OUTER", boundsAlignment=0,
+                    boundsWidth=cw, boundsHeight=ch, cropToBounds=True)
+    return lay
+
+
+def _zoom_silent(o):
+    """Why a cut to ZOOM would lose sound, or None: the mic and Live are scene items,
+    so each must be in ZOOM, switched on, and the very source BODY carries."""
+    its = {i["sourceName"]: i for i in
+           o.call("GetSceneItemList", {"sceneName": ZOOM})["sceneItems"]}
+    body = {i["sourceName"]: i for i in
+            o.call("GetSceneItemList", {"sceneName": DEFAULT_BODY})["sceneItems"]}
+    for name in (MIC_SOURCE, PROGRAM_SOURCE):
+        it = its.get(name)
+        if it is None:
+            return f"ZOOM has no {name} — a cut to it would drop that track"
+        if not it["sceneItemEnabled"]:
+            return f"{name} is switched off in ZOOM — a cut to it would drop that track"
+        if name in body and it.get("sourceUuid") != body[name].get("sourceUuid"):
+            return f"ZOOM's {name} is not the source BODY records"
+    return None
+
+
+def _zoom_check(o, scenes, note):
+    """ZOOM's problems, as warnings: a take never waits on ZOOM."""
+    if ZOOM not in scenes:
+        return [f"no {ZOOM} scene — `rtm.py scenes` builds it; takes roll without it"]
+    warn = []
+    want = _items(o, DEFAULT_BODY) if DEFAULT_BODY in scenes else []
+    got = _items(o, ZOOM)
+    if got != want:
+        warn.append(f"{ZOOM} carries {got}, expected {want} (the same sources as "
+                    f"{DEFAULT_BODY}, in order) — `rtm.py scenes` repairs it")
+    silent = _zoom_silent(o) if DEFAULT_BODY in scenes else None
+    if silent:
+        warn.append(silent + " — `rtm.py cut zoom` refuses until `rtm.py scenes` repairs it")
+    if "Screen" not in got or "Webcam" not in got:
+        return warn
+    box = zoom_box()
+    lay = zoom_layout(box)
+    W, H = EXPECT["canvas"]
+    st = o.transform(ZOOM, "Screen")
+    c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
+    if c != lay["crop"] or not _near(st["scaleX"], lay["scale"], 0.001):
+        warn.append(f"{ZOOM}'s Screen is crop{c} scale {st['scaleX']:.3f}, not the box's "
+                    f"crop{lay['crop']} scale {lay['scale']:.3f} — `rtm.py zoom` puts it back")
+    if not _near(st["scaleX"], st["scaleY"], 0.001):
+        warn.append(f"{ZOOM}'s Screen is stretched ({st['scaleX']:.3f} x "
+                    f"{st['scaleY']:.3f}) — `rtm.py zoom` puts it back")
+    # the read-back width and height are the uncropped source times the scale
+    px, py = st["positionX"], st["positionY"]
+    pw = (st["sourceWidth"] - c[0] - c[2]) * st["scaleX"]
+    ph = (st["sourceHeight"] - c[1] - c[3]) * st["scaleY"]
+    if pw < ZOOM_MIN[0] or ph < ZOOM_MIN[1] or px < -1 or py < -1 \
+            or px + pw > W + 1 or py + ph > H + 1:
+        warn.append(f"{ZOOM}'s picture is {pw:.0f}x{ph:.0f} at ({px:.0f},{py:.0f}) — "
+                    f"not inside the {W}x{H} frame")
+    wt = o.transform(ZOOM, "Webcam")
+    wx, wy, ww, wh = wt["positionX"], wt["positionY"], wt["boundsWidth"], wt["boundsHeight"]
+    if wx < 0 or wy < 0 or wx + ww > W or wy + wh > H:
+        warn.append(f"{ZOOM}'s Webcam {ww:.0f}x{wh:.0f} at ({wx:.0f},{wy:.0f}) is not "
+                    f"inside the frame")
+    if wt["boundsType"] != "OBS_BOUNDS_SCALE_OUTER" or not wt["cropToBounds"]:
+        warn.append(f"{ZOOM}'s Webcam is not cropped to its box — it will spill")
+    if wt["scaleX"] < 0:
+        warn.append(f"{ZOOM}'s Webcam is mirrored — the LDN cap will read backwards")
+    if px < wx + ww and wx < px + pw and py < wy + wh and wy < py + ph:
+        warn.append(f"{ZOOM}'s Webcam covers part of the picture — `rtm.py zoom` puts "
+                    f"it back")
+    note(f"  {ZOOM:9s}  Screen  {_zoom_line(box, lay)}")
+    note(f"  {ZOOM:9s}  Webcam  {ww:.0f}x{wh:.0f} at ({wx:.0f},{wy:.0f})")
+    return warn
 
 
 def check(o=None, quiet=False):
@@ -897,7 +1100,8 @@ def check(o=None, quiet=False):
                            f"expected {EXPECT['screen']['pos']}")
             msg = (f"Screen source {st['sourceWidth']:.0f}x{st['sourceHeight']:.0f} "
                    f"— display mode changed; re-measure the frame")
-            if (st["sourceWidth"], st["sourceHeight"]) != (4112, 2658) and msg not in bad:
+            if (st["sourceWidth"], st["sourceHeight"]) != EXPECT["screen"]["source"] \
+                    and msg not in bad:
                 bad.append(msg)       # one source, so one line, however many bodies
             note(f"  {body:9s}  Screen  crop{c} scale {st['scaleX']:.3f} src "
                  f"{st['sourceWidth']:.0f}x{st['sourceHeight']:.0f}")
@@ -920,6 +1124,12 @@ def check(o=None, quiet=False):
             note(f"  {body:9s}  Webcam  {wt['boundsWidth']:.0f}x{wt['boundsHeight']:.0f} "
                  f"at ({wt['positionX']:.0f},{wt['positionY']:.0f})  "
                  f"for Live's {spec['view']} View")
+
+        # ZOOM warns and never refuses. A missing one is said only when asked; a
+        # broken one is said even to TAKE, because it bites at the cut, mid-take.
+        for w in _zoom_check(o, scenes, note):
+            if not quiet or ZOOM in scenes:
+                print(f"  ! warning: {w}")
 
         for name, want_track in ((MIC_SOURCE, 1), (PROGRAM_SOURCE, 2)):
             r = o.call("GetInputAudioTracks", {"inputName": name}, tolerate=True)
@@ -994,14 +1204,15 @@ def cmd_check(_):
 
 
 def cmd_scenes(_):
-    """Build or repair the body scenes over the socket, then check.
+    """Build or repair the body scenes and ZOOM over the socket, then check.
 
-    BODY is the source of truth for what a body scene carries: every other body is
-    given the same sources in the same order (the mics included), each item's
-    transform, visibility and lock copied from BODY, and then every body's cam is
-    set to its own box from BODIES. Safe to run again: it adds what is missing and
-    resets what drifted, and removes nothing -- an extra source is reported, not
-    deleted. Never hand-edit the scene JSON instead ([[OBS]] § Gotchas).
+    BODY is the source of truth for what a body scene carries: every other body, and
+    ZOOM, is given the same sources in the same order (the mics included), each
+    item's transform, visibility and lock copied from BODY, and then every body's cam
+    is set to its own box from BODIES and ZOOM is set to the zoom box. Safe to run
+    again: it adds what is missing and resets what drifted, and removes nothing -- an
+    extra source is reported, not deleted. Never hand-edit the scene JSON instead
+    ([[OBS]] § Gotchas).
     """
     with Obs() as o:
         if o.call("GetRecordStatus")["outputActive"]:
@@ -1014,41 +1225,116 @@ def cmd_scenes(_):
         src = sorted(o.call("GetSceneItemList", {"sceneName": DEFAULT_BODY})["sceneItems"],
                      key=lambda i: i["sceneItemIndex"])
         names = [i["sourceName"] for i in src]
-        for body in BODIES:
+        for body in [*BODIES, ZOOM]:
             if body == DEFAULT_BODY:
                 continue
-            if body not in scenes:
-                o.call("CreateScene", {"sceneName": body})
-                print(f"  + scene {body}")
-            for it in src:
-                name = it["sourceName"]
-                if name not in _items(o, body):
-                    o.call("CreateSceneItem", {"sceneName": body, "sourceName": name})
-                    print(f"  + {body}: {name}")
-                tf = o.transform(DEFAULT_BODY, name)
-                keep = {k: tf[k] for k in SETTABLE if k in tf}
-                if tf.get("boundsType") == "OBS_BOUNDS_NONE":
-                    keep.pop("boundsWidth", None)     # the socket refuses a 0 box
-                    keep.pop("boundsHeight", None)
-                o.set_transform(body, name, **keep)
-                iid = o.item_id(body, name)
-                o.call("SetSceneItemEnabled", {"sceneName": body, "sceneItemId": iid,
-                                               "sceneItemEnabled": it["sceneItemEnabled"]})
-                o.call("SetSceneItemLocked", {"sceneName": body, "sceneItemId": iid,
-                                              "sceneItemLocked": it["sceneItemLocked"]})
-                o.call("SetSceneItemIndex", {"sceneName": body, "sceneItemId": iid,
-                                             "sceneItemIndex": it["sceneItemIndex"]})
-            extra = [n for n in _items(o, body) if n not in names]
-            if extra:
-                print(f"  ! {body} also carries {extra} -- left alone")
+            _like_body(o, body, scenes, src, names)
         for body, spec in BODIES.items():
             (px, py), (bw, bh) = spec["pos"], spec["bounds"]
             o.set_transform(body, "Webcam", positionX=px, positionY=py,
                             boundsType="OBS_BOUNDS_SCALE_OUTER",
                             boundsWidth=bw, boundsHeight=bh, cropToBounds=True)
             print(f"  {body:9s}  Webcam {bw}x{bh} at ({px},{py})  for Live's {spec['view']} View")
+        box = zoom_box()
+        lay = _zoom_apply(o, box)
+        cx, cy, cw, ch = lay["cam"]
+        print(f"  {ZOOM:9s}  Screen {_zoom_line(box, lay)}")
+        print(f"  {ZOOM:9s}  Webcam {cw}x{ch} at ({cx},{cy}), clear of the picture")
         print("preflight:")
         return 1 if check(o) else 0
+
+
+def _like_body(o, scene, scenes, src, names):
+    """Give `scene` BODY's sources in BODY's order -- the very sources, not copies --
+    each with BODY's transform, visibility and lock; create the scene if it is not in
+    `scenes`. `src` is BODY's item list, `names` its source names. Removes nothing."""
+    if scene not in scenes:
+        o.call("CreateScene", {"sceneName": scene})
+        print(f"  + scene {scene}")
+    for it in src:
+        name = it["sourceName"]
+        if name not in _items(o, scene):
+            o.call("CreateSceneItem", {"sceneName": scene, "sourceName": name})
+            print(f"  + {scene}: {name}")
+        tf = o.transform(DEFAULT_BODY, name)
+        keep = {k: tf[k] for k in SETTABLE if k in tf}
+        if tf.get("boundsType") == "OBS_BOUNDS_NONE":
+            keep.pop("boundsWidth", None)     # the socket refuses a 0 box
+            keep.pop("boundsHeight", None)
+        o.set_transform(scene, name, **keep)
+        iid = o.item_id(scene, name)
+        o.call("SetSceneItemEnabled", {"sceneName": scene, "sceneItemId": iid,
+                                       "sceneItemEnabled": it["sceneItemEnabled"]})
+        o.call("SetSceneItemLocked", {"sceneName": scene, "sceneItemId": iid,
+                                      "sceneItemLocked": it["sceneItemLocked"]})
+        o.call("SetSceneItemIndex", {"sceneName": scene, "sceneItemId": iid,
+                                     "sceneItemIndex": it["sceneItemIndex"]})
+    extra = [n for n in _items(o, scene) if n not in names]
+    if extra:
+        print(f"  ! {scene} also carries {extra} -- left alone")
+
+
+def cmd_zoom(a):
+    """No argument: the zoom box, what ZOOM makes of it, and whether ZOOM shows it.
+    A move nudges the box, saves it in the state file and puts it on ZOOM. Refused
+    while ZOOM is on air in a take, where every step would be recorded as a jump:
+    cut to the body, move it, cut back. With OBS shut the box is only saved."""
+    if len(a) > 1 or (a and a[0] not in ZOOM_MOVES):
+        print("zoom [" + " | ".join(ZOOM_MOVES) + "] — the ZOOM scene's box; "
+              "no argument shows it")
+        return 1
+    box = zoom_box()
+    try:
+        o = Obs(timeout=2)
+    except ObsError:
+        o = None
+    try:
+        there = rec = on_air = False
+        if o:
+            sl = o.call("GetSceneList")
+            there = ZOOM in {x["sceneName"] for x in sl["scenes"]}
+            on_air = sl.get("currentProgramSceneName") == ZOOM
+            rec = o.call("GetRecordStatus")["outputActive"]
+        if not a:
+            lay = zoom_layout(box)
+            print(f"zoom {_zoom_line(box, lay)}")
+            print(f"  crop on the Screen source (left, top, right, bottom): {lay['crop']}")
+            if not o:
+                print("  OBS is not running")
+            elif not there:
+                print(f"  no {ZOOM} scene yet — `rtm.py scenes` builds it with this box")
+            else:
+                st = o.transform(ZOOM, "Screen")
+                c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
+                if c == lay["crop"] and _near(st["scaleX"], lay["scale"], 0.001):
+                    print(f"  {ZOOM} shows it" + (", on air now" if on_air else ""))
+                else:
+                    print(f"  {ZOOM} shows crop{c} instead — `rtm.py scenes` puts the "
+                          f"box on it")
+            return 0
+        if rec and on_air:
+            print(f"{ZOOM} is on air in a take — the move would be recorded. "
+                  f"`rtm.py cut body`, move the box, `rtm.py cut zoom`")
+            return 1
+        new = _zoom_moved(box, a[0])
+        if new == box and a[0] != "reset":
+            print(f"zoom {a[0]}: the box is at the edge of the screen, or as small as it "
+                  f"goes — nothing moved")
+            return 0
+        _zoom_save(new)
+        lay = _zoom_apply(o, new) if o and there else zoom_layout(new)
+        print(f"zoom {a[0]}: {_zoom_line(new, lay)}")
+        if o and there:
+            print(f"  on {ZOOM}" + (", on air" if on_air else ""))
+        elif not o:
+            print(f"  saved; OBS is not running — it goes on {ZOOM} at the next move "
+                  f"or `rtm.py scenes`")
+        else:
+            print(f"  saved; no {ZOOM} scene yet — `rtm.py scenes` builds it with this box")
+        return 0
+    finally:
+        if o:
+            o.close()
 
 
 def cmd_setup(_):
@@ -1334,7 +1620,7 @@ def _rolled(o, s, r, part, n, body):
               "Nothing was recorded.")
         return 1
     s["rolling"] = {"num": r["num"], "part": part, "take": n, "scene": body,
-                    "started": _now()}
+                    "started": _now(), "cuts": [[0.0, "TITLE"]]}
     save(s)
     m = marks()
     if r["num"] in m["skipped"]:            # recording it says it is not skipped
@@ -1350,8 +1636,72 @@ def _rolled(o, s, r, part, n, body):
               "recorded; its log says why")
         return 1
     o.call("SetCurrentProgramScene", {"sceneName": body})
+    _log_cut(s, o, body)
     print(f"  live on {body}, the cam for Live's {BODIES[body]['view']} View — talk. "
           f"`rtm.py stop` when you land the last word.")
+    return 0
+
+
+def _rec_secs(o):
+    """How far into the recording OBS is, in seconds: the file's own clock."""
+    return round((o.call("GetRecordStatus").get("outputDuration") or 0) / 1000, 2)
+
+
+def _log_cut(s, o, scene):
+    """Note a cut on the rolling take: [seconds from the file's start, scene]. STOP
+    writes the list into the take's sidecar. Never fatal: a cut that happened on air
+    must not be reported as failed because the note could not be written."""
+    roll = s.get("rolling")
+    if not isinstance(roll, dict):
+        return None
+    try:
+        t = _rec_secs(o)
+        cuts = roll.get("cuts") if isinstance(roll.get("cuts"), list) else []
+        roll["cuts"] = cuts + [[t, scene]]
+        save(s)
+        return t
+    except Exception as e:
+        print(f"  ! the cut is on air but not logged ({e})")
+        return None
+
+
+def cmd_cut(a):
+    """Switch the program scene to a body or ZOOM -- never TITLE or END. In a take it
+    is logged, refused while the title or end card is up; idle, it only switches."""
+    if len(a) != 1 or a[0] not in CUTS:
+        print("cut zoom | body | clip — ZOOM, BODY or BODY CLIP")
+        return 1
+    scene = CUTS[a[0]]
+    s = state()
+    with Obs() as o:
+        sl = o.call("GetSceneList")
+        if scene not in {x["sceneName"] for x in sl["scenes"]}:
+            print(f"no {scene} scene — `rtm.py scenes` builds it")
+            return 1
+        if scene == ZOOM:
+            silent = _zoom_silent(o)
+            if silent:
+                print(f"not cutting: {silent}. `rtm.py scenes` repairs it, between takes")
+                return 1
+        rec = o.call("GetRecordStatus")["outputActive"]
+        was = sl.get("currentProgramSceneName")
+        if rec and was in ("TITLE", "END"):
+            print(f"the {was} card is up — cut once the take is live on its body")
+            return 1
+        if was == scene:
+            print(f"already on {scene}")
+            return 0
+        o.call("SetCurrentProgramScene", {"sceneName": scene})
+        if not rec:
+            print(f"cut to {scene} (from {was}) — not recording, so nothing is logged")
+            return 0
+        if not isinstance(s.get("rolling"), dict):
+            print(f"cut to {scene} — OBS is recording, but not a take the rig rolled, "
+                  f"so the cut is not logged")
+            return 0
+        t = _log_cut(s, o, scene)
+    print(f"cut to {scene}" + (f" at {_clock(t)} ({t:.2f}s), logged on the take"
+                               if t is not None else ""))
     return 0
 
 
@@ -1370,6 +1720,10 @@ def cmd_stop(_):
         # the END card is a nicety; stopping is not -- a scene gone missing must not
         # make STOP fail and leave OBS recording
         o.call("SetCurrentProgramScene", {"sceneName": "END"}, tolerate=True)
+        try:
+            ended = _rec_secs(o)
+        except Exception:
+            ended = None
         time.sleep(END_HOLD)
         out = o.call("StopRecord").get("outputPath")
         _closed(o, out)
@@ -1391,6 +1745,9 @@ def cmd_stop(_):
     meta = _blank(r, part, n)
     meta.update(recorded_at=roll.get("started") or _now(), scene=roll.get("scene"),
                 seconds=secs, mic_peak=mic, program_peak=prog)
+    if isinstance(roll.get("cuts"), list):     # [seconds, scene], TITLE through END,
+        meta["cuts"] = roll["cuts"] + ([[ended, "END"]] if ended is not None else [])
+                                               # for whoever edits the take
     _write(dest.with_suffix(".json"), json.dumps(meta, indent=2))
     _card(r, part, n, dest, meta, audio)
     return 0
@@ -2353,6 +2710,7 @@ COMMANDS = {"check": cmd_check, "setup": cmd_setup, "scenes": cmd_scenes,
             "prev": cmd_prev, "next": cmd_next, "next-undone": cmd_next_undone,
             "part": cmd_part, "skip": cmd_skip,
             "take": cmd_take, "stop": cmd_stop, "abort": cmd_abort, "adopt": cmd_adopt,
+            "cut": cmd_cut, "zoom": cmd_zoom,
             "rate": cmd_rate, "comment": cmd_comment, "pick": cmd_pick,
             "unpick": cmd_unpick, "play": cmd_play, "delete": cmd_delete,
             "process": cmd_process, "levels": cmd_levels, "remaining": cmd_remaining,
