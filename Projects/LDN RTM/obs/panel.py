@@ -20,13 +20,18 @@ and answers at once, and the page polls /jobs.
 
   GET  /            the panel
   GET  /map         `rtm.py map --json`, cached about a second, shared by every tab
-  GET  /status      obs reachable, recording, elapsed ms -- cheap; a dead OBS never hangs it
+  GET  /status      obs reachable, recording, elapsed ms, the program scene and the
+                    scene list -- cheap; a dead OBS never hangs it
   POST /run         {cmd, args:[...]} -> rtm.py, whitelisted, one at a time, no shell;
                     a BACKGROUND verb starts and answers at once, one such job at a time
   GET  /jobs        the background jobs: running or done, exit code, output so far
   GET  /source      the source tab: the cursor's pages, following it
   GET  /page/N.png  page N of the series' source document, rendered at 2x
   GET  /tokens.css  the design system's tokens, and /fonts/ its fonts
+
+The third row cuts mid-take: BODY and ZOOM, lit while their scene is on air, keys B
+and Z; BODY goes back to the scene the take began on, so it reads CLIP in a TAKE
+CLIP. Beside them, ZOOM's box and its nudges, locked while ZOOM is on air in a take.
 
 PANEL_FAKE_REC=S makes /status report a recording that began S seconds before the
 panel started, so the recording lock and the cap colours can be checked with OBS
@@ -57,10 +62,16 @@ RTM = HERE / "rtm.py"
 DESIGN = HERE.parents[2] / "_ops" / "stigmergy" / "design-system"
 PORT = 4477
 
-# label, rtm command, hint, look, when. One list per row; None is a spring.
+# label, rtm command, hint, look, when. One list per row; None is a spring, and a
+# bare string is a small label.
 #   look  "" plain · "hot" arms a take · "warn" ends one · "danger" throws one away
+#         · "scene" a cut, lit while its scene is on air · "nudge" a small box move
 #   when  "idle" only while nothing records · "rec" only while recording · "any"
-# {take} stands for the selected take: its address and number.
+#         · "box" idle, or in a take while ZOOM is off air (a move on air would be
+#         recorded as a jump)
+# {take} stands for the selected take: its address and number. {body} stands for the
+# rolling take's own body -- `clip` for a TAKE CLIP, else `body` -- so BODY goes back
+# to the scene the take began on.
 BUTTONS = [
     [("◀ PREV", "prev", "one section back, in the source's order", "", "idle"),
      ("NEXT ▶", "next", "one section on, in the source's order", "", "idle"),
@@ -78,8 +89,23 @@ BUTTONS = [
      ("LEVELS", "levels 5", "watch the real meters for 5 s -- talk, and play something", "", "idle"),
      ("CHECK", "check", "preflight only -- changes nothing", "", "any"),
      ("SETUP", "setup", "frame the program's window, then check the rig", "", "idle"),
-     ("SCENES", "scenes", "build or repair the body scenes, then check", "", "idle"),
+     ("SCENES", "scenes", "build or repair the body scenes and ZOOM, then check", "", "idle"),
      ("PROCESS", "process", "normalise and finish the chosen takes", "", "idle")],
+    ["cut",
+     ("BODY", "cut {body}", "cut to the body -- the scene this take began on -- key B", "scene", "any"),
+     ("ZOOM", "cut zoom", "cut to ZOOM: the device in the box, filling the frame -- key Z",
+      "scene", "any"),
+     None,
+     "box",
+     ("◀", "zoom left", "move the zoom box left, a tenth of its width", "nudge", "box"),
+     ("▶", "zoom right", "move the zoom box right, a tenth of its width", "nudge", "box"),
+     ("▲", "zoom up", "move the zoom box up, a tenth of its height", "nudge", "box"),
+     ("▼", "zoom down", "move the zoom box down, a tenth of its height", "nudge", "box"),
+     ("◂▸", "zoom wider", "widen the box to the right, a tenth -- more of the chain; it zooms out once the picture is full width", "nudge", "box"),
+     ("▸◂", "zoom narrower", "narrow the box from the right, a tenth -- less of the chain",
+      "nudge", "box"),
+     ("↺", "zoom reset", "the box back to the default: the first device right of the cam",
+      "nudge", "box")],
 ]
 
 # What /run will pass to rtm.py: each verb and the argument shapes it takes. The
@@ -101,6 +127,8 @@ VERBS = {                                          # find it in the map, or /run
     "play":    [(ADDR, TAKE_N)],
     "delete":  [(STEM,)],
     "voice":   [("edit", r"[1-9]\d?"), ("audition", STEM)],
+    "cut":     [(r"body|clip|zoom",)],        # never the cards: rtm.py has no way there
+    "zoom":    [(), (r"left|right|up|down|wider|narrower|reset",)],
 }
 TIMEOUT = {"process": 3600}     # seconds; every other verb gets 180
 # These run in the background: /run starts one and answers at once, the page polls
@@ -164,6 +192,7 @@ def run_rtm(cmd, args):
             res = {"cmd": shown, "out": f"timed out after {e.timeout:.0f}s", "code": 124}
         _gen[0] += 1          # whatever ran may have moved the cursor or the files:
         _map["t"] = -1e9      # the next /map reads afresh
+        _st["t"] = -1e9       # and the next /status: a cut has moved the program scene
     return res
 
 
@@ -268,20 +297,23 @@ def rec_status():
             lead = float(FAKE_REC)
         except ValueError:
             lead = 0.0
-        return {"obs": True, "recording": True, "fake": True,
+        return {"obs": True, "recording": True, "fake": True, "program": None, "scenes": [],
                 "ms": int((time.monotonic() - _T0 + lead) * 1000)}
     with _st_lock:
         if _st["v"] and time.monotonic() - _st["t"] < 0.4:
             return _st["v"]
-        v = {"obs": False, "recording": False, "ms": 0}
+        v = {"obs": False, "recording": False, "ms": 0, "program": None, "scenes": []}
         try:
             if str(HERE) not in sys.path:
                 sys.path.insert(0, str(HERE))
             from obs import Obs
             with Obs(timeout=1.0) as o:
                 r = o.call("GetRecordStatus")
+                sl = o.call("GetSceneList")      # the program scene, for the lit cut
             v = {"obs": True, "recording": bool(r.get("outputActive")),
-                 "ms": int(r.get("outputDuration") or 0)}
+                 "ms": int(r.get("outputDuration") or 0),
+                 "program": sl.get("currentProgramSceneName"),
+                 "scenes": [x["sceneName"] for x in sl.get("scenes") or []]}
         except Exception:
             pass
         _st.update(t=time.monotonic(), v=v)
@@ -438,6 +470,13 @@ button.cmd.warn.armed { background: color-mix(in srgb, var(--ansi-bright-red) 22
 button.cmd.warn:hover:not(:disabled) { background: var(--ansi-bright-red); }
 button.cmd.danger { border: 1px dashed var(--ansi-bright-red); color: var(--ansi-bright-red); font-size: 12px; }
 button.cmd.danger:hover:not(:disabled) { background: var(--ansi-bright-red); }
+/* the cuts, lit while their scene is on air, and the zoom box's nudges */
+button.cmd.scene { min-width: 9ch; }
+button.cmd.scene.on { background: var(--phosphor); color: var(--bg); text-shadow: none; border-color: var(--phosphor); }
+button.cmd.scene.on:disabled { opacity: .6; }
+button.cmd.nudge { padding: 6px 0; min-width: 4.5ch; letter-spacing: 0; }
+.crow .clbl { align-self: center; color: var(--phosphor-dim); font-size: 12px; letter-spacing: 1px;
+              text-transform: uppercase; white-space: nowrap; }
 
 /* VOICE */
 .vchain { display: flex; flex-wrap: wrap; gap: 3px 3ch; align-items: center; }
@@ -585,15 +624,24 @@ BTNS.forEach(row => {
   const r = document.createElement('div'); r.className = 'crow';
   row.forEach(b => {
     if (!b) { const sp = document.createElement('span'); sp.className = 'sp'; r.appendChild(sp); return; }
+    if (typeof b === 'string') {
+      const lb = document.createElement('span'); lb.className = 'clbl'; lb.textContent = b; lb.dataset.lbl = b;
+      r.appendChild(lb); return;
+    }
     const [label, cmd, hint, look, when] = b;
     const el = document.createElement('button');
     el.className = 'cmd ' + look; el.textContent = label;
-    Object.assign(el.dataset, {cmd, when, hint, label});
+    Object.assign(el.dataset, {cmd, when, hint, hint0: hint, label});
+    if (look === 'scene') el.dataset.key = label[0].toLowerCase();     // B, Z
     el.onclick = () => { el.blur(); press(cmd); };
     r.appendChild(el);
   });
   $('cmds').appendChild(r);
 });
+
+// the scene BODY goes back to: the rolling take's own body, else BODY
+const bodyScene = () => (S.recording && M && M.rolling && M.rolling.scene === 'BODY CLIP') ? 'BODY CLIP' : 'BODY';
+const CUT_TO = {'cut zoom': 'ZOOM', 'cut {body}': null};
 
 function press(cmd) {
   let argv = cmd.split(' ');
@@ -601,6 +649,7 @@ function press(cmd) {
     if (!sel || !M) return;
     argv = argv.flatMap(a => a === '{take}' ? [M.now.num + sel.part, String(sel.take)] : [a]);
   }
+  argv = argv.map(a => a === '{body}' ? (bodyScene() === 'BODY CLIP' ? 'clip' : 'body') : a);
   const [verb, ...args] = argv;
   if (verb === 'stop') return stopped(verb);
   run(verb, args);
@@ -625,7 +674,7 @@ async function doRun(cmd, args, after) {
     showOut(j);
     // stay busy until the recording state is fresh: unlocked on a stale "not recording",
     // the nav and idle buttons would be live for a beat after TAKE returns
-    if (/^(take|stop|abort)$/.test(cmd)) await poll();
+    if (/^(take|stop|abort|cut)$/.test(cmd)) await poll();
     await loadMap();
   } finally {
     busy--;
@@ -688,9 +737,10 @@ async function poll() {
   clearTimeout(pollT);
   try {
     const s = await (await fetch('/status', {cache: 'no-store'})).json();
-    const was = S.recording;
+    const was = S.recording, on = S.program;
     S = s; sAt = performance.now();
     if (was !== S.recording) { locks(); loadMap(); }    // started or stopped, maybe from a shell
+    else if (on !== S.program) locks();                 // a cut, maybe from a shell
   } catch (e) { S = {obs: false, recording: false, ms: 0, dead: true}; }
   obsLine(); tick();
   pollT = setTimeout(poll, S.recording ? 1000 : 3000);
@@ -730,6 +780,11 @@ function render() {
   ensureSel();
   renderNow(); renderTakes(); renderVoice(); renderMap(moved ? (firstMap ? 'center' : 'near') : null);
   firstMap = false;
+  const bl = document.querySelector('.clbl[data-lbl="box"]');
+  if (bl && M.zoom) {
+    bl.textContent = 'box ' + Number(M.zoom.factor).toFixed(1) + '×';
+    bl.dataset.hint = 'ZOOM shows the box at ' + Number(M.zoom.factor).toFixed(2) + '× BODY -- the nudges move it';
+  }
   keyHint(); locks();
 }
 
@@ -980,9 +1035,18 @@ function locks() {
   const rec = !!S.recording, b = busy > 0;
   document.body.classList.toggle('rec', rec);
   document.body.classList.toggle('busy', b);
+  const prog = S.program, zoomHere = (S.scenes || []).includes('ZOOM');
   document.querySelectorAll('#cmds button.cmd').forEach(el => {
     const w = el.dataset.when;
-    let ok = w === 'any' || (w === 'idle' && !rec) || (w === 'rec' && rec);
+    let ok = w === 'any' || (w === 'idle' && !rec) || (w === 'rec' && rec)
+          || (w === 'box' && (!rec || prog !== 'ZOOM'));
+    if (el.dataset.cmd in CUT_TO) {
+      const body = el.dataset.cmd.includes('{body}'), to = body ? bodyScene() : CUT_TO[el.dataset.cmd];
+      if (body) el.textContent = to === 'BODY CLIP' ? 'CLIP' : el.dataset.label;
+      if (!body && S.obs && !zoomHere) { ok = false; el.dataset.hint = 'no ZOOM scene yet -- SCENES builds it'; }
+      else el.dataset.hint = el.dataset.hint0;
+      el.classList.toggle('on', !!prog && prog === to);
+    }
     if (el.dataset.cmd.includes('{take}')) {
       ok = ok && !!sel;
       el.textContent = sel ? el.dataset.label + ' t' + sel.take + (sel.part ? ' ' + sel.part : '') : el.dataset.label;
@@ -1107,6 +1171,12 @@ document.addEventListener('keydown', e => {
   if (/^[0-5]$/.test(e.key) && sel && M) {
     e.preventDefault();
     run('rate', [M.now.num + sel.part, String(sel.take), e.key]);
+  }
+  // B and Z cut, mid-sentence: the button's own lock decides, and a held key cuts once
+  if (/^[bz]$/i.test(e.key)) {
+    e.preventDefault();
+    const el = document.querySelector('#cmds button.scene[data-key="' + e.key.toLowerCase() + '"]');
+    if (el && !el.disabled && !e.repeat) press(el.dataset.cmd);
   }
 });
 
