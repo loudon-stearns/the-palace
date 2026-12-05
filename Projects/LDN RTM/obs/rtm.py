@@ -199,6 +199,15 @@ MIC_LUFS, PROGRAM_GAP, DELIVER_LUFS = (FORMAT["mic_lufs"], FORMAT["program_gap"]
                                        FORMAT["deliver_lufs"])
 PROGRAM_LUFS = MIC_LUFS - PROGRAM_GAP
 
+# The end of every delivered mix, after the last loudnorm. loudnorm works at 192 kHz
+# and hands that rate on, so the delivery came out as 96 kHz AAC until aresample
+# brought it back; and alimiter's `level` (on by default) scales its output back UP
+# to 0 dBFS after limiting, so peaks landed at 0 and the AAC encoder pushed them over
+# (+1.0 dBFS on 30.1 t2, 2026-12-04). Limit at the delivery rate, level off, with
+# headroom for the encoder's own overshoot.
+LIMIT_DBFS = -1.5
+DELIVER_TAIL = f"aresample=48000,alimiter=limit={10 ** (LIMIT_DBFS / 20):.4f}:level=0"
+
 VIDEO = (".mov", ".mp4", ".mkv")
 CLIP_DB = -1.0         # a track peaking at or above this may have clipped
 SILENT_DB = -50.0      # a mic track peaking under this had no voice on it
@@ -1787,7 +1796,7 @@ def cmd_process(a):
             fc = (f"[0:a:0]loudnorm=I={MIC_LUFS}:TP=-1.5:LRA=11[m];"
                   f"[0:a:1]loudnorm=I={PROGRAM_LUFS}:TP=-1.5:LRA=11[p];"
                   f"[m][p]amix=inputs=2:duration=longest:normalize=0[x];"
-                  f"[x]loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,alimiter=limit=0.97[a]")
+                  f"[x]loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,{DELIVER_TAIL}[a]")
             ins = ["-i", str(src)]
             if chain:
                 if src not in voiced:
@@ -2306,8 +2315,8 @@ def cmd_voice_audition(a):
             return 1
         deliver = (f"atrim=start={pre:.3f},asetpts=PTS-STARTPTS,"
                    f"loudnorm=I={MIC_LUFS}:TP=-1.5:LRA=11,"
-                   f"loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,alimiter=limit=0.97,"
-                   f"aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo")
+                   f"loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,{DELIVER_TAIL},"
+                   f"aformat=sample_fmts=fltp:channel_layouts=stereo")
         halves = (work / "raw.wav", work / "chain.wav")
         p = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                             "-i", str(raw), "-i", str(done["ab"]), "-filter_complex",
