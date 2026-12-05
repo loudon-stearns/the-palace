@@ -66,5 +66,11 @@
     "mic_lufs": -16.0,
     "program_gap": 16.0,
     "deliver_lufs": -14.0
+  },
+  "voice": {
+    "chain": [
+      {"name": "RX 11 Voice De-noise", "plugin": "/Library/Audio/Plug-Ins/VST3/RX 11 Voice De-noise.vst3", "state": "voice/live-12/1-rx-11-voice-de-noise.state"},
+      {"name": "Nectar 4", "plugin": "/Library/Audio/Plug-Ins/VST3/Nectar 4.vst3", "state": "voice/live-12/2-nectar-4.state"}
+    ]
   }
 }
