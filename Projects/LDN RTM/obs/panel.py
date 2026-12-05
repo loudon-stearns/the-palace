@@ -13,12 +13,17 @@ next series needs no change here.
 
 To add a button, add one row to BUTTONS; if its verb is new, give the verb its
 argument patterns in VERBS, the whitelist /run checks. That is the whole extension
-story.
+story -- save two things. A verb that names a take by its file stem (delete, voice
+audition) or a plugin by number (voice edit) is also checked against the map as it
+is now (listed). A verb that runs for minutes goes in BACKGROUND: /run starts it
+and answers at once, and the page polls /jobs.
 
   GET  /            the panel
   GET  /map         `rtm.py map --json`, cached about a second, shared by every tab
   GET  /status      obs reachable, recording, elapsed ms -- cheap; a dead OBS never hangs it
-  POST /run         {cmd, args:[...]} -> rtm.py, whitelisted, one at a time, no shell
+  POST /run         {cmd, args:[...]} -> rtm.py, whitelisted, one at a time, no shell;
+                    a BACKGROUND verb starts and answers at once, one such job at a time
+  GET  /jobs        the background jobs: running or done, exit code, output so far
   GET  /source      the source tab: the cursor's pages, following it
   GET  /page/N.png  page N of the series' source document, rendered at 2x
   GET  /tokens.css  the design system's tokens, and /fonts/ its fonts
@@ -81,7 +86,8 @@ BUTTONS = [
 # browser does not get a shell -- only these, as an argument list.
 ADDR = r"\d+(?:\.\d+)*[a-z]?"
 TAKE_N = r"[1-9]\d{0,3}"
-VERBS = {
+STEM = r"[A-Za-z0-9][^\x00-\x1f\x7f/\\]{0,250}"    # a take's file stem -- and listed() must
+VERBS = {                                          # find it in the map, or /run refuses
     **{v: [()] for v in ("setup", "check", "scenes", "show", "skip", "stop", "abort",
                          "process", "remaining", "prev", "next", "next-undone")},
     "levels":  [(r"[1-9]|[12]\d|30",)],
@@ -93,8 +99,15 @@ VERBS = {
     "pick":    [(ADDR, TAKE_N)],
     "unpick":  [(ADDR,)],
     "play":    [(ADDR, TAKE_N)],
+    "delete":  [(STEM,)],
+    "voice":   [("edit", r"[1-9]\d?"), ("audition", STEM)],
 }
 TIMEOUT = {"process": 3600}     # seconds; every other verb gets 180
+# These run in the background: /run starts one and answers at once, the page polls
+# /jobs, and every other button stays live. `voice edit` blocks until the plugin
+# window is closed (Nectar alone takes about two minutes to load), `voice audition`
+# renders for a minute or two; neither has a timeout. One at a time.
+BACKGROUND = {("voice", "edit"), ("voice", "audition")}
 
 
 def offered(cmd, args):
@@ -103,6 +116,31 @@ def offered(cmd, args):
         return False
     return any(len(f) == len(args) and all(re.fullmatch(p, a) for p, a in zip(f, args))
                for f in VERBS.get(cmd, ()))
+
+
+def listed(cmd, args):
+    """The whitelist's second half, read from the map as it is now: a take named by
+    its stem must be one the TAKES box lists, a plugin named by number one in the
+    voice chain. -> None when it is, else why not."""
+    stem = args[0] if cmd == "delete" else \
+        args[1] if cmd == "voice" and args[0] == "audition" else None
+    plug = args[1] if cmd == "voice" and args[0] == "edit" else None
+    if stem is None and plug is None:
+        return None
+    _c, _b, data = get_map()
+    if not data:
+        return "the map will not read, so the panel cannot check what it names"
+    if stem is not None:
+        with _jobs_lock:
+            if cmd == "delete" and any(j["state"] == "running" and j["args"][1:] == ["audition", stem]
+                                       for j in _jobs):
+                return f"{stem} is being auditioned -- delete it when that is done"
+        if any(Path(str(t.get("file", ""))).stem == stem for t in data["now"]["takes"]):
+            return None
+        return f"{stem} is not a take the panel lists now -- the map moved; look again"
+    if any(str(p.get("n")) == plug for p in (data.get("voice") or {}).get("chain") or []):
+        return None
+    return f"no plugin {plug} in the voice chain"
 
 
 def _rtm(argv, timeout):
@@ -127,6 +165,65 @@ def run_rtm(cmd, args):
         _gen[0] += 1          # whatever ran may have moved the cursor or the files:
         _map["t"] = -1e9      # the next /map reads afresh
     return res
+
+
+# ── jobs: the long commands, in the background ─────────────────────────────
+_jobs_lock = threading.Lock()
+_jobs = []          # the last few, newest last; at most one running
+JOBS_KEPT = 8
+
+
+def _public(j):
+    end = j["ended"] or time.time()
+    return {"id": j["id"], "cmd": j["cmd"], "args": j["args"], "state": j["state"],
+            "code": j["code"], "elapsed": round(end - j["started"], 1),
+            "ended_at": time.strftime("%H:%M", time.localtime(j["ended"])) if j["ended"] else None,
+            "out": j["out"][-6000:]}
+
+
+def start_job(cmd, args):
+    """Start a BACKGROUND command and answer at once -> (http code, result)."""
+    shown = "rtm.py " + shlex.join([cmd, *args])
+    with _jobs_lock:
+        live = next((j for j in _jobs if j["state"] == "running"), None)
+        if live:
+            return 409, {"cmd": shown, "code": 1,
+                         "out": f"{live['cmd']} is still running -- one voice job at a time"}
+        env = dict(os.environ, PYTHONUNBUFFERED="1")    # lines as they come, not at the end
+        try:
+            p = subprocess.Popen([sys.executable, str(RTM), cmd, *args], cwd=HERE, env=env,
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, text=True, errors="replace")
+        except OSError as e:
+            return 500, {"cmd": shown, "out": f"could not start it: {e}", "code": 1}
+        job = {"id": (_jobs[-1]["id"] + 1) if _jobs else 1, "cmd": shown,
+               "args": [cmd, *args], "state": "running", "code": None,
+               "started": time.time(), "ended": None, "out": ""}
+        _jobs.append(job)
+        del _jobs[:-JOBS_KEPT]
+    threading.Thread(target=_watch, args=(job, p), daemon=True).start()
+    what = ("the plugin window opens -- Nectar can take two minutes to load. Close it "
+            "when you are done; it saves then, and the panel says so"
+            if args[0] == "edit" else
+            "rendering raw and processed -- QuickTime opens when it is ready")
+    return 200, {"cmd": shown, "out": f"started in the background: {what}", "code": 0,
+                 "job": _public(job)}
+
+
+def _watch(job, p):
+    for line in p.stdout:
+        with _jobs_lock:
+            job["out"] = (job["out"] + line)[-20000:]
+    code = p.wait()
+    with _jobs_lock:
+        job.update(state="done", code=code, ended=time.time())
+    _gen[0] += 1          # an edit saves a plugin's state: the map's chain moved
+    _map["t"] = -1e9
+
+
+def jobs():
+    with _jobs_lock:
+        return {"jobs": [_public(j) for j in _jobs]}
 
 
 # ── the map: one read, shared ──────────────────────────────────────────────
@@ -293,8 +390,11 @@ a.src:hover { background: var(--ansi-bright-cyan); color: var(--bg); text-shadow
 /* TAKES */
 .takes { height: 135px; overflow-y: auto; position: relative; }
 .take { display: grid; align-items: center; column-gap: 1ch; padding: 1px 0.5ch; height: 27px;
-        grid-template-columns: 1.5ch 4ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch; }
-.withparts .take { grid-template-columns: 1.5ch 4ch 2ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch; }
+        grid-template-columns: 1.5ch 4ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch 2.5ch; }
+.withparts .take { grid-template-columns: 1.5ch 4ch 2ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch 2.5ch; }
+/* a voice chain in the map adds HEAR VOICE between play and delete */
+.withvoice .take { grid-template-columns: 1.5ch 4ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch 11ch 2.5ch; }
+.withparts.withvoice .take { grid-template-columns: 1.5ch 4ch 2ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch 11ch 2.5ch; }
 .take:hover { background: color-mix(in srgb, var(--phosphor-deep) 60%, transparent); }
 .take.sel { background: var(--phosphor-deep); }
 .take .mk { color: var(--ansi-bright-yellow); }
@@ -314,6 +414,9 @@ input.cm:focus { border-bottom: 1px solid var(--phosphor); background: var(--bg)
                color: var(--phosphor-dim); text-shadow: inherit; cursor: var(--cursor-pointer, pointer); }
 .take button:hover:not(:disabled) { color: var(--phosphor-white); }
 .take button.pick.on { color: var(--ansi-bright-yellow); }
+.take button.hear { font-size: 12px; letter-spacing: .5px; white-space: nowrap; text-align: left; }
+.take button.hear.on { color: var(--ansi-bright-yellow); }
+.take button.del:hover:not(:disabled) { color: var(--ansi-bright-red); }
 .take button:disabled { opacity: .3; cursor: var(--cursor-not-allowed, not-allowed); }
 .ships { white-space: nowrap; color: var(--ansi-bright-yellow); }
 .empty { color: var(--phosphor-dim); padding: 2px 0.5ch; }
@@ -335,6 +438,22 @@ button.cmd.warn.armed { background: color-mix(in srgb, var(--ansi-bright-red) 22
 button.cmd.warn:hover:not(:disabled) { background: var(--ansi-bright-red); }
 button.cmd.danger { border: 1px dashed var(--ansi-bright-red); color: var(--ansi-bright-red); font-size: 12px; }
 button.cmd.danger:hover:not(:disabled) { background: var(--ansi-bright-red); }
+
+/* VOICE */
+.vchain { display: flex; flex-wrap: wrap; gap: 3px 3ch; align-items: center; }
+.plug { display: flex; gap: 1ch; align-items: center; white-space: nowrap; }
+.vjob { margin-top: 4px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        color: var(--phosphor-dim); }
+
+/* the confirm */
+dialog { background: var(--bg); color: var(--phosphor); border: 3px double var(--ansi-bright-red);
+         padding: 14px 18px 12px; max-width: min(78ch, 90vw); font: inherit; text-shadow: inherit; }
+dialog::backdrop { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+dialog .q { font-family: 'VT323', monospace; font-size: 28px; line-height: 1.05; color: var(--phosphor-white);
+            margin-bottom: 8px; }
+dialog .f { color: var(--phosphor-white); overflow-wrap: anywhere; }
+dialog p { margin: 4px 0; }
+dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
 
 /* MAP */
 .mapbox { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -399,6 +518,11 @@ pre#out.red { color: var(--ansi-bright-red); }
 
 <div class="cmds" id="cmds"></div>
 
+<div class="box" id="voicebox" hidden><span class="lbl">VOICE</span><span class="lblr" id="voicest"></span>
+  <div id="vchain" class="vchain"></div>
+  <div id="vjob" class="vjob"></div>
+</div>
+
 <div class="box mapbox"><span class="lbl">MAP</span>
   <div class="maphead">
     <label>find <input id="find" type="search" placeholder="30.1 or a title" autocomplete="off" spellcheck="false"
@@ -414,6 +538,15 @@ pre#out.red { color: var(--ansi-bright-red); }
   <div class="outbar" id="outbar"><span class="tog" id="outtog">[+]</span><span class="last" id="last">ready.</span><span class="hint" id="hint"></span></div>
   <pre id="out" hidden></pre>
 </div>
+
+<dialog id="dlg"><form method="dialog">
+  <div class="q" id="dlgq"></div>
+  <div id="dlgbody"></div>
+  <div class="acts">
+    <button class="cmd" value="cancel" autofocus>CANCEL</button>
+    <button class="cmd warn" value="trash">MOVE TO TRASH</button>
+  </div>
+</form></dialog>
 
 <script>
 const BTNS = __BUTTONS__;
@@ -431,6 +564,8 @@ let busy = 0, queue = Promise.resolve();
 let sel = null;           // {num, part, take, clicked, forPart}
 let lastNow = '';         // num|part: a change resets the selection and moves the map
 let flashK = null, hotUntil = 0, takesStale = false;
+let J = null, jAt = 0, jDone = 0, jFirst = true, jobT = 0, vjKey = '';   // the newest voice job
+const stemOf = f => String(f || '').replace(/\.[^.]*$/, '');
 
 const series = () => (M && M.series) || FALLBACK;
 function LS(k, v) {
@@ -593,7 +728,7 @@ function render() {
   const key = n.num + '|' + n.part, moved = key !== lastNow;
   lastNow = key;
   ensureSel();
-  renderNow(); renderTakes(); renderMap(moved ? (firstMap ? 'center' : 'near') : null);
+  renderNow(); renderTakes(); renderVoice(); renderMap(moved ? (firstMap ? 'center' : 'near') : null);
   firstMap = false;
   keyHint(); locks();
 }
@@ -645,10 +780,11 @@ function renderTakes() {
     takesStale = true; return;          // never redraw under a comment being typed
   }
   takesStale = false;
-  const n = M.now, ts = n.takes, c = cap();
+  const n = M.now, ts = n.takes, c = cap(), voice = !!(M.voice && (M.voice.chain || []).length);
   const lettered = ts.some(x => x.part);
   const parts = lettered || (n.parts || []).length > 0 || !!n.part;
   box.classList.toggle('withparts', parts);
+  box.classList.toggle('withvoice', voice);
   $('takeslbl').innerHTML = 'TAKES <span style="text-transform: none">-- next t' + n.next_take + (n.part ? ' of part ' + n.part : '') + '</span>';
   if (!ts.length) {
     box.innerHTML = '<div class="empty">no takes yet -- TAKE rolls t' + n.next_take + (n.part ? ' of part ' + n.part : '') + '</div>';
@@ -662,6 +798,7 @@ function renderTakes() {
     const stale = lettered && !t.part;
     return '<div class="take' + (on ? ' sel' : '') + (stale ? ' stale' : '') + (k === flashK ? ' flash' : '')
       + '" data-k="' + k + '" data-part="' + t.part + '" data-n="' + t.take + '" data-rating="' + r + '" data-pick="' + (t.pick ? 1 : 0) + '"'
+      + ' data-stem="' + esc(stemOf(t.file)) + '"'
       + (stale ? ' data-hint="a whole take -- once a section is in parts, whole takes stop counting"' : '') + '>'
       + '<span class="mk">' + (on ? '▸' : '') + '</span>'
       + '<span class="white">t' + t.take + '</span>'
@@ -673,6 +810,8 @@ function renderTakes() {
       + '<button class="pick' + (t.pick ? ' on' : '') + '" data-hint="' + (t.pick ? 'unpick -- back to the best-rated take' : 'pick: this take ships, whatever the stars say') + '">◆</button>'
       + '<span class="ships">' + (t.chosen ? 'ships ' + (t.pick ? '(picked)' : '(best rated)') : '') + '</span>'
       + '<button class="play" data-hint="play t' + t.take + ' -- both tracks heard">▶</button>'
+      + (voice ? '<button class="hear" data-hint="hear t' + t.take + ' through the voice chain -- raw, then processed, in QuickTime; a minute or two">HEAR VOICE</button>' : '')
+      + '<button class="del" data-hint="delete t' + t.take + ' -- to the Trash, after you confirm">✕</button>'
       + '</div>';
   }).join('');
   flashK = null;
@@ -687,6 +826,111 @@ function keyHint() {
   const what = 't' + sel.take + (sel.part ? ' (part ' + sel.part + ')' : '');
   el.innerHTML = Date.now() < hotUntil ? '<span class="amber">1–5 rates ' + what + '</span>'
     : '1–5 rates ' + what + ' · 0 clears';
+}
+
+// ── the voice chain, and its background jobs ────────────────────────────
+function when(v) {        // a saved_at, however it comes: today's as 21:14, older as 12-03 21:14
+  const d = typeof v === 'number' ? new Date(v < 1e12 ? v * 1000 : v) : new Date(String(v));
+  if (isNaN(d)) return String(v);
+  const p = x => String(x).padStart(2, '0');
+  return (d.toDateString() === new Date().toDateString() ? '' : p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ')
+    + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function renderVoice() {
+  const v = M.voice;
+  $('voicebox').hidden = !v;
+  if (!v) return;
+  const chain = v.chain || [];
+  const st = $('voicest');
+  st.innerHTML = !chain.length ? '' : v.ready ? 'ready' : '<span class="amber">not ready</span>';
+  st.dataset.hint = v.ready ? 'every plugin installed, its state saved -- PROCESS runs the mic through it'
+    : 'not ready -- each plugin needs its state saved: EDIT it, set it, close its window';
+  $('vchain').innerHTML = chain.length ? chain.map(p => '<span class="plug"><span class="dim">' + esc(p.n) + '</span>'
+      + '<span class="white">' + esc(p.name) + '</span>'
+      + (p.has_state
+         ? '<span data-hint="its settings are saved' + (p.saved_at ? ', ' + esc(p.saved_at) : '') + '">● saved'
+           + (p.saved_at ? ' ' + esc(when(p.saved_at)) : '') + '</span>'
+         : '<span class="amber" data-hint="no settings saved -- EDIT it, set it, close its window">○ not saved</span>')
+      + '<button class="chip" data-n="' + esc(p.n) + '" data-hint="open ' + esc(p.name)
+      + ' in its own window -- it saves when you close it; Nectar can take two minutes to load">EDIT</button></span>').join('')
+    : '<span class="dim">no voice chain -- the mic is normalised and nothing else; '
+      + '<span class="white">rtm.py voice add</span> a plugin to start one</span>';
+  $('vjob').hidden = !chain.length && !J;
+  vjKey = ''; voiceJob(); locks();
+}
+
+function jobLabel(j) {
+  const a = j.args || [];
+  if (a[1] === 'edit') {
+    const p = M && M.voice && (M.voice.chain || []).find(x => String(x.n) === a[2]);
+    return 'EDIT ' + a[2] + (p ? ' ' + p.name : '');
+  }
+  if (a[1] === 'audition') {
+    const t = M && M.now.takes.find(x => stemOf(x.file) === a[2]);
+    return 'HEAR VOICE ' + (t ? M.now.num + t.part + ' t' + t.take : a[2]);
+  }
+  return j.cmd;
+}
+
+// the job line: drawn when the job changes, so its blink runs on; the clock and the
+// last line of output are rewritten in place
+function voiceJob() {
+  if (!M || !M.voice) return;
+  const key = J ? J.id + ':' + J.state : '';
+  if (key !== vjKey) {
+    vjKey = key;
+    $('vjob').innerHTML = !J ? 'EDIT opens a plugin in its own window; it saves when you close it'
+      : J.state === 'running'
+        ? '<span class="amber"><span class="blink">●</span> ' + esc(jobLabel(J)) + ' -- '
+          + (J.args[1] === 'edit' ? 'open; close its window to save' : 'rendering raw and processed')
+          + '</span> <span id="vclock" class="white"></span> <span id="vtail"></span>'
+        : '<span class="' + (J.code === 0 ? 'white' : 'red') + '">' + (J.code === 0 ? '✓ ' : '✕ ') + esc(jobLabel(J))
+          + ' -- ' + (J.code === 0 ? 'done' : 'failed, exit ' + J.code + ' -- OUTPUT says why')
+          + (J.ended_at ? ' at ' + J.ended_at : '') + '</span> <span id="vtail"></span>';
+  }
+  if (!J) return;
+  const tail = (J.out || '').split('\n').filter(l => l.trim()).slice(-1)[0] || '';
+  if ($('vtail')) $('vtail').textContent = tail && (J.state === 'running' || J.code === 0) ? '· ' + tail : '';
+  if ($('vclock') && J.state === 'running') $('vclock').textContent = clock(J.elapsed + (performance.now() - jAt) / 1000);
+}
+
+async function pollJobs() {
+  clearTimeout(jobT);
+  try {
+    const r = await (await fetch('/jobs', {cache: 'no-store'})).json();
+    const last = (r.jobs || []).slice(-1)[0] || null;
+    J = last; jAt = performance.now();
+    if (last && last.state === 'done' && last.id > jDone) {
+      jDone = last.id;      // said once, when it ends -- not again on a reload
+      if (!jFirst) { showOut({cmd: last.cmd, out: last.out, code: last.code}); loadMap(); }
+    }
+    jFirst = false;
+  } catch (e) {}
+  voiceJob(); locks();
+  jobT = setTimeout(pollJobs, J && J.state === 'running' ? 1000 : 5000);
+}
+
+// a background command: /run answers at once; the job line takes it from there
+function startJob(cmd, args) {
+  run(cmd, args, j => { if (j && j.job) { J = j.job; jAt = performance.now(); voiceJob(); pollJobs(); } });
+}
+
+function askDelete(row) {
+  const t = M.now.takes.find(x => x.part === row.dataset.part && x.take === +row.dataset.n);
+  if (!t) return;
+  const stem = stemOf(t.file), addr = M.now.num + t.part, d = $('dlg');
+  $('dlgq').textContent = 'DELETE ' + addr + ' t' + t.take + '?';
+  const h = ['<p><span class="f">' + esc(t.file) + '</span> goes to the Trash, with its sidecar (stars, comment) '
+    + 'and any review mix made from it.</p>'];
+  if (t.pick) h.push('<p class="amber">It is picked: the pick goes with it.</p>');
+  else if (t.chosen) h.push('<p class="amber">It is the take that ships for ' + esc(addr) + '.</p>');
+  if (t.processed) h.push('<p>Its render in final/ stays where it is.</p>');
+  h.push('<p class="dim">t' + t.take + ' is never used again; the deletion is logged beside the takes, in .deleted.jsonl.</p>');
+  $('dlgbody').innerHTML = h.join('');
+  d.returnValue = '';
+  d.onclose = () => { if (d.returnValue === 'trash' && !S.recording) run('delete', [stem]); };
+  d.showModal();
 }
 
 function matches(s, q) { return s.num.startsWith(q) || s.title.toLowerCase().includes(q); }
@@ -736,7 +980,7 @@ function locks() {
   const rec = !!S.recording, b = busy > 0;
   document.body.classList.toggle('rec', rec);
   document.body.classList.toggle('busy', b);
-  document.querySelectorAll('button.cmd').forEach(el => {
+  document.querySelectorAll('#cmds button.cmd').forEach(el => {
     const w = el.dataset.when;
     let ok = w === 'any' || (w === 'idle' && !rec) || (w === 'rec' && rec);
     if (el.dataset.cmd.includes('{take}')) {
@@ -749,6 +993,18 @@ function locks() {
   });
   document.querySelectorAll('.chip').forEach(el => el.disabled = rec || b);
   document.querySelectorAll('.take button.play').forEach(el => el.disabled = rec);
+  // one voice job at a time; it locks nothing else but the take it is auditioning
+  const vj = !!(J && J.state === 'running');
+  const hearing = vj && J.args[1] === 'audition' ? J.args[2] : null;
+  const ready = !!(M && M.voice && M.voice.ready);
+  document.querySelectorAll('.take button.del').forEach(el => el.disabled = rec || el.closest('.take').dataset.stem === hearing);
+  document.querySelectorAll('#vchain .chip').forEach(el => el.disabled = rec || b || vj);
+  document.querySelectorAll('.take button.hear').forEach(el => {
+    const mine = el.closest('.take').dataset.stem === hearing;
+    el.disabled = rec || b || vj || !ready;
+    el.classList.toggle('on', mine);
+    el.textContent = mine ? 'RENDERING' : 'HEAR VOICE';
+  });
 }
 
 // ── input ───────────────────────────────────────────────────────────────
@@ -787,6 +1043,14 @@ takes.addEventListener('click', e => {
   if (st) { const r = +st.dataset.r; return run('rate', [addr, n, String(r === +row.dataset.rating ? 0 : r)]); }
   if (e.target.closest('button.pick')) return row.dataset.pick === '1' ? run('unpick', [addr]) : run('pick', [addr, n]);
   if (e.target.closest('button.play')) { if (!S.recording) run('play', [addr, n]); return; }
+  if (e.target.closest('button.hear')) { if (!S.recording) startJob('voice', ['audition', row.dataset.stem]); return; }
+  if (e.target.closest('button.del')) { if (!S.recording) askDelete(row); return; }
+});
+
+$('vchain').addEventListener('click', e => {
+  const c = e.target.closest('button.chip');
+  if (!c || c.disabled || S.recording || busy) return;
+  c.blur(); startJob('voice', ['edit', c.dataset.n]);
 });
 takes.addEventListener('focusin', e => {
   if (e.target.classList.contains('cm')) selectRow(e.target.closest('.take'), true);
@@ -837,7 +1101,7 @@ $('left').addEventListener('change', e => { LS('left', e.target.checked); e.targ
 
 document.addEventListener('keydown', e => {
   const a = document.activeElement;
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($('dlg').open || e.metaKey || e.ctrlKey || e.altKey) return;    // the confirm has the keys
   if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'checkbox'))) return;
   if (e.key === '/' || (!e.key && e.code === 'Slash')) { e.preventDefault(); $('find').focus(); $('find').select(); return; }
   if (/^[0-5]$/.test(e.key) && sel && M) {
@@ -853,10 +1117,11 @@ function outOpen(on, save) {
 $('outbar').addEventListener('click', () => outOpen($('out').hidden, true));
 outOpen(!!localStorage.getItem('rtm-nav:out'), false);
 
-loadMap(); poll();
+loadMap(); poll(); pollJobs();
 setInterval(tick, 250);
+setInterval(() => { if (J && J.state === 'running') voiceJob(); }, 250);
 setInterval(() => { if (!busy) loadMap(); }, 5000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadMap(); poll(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadMap(); poll(); pollJobs(); } });
 </script></body></html>"""
 
 
@@ -986,6 +1251,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(code, body, "application/json")
         if p == "/status":
             return self._json(200, rec_status())
+        if p == "/jobs":
+            return self._json(200, jobs())
         if p == "/source":
             return self._send(200, SOURCE)
         m = re.fullmatch(r"/page/(\d{1,5})\.png", p)
@@ -1040,6 +1307,12 @@ class Handler(BaseHTTPRequestHandler):
             shown = shlex.join([str(cmd), *map(str, args if isinstance(args, list) else [args])])
             return self._json(403, {"cmd": "rtm.py " + shown,
                                     "out": "not an offered command", "code": 1})
+        why = listed(cmd, args)
+        if why:
+            return self._json(403, {"cmd": "rtm.py " + shlex.join([cmd, *args]),
+                                    "out": f"refused: {why}", "code": 1})
+        if (cmd, args[0] if args else None) in BACKGROUND:
+            return self._json(*start_job(cmd, args))
         return self._json(200, run_rtm(cmd, args))
 
     def log_message(self, *a):

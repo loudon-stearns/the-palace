@@ -28,11 +28,24 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
   python3 rtm.py pick 30.1 2     this take ships, whatever the stars say
   python3 rtm.py unpick 30.1     back to the best-rated take
   python3 rtm.py play 30.1 2     open a take in QuickTime, both tracks heard
+  python3 rtm.py delete STEM     throw a take away, named by its file stem: logged
+                                 in takes/.deleted.jsonl, then to the Trash with its
+                                 sidecar and review mix; its number is never reused
   python3 rtm.py levels [secs]   watch real meters — proves signal is arriving
-  python3 rtm.py process [--out DIR] [FILES...]
+  python3 rtm.py process [--out DIR] [--raw-voice] [FILES...]
                                  normalise + finish. With no files, the chosen takes
                                  not yet rendered, into a final/ beside the takes;
-                                 --out overrides
+                                 --out overrides. The mic runs through the voice
+                                 chain first, unless --raw-voice
+  python3 rtm.py voice           the voice chain: Loudon's plugins on the mic, in
+                                 order, each with its saved state
+  python3 rtm.py voice edit [N]  open plugin N's window (each in turn without N);
+                                 its state is saved when the window closes
+  python3 rtm.py voice add NAME  append a plugin, by name or .vst3/.component path
+  python3 rtm.py voice remove N  take plugin N out; its saved state stays
+  python3 rtm.py voice audition STEM [--from SEC] [--seconds N]
+                                 a take's mic, raw then through the chain, both at
+                                 the delivered loudness, into takes/.review/
   python3 rtm.py remaining       coverage by chapter
   python3 rtm.py series [ID]     list the series; with an id, switch to it
 
@@ -59,7 +72,8 @@ The tail is an END frame held for a beat before the recording stops, not an ffmp
 pad — so the video stream is never re-encoded and `process` only touches audio.
 
 Test hooks: RTM_TAKES and RTM_STATE point the takes folder and the state file at a
-throwaway place; RTM_NO_OPEN=1 makes `play` build its file but not open QuickTime.
+throwaway place; RTM_NO_OPEN=1 makes `play` and `voice audition` build their file
+but not open QuickTime. RTM_VOICE_CLOSE_AFTER=SECONDS makes `voice edit` close each plugin window itself.
 """
 import datetime
 import json
@@ -411,10 +425,38 @@ def status(num, takes, skipped):
     return "takes", lettered
 
 
+DELETED = TAKES / ".deleted.jsonl"   # one line per take `delete` threw away, written
+                                     # before anything moves
+TRASH = "/usr/bin/trash"             # macOS 15 and later; `delete` never falls back to rm
+
+
+def deleted():
+    """Every line of the deletion log, oldest first. A line that will not read is
+    passed over, not fatal: the log only ever holds numbers back."""
+    try:
+        lines = DELETED.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and isinstance(d.get("stem"), str):
+            out.append(d)
+    return out
+
+
 def next_take(r, part):
-    pat = re.compile(re.escape(f"{slug(r)}{'-' + part if part else ''}") + r"-t(\d+)\.\w+")
+    """One past the highest number this section and part has used, on disk or in the
+    deletion log. A deleted take's number is never handed out again, so a new take
+    cannot be mistaken for it through an old review mix or a note that names it."""
+    stem = re.escape(f"{slug(r)}{'-' + part if part else ''}") + r"-t(\d+)"
+    pat, gone = re.compile(stem + r"\.\w+"), re.compile(stem)
     ns = [int(m[1]) for p in TAKES.iterdir() if (m := pat.fullmatch(p.name))] \
         if TAKES.is_dir() else []
+    ns += [int(m[1]) for d in deleted() if (m := gone.fullmatch(d["stem"]))]
     return max(ns, default=0) + 1
 
 
@@ -486,6 +528,7 @@ def build_map():
         "disk": {"free_gb": round(free / 1e9, 1), "hours_left": round(free / rate / 3600)},
         "cap": {"soft": CAP_SOFT, "hard": CAP_HARD},
         "legacy": len(legacy(rs)),
+        "voice": voice_map(),       # the chain `process` runs the mic through
     }
 
 
@@ -1504,6 +1547,113 @@ def cmd_unpick(a):
     return 0
 
 
+def _trash(p):
+    """Move one file to the Trash with macOS's own tool -> (ok, why). One file per
+    call: the Finder's Put Back record is written for each file trashed alone, but
+    only for the first of several trashed in one call (measured in ~/.Trash/.DS_Store,
+    2026-12-04, macOS 26.7). The file being gone is the proof, not the exit code."""
+    try:
+        q = subprocess.run([TRASH, "-s", str(p)], capture_output=True, text=True,
+                           timeout=60, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, str(e)
+    said = (q.stdout + q.stderr).strip()
+    m = re.search(r'Code=-?\d+ "([^"]+)"', said)       # the NSError's own sentence
+    why = m[1] if m else said[-300:] or f"exit {q.returncode}"
+    if q.returncode != 0:
+        return False, why
+    if p.exists() or p.is_symlink():
+        return False, f"{TRASH} answered success but the file is still there"
+    return True, ""
+
+
+def cmd_delete(a):
+    """Throw a take away, named by its file stem exactly as the takes folder has it --
+    never a path or a pattern. The log line goes first, then the video, its sidecar
+    and any review mix made from it go to the Trash, one by one. Its number is never
+    used again. A render in final/ is left where it is, and said."""
+    if len(a) != 1:
+        print("delete STEM — the take's file name without its extension, e.g. "
+              "delete RTM-Live12-30-1-Arpeggiator-t2")
+        return 1
+    stem, rs = a[0], rows()
+    takes = scan(rs)
+    hits = [(num, t) for num, ts in takes.items() for t in ts
+            if Path(t["file"]).stem == stem]
+    if not hits:
+        print(f"no take named {stem!r} in {TAKES} — the name must match a take's "
+              f"file exactly, without its extension")
+        return 1
+    if not os.access(TRASH, os.X_OK):
+        print(f"{TRASH} is not on this Mac (it came with macOS 15) — nothing was "
+              f"deleted; move the files to the Trash in the Finder")
+        return 1
+    num, t = hits[0]
+    r = next(x for x in rs if x["num"] == num)
+    part, n, ts = t["part"], t["take"], takes[num]
+    status(num, ts, set(marks()["skipped"]))            # marks the take that ships
+    was_chosen = bool(t.get("chosen"))
+    files = [TAKES / h[1]["file"] for h in hits]        # two videos may share a stem
+    if (TAKES / f"{stem}.json").exists():
+        files.append(TAKES / f"{stem}.json")
+    rev = TAKES / ".review"
+    if rev.is_dir():
+        files += [f for f in sorted(rev.iterdir()) if f.is_file()
+                  and (f.name.startswith(stem + "-") or f.name.startswith(stem + "."))]
+    renders = [f for f in sorted(FINAL.iterdir()) if f.is_file() and
+               (f.name.startswith(stem + "-") or f.name.startswith(stem + "."))] \
+        if FINAL.is_dir() else []
+    shown = [str(f.relative_to(TAKES)) for f in files]
+    entry = {"stem": stem, "deleted_at": _now(), "rating": t["rating"],
+             "comment": t["comment"], "pick": t["pick"], "seconds": t["seconds"],
+             "recorded_at": t["recorded_at"], "section": num, "part": part, "take": n,
+             "chosen": was_chosen, "files": shown}
+    try:
+        with open(DELETED, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except OSError as e:
+        print(f"could not write the deletion log {DELETED} ({e}) — nothing was moved")
+        return 1
+    for k, f in enumerate(files):
+        ok, why = _trash(f)
+        if ok:
+            continue
+        left = [str(x.relative_to(TAKES)) for x in files[k:]]
+        try:
+            with open(DELETED, "a", encoding="utf-8") as g:
+                g.write(json.dumps({"stem": stem, "trash_failed_at": _now(), "error": why,
+                                    "moved": shown[:k], "left": left},
+                                   ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+        print(f"  ! could not move {f.name} to the Trash: {why}")
+        if k == 0:
+            print(f"  nothing was deleted; t{n} of {num}{part} is as it was. Stopped "
+                  f"there, and nothing is removed any other way.")
+        else:
+            print(f"  in the Trash: {', '.join(shown[:k])}\n  still in takes/: "
+                  f"{', '.join(left)} — stopped there; move {'it' if len(left) == 1 else 'them'} "
+                  f"to the Trash by hand")
+        return 1
+    print(f"✕ deleted {num}{part} t{n} — {len(files)} file{'s' if len(files) > 1 else ''} "
+          f"to the Trash")
+    print(_take_line(num, t, full=True))
+    print("  " + " · ".join(shown))
+    print(f"  logged in {TAKES.name}/{DELETED.name}; t{n} is never used again — the next "
+          f"take of {num}{part} is t{next_take(r, part)}")
+    after = scan(rs).get(num, [])
+    _st, lettered = status(num, after, set(marks()["skipped"]))
+    if t["pick"]:
+        print("  it was picked by hand — the pick went with it")
+    elif was_chosen:
+        print("  it was the take that shipped, as the best rated")
+    print(_ships(r, part, after, lettered))
+    for f in renders:
+        print(f"  ! final/{f.name} was rendered from it — left where it is; it is not "
+              f"a take, so delete it by hand if it should go")
+    return 0
+
+
 def cmd_play(a):
     """Open a take in QuickTime: its render if it has one, else a review copy with
     the mic and Live mixed, so both are heard (QuickTime plays only the first track)."""
@@ -1551,10 +1701,16 @@ def cmd_process(a):
     With no files, processes the chosen takes not yet rendered. With paths, processes
     those -- the rig is a queue, a frame and a batch, and the batch half is useful to
     any two-track recording, not only to an RTM take.
+
+    With a voice chain in the series, the mic runs through it first (see the voice
+    chain, below), and that wav takes the mic's place in the filter graph; nothing
+    after it changes. --raw-voice skips the chain.
     """
     if not shutil.which("ffmpeg"):
         print("ffmpeg not found — brew install ffmpeg")
         return 1
+    raw_voice = "--raw-voice" in a
+    a = [x for x in a if x != "--raw-voice"]
     out_dir = None
     if a and a[0] == "--out":
         if len(a) < 2:
@@ -1595,34 +1751,69 @@ def cmd_process(a):
     if not takes:
         print(f"nothing to process in {TAKES}")
         return 0
+    chain = [] if raw_voice else voice_chain()
+    bad = _voice_problems(chain)
+    if bad:
+        print("not processing -- the voice chain is not ready:")
+        for b in bad:
+            print(f"  ! {b}")
+        print("  or `rtm.py process --raw-voice` renders without the chain")
+        return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"voice {MIC_LUFS:.0f} LUFS · program {PROGRAM_GAP:.0f} LU under · "
-          f"delivered {DELIVER_LUFS:.0f} LUFS\n")
-    fail = 0
-    for src in takes:
-        dest = out_dir / (src.stem + ".mp4")
-        if dest.exists():
-            print(f"  skip (done)  {src.name}")
-            continue
-        # Two stages, because they answer different questions. Stage 1 sets the
-        # BALANCE between voice and program; stage 2 sets the DELIVERED level. Doing
-        # it in one pass leaves delivery to wherever the sum happens to land -- which
-        # was -16.7 LUFS on the first real take, about 3 dB under YouTube's target.
-        fc = (f"[0:a:0]loudnorm=I={MIC_LUFS}:TP=-1.5:LRA=11[m];"
-              f"[0:a:1]loudnorm=I={PROGRAM_LUFS}:TP=-1.5:LRA=11[p];"
-              f"[m][p]amix=inputs=2:duration=longest:normalize=0[x];"
-              f"[x]loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,alimiter=limit=0.97[a]")
-        cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src),
-               "-filter_complex", fc, "-map", "0:v:0", "-map", "[a]",
-               "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
-               "-movflags", "+faststart", str(dest)]
-        print(f"  {src.name} ...", end="", flush=True)
-        p = subprocess.run(cmd, capture_output=True, text=True)
-        if p.returncode != 0:
-            print(f" FAILED\n{p.stderr.strip()[:400]}")
-            fail += 1
-        else:
-            print(f" -> {dest.name}  ({dest.stat().st_size/1e6:.0f} MB)")
+          f"delivered {DELIVER_LUFS:.0f} LUFS")
+    print("voice chain: " + (" → ".join(c["name"] for c in chain) if chain else
+                             "skipped (--raw-voice)" if raw_voice and voice_chain() else
+                             "none, the mic as recorded") + "\n")
+    work = out_dir / f".voice-{os.getpid()}"     # the chain's wavs; gone at the end
+    try:
+        voiced = {}
+        todo = [s for s in takes if not (out_dir / (s.stem + ".mp4")).exists()]
+        if chain and todo:
+            voiced = _voice_batch(chain, todo, work)
+            if voiced is None:
+                return 1
+            print()
+        fail = 0
+        for src in takes:
+            dest = out_dir / (src.stem + ".mp4")
+            if dest.exists():
+                print(f"  skip (done)  {src.name}")
+                continue
+            # Two stages, because they answer different questions. Stage 1 sets the
+            # BALANCE between voice and program; stage 2 sets the DELIVERED level. Doing
+            # it in one pass leaves delivery to wherever the sum happens to land -- which
+            # was -16.7 LUFS on the first real take, about 3 dB under YouTube's target.
+            fc = (f"[0:a:0]loudnorm=I={MIC_LUFS}:TP=-1.5:LRA=11[m];"
+                  f"[0:a:1]loudnorm=I={PROGRAM_LUFS}:TP=-1.5:LRA=11[p];"
+                  f"[m][p]amix=inputs=2:duration=longest:normalize=0[x];"
+                  f"[x]loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,alimiter=limit=0.97[a]")
+            ins = ["-i", str(src)]
+            if chain:
+                if src not in voiced:
+                    print(f"  {src.name} FAILED -- its voice did not come through the chain")
+                    fail += 1
+                    continue
+                # the chain's wav is the mic now: same samples in, same length out
+                ins += ["-i", str(voiced[src])]
+                fc = fc.replace("[0:a:0]", "[1:a:0]")
+            cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *ins,
+                   "-filter_complex", fc, "-map", "0:v:0", "-map", "[a]",
+                   "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+                   "-movflags", "+faststart", str(dest)]
+            print(f"  {src.name} ...", end="", flush=True)
+            t = time.time()
+            p = subprocess.run(cmd, capture_output=True, text=True)
+            if src in voiced:
+                voiced[src].unlink(missing_ok=True)
+            if p.returncode != 0:
+                print(f" FAILED\n{p.stderr.strip()[:400]}")
+                fail += 1
+            else:
+                print(f" -> {dest.name}  ({dest.stat().st_size/1e6:.0f} MB, "
+                      f"{time.time() - t:.0f}s)")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
     print(f"\n{len(takes)-fail} finished in {out_dir}")
     return 1 if fail else 0
 
@@ -1677,15 +1868,486 @@ def cmd_series(a):
     return 0
 
 
+# ── the voice chain ────────────────────────────────────────────────────────
+# Loudon's own plugins on the mic track, with his presets, when `process` renders.
+# The chain is the series' "voice" block: each plugin's path and its state file (the
+# preset, saved from the plugin's own window), relative to the series file. An empty
+# or missing chain is the rig as it was: the mic is normalised and nothing else.
+# The plugins run in voice.py under uv (pedalboard), so this file stays standard
+# library; each plugin in its own process, wav to wav, stage by stage, because RX
+# and Nectar loaded into one process warn of crashes. A plugin's latency is
+# compensated and its tail flushed, so the voice comes back as long as the take and
+# sample-aligned with its picture -- voice.py's docstring has the measurement.
+PLUGIN_DIRS = (Path("/Library/Audio/Plug-Ins/VST3"),
+               Path("~/Library/Audio/Plug-Ins/VST3").expanduser(),
+               Path("/Library/Audio/Plug-Ins/Components"),
+               Path("~/Library/Audio/Plug-Ins/Components").expanduser())
+PLUGIN_EXT = (".vst3", ".component")
+PEDALBOARD = "pedalboard==0.9.26"
+VOICE_PY = HERE / "voice.py"
+PREROLL = 5.0       # seconds the chain hears before an audition's excerpt, so an
+                    # adaptive de-noiser has learned the room before Loudon listens
+AB_GAP = 1.5        # seconds of silence between raw and chain in an audition
+WAV_RATE = 48000 * 2 * 4    # bytes a second of the chain's working audio: 48 kHz
+                            # stereo 32-bit float
+VOICE_USAGE = """voice                    the chain, each plugin with its saved state
+voice edit [N]           open plugin N's window (each in turn without N); save on close
+voice add NAME-OR-PATH   append a plugin, by name or by its .vst3/.component path
+voice remove N           take plugin N out of the chain; its saved state stays
+voice audition STEM [--from SEC] [--seconds N]
+                         an excerpt of a take's mic, raw then through the chain"""
+
+
+def _uv():
+    """uv, found even when whoever runs this has a thin PATH."""
+    for c in (shutil.which("uv"), "/opt/homebrew/bin/uv", "/usr/local/bin/uv",
+              str(Path("~/.local/bin/uv").expanduser()),
+              str(Path("~/.cargo/bin/uv").expanduser())):
+        if c and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+def voice_host(*args):
+    """The line that runs voice.py: pedalboard under uv, isolated from any project
+    and from this folder's own modules (-I)."""
+    return [_uv() or "uv", "run", "--no-project", "--quiet", "--python", "3.14",
+            "--with", PEDALBOARD, "python", "-I", "-u", str(VOICE_PY), *args]
+
+
+def _plugslug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def voice_chain():
+    """The series' chain, numbered from 1: n, name, plugin, state (a Path), has_state,
+    saved_at, missing. A malformed entry keeps its number and reads as missing, so
+    `voice remove N` can still take it out."""
+    v = SERIES.get("voice")
+    chain = v.get("chain") if isinstance(v, dict) else None
+    out = []
+    for n, c in enumerate(chain if isinstance(chain, list) else [], 1):
+        c = c if isinstance(c, dict) else {}
+        plugin = Path(str(c.get("plugin") or "")).expanduser()
+        name = str(c.get("name") or (plugin.stem if c.get("plugin") else "?"))
+        state = _at(str(c.get("state") or f"voice/{SERIES_ID}/{n}-{_plugslug(name)}.state"))
+        saved = state.stat().st_mtime if state.is_file() else None
+        out.append({"n": n, "name": name, "plugin": plugin, "state": state,
+                    "has_state": saved is not None,
+                    "saved_at": datetime.datetime.fromtimestamp(saved).astimezone()
+                    .isoformat(timespec="seconds") if saved is not None else None,
+                    "missing": not c.get("plugin") or not plugin.exists()})
+    return out
+
+
+def _voice_problems(chain):
+    """Why `process` cannot run this chain yet: one line per plugin, empty when ready."""
+    out = []
+    for c in chain:
+        if c["missing"]:
+            out.append(f"voice plugin {c['n']}, {c['name']}, is not installed at "
+                       f"{c['plugin']} -- reinstall it, or `rtm.py voice remove {c['n']}`")
+        elif not c["has_state"]:
+            out.append(f"voice plugin {c['n']}, {c['name']}, has no saved state -- "
+                       f"`rtm.py voice edit {c['n']}` opens it; set it and close the "
+                       f"window to save")
+    return out
+
+
+def voice_map():
+    """What build_map shows of the chain. Ready means `process` would run it: every
+    plugin installed and its state saved. An empty chain is ready -- nothing to run."""
+    ch = voice_chain()
+    return {"chain": [{"n": c["n"], "name": c["name"], "has_state": c["has_state"],
+                       "saved_at": c["saved_at"]} for c in ch],
+            "ready": not _voice_problems(ch)}
+
+
+def _host(args):
+    """Run voice.py. Its own lines go straight through; the plugins' noise on stderr
+    (the objc duplicate-class warnings, every load) is kept back unless it fails."""
+    if not _uv():
+        print("uv not found -- the voice chain runs its plugins under it (brew install uv)")
+        return 127
+    sys.stdout.flush()
+    p = subprocess.run(voice_host(*args), stderr=subprocess.PIPE, text=True,
+                       errors="replace", stdin=subprocess.DEVNULL, cwd=HERE)
+    if p.returncode != 0:
+        for line in [x for x in p.stderr.splitlines() if x.strip() and "objc[" not in x][-8:]:
+            print(f"    | {line[:300]}")
+    return p.returncode
+
+
+def _extract_mic(src, dst, start=None, secs=None):
+    """The mic track (a:0) out to a 48 kHz 32-bit float wav -> (ok, why)."""
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+    if start:
+        cmd += ["-ss", f"{start:.3f}"]
+    if secs:
+        cmd += ["-t", f"{secs:.3f}"]
+    cmd += ["-i", str(src), "-map", "0:a:0", "-ar", "48000", "-c:a", "pcm_f32le", str(dst)]
+    p = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    return p.returncode == 0 and dst.exists(), p.stderr.strip()[:300]
+
+
+def _chain_run(chain, wavs, work, keep=False):
+    """Each wav through every plugin, stage by stage: one voice.py per plugin for the
+    whole batch, so Nectar's long load is paid once. `wavs` is {key: wav}; returns
+    {key: wav} for those that came through every stage. A stage's inputs are deleted
+    once it is done -- the first stage's too, unless `keep` -- so a batch holds two
+    copies of each mic at most."""
+    cur = dict(wavs)
+    for c in chain:
+        if not cur:
+            break
+        nxt = {k: work / f"{k}.{c['n']}.wav" for k in cur}
+        args = ["render", str(c["plugin"]), str(c["state"])]
+        for k in cur:
+            args += [str(cur[k]), str(nxt[k])]
+        print(f"  voice {c['n']}/{len(chain)}  {c['name']}  ({len(cur)} "
+              f"file{'s' if len(cur) > 1 else ''})", flush=True)
+        t = time.time()
+        _host(args)
+        for k, w in cur.items():
+            if not (keep and w == wavs.get(k)):
+                w.unlink(missing_ok=True)
+        lost = [k for k in nxt if not nxt[k].exists()]
+        for k in lost:
+            print(f"    ! {c['name']} did not render {k}")
+        cur = {k: w for k, w in nxt.items() if k not in lost}
+        print(f"    stage {c['n']} done in {time.time() - t:.1f}s", flush=True)
+    return cur
+
+
+def _voice_batch(chain, takes, work):
+    """process's half of the chain: each take's mic out to wav, then the chain over
+    the whole batch -> {take: voiced wav}, or None having said why it cannot start."""
+    need = sum((_probe(s)["seconds"] or 0) for s in takes) * WAV_RATE * 2
+    free = shutil.disk_usage(work.parent).free
+    if need + 2e9 > free:
+        print(f"the voice chain needs about {need / 1e9:.1f} GB of working space in "
+              f"{work.parent} and {free / 1e9:.1f} GB is free -- process fewer takes "
+              f"(name them), or `process --raw-voice`")
+        return None
+    work.mkdir(parents=True, exist_ok=True)
+    keys = {s: f"{i:03d}-{s.stem}" for i, s in enumerate(takes)}
+    print(f"  voice: the mic of {len(takes)} take{'s' if len(takes) > 1 else ''} "
+          f"out to wav ...", end="", flush=True)
+    t, wavs = time.time(), {}
+    for s, k in keys.items():
+        ok, why = _extract_mic(s, work / f"{k}.0.wav")
+        if ok:
+            wavs[k] = work / f"{k}.0.wav"
+        else:
+            print(f"\n    ! {s.name}: its mic track would not extract ({why})", end="")
+    print(f" {time.time() - t:.1f}s", flush=True)
+    done = _chain_run(chain, wavs, work)
+    return {s: done[k] for s, k in keys.items() if k in done}
+
+
+def _lufs(path):
+    """Integrated loudness of a file's first audio stream, by ffmpeg's ebur128."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0",
+                        "-af", "ebur128=framelog=verbose", "-f", "null", "-"],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    got = re.findall(r"\bI:\s+(-?[\d.]+|-inf) LUFS", p.stderr)
+    return _float(got[-1]) if got else None
+
+
+def _series_raw():
+    return json.loads(SERIES_PATH.read_text(encoding="utf-8"))
+
+
+def _dump_json(v, ind=0, in_list=False):
+    """The series file's own layout: two-space indent, a list of plain values on one
+    line, and a list's flat objects on one line each -- so `voice add` and `voice
+    remove` change only the lines they mean to."""
+    pad, flat = "  " * (ind + 1), lambda x: not isinstance(x, (dict, list))
+    one = lambda x: json.dumps(x, ensure_ascii=False)
+    if isinstance(v, list):
+        if all(flat(x) for x in v):
+            return "[" + ", ".join(one(x) for x in v) + "]"
+        return ("[\n" + ",\n".join(pad + _dump_json(x, ind + 1, True) for x in v)
+                + "\n" + "  " * ind + "]")
+    if isinstance(v, dict):
+        if not v:
+            return "{}"
+        if in_list and all(flat(x) for x in v.values()):
+            return "{" + ", ".join(f"{one(k)}: {one(x)}" for k, x in v.items()) + "}"
+        return ("{\n" + ",\n".join(f"{pad}{one(k)}: {_dump_json(x, ind + 1)}"
+                                  for k, x in v.items()) + "\n" + "  " * ind + "}")
+    return one(v)
+
+
+def _save_chain(raw, chain):
+    """Write the chain into the series file, whole or not at all."""
+    v = raw.get("voice") if isinstance(raw.get("voice"), dict) else {}
+    v["chain"] = chain
+    raw["voice"] = v
+    tmp = SERIES_PATH.with_name(f".{SERIES_PATH.name}.{os.getpid()}.tmp")
+    tmp.write_text(_dump_json(raw) + "\n", encoding="utf-8")
+    os.replace(tmp, SERIES_PATH)
+    SERIES.clear()
+    SERIES.update(raw)
+
+
+def _raw_chain(raw):
+    v = raw.get("voice")
+    c = v.get("chain") if isinstance(v, dict) else None
+    return list(c) if isinstance(c, list) else []
+
+
+def _find_plugins(q):
+    """A path, or a name looked up in the system and user VST3 and Components
+    folders: an exact name first, else every name containing it. A plugin installed
+    as both VST3 and AU is one hit, the VST3."""
+    if "/" in q or q.startswith("~"):
+        p = Path(q).expanduser().absolute()
+        return [p] if p.exists() and p.suffix.lower() in PLUGIN_EXT else []
+    q = q.lower()
+    for ext in PLUGIN_EXT:
+        q = q.removesuffix(ext)
+    found = [f for d in PLUGIN_DIRS if d.is_dir() for f in sorted(d.iterdir())
+             if f.suffix.lower() in PLUGIN_EXT]
+    hits = [f for f in found if f.stem.lower() == q] or \
+           [f for f in found if q in f.stem.lower()]
+    seen, out = set(), []
+    for f in hits:
+        if f.stem.lower() not in seen:
+            seen.add(f.stem.lower())
+            out.append(f)
+    return out
+
+
+def cmd_voice(a):
+    if not a:
+        return _voice_list()
+    sub = {"edit": cmd_voice_edit, "add": cmd_voice_add, "remove": cmd_voice_remove,
+           "audition": cmd_voice_audition}.get(a[0])
+    if sub is None:
+        print(VOICE_USAGE)
+        return 1
+    return sub(a[1:])
+
+
+def _voice_list():
+    chain = voice_chain()
+    if not chain:
+        print("no voice chain -- the mic is normalised and nothing else. "
+              "`rtm.py voice add <plugin>` starts one")
+        return 0
+    bad = _voice_problems(chain)
+    print(f"voice chain for {SERIES_NAME} -- {'ready' if not bad else 'not ready'}; "
+          f"`process` runs the mic through it in this order")
+    w = max(len(c["name"]) for c in chain)
+    for c in chain:
+        st = (f"state saved {c['saved_at'][:16].replace('T', ' ')}" if c["has_state"]
+              else f"no state yet -- `rtm.py voice edit {c['n']}`")
+        print(f"  {c['n']}  {c['name']:{w}s}  {st}"
+              + (f"  ! not installed at {c['plugin']}" if c["missing"] else ""))
+    return 0
+
+
+def cmd_voice_edit(a):
+    """Open each plugin's own window in turn, or plugin N's; its state is saved when
+    the window closes. Long-running by nature: it waits on Loudon. RTM_VOICE_CLOSE_AFTER
+    (seconds) closes each window itself -- the test hook for a run with nobody there."""
+    chain = voice_chain()
+    if not chain:
+        print("no voice chain -- `rtm.py voice add <plugin>` first")
+        return 1
+    if a and not (len(a) == 1 and a[0].isdigit() and 1 <= int(a[0]) <= len(chain)):
+        print(f"voice edit [N] -- N is 1 to {len(chain)}; `rtm.py voice` lists them")
+        return 1
+    roll = state().get("rolling")
+    if roll:     # the state file, not OBS: a window opening mid-take takes the keyboard
+        print(f"a take is rolling ({roll.get('num')}{roll.get('part', '')}) -- a plugin "
+              f"window would take the keyboard from Live; `rtm.py stop` first")
+        return 1
+    picks = [chain[int(a[0]) - 1]] if a else chain
+    close = os.environ.get("RTM_VOICE_CLOSE_AFTER")
+    fail = 0
+    for c in picks:
+        if c["missing"]:
+            print(f"  ! {c['n']} {c['name']} is not installed at {c['plugin']} -- skipped")
+            fail += 1
+            continue
+        print(f"opening {c['name']} -- loading can take a minute the first time; "
+              f"close its window to save", flush=True)
+        try:
+            rc = _host(["edit", str(c["plugin"]), str(c["state"]),
+                        *(["--close-after", close] if close else [])])
+        except KeyboardInterrupt:
+            print(f"  interrupted -- {c['name']}'s window closed, nothing saved")
+            return 130
+        fail += rc != 0
+    return 1 if fail else 0
+
+
+def cmd_voice_add(a):
+    q = " ".join(a).strip()
+    if not q:
+        print("voice add NAME-OR-PATH -- e.g. voice add Nectar 4, or the path to a "
+              ".vst3 or .component")
+        return 1
+    hits = _find_plugins(q)
+    if not hits:
+        print(f"no plugin matching {q!r} in " + ", ".join(str(d) for d in PLUGIN_DIRS))
+        return 1
+    if len(hits) > 1:
+        print(f"{len(hits)} plugins match {q!r} -- say which:")
+        for h in hits[:20]:
+            print(f"    {h.stem}   ({h})")
+        return 1
+    plug, raw = hits[0], _series_raw()
+    chain = _raw_chain(raw)
+    n, slug_ = len(chain) + 1, _plugslug(plug.stem)
+    used = {str(_at(str(c.get("state")))) for c in chain
+            if isinstance(c, dict) and c.get("state")}
+    # a state this plugin left behind when it was removed is its preset: keep it
+    old = sorted((p for p in _at(f"voice/{SERIES_ID}").glob(f"*-{slug_}.state")
+                  if str(p) not in used), key=lambda p: p.stat().st_mtime, reverse=True)
+    rel, k = f"voice/{SERIES_ID}/{n}-{slug_}.state", 2
+    while str(_at(rel)) in used:
+        rel, k = f"voice/{SERIES_ID}/{n}-{slug_}-{k}.state", k + 1
+    if old:
+        rel = f"voice/{SERIES_ID}/{old[0].name}"
+    chain.append({"name": plug.stem, "plugin": str(plug), "state": rel})
+    _save_chain(raw, chain)
+    print(f"added {n}  {plug.stem}  ({plug})")
+    if old:
+        when = datetime.datetime.fromtimestamp(old[0].stat().st_mtime)
+        print(f"  its state from before is kept ({rel}, saved {when:%Y-%m-%d %H:%M}) -- "
+              f"`rtm.py voice edit {n}` to change it")
+    else:
+        print(f"  no state yet -- `rtm.py voice edit {n}` opens its window; set it and "
+              f"close the window to save")
+    return 0
+
+
+def cmd_voice_remove(a):
+    raw = _series_raw()
+    chain = _raw_chain(raw)
+    if len(a) != 1 or not a[0].isdigit() or not 1 <= int(a[0]) <= len(chain):
+        print(f"voice remove N -- N is 1 to {len(chain)}; `rtm.py voice` lists them"
+              if chain else "no voice chain -- nothing to remove")
+        return 1
+    gone = chain.pop(int(a[0]) - 1)
+    _save_chain(raw, chain)
+    g = gone if isinstance(gone, dict) else {}
+    print(f"removed {a[0]}  {g.get('name', '?')}"
+          + (f" -- its saved state stays at {g['state']}, and comes back if it is "
+             f"added again" if g.get("state") and _at(str(g["state"])).is_file() else ""))
+    return _voice_list()
+
+
+def cmd_voice_audition(a):
+    """An excerpt of a take's mic, twice -- raw, then through the chain -- both
+    through the delivery's own voice stages (loudnorm to the voice anchor, then to the
+    delivered level, then the limiter), so they sit at the delivered loudness and
+    Loudon compares the processing, not the volume. One file in takes/.review/:
+    raw, AB_GAP of silence, then the chain."""
+    usage = ("voice audition STEM [--from SEC] [--seconds N] -- e.g. voice audition "
+             "RTM-Live12-30-1-Arpeggiator-t2; from 30 s for 45 s unless told")
+    frm, secs, rest, i = 30.0, 45.0, [], 0
+    while i < len(a):
+        if a[i] in ("--from", "--seconds") and i + 1 < len(a) and _float(a[i + 1]) is not None:
+            frm, secs = (_float(a[i + 1]), secs) if a[i] == "--from" else (frm, _float(a[i + 1]))
+            i += 2
+        else:
+            rest.append(a[i])
+            i += 1
+    if len(rest) != 1 or frm < 0 or secs <= 0:
+        print(usage)
+        return 1
+    stem = Path(rest[0]).stem if Path(rest[0]).suffix.lower() in VIDEO else rest[0]
+    src = next((p for p in sorted(TAKES.iterdir())
+                if p.stem == stem and p.suffix.lower() in VIDEO), None) if TAKES.is_dir() else None
+    if src is None:
+        print(f"no take named {stem!r} in {TAKES} -- the take's file name without "
+              f"its extension")
+        return 1
+    chain = voice_chain()
+    if not chain:
+        print("no voice chain to audition -- `rtm.py voice add <plugin>` starts one")
+        return 1
+    bad = _voice_problems(chain)
+    if bad:
+        print("not ready to audition:")
+        for b in bad:
+            print(f"  ! {b}")
+        return 1
+    dur = _probe(src)["seconds"]
+    if dur is not None:
+        if frm >= dur:
+            print(f"{stem} is {_clock(dur)} long -- --from {frm:g} is past its end")
+            return 1
+        secs = min(secs, dur - frm)
+    pre = min(PREROLL, frm)
+    rev = TAKES / ".review"          # one review file at a time, as `play` keeps it
+    rev.mkdir(parents=True, exist_ok=True)
+    for f in rev.iterdir():
+        if f.is_file():
+            f.unlink()
+    work, target = rev / f".voice-{os.getpid()}", rev / f"{stem}-voice-ab.wav"
+    work.mkdir(exist_ok=True)
+    try:
+        print(f"audition {stem}  {_clock(frm)}–{_clock(frm + secs)}: raw, then through "
+              + " → ".join(c["name"] for c in chain), flush=True)
+        t0 = time.time()
+        raw = work / "ab.0.wav"
+        ok, why = _extract_mic(src, raw, frm - pre, secs + pre)
+        if not ok:
+            print(f"  the mic track would not extract ({why})")
+            return 1
+        done = _chain_run(chain, {"ab": raw}, work, keep=True)
+        if "ab" not in done:
+            print("  the chain did not render the excerpt -- nothing to compare")
+            return 1
+        deliver = (f"atrim=start={pre:.3f},asetpts=PTS-STARTPTS,"
+                   f"loudnorm=I={MIC_LUFS}:TP=-1.5:LRA=11,"
+                   f"loudnorm=I={DELIVER_LUFS}:TP=-1.0:LRA=11,alimiter=limit=0.97,"
+                   f"aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo")
+        halves = (work / "raw.wav", work / "chain.wav")
+        p = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                            "-i", str(raw), "-i", str(done["ab"]), "-filter_complex",
+                            f"[0:a]{deliver}[r];[1:a]{deliver}[p]",
+                            "-map", "[r]", "-c:a", "pcm_f32le", str(halves[0]),
+                            "-map", "[p]", "-c:a", "pcm_f32le", str(halves[1])],
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        if p.returncode == 0:
+            p = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                                "-i", str(halves[0]), "-i", str(halves[1]), "-filter_complex",
+                                f"anullsrc=r=48000:cl=stereo,atrim=duration={AB_GAP}[g];"
+                                f"[0:a][g][1:a]concat=n=3:v=0:a=1[ab]",
+                                "-map", "[ab]", "-c:a", "pcm_s24le", str(target)],
+                               capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        if p.returncode != 0:
+            print(f"  the A/B would not build\n{p.stderr.strip()[:400]}")
+            return 1
+        lr, lc = _lufs(halves[0]), _lufs(halves[1])
+        print(f"  raw    {_db(lr)} LUFS   0:00–{_clock(secs)} of the file")
+        print(f"  chain  {_db(lc)} LUFS   {_clock(secs + AB_GAP)}–{_clock(2 * secs + AB_GAP)}"
+              f"   (delivered level {_db(DELIVER_LUFS)} LUFS)")
+        print(f"  -> {target}  ({time.time() - t0:.0f}s)")
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    if os.environ.get("RTM_NO_OPEN") == "1":
+        print("  RTM_NO_OPEN=1 — not opening QuickTime")
+        return 0
+    subprocess.run(["open", "-a", "QuickTime Player", str(target)])
+    return 0
+
+
 COMMANDS = {"check": cmd_check, "setup": cmd_setup, "scenes": cmd_scenes,
             "show": cmd_show, "map": cmd_map, "goto": cmd_goto,
             "prev": cmd_prev, "next": cmd_next, "next-undone": cmd_next_undone,
             "part": cmd_part, "skip": cmd_skip,
             "take": cmd_take, "stop": cmd_stop, "abort": cmd_abort, "adopt": cmd_adopt,
             "rate": cmd_rate, "comment": cmd_comment, "pick": cmd_pick,
-            "unpick": cmd_unpick, "play": cmd_play,
+            "unpick": cmd_unpick, "play": cmd_play, "delete": cmd_delete,
             "process": cmd_process, "levels": cmd_levels, "remaining": cmd_remaining,
-            "series": cmd_series}
+            "series": cmd_series, "voice": cmd_voice}
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
