@@ -1,25 +1,48 @@
 #!/usr/bin/env python3
-"""panel — the recording control panel. Second screen, terminal aesthetic.
+"""panel -- the recording control panel and navigator. Second screen, terminal look.
 
-    python3 panel.py            then open http://127.0.0.1:4477
+    python3 panel.py [--port N] [--no-open]       then open http://127.0.0.1:4477
 
-Stdlib only; nothing to install. Every button shells out to rtm.py and shows you
-exactly what it ran and what came back — the panel never does anything rtm.py
-can't do from a shell, so there is one behaviour to trust, not two.
+Stdlib only; PyMuPDF (`fitz`), when installed, renders the source document's pages.
+Every button shells out to rtm.py and shows you exactly what it ran and what came
+back -- the panel never does anything rtm.py can't do from a shell, so there is one
+behaviour to trust, not two. What the panel shows comes from one read, `rtm.py map
+--json`, and nothing in here knows which series is being recorded: its name, the
+titles, the source document and the chapter list all arrive in that JSON, so the
+next series needs no change here.
 
-To add a button, add one row to BUTTONS. That is the whole extension story.
+To add a button, add one row to BUTTONS; if its verb is new, give the verb its
+argument patterns in VERBS, the whitelist /run checks. That is the whole extension
+story.
+
+  GET  /            the panel
+  GET  /map         `rtm.py map --json`, cached about a second, shared by every tab
+  GET  /status      obs reachable, recording, elapsed ms -- cheap; a dead OBS never hangs it
+  POST /run         {cmd, args:[...]} -> rtm.py, whitelisted, one at a time, no shell
+  GET  /source      the source tab: the cursor's pages, following it
+  GET  /page/N.png  page N of the series' source document, rendered at 2x
+  GET  /tokens.css  the design system's tokens, and /fonts/ its fonts
+
+PANEL_FAKE_REC=S makes /status report a recording that began S seconds before the
+panel started, so the recording lock and the cap colours can be checked with OBS
+idle. Never set it on a recording day.
 
 Aesthetic per [[STIGMERGY]] § The look, the palace's one standing override to the
 Loudon Live house style, documented in [[LDN RTM]] § The control panel: this is an
 instrument, not a teaching artifact. Tokens and fonts are served from the real
 design system rather than copied, so the panel drifts when the system does.
 """
+import argparse
 import json
+import os
+import re
 import shlex
 import subprocess
 import sys
 import threading
+import time
 import webbrowser
+from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -29,196 +52,1018 @@ RTM = HERE / "rtm.py"
 DESIGN = HERE.parents[2] / "_ops" / "stigmergy" / "design-system"
 PORT = 4477
 
-# name, rtm command, blurb, class: "" normal | "hot" arms a take | "warn" ends one
+# label, rtm command, hint, look, when. One list per row; None is a spring.
+#   look  "" plain · "hot" arms a take · "warn" ends one · "danger" throws one away
+#   when  "idle" only while nothing records · "rec" only while recording · "any"
+# {take} stands for the selected take: its address and number.
 BUTTONS = [
-    ("SETUP",     "setup",     "frame live's window, then check the rig", ""),
-    ("CHECK",     "check",     "preflight only -- changes nothing",       ""),
-    ("SCENES",    "scenes",    "build or repair the two body scenes",     ""),
-    ("LEVELS",    "levels 5",  "watch real meters for 5s",                ""),
-    ("SHOW",      "show",      "what is queued",                          ""),
-    ("SKIP",      "skip",      "next section, nothing recorded",          ""),
-    ("TAKE",      "take",      "card up, roll, cut to live -- device view cam", "hot"),
-    ("TAKE CLIP", "take clip", "the same, cam sized for clip view",       "hot"),
-    ("STOP",      "stop",      "end frame, stop, rename, advance",        "warn"),
-    ("PROCESS",   "process",   "normalise the day's takes",               ""),
-    ("REMAINING", "remaining", "coverage by chapter",                     ""),
+    [("◀ PREV", "prev", "one section back, in the source's order", "", "idle"),
+     ("NEXT ▶", "next", "one section on, in the source's order", "", "idle"),
+     ("NEXT UNDONE", "next-undone", "the next section with no chosen take, in the series' order",
+      "", "idle"),
+     ("SKIP", "skip", "mark this section skipped on purpose and move on -- again unmarks it",
+      "", "idle"),
+     None,
+     ("TAKE", "take", "card up, roll, cut to the cam -- then talk", "hot", "idle"),
+     ("TAKE CLIP", "take clip", "the same, on the cam sized for clip view", "hot", "idle"),
+     ("STOP", "stop", "end frame, stop, file the take -- and stay for the next", "warn", "rec"),
+     None,
+     ("ABORT", "abort", "stop and file this as a false start, not a take", "danger", "rec")],
+    [("PLAY", "play {take}", "open the selected take, both tracks heard", "", "idle"),
+     ("LEVELS", "levels 5", "watch the real meters for 5 s -- talk, and play something", "", "idle"),
+     ("CHECK", "check", "preflight only -- changes nothing", "", "any"),
+     ("SETUP", "setup", "frame the program's window, then check the rig", "", "idle"),
+     ("SCENES", "scenes", "build or repair the body scenes, then check", "", "idle"),
+     ("PROCESS", "process", "normalise and finish the chosen takes", "", "idle")],
 ]
 
-
-def run_rtm(cmd):
-    args = [sys.executable, str(RTM)] + shlex.split(cmd)
-    try:
-        p = subprocess.run(args, capture_output=True, text=True, timeout=180, cwd=HERE)
-        return {"cmd": f"rtm.py {cmd}", "out": (p.stdout + p.stderr).rstrip(), "code": p.returncode}
-    except subprocess.TimeoutExpired:
-        return {"cmd": f"rtm.py {cmd}", "out": "timed out after 180s", "code": 124}
-
-
-def status():
-    """Cheap, pollable. Never blocks on OBS -- a dead socket must not hang the panel."""
-    st = {"queued": "--", "recording": None, "obs": False}
-    try:
-        sys.path.insert(0, str(HERE))
-        import rtm as R
-        _s, _rs, r = R.current()
-        st["queued"] = f"{r['num']}  {r['title']}"
-        st["done"] = len(_s["recorded"])
-        st["total"] = len(_rs)
-    except Exception as e:
-        st["queued"] = f"checklist unreadable: {e}"
-    try:
-        from obs import Obs
-        with Obs() as o:
-            st["obs"] = True
-            st["recording"] = o.call("GetRecordStatus")["outputActive"]
-    except Exception:
-        pass
-    return st
+# What /run will pass to rtm.py: each verb and the argument shapes it takes. The
+# browser does not get a shell -- only these, as an argument list.
+ADDR = r"\d+(?:\.\d+)*[a-z]?"
+TAKE_N = r"[1-9]\d{0,3}"
+VERBS = {
+    **{v: [()] for v in ("setup", "check", "scenes", "show", "skip", "stop", "abort",
+                         "process", "remaining", "prev", "next", "next-undone")},
+    "levels":  [(r"[1-9]|[12]\d|30",)],
+    "take":    [(), ("clip",)],
+    "goto":    [(ADDR,)],
+    "part":    [(r"[a-z]|whole",)],
+    "rate":    [(ADDR, TAKE_N, r"[0-5]")],
+    "comment": [(ADDR, TAKE_N, r"[^\x00-\x1f\x7f]{0,500}")],
+    "pick":    [(ADDR, TAKE_N)],
+    "unpick":  [(ADDR,)],
+    "play":    [(ADDR, TAKE_N)],
+}
+TIMEOUT = {"process": 3600}     # seconds; every other verb gets 180
 
 
-PAGE = """<!doctype html><html><head><meta charset="utf-8">
-<title>LDN RTM -- control</title>
+def offered(cmd, args):
+    if not isinstance(cmd, str) or not isinstance(args, list) \
+            or not all(isinstance(a, str) for a in args):
+        return False
+    return any(len(f) == len(args) and all(re.fullmatch(p, a) for p, a in zip(f, args))
+               for f in VERBS.get(cmd, ()))
+
+
+def _rtm(argv, timeout):
+    return subprocess.run([sys.executable, str(RTM), *argv], capture_output=True, text=True,
+                          timeout=timeout, cwd=HERE, env=os.environ.copy(),
+                          stdin=subprocess.DEVNULL)
+
+
+# ── commands: one at a time ────────────────────────────────────────────────
+_run_lock = threading.Lock()
+_gen = [0]      # bumped after every command, so a map read that overlapped one is not kept
+
+
+def run_rtm(cmd, args):
+    shown = "rtm.py " + shlex.join([cmd, *args])
+    with _run_lock:
+        try:
+            p = _rtm([cmd, *args], TIMEOUT.get(cmd, 180))
+            res = {"cmd": shown, "out": (p.stdout + p.stderr).rstrip(), "code": p.returncode}
+        except subprocess.TimeoutExpired as e:
+            res = {"cmd": shown, "out": f"timed out after {e.timeout:.0f}s", "code": 124}
+        _gen[0] += 1          # whatever ran may have moved the cursor or the files:
+        _map["t"] = -1e9      # the next /map reads afresh
+    return res
+
+
+# ── the map: one read, shared ──────────────────────────────────────────────
+MAP_TTL = 1.0
+_map_lock = threading.Lock()
+_map = {"t": -1e9, "code": 502, "body": b"", "data": None}
+
+
+def get_map():
+    with _map_lock:
+        if time.monotonic() - _map["t"] < MAP_TTL:
+            return _map["code"], _map["body"], _map["data"]
+        g, data = _gen[0], None
+        try:
+            p = _rtm(["map", "--json"], 30)
+            if p.returncode == 0:
+                data = json.loads(p.stdout)
+                body = p.stdout.encode()
+            else:
+                why = f"exit {p.returncode}: {(p.stdout + p.stderr).strip()[-1500:]}"
+        except subprocess.TimeoutExpired:
+            why = "timed out after 30s"
+        except ValueError as e:
+            why = f"not JSON ({e})"
+        if data is None:
+            body = json.dumps({"error": f"rtm.py map --json failed -- {why}"}).encode()
+        _map.update(t=time.monotonic() if _gen[0] == g else -1e9,
+                    code=200 if data is not None else 502, body=body, data=data)
+        return _map["code"], _map["body"], _map["data"]
+
+
+# ── recording status: cheap, never hangs ───────────────────────────────────
+FAKE_REC = os.environ.get("PANEL_FAKE_REC", "")
+_T0 = time.monotonic()
+_st_lock = threading.Lock()
+_st = {"t": -1e9, "v": None}
+
+
+def rec_status():
+    if FAKE_REC not in ("", "0"):
+        try:
+            lead = float(FAKE_REC)
+        except ValueError:
+            lead = 0.0
+        return {"obs": True, "recording": True, "fake": True,
+                "ms": int((time.monotonic() - _T0 + lead) * 1000)}
+    with _st_lock:
+        if _st["v"] and time.monotonic() - _st["t"] < 0.4:
+            return _st["v"]
+        v = {"obs": False, "recording": False, "ms": 0}
+        try:
+            if str(HERE) not in sys.path:
+                sys.path.insert(0, str(HERE))
+            from obs import Obs
+            with Obs(timeout=1.0) as o:
+                r = o.call("GetRecordStatus")
+            v = {"obs": True, "recording": bool(r.get("outputActive")),
+                 "ms": int(r.get("outputDuration") or 0)}
+        except Exception:
+            pass
+        _st.update(t=time.monotonic(), v=v)
+        return v
+
+
+# ── the source document's pages ────────────────────────────────────────────
+PAGE_CACHE, ZOOM = 40, 2.0
+_fitz_lock = threading.Lock()
+_pages = OrderedDict()      # (pdf, mtime, n) -> png
+_docs = {}                  # pdf -> (mtime, doc)
+
+
+def source_pdf():
+    """The series' source PDF, from the map -- or None."""
+    _c, _b, data = get_map()
+    src = ((data or {}).get("series") or {}).get("source") or {}
+    if not src.get("pdf"):
+        return None
+    p = Path(str(src["pdf"])).expanduser()
+    return p if p.is_absolute() else HERE / p
+
+
+def render_page(pdf, n):
+    import fitz     # PyMuPDF; only the source tab needs it
+    mtime = pdf.stat().st_mtime_ns
+    key = (str(pdf), mtime, n)
+    with _fitz_lock:
+        if key in _pages:
+            _pages.move_to_end(key)
+            return _pages[key]
+        held = _docs.get(str(pdf))
+        if not held or held[0] != mtime:
+            if held:
+                held[1].close()
+            held = _docs[str(pdf)] = (mtime, fitz.open(str(pdf)))
+        doc = held[1]
+        if not 1 <= n <= doc.page_count:
+            return None
+        png = doc[n - 1].get_pixmap(matrix=fitz.Matrix(ZOOM, ZOOM)).tobytes("png")
+        _pages[key] = png
+        while len(_pages) > PAGE_CACHE:
+            _pages.popitem(last=False)
+        return png
+
+
+# ── the panel ──────────────────────────────────────────────────────────────
+PAGE = r"""<!doctype html><html><head><meta charset="utf-8">
+<title>panel</title>
 <link rel="stylesheet" href="/tokens.css">
 <style>
 * { box-sizing: border-box; border-radius: 0 !important; }
-body { background: var(--bg); color: var(--phosphor);
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--phosphor); margin: 0; padding: 10px 14px 12px;
        font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.4em;
-       margin: 0; padding: 24px; text-shadow: 0 0 6px currentColor; }
-.wrap { max-width: 80ch; margin: 0 auto; }
-h1 { font-family: 'VT323', monospace; font-size: 40px; letter-spacing: 2px;
-     margin: 0 0 2px; font-weight: 400; text-transform: uppercase; }
-.sub { color: var(--phosphor-dim); margin: 0 0 20px; }
-.panel { border: 3px double var(--phosphor-dim); padding: 14px; margin-bottom: 16px; }
-.hdr { text-transform: uppercase; color: var(--phosphor-dim); letter-spacing: 1px;
-       margin-bottom: 10px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-button { background: transparent; border: 1px solid var(--phosphor-dim);
-         color: var(--phosphor); font: inherit; text-shadow: inherit;
-         padding: 10px 8px; cursor: pointer; text-align: left;
-         transition: background 120ms steps(3), color 120ms steps(3); }
-button:hover:not(:disabled) { background: var(--phosphor); color: var(--fg-inverted);
-                              text-shadow: none; }
-button:disabled { opacity: .35; cursor: not-allowed; }
-button b { display: block; letter-spacing: 1px; }
-button span { display: block; color: var(--phosphor-dim); font-size: 12px; }
-button:hover:not(:disabled) span { color: var(--fg-inverted); }
-button.hot { border-color: var(--ansi-bright-yellow); color: var(--ansi-bright-yellow); }
-button.hot:hover:not(:disabled) { background: var(--ansi-bright-yellow); }
-button.warn { border-color: var(--ansi-bright-red); color: var(--ansi-bright-red); }
-button.warn:hover:not(:disabled) { background: var(--ansi-bright-red); }
-pre { white-space: pre-wrap; margin: 0; min-height: 9em; max-height: 22em;
-      overflow-y: auto; color: var(--phosphor-white); }
-.ok { color: var(--phosphor); } .bad { color: var(--ansi-bright-red); }
-.dot { color: var(--ansi-bright-red); }
-.on  { color: var(--ansi-bright-yellow); }
-.row { display: flex; justify-content: space-between; gap: 12px; }
-</style></head><body><div class="wrap">
-<h1>LDN RTM</h1><p class="sub">control -- recording rig, second screen</p>
+       text-shadow: 0 0 6px currentColor; display: flex; flex-direction: column;
+       gap: 12px; overflow: hidden; }
+.dim { color: var(--phosphor-dim); } .white { color: var(--phosphor-white); }
+.amber { color: var(--ansi-bright-yellow); } .red { color: var(--ansi-bright-red); }
+.grow { flex: 1; }
+[hidden] { display: none !important; }
+@keyframes blink { 50% { opacity: 0; } }
+.blink { animation: blink 1.1s steps(1) infinite; }
 
-<div class="panel"><div class="hdr">STATE</div>
-  <div class="row"><span id="queued">--</span><span id="prog"></span></div>
-  <div class="row"><span id="obs">obs: ?</span><span id="rec"></span></div>
+/* top line */
+.top { display: flex; align-items: baseline; gap: 2.5ch; white-space: nowrap; }
+.top h1 { font-family: 'VT323', monospace; font-size: 32px; line-height: 1; font-weight: 400;
+          letter-spacing: 2px; text-transform: uppercase; margin: 0; color: var(--phosphor-white);
+          flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rec { color: var(--phosphor-white); } .rec .blink { color: var(--ansi-bright-red); }
+.rec.amber { color: var(--ansi-bright-yellow); } .rec.red { color: var(--ansi-bright-red); }
+a.src { color: var(--ansi-bright-cyan); text-decoration: none; border-bottom: 1px dashed currentColor;
+        cursor: var(--cursor-pointer, pointer); }
+a.src:hover { background: var(--ansi-bright-cyan); color: var(--bg); text-shadow: none; }
+
+/* boxes, labelled on their own border */
+.box { position: relative; border: 3px double var(--phosphor-dim); padding: 9px 12px 7px; }
+.box > .lbl, .box > .lblr { position: absolute; top: -0.78em; background: var(--bg); padding: 0 1ch;
+       color: var(--phosphor-dim); letter-spacing: 1px; font-size: 12px; line-height: 1.4em; }
+.box > .lbl { left: 1ch; text-transform: uppercase; } .box > .lblr { right: 1ch; }
+
+/* NOW */
+.now1 { display: flex; align-items: center; gap: 2ch; white-space: nowrap; min-width: 0; }
+.big { font-family: 'VT323', monospace; font-size: 28px; line-height: 1.05; color: var(--phosphor-white);
+       overflow: hidden; text-overflow: ellipsis; flex: none; max-width: 62%; }
+#nowglyph { font-size: 18px; }
+.chips { display: flex; gap: 4px; flex: none; }
+.chip { background: transparent; border: 1px solid var(--phosphor-dim); color: var(--phosphor);
+        font: inherit; font-size: 13px; text-shadow: inherit; padding: 0 0.8ch; line-height: 1.5em;
+        cursor: var(--cursor-pointer, pointer); transition: background 100ms steps(2), color 100ms steps(2); }
+.chip:hover:not(:disabled) { background: var(--phosphor-deep); }
+.chip.on { background: var(--phosphor); color: var(--bg); text-shadow: none; border-color: var(--phosphor); }
+.chip.add { color: var(--phosphor-dim); border-style: dashed; }
+.chip:disabled { opacity: .35; cursor: var(--cursor-not-allowed, not-allowed); }
+.chip.on:disabled { opacity: .6; }
+.meta { color: var(--phosphor-dim); flex: none; }
+#nextup { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }  /* gives way before the title */
+/* the subsection lines and the takes list keep one height whatever they hold, so the
+   buttons below never move between sections or when a take lands */
+.subs { margin-top: 2px; font-size: 12px; line-height: 1.45em; height: 2.9em; color: var(--phosphor-dim);
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.subs a { color: inherit; cursor: var(--cursor-pointer, pointer); }
+.subs a:hover { color: var(--phosphor); }
+.err { color: var(--ansi-bright-red); }
+
+/* TAKES */
+.takes { height: 135px; overflow-y: auto; position: relative; }
+.take { display: grid; align-items: center; column-gap: 1ch; padding: 1px 0.5ch; height: 27px;
+        grid-template-columns: 1.5ch 4ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch; }
+.withparts .take { grid-template-columns: 1.5ch 4ch 2ch 5ch 9ch minmax(8ch, 1fr) 17ch 2.5ch 18ch 2.5ch; }
+.take:hover { background: color-mix(in srgb, var(--phosphor-deep) 60%, transparent); }
+.take.sel { background: var(--phosphor-deep); }
+.take .mk { color: var(--ansi-bright-yellow); }
+.take.stale { opacity: .5; }
+@keyframes flash { 0% { background: var(--ansi-bright-yellow); } 100% { background: var(--phosphor-deep); } }
+.take.flash { animation: flash 1.8s steps(6) 1; }
+.stars { white-space: nowrap; font-size: 16px; }
+.st { display: inline-block; width: 1.6ch; text-align: center; color: var(--phosphor-dim);
+      cursor: var(--cursor-pointer, pointer); }
+.st.on { color: var(--phosphor); } .st:hover { color: var(--phosphor-white); }
+input.cm { width: 100%; background: transparent; border: 0; border-bottom: 1px dashed var(--phosphor-dim);
+           color: var(--phosphor-white); font: inherit; text-shadow: inherit; padding: 1px 0.5ch; }
+input.cm::placeholder { color: var(--phosphor-dim); opacity: .6; }
+input.cm:focus { border-bottom: 1px solid var(--phosphor); background: var(--bg); }
+.pk { color: var(--phosphor-dim); white-space: nowrap; font-size: 13px; }
+.take button { background: transparent; border: 0; padding: 0; font: inherit; font-size: 15px;
+               color: var(--phosphor-dim); text-shadow: inherit; cursor: var(--cursor-pointer, pointer); }
+.take button:hover:not(:disabled) { color: var(--phosphor-white); }
+.take button.pick.on { color: var(--ansi-bright-yellow); }
+.take button:disabled { opacity: .3; cursor: var(--cursor-not-allowed, not-allowed); }
+.ships { white-space: nowrap; color: var(--ansi-bright-yellow); }
+.empty { color: var(--phosphor-dim); padding: 2px 0.5ch; }
+
+/* commands */
+.cmds { display: flex; flex-direction: column; gap: 8px; }
+.crow { display: flex; gap: 8px; align-items: stretch; }
+.crow .sp { flex: 1; }
+button.cmd { background: transparent; border: 1px solid var(--phosphor-dim); color: var(--phosphor);
+             font: inherit; text-shadow: inherit; padding: 6px 13px; letter-spacing: 1px; white-space: nowrap;
+             cursor: var(--cursor-pointer, pointer); transition: background 120ms steps(3), color 120ms steps(3); }
+button.cmd:hover:not(:disabled) { background: var(--phosphor); color: var(--fg-inverted); text-shadow: none; }
+button.cmd:disabled { opacity: .3; cursor: var(--cursor-not-allowed, not-allowed); }
+button.cmd.hot { border-color: var(--ansi-bright-yellow); color: var(--ansi-bright-yellow); }
+button.cmd.hot:hover:not(:disabled) { background: var(--ansi-bright-yellow); }
+button.cmd.warn { border-color: var(--ansi-bright-red); color: var(--ansi-bright-red); }
+button.cmd.warn.armed { background: color-mix(in srgb, var(--ansi-bright-red) 22%, transparent);
+                        font-weight: 600; padding-left: 22px; padding-right: 22px; }
+button.cmd.warn:hover:not(:disabled) { background: var(--ansi-bright-red); }
+button.cmd.danger { border: 1px dashed var(--ansi-bright-red); color: var(--ansi-bright-red); font-size: 12px; }
+button.cmd.danger:hover:not(:disabled) { background: var(--ansi-bright-red); }
+
+/* MAP */
+.mapbox { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.maphead { display: flex; align-items: center; gap: 2.5ch; white-space: nowrap; }
+.maphead label { color: var(--phosphor-dim); display: flex; align-items: center; gap: 1ch; }
+#find { background: transparent; border: 0; border-bottom: 1px dashed var(--phosphor-dim); width: 22ch;
+        color: var(--phosphor-white); font: inherit; text-shadow: inherit; padding: 0 0.5ch; }
+#find:focus { border-bottom: 1px solid var(--phosphor); }
+#find::placeholder { color: var(--phosphor-dim); opacity: .6; }
+.map { flex: 1; min-height: 0; overflow-y: auto; position: relative; margin-top: 6px; }
+.ch, .sec { display: grid; column-gap: 1ch; white-space: nowrap; cursor: var(--cursor-pointer, pointer);
+            padding: 0 0.5ch; }
+.ch { grid-template-columns: 1.5ch 3ch 1fr 8ch; color: var(--phosphor); margin-top: 2px; }
+.ch .t { overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: .5px; }
+.ch .n { text-align: right; color: var(--phosphor-dim); }
+.ch.holds .t { color: var(--phosphor-white); }
+.ch:hover { background: color-mix(in srgb, var(--phosphor-deep) 60%, transparent); }
+.sec { grid-template-columns: 2ch 1.5ch 7ch 1fr 4ch 8ch 10ch 6ch; }
+.sec .t { overflow: hidden; text-overflow: ellipsis; }
+.sec .r { text-align: right; }
+.sec:hover { background: var(--phosphor-deep); }
+.sec.cur { background: var(--phosphor); color: var(--bg); text-shadow: none; }
+.sec.cur * { color: var(--bg) !important; }
+body.rec .sec, body.busy .sec { cursor: var(--cursor-not-allowed, not-allowed); }
+body.rec .sec:not(.cur):hover { background: transparent; }
+.g-todo { color: var(--phosphor-dim); } .g-takes { color: var(--phosphor); }
+.g-done { color: var(--ansi-bright-yellow); } .g-processed { color: var(--phosphor-white); }
+.g-skipped { color: var(--phosphor-dim); }
+
+/* OUTPUT */
+.outbar { display: flex; gap: 2ch; align-items: baseline; white-space: nowrap; cursor: var(--cursor-pointer, pointer); }
+.outbar .tog { color: var(--phosphor-dim); flex: none; }
+.outbar .last { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.outbar .hint { flex: 0 1 auto; max-width: 58%; overflow: hidden; text-overflow: ellipsis; color: var(--phosphor-dim); }
+pre#out { white-space: pre-wrap; margin: 6px 0 0; max-height: 9.8em; overflow-y: auto;
+          color: var(--phosphor-white); font-size: 13px; }
+pre#out.red { color: var(--ansi-bright-red); }
+</style></head><body>
+
+<div class="top">
+  <h1 id="series">&nbsp;</h1>
+  <span id="obs" class="dim">obs ?</span>
+  <span id="rec" class="rec"></span>
+  <span id="disk" class="dim"></span>
+  <a id="src" class="src" href="/source" target="rtm-source" hidden data-hint="the source's pages for this section, in their own window"></a>
 </div>
 
-<div class="panel"><div class="hdr">COMMANDS</div><div class="grid" id="btns"></div></div>
+<div class="box"><span class="lbl">NOW</span>
+  <div class="now1">
+    <span id="nowglyph"></span><span id="nowtitle" class="big">--</span>
+    <span id="chips" class="chips"></span>
+    <span class="grow"></span>
+    <span id="pages" class="meta"></span>
+    <span id="nextup" class="meta"></span>
+  </div>
+  <div id="subs" class="subs"></div>
+</div>
 
-<div class="panel"><div class="hdr">OUTPUT <span id="running"></span></div><pre id="out">ready.</pre></div>
-</div><script>
+<div class="box"><span class="lbl" id="takeslbl">TAKES</span><span class="lblr" id="keyhint"></span>
+  <div id="takes" class="takes"></div>
+</div>
+
+<div class="cmds" id="cmds"></div>
+
+<div class="box mapbox"><span class="lbl">MAP</span>
+  <div class="maphead">
+    <label>find <input id="find" type="search" placeholder="30.1 or a title" autocomplete="off" spellcheck="false"
+      data-hint="/ to find -- a number prefix or part of a title; enter goes to the first; esc clears"></label>
+    <label><input id="left" type="checkbox"> only what's left</label>
+    <span class="grow"></span>
+    <span id="totals" class="dim"></span>
+  </div>
+  <div id="map" class="map"></div>
+</div>
+
+<div class="box" id="outbox"><span class="lbl">OUTPUT</span>
+  <div class="outbar" id="outbar"><span class="tog" id="outtog">[+]</span><span class="last" id="last">ready.</span><span class="hint" id="hint"></span></div>
+  <pre id="out" hidden></pre>
+</div>
+
+<script>
 const BTNS = __BUTTONS__;
-const g = document.getElementById('btns');
-BTNS.forEach(b => {
-  const el = document.createElement('button');
-  el.className = b[3]; el.innerHTML = '<b>' + b[0] + '</b><span>' + b[2] + '</span>';
-  el.onclick = () => run(b[1], el);
-  g.appendChild(el);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
+  c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const FALLBACK = {id: 'ldn-rtm', name: 'LDN RTM', source: null};
+const GLYPH = {todo: '○', takes: '●', done: '◆', processed: '✓', skipped: '–'};
+const DONEISH = new Set(['done', 'processed', 'skipped']);
+const ADDR = /^\d+(\.\d+)*[a-z]?$/;
+
+let M = null, mapSig = '', mapErr = '', firstMap = true;
+let S = {obs: false, recording: false, ms: 0}, sAt = performance.now(), pollT = 0;
+let busy = 0, queue = Promise.resolve();
+let sel = null;           // {num, part, take, clicked, forPart}
+let lastNow = '';         // num|part: a change resets the selection and moves the map
+let flashK = null, hotUntil = 0, takesStale = false;
+
+const series = () => (M && M.series) || FALLBACK;
+function LS(k, v) {
+  const key = 'rtm-nav:' + (series().id || series().name) + ':' + k;
+  if (v === undefined) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  localStorage.setItem(key, JSON.stringify(v));
+}
+const clock = s => s == null ? '?:??' : Math.floor(Math.round(s) / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
+const mmss = ms => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+// whole dB, but a tenth near the top, where -0.4 and 0 mean different things
+const dB = v => { if (v == null) return '–'; const r = v > -3 ? Math.round(v * 10) / 10 : Math.round(v);
+                  return (r < 0 ? '−' : '') + Math.abs(r); };
+const cap = () => (M && M.cap) || {soft: 360, hard: 480};
+
+// ── commands ────────────────────────────────────────────────────────────
+BTNS.forEach(row => {
+  const r = document.createElement('div'); r.className = 'crow';
+  row.forEach(b => {
+    if (!b) { const sp = document.createElement('span'); sp.className = 'sp'; r.appendChild(sp); return; }
+    const [label, cmd, hint, look, when] = b;
+    const el = document.createElement('button');
+    el.className = 'cmd ' + look; el.textContent = label;
+    Object.assign(el.dataset, {cmd, when, hint, label});
+    el.onclick = () => { el.blur(); press(cmd); };
+    r.appendChild(el);
+  });
+  $('cmds').appendChild(r);
 });
-async function run(cmd, el) {
-  document.querySelectorAll('button').forEach(x => x.disabled = true);
-  document.getElementById('running').textContent = '-- running ' + cmd;
-  const out = document.getElementById('out');
-  out.textContent = '$ rtm.py ' + cmd + '\\n';
-  try {
-    const r = await fetch('/run', {method:'POST', body: JSON.stringify({cmd})});
-    const j = await r.json();
-    out.textContent = '$ ' + j.cmd + '\\n\\n' + j.out;
-    out.className = j.code === 0 ? 'ok' : 'bad';
-  } catch (e) { out.textContent = 'panel could not reach its own server: ' + e; }
-  document.getElementById('running').textContent = '';
-  document.querySelectorAll('button').forEach(x => x.disabled = false);
-  poll();
+
+function press(cmd) {
+  let argv = cmd.split(' ');
+  if (argv.includes('{take}')) {
+    if (!sel || !M) return;
+    argv = argv.flatMap(a => a === '{take}' ? [M.now.num + sel.part, String(sel.take)] : [a]);
+  }
+  const [verb, ...args] = argv;
+  if (verb === 'stop') return stopped(verb);
+  run(verb, args);
 }
+
+function run(cmd, args, after) {
+  // one failure must not break the chain: a rejected queue would swallow every later press
+  queue = queue.then(() => doRun(cmd, args || [], after))
+               .catch(e => showOut({cmd: 'rtm.py ' + cmd, out: 'panel error: ' + e, code: -1}));
+  return queue;
+}
+async function doRun(cmd, args, after) {
+  busy++; locks();
+  let j;
+  try {
+    $('last').innerHTML = '<span class="dim">$ rtm.py ' + esc([cmd, ...args].join(' ')) + '</span>  <span class="spin"></span>';
+    try {
+      const r = await fetch('/run', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                     body: JSON.stringify({cmd, args})});
+      j = await r.json();
+    } catch (e) { j = {cmd: 'rtm.py ' + cmd, out: 'panel could not reach its own server: ' + e, code: -1}; }
+    showOut(j);
+    // stay busy until the recording state is fresh: unlocked on a stale "not recording",
+    // the nav and idle buttons would be live for a beat after TAKE returns
+    if (/^(take|stop|abort)$/.test(cmd)) await poll();
+    await loadMap();
+  } finally {
+    busy--;
+  }
+  if (after) after(j);
+  locks();
+}
+
+function showOut(j) {
+  const ok = j.code === 0;
+  const lines = (j.out || '').split('\n').filter(l => l.trim());
+  const one = (ok ? lines[0] : lines[lines.length - 1]) || (ok ? 'ok' : 'exit ' + j.code);
+  $('last').innerHTML = '<span class="dim">$ ' + esc(j.cmd) + '</span>  <span class="' + (ok ? 'white' : 'red') + '">' + esc(one) + '</span>';
+  $('out').textContent = '$ ' + j.cmd + '\n\n' + (j.out || '') + (ok ? '' : '\n\n[exit ' + j.code + ']');
+  $('out').className = ok ? '' : 'red';
+  if (!ok) outOpen(true, false);
+}
+
+// after a STOP from here: select the take just filed, light its row, say how to rate it
+function stopped(verb) {
+  const was = M ? {num: M.now.num, part: M.now.part, take: M.now.next_take} : null;
+  run(verb, [], j => afterStop(was, j));
+}
+function afterStop(was, j) {
+  if (j.code !== 0 || !M || !was || M.now.num !== was.num) return;
+  const ts = M.now.takes;
+  const t = ts.find(x => x.part === was.part && x.take === was.take)
+         || ts.filter(x => x.part === was.part).sort((a, b) => b.take - a.take)[0];
+  if (!t) return;
+  sel = {num: M.now.num, part: t.part, take: t.take, clicked: true, forPart: M.now.part};
+  flashK = t.part + ':' + t.take; hotUntil = Date.now() + 8000;
+  renderTakes(); keyHint(); locks();
+  setTimeout(keyHint, 8100);
+}
+
+// ── map and status ──────────────────────────────────────────────────────
+async function loadMap() {
+  let txt, j = null;
+  try {
+    const r = await fetch('/map', {cache: 'no-store'});
+    txt = await r.text();
+    try { j = JSON.parse(txt); } catch (e) { j = {error: txt.slice(0, 400)}; }
+  } catch (e) { j = {error: 'panel could not reach its own server: ' + e}; }
+  if (j.error) { mapErr = j.error; $('subs').innerHTML = '<span class="err">' + esc(j.error) + '</span>'; return; }
+  if (mapErr) { mapErr = ''; if (M) renderNow(); }
+  // free disk drifts every read; redraw everything only when something else moved
+  const sig = JSON.stringify(Object.assign({}, j, {disk: null}));
+  M = j; diskLine();
+  if (sig === mapSig) return;
+  mapSig = sig; render();
+}
+
+function diskLine() {
+  if (!M || !M.disk) return;
+  const h = M.disk.hours_left;
+  $('disk').innerHTML = 'disk ' + M.disk.free_gb + ' GB · <span class="' + (h < 0.5 ? 'red' : h < 2 ? 'amber' : '') + '">~' + h + ' h</span>';
+}
+
 async function poll() {
+  clearTimeout(pollT);
   try {
-    const s = await (await fetch('/status')).json();
-    document.getElementById('queued').textContent = s.queued;
-    document.getElementById('prog').textContent =
-      (s.done !== undefined) ? s.done + '/' + s.total + ' recorded' : '';
-    document.getElementById('obs').innerHTML = s.obs
-      ? 'obs: <span class="ok">connected</span>'
-      : 'obs: <span class="dot">unreachable</span>';
-    document.getElementById('rec').innerHTML = s.recording
-      ? '<span class="on">RECORDING</span>' : '';
-  } catch (e) {}
+    const s = await (await fetch('/status', {cache: 'no-store'})).json();
+    const was = S.recording;
+    S = s; sAt = performance.now();
+    if (was !== S.recording) { locks(); loadMap(); }    // started or stopped, maybe from a shell
+  } catch (e) { S = {obs: false, recording: false, ms: 0, dead: true}; }
+  obsLine(); tick();
+  pollT = setTimeout(poll, S.recording ? 1000 : 3000);
 }
-poll(); setInterval(poll, 4000);
+
+function obsLine() {
+  $('obs').innerHTML = S.dead ? '<span class="red">panel server unreachable</span>'
+    : 'obs ' + (S.obs ? '<span>●</span>' : '<span class="red">○ unreachable</span>')
+    + (S.fake ? ' <span class="amber">FAKE</span>' : '');
+}
+
+function tick() {
+  const el = $('rec');
+  if (!S.recording) { if (el.firstChild) el.innerHTML = ''; el.className = 'rec'; return; }
+  const ms = S.ms + (performance.now() - sAt), sec = ms / 1000, c = cap();
+  el.className = 'rec' + (sec >= c.hard ? ' red' : sec >= c.soft ? ' amber' : '');
+  // the dot is drawn once, so its blink runs on; only the count is rewritten
+  if (!el.firstChild) el.innerHTML = '<span class="blink">●</span> REC <span id="recn"></span>';
+  $('recn').textContent = (M ? 't' + M.now.next_take + ' ' : '') + mmss(ms);
+}
+
+// ── render ──────────────────────────────────────────────────────────────
+function render() {
+  if (!M) return;
+  const s = series(), n = M.now;
+  document.title = s.name;
+  $('series').textContent = s.name;
+  const src = $('src');
+  if (s.source) { src.hidden = false; src.textContent = String(s.source.label || 'source').toUpperCase() + ' ↗'; }
+  else src.hidden = true;
+  const t = M.totals;
+  $('totals').textContent = t.done + '/' + t.sections + ' done · ' + t.takes + (t.takes === 1 ? ' take' : ' takes')
+    + ' · ' + Math.round(t.seconds / 60) + ' min' + (t.skipped ? ' · ' + t.skipped + ' skipped' : '');
+  if (firstMap) $('left').checked = !!LS('left');     // the series' own setting, now it is known
+  const key = n.num + '|' + n.part, moved = key !== lastNow;
+  lastNow = key;
+  ensureSel();
+  renderNow(); renderTakes(); renderMap(moved ? (firstMap ? 'center' : 'near') : null);
+  firstMap = false;
+  keyHint(); locks();
+}
+
+function ensureSel() {
+  const n = M.now;
+  const live = sel && n.takes.some(x => x.part === sel.part && x.take === sel.take);
+  if (live && sel.num === n.num && sel.clicked && sel.forPart === n.part) return;
+  const mine = n.takes.filter(x => x.part === n.part).sort((a, b) => b.take - a.take);
+  sel = mine.length ? {num: n.num, part: mine[0].part, take: mine[0].take, clicked: false, forPart: n.part} : null;
+}
+
+function renderNow() {
+  const n = M.now;
+  $('nowglyph').innerHTML = '<span class="g-' + n.status + '">' + (GLYPH[n.status] || '?') + '</span>';
+  $('nowtitle').textContent = n.num + n.part + '  ' + n.title;
+  const last = n.page + n.span - 1;
+  $('pages').textContent = n.page == null ? '' : n.span > 1 ? 'p.' + n.page + '–' + last + ' · ' + n.span + ' pp' : 'p.' + n.page + ' · 1 p';
+  $('nextup').textContent = n.next ? 'next: ' + n.next.num + ' ' + n.next.title : 'the last section';
+  // part chips: whole, every letter with takes, the cursor's part, and the next letter
+  const letters = [...new Set([...(n.parts || []), ...(n.part ? [n.part] : [])])].sort();
+  const chips = [];
+  if (n.takes.some(x => !x.part) || !(n.parts || []).length) chips.push(['whole', '']);
+  letters.forEach(x => chips.push([x, x]));
+  let h = chips.map(([lab, p]) => '<button class="chip' + (n.part === p ? ' on' : '') + '" data-part="' + (p || 'whole')
+    + '" data-hint="' + (p ? 'record part ' + p + ' of this section' : 'record the section whole') + '">' + lab + '</button>').join('');
+  const top = letters.length ? letters[letters.length - 1].charCodeAt(0) : 96;
+  if (top < 122) {
+    const nx = String.fromCharCode(top + 1);
+    h += '<button class="chip add" data-part="' + nx + '" data-hint="over the cap? record it in parts -- part ' + nx + ' next">+ part</button>';
+  }
+  $('chips').innerHTML = h;
+  const subs = n.subsections || [];
+  const linked = !!series().source;
+  $('subs').innerHTML = subs.map(x => x.page == null || !linked ? esc(x.num) + ' ' + esc(x.title) + (x.page == null ? '' : ' p.' + x.page)
+    : '<a data-p="' + x.page + '" data-hint="open the source at p.' + x.page + '">' + esc(x.num) + ' ' + esc(x.title) + ' p.' + x.page + '</a>').join(' · ');
+}
+
+function peaks(t) {
+  if (t.mic_peak == null && t.program_peak == null) return '';
+  const c = v => v != null && v >= -1 ? 'red' : 'white';
+  return 'mic <span class="' + c(t.mic_peak) + '">' + dB(t.mic_peak) + '</span> · prog <span class="'
+    + c(t.program_peak) + '">' + dB(t.program_peak) + '</span>';
+}
+
+function renderTakes() {
+  const box = $('takes');
+  if (document.activeElement && document.activeElement.classList.contains('cm') && box.contains(document.activeElement)) {
+    takesStale = true; return;          // never redraw under a comment being typed
+  }
+  takesStale = false;
+  const n = M.now, ts = n.takes, c = cap();
+  const lettered = ts.some(x => x.part);
+  const parts = lettered || (n.parts || []).length > 0 || !!n.part;
+  box.classList.toggle('withparts', parts);
+  $('takeslbl').innerHTML = 'TAKES <span style="text-transform: none">-- next t' + n.next_take + (n.part ? ' of part ' + n.part : '') + '</span>';
+  if (!ts.length) {
+    box.innerHTML = '<div class="empty">no takes yet -- TAKE rolls t' + n.next_take + (n.part ? ' of part ' + n.part : '') + '</div>';
+    return;
+  }
+  box.innerHTML = ts.map(t => {
+    const k = t.part + ':' + t.take, on = sel && sel.part === t.part && sel.take === t.take;
+    const r = t.rating || 0;
+    const d = t.seconds == null ? '' : t.seconds > c.hard ? 'red' : t.seconds > c.soft ? 'amber' : '';
+    const stars = [1, 2, 3, 4, 5].map(i => '<span class="st' + (i <= r ? ' on' : '') + '" data-r="' + i + '">' + (i <= r ? '★' : '☆') + '</span>').join('');
+    const stale = lettered && !t.part;
+    return '<div class="take' + (on ? ' sel' : '') + (stale ? ' stale' : '') + (k === flashK ? ' flash' : '')
+      + '" data-k="' + k + '" data-part="' + t.part + '" data-n="' + t.take + '" data-rating="' + r + '" data-pick="' + (t.pick ? 1 : 0) + '"'
+      + (stale ? ' data-hint="a whole take -- once a section is in parts, whole takes stop counting"' : '') + '>'
+      + '<span class="mk">' + (on ? '▸' : '') + '</span>'
+      + '<span class="white">t' + t.take + '</span>'
+      + (parts ? '<span class="dim">' + (t.part || '–') + '</span>' : '')
+      + '<span class="' + d + '">' + clock(t.seconds) + '</span>'
+      + '<span class="stars" data-hint="rate t' + t.take + ' -- click the last lit star again to clear">' + stars + '</span>'
+      + '<input class="cm" value="' + esc(t.comment) + '" data-orig="' + esc(t.comment) + '" placeholder="comment" spellcheck="false" data-hint="enter or leaving the field saves -- esc puts it back">'
+      + '<span class="pk">' + peaks(t) + '</span>'
+      + '<button class="pick' + (t.pick ? ' on' : '') + '" data-hint="' + (t.pick ? 'unpick -- back to the best-rated take' : 'pick: this take ships, whatever the stars say') + '">◆</button>'
+      + '<span class="ships">' + (t.chosen ? 'ships ' + (t.pick ? '(picked)' : '(best rated)') : '') + '</span>'
+      + '<button class="play" data-hint="play t' + t.take + ' -- both tracks heard">▶</button>'
+      + '</div>';
+  }).join('');
+  flashK = null;
+  const el = box.querySelector('.take.sel');
+  if (el) reveal(box, el, false);
+  locks();
+}
+
+function keyHint() {
+  const el = $('keyhint');
+  if (!sel || !M) { el.innerHTML = ''; return; }
+  const what = 't' + sel.take + (sel.part ? ' (part ' + sel.part + ')' : '');
+  el.innerHTML = Date.now() < hotUntil ? '<span class="amber">1–5 rates ' + what + '</span>'
+    : '1–5 rates ' + what + ' · 0 clears';
+}
+
+function matches(s, q) { return s.num.startsWith(q) || s.title.toLowerCase().includes(q); }
+
+function renderMap(scroll) {
+  const box = $('map'), q = $('find').value.trim().toLowerCase(), left = $('left').checked;
+  const open = LS('open') || {}, cur = M.now.num;
+  let h = '';
+  for (const c of M.chapters) {
+    const holds = c.sections.some(s => s.num === cur);
+    const chHit = !!q && (String(c.num) === q || c.title.toLowerCase().includes(q));
+    const secs = c.sections.filter(s => {
+      if (q && !chHit && !matches(s, q)) return false;
+      if (left && DONEISH.has(s.status) && s.num !== cur) return false;
+      return true;
+    });
+    if (q && !secs.length) continue;
+    if (left && !holds && c.sections.every(s => DONEISH.has(s.status))) continue;
+    const isOpen = holds || !!q || !!open[c.num];
+    h += '<div class="ch' + (holds ? ' holds' : '') + '" data-ch="' + esc(c.num) + '"><span class="dim">' + (isOpen ? '▾' : '▸')
+      + '</span><span>' + esc(c.num) + '</span><span class="t">' + esc(c.title) + '</span><span class="n">' + c.done + '/' + c.sections.length + '</span></div>';
+    if (isOpen) h += secs.map(secRow).join('');
+  }
+  box.innerHTML = h || '<div class="empty">nothing matches</div>';
+  if (scroll) { const el = box.querySelector('.sec.cur'); if (el) reveal(box, el, scroll === 'center'); }
+}
+
+function secRow(s) {
+  const st = s.status;
+  return '<div class="sec' + (s.num === M.now.num ? ' cur' : '') + '" data-num="' + esc(s.num) + '"><span></span>'
+    + '<span class="g-' + st + '">' + (GLYPH[st] || '?') + '</span>'
+    + '<span>' + esc(s.num) + '</span><span class="t">' + esc(s.title) + '</span>'
+    + '<span class="dim">' + ((s.parts || []).join('')) + '</span>'
+    + '<span class="dim r">' + (s.takes ? s.takes + (s.takes === 1 ? ' take' : ' takes') : '') + '</span>'
+    + '<span>' + (s.best ? '<span class="dim">best</span> ' + '★'.repeat(s.best) : '') + '</span>'
+    + '<span class="dim r">' + (s.page == null ? '' : 'p.' + s.page) + '</span></div>';
+}
+
+function reveal(box, el, center) {
+  const top = el.offsetTop, h = el.offsetHeight, H = box.clientHeight;
+  if (center) box.scrollTop = top - H / 2 + h / 2;
+  else if (top < box.scrollTop) box.scrollTop = top;
+  else if (top + h > box.scrollTop + H) box.scrollTop = top + h - H;
+}
+
+function locks() {
+  const rec = !!S.recording, b = busy > 0;
+  document.body.classList.toggle('rec', rec);
+  document.body.classList.toggle('busy', b);
+  document.querySelectorAll('button.cmd').forEach(el => {
+    const w = el.dataset.when;
+    let ok = w === 'any' || (w === 'idle' && !rec) || (w === 'rec' && rec);
+    if (el.dataset.cmd.includes('{take}')) {
+      ok = ok && !!sel;
+      el.textContent = sel ? el.dataset.label + ' t' + sel.take + (sel.part ? ' ' + sel.part : '') : el.dataset.label;
+    }
+    if (el.dataset.cmd === 'skip' && M) el.textContent = M.now.status === 'skipped' ? 'UNSKIP' : el.dataset.label;
+    el.disabled = !ok || b;
+    el.classList.toggle('armed', ok && w === 'rec');
+  });
+  document.querySelectorAll('.chip').forEach(el => el.disabled = rec || b);
+  document.querySelectorAll('.take button.play').forEach(el => el.disabled = rec);
+}
+
+// ── input ───────────────────────────────────────────────────────────────
+const setHint = t => { $('hint').textContent = t || ''; };
+document.addEventListener('mouseover', e => {
+  const h = e.target.closest && e.target.closest('[data-hint]');
+  setHint(h ? h.dataset.hint : '');
+});
+
+$('chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (!c || c.disabled || S.recording || busy) return;
+  const p = c.dataset.part === 'whole' ? '' : c.dataset.part;
+  if (p === M.now.part) return;
+  c.blur(); run('part', [c.dataset.part]);
+});
+
+function openSource(page) { window.open('/source' + (page ? '#p' + page : ''), 'rtm-source'); }
+$('src').addEventListener('click', e => { e.preventDefault(); openSource(); });
+$('subs').addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (a) openSource(a.dataset.p); });
+
+function selectRow(row, clicked) {
+  sel = {num: M.now.num, part: row.dataset.part, take: +row.dataset.n, clicked, forPart: M.now.part};
+  document.querySelectorAll('.take').forEach(r => {
+    const on = r === row; r.classList.toggle('sel', on); r.querySelector('.mk').textContent = on ? '▸' : '';
+  });
+  keyHint(); locks();
+}
+
+const takes = $('takes');
+takes.addEventListener('click', e => {
+  const row = e.target.closest('.take'); if (!row || !M) return;
+  const addr = M.now.num + row.dataset.part, n = row.dataset.n;
+  if (!e.target.classList.contains('cm')) selectRow(row, true);
+  const st = e.target.closest('.st');
+  if (st) { const r = +st.dataset.r; return run('rate', [addr, n, String(r === +row.dataset.rating ? 0 : r)]); }
+  if (e.target.closest('button.pick')) return row.dataset.pick === '1' ? run('unpick', [addr]) : run('pick', [addr, n]);
+  if (e.target.closest('button.play')) { if (!S.recording) run('play', [addr, n]); return; }
+});
+takes.addEventListener('focusin', e => {
+  if (e.target.classList.contains('cm')) selectRow(e.target.closest('.take'), true);
+});
+takes.addEventListener('keydown', e => {
+  if (!e.target.classList.contains('cm')) return;
+  if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+  if (e.key === 'Escape') { e.preventDefault(); e.target.value = e.target.dataset.orig; e.target.blur(); }
+});
+takes.addEventListener('focusout', e => {
+  const el = e.target; if (!el.classList.contains('cm')) return;
+  const row = el.closest('.take');
+  if (el.value !== el.dataset.orig) {
+    el.dataset.orig = el.value;
+    run('comment', [M.now.num + row.dataset.part, row.dataset.n, el.value.replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 500)]);
+  } else if (takesStale) setTimeout(renderTakes, 0);
+});
+
+$('map').addEventListener('click', e => {
+  const ch = e.target.closest('.ch');
+  if (ch) {
+    const open = LS('open') || {}, k = ch.dataset.ch;
+    open[k] = !open[k]; LS('open', open); renderMap(null); return;
+  }
+  const s = e.target.closest('.sec');
+  if (!s || S.recording || busy || !M || s.dataset.num === M.now.num) return;
+  run('goto', [s.dataset.num]);
+});
+
+function firstMatch() {
+  const q = $('find').value.trim().toLowerCase();
+  if (!q || !M) return null;
+  const all = M.chapters.flatMap(c => c.sections);
+  if (ADDR.test(q) && all.some(s => s.num === q.replace(/[a-z]$/, ''))) return q;
+  const el = $('map').querySelector('.sec');
+  return el ? el.dataset.num : null;
+}
+$('find').addEventListener('input', () => M && renderMap(null));
+$('find').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const t = firstMatch();
+    if (t && !S.recording && !busy && t !== M.now.num + M.now.part) run('goto', [t]);
+  }
+  if (e.key === 'Escape') { e.preventDefault(); e.target.value = ''; e.target.blur(); if (M) renderMap('near'); }
+});
+$('left').addEventListener('change', e => { LS('left', e.target.checked); e.target.blur(); if (M) renderMap('near'); });
+
+document.addEventListener('keydown', e => {
+  const a = document.activeElement;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'checkbox'))) return;
+  if (e.key === '/' || (!e.key && e.code === 'Slash')) { e.preventDefault(); $('find').focus(); $('find').select(); return; }
+  if (/^[0-5]$/.test(e.key) && sel && M) {
+    e.preventDefault();
+    run('rate', [M.now.num + sel.part, String(sel.take), e.key]);
+  }
+});
+
+function outOpen(on, save) {
+  $('out').hidden = !on; $('outtog').textContent = on ? '[-]' : '[+]';
+  if (save) localStorage.setItem('rtm-nav:out', on ? '1' : '');
+}
+$('outbar').addEventListener('click', () => outOpen($('out').hidden, true));
+outOpen(!!localStorage.getItem('rtm-nav:out'), false);
+
+loadMap(); poll();
+setInterval(tick, 250);
+setInterval(() => { if (!busy) loadMap(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadMap(); poll(); } });
+</script></body></html>"""
+
+
+# ── the source tab ─────────────────────────────────────────────────────────
+SOURCE = r"""<!doctype html><html><head><meta charset="utf-8">
+<title>source</title>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+* { box-sizing: border-box; border-radius: 0 !important; }
+body { background: var(--bg); color: var(--phosphor); margin: 0;
+       font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.4em;
+       text-shadow: 0 0 6px currentColor; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg);
+         border-bottom: 3px double var(--phosphor-dim); padding: 8px 14px 7px; }
+.hl { display: flex; gap: 2.5ch; align-items: baseline; white-space: nowrap; }
+#sec { font-family: 'VT323', monospace; font-size: 28px; line-height: 1.05; color: var(--phosphor-white);
+       overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#range, #doc { color: var(--phosphor-dim); }
+#doc { margin-left: auto; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 12px; }
+#subs { font-size: 12px; line-height: 1.45em; color: var(--phosphor-dim); margin-top: 2px; }
+#subs a { color: inherit; cursor: var(--cursor-pointer, pointer); }
+#subs a:hover { color: var(--phosphor); }
+main { padding: 12px 14px 50vh; }
+figure { margin: 0 0 16px; scroll-margin-top: var(--hh, 90px); }
+figcaption { color: var(--phosphor-dim); font-size: 12px; }
+.pg { width: 100%; aspect-ratio: var(--ar, 0.707); border: 1px solid var(--phosphor-dim);
+      background: var(--phosphor-deep); }
+.pg img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.note { color: var(--phosphor-dim); }
+.err { color: var(--ansi-bright-red); }
+</style></head><body>
+<header id="hdr">
+  <div class="hl"><span id="sec">--</span><span id="range"></span><span id="doc"></span></div>
+  <div id="subs"></div>
+</header>
+<main id="pages"><p class="note">waiting for the map ...</p></main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
+  c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const FALLBACK = {id: 'ldn-rtm', name: 'LDN RTM', source: null};
+const MAX = 40;
+let key = '';
+
+function jump(p) {
+  const f = document.getElementById('p' + p);
+  if (f) f.scrollIntoView({block: 'start'});
+}
+function fromHash() { const m = /^#p(\d+)$/.exec(location.hash); if (m) jump(m[1]); }
+
+function build(j) {
+  const s = j.series || FALLBACK, n = j.now, src = s.source;
+  document.title = s.name + ' -- ' + (src ? src.label : 'source');
+  $('sec').textContent = n.num + '  ' + n.title;
+  if (!src || !src.pdf || n.page == null) {
+    $('range').textContent = ''; $('doc').textContent = ''; $('subs').innerHTML = '';
+    $('pages').innerHTML = '<p class="note">' + (!src ? 'this series names no source document.'
+      : !src.pdf ? 'the source document is not on this machine.' : 'this section names no page.') + '</p>';
+    return;
+  }
+  const end = Math.min(n.page + n.span - 1, n.page + MAX - 1, src.pages || Infinity);
+  $('range').textContent = 'p.' + n.page + (end > n.page ? '–' + end : '') + ' · ' + (end - n.page + 1)
+    + (end > n.page ? ' pp' : ' p') + (n.span > MAX ? ' (the first ' + MAX + ' of ' + n.span + ')' : '');
+  $('doc').textContent = src.title || src.label || '';
+  $('subs').innerHTML = (n.subsections || []).map(x => '<a data-p="' + x.page + '">' + esc(x.num) + ' '
+    + esc(x.title) + ' p.' + x.page + '</a>').join(' · ');
+  const v = encodeURIComponent((s.id || '') + ':' + (src.pages || ''));
+  let h = '';
+  for (let p = n.page; p <= end; p++)
+    h += '<figure id="p' + p + '"><figcaption>p.' + p + '</figcaption><div class="pg"><img loading="lazy" alt="page ' + p
+      + '" src="/page/' + p + '.png?v=' + v + '"></div></figure>';
+  $('pages').innerHTML = h;
+  document.documentElement.style.setProperty('--hh', ($('hdr').offsetHeight + 8) + 'px');
+}
+
+async function load() {
+  let j;
+  try { j = await (await fetch('/map', {cache: 'no-store'})).json(); } catch (e) { return; }
+  if (j.error) { $('pages').innerHTML = '<p class="err">' + esc(j.error) + '</p>'; key = ''; return; }
+  const s = j.series || FALLBACK, src = s.source || {}, n = j.now;
+  const k = [s.id, src.pdf, n.num, n.page, n.span].join('|');
+  if (k === key) return;
+  const first = !key;
+  key = k;
+  build(j);
+  if (first && location.hash) fromHash();
+  else { if (location.hash) history.replaceState(null, '', location.pathname); window.scrollTo(0, 0); }
+}
+
+$('subs').addEventListener('click', e => {
+  const a = e.target.closest('a[data-p]'); if (!a) return;
+  history.replaceState(null, '', '#p' + a.dataset.p); jump(a.dataset.p);
+});
+window.addEventListener('hashchange', fromHash);
+// the first page that loads tells every placeholder its shape, so a jump lands true
+let shaped = false;
+document.addEventListener('load', e => {
+  const i = e.target;
+  if (shaped || i.tagName !== 'IMG' || !i.naturalHeight) return;
+  shaped = true;
+  document.documentElement.style.setProperty('--ar', i.naturalWidth / i.naturalHeight);
+}, true);
+window.addEventListener('resize', () => document.documentElement.style.setProperty('--hh', ($('hdr').offsetHeight + 8) + 'px'));
+load(); setInterval(load, 2000);
 </script></body></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
-    def _send(self, code, body, ctype="text/html; charset=utf-8"):
+    def _send(self, code, body, ctype="text/html; charset=utf-8", cache="no-store"):
         body = body if isinstance(body, bytes) else body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", cache)
         self.end_headers()
         self.wfile.write(body)
+
+    def _json(self, code, obj):
+        return self._send(code, json.dumps(obj), "application/json")
 
     def do_GET(self):
         p = urlparse(self.path).path
         if p in ("/", "/index.html"):
             return self._send(200, PAGE.replace("__BUTTONS__", json.dumps(BUTTONS)))
+        if p == "/map":
+            code, body, _d = get_map()
+            return self._send(code, body, "application/json")
+        if p == "/status":
+            return self._json(200, rec_status())
+        if p == "/source":
+            return self._send(200, SOURCE)
+        m = re.fullmatch(r"/page/(\d{1,5})\.png", p)
+        if m:
+            pdf = source_pdf()
+            if not pdf or not pdf.exists():
+                return self._send(404, "this series has no source document on disk", "text/plain")
+            try:
+                png = render_page(pdf, int(m[1]))
+            except ImportError:
+                return self._send(501, "PyMuPDF is not installed -- pip install pymupdf",
+                                  "text/plain")
+            if png is None:
+                return self._send(404, "no such page", "text/plain")
+            return self._send(200, png, "image/png", "private, max-age=86400")
         if p == "/tokens.css":
-            css = (DESIGN / "colors_and_type.css")
+            css = DESIGN / "colors_and_type.css"
             if not css.exists():
                 return self._send(404, "/* design system not found at " + str(DESIGN) + " */",
                                   "text/css")
             # rewrite the stylesheet's own relative font paths onto our /fonts/ route
             return self._send(200, css.read_text().replace("url('fonts/", "url('/fonts/"),
-                              "text/css")
+                              "text/css", "max-age=60")
         if p.startswith("/fonts/"):
             f = DESIGN / "fonts" / Path(p).name
             if f.exists():
-                return self._send(200, f.read_bytes(), "font/woff2")
+                return self._send(200, f.read_bytes(), "font/woff2", "max-age=86400")
             return self._send(404, b"", "font/woff2")
-        if p == "/status":
-            return self._send(200, json.dumps(status()), "application/json")
-        return self._send(404, "not found")
+        return self._send(404, "not found", "text/plain")
 
     def do_POST(self):
         if urlparse(self.path).path != "/run":
-            return self._send(404, "not found")
-        n = int(self.headers.get("Content-Length", 0))
+            return self._send(404, "not found", "text/plain")
+        # Only this panel's own page may run things. Any web page open in the browser
+        # can post to localhost; it cannot send JSON cross-origin without a preflight
+        # this server never answers, and it cannot forge Host or Origin.
+        mine = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") not in mine \
+                or (origin is not None and origin.split("://", 1)[-1] not in mine) \
+                or "application/json" not in self.headers.get("Content-Type", ""):
+            return self._json(403, {"cmd": "", "out": "refused: /run answers only this panel's "
+                                                      "own page", "code": 1})
         try:
-            cmd = json.loads(self.rfile.read(n))["cmd"]
+            n = int(self.headers.get("Content-Length", 0))
+            req = json.loads(self.rfile.read(n) if n else b"{}")
+            cmd, args = req["cmd"], req.get("args", [])
         except Exception:
-            return self._send(400, json.dumps({"out": "bad request", "code": 1}),
-                              "application/json")
-        # only commands this panel offers -- the browser does not get an arbitrary shell
-        if cmd not in {b[1] for b in BUTTONS}:
-            return self._send(403, json.dumps({"cmd": cmd, "out": "not an offered command",
-                                               "code": 1}), "application/json")
-        return self._send(200, json.dumps(run_rtm(cmd)), "application/json")
+            return self._json(400, {"cmd": "", "out": "bad request", "code": 1})
+        # only what the panel offers, in the shapes it offers -- no shell, ever
+        if not offered(cmd, args):
+            shown = shlex.join([str(cmd), *map(str, args if isinstance(args, list) else [args])])
+            return self._json(403, {"cmd": "rtm.py " + shown,
+                                    "out": "not an offered command", "code": 1})
+        return self._json(200, run_rtm(cmd, args))
 
     def log_message(self, *a):
         pass
 
 
-if __name__ == "__main__":
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    url = f"http://127.0.0.1:{PORT}"
-    print(f"panel on {url}   (ctrl-c to stop)")
-    threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+def main():
+    ap = argparse.ArgumentParser(description="the recording control panel")
+    ap.add_argument("--port", type=int, default=PORT)
+    ap.add_argument("--no-open", action="store_true", help="don't open a browser")
+    a = ap.parse_args()
+    srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    srv.daemon_threads = True
+    url = f"http://127.0.0.1:{a.port}"
+    print(f"panel on {url}   (ctrl-c to stop)"
+          + ("   PANEL_FAKE_REC is set -- /status reports a fake recording"
+             if FAKE_REC not in ("", "0") else ""))
+    if not a.no_open:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         print("\nstopped.")
+
+
+if __name__ == "__main__":
+    main()
