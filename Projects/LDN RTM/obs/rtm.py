@@ -26,10 +26,12 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
                                  a take, logged as [seconds from start, scene] and
                                  written to the take's sidecar as `cuts` at STOP
   python3 rtm.py zoom [left|right|up|down|wider|narrower|reset]
-                                 ZOOM's box -- the device it fills the frame with:
-                                 show it, or move it a tenth of itself and put it on
-                                 ZOOM. Kept in the state file; refused while ZOOM is
-                                 on air in a take
+                                 this section's ZOOM box -- the device it fills the
+                                 frame with: show it, or move it a tenth of itself and
+                                 put it on ZOOM; reset gives the section the default
+                                 again. One box per section, its parts sharing it, kept
+                                 in the state file and put on ZOOM at every cursor move
+                                 and at TAKE. Refused while ZOOM is on air in a take
   python3 rtm.py adopt           file takes named the old way ({slug}.mov, no -tN)
                                  as their section's next take, measured
   python3 rtm.py rate 30.1 2 4   rate take 2 of 30.1, 1–5 stars (0 clears)
@@ -48,8 +50,13 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
                                  chain first, unless --raw-voice
   python3 rtm.py voice           the voice chain: Loudon's plugins on the mic, in
                                  order, each with its saved state
-  python3 rtm.py voice edit [N]  open plugin N's window (each in turn without N);
-                                 its state is saved when the window closes
+  python3 rtm.py voice edit [N] [--take STEM] [--from SEC] [--seconds N] [--out DEVICE]
+                                 open plugin N's window (each in turn without N);
+                                 its state is saved when the window closes. While
+                                 it is open a take's mic plays on a loop through
+                                 it, after the plugins before it: the newest take
+                                 of this section unless named, from 30 s for 60 s,
+                                 to the default output unless --out
   python3 rtm.py voice add NAME  append a plugin, by name or .vst3/.component path
   python3 rtm.py voice remove N  take plugin N out; its saved state stays
   python3 rtm.py voice audition STEM [--from SEC] [--seconds N]
@@ -111,7 +118,8 @@ _said = []
 
 
 def _state_file():
-    """The whole state file: {active, cursors: {series id: {index, part, rolling?}}}.
+    """The whole state file: {active, cursors: {series id: {index, part, rolling?}},
+    zoom?: {series id: {section: box}}}.
     The old flat shape ({index, part?, recorded?}) was live-12's cursor, and reads
     as it; it is written in the new shape the first time the cursor moves. A file
     that will not read is said once and read as empty: losing the cursor is better
@@ -523,7 +531,9 @@ def build_map():
     ts = takes.get(cur["num"], [])
     nxt = rs[i + 1] if i + 1 < len(rs) else None
     order = {k: n for n, k in enumerate(CHAPTERS)}     # the series file's order; a
-    zb = zoom_box()                                     # chapter it omits comes after
+                                                        # chapter it omits comes after
+    zown = _zoom_own(cur["num"])                        # the section's ZOOM box
+    zb = zown or ZOOM_BOX
     return {
         "series": {"id": SERIES_ID, "name": SERIES_NAME,
                    "source": {"title": SOURCE.get("title"), "label": SOURCE.get("label"),
@@ -550,7 +560,9 @@ def build_map():
         "voice": voice_map(),       # the chain `process` runs the mic through
         # the scene the rolling take began on, so the panel's BODY goes back to it
         "rolling": {"scene": s["rolling"].get("scene")} if s.get("rolling") else None,
-        "zoom": {"box": list(zb), "factor": round(zoom_layout(zb)["factor"], 2)},
+        # the cursor's section's ZOOM box: its own, or the default when `own` is false
+        "zoom": {"box": list(zb), "factor": round(zoom_layout(zb)["factor"], 2),
+                 "own": zown is not None, "section": cur["num"]},
     }
 
 
@@ -608,13 +620,21 @@ def _landing_part(ts):
 
 
 def _land(s, rs, i, part=None):
+    """Every move of the cursor ends here: save it, write the card, put the section's
+    ZOOM box on ZOOM (quietly, unless ZOOM is on air and so keeps the old one)."""
     r = rs[i]
     if part is None:
         part = _landing_part(scan(rs).get(r["num"], []))
     s["index"], s["part"] = i, part
     save(s)
     write_card(r, part)
-    return cmd_show(None)
+    rc = cmd_show(None)
+    z = _zoom_follow()
+    if z == "on air" or z.startswith("failed"):
+        print(f"    {ZOOM} keeps the box it shows" +
+              (" — it is on air; TAKE puts this section's on" if z == "on air"
+               else f" ({z}); TAKE tries again"))
+    return rc
 
 
 def _proposed(rs):
@@ -851,8 +871,11 @@ EXPECT = {
 # as BODY, the mics included: they are scene items, not global audio, and a scene
 # without them is silence (OBS has no global audio set, checked 2026-12-05). It is
 # not a body: a missing or misbuilt ZOOM is a warning, never a reason to refuse a take.
-# The box is in BODY's canvas pixels -- what a frame of BODY shows -- and lives in the
-# state file, so it holds across takes and sessions; `rtm.py zoom` moves it.
+# The box is in BODY's canvas pixels -- what a frame of BODY shows. Each section has
+# its own, since each section teaches a different device; one it has not been given is
+# the default, ZOOM_BOX. They live in the state file, so they hold across takes and
+# sessions; `rtm.py zoom` moves the cursor's section's box, and every cursor move and
+# TAKE puts the section's box on ZOOM -- never while ZOOM is on air or OBS records.
 ZOOM = "ZOOM"
 # The Arpeggiator's panel in Device View, Live 12 at 150%, measured on the capture
 # 2026-12-05: source x 747-1840, y 1560-2123, inside the chain's dark frame.
@@ -880,22 +903,53 @@ def _items(o, scene):
     return [i["sourceName"] for i in sorted(its, key=lambda i: i["sceneItemIndex"])]
 
 
-def zoom_box():
-    """The ZOOM box from the state file, (x0, y0, x1, y1) in BODY's pixels; the default
-    when there is none, or what is there will not read as a box on the canvas."""
-    z = _state_file().get("zoom")
+def _zoom_boxes(raw):
+    """The state file's `zoom` in its shape now: {series id: {section: box}}, a box for
+    each section, kept per series as the cursors are, because section numbers are the
+    series' own. The first ZOOM kept one bare list for everything; it was set on 30.1,
+    the Arpeggiator, so it reads as live-12's 30.1."""
+    z = raw.get("zoom")
+    if isinstance(z, list):
+        return {DEFAULT_SERIES: {"30.1": z}}
+    if not isinstance(z, dict):
+        return {}
+    return {k: dict(v) for k, v in z.items() if isinstance(v, dict)}
+
+
+def _zoom_own(num=None):
+    """Section `num`'s own box -- the cursor's section when none is named -- as
+    (x0, y0, x1, y1) in BODY's pixels, or None when it has none, or what is kept will
+    not read as a box on the canvas. A part has no box of its own: it shares its
+    section's, because a part is more of the same device."""
+    if num is None:
+        num = current()[2]["num"]
+    z = _zoom_boxes(_state_file()).get(SERIES_ID, {}).get(num)
     W, H = EXPECT["canvas"]
-    if isinstance(z, list) and len(z) == 4 and all(isinstance(v, (int, float)) for v in z):
+    if isinstance(z, list) and len(z) == 4 \
+            and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in z):
         x0, y0, x1, y1 = (int(round(v)) for v in z)
         if 0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H \
                 and x1 - x0 >= ZOOM_MIN[0] and y1 - y0 >= ZOOM_MIN[1]:
             return x0, y0, x1, y1
-    return ZOOM_BOX
+    return None
 
 
-def _zoom_save(box):
+def zoom_box(num=None):
+    """The ZOOM box for section `num`, the cursor's when none is named: its own, else
+    the default, ZOOM_BOX."""
+    return _zoom_own(num) or ZOOM_BOX
+
+
+def _zoom_save(num, box):
+    """Keep `box` as section `num`'s own; None forgets it, so the default is back."""
     raw = _state_file()
-    raw["zoom"] = list(box)
+    z = _zoom_boxes(raw)
+    mine = z.setdefault(SERIES_ID, {})
+    if box is None:
+        mine.pop(num, None)
+    else:
+        mine[num] = list(box)
+    raw["zoom"] = {k: v for k, v in z.items() if v}
     _write(STATE, json.dumps(raw, indent=2))
 
 
@@ -981,6 +1035,46 @@ def _zoom_apply(o, box):
     return lay
 
 
+def _zoom_shows(o, lay):
+    """Does ZOOM's Screen show this layout now? The crop and scale decide the rest."""
+    st = o.transform(ZOOM, "Screen")
+    c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
+    return c == lay["crop"] and _near(st["scaleX"], lay["scale"], 0.001), c
+
+
+def _zoom_follow(o=None):
+    """Put the cursor's section's box on ZOOM: after every move of the cursor, and at
+    TAKE once the title card is up. Only while OBS is not recording and ZOOM is not the
+    program scene, so a box never jumps on air; it writes only ZOOM's own two items,
+    and only when they show something else. Never raises: a move or a take must not
+    fail on ZOOM. Says what happened -- "on", "shows", "on air", "recording", "no
+    scene", "unreachable", or "failed: why" -- and leaves the saying to its caller."""
+    mine = o is None
+    try:
+        if mine:
+            try:
+                o = Obs(timeout=2)
+            except ObsError:
+                return "unreachable"
+        if o.call("GetRecordStatus")["outputActive"]:
+            return "recording"
+        sl = o.call("GetSceneList")
+        if ZOOM not in {x["sceneName"] for x in sl["scenes"]}:
+            return "no scene"
+        if sl.get("currentProgramSceneName") == ZOOM:
+            return "on air"
+        box = zoom_box()
+        if _zoom_shows(o, zoom_layout(box))[0]:
+            return "shows"
+        _zoom_apply(o, box)
+        return "on"
+    except Exception as e:
+        return f"failed: {e}"
+    finally:
+        if mine and o is not None:
+            o.close()
+
+
 def _zoom_silent(o):
     """Why a cut to ZOOM would lose sound, or None: the mic and Live are scene items,
     so each must be in ZOOM, switched on, and the very source BODY carries."""
@@ -999,8 +1093,10 @@ def _zoom_silent(o):
     return None
 
 
-def _zoom_check(o, scenes, note):
-    """ZOOM's problems, as warnings: a take never waits on ZOOM."""
+def _zoom_check(o, scenes, note, box_follows=False):
+    """ZOOM's problems, as warnings: a take never waits on ZOOM. `box_follows` is TAKE,
+    which puts the section's box on ZOOM itself once the card is up, so a box ZOOM does
+    not show yet is not one to warn of."""
     if ZOOM not in scenes:
         return [f"no {ZOOM} scene — `rtm.py scenes` builds it; takes roll without it"]
     warn = []
@@ -1019,9 +1115,10 @@ def _zoom_check(o, scenes, note):
     W, H = EXPECT["canvas"]
     st = o.transform(ZOOM, "Screen")
     c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
-    if c != lay["crop"] or not _near(st["scaleX"], lay["scale"], 0.001):
-        warn.append(f"{ZOOM}'s Screen is crop{c} scale {st['scaleX']:.3f}, not the box's "
-                    f"crop{lay['crop']} scale {lay['scale']:.3f} — `rtm.py zoom` puts it back")
+    if not box_follows and (c != lay["crop"] or not _near(st["scaleX"], lay["scale"], 0.001)):
+        warn.append(f"{ZOOM}'s Screen is crop{c} scale {st['scaleX']:.3f}, not this "
+                    f"section's box, crop{lay['crop']} scale {lay['scale']:.3f} — TAKE "
+                    f"puts it on, or a nudge")
     if not _near(st["scaleX"], st["scaleY"], 0.001):
         warn.append(f"{ZOOM}'s Screen is stretched ({st['scaleX']:.3f} x "
                     f"{st['scaleY']:.3f}) — `rtm.py zoom` puts it back")
@@ -1050,8 +1147,9 @@ def _zoom_check(o, scenes, note):
     return warn
 
 
-def check(o=None, quiet=False):
-    """Verify the rig. Returns a list of problems; empty means ready."""
+def check(o=None, quiet=False, box_follows=False):
+    """Verify the rig. Returns a list of problems; empty means ready. `box_follows`: the
+    caller (TAKE) puts the section's box on ZOOM itself, after this."""
     bad, note = [], (lambda m: None if quiet else print(m))
     own = o is None
     if own:
@@ -1127,7 +1225,7 @@ def check(o=None, quiet=False):
 
         # ZOOM warns and never refuses. A missing one is said only when asked; a
         # broken one is said even to TAKE, because it bites at the cut, mid-take.
-        for w in _zoom_check(o, scenes, note):
+        for w in _zoom_check(o, scenes, note, box_follows):
             if not quiet or ZOOM in scenes:
                 print(f"  ! warning: {w}")
 
@@ -1275,15 +1373,20 @@ def _like_body(o, scene, scenes, src, names):
 
 
 def cmd_zoom(a):
-    """No argument: the zoom box, what ZOOM makes of it, and whether ZOOM shows it.
-    A move nudges the box, saves it in the state file and puts it on ZOOM. Refused
-    while ZOOM is on air in a take, where every step would be recorded as a jump:
-    cut to the body, move it, cut back. With OBS shut the box is only saved."""
+    """No argument: the cursor's section's box -- its own, or the default when it has
+    none -- what ZOOM makes of it, and whether ZOOM shows it. A move nudges that box,
+    keeps it as the section's own in the state file and puts it on ZOOM; `reset`
+    forgets the section's own, so it has the default again. A part shares its
+    section's box. Refused while ZOOM is on air in a take, where every step would be
+    recorded as a jump: cut to the body, move it, cut back. With OBS shut the box is
+    only saved."""
     if len(a) > 1 or (a and a[0] not in ZOOM_MOVES):
-        print("zoom [" + " | ".join(ZOOM_MOVES) + "] — the ZOOM scene's box; "
+        print("zoom [" + " | ".join(ZOOM_MOVES) + "] — this section's ZOOM box; "
               "no argument shows it")
         return 1
-    box = zoom_box()
+    num = current()[2]["num"]
+    own = _zoom_own(num)
+    box = own or ZOOM_BOX
     try:
         o = Obs(timeout=2)
     except ObsError:
@@ -1297,20 +1400,23 @@ def cmd_zoom(a):
             rec = o.call("GetRecordStatus")["outputActive"]
         if not a:
             lay = zoom_layout(box)
-            print(f"zoom {_zoom_line(box, lay)}")
+            print(f"zoom {num}: " + ("its own box" if own else
+                                     f"the default box — {num} has none of its own")
+                  + f", {lay['factor']:.2f}x BODY")
+            print(f"  {_zoom_line(box, lay)}")
             print(f"  crop on the Screen source (left, top, right, bottom): {lay['crop']}")
             if not o:
                 print("  OBS is not running")
             elif not there:
                 print(f"  no {ZOOM} scene yet — `rtm.py scenes` builds it with this box")
             else:
-                st = o.transform(ZOOM, "Screen")
-                c = (st["cropLeft"], st["cropTop"], st["cropRight"], st["cropBottom"])
-                if c == lay["crop"] and _near(st["scaleX"], lay["scale"], 0.001):
+                shows, c = _zoom_shows(o, lay)
+                if shows:
                     print(f"  {ZOOM} shows it" + (", on air now" if on_air else ""))
                 else:
-                    print(f"  {ZOOM} shows crop{c} instead — `rtm.py scenes` puts the "
-                          f"box on it")
+                    print(f"  {ZOOM} shows crop{c} instead — " +
+                          ("it is on air, so it keeps that until TAKE or a nudge"
+                           if on_air else "TAKE puts this box on it, or a nudge"))
             return 0
         if rec and on_air:
             print(f"{ZOOM} is on air in a take — the move would be recorded. "
@@ -1321,14 +1427,15 @@ def cmd_zoom(a):
             print(f"zoom {a[0]}: the box is at the edge of the screen, or as small as it "
                   f"goes — nothing moved")
             return 0
-        _zoom_save(new)
+        _zoom_save(num, None if a[0] == "reset" else new)
         lay = _zoom_apply(o, new) if o and there else zoom_layout(new)
-        print(f"zoom {a[0]}: {_zoom_line(new, lay)}")
+        print(f"zoom {a[0]} on {num}: {_zoom_line(new, lay)}"
+              + (" — the default" if a[0] == "reset" else ""))
         if o and there:
             print(f"  on {ZOOM}" + (", on air" if on_air else ""))
         elif not o:
             print(f"  saved; OBS is not running — it goes on {ZOOM} at the next move "
-                  f"or `rtm.py scenes`")
+                  f"or TAKE")
         else:
             print(f"  saved; no {ZOOM} scene yet — `rtm.py scenes` builds it with this box")
         return 0
@@ -1461,6 +1568,9 @@ def cmd_show(_):
     else:
         print(f"    TAKE records {n['num']}{n['part']} t{n['next_take']}")
     print(f"    {n['status']} · {tot['done']}/{tot['sections']} done")
+    z = m["zoom"]
+    print(f"    ZOOM box {z['factor']:.2f}x BODY, "
+          + ("this section's own" if z["own"] else "the default"))
     _legacy_notice(m["legacy"])
     return 0
 
@@ -1574,6 +1684,20 @@ def cmd_take(a):
         print("take takes nothing, or `clip` for the cam sized for Live's Clip View")
         return 1
     body = "BODY CLIP" if a else DEFAULT_BODY
+    # A plugin window open with its loop playing would be recorded: the loop goes out
+    # the MiniFuse, whose loopback is OBS's Live track. `voice edit` keeps its work
+    # folder, named for its pid, exactly as long as the window is open.
+    rev = TAKES / ".review"
+    for w in (sorted(rev.glob(".voice-edit-*")) if rev.is_dir() else []):
+        try:
+            os.kill(int(w.name.rsplit("-", 1)[1]), 0)       # still running?
+        except (ValueError, ProcessLookupError):
+            continue                                       # left by a crashed edit
+        except PermissionError:
+            pass
+        print("NOT READY — a plugin window from `voice edit` is open and playing a take; "
+              "close it first, or its loop would be recorded on the Live track")
+        return 1
     s, rs, r = current()
     part = s["part"]
     write_card(r, part)
@@ -1582,7 +1706,7 @@ def cmd_take(a):
         if not o.call("GetRecordStatus")["outputActive"]:
             _staging().mkdir(parents=True, exist_ok=True)
             o.call("SetRecordDirectory", {"recordDirectory": str(_staging())})
-        bad = check(o, quiet=True)
+        bad = check(o, quiet=True, box_follows=True)
         if bad:
             print("NOT READY — fix these first:")
             for b in bad:
@@ -1590,6 +1714,11 @@ def cmd_take(a):
             return 1
         n = next_take(r, part)
         o.call("SetCurrentProgramScene", {"sceneName": "TITLE"})
+        # the section's box on ZOOM, now the card is up and before the roll: ZOOM is off
+        # air whatever was up before, so a box left from another section is put right
+        z = _zoom_follow(o)
+        if z.startswith("failed"):
+            print(f"  ! warning: {ZOOM} keeps the box it had ({z}) — rolling anyway")
         time.sleep(0.4)
         o.call("StartRecord")
         try:
@@ -2257,7 +2386,9 @@ AB_GAP = 1.5        # seconds of silence between raw and chain in an audition
 WAV_RATE = 48000 * 2 * 4    # bytes a second of the chain's working audio: 48 kHz
                             # stereo 32-bit float
 VOICE_USAGE = """voice                    the chain, each plugin with its saved state
-voice edit [N]           open plugin N's window (each in turn without N); save on close
+voice edit [N] [--take STEM] [--from SEC] [--seconds N] [--out DEVICE]
+                         open plugin N's window (each in turn without N), a take
+                         playing through it on a loop; save on close
 voice add NAME-OR-PATH   append a plugin, by name or by its .vst3/.component path
 voice remove N           take plugin N out of the chain; its saved state stays
 voice audition STEM [--from SEC] [--seconds N]
@@ -2514,39 +2645,158 @@ def _voice_list():
     return 0
 
 
+EDIT_FROM, EDIT_SECONDS = 30.0, 60.0   # the excerpt `voice edit` loops, unless told
+EDIT_GAIN = (-20.0, 30.0)              # the most the loop is moved to the mic anchor
+
+
+def _edit_take(name):
+    """The take `voice edit` loops -> (video, its short name), or (None, why). The one
+    named; else the newest take of the cursor's section, by the file's time -- the
+    one just recorded; else the newest take anywhere."""
+    _, rs, r = current()
+    takes = [(n, t) for n, ts in scan(rs).items() for t in ts
+             if (TAKES / t["file"]).is_file()]
+    short = lambda n, t: f"{n}{t['part']} t{t['take']}"
+    if name:
+        stem = Path(name).stem if Path(name).suffix.lower() in VIDEO else name
+        hit = next(((TAKES / t["file"], short(n, t)) for n, t in takes
+                    if Path(t["file"]).stem == stem), None)
+        if hit is None and TAKES.is_dir():      # a take whose row has gone still plays
+            src = next((p for p in sorted(TAKES.iterdir())
+                        if p.stem == stem and p.suffix.lower() in VIDEO), None)
+            hit = (src, stem) if src else None
+        return hit or (None, f"no take named {stem!r} in {TAKES} -- the take's file "
+                             f"name without its extension")
+    newest = lambda ts: max(ts, key=lambda x: (TAKES / x[1]["file"]).stat().st_mtime,
+                            default=None)
+    got = newest([x for x in takes if x[0] == r["num"]]) or newest(takes)
+    return (TAKES / got[1]["file"], short(*got)) if got else (None, f"no takes in {TAKES}")
+
+
+def _edit_loop(chain, c, src, frm, secs, work):
+    """What plugin c hears in its window: the take's mic from frm for secs, through
+    every plugin before c with its saved state, as `process` will hand it over. The
+    plugins before it start PREROLL earlier, so an adaptive one has learned the room,
+    and that lead is trimmed off. -> (wav, its loudness), or (None, why)."""
+    work.mkdir(parents=True, exist_ok=True)
+    pre = min(PREROLL, frm)
+    raw, loop = work / "loop.0.wav", work / f"loop-{c['n']}.wav"
+    ok, why = _extract_mic(src, raw, frm - pre, secs + pre)
+    if not ok:
+        return None, f"the mic track would not extract ({why})"
+    before = []
+    for x in chain[:c["n"] - 1]:
+        if x["missing"]:
+            print(f"  ! {x['name']} is not installed -- the loop goes on without it")
+        else:
+            before.append(x)
+    if before:
+        print(f"  the loop goes through {' → '.join(x['name'] for x in before)} first, "
+              f"as `process` runs it", flush=True)
+        done = _chain_run(before, {"loop": raw}, work)
+        if "loop" not in done:
+            return None, "the plugins before it did not render the excerpt"
+        raw = done["loop"]
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw),
+                        "-af", f"atrim=start={pre:.3f},asetpts=PTS-STARTPTS",
+                        "-c:a", "pcm_f32le", str(loop)],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    raw.unlink(missing_ok=True)
+    if p.returncode != 0 or not loop.exists():
+        return None, f"the excerpt would not trim ({p.stderr.strip()[:200]})"
+    return loop, _lufs(loop)
+
+
 def cmd_voice_edit(a):
     """Open each plugin's own window in turn, or plugin N's; its state is saved when
-    the window closes. Long-running by nature: it waits on Loudon. RTM_VOICE_CLOSE_AFTER
-    (seconds) closes each window itself -- the test hook for a run with nobody there."""
+    the window closes. While it is open, an excerpt of a take plays on a loop through
+    the plugin, so every knob is heard as it moves (_edit_take, _edit_loop, and
+    voice.py's Loop); with no take, the window opens silent. Long-running by nature:
+    it waits on Loudon. RTM_VOICE_CLOSE_AFTER (seconds) closes each window itself --
+    the test hook for a run with nobody there."""
     chain = voice_chain()
     if not chain:
         print("no voice chain -- `rtm.py voice add <plugin>` first")
         return 1
-    if a and not (len(a) == 1 and a[0].isdigit() and 1 <= int(a[0]) <= len(chain)):
-        print(f"voice edit [N] -- N is 1 to {len(chain)}; `rtm.py voice` lists them")
+    opts, rest, i = {}, [], 0
+    while i < len(a):
+        if a[i] in ("--take", "--from", "--seconds", "--out") and i + 1 < len(a):
+            opts[a[i]], i = a[i + 1], i + 2
+        else:
+            rest, i = rest + [a[i]], i + 1
+    frm = _float(opts.get("--from", EDIT_FROM))
+    secs = _float(opts.get("--seconds", EDIT_SECONDS))
+    if (len(rest) > 1 or rest and not (rest[0].isdigit() and 1 <= int(rest[0]) <= len(chain))
+            or frm is None or secs is None or frm < 0 or secs <= 0):
+        print(f"voice edit [N] [--take STEM] [--from SEC] [--seconds N] [--out DEVICE] -- "
+              f"N is 1 to {len(chain)}; `rtm.py voice` lists them")
         return 1
+    # Refused while a take rolls, read from the state file, never by asking OBS: a
+    # window opening mid-take takes the keyboard from Live, and the loop plays to the
+    # Mac's default output, which is the MiniFuse -- whose loopback is how Live reaches
+    # OBS (PROGRAM_SOURCE), so the loop would be recorded into the take.
     roll = state().get("rolling")
-    if roll:     # the state file, not OBS: a window opening mid-take takes the keyboard
+    if roll:
         print(f"a take is rolling ({roll.get('num')}{roll.get('part', '')}) -- a plugin "
-              f"window would take the keyboard from Live; `rtm.py stop` first")
+              f"window would take the keyboard from Live, and its loop could land in the "
+              f"recording; `rtm.py stop` first")
         return 1
-    picks = [chain[int(a[0]) - 1]] if a else chain
+    picks = [chain[int(rest[0]) - 1]] if rest else chain
+    src, label = _edit_take(opts.get("--take"))
+    if src is None and "--take" in opts:
+        print(label)
+        return 1
+    out = opts.get("--out")
+    if src is None:
+        print(f"nothing to play ({label}) -- the window opens silent")
+    else:
+        dur = _probe(src)["seconds"]
+        if dur is not None and frm >= dur:
+            if "--from" in opts:
+                print(f"{src.stem} is {_clock(dur)} long -- --from {frm:g} is past its end")
+                return 1
+            frm = max(0.0, dur - secs)        # a short take: its last minute, or all of it
+        secs = min(secs, dur - frm) if dur is not None else secs
+        label = f"{label} {_clock(frm)}–{_clock(frm + secs)}"
+        if not out or AUDIO_DEVICE_HINT.lower() in out.lower():
+            print(f"  ! it plays to {out or 'the default output'}: the {AUDIO_DEVICE_HINT}'s "
+                  f"loopback is how Live reaches OBS, so the loop can land in a recording "
+                  f"-- never start a take with this window open")
     close = os.environ.get("RTM_VOICE_CLOSE_AFTER")
+    work = TAKES / ".review" / f".voice-edit-{os.getpid()}"
     fail = 0
-    for c in picks:
-        if c["missing"]:
-            print(f"  ! {c['n']} {c['name']} is not installed at {c['plugin']} -- skipped")
-            fail += 1
-            continue
-        print(f"opening {c['name']} -- loading can take a minute the first time; "
-              f"close its window to save", flush=True)
-        try:
-            rc = _host(["edit", str(c["plugin"]), str(c["state"]),
-                        *(["--close-after", close] if close else [])])
-        except KeyboardInterrupt:
-            print(f"  interrupted -- {c['name']}'s window closed, nothing saved")
-            return 130
-        fail += rc != 0
+    try:
+        for c in picks:
+            if c["missing"]:
+                print(f"  ! {c['n']} {c['name']} is not installed at {c['plugin']} -- skipped")
+                fail += 1
+                continue
+            print(f"opening {c['name']} -- loading can take a minute the first time; "
+                  f"close its window to save", flush=True)
+            play = []
+            if src is not None:
+                # built again for each plugin: the one before it may just have changed
+                loop, lufs = _edit_loop(chain, c, src, frm, secs, work)
+                if loop is None:
+                    print(f"  no sound: {lufs} -- the window opens silent")
+                else:
+                    # the plugin hears the mic at its own level, as in `process`; the
+                    # gain comes after it (voice.py), for the ear only
+                    g = (0.0 if lufs is None or not math.isfinite(lufs) else
+                         max(EDIT_GAIN[0], min(EDIT_GAIN[1], MIC_LUFS - lufs)))
+                    print(f"  the loop reaches {c['name']} at {_db(lufs)} LUFS; you hear "
+                          f"it {g:+.1f} dB after it, at the mic anchor ({_db(MIC_LUFS)})")
+                    play = ["--play", str(loop), "--gain", f"{g:.2f}", "--label", label,
+                            *(["--out", out] if out else [])]
+            try:
+                rc = _host(["edit", str(c["plugin"]), str(c["state"]), *play,
+                            *(["--close-after", close] if close else [])])
+            except KeyboardInterrupt:
+                print(f"  interrupted -- {c['name']}'s window closed, nothing saved")
+                return 130
+            fail += rc != 0
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
     return 1 if fail else 0
 
 

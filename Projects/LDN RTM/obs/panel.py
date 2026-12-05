@@ -27,11 +27,16 @@ and answers at once, and the page polls /jobs.
   GET  /jobs        the background jobs: running or done, exit code, output so far
   GET  /source      the source tab: the cursor's pages, following it
   GET  /page/N.png  page N of the series' source document, rendered at 2x
+  GET  /zoom.jpg    the ZOOM scene as OBS renders it, 384x216 JPEG, cached about a
+                    second and shared by every tab; 204 when OBS or ZOOM is not there
   GET  /tokens.css  the design system's tokens, and /fonts/ its fonts
 
 The third row cuts mid-take: BODY and ZOOM, lit while their scene is on air, keys B
 and Z; BODY goes back to the scene the take began on, so it reads CLIP in a TAKE
-CLIP. Beside them, ZOOM's box and its nudges, locked while ZOOM is on air in a take.
+CLIP. Beside them, the section's ZOOM box and its nudges, locked while ZOOM is on air
+in a take. To the right of the three rows, ZOOM itself, small: a screenshot every
+1.5 s and straight after every command, so a nudge can be seen while BODY is on air.
+Its frame lights while ZOOM is on air; it stops asking while the page is hidden.
 
 PANEL_FAKE_REC=S makes /status report a recording that began S seconds before the
 panel started, so the recording lock and the cap colours can be checked with OBS
@@ -43,6 +48,7 @@ instrument, not a teaching artifact. Tokens and fonts are served from the real
 design system rather than copied, so the panel drifts when the system does.
 """
 import argparse
+import base64
 import json
 import os
 import re
@@ -97,14 +103,14 @@ BUTTONS = [
       "scene", "any"),
      None,
      "box",
-     ("◀", "zoom left", "move the zoom box left, a tenth of its width", "nudge", "box"),
-     ("▶", "zoom right", "move the zoom box right, a tenth of its width", "nudge", "box"),
-     ("▲", "zoom up", "move the zoom box up, a tenth of its height", "nudge", "box"),
-     ("▼", "zoom down", "move the zoom box down, a tenth of its height", "nudge", "box"),
-     ("◂▸", "zoom wider", "widen the box to the right, a tenth -- more of the chain; it zooms out once the picture is full width", "nudge", "box"),
-     ("▸◂", "zoom narrower", "narrow the box from the right, a tenth -- less of the chain",
+     ("◀", "zoom left", "move this section's zoom box left, a tenth of its width", "nudge", "box"),
+     ("▶", "zoom right", "move this section's zoom box right, a tenth of its width", "nudge", "box"),
+     ("▲", "zoom up", "move this section's zoom box up, a tenth of its height", "nudge", "box"),
+     ("▼", "zoom down", "move this section's zoom box down, a tenth of its height", "nudge", "box"),
+     ("◂▸", "zoom wider", "widen this section's box to the right, a tenth -- more of the chain; it zooms out once the picture is full width", "nudge", "box"),
+     ("▸◂", "zoom narrower", "narrow this section's box from the right, a tenth -- less of the chain",
       "nudge", "box"),
-     ("↺", "zoom reset", "the box back to the default: the first device right of the cam",
+     ("↺", "zoom reset", "this section's box back to the default: the first device right of the cam",
       "nudge", "box")],
 ]
 
@@ -193,6 +199,7 @@ def run_rtm(cmd, args):
         _gen[0] += 1          # whatever ran may have moved the cursor or the files:
         _map["t"] = -1e9      # the next /map reads afresh
         _st["t"] = -1e9       # and the next /status: a cut has moved the program scene
+        _zp["t"] = -1e9       # and the next /zoom.jpg: a nudge or a move has moved the box
     return res
 
 
@@ -318,6 +325,39 @@ def rec_status():
             pass
         _st.update(t=time.monotonic(), v=v)
         return v
+
+
+# ── the ZOOM preview: a small screenshot, shared ───────────────────────────
+# GetSourceScreenshot of ZOOM at 384x216 took about 5 ms of OBS's time (median of 15,
+# 4.4-8.9 ms, a fresh connection included) on 2026-12-05, measured with OBS idle; at
+# most one a second, however many tabs ask. A screenshot reads and changes nothing.
+ZPREV_TTL, ZPREV_W, ZPREV_H, ZPREV_Q = 1.0, 384, 216, 70
+_zp_lock = threading.Lock()
+_zp = {"t": -1e9, "jpg": None}
+
+
+def zoom_preview():
+    """ZOOM as OBS renders it, as JPEG bytes -- or None when OBS is shut or there is no
+    ZOOM scene. A dead OBS costs a second at most, as for /status."""
+    with _zp_lock:
+        if time.monotonic() - _zp["t"] < ZPREV_TTL:
+            return _zp["jpg"]
+        g, jpg = _gen[0], None
+        try:
+            if str(HERE) not in sys.path:
+                sys.path.insert(0, str(HERE))
+            from obs import Obs
+            with Obs(timeout=1.0) as o:
+                r = o.call("GetSourceScreenshot", {
+                    "sourceName": "ZOOM", "imageFormat": "jpg", "imageWidth": ZPREV_W,
+                    "imageHeight": ZPREV_H, "imageCompressionQuality": ZPREV_Q}, tolerate=True)
+            if r and r.get("imageData"):
+                jpg = base64.b64decode(r["imageData"].split(",", 1)[1])
+        except Exception:
+            pass
+        # a command that ran meanwhile may have moved the box: keep this one only if not
+        _zp.update(t=time.monotonic() if _gen[0] == g else -1e9, jpg=jpg)
+        return jpg
 
 
 # ── the source document's pages ────────────────────────────────────────────
@@ -477,6 +517,19 @@ button.cmd.scene.on:disabled { opacity: .6; }
 button.cmd.nudge { padding: 6px 0; min-width: 4.5ch; letter-spacing: 0; }
 .crow .clbl { align-self: center; color: var(--phosphor-dim); font-size: 12px; letter-spacing: 1px;
               text-transform: uppercase; white-space: nowrap; }
+/* ZOOM, small, to the right of the three rows: as tall as they are, 16:9 */
+.cmdsz { display: flex; gap: 8px; align-items: stretch; }
+.cmdsz .cmds { flex: 1; min-width: 0; }
+.zprev { flex: none; width: 208px; position: relative; border: 1px solid var(--phosphor-dim);
+         background: var(--bg); }
+.zprev.on { border-color: var(--phosphor); }
+.zprev img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.zprev .zl { position: absolute; top: -0.78em; left: 1ch; background: var(--bg); padding: 0 0.6ch;
+             color: var(--phosphor-dim); font-size: 12px; line-height: 1.4em; letter-spacing: 1px; }
+.zprev.on .zl { color: var(--phosphor); }
+.zprev .zn { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+             color: var(--phosphor-dim); font-size: 12px; }
+.zprev.none img { visibility: hidden; } .zprev.none .zn { display: flex; }
 
 /* VOICE */
 .vchain { display: flex; flex-wrap: wrap; gap: 3px 3ch; align-items: center; }
@@ -555,7 +608,12 @@ pre#out.red { color: var(--ansi-bright-red); }
   <div id="takes" class="takes"></div>
 </div>
 
-<div class="cmds" id="cmds"></div>
+<div class="cmdsz">
+  <div class="cmds" id="cmds"></div>
+  <div class="zprev none" id="zprev" data-hint="ZOOM as OBS renders it, every 1.5 s and after each nudge -- lit while it is on air">
+    <img id="zimg" alt=""><span class="zl">ZOOM</span><span class="zn" id="zn">no picture</span>
+  </div>
+</div>
 
 <div class="box" id="voicebox" hidden><span class="lbl">VOICE</span><span class="lblr" id="voicest"></span>
   <div id="vchain" class="vchain"></div>
@@ -672,6 +730,7 @@ async function doRun(cmd, args, after) {
       j = await r.json();
     } catch (e) { j = {cmd: 'rtm.py ' + cmd, out: 'panel could not reach its own server: ' + e, code: -1}; }
     showOut(j);
+    zoomPrev();       // a nudge, a move or a cut answers in the picture at once
     // stay busy until the recording state is fresh: unlocked on a stale "not recording",
     // the nav and idle buttons would be live for a beat after TAKE returns
     if (/^(take|stop|abort|cut)$/.test(cmd)) await poll();
@@ -746,6 +805,31 @@ async function poll() {
   pollT = setTimeout(poll, S.recording ? 1000 : 3000);
 }
 
+// ZOOM, small: every 1.5 s while the page is seen, and at once after a command. One
+// request at a time; a call while one is out asks again as soon as it is back, so the
+// picture after a nudge is never the one from before it.
+let zT = 0, zOut = false, zAgain = false, zURL = null;
+async function zoomPrev() {
+  clearTimeout(zT);
+  if (zOut) { zAgain = true; return; }
+  if (document.visibilityState === 'hidden') return;      // visibilitychange starts it again
+  zOut = true;
+  try {
+    const r = await fetch('/zoom.jpg', {cache: 'no-store'});
+    if (r.status !== 200) throw new Error('no picture');
+    const u = URL.createObjectURL(await r.blob());
+    $('zimg').src = u;
+    if (zURL) URL.revokeObjectURL(zURL);
+    zURL = u;
+    $('zprev').classList.remove('none');
+  } catch (e) {
+    $('zn').textContent = S.obs ? 'no ZOOM scene' : 'obs unreachable';
+    $('zprev').classList.add('none');
+  } finally { zOut = false; }
+  if (zAgain) { zAgain = false; return zoomPrev(); }
+  zT = setTimeout(zoomPrev, 1500);
+}
+
 function obsLine() {
   $('obs').innerHTML = S.dead ? '<span class="red">panel server unreachable</span>'
     : 'obs ' + (S.obs ? '<span>●</span>' : '<span class="red">○ unreachable</span>')
@@ -783,7 +867,8 @@ function render() {
   const bl = document.querySelector('.clbl[data-lbl="box"]');
   if (bl && M.zoom) {
     bl.textContent = 'box ' + Number(M.zoom.factor).toFixed(1) + '×';
-    bl.dataset.hint = 'ZOOM shows the box at ' + Number(M.zoom.factor).toFixed(2) + '× BODY -- the nudges move it';
+    bl.dataset.hint = (M.zoom.own ? M.zoom.section + "'s own box" : 'the default box -- ' + M.zoom.section + ' has none of its own')
+      + ', ' + Number(M.zoom.factor).toFixed(2) + '× BODY -- the nudges move it and keep it for ' + M.zoom.section;
   }
   keyHint(); locks();
 }
@@ -1036,6 +1121,7 @@ function locks() {
   document.body.classList.toggle('rec', rec);
   document.body.classList.toggle('busy', b);
   const prog = S.program, zoomHere = (S.scenes || []).includes('ZOOM');
+  $('zprev').classList.toggle('on', prog === 'ZOOM');
   document.querySelectorAll('#cmds button.cmd').forEach(el => {
     const w = el.dataset.when;
     let ok = w === 'any' || (w === 'idle' && !rec) || (w === 'rec' && rec)
@@ -1187,11 +1273,11 @@ function outOpen(on, save) {
 $('outbar').addEventListener('click', () => outOpen($('out').hidden, true));
 outOpen(!!localStorage.getItem('rtm-nav:out'), false);
 
-loadMap(); poll(); pollJobs();
+loadMap(); poll(); pollJobs(); zoomPrev();
 setInterval(tick, 250);
 setInterval(() => { if (J && J.state === 'running') voiceJob(); }, 250);
 setInterval(() => { if (!busy) loadMap(); }, 5000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadMap(); poll(); pollJobs(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadMap(); poll(); pollJobs(); zoomPrev(); } });
 </script></body></html>"""
 
 
@@ -1323,6 +1409,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, rec_status())
         if p == "/jobs":
             return self._json(200, jobs())
+        if p == "/zoom.jpg":
+            jpg = zoom_preview()
+            if not jpg:
+                return self._send(204, b"", "image/jpeg")
+            return self._send(200, jpg, "image/jpeg")
         if p == "/source":
             return self._send(200, SOURCE)
         m = re.fullmatch(r"/page/(\d{1,5})\.png", p)

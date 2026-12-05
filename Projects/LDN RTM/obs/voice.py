@@ -8,12 +8,17 @@ only and shells out to it (rtm.py's VOICE_HOST is the line):
   uv run --no-project --quiet --python 3.14 --with pedalboard==0.9.26 \\
       python -u voice.py ...
 
-  voice.py edit <plugin> <state-file> [--close-after SECONDS]
+  voice.py edit <plugin> <state-file> [--play WAV [--out DEVICE] [--gain DB]
+                [--label TEXT]] [--close-after SECONDS]
       Load the plugin, restore the state file if there is one, and open the
       plugin's own window. It blocks until the window is closed, then saves the
       plugin's state to the file (whole or not at all) and says what changed.
+      --play loops WAV through the plugin to an output device while the window is
+      open, so every knob is heard as it moves (Loop, below): to DEVICE, else the
+      Mac's default output, GAIN dB applied after the plugin. A device that will
+      not open is said, and the window opens silent as before.
       --close-after closes the window itself after SECONDS: the test of this path
-      with nobody at the desk.
+      with nobody at the desk. --tee WAV writes what was played, for tests.
 
   voice.py render <plugin> <state-file> <in.wav> <out.wav> [<in.wav> <out.wav> ...]
       Load once, then every pair in turn, so one process serves a whole batch of
@@ -39,19 +44,28 @@ under-reports its latency would still shift the voice; that is the plugin's lie,
 not something this file can see.
 """
 import os
+import queue
 import sys
 import threading
 import time
 from pathlib import Path
 
 import numpy as np
-from pedalboard import load_plugin
-from pedalboard.io import AudioFile
+from pedalboard import Compressor, load_plugin
+from pedalboard.io import AudioFile, AudioStream, StreamResampler
 
 CHUNK = 65536      # frames read per step: about 1.4 s at 48 kHz, ~0.5 MB of stereo float
 BLOCK = 8192       # the block size the plugin is prepared for (pedalboard's default)
 RATE = 48000       # the rig's rate: OBS records 48 kHz and rtm.py extracts at it
 FLUSH_LIMIT = 60   # seconds of silence fed to drain a tail before calling it stuck
+LOOP_CHUNK = 1024  # frames per step of the live loop: 21 ms at 48 kHz
+LOOP_BUFFER = 2048 # the stream's buffer, device and FIFO alike: 43 ms between a knob
+                   # and the ear, and room for a slow chunk before the device starves
+LOOP_AHEAD = 8     # chunks the plugin works ahead of the device: 171 ms. Nectar's
+                   # first call took 255 ms, and with no lead two slow calls mid-loop
+                   # cost 107 ms of silence once (2026-12-05); a knob is heard about a
+                   # quarter second after it moves
+LOOP_FADE = 0.03   # seconds faded in and out at the loop point, so it does not click
 
 
 def say(*a):
@@ -130,18 +144,204 @@ def snapshot(p):
     return out
 
 
-def cmd_edit(args):
-    close_after = None
-    if "--close-after" in args:
-        i = args.index("--close-after")
+class Loop:
+    """A take's excerpt, looped through the plugin to an output device on a thread of
+    its own while the plugin's window is open, so every knob is heard as it moves.
+
+    The window runs on the main thread and the audio on two of its own, the way a
+    DAW splits them: show_editor releases the GIL, and a knob turned in the window
+    reaches the next chunk the plugin processes. One thread runs chunks of
+    LOOP_CHUNK frames through the plugin with reset=False, LOOP_AHEAD chunks ahead;
+    the other writes them to an AudioStream, whose write() blocks until the device
+    has room, so the device paces both. The lead is there because a plugin call can
+    stall far longer than the device's buffer. The stream opens at the device's own
+    rate, never asking it to change (the MiniFuse is Live's and OBS's too); a loop at
+    another rate is resampled to it.
+
+    The gain is applied after the plugin, not before: the plugin hears the mic at
+    the level it will meet in `process`, and only the ear gets the level brought up.
+    A ceiling at -1.5 dBFS follows it, because a voice brought up 9 dB to the anchor
+    peaks past full scale (t6, 0:30-1:30: +0.5 dBFS). The ceiling is a compressor
+    with no make-up gain, ratio 1000 and a 0.01 ms attack, not pedalboard's Limiter:
+    that one is JUCE's, a 4:1 compressor from -10 dBFS with make-up gain, and on that
+    excerpt it moved the level of 99.5% of the samples and raised it 4.1 dB -- a
+    compressor of its own on top of the one being tuned. The ceiling moved 0.1% of
+    them, by -0.01 dB overall (2026-12-05). AudioStream says nothing of
+    underruns, so the loop counts the times its lead ran out; the tests measured the
+    device's own output through a loopback device."""
+
+    def __init__(self, p, wav, device=None, gain_db=0.0, tee=None):
+        with AudioFile(str(wav)) as f:
+            self.audio, self.src_rate = f.read(f.frames), int(f.samplerate)
+        n = self.audio.shape[1]
+        if 0 < n < LOOP_CHUNK:
+            self.audio = np.tile(self.audio, (1, LOOP_CHUNK // n + 1))
+            n = self.audio.shape[1]
+        k = min(int(LOOP_FADE * self.src_rate), n // 4)
+        if k:
+            ramp = np.linspace(0.0, 1.0, k, dtype=np.float32)
+            self.audio[:, :k] *= ramp
+            self.audio[:, n - k:] *= ramp[::-1]
+        self.p, self.gain = p, np.float32(10 ** (gain_db / 20))
+        self.limit = Compressor(threshold_db=-1.5, ratio=1000, attack_ms=0.01,
+                                release_ms=100)
+        self.device = device or AudioStream.default_output_device_name
+        self.tee_path, self.error, self.rate, self.buffer = tee, None, None, None
+        self.chunks, self.busy, self.worst, self.slow, self.frames, self.peak = 0, 0.0, 0.0, 0, 0, 0.0
+        self.dry = 0
+        self._stop, self._opened = threading.Event(), threading.Event()
+        self._thread = threading.Thread(target=self._run, name="voice-loop", daemon=True)
+
+    def start(self, timeout=10.0):
+        """Open the device and start the loop. False, with self.error, if it would not."""
+        if not self.audio.size:
+            self.error = "the loop is empty"
+            return False
+        if self.device not in AudioStream.output_device_names:
+            self.error = f"no output device named {self.device!r}"
+            return False
+        self._thread.start()
+        if not self._opened.wait(timeout):
+            self._stop.set()
+            self.error = f"the device did not open in {timeout:g}s"
+        return self.error is None
+
+    def stop(self):
+        """Stop at once: what is queued is dropped, the writer finishes the write it is
+        in (one buffer, 43 ms at most), and the stream closes. False if it did not."""
+        self._stop.set()
+        if self._thread.is_alive():
+            self._thread.join(timeout=3.0)
+        return not self._thread.is_alive()
+
+    def _run(self):
         try:
-            close_after = float(args[i + 1])
-        except (IndexError, ValueError):
-            say("--close-after needs a number of seconds")
-            return 2
-        args = args[:i] + args[i + 2:]
-    if len(args) != 2:
-        say("edit <plugin> <state-file> [--close-after SECONDS]")
+            with AudioStream(output_device_name=self.device, buffer_size=LOOP_BUFFER) as s:
+                sr, x = int(s.sample_rate), self.audio
+                if sr != self.src_rate:
+                    r = StreamResampler(self.src_rate, sr, x.shape[0])
+                    x = np.concatenate([r.process(x), r.process(None)], axis=1)
+                self.rate, self.buffer, self.loop_len = sr, s.buffer_size, x.shape[1]
+                self._opened.set()
+                tee = (AudioFile(str(self.tee_path), "w", sr, x.shape[0], bit_depth=32)
+                       if self.tee_path else None)
+                q = queue.Queue(maxsize=LOOP_AHEAD)
+                writer = threading.Thread(target=self._write, args=(s, q, sr),
+                                          name="voice-loop-out", daemon=True)
+                writer.start()
+                try:
+                    self._produce(q, x, sr, tee)
+                finally:
+                    self._stop.set()
+                    writer.join(timeout=2.0)
+                    if tee:
+                        tee.close()
+        except Exception as e:
+            self.error = str(e) or type(e).__name__
+        finally:
+            self._opened.set()
+
+    def _produce(self, q, x, sr, tee):
+        """The plugin's side: chunk after chunk of the loop, LOOP_AHEAD ahead of the
+        device. A full queue blocks here, so this thread never runs away."""
+        n, pos, c = x.shape[1], 0, LOOP_CHUNK
+        budget = c / sr
+        while not self._stop.is_set():
+            if pos + c <= n:
+                chunk = x[:, pos:pos + c]
+            else:
+                chunk = np.concatenate([x[:, pos:], x[:, :pos + c - n]], axis=1)
+            pos = (pos + c) % n
+            t = time.perf_counter()
+            y = self.p.process(chunk, sr, buffer_size=c, reset=False)
+            took = time.perf_counter() - t
+            self.chunks += 1
+            self.busy += took
+            self.worst = max(self.worst, took)
+            self.slow += took > budget / 2
+            if not y.shape[1]:
+                continue                  # a plugin with latency holds its first chunks
+            y = np.clip(self.limit.process(y * self.gain, sr, buffer_size=c, reset=False),
+                        -1.0, 1.0)
+            self.peak = max(self.peak, float(np.max(np.abs(y))))
+            if tee:
+                tee.write(y)
+            while not self._stop.is_set():
+                try:
+                    q.put(y, timeout=0.1)
+                    break
+                except queue.Full:
+                    pass
+
+    def _write(self, s, q, sr):
+        """The device's side: write() blocks until the device has room, so the device
+        paces this thread. That write spins while it waits, so after a write that had
+        to wait (the buffer is full) this rests most of a chunk instead."""
+        rest, started = 0.75 * LOOP_CHUNK / sr, False
+        t = time.perf_counter() + 2.0     # the lead is built before the first write
+        while not q.full() and not self._stop.is_set() and time.perf_counter() < t:
+            self._stop.wait(0.005)
+        while not self._stop.is_set():
+            if started and q.empty():
+                self.dry += 1             # the lead ran out: the plugin fell behind
+            try:
+                y = q.get(timeout=0.1)
+            except queue.Empty:
+                continue
+            started = True
+            t = time.perf_counter()
+            s.write(y, sr)
+            self.frames += y.shape[1]
+            if time.perf_counter() - t > 0.001:
+                self._stop.wait(rest)
+
+    def summary(self):
+        if not self.rate or not self.chunks:
+            return "nothing played"
+        secs, budget = self.frames / self.rate, LOOP_CHUNK / self.rate
+        peak = 20 * np.log10(self.peak) if self.peak > 0 else -np.inf
+        return (f"played {secs // 60:.0f}:{secs % 60:04.1f} ({self.frames / self.loop_len:.1f} "
+                f"passes) · the plugin took {1e3 * self.busy / self.chunks:.2f} ms a chunk, "
+                f"{1e3 * self.worst:.2f} ms at worst, of a {1e3 * budget:.1f} ms budget"
+                + (f" ({self.slow} over half of it)" if self.slow else "")
+                + (f" · the lead ran out {self.dry} time{'s' if self.dry > 1 else ''}, "
+                   f"which may have been heard as a dropout" if self.dry else
+                   " · the lead never ran out")
+                + f" · peak {peak:.1f} dBFS"
+                + (f" · the loop stopped early: {self.error}" if self.error else ""))
+
+
+EDIT_USAGE = ("edit <plugin> <state-file> [--play WAV [--out DEVICE] [--gain DB] "
+              "[--label TEXT] [--tee WAV]] [--close-after SECONDS]")
+
+
+def _options(args, names):
+    """--name VALUE pairs out of args -> (rest, {name: value}), or None if one has
+    no value."""
+    rest, opts, i = [], {}, 0
+    while i < len(args):
+        if args[i] in names:
+            if i + 1 >= len(args):
+                return None
+            opts[args[i]] = args[i + 1]
+            i += 2
+        else:
+            rest.append(args[i])
+            i += 1
+    return rest, opts
+
+
+def cmd_edit(args):
+    got = _options(args, ("--close-after", "--play", "--out", "--gain", "--label", "--tee"))
+    if got is None or len(got[0]) != 2:
+        say(EDIT_USAGE)
+        return 2
+    args, opts = got
+    try:
+        close_after = float(opts["--close-after"]) if "--close-after" in opts else None
+        gain = float(opts.get("--gain", 0.0))
+    except ValueError:
+        say("--close-after and --gain take numbers")
         return 2
     plugin, state = Path(args[0]), Path(args[1])
     name = plugin.stem
@@ -154,11 +354,29 @@ def cmd_edit(args):
         + (f"restored {len(restored)} B from {state.name}" if restored is not None
            else "no saved state, so its defaults"))
     before = snapshot(p)
+    loop = None
+    if "--play" in opts:
+        try:
+            loop = Loop(p, Path(opts["--play"]), opts.get("--out"), gain, opts.get("--tee"))
+            ok = loop.start()
+        except Exception as e:          # never fail the edit over the sound
+            ok, loop = False, loop
+            why = str(e)
+        else:
+            why = loop.error
+        if ok:
+            say(f"  playing {opts.get('--label') or Path(opts['--play']).name} on a loop "
+                f"through {name}, to {loop.device} -- close the window to stop and save")
+        else:
+            say(f"  no sound: the loop would not play ({why}) -- the window opens silent")
+            if loop:
+                loop.stop()
+            loop = None
     ev = threading.Event()
     if close_after is not None:
         threading.Timer(close_after, ev.set).start()
         say(f"  window open -- it closes itself in {close_after:g}s")
-    else:
+    elif loop is None:
         say("  window open -- set it up, then close the window to save")
     try:
         p.show_editor(ev)
@@ -170,6 +388,10 @@ def cmd_edit(args):
         return 1
     finally:
         ev.set()          # a pending --close-after timer has nothing left to close
+        if loop:          # the sound stops with the window, before anything is saved
+            if not loop.stop():
+                say("  ! the loop did not stop within 3 s -- saving anyway")
+            say(f"  {loop.summary()}")
     data = save_state(p, state)
     after = snapshot(p)
     changed = [(after[k][0], before[k][1], after[k][1])
