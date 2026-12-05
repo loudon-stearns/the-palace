@@ -57,6 +57,9 @@ namespace algo
         // the exact sample (plugins/SimpleSynth is the worked example):
         //   void noteOn (int note, double velocity);   // velocity 0..1
         //   void noteOff (int note);
+        // To follow the host's transport, #include "Playhead.h" and add this; the
+        // wrapper calls it once a block (plugins/TransportClick is the example):
+        //   void transport (const tpl::Playhead& p);   // seconds, playing, bpm, meter
 
         // One sample. v[] = current parameter values in natural units (already
         // smoothed; Choice and Toggle as their index). in[] has kInputs samples,

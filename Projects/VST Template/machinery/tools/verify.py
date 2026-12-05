@@ -8,6 +8,7 @@ For every path in reference/paths.py, three renders:
   sketch  reference/sketch.py (cached in out/cache until sketch.py or paths.py changes)
   engine  the harness runs Algorithm::step() with the same per-sample values
   plugin  the harness runs the real processBlock, automation landing once a 64-sample block
+A path with a playhead hands the host's transport to all three the same way, once a block.
 then the path's gates compare them. Renders land in out/ as wav for listening,
 out/report.json holds every number. Exit 0 only when every gate passed.
 Needs numpy and a built harness (plugin.sh build).
@@ -23,6 +24,8 @@ import wave
 from pathlib import Path
 
 import numpy as np
+
+BLOCK = 64   # the harness's block: automation and the playhead land once per block
 
 
 def load_module(path, name):
@@ -60,11 +63,29 @@ def note_events(path, sr):
     return sorted(ev, key=lambda e: (e[0], e[1]))   # at one sample, offs before ons
 
 
-def run_harness(exe, mode, rows, sr, inputs, notes, table, work):
+def playhead_rows(path, t):
+    """paths.py playhead (t -> seconds, playing[, bpm, numerator, denominator]) -> (5, steps) float64, or None.
+    Left out: bpm 0 (the host gave none) and 4/4."""
+    if "playhead" not in path:
+        return None
+    rows = list(path["playhead"](t))
+    rows += [0.0, 4.0, 4.0][len(rows) - 2:]
+    return np.ascontiguousarray(np.stack([np.broadcast_to(np.asarray(r, dtype=np.float64), t.shape) for r in rows]))
+
+
+def playhead_calls(head):
+    """What the sketch is told at each block's first sample: dict(sample, seconds, playing, bpm, numerator, denominator)."""
+    if head is None:
+        return None
+    return [dict(sample=i, seconds=float(head[0, i]), playing=bool(head[1, i] > 0.5), bpm=float(head[2, i]),
+                 numerator=int(head[3, i]), denominator=int(head[4, i])) for i in range(0, head.shape[1], BLOCK)]
+
+
+def run_harness(exe, mode, rows, sr, inputs, notes, table, work, head=None):
     steps = rows.shape[1]
     pf, of = work / f"_{mode}.f64", work / f"_{mode}.bin"
     rows.astype("<f8").tofile(pf)
-    args = [str(exe), mode, str(steps), repr(float(sr)), str(pf), str(of)]
+    args = [str(exe), mode, str(steps), repr(float(sr)), str(pf), str(of), "--block", str(BLOCK)]
     if inputs is not None:
         inf = work / f"_{mode}_in.f32"
         np.ascontiguousarray(inputs, dtype="<f4").tofile(inf)
@@ -73,6 +94,10 @@ def run_harness(exe, mode, rows, sr, inputs, notes, table, work):
         nf = work / f"_{mode}_notes.f64"
         np.asarray([[s, 1.0 if on else 0.0, n, v] for s, on, n, v in notes], dtype="<f8").tofile(nf)
         args += ["--notes", str(nf)]
+    if head is not None:
+        hf = work / f"_{mode}_head.f64"
+        head.astype("<f8").tofile(hf)
+        args += ["--playhead", str(hf)]
     subprocess.run(args, check=True)
     raw = of.read_bytes()
     n_out, names = table["outputs"], table["probes"]
@@ -109,6 +134,7 @@ def check_path(path, table, sketch, harness, sr, work, cache, use_cache):
     rows = param_rows(table, path, t)
     inputs = path["inputs"](t, sr) if "inputs" in path else None
     notes = note_events(path, sr)
+    head = playhead_rows(path, t)
     gate = path.get("gate", {})
     rec = dict(name=path["name"], secs=secs, gates=[])
     print(f"\n{path['name']} ({secs:g} s)")
@@ -123,7 +149,8 @@ def check_path(path, table, sketch, harness, sr, work, cache, use_cache):
     else:
         t0 = time.time()
         v = {p["id"]: rows[j] for j, p in enumerate(table["params"])}
-        ref = sketch.render(v, sr, inputs, notes)
+        ref = sketch.render(v, sr, inputs, notes) if head is None else \
+            sketch.render(v, sr, inputs, notes, playhead=playhead_calls(head))
         ref = dict(out=np.atleast_2d(np.asarray(ref["out"], dtype=np.float64)),
                    probes={k: np.asarray(a, dtype=np.float64) for k, a in ref.get("probes", {}).items()})
         cf.parent.mkdir(parents=True, exist_ok=True)
@@ -131,8 +158,8 @@ def check_path(path, table, sketch, harness, sr, work, cache, use_cache):
         print(f"  sketch     rendered in {time.time() - t0:.1f} s")
 
     # 2 and 3. the engine and the real plugin
-    eng = run_harness(harness, "engine", rows, sr, inputs, notes, table, work)
-    plug = run_harness(harness, "plugin", rows, sr, inputs, notes, table, work)
+    eng = run_harness(harness, "engine", rows, sr, inputs, notes, table, work, head)
+    plug = run_harness(harness, "plugin", rows, sr, inputs, notes, table, work, head)
     for tag, r in (("sketch", ref), ("engine", eng), ("plugin", plug)):
         write_wav(work / f"{path['name']}-{tag}.wav", r["out"], sr)
 

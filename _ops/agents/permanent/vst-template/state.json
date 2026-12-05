@@ -1,7 +1,7 @@
 {
-  "iteration": 3,
-  "last_active": "2026-11-14T01:42:37.440Z",
-  "last_read_cursor": "vst-template-steward-008",
+  "iteration": 4,
+  "last_active": "2026-12-05T14:52:15.465Z",
+  "last_read_cursor": "vst-template-steward-012",
   "health": {
     "context_pct": null,
     "avg_output_tokens_last_5": null,

@@ -1,0 +1,28 @@
+{
+  "name": "Transport Click",
+  "target": "TransportClick",
+  "company": "Loudon Live",
+  "bundle_id": "com.LoudonLive.TransportClick",
+  "manufacturer_code": "Loud",
+  "plugin_code": "Tclk",
+  "kind": "instrument",
+  "version": "0.1.0",
+  "hostcheck": [
+    "bpm=90",
+    "level=-20",
+    "accent=0"
+  ],
+  "ui": {
+    "width": 560,
+    "height": 380,
+    "min": [
+      440,
+      320
+    ],
+    "max": [
+      1400,
+      900
+    ],
+    "direction": "bench"
+  }
+}

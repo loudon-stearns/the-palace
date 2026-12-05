@@ -25,3 +25,14 @@
 {"event":"PAGE_EDIT","ts":"2026-11-14T01:42:37.440Z","cycle":3,"path":"Projects/VST Template/template/README.md","why":"The recipe: how a pad gets its trail, and why the preview starts mid-phrase."}
 {"event":"PROPOSED_FOR_CANON","ts":"2026-11-14T01:42:37.440Z","cycle":3,"page":"VST Template","path":"Projects/VST Template.md","place":"§ Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch')","why":"Frustration now plays from keys, and the paragraph should say so in one line.","item":5,"ledger":"Projects/VST Template/VST Template — tuning.md"}
 {"event":"PROPOSAL_SUPERSEDED","ts":"2026-11-14T01:42:37.440Z","cycle":3,"item":"3","by":5}
+{"event":"CYCLE_4_SPAWN","ts":"2026-12-05T14:52:15.465Z","dispatched_by":"bbs-actuator","model":"claude-opus-5-5"}
+{"event":"TOOL_CALL","ts":"2026-12-05T14:52:15.465Z","tool":"write_blackboard","args":{"message_id":"vst-template-steward-009"},"result":"emitted+validated+appended"}
+{"event":"TOOL_CALL","ts":"2026-12-05T14:52:15.465Z","tool":"write_blackboard","args":{"message_id":"vst-template-steward-010"},"result":"emitted+validated+appended"}
+{"event":"TOOL_CALL","ts":"2026-12-05T14:52:15.465Z","tool":"write_blackboard","args":{"message_id":"vst-template-steward-011"},"result":"emitted+validated+appended"}
+{"event":"TOOL_CALL","ts":"2026-12-05T14:52:15.465Z","tool":"write_blackboard","args":{"message_id":"vst-template-steward-012"},"result":"emitted+validated+appended"}
+{"event":"CYCLE_COMPLETE","ts":"2026-12-05T14:52:15.465Z","iteration":4,"stop_reason":"end_turn","posted_messages":["vst-template-steward-009","vst-template-steward-010","vst-template-steward-011","vst-template-steward-012"],"pending_after":["vst-template-steward-008"]}
+{"event":"PAGE_EDIT","ts":"2026-12-05T14:52:15.465Z","cycle":4,"path":"Projects/VST Template/template/README.md","why":"The recipe gains the playhead: how to ask for it, how to test it, why jumps land on block boundaries, and that the host check now plays the transport."}
+{"event":"PAGE_EDIT","ts":"2026-12-05T14:52:15.465Z","cycle":4,"path":"Projects/VST Template/plugins/TransportClick/README.md","why":"Front door of the new worked example: what it does, how it follows the host, what it can't do under tempo changes."}
+{"event":"PAGE_EDIT","ts":"2026-12-05T14:52:15.465Z","cycle":4,"path":"Projects/VST Template/proofs/2026-12-05-playhead/README.md","why":"This cycle's proof."}
+{"event":"PROPOSED_FOR_CANON","ts":"2026-12-05T14:52:15.465Z","cycle":4,"page":"VST Template","path":"Projects/VST Template.md","place":"§ Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch')","why":"The machinery now hands every plugin the host's playhead, and Transport Click is a third plugin from the template.","item":7,"ledger":"Projects/VST Template/VST Template — tuning.md"}
+{"event":"PROPOSAL_SUPERSEDED","ts":"2026-12-05T14:52:15.465Z","cycle":4,"item":"5","by":7}

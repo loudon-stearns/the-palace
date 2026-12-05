@@ -6,7 +6,9 @@
 //   HostCheck <plugin.vst3 | plugin.component> --editor WxH=shot.png [WxH=shot.png ...]
 //
 // Every render is one second from a fresh start (releaseResources, then
-// prepareToPlay). An instrument hears MIDI note 48 (C3) at the start, released
+// prepareToPlay), with the host's transport playing from zero, as a DAW gives
+// a plugin its playhead once a block (a plugin that follows the transport is
+// silent without it). An instrument hears MIDI note 48 (C3) at the start, released
 // at 0.75 s; an effect hears a quiet sawtooth. It renders the defaults twice:
 // the two must match, or the plugin is not deterministic and the check says so.
 // Then, for each id=value, it sets that one parameter through the host
@@ -41,9 +43,29 @@ namespace
 {
     struct Second { std::vector<float> x; double rms = 0, peak = 0, centroid = 0; bool finite = true; };
 
+    // The transport: playing from zero, moved on a block at a time.
+    struct Transport : juce::AudioPlayHead
+    {
+        juce::int64 sample = 0; double sr = 44100.0;
+        juce::Optional<PositionInfo> getPosition() const override
+        {
+            PositionInfo pos;
+            pos.setTimeInSamples (sample);
+            pos.setTimeInSeconds ((double) sample / sr);
+            pos.setBpm (120.0);
+            pos.setTimeSignature (TimeSignature { 4, 4 });
+            pos.setPpqPosition ((double) sample / sr * 2.0);
+            pos.setIsPlaying (true);
+            return pos;
+        }
+    };
+
     Second render (juce::AudioPluginInstance& p, double sr, int block)
     {
         p.releaseResources();
+        Transport transport;
+        transport.sr = sr;
+        p.setPlayHead (&transport);
         p.prepareToPlay (sr, block);
 
         const int total = (int) sr;
@@ -68,9 +90,11 @@ namespace
                 sawPhase += 110.0 / sr; sawPhase -= std::floor (sawPhase);
                 for (int c = 0; c < p.getTotalNumInputChannels(); ++c) buf.setSample (c, k, x);
             }
+            transport.sample = done;
             p.processBlock (buf, midi);
             for (int k = 0; k < block; ++k) s.x.push_back (buf.getSample (0, k));
         }
+        p.setPlayHead (nullptr);
 
         double sum = 0;
         for (float x : s.x) { if (! std::isfinite (x)) s.finite = false; sum += (double) x * x; s.peak = juce::jmax (s.peak, (double) std::abs (x)); }

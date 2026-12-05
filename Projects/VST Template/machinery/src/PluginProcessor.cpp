@@ -1,8 +1,9 @@
 // PluginProcessor.cpp — template machinery. Don't edit per plugin.
 //
 // The parameter table in Algorithm.h becomes host parameters here; each sample
-// the smoothed values go to Algorithm::step(), and MIDI notes reach the
-// algorithm on the sample they land on. Nothing in processBlock allocates or locks.
+// the smoothed values go to Algorithm::step(), MIDI notes reach the algorithm on
+// the sample they land on, and an algorithm that asks for the host's playhead gets
+// it once a block (Playhead.h). Nothing in processBlock allocates or locks.
 #include "PluginProcessor.h"
 #if JUCE_WEB_BROWSER
  #include "PluginEditor.h"
@@ -154,6 +155,24 @@ void Processor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer
         snapSmoothers();
         alg.reset (values.data());
     }
+
+    if constexpr (tpl::HasTransport<algo::Algorithm>)
+        if (auto* head = getPlayHead())
+            if (const auto pos = head->getPosition())
+            {
+                // Seconds if the host gives them, else samples; neither, and the algorithm keeps its last.
+                const auto secs = pos->getTimeInSeconds();
+                const auto samples = pos->getTimeInSamples();
+                if (secs || samples)
+                {
+                    tpl::Playhead p;
+                    p.seconds = secs ? *secs : (double) *samples / getSampleRate();
+                    p.playing = pos->getIsPlaying();
+                    if (const auto bpm = pos->getBpm()) p.bpm = *bpm;
+                    if (const auto ts = pos->getTimeSignature()) { p.numerator = ts->numerator; p.denominator = ts->denominator; }
+                    tpl::deliverTransport (alg, p);
+                }
+            }
 
     // Targets are read once per block; the smoothing runs per sample.
     std::array<double, algo::kNumParams> target {}, plain {};

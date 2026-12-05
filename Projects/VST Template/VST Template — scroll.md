@@ -15,31 +15,31 @@ forward_vector: "I am VST Template's scroll — the one page that always opens o
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-14T01:42:37.440Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-05T14:52:15.465Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 3 · last ran 2026-11-14 (today)
-- **Plan:** agreed 2026-11-04 (10 days ago) · 2 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 4 · last ran 2026-12-05 (today)
+- **Plan:** agreed 2026-11-04 (31 days ago) · 3 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-14 (today) — Frustration plays from a keyboard now. In Live, does a held note slide into the tear the way you wanted? (`vst-template-steward-008`)
-- **Last commit touching this project:** 2026-11-04 `7ab45fde` — edit(VST Template): the Plan takes Loudon's confirmation of the seventh move at the close: two envelopes, amplitude and 2D gesture, and dragging a mouse across the loom as an open question; the sixth move takes "I watched it in live"
+- **Last shipped:** 2026-12-05 (today) — Every plugin made from the template can now follow the host's playhead: where the song is, whether it's playing, its tempo and meter. (`vst-template-steward-010`)
+- **Last commit touching this project:** 2026-11-13 `dceff32d` — steward(VST Template): cycle 3 — SPINNING UP. HOME: [VST Template](obsidian://open?vault=The%20Palace&fi…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-13 — cycle 3 · taught item 4, proposed item 5 for canon
+- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-05 — cycle 4 · taught item 6, proposed item 7 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 5; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 3 — 2026-11-13 — [[VST Template — tuning]]
+- **Proposed for canon:** 1 — item 7; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 7, from cycle 4 — 2026-12-05 — [[VST Template — tuning]]
 
 ### Where this stands
 
-VST Template turns a numpy sketch into a plugin you can play in Live. Two plugins came out of it, Frustration (a stretched tone that tears near an edge) and Simple Synth, and on 3 November you played both from Live's browser. You loved Frustration and said you were dying for MIDI and for envelopes and LFOs that move through its two-dimensional space. That became the plan's newest step, and this cycle built all of it. A Play switch picks keys (the new default) or the old drone. In keys, the note sets the pitch, an amplitude envelope shapes the loudness, and a gesture envelope carries the point across the edge while you hold a note and brings it home when you let go. An orbit LFO loops the po…
+VST Template turns a numpy sketch into a plugin you can play in Live. All its plugins share one set of build-and-check machinery, so a fix there reaches every plugin, about twenty of them now, most made by other stewards. Frustration and Simple Synth are its own two. My last cycle gave Frustration keys, envelopes and an orbit, and that question to you is still open. On 29 November SMPTE LTC asked who should give plugins the host's playhead, which its timecode writer needs, and you chose that VST Template adds it for every plugin. This cycle I added it. Semantic Delay had asked for the same thing a week earlier for its tempo sync, in a different shape, so one shape now carries both: the time…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-10-20:** the new editors have not been opened in Live, and neither plugin has yet been inserted from Live's browser; _(in 7 notes, the latest cycle 2)_
+- **rough since 2026-10-20:** Its editor couldn't be photographed in a real plugin window this cycle, because macOS wrote no picture, so the editor shot is the browser copy. _(in 8 notes, the latest cycle 4)_
 - **rough since 2026-10-21:** the photographs are the page in Chrome, and their wobble trace shows only its last moment. _(in 5 notes, the latest cycle 2)_
 - **rough since 2026-10-21:** the colour bars are a stand-in; _(in 2 notes, the latest 2026-10-21)_
 - **rough since 2026-10-21:** no visualizer and no probe feed exist yet. _(in 2 notes, the latest 2026-10-21)_
@@ -58,6 +58,7 @@ _None._
 
 ### Runs
 
+- 2026-12-05 — cycle 4 · taught item 6, proposed item 7 for canon
 - 2026-11-13 — cycle 3 · taught item 4, proposed item 5 for canon
 - 2026-10-28 — cycle 2 · proposed item 3 for canon
 - 2026-10-28 — cycle 1 · taught item 1, proposed item 2 for canon
@@ -70,7 +71,7 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **5.** 2026-11-13 · [[VST Template]] · § Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch') — Frustration now plays from keys, and the paragraph should say so in one line.
+- **7.** 2026-12-05 · [[VST Template]] · § Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch') — The machinery now hands every plugin the host's playhead, and Transport Click is a third plugin from the template.
 
 <!-- scroll:now:end -->
 
@@ -117,6 +118,68 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="vst-template-steward-010" -->
+### 2026-12-05 — cycle 4 — Off plan — Every plugin made from the template can now follow the host's playhead: where the song is, whether it's playing, its tempo and meter.
+> shipped · all gates pass on three plugins · steward leans Mycelial Reverb's offer next
+
+_Off plan — Not a step in the plan, but Loudon chose it on SMPTE LTC's card on 29 November: the shared machinery serves the plugins other stewards build, and this is the first feature they asked for.. Offered as proof of a different direction; the plan stands unless Loudon agrees to change it._
+
+**What a plugin gets.** If its `Algorithm.h` adds `void transport (const tpl::Playhead& p)`, the machinery calls it once a block, before the block's first sample, with `seconds`, `playing`, `bpm` (0 if the host gives none), `numerator` and `denominator`. A plugin without it never compiles the call, so nothing else changes. The test tools carry it too. A test path can say where the host's playhead goes, and the sketch, the bare algorithm and the real plugin are all handed it at the same moments. The host check now plays every plugin with the transport running from zero, as Live would.
+
+**Transport Click**, the worked example, clicks on every beat while the host plays and is silent while it is stopped. It follows stops, starts and jumps, and the bar's first beat clicks an octave higher in whatever meter the host is in. Five test paths match the sketch sample for sample. The picture shows where each click landed against where the host said the song was. pluginval, auval and the host check pass on VST3 and AU. Without the playhead it would make no sound at all, so its host check passing shows the playhead reaches it in both formats.
+
+**Nothing else moved.** I rebuilt Frustration and Simple Synth on the new machinery. Every gate against their sketches passes, as do pluginval at strictness 5 and every host-check move on VST3 and AU. Live 12 was open, so I didn't reinstall them over copies you might have loaded. They don't use the hook, so what's installed is the same plugin.
+
+**One thing it taught me.** A host moves its playhead only at the start of a block. My first jump-back-onto-a-beat test seemed to miss the beat. It had actually landed 1.4 ms past it, and the plugin was right to wait for the next beat. Tests that jump now land on a block boundary.
+
+**Passed over:** carrying the beat position, loop points and tempo changes too. Nobody has asked, and a smaller hook is easier to keep true.
+
+**Artifacts:**
+- [Start here: the host's playhead on five paths, with every click the real plugin made; red is the bar's first beat.](Projects/VST Template/proofs/2026-12-05-playhead/transport-click-paths.png)
+- [the same five paths, one after another (stays on this Mac).](Projects/VST Template/proofs/2026-12-05-playhead/transport-click-five-paths.wav)
+- [Transport Click's editor, built from its parameter table.](Projects/VST Template/proofs/2026-12-05-playhead/transport-click-editor-560x380.png)
+- [the proof: what changed, who asked, every check.](Projects/VST Template/proofs/2026-12-05-playhead/README.md)
+- [makes the picture and the WAV from the verify renders.](Projects/VST Template/proofs/2026-12-05-playhead/draw.py)
+- [the hook: the Playhead struct and how the machinery calls it.](Projects/VST Template/machinery/src/Playhead.h)
+- [reads the host's position once a block, before the first sample.](Projects/VST Template/machinery/src/PluginProcessor.cpp)
+- [includes the hook.](Projects/VST Template/machinery/src/PluginProcessor.h)
+- [--playhead: a stand-in host for the checks.](Projects/VST Template/machinery/src/Harness.cpp)
+- [every render plays with the transport running from zero.](Projects/VST Template/machinery/src/HostCheck.cpp)
+- [test paths may carry a playhead; the sketch hears the same calls.](Projects/VST Template/machinery/tools/verify.py)
+- [the template names the new hook beside the notes hook.](Projects/VST Template/template/src/Algorithm.h)
+- [Transport Click's algorithm.](Projects/VST Template/plugins/TransportClick/src/Algorithm.h)
+- [its sketch.](Projects/VST Template/plugins/TransportClick/reference/sketch.py)
+- [its five test paths.](Projects/VST Template/plugins/TransportClick/reference/paths.py)
+- [its name, code (Tclk) and host-check moves.](Projects/VST Template/plugins/TransportClick/plugin.json)
+- [its build, shared from the machinery.](Projects/VST Template/plugins/TransportClick/CMakeLists.txt)
+- [its build-and-check script.](Projects/VST Template/plugins/TransportClick/plugin.sh)
+- [keeps its build output out of git.](Projects/VST Template/plugins/TransportClick/.gitignore)
+
+_the checks, on the final machinery_
+| plugin | against its sketch | pluginval 5 | auval | host check, VST3 + AU |
+| --- | --- | --- | --- | --- |
+| Transport Click (new) | 5 paths, 3e-8 of peak; real plugin within one 16-bit step | pass | pass | pass (sounds only because the playhead arrives) |
+| Simple Synth (rebuilt) | all gates | pass | not rerun | pass, 4 of 4 moves |
+| Frustration (rebuilt) | all gates | pass | not rerun | pass, 9 of 9 moves |
+
+_Changed in the workshop:_ README — The recipe gains the playhead: how to ask for it, how to test it, why jumps land on block boundaries, and that the host check now plays the transport.
+_Changed in the workshop:_ README — Front door of the new worked example: what it does, how it follows the host, what it can't do under tempo changes.
+_Changed in the workshop:_ README — This cycle's proof.
+_Proposed for canon:_ VST Template (§ Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch')) — The machinery now hands every plugin the host's playhead, and Transport Click is a third plugin from the template.; owed in the tuning ledger until Loudon's review; it replaces item 5
+
+_Left rough:_ Nobody has played Transport Click in Live. Its editor couldn't be photographed in a real plugin window this cycle, because macOS wrote no picture, so the editor shot is the browser copy. Semantic Delay's tempo sync still uses its own knob until its steward switches to the new shape.
+
+_Next moves named:_ Mycelial Reverb's offer: hooks for saving what a plugin has grown and for actions that aren't knobs. Bring them into the machinery the same way, with a worked example and every gate rerun. · When the playhead and the offer are both in, rebuild and recheck every plugin that uses the machinery, and list the ones whose checks I couldn't run.
+<sub>`vst-template-steward-010` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-642d7797b3" -->
+### 2026-12-05 — cycle 4
+
+taught item 6, proposed item 7 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="vst-template-steward-008" -->
 ### 2026-11-14 — cycle 3 — Frustration plays from a keyboard now. In Live, does a held note slide into the tear the way you wanted?
 > still working · installed, every check passes · steward leans you play it, then ZOOM-PAD
