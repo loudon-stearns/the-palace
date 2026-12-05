@@ -895,6 +895,19 @@ def check(o=None, quiet=False):
         note(f"  recording into {folder}" + ("" if ours else
              f"  (TAKE points OBS at {_staging()})"))
 
+        # Exeldro's Record Rename plugin asks for a filename when a recording stops.
+        # Here STOP names the take, and an answer typed before STOP's move can rename
+        # the file out from under it, so the take goes unfiled. Switched off for this
+        # profile on 2026-12-04; a warning, not a refusal, because it only bites if
+        # answered fast. Printed even when quiet, so TAKE says it too.
+        rr = o.call("GetProfileParameter", {"parameterCategory": "RecordRename",
+                                            "parameterName": "RenameRecord"}, tolerate=True)
+        rr = rr or {}
+        # a profile that never saved the setting gets the plugin's default, which is on
+        if (rr.get("parameterValue") or rr.get("defaultParameterValue")) == "true":
+            print("  ! warning: OBS's Record Rename plugin will ask for a filename at STOP "
+                  "-- the rig names takes itself; untick Tools → Record Rename → Record")
+
         note("  Live display zoom must be 150% (Cmd , → Display & Input)")
     finally:
         if own:
