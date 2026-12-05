@@ -31,10 +31,14 @@ The frustration model from `Harmonicity and Inharmonicity/proofs/2026-10-17-frus
 | **Gesture K** | -10 to +10 Hz | How far it carries Coupling. Negative loosens the pull, which also crosses the edge. |
 | **Orbit rate** | 0.01 to 8 Hz, log | How fast the point loops around where it rests (both modes). |
 | **Orbit B / Orbit K** | 0 to 2 decades / 0 to 10 Hz | The loop's width in Stretch (sine) and height in Coupling (cosine). Both at 0 is the still point. |
+| **Hand at** | partial 1 to 96 | Which threads the hand lies on. Set by dragging across the loom. |
+| **Grip** | 0 to 1 | How hard the hand holds. Up to four times the coupling on the thread under it, less on its neighbours (a bell about four partials wide). Set by how far down the loom you press, toward the rod; let go and it lifts. |
+
+**The hand.** Press on the loom and drag. Across picks the threads, down toward the rod grips harder, and letting go lifts it. The drag moves Hand at and Grip, so Live records it as automation. At the tear, a full grip on the top threads heals it: at Stretch 3e-5 the wobble falls from about 2.1 Hz to 0.2 Hz, and the tone drops about 1 Hz flat as the top voices drag the rod. Slide the hand down to the low threads and it tears again.
 
 Things to try, from the field guide: hold Stretch just under the edge and ride Coupling. Breathe Stretch across the edge with a slow LFO on a log scale (10–20 s period). Strike it: throw Stretch far past the edge and let it fall back in about a quarter second.
 
-**Checked against the sketch** (`reference/paths.py`): `ride.py`'s three renders, `ride_warm.py`'s breathe at 64 partials, a walk through the extra knobs, and two played from keys: one under the edge (every sample matches) and one the gesture carries into the tear. Away from the edge the plugin matches the sketch to about 5e-8 of peak. Where a path crosses the edge it is checked on the fundamental's mean and spread, because two correct implementations part there within a couple of seconds.
+**Checked against the sketch** (`reference/paths.py`): `ride.py`'s three renders, `ride_warm.py`'s breathe at 64 partials, a walk through the extra knobs, two played from keys: one under the edge (every sample matches) and one the gesture carries into the tear, and two for the hand: one under the edge (every sample matches) and one that heals the tear and lets it go. Away from the edge the plugin matches the sketch to about 5e-8 of peak. Where a path crosses the edge it is checked on the fundamental's mean and spread, because two correct implementations part there within a couple of seconds.
 
 **Cost:** one instance uses about 2.5 % of one M1 Max core at 40 partials and 6.6 % at 96.
 

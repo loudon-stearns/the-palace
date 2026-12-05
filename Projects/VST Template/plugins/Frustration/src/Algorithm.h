@@ -13,6 +13,11 @@
 // shapes the loudness, and a gesture envelope carries the point on the B-K pad
 // from where Stretch and Coupling rest toward the edge and back. In both modes an
 // orbit (an LFO, sine on B in decades, cosine on K in Hz) traces a loop around it.
+//
+// The hand: a drag on the loom (ui/visualizer.js) sets Hand at, the thread it lies on,
+// and Grip, how hard it holds. A grip multiplies the coupling of the threads under the
+// hand, by up to 1 + kGrip on the thread itself and less on its neighbours (a bell
+// kHandWidth partials wide). Gripping the top threads at the tear heals it.
 #pragma once
 
 #include "ParamSpec.h"
@@ -33,6 +38,7 @@ namespace algo
         B, K, Inertia, F0, Voices, Level, Partials, Pinned, Source,
         Play, Velocity, AAttack, ADecay, ASustain, ARelease,
         GAttack, GRelease, GStretch, GCoupling, ORate, OStretch, OCoupling,
+        HandAt, Hand,
         kNumParams
     };
 
@@ -60,6 +66,8 @@ namespace algo
         { "o_rate",    "Orbit rate",     "Hz",  0.01,   8.0,    0.2,    Taper::Log,     20.0,  "",             true,   "Orbit" },
         { "o_stretch", "Orbit B",        "dec", 0.0,    2.0,    0.25,   Taper::Linear,  20.0,  "",             true,   "Orbit" },
         { "o_coupling","Orbit K",        "Hz",  0.0,    10.0,   1.5,    Taper::Linear,  20.0,  "",             true,   "Orbit" },
+        { "hand_at",   "Hand at",        "",    1.0,    96.0,   24.0,   Taper::Linear,  20.0,  "",             true,   "Hand" },
+        { "hand",      "Grip",           "",    0.0,    1.0,    0.0,    Taper::Linear,  20.0,  "",             true,   "Hand" },
     };
 
     // ── 2. Audio in and out, and probes ────────────────────────────────────────
@@ -71,6 +79,8 @@ namespace algo
 
     // ── 3. State and the per-sample update ─────────────────────────────────────
     inline constexpr double kLn001 = -4.605170185988091;   // log(0.01), = sketch.py LN001
+    inline constexpr double kGrip = 3.0;        // = sketch.py GRIP: a full grip makes the thread under the hand 4x as strong
+    inline constexpr double kHandWidth = 4.0;   // = sketch.py HAND_WIDTH: the bell's width in partials
 
     // Simple Synth's envelope: the attack rises in a straight line, decay and release
     // fall exponentially, covering 99 % of the way in their time.
@@ -112,7 +122,7 @@ namespace algo
         int N = 40, nIndex = -1, source = -1;
         const double* det = constants::DET_40;
         const double* ph0 = constants::PH0_40;
-        std::array<double, kMaxN> n {}, amp {}, offset {}, p {}, ph {}, r {}, s {}, w {};
+        std::array<double, kMaxN> n {}, amp {}, offset {}, p {}, ph {}, r {}, s {}, w {}, c {};
         double back = 0.0, norm = 0.0, Fp = 110.0;
         static constexpr int kMaxHeld = 16;
         std::array<int, kMaxHeld> held {};
@@ -220,6 +230,12 @@ namespace algo
             const double mix = v[Voices];
             const double denom = v[Pinned] > 0.5 ? (1.0 + b) : 1.0;
             const double pull = (back / v[Inertia]) * kc;
+            const double grip = v[Hand];
+            for (int k = 0; k < N; ++k)   // the hand: each thread's share of the coupling
+            {
+                const double d = (n[(size_t) k] - v[HandAt]) / kHandWidth;
+                c[(size_t) k] = grip > 0.0 ? 1.0 + kGrip * grip * std::exp (-0.5 * (d * d)) : 1.0;
+            }
 
             double acc = 0.0;
             for (int k = 0; k < N; ++k)
@@ -229,7 +245,7 @@ namespace algo
                 w[i] = n[i] * f0 * det[k];
                 const double gate = std::clamp ((4000.0 - std::fabs (r[i] * Fp - w[i])) / 1000.0, 0.0, 1.0);
                 s[i] = std::sin (2.0 * M_PI * (ph[i] - p[i])) * gate;
-                acc += r[i] * s[i];
+                acc += r[i] * s[i] * c[i];
             }
             const double dth = f0 + pull * acc;
 
@@ -238,7 +254,7 @@ namespace algo
             {
                 const auto i = (size_t) k;
                 p[i] += r[i] * dth * dt;
-                ph[i] += (w[i] - kc * s[i]) * dt;
+                ph[i] += (w[i] - kc * c[i] * s[i]) * dt;
                 p[i] -= std::floor (p[i]);
                 ph[i] -= std::floor (ph[i]);
                 const double g = amp[i] * std::clamp ((19000.0 - r[i] * dth) / 3000.0, 0.0, 1.0);

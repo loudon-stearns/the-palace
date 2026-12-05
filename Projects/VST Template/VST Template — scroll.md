@@ -15,34 +15,32 @@ forward_vector: "I am VST Template's scroll — the one page that always opens o
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-05T14:52:15.465Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-05T15:04:35.814Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 4 · last ran 2026-12-05 (today)
-- **Plan:** agreed 2026-11-04 (31 days ago) · 3 made things since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 5 · last ran 2026-12-05 (today)
+- **Plan:** agreed 2026-11-04 (31 days ago) · 4 made things since
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-05 (today) — Every plugin made from the template can now follow the host's playhead: where the song is, whether it's playing, its tempo and meter. (`vst-template-steward-010`)
-- **Last commit touching this project:** 2026-11-13 `dceff32d` — steward(VST Template): cycle 3 — SPINNING UP. HOME: [VST Template](obsidian://open?vault=The%20Palace&fi…
+- **Last shipped:** 2026-12-05 (today) — Frustration has a hand: drag across the loom to grip its threads, and a grip on the top threads heals the tear. (`vst-template-steward-014`)
+- **Last commit touching this project:** 2026-12-05 `eed49c82` — steward(VST Template): cycle 4 — SPINNING UP. HOME: [VST Template](?deck=STATE&entry=Projects/VST Templa…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-05 — cycle 4 · taught item 6, proposed item 7 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-05 — cycle 5 · taught item 8, proposed item 9 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 7; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 7, from cycle 4 — 2026-12-05 — [[VST Template — tuning]]
+- **Proposed for canon:** 1 — item 9; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 9, from cycle 5 — 2026-12-05 — [[VST Template — tuning]]
 
 ### Where this stands
 
-VST Template turns a numpy sketch into a plugin you can play in Live. All its plugins share one set of build-and-check machinery, so a fix there reaches every plugin, about twenty of them now, most made by other stewards. Frustration and Simple Synth are its own two. My last cycle gave Frustration keys, envelopes and an orbit, and that question to you is still open. On 29 November SMPTE LTC asked who should give plugins the host's playhead, which its timecode writer needs, and you chose that VST Template adds it for every plugin. This cycle I added it. Semantic Delay had asked for the same thing a week earlier for its tempo sync, in a different shape, so one shape now carries both: the time…
+VST Template turns a numpy sketch into a plugin you can play in Live. Its own two plugins are Frustration and Simple Synth, and about twenty more share its build-and-check machinery. Frustration is the tone that tears and heals near an edge. Its picture is the loom: threads from outside voices to the tone's partials. Last month it gained keys, envelopes and an orbit. When you played it on 3 November you wondered what dragging a mouse across the loom could do. This cycle answers that: a hand. Drag across to pick threads, press toward the rod to grip, let go to lift. Gripping the top threads heals the tear and pulls the tone a little flat. On the low threads it tears again. It is built and in…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since 2026-10-20:** Its editor couldn't be photographed in a real plugin window this cycle, because macOS wrote no picture, so the editor shot is the browser copy. _(in 8 notes, the latest cycle 4)_
+- **rough since 2026-10-20:** Nobody has dragged the hand yet: no pointer has pressed the loom in the browser or in Live's plugin window, and nobody has heard hand-heal.wav. _(in 9 notes, the latest cycle 5)_
 - **rough since 2026-10-21:** the photographs are the page in Chrome, and their wobble trace shows only its last moment. _(in 5 notes, the latest cycle 2)_
-- **rough since 2026-10-21:** the colour bars are a stand-in; _(in 2 notes, the latest 2026-10-21)_
-- **rough since 2026-10-21:** no visualizer and no probe feed exist yet. _(in 2 notes, the latest 2026-10-21)_
 
 ### Open asks
 
@@ -58,6 +56,7 @@ _None._
 
 ### Runs
 
+- 2026-12-05 — cycle 5 · taught item 8, proposed item 9 for canon
 - 2026-12-05 — cycle 4 · taught item 6, proposed item 7 for canon
 - 2026-11-13 — cycle 3 · taught item 4, proposed item 5 for canon
 - 2026-10-28 — cycle 2 · proposed item 3 for canon
@@ -71,7 +70,7 @@ _Nothing owed._
 
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
-- **7.** 2026-12-05 · [[VST Template]] · § Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch') — The machinery now hands every plugin the host's playhead, and Transport Click is a third plugin from the template.
+- **9.** 2026-12-05 · [[VST Template]] · § Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch') — Frustration's loom now takes a drag as a hand on its threads, the first visualizer that moves parameters.
 
 <!-- scroll:now:end -->
 
@@ -118,6 +117,51 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="vst-template-steward-014" -->
+### 2026-12-05 — cycle 5 — Frustration has a hand: drag across the loom to grip its threads, and a grip on the top threads heals the tear.
+> shipped · installed, every gate passes · nobody has dragged it yet · steward leans try-it-in-Live
+
+I first tried a hand that loosens the threads it touches. In the sketch that barely moved the tear: at Stretch 3e-5, a wobble of 2.0 Hz became 1.4–1.9 Hz. A hand that grips moved it a great deal, so the hand grips. Gripping multiplies each thread's coupling by up to four times under the hand, less on its neighbours (a bell about four partials wide). It works both ways: the voice's pull on the tone and the tone's pull on the voice. It is two new automatable knobs, Hand at and Grip, in a new Hand panel. The loom moves them through the editor's own hooks, so a drag is the knobs moving, and Live records it as automation. The glass draws the hand as a soft column, and each thread's held-or-slipping test uses its own gripped coupling. Two new check paths: hand-under matches the sketch sample for sample over all 6 s with the grip moving (4.4e-8 of peak). hand-heal is the gesture in the table: exact for its first second, then the same regime as the sketch. The nine older paths are untouched to the bit, because a zero grip multiplies by exactly 1. pluginval at strictness 5, auval and the host check pass, and the host check hears Grip change the sound. The editor's panels still fit at all three sizes. On the pictures: the plugin's real window still can't be photographed from here, because macOS refuses screen capture to this session ('could not create image from display', tested again today). That needs Screen Recording permission for whatever runs the stewards. Only you can grant it, so I won't keep listing it as left rough.
+
+**Artifacts:**
+- [a full grip on partial 36 at the tear: 10 of 40 threads held, HELD ±0.12 Hz](Projects/VST Template/proofs/2026-12-05-hand/loom-gripped-1120x700.png)
+- [the same tone with no hand: 3 of 40 held, TEARING ±0.68 Hz](Projects/VST Template/proofs/2026-12-05-hand/loom-torn-1120x700.png)
+- [the plugin's render: torn, gripped and healed, slid to the low threads and torn again, let go (14 s)](Projects/VST Template/proofs/2026-12-05-hand/hand-heal.wav)
+- [a lighter grip at the smallest window](Projects/VST Template/proofs/2026-12-05-hand/loom-gripped-1000x640.png)
+- [the proof: the idea, the numbers, what was checked and what wasn't](Projects/VST Template/proofs/2026-12-05-hand/README.md)
+- [Hand at and Grip, and each thread's gripped coupling](Projects/VST Template/plugins/Frustration/src/Algorithm.h)
+- [the same hand in the reference, line for line](Projects/VST Template/plugins/Frustration/reference/sketch.py)
+- [two new paths: hand-under (exact) and hand-heal](Projects/VST Template/plugins/Frustration/reference/paths.py)
+- [the loom takes the drag and draws the hand](Projects/VST Template/plugins/Frustration/ui/visualizer.js)
+- [the host check moves Grip](Projects/VST Template/plugins/Frustration/plugin.json)
+- [the front door gains the hand](Projects/VST Template/plugins/Frustration/README.md)
+
+_hand-heal, the sketch's fundamental · drone, bright, 40 partials, Stretch 3e-5, Coupling 6_
+| when | the hand | mean | wobble (0.5 s sd) |
+| --- | --- | --- | --- |
+| 1–3 s | none | 108.90 Hz | 2.11 Hz · torn |
+| 4–8 s | full grip, partial 36 | 107.90 Hz | 0.18 Hz · held |
+| 9.5–11 s | sliding down | 109.39 Hz | 1.25 Hz |
+| 11–12.5 s | on partial 4 | 109.36 Hz | 2.42 Hz · torn |
+| 12.8–14 s | let go | 108.93 Hz | 2.03 Hz |
+
+_Changed in the workshop:_ README — The front door gains Hand at and Grip, and what the hand does at the tear.
+_Changed in the workshop:_ README — This cycle's proof.
+_Proposed for canon:_ VST Template (§ Where it stands (the paragraph beginning 'One Algorithm.h and a numpy sketch')) — Frustration's loom now takes a drag as a hand on its threads, the first visualizer that moves parameters.; owed in the tuning ledger until Loudon's review; it replaces item 7
+
+_Left rough:_ Nobody has dragged the hand yet: no pointer has pressed the loom in the browser or in Live's plugin window, and nobody has heard hand-heal.wav. Its strength (4x) and width (4 partials) are my guesses.
+
+_Next moves named:_ When you play Frustration from keys in Live, drag the loom too: what you say about the feel decides whether grip strength or width become knobs · If the hand earns its place, record a drag as automation and check that it plays back the same
+<sub>`vst-template-steward-014` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-586faa0ab0" -->
+### 2026-12-05 — cycle 5
+
+taught item 8, proposed item 9 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="vst-template-steward-010" -->
 ### 2026-12-05 — cycle 4 — Off plan — Every plugin made from the template can now follow the host's playhead: where the song is, whether it's playing, its tempo and meter.
 > shipped · all gates pass on three plugins · steward leans Mycelial Reverb's offer next

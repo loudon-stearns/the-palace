@@ -31,6 +31,11 @@ Hz of K. A note that arrives from silence starts the tone over, as at load. In
 both modes an orbit turns at o_rate: sine times o_stretch decades on B, cosine
 times o_coupling Hz on K. With orbit and gesture at zero, B and K pass through
 untouched, so drone is ride.py bit for bit.
+
+The hand (a drag on the loom): hand_at is the thread it lies on, hand how hard it
+grips. Thread k's coupling is multiplied by 1 + GRIP * hand * exp(-0.5 d^2), with
+d = (k - hand_at) / HAND_WIDTH, in both directions: the voice's pull on the tone
+and the tone's on the voice. At hand 0 every factor is 1 and nothing changes.
 """
 import math
 
@@ -38,6 +43,8 @@ import numpy as np
 
 LN001 = -4.605170185988091   # log(0.01): an exponential stage covers 99 % in its time
 MAX_HELD = 16
+GRIP = 3.0         # a full grip makes the thread under the hand 4x as strong
+HAND_WIDTH = 4.0   # the bell's width, in partials
 
 
 class Env:   # Simple Synth's envelope
@@ -97,7 +104,7 @@ def render(v, sr, inputs=None, notes=()):
     B0, K0, I, F0, V, L = (v[k] for k in ("B", "K", "inertia", "f0", "voices", "level"))
     q = {k: v[k].tolist() for k in ("play", "velocity", "a_attack", "a_decay", "a_sustain", "a_release",
                                     "g_attack", "g_release", "g_stretch", "g_coupling",
-                                    "o_rate", "o_stretch", "o_coupling")}
+                                    "o_rate", "o_stretch", "o_coupling", "hand_at", "hand")}
     steps = len(B0)
     dt = 1 / sr
     p = np.zeros(N)
@@ -156,11 +163,17 @@ def render(v, sr, inputs=None, notes=()):
 
         w = n * f0 * DET
         r = n * np.sqrt((1 + b * n * n) / ((1 + b) if pinned else 1.0))
+        grip, at = q["hand"][i], q["hand_at"][i]
+        if grip > 0.0:   # math.exp per thread, as the C++ calls it, so the two agree to the bit
+            cf = np.array([1.0 + GRIP * grip * math.exp(-0.5 * (((k - at) / HAND_WIDTH) * ((k - at) / HAND_WIDTH)))
+                           for k in range(1, N + 1)])
+        else:
+            cf = np.ones(N)
         gate = np.clip((4000.0 - np.abs(r * Fp - w)) / 1000.0, 0, 1)
         s = np.sin(2 * np.pi * (ph - p)) * gate
-        dth = f0 + (BACK / I[i]) * kc * (r * s).sum()
+        dth = f0 + (BACK / I[i]) * kc * (r * s * cf).sum()
         p += r * dth * dt
-        ph += (w - kc * s) * dt
+        ph += (w - kc * cf * s) * dt
         p -= np.floor(p)     # wrapped, as the plugin must: unwrapped, the fastest partials' phases
         ph -= np.floor(ph)   # reach millions of cycles and lose precision (ride.py doesn't wrap)
         Fp = dth

@@ -70,4 +70,19 @@ PATHS = [
          values=dict(play="keys", source="warm", partials="40"),
          notes=[(0.0, 5.0, 45, 100), (7.0, 3.0, 45, 90)],
          gate=dict(exact_until=1.0, behaviour=regime(1.0))),
+    # the hand, under the edge: it slides from the low threads to the high ones,
+    # gripping harder then letting go. The tone holds, so every sample must match
+    dict(name="hand-under", secs=6.0,
+         values=dict(BRIGHT40, B=4e-6, K=6.0,
+                     hand_at=lambda t: 4.0 + 32.0 * t / 6.0,
+                     hand=lambda t: np.sin(np.pi * t / 6.0) ** 2),
+         gate=dict(exact_until=None)),
+    # the hand at the tear: torn for three seconds, then a full grip on the top
+    # threads heals it, the hand slides down to the low threads and it tears
+    # again, and it lets go
+    dict(name="hand-heal", secs=14.0,
+         values=dict(BRIGHT40, B=3e-5, K=6.0,
+                     hand_at=lambda t: 36.0 - 32.0 * np.clip((t - 8.0) / 3.0, 0, 1),
+                     hand=lambda t: np.clip((t - 3.0) / 0.3, 0, 1) * np.clip((12.5 - t) / 0.3, 0, 1)),
+         gate=dict(exact_until=1.0, behaviour=regime(1.0))),
 ]

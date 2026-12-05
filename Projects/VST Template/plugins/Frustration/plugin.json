@@ -16,7 +16,8 @@
     "source=bright",
     "g_stretch=-1.5",
     "a_attack=0.5",
-    "o_rate=5"
+    "o_rate=5",
+    "hand=1"
   ],
   "ui": {
     "width": 1120,

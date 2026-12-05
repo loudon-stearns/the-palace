@@ -21,12 +21,19 @@
 //    deviation over 2 s, the same measure edgemap.py drew the backdrop from). Under it
 //    the tone holds; over it the tone is tearing.
 //
+//  - The hand. Press on the glass and drag: across picks the threads (Hand at, a partial),
+//    down toward the rod grips harder (Grip). A grip multiplies the coupling of the threads
+//    under it, most on the one under the hand, less on its neighbours, as Algorithm.h does,
+//    so the lock test below uses each thread's own share. Let go and the grip lifts. It moves
+//    the parameters through the editor's hooks, so a drag is the knobs moving: Live records
+//    it as automation. The hand is drawn as a soft column, brighter the harder it grips.
+//
 // What the picture computes itself (the mismatches, the threads) comes from the live
 // fundamental and the knobs, not from the voices' true phases, which the plugin does not
 // send. The lock test is exact for the model's equation; the sway is a drawing of it.
 //
 // Contract with the editor (VST Template machinery/ui/editor.html, § the CRT's picture):
-//   FrustrationLoom.mount(el)                 draws into el (window.editorScreen)
+//   FrustrationLoom.mount(el, hooks)          draws into el (window.editorScreen); hooks move hand_at and hand
 //   FrustrationLoom.frame(probes, params, dt) probes: [fundamental, B, K, f0, amp] (kProbes);
 //                                             params: { id: value }, a menu as its index
 // B, K and f0 come from the probes, not the knobs: played from keys, the note sets f0 and the
@@ -37,18 +44,54 @@
 const FrustrationLoom = (() => {
   const DET = [1.0010008, 1.0031777, 1.0022055, 0.9978017, 0.9984013, 1.0029884, 0.9960421, 1.0025698, 1.0023766, 0.9997435, 0.9984243, 0.9982274, 0.9980390, 0.9995606, 1.0000364, 1.0004280, 1.0039640, 1.0023413, 1.0009774, 1.0039117, 0.9977225, 0.9972817, 1.0009003, 0.9963515, 0.9962854, 1.0001191, 0.9997296, 1.0033373, 1.0010338, 1.0001129, 0.9999750, 0.9979801, 0.9960944, 0.9975392, 1.0015363, 0.9976049, 0.9989563, 0.9960299, 1.0026404, 0.9972357, 0.9981408, 1.0030427, 1.0000783, 1.0027772, 1.0011177, 1.0019342, 0.9967320, 1.0003292, 1.0000622, 1.0029707, 0.9988901, 1.0007855, 0.9964740, 0.9991011, 0.9985843, 0.9972016, 1.0025307, 0.9990356, 1.0038300, 1.0007199, 1.0008405, 1.0011040, 1.0014116, 0.9972063, 0.9995225, 0.9979165, 0.9992200, 0.9967736, 1.0037426, 0.9977200, 1.0013741, 0.9984034, 1.0029926, 1.0012977, 0.9970529, 1.0027606, 1.0035596, 1.0032313, 1.0005578, 0.9971637, 0.9975397, 1.0034232, 1.0004186, 0.9974444, 1.0030725, 1.0011326, 1.0005576, 0.9990103, 0.9992876, 0.9979159, 0.9963045, 1.0030098, 0.9997418, 1.0003811, 0.9985773, 1.0020106];
   const NS = [40, 64, 96], EDGE = 0.5, SPAN = 3.0, WIN = 2.0;
+  const GRIP = 3.0, HAND_WIDTH = 4.0;          // = Algorithm.h kGrip, kHandWidth
   const PHOS = [124, 255, 178], AMBER = [255, 179, 71], RED = [255, 96, 80], INK = [190, 205, 196];
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   let el = null, cv = null, g = null, W = 0, H = 0, dpr = 1;
   const sway = new Float64Array(96);           // each slipping thread's drawn phase, in turns
   const hist = [];                             // { t, v }: the fundamental, newest last
   let clock = 0, lastF = 0;
+  let geo = null;                              // the last frame's layout, so a press finds its thread
+  let hooks = null, pressing = false;
 
-  function mount(target) {
+  // the hand: across is the thread, down toward the rod is the grip
+  function touch(e) {
+    if (!geo || !hooks) return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const h = (x - geo.m) / (W - 2 * geo.m) * geo.span + 0.25;
+    hooks.set("hand_at", Math.max(1, Math.min(geo.N, h)));
+    hooks.set("hand", Math.max(0, Math.min(1, 0.15 + 0.85 * (y - geo.top) / (geo.bot - geo.top))));
+  }
+  function press(e) {
+    if (!hooks || e.button > 0) return;
+    pressing = true;
+    cv.setPointerCapture(e.pointerId);
+    hooks.begin("hand_at"); hooks.begin("hand");
+    touch(e);
+    e.preventDefault();
+  }
+  function lift(e) {
+    if (!pressing) return;
+    pressing = false;
+    if (cv.hasPointerCapture(e.pointerId)) cv.releasePointerCapture(e.pointerId);
+    hooks.set("hand", 0);
+    hooks.end("hand_at"); hooks.end("hand");
+  }
+
+  function mount(target, h) {
     el = target;
+    hooks = h && h.set ? h : null;
     cv = document.createElement("canvas");
     el.append(cv);
     g = cv.getContext("2d");
+    if (hooks) {
+      cv.style.cursor = "crosshair";
+      cv.style.touchAction = "none";
+      cv.addEventListener("pointerdown", press);
+      cv.addEventListener("pointermove", e => { if (pressing) touch(e); });
+      cv.addEventListener("pointerup", lift);
+      cv.addEventListener("pointercancel", lift);
+    }
     const fit = () => {
       dpr = window.devicePixelRatio || 1;
       W = el.clientWidth; H = el.clientHeight;
@@ -94,9 +137,12 @@ const FrustrationLoom = (() => {
     g.fillStyle = "rgba(0,0,0,0.32)"; g.fillRect(0, 0, W, H);
 
     const m = Math.max(10, W * 0.04), top = Math.max(16, H * 0.1), bot = H * 0.62;
+    const grip = Math.max(0, +params.hand || 0), handAt = +params.hand_at || 24;
+    const share = k => grip > 0 ? 1 + GRIP * grip * Math.exp(-0.5 * ((k - handAt) / HAND_WIDTH) ** 2) : 1;
     g.fillStyle = "#000"; g.fillRect(0, 0, W, top - 1); g.fillRect(0, bot + 6, W, H);   // the words and the trace keep no afterglow
     const span = N + 1.5;                                    // harmonics across the glass
     const X = h => m + (h - 0.25) / span * (W - 2 * m);
+    geo = { m, span, top, bot, N };
     const fs = Math.max(9, Math.min(12, H * 0.035));
     g.font = `${fs}px "JetBrains Mono", ui-monospace, monospace`;
 
@@ -104,6 +150,15 @@ const FrustrationLoom = (() => {
     g.strokeStyle = rgba(INK, 0.35); g.lineWidth = 1;
     g.beginPath(); g.moveTo(X(0.5), top); g.lineTo(X(N + 0.5), top); g.stroke();
     let held = 0, cut = 0, lastX = X(1);
+    if (grip > 0.005) {                                      // the hand: a soft column over the threads it grips
+      const xc = X(handAt), half = Math.max(6, X(handAt + 2.5 * HAND_WIDTH) - xc);
+      const col = g.createLinearGradient(xc - half, 0, xc + half, 0);
+      col.addColorStop(0, rgba(INK, 0)); col.addColorStop(0.5, rgba(INK, 0.05 + 0.13 * grip)); col.addColorStop(1, rgba(INK, 0));
+      g.fillStyle = col; g.fillRect(xc - half, top, 2 * half, bot - top);
+      const yh = top + (bot - top) * Math.max(0, (grip - 0.15) / 0.85);
+      g.strokeStyle = rgba(INK, 0.4 + 0.5 * grip); g.lineWidth = 1.5;   // where the finger is pressing
+      g.beginPath(); g.moveTo(xc - half * 0.5, yh); g.lineTo(xc + half * 0.5, yh); g.stroke();
+    }
     g.globalCompositeOperation = "lighter";
     for (let k = 1; k <= N; ++k) {
       const r = k * Math.sqrt((1 + B * k * k) / denom);
@@ -120,14 +175,15 @@ const FrustrationLoom = (() => {
         g.setLineDash([]);
         continue;
       }
-      if (ab <= K) {                                          // held: taut, brighter the easier
+      const Kk = K * share(k);                                // this thread's coupling, with the hand's share
+      if (ab <= Kk) {                                         // held: taut, brighter the easier
         held++; sway[k - 1] = 0;
-        const ease = K > 0 ? 1 - ab / K : 0;
+        const ease = Kk > 0 ? 1 - ab / Kk : 0;
         g.strokeStyle = rgba(PHOS, (0.25 + 0.65 * ease) * weight * gate);
         g.lineWidth = 1 + 0.8 * ease;
         g.beginPath(); g.moveTo(xt, top); g.lineTo(xb, bot); g.stroke();
       } else {                                                // slipping: sways at the slip rate, slowed
-        const slip = Math.sqrt(ab * ab - K * K);
+        const slip = Math.sqrt(ab * ab - Kk * Kk);
         sway[k - 1] = (sway[k - 1] + dt * 3 * Math.tanh(slip / 40)) % 1;
         const bow = Math.min(18, 2 + 4 * Math.log10(1 + slip)) * Math.sin(2 * Math.PI * sway[k - 1]);
         g.strokeStyle = rgba(AMBER, (0.3 + 0.4 * Math.min(1, slip / 200)) * weight * gate);
@@ -146,6 +202,8 @@ const FrustrationLoom = (() => {
     g.beginPath(); g.moveTo(X(0.5), bot + 3); g.lineTo(lastX, bot + 3); g.stroke();
     g.fillStyle = rgba(INK, 0.55);
     g.fillText("the voices · k·f0", X(0.5), top - 6);
+    const hint = grip > 0.005 ? `HAND · partial ${handAt.toFixed(0)} · grip ${grip.toFixed(2)}` : (hooks ? "press and drag: a hand on the threads" : "");
+    if (hint) { g.fillStyle = rgba(INK, grip > 0.005 ? 0.85 : 0.4); g.fillText(hint, X(N + 0.5) - g.measureText(hint).width, top - 6); }
     g.fillText("the tone · one rod", X(0.5), bot + 3 + fs + 2);
 
     // the fundamental, over the last three seconds
