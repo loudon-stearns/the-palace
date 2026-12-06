@@ -2501,7 +2501,7 @@ def _chain_run(chain, wavs, work, keep=False):
         args = ["render", str(c["plugin"]), str(c["state"])]
         for k in cur:
             args += [str(cur[k]), str(nxt[k])]
-        print(f"  voice {c['n']}/{len(chain)}  {c['name']}  ({len(cur)} "
+        print(f"  voice {c['n']}/{max(len(chain), c['n'])}  {c['name']}  ({len(cur)} "
               f"file{'s' if len(cur) > 1 else ''})", flush=True)
         t = time.time()
         _host(args)
@@ -2647,6 +2647,9 @@ def _voice_list():
 
 EDIT_FROM, EDIT_SECONDS = 30.0, 60.0   # the excerpt `voice edit` loops, unless told
 EDIT_GAIN = (-20.0, 30.0)              # the most the loop is moved to the mic anchor
+EDIT_CEILING = -1.5                    # voice.py's LOOP_CEILING (this file runs without pedalboard)
+EDIT_PEAK = -4.5                       # dBFS the loop's loudest peak is heard at, at most:
+                                       # 3 dB under the ceiling, room to turn a knob up
 
 
 def _edit_take(name):
@@ -2705,6 +2708,39 @@ def _edit_loop(chain, c, src, frm, secs, work):
     if p.returncode != 0 or not loop.exists():
         return None, f"the excerpt would not trim ({p.stderr.strip()[:200]})"
     return loop, _lufs(loop)
+
+
+def _edit_gain(c, loop, lufs, work):
+    """The gain the ear gets after plugin c -> (dB, the line that says why). Set from
+    what comes OUT of the plugin with its saved state, not from what goes in: a
+    plugin's own make-up is part of what is heard, and Neutron with the LDN RTM preset
+    raises t6's voice 8.4 dB, so a gain set from its input drove loud words 10.7 dB
+    into the ceiling (2026-12-05). The loop is rendered through the plugin once, and
+    the gain brings that to the mic anchor -- unless its peaks would pass EDIT_PEAK,
+    in which case the peaks decide and it plays quieter than the anchor."""
+    lo, hi = EDIT_GAIN
+    done = _chain_run([c], {"probe": loop}, work, keep=True)
+    out = done.get("probe")
+    if out is None:
+        g = 0.0 if lufs is None or not math.isfinite(lufs) else max(lo, min(hi, MIC_LUFS - lufs))
+        return g, (f"  ! {c['name']}'s output would not render, so the level is set from "
+                   f"what goes in: {g:+.1f} dB, too loud if it adds gain of its own")
+    o_lufs, o_peak = _lufs(out), _peaks(out, 1)[0]
+    out.unlink(missing_ok=True)
+    if o_lufs is None or not math.isfinite(o_lufs):
+        return 0.0, f"  {c['name']}'s output is silent here; you hear it as it comes out"
+    to_anchor = MIC_LUFS - o_lufs
+    g = to_anchor if o_peak is None else min(to_anchor, EDIT_PEAK - o_peak)
+    g = max(lo, min(hi, g))
+    line = (f"  the loop reaches {c['name']} at {_db(lufs)} LUFS and leaves it at "
+            f"{_db(o_lufs)}, peaking {_db(o_peak)} dBFS; you hear it {g:+.1f} dB after it")
+    if g < to_anchor - 0.05:
+        line += (f", {to_anchor - g:.1f} dB under the mic anchor ({_db(MIC_LUFS)}) so its "
+                 f"loudest words stay {EDIT_CEILING - EDIT_PEAK:.0f} dB under the ceiling "
+                 f"-- turn your monitors up rather than the plugin")
+    else:
+        line += f", at the mic anchor ({_db(MIC_LUFS)})"
+    return g, line
 
 
 def cmd_voice_edit(a):
@@ -2782,10 +2818,8 @@ def cmd_voice_edit(a):
                 else:
                     # the plugin hears the mic at its own level, as in `process`; the
                     # gain comes after it (voice.py), for the ear only
-                    g = (0.0 if lufs is None or not math.isfinite(lufs) else
-                         max(EDIT_GAIN[0], min(EDIT_GAIN[1], MIC_LUFS - lufs)))
-                    print(f"  the loop reaches {c['name']} at {_db(lufs)} LUFS; you hear "
-                          f"it {g:+.1f} dB after it, at the mic anchor ({_db(MIC_LUFS)})")
+                    g, line = _edit_gain(c, loop, lufs, work)
+                    print(line, flush=True)
                     play = ["--play", str(loop), "--gain", f"{g:.2f}", "--label", label,
                             *(["--out", out] if out else [])]
             try:

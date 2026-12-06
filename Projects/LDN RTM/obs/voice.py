@@ -66,6 +66,9 @@ LOOP_AHEAD = 8     # chunks the plugin works ahead of the device: 171 ms. Nectar
                    # cost 107 ms of silence once (2026-12-05); a knob is heard about a
                    # quarter second after it moves
 LOOP_FADE = 0.03   # seconds faded in and out at the loop point, so it does not click
+LOOP_CEILING = -1.5  # dBFS: the safety ceiling after the listening gain
+LOOP_HOT = 1.0     # dB over the ceiling that counts as the ceiling working: past it, a
+                   # loud word is squashed by the ceiling, and that is heard as distortion
 
 
 def say(*a):
@@ -160,9 +163,16 @@ class Loop:
 
     The gain is applied after the plugin, not before: the plugin hears the mic at
     the level it will meet in `process`, and only the ear gets the level brought up.
-    A ceiling at -1.5 dBFS follows it, because a voice brought up 9 dB to the anchor
-    peaks past full scale (t6, 0:30-1:30: +0.5 dBFS). The ceiling is a compressor
-    with no make-up gain, ratio 1000 and a 0.01 ms attack, not pedalboard's Limiter:
+    A ceiling at -1.5 dBFS follows it, a safety and nothing more: rtm.py sets the gain
+    from what comes OUT of the plugin, so its peaks sit 3 dB under the ceiling. Set
+    from what went in, it was too hot by the plugin's own make-up: Neutron with the
+    LDN RTM preset raises t6's voice 8.4 dB, the +9.4 dB on top drove loud words to
+    +9.2 dBFS, the ceiling pulled them down as much as 10.7 dB, and Loudon heard it as
+    distortion on loud words (2026-12-05). The loop counts every chunk the ceiling
+    pulls down past LOOP_HOT, and says so when the window closes.
+
+    The ceiling is a compressor with no make-up gain, ratio 1000 and a 0.01 ms
+    attack, not pedalboard's Limiter:
     that one is JUCE's, a 4:1 compressor from -10 dBFS with make-up gain, and on that
     excerpt it moved the level of 99.5% of the samples and raised it 4.1 dB -- a
     compressor of its own on top of the one being tuned. The ceiling moved 0.1% of
@@ -183,12 +193,12 @@ class Loop:
             self.audio[:, :k] *= ramp
             self.audio[:, n - k:] *= ramp[::-1]
         self.p, self.gain = p, np.float32(10 ** (gain_db / 20))
-        self.limit = Compressor(threshold_db=-1.5, ratio=1000, attack_ms=0.01,
+        self.limit = Compressor(threshold_db=LOOP_CEILING, ratio=1000, attack_ms=0.01,
                                 release_ms=100)
         self.device = device or AudioStream.default_output_device_name
         self.tee_path, self.error, self.rate, self.buffer = tee, None, None, None
         self.chunks, self.busy, self.worst, self.slow, self.frames, self.peak = 0, 0.0, 0.0, 0, 0, 0.0
-        self.dry = 0
+        self.dry, self.hot = 0, 0
         self._stop, self._opened = threading.Event(), threading.Event()
         self._thread = threading.Thread(target=self._run, name="voice-loop", daemon=True)
 
@@ -261,8 +271,10 @@ class Loop:
             self.slow += took > budget / 2
             if not y.shape[1]:
                 continue                  # a plugin with latency holds its first chunks
-            y = np.clip(self.limit.process(y * self.gain, sr, buffer_size=c, reset=False),
-                        -1.0, 1.0)
+            y = y * self.gain
+            if float(np.max(np.abs(y))) > 10 ** ((LOOP_CEILING + LOOP_HOT) / 20):
+                self.hot += 1             # the ceiling, not the plugin, shapes this chunk
+            y = np.clip(self.limit.process(y, sr, buffer_size=c, reset=False), -1.0, 1.0)
             self.peak = max(self.peak, float(np.max(np.abs(y))))
             if tee:
                 tee.write(y)
@@ -308,6 +320,11 @@ class Loop:
                    f"which may have been heard as a dropout" if self.dry else
                    " · the lead never ran out")
                 + f" · peak {peak:.1f} dBFS"
+                + (f" · the safety ceiling pulled loud words down in {self.hot} chunk"
+                   f"{'s' if self.hot > 1 else ''} ({self.hot * LOOP_CHUNK / self.rate:.1f} s):"
+                   f" any distortion there was the ceiling, not the plugin -- the plugin's"
+                   f" output got louder than the level set when the window opened"
+                   if self.hot else "")
                 + (f" · the loop stopped early: {self.error}" if self.error else ""))
 
 
