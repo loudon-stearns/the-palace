@@ -913,7 +913,7 @@ ZOOM_LIVE = "ZOOM LIVE"
 ZOOM_MARGIN = 13            # BODY's cam sits 13 px in from the left; ZOOM's too
 ZOOM_MOVES = ("left", "right", "up", "down", "wider", "narrower", "reset")
 CUTS = {"body": "BODY", "clip": "BODY CLIP", "zoom": ZOOM,    # what `cut` may go to:
-        "opener": "OPENER"}                                  # never TITLE or END
+        "opener": "OPENER", "end": "END"}                    # never TITLE (retired)
 # what SetSceneItemTransform accepts; the rest of a read-back transform is derived
 SETTABLE = ("positionX", "positionY", "rotation", "scaleX", "scaleY", "alignment",
             "boundsType", "boundsAlignment", "boundsWidth", "boundsHeight",
@@ -1239,6 +1239,20 @@ OPENER_GLITCHES = ("both", "tear", "scramble", "off")
 OPENER_LOAD = 1.2      # seconds a re-pointed page gets to load before its scene goes on air
 OPENER_ITEMS = ("Webcam", OPENER_SOURCE, MIC_SOURCE, PROGRAM_SOURCE)   # bottom to top
 
+# END: the frame a take closes on, and a cut of its own (Loudon, 2026-12-05: "we need ... a
+# general ending card to cut to for ending", and "the end card we have now uses the old
+# loud'n live look. lets make one that matches our new vibe"). It is the opener's page with
+# &card=end, over the Webcam, with the mic and Live in the scene, so he can talk over it;
+# STOP still cuts there and holds it END_HOLD before it stops. General: the same for every
+# section, its words the series file's "end" block, its name, mark, nicknames and glitches
+# the opener's unless "end" says otherwise. The old Loud'n Live image card (cards.py) stays
+# in the scene, switched off, under the rest.
+END = "END"
+END_SOURCE = "RTM End"                     # the browser source in it
+END_OLD = "RTM End Card"                   # the old image card, kept, off
+END_ITEMS = ("Webcam", END_SOURCE, MIC_SOURCE, PROGRAM_SOURCE)          # bottom to top
+END_WORDS = {"label": "END", "title": "Loud\u2019n Live", "line": "see you on the next page"}
+
 
 def _opener_cfg():
     c = SERIES.get("opener")
@@ -1333,23 +1347,147 @@ def _opener_line(sp):
     return f"OPENER {sp['layout']} · {sp['name']} [{sp['mark']}] · {art}"
 
 
-def _opener_apply(o, sp):
+def _opener_apply(o, sp, scene=OPENER, source=OPENER_SOURCE):
     """Put a section's opener on OPENER: the page's URL on the browser source, the layout's
     camera rectangle on OPENER's Webcam item. Writes only what differs; True when the page
-    was re-pointed (and so is loading)."""
-    cur = o.call("GetInputSettings", {"inputName": OPENER_SOURCE})["inputSettings"]
+    was re-pointed (and so is loading). END's card goes on END the same way."""
+    cur = o.call("GetInputSettings", {"inputName": source})["inputSettings"]
     moved = cur.get("url") != sp["url"]
     if moved:
-        o.call("SetInputSettings", {"inputName": OPENER_SOURCE, "inputSettings": {"url": sp["url"]}})
+        o.call("SetInputSettings", {"inputName": source, "inputSettings": {"url": sp["url"]}})
     x, y, w, h = sp["cam"]
-    wt = o.transform(OPENER, "Webcam")
+    wt = o.transform(scene, "Webcam")
     if not (_near(wt["positionX"], x) and _near(wt["positionY"], y) and _near(wt["boundsWidth"], w)
             and _near(wt["boundsHeight"], h) and wt["boundsType"] == "OBS_BOUNDS_SCALE_OUTER"
             and wt["cropToBounds"] and wt["alignment"] == 5 and wt["boundsAlignment"] == 0):
-        o.set_transform(OPENER, "Webcam", positionX=x, positionY=y, alignment=5, rotation=0.0,
+        o.set_transform(scene, "Webcam", positionX=x, positionY=y, alignment=5, rotation=0.0,
                         boundsType="OBS_BOUNDS_SCALE_OUTER", boundsAlignment=0,
                         boundsWidth=w, boundsHeight=h, cropToBounds=True)
     return moved
+
+
+def _end_cfg():
+    c = SERIES.get("end")
+    return c if isinstance(c, dict) else {}
+
+
+def end_spec():
+    """What END shows: the end card, general -- no section in it. The series' "end" block
+    wins over its opener block for the layout, name, mark, nicknames and glitches."""
+    cfg, oc = _end_cfg(), _opener_cfg()
+    pick = lambda k, d: cfg.get(k, oc.get(k, d))            # noqa: E731
+    lays, warn = _opener_layouts(), []
+    lay = pick("layout", "split")
+    if lay not in lays:
+        warn.append(f"no layout {lay!r} for the end card — split instead")
+        lay = "split"
+    gl = pick("glitches", "both")
+    if gl not in OPENER_GLITCHES:
+        warn.append(f"end glitches {gl!r} is not one of {', '.join(OPENER_GLITCHES)} — both instead")
+        gl = "both"
+    name, mark = pick("name", "") or SERIES_NAME, pick("mark", "")
+    words = {k: str(cfg.get(k, d)) for k, d in END_WORDS.items()}
+    params = {"layout": lay, "card": "end", "num": words["label"], "title": words["title"],
+              "line": words["line"], "series": name}
+    if mark:
+        params["mark"] = mark
+    params["glitches"] = gl
+    nk = pick("nicknames", [])
+    nicks = [str(x).replace("|", " ").strip() for x in (nk if isinstance(nk, list) else [])
+             if str(x).replace("|", " ").strip()]
+    if nicks:
+        params["nicks"] = "|".join(nicks)
+    query = urlencode(params, quote_via=quote)
+    return {"layout": lay, "glitches": gl, "name": name, "mark": mark, "nicknames": nicks,
+            "words": words, "cam": (lays.get(lay) or {}).get("cam"), "query": query,
+            "url": "http://absolute" + quote(str(OPENER_PAGE)) + "?" + query, "warn": warn}
+
+
+def _end_line(sp):
+    w = sp["words"]
+    return (f"END {sp['layout']} · [{w['label']}] {w['title']} · \"{w['line']}\" · "
+            f"{sp['name']} [{sp['mark']}]")
+
+
+def _end_unusable(o, scenes):
+    """Why END would not be the end card with sound, or None. STOP cuts there regardless."""
+    if END not in scenes:
+        return f"no {END} scene — `rtm.py scenes` builds it"
+    got = _items(o, END)
+    missing = [n for n in ("Webcam", END_SOURCE) if n not in got]
+    if missing:
+        return f"{END} is still the old card (no {' or '.join(missing)}) — `rtm.py scenes` builds the new one"
+    return _silent(o, END)
+
+
+def _end_check(o, scenes, note):
+    sp = end_spec()
+    warn = list(sp["warn"])
+    why = _end_unusable(o, scenes)
+    if why:
+        warn.append(why)
+    elif o.transform(END, "Webcam")["scaleX"] < 0:
+        warn.append(f"{END}'s Webcam is mirrored — the LDN cap will read backwards")
+    note(f"  {END:9s}  {_end_line(sp)}")
+    return warn
+
+
+def _end_build(o):
+    """Build or repair END as the end card. Its items, bottom to top: the old image card if
+    it is there (kept, switched off), the Webcam, the page, the mic, Live -- the very
+    sources BODY carries, the mic and Live on as BODY has them. Adds what is missing,
+    resets what drifted, removes nothing; touches no other scene."""
+    scenes = {x["sceneName"] for x in o.call("GetSceneList")["scenes"]}
+    if END not in scenes:
+        o.call("CreateScene", {"sceneName": END})
+        print(f"  + scene {END}")
+    sp = end_spec()
+    W, H = EXPECT["canvas"]
+    page = {"url": sp["url"], "width": W, "height": H, "fps_custom": False, "reroute_audio": False,
+            "shutdown": False, "restart_when_active": False}
+    kinds = {i["inputName"]: i["inputKind"] for i in o.call("GetInputList")["inputs"]}
+    if END_SOURCE not in kinds:
+        o.call("CreateInput", {"sceneName": END, "inputName": END_SOURCE,
+                               "inputKind": "browser_source", "inputSettings": page,
+                               "sceneItemEnabled": True})
+        print(f"  + {END}: {END_SOURCE} (browser source, {W}x{H})")
+    elif kinds[END_SOURCE] != "browser_source":
+        print(f"  ! {END_SOURCE} is a {kinds[END_SOURCE]}, not a browser source — rename it in OBS")
+        return 1
+    else:
+        o.call("SetInputSettings", {"inputName": END_SOURCE, "inputSettings": page})
+    body = {i["sourceName"]: i for i in
+            o.call("GetSceneItemList", {"sceneName": DEFAULT_BODY})["sceneItems"]}
+    for name in END_ITEMS:
+        if name not in _items(o, END):
+            o.call("CreateSceneItem", {"sceneName": END, "sourceName": name})
+            print(f"  + {END}: {name}")
+    o.set_transform(END, END_SOURCE, positionX=0, positionY=0, alignment=5, rotation=0.0,
+                    scaleX=1.0, scaleY=1.0, boundsType="OBS_BOUNDS_NONE",
+                    cropLeft=0, cropTop=0, cropRight=0, cropBottom=0)
+    base = 0
+    if END_OLD in _items(o, END):
+        iid = o.item_id(END, END_OLD)
+        o.call("SetSceneItemEnabled", {"sceneName": END, "sceneItemId": iid, "sceneItemEnabled": False})
+        o.call("SetSceneItemIndex", {"sceneName": END, "sceneItemId": iid, "sceneItemIndex": 0})
+        base = 1
+    for k, name in enumerate(END_ITEMS):
+        iid = o.item_id(END, name)
+        on = body[name]["sceneItemEnabled"] if name in body else True
+        o.call("SetSceneItemEnabled", {"sceneName": END, "sceneItemId": iid, "sceneItemEnabled": on})
+        o.call("SetSceneItemIndex", {"sceneName": END, "sceneItemId": iid, "sceneItemIndex": base + k})
+    _opener_apply(o, sp, END, END_SOURCE)
+    extra = [n for n in _items(o, END) if n not in END_ITEMS and n != END_OLD]
+    if extra:
+        print(f"  ! {END} also carries {extra} -- left alone")
+    x, y, w, h = sp["cam"]
+    print(f"  {END:9s}  the end card · {sp['layout']} · Webcam {w}x{h} at ({x},{y})"
+          + (f" · {END_OLD} kept, off" if base else ""))
+    print(f"  {END:9s}  {_end_line(sp)}")
+    why = _end_unusable(o, scenes | {END})
+    if why:
+        print(f"  ! {why}")
+    return 1 if why else 0
 
 
 def _opener_follow(o=None, force=False):
@@ -1545,6 +1683,10 @@ def check(o=None, quiet=False, box_follows=False):
         for w in _opener_check(o, scenes, note):
             if not quiet or OPENER in scenes:
                 print(f"  ! warning: {w}")
+        # END likewise: STOP cuts there whatever it is; the warning says what it would lack
+        if END in scenes:
+            for w in _end_check(o, scenes, note):
+                print(f"  ! warning: {w}")
 
         for name, want_track in ((MIC_SOURCE, 1), (PROGRAM_SOURCE, 2)):
             r = o.call("GetInputAudioTracks", {"inputName": name}, tolerate=True)
@@ -1659,6 +1801,7 @@ def cmd_scenes(_):
         print(f"  {ZOOM:9s}  Webcam {cw}x{ch} at ({cx},{cy}), clear of the picture")
         print(f"  {ZOOM:9s}  Live   {lw}x{lh} at ({lx},{ly}), the whole screen beside the cam")
         _opener_build(o)
+        _end_build(o)
         print("preflight:")
         return 1 if check(o) else 0
 
@@ -2253,10 +2396,11 @@ def _log_cut(s, o, scene):
 
 
 def cmd_cut(a):
-    """Switch the program scene to a body, ZOOM or OPENER -- never TITLE or END. In a take
-    it is logged, refused while the title or end card is up; idle, it only switches."""
+    """Switch the program scene to a body, ZOOM, OPENER or END -- never TITLE. In a take it
+    is logged; idle, it only switches. END is the end card: cut there to talk over it, and
+    cut away again if it was early; STOP holds it and stops."""
     if len(a) != 1 or a[0] not in CUTS:
-        print("cut zoom | body | clip | opener — ZOOM, BODY, BODY CLIP or OPENER")
+        print("cut zoom | body | clip | opener | end — ZOOM, BODY, BODY CLIP, OPENER or END")
         return 1
     scene = CUTS[a[0]]
     s = state()
@@ -2265,16 +2409,18 @@ def cmd_cut(a):
         if scene not in {x["sceneName"] for x in sl["scenes"]}:
             print(f"no {scene} scene — `rtm.py scenes` builds it")
             return 1
-        if scene in (ZOOM, OPENER):
-            silent = _silent(o, scene)
+        if scene in (ZOOM, OPENER, END):
+            silent = _end_unusable(o, {END}) if scene == END else _silent(o, scene)
             if silent:
                 print(f"not cutting: {silent}. `rtm.py scenes` repairs it, between takes")
                 return 1
         rec = o.call("GetRecordStatus")["outputActive"]
         if scene == OPENER and not rec and _opener_follow(o, force=True) == "on":
             time.sleep(OPENER_LOAD)         # idle: the cursor's section, loaded before it shows
+        if scene == END and not rec and _opener_apply(o, end_spec(), END, END_SOURCE):
+            time.sleep(OPENER_LOAD)         # idle: the series file's words, loaded before it shows
         was = sl.get("currentProgramSceneName")
-        if rec and was in ("TITLE", "END"):
+        if rec and was == "TITLE":
             print(f"the {was} card is up — cut once the take is live on its body")
             return 1
         if was == scene:
@@ -2334,8 +2480,9 @@ def cmd_stop(_):
     meta = _blank(r, part, n)
     meta.update(recorded_at=roll.get("started") or _now(), scene=roll.get("scene"),
                 seconds=secs, mic_peak=mic, program_peak=prog)
-    if isinstance(roll.get("cuts"), list):     # [seconds, scene], TITLE through END,
-        meta["cuts"] = roll["cuts"] + ([[ended, "END"]] if ended is not None else [])
+    if isinstance(roll.get("cuts"), list):     # [seconds, scene], OPENER through END,
+        last = roll["cuts"][-1][1] if roll["cuts"] and isinstance(roll["cuts"][-1], list) else None
+        meta["cuts"] = roll["cuts"] + ([[ended, "END"]] if ended is not None and last != "END" else [])
                                                # for whoever edits the take
     _write(dest.with_suffix(".json"), json.dumps(meta, indent=2))
     _card(r, part, n, dest, meta, audio)

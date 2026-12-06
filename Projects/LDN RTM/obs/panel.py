@@ -31,8 +31,8 @@ and answers at once, and the page polls /jobs.
                     second and shared by every tab; 204 when OBS or ZOOM is not there
   GET  /tokens.css  the design system's tokens, and /fonts/ its fonts
 
-The third row cuts mid-take: BODY, ZOOM and OPENER, lit while their scene is on air,
-keys B, Z and O; BODY goes back to the take's body, so it reads CLIP in a TAKE CLIP. A
+The third row cuts mid-take: BODY, ZOOM, OPENER and END, lit while their scene is on
+air, keys B, Z, O and E (END is the end card: talk over it, then STOP); BODY goes back to the take's body, so it reads CLIP in a TAKE CLIP. A
 take starts on OPENER, so B is the first cut of a take. Beside them, the section's ZOOM box and its nudges, locked while ZOOM is on air
 in a take. To the right of the three rows, ZOOM itself, small: a screenshot every
 1.5 s and straight after every command, so a nudge can be seen while BODY is on air.
@@ -95,7 +95,7 @@ BUTTONS = [
      ("LEVELS", "levels 5", "watch the real meters for 5 s -- talk, and play something", "", "idle"),
      ("CHECK", "check", "preflight only -- changes nothing", "", "any"),
      ("SETUP", "setup", "frame the program's window, then check the rig", "", "idle"),
-     ("SCENES", "scenes", "build or repair the body scenes, ZOOM and OPENER, then check", "", "idle"),
+     ("SCENES", "scenes", "build or repair the body scenes, ZOOM, OPENER and END, then check", "", "idle"),
      ("PROCESS", "process", "normalise and finish the chosen takes", "", "idle")],
     ["cut",
      ("BODY", "cut {body}", "cut to the body -- the scene this take began on -- key B", "scene", "any"),
@@ -103,6 +103,8 @@ BUTTONS = [
       "scene", "any"),
      ("OPENER", "cut opener", "cut to OPENER: the opening frame, you beside the device -- key O",
       "scene", "any"),
+     ("END", "cut end", "cut to END: the end card, you beside it, the mic on -- key E. "
+      "STOP holds it a beat and stops", "scene", "any"),
      None,
      "box",
      ("◀", "zoom left", "move this section's zoom box left, a tenth of its width", "nudge", "box"),
@@ -135,7 +137,7 @@ VERBS = {                                          # find it in the map, or /run
     "play":    [(ADDR, TAKE_N)],
     "delete":  [(STEM,)],
     "voice":   [("edit", r"[1-9]\d?"), ("audition", STEM)],
-    "cut":     [(r"body|clip|zoom|opener",)], # never the cards: rtm.py has no way there
+    "cut":     [(r"body|clip|zoom|opener|end",)], # END is the end card; TITLE is retired
     "zoom":    [(), (r"left|right|up|down|wider|narrower|reset",)],
 }
 TIMEOUT = {"process": 3600}     # seconds; every other verb gets 180
@@ -692,7 +694,7 @@ BTNS.forEach(row => {
     const el = document.createElement('button');
     el.className = 'cmd ' + look; el.textContent = label;
     Object.assign(el.dataset, {cmd, when, hint, hint0: hint, label});
-    if (look === 'scene') el.dataset.key = label[0].toLowerCase();     // B, Z, O
+    if (look === 'scene') el.dataset.key = label[0].toLowerCase();     // B, Z, O, E
     el.onclick = () => { el.blur(); press(cmd); };
     r.appendChild(el);
   });
@@ -701,7 +703,7 @@ BTNS.forEach(row => {
 
 // the scene BODY goes back to: the rolling take's own body, else BODY
 const bodyScene = () => (S.recording && M && M.rolling && M.rolling.scene === 'BODY CLIP') ? 'BODY CLIP' : 'BODY';
-const CUT_TO = {'cut zoom': 'ZOOM', 'cut opener': 'OPENER', 'cut {body}': null};
+const CUT_TO = {'cut zoom': 'ZOOM', 'cut opener': 'OPENER', 'cut end': 'END', 'cut {body}': null};
 
 function press(cmd) {
   let argv = cmd.split(' ');
@@ -1260,8 +1262,8 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     run('rate', [M.now.num + sel.part, String(sel.take), e.key]);
   }
-  // B, Z and O cut, mid-sentence: the button's own lock decides, and a held key cuts once
-  if (/^[bzo]$/i.test(e.key)) {
+  // B, Z, O and E cut, mid-sentence: the button's own lock decides, and a held key cuts once
+  if (/^[bzoe]$/i.test(e.key)) {
     e.preventDefault();
     const el = document.querySelector('#cmds button.scene[data-key="' + e.key.toLowerCase() + '"]');
     if (el && !el.disabled && !e.repeat) press(el.dataset.cmd);
