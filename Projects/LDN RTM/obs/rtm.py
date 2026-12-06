@@ -121,7 +121,6 @@ DEFAULT_SERIES = "live-12"
 # RTM_TAKES and RTM_STATE exist so the rig can be tested against a throwaway folder
 # without touching a real day's takes or moving the real cursor.
 STATE = Path(os.environ.get("RTM_STATE") or HERE / ".rtm-state.json")
-TITLE, SUBTITLE = HERE / "title.txt", HERE / "subtitle.txt"   # the card OBS reads
 
 
 _said = []
@@ -205,7 +204,6 @@ PROPOSED = [str(c) for c in SERIES.get("order") or []]   # chapters, recording o
 
 # The format's numbers. These are the defaults; a series' "format" overrides any.
 FORMAT = {
-    "title_hold": 3.0,      # seconds of card before the work starts
     "end_hold": 1.2,        # seconds of sigil after the last word
     "cap_soft": 6 * 60,     # the format's two-to-six minutes,
     "cap_hard": 8 * 60,     # hard cap eight
@@ -219,7 +217,7 @@ FORMAT = {
     "deliver_lufs": -14.0,  # stage 2: delivered level -- YouTube's own target
 }
 FORMAT.update(SERIES.get("format") or {})
-TITLE_HOLD, END_HOLD = FORMAT["title_hold"], FORMAT["end_hold"]
+END_HOLD = FORMAT["end_hold"]
 CAP_SOFT, CAP_HARD = FORMAT["cap_soft"], FORMAT["cap_hard"]
 AUTO_PICK = FORMAT["auto_pick"]
 MIC_LUFS, PROGRAM_GAP, DELIVER_LUFS = (FORMAT["mic_lufs"], FORMAT["program_gap"],
@@ -353,11 +351,6 @@ def slug(r):
 
 def take_stem(r, part, n):
     return f"{slug(r)}{'-' + part if part else ''}-t{n}"
-
-
-def write_card(r, part=""):
-    TITLE.write_text(f"{r['num']}{part}  {r['title']}")
-    SUBTITLE.write_text(SERIES_NAME)
 
 
 def marks():
@@ -638,7 +631,6 @@ def _land(s, rs, i, part=None):
         part = _landing_part(scan(rs).get(r["num"], []))
     s["index"], s["part"] = i, part
     save(s)
-    write_card(r, part)
     rc = cmd_show(None)
     z = _zoom_follow()
     if z == "on air" or z.startswith("failed"):
@@ -877,12 +869,15 @@ DEFAULT_BODY = "BODY"
 
 EXPECT = {
     "canvas": (1920, 1080),
-    "scenes": {"TITLE", "END", *BODIES},
+    "scenes": {"END", *BODIES},          # TITLE retired 2026-12-05: a take opens on OPENER
     "screen": dict(scale=0.5, crop=(0, 76, 272, 422), pos=(0, 0), source=(4112, 2658)),
 }
 
-# ZOOM: Live's screen cropped to one box -- the device being taught -- and scaled up
-# to fill the frame, the cam small in a corner of its own. A take is cut to it and
+# ZOOM: Live's screen cropped to one box -- the device being taught -- run the full
+# width of the frame along the top, with the cam large in the band under it (Loudon,
+# 2026-12-05: "modify Zoom so the device section goes all the way across the screen and
+# my image is bigger ... choose a width that could work with the bulk of ableton
+# devices, it is ok if there is grey ableton space to the right of the device"). A take is cut to it and
 # back mid-sentence (`rtm.py cut zoom`, `cut body`), so it carries the same sources
 # as BODY, the mics included: they are scene items, not global audio, and a scene
 # without them is silence (OBS has no global audio set, checked 2026-12-05). It is
@@ -893,12 +888,19 @@ EXPECT = {
 # sessions; `rtm.py zoom` moves the cursor's section's box, and every cursor move and
 # TAKE puts the section's box on ZOOM -- never while ZOOM is on air or OBS records.
 ZOOM = "ZOOM"
-# The Arpeggiator's panel in Device View, Live 12 at 150%, measured on the capture
-# 2026-12-05: source x 747-1840, y 1560-2123, inside the chain's dark frame.
-ZOOM_BOX = (374, 742, 921, 1024)
+# One box for most devices, so ZOOM needs no change from section to section: from the
+# left edge of the chain's first device, 1100 of BODY's pixels across, Live's grey to
+# the right of a narrow one. The device row, Live 12 at 150%, measured on the capture
+# 2026-12-05: the Arpeggiator's panel is x 374-921 (547 wide), y 742-1024. 1100 is twice
+# that; most of Live's effects and MIDI devices should fit, by their size at this zoom,
+# not measured one by one. The really big ones (Wavetable, Sampler, Meld and the like)
+# get a box of their own with `rtm.py zoom wider`. At 1100 the picture is 0.87x the
+# capture's own pixels: sharp.
+ZOOM_BOX = (374, 742, 1474, 1024)
 ZOOM_STEP = 0.10            # a nudge moves or resizes the box by a tenth of itself
 ZOOM_MIN = (96, 54)         # the smallest box, in BODY's pixels
-ZOOM_CAM = (200, 164)       # BODY's cam shape (347x284), smaller
+ZOOM_CAM_SHAPE = 347 / 284  # BODY's cam shape, so the cut between them keeps his framing
+ZOOM_CAM_MIN = 284          # the band under the picture is never less than BODY's cam height
 ZOOM_MARGIN = 13            # BODY's cam sits 13 px in from the left; ZOOM's too
 ZOOM_MOVES = ("left", "right", "up", "down", "wider", "narrower", "reset")
 CUTS = {"body": "BODY", "clip": "BODY CLIP", "zoom": ZOOM,    # what `cut` may go to:
@@ -1006,9 +1008,10 @@ def _zoom_moved(box, how):
 def zoom_layout(box):
     """Where ZOOM puts things for a box: the crop on the Screen source, its scale and
     place on the canvas, the cam's box, and the zoom over BODY. The picture keeps its
-    shape and is as large as it can be without touching the cam, which sits in BODY's
-    corner (bottom left) in a band under the picture, or in a column beside it when
-    the box is tall -- whichever leaves the picture larger. Centred in what is left."""
+    shape and runs the full width along the top; the cam fills the band under it, in
+    BODY's corner (bottom left) and BODY's shape, as tall as the band allows. A box so
+    tall that the full width would leave the band under ZOOM_CAM_MIN is scaled down to
+    leave it that, and centred."""
     W, H = EXPECT["canvas"]
     sc = EXPECT["screen"]
     k0, (cl, ct, _cr, _cb), (SW, SH) = sc["scale"], sc["crop"], sc["source"]
@@ -1016,15 +1019,12 @@ def zoom_layout(box):
     crop = (round(cl + x0 / k0), round(ct + y0 / k0),
             SW - round(cl + x1 / k0), SH - round(ct + y1 / k0))
     sw, sh = SW - crop[0] - crop[2], SH - crop[1] - crop[3]
-    (cw, ch), m = ZOOM_CAM, ZOOM_MARGIN
-    below = min(W / sw, (H - ch - 2 * m) / sh)
-    beside = min((W - cw - 2 * m) / sw, H / sh)
-    k = max(below, beside)
+    m = ZOOM_MARGIN
+    k = min(W / sw, (H - ZOOM_CAM_MIN - 2 * m) / sh)
     w, h = sw * k, sh * k
-    if below >= beside:
-        x, y = (W - w) / 2, max(0.0, min((H - h) / 2, H - ch - 2 * m - h))
-    else:
-        x, y = max(cw + 2 * m, min((W - w) / 2, W - w)), (H - h) / 2
+    x, y = (W - w) / 2, 0.0
+    ch = round(H - h - 2 * m)
+    cw = min(round(ch * ZOOM_CAM_SHAPE), W - 2 * m)
     return {"crop": crop, "scale": k, "pos": (round(x), round(y)), "size": (w, h),
             "cam": (m, H - m - ch, cw, ch), "factor": k / k0}
 
@@ -1178,10 +1178,10 @@ def _zoom_check(o, scenes, note, box_follows=False):
 #
 # Which layout a section wears is the series' choice, kept in the series file's "opener":
 # a default, and a section's own under "sections" (Loudon, 2026-12-05: "we don't want to
-# stay perfectly consistent throughout these, so save options"). Its "start" says what a
-# take starts on: "opener", or "title" for the old TITLE card held title_hold seconds and
-# then the body. Like ZOOM it warns and never refuses: a missing or silent OPENER starts
-# the take on TITLE, and says so. A section with no device art gets its layout without
+# stay perfectly consistent throughout these, so save options"). A take always starts on
+# OPENER (Loudon, 2026-12-05: "I don't see the need for the Title page anymore, we just
+# jump right to the opener"). Like ZOOM it warns and never refuses: a missing or silent
+# OPENER starts the take on its body, and says so. A section with no device art gets its layout without
 # the device, and `rtm.py opener art NUM` makes the art.
 #
 # The series file's "opener", every key optional:
@@ -1190,19 +1190,17 @@ def _zoom_check(o, scenes, note, box_follows=False):
 #   nicknames Loudon's other names, for the subtle text and the glitches only -- the ghost
 #             burn, the board's maker mark, the cam window's tag, a word in a tear -- never
 #             the name line, never over the camera; which goes where is fixed per section
-#   start     "opener" | "title"
 #   layout    "split" | "field" | "night" -- the layouts in opener.html
 #   glitches  "both" | "tear" | "scramble" | "off" -- never over the camera, whichever
 #   kinds     {chapter: the line's word for what a section is, "midi effect"}; a chapter
 #             without one says its own title
-#   sections  {NUM: any of name, mark, nicknames, start, layout, glitches, and the device's own
+#   sections  {NUM: any of name, mark, nicknames, layout, glitches, and the device's own
 #             bpm (its pattern's tempo) and strip ("A|B|C", night's settings strip)}
 OPENER = "OPENER"
 OPENER_SOURCE = "RTM Opener"               # the browser source in it
 OPENER_DIR = HERE / "opener"
 OPENER_PAGE = OPENER_DIR / "opener.html"
 OPENER_ART = OPENER_DIR / "device"          # NUM-SLUG-trace.svg; NUM-SLUG-neon-trace.svg for night
-OPENER_STARTS = ("opener", "title")
 OPENER_GLITCHES = ("both", "tear", "scramble", "off")
 OPENER_LOAD = 1.2      # seconds a re-pointed page gets to load before its scene goes on air
 OPENER_ITEMS = ("Webcam", OPENER_SOURCE, MIC_SOURCE, PROGRAM_SOURCE)   # bottom to top
@@ -1252,10 +1250,6 @@ def opener_spec(r, part="", layout=None):
     if lay not in lays:
         warn.append(f"no opener layout {lay!r} (there are {', '.join(lays) or 'none: the page will not read'}) — split instead")
         lay = "split"
-    start = pick("start", "opener")
-    if start not in OPENER_STARTS:
-        warn.append(f"opener start {start!r} is not one of {', '.join(OPENER_STARTS)} — opener instead")
-        start = "opener"
     gl = pick("glitches", "both")
     if gl not in OPENER_GLITCHES:
         warn.append(f"opener glitches {gl!r} is not one of {', '.join(OPENER_GLITCHES)} — both instead")
@@ -1290,7 +1284,7 @@ def opener_spec(r, part="", layout=None):
         if own.get(k) not in (None, ""):
             params[k] = str(own[k])
     query = urlencode(params, quote_via=quote)
-    return {"num": r["num"], "part": part, "title": r["title"], "layout": lay, "start": start,
+    return {"num": r["num"], "part": part, "title": r["title"], "layout": lay,
             "glitches": gl, "name": name, "mark": mark, "nicknames": nicks,
             "art": str(art) if art else None,
             "art_cmd": None if art else _art_cmd(r["num"]),
@@ -1302,8 +1296,7 @@ def _opener_line(sp):
     """One line on what OPENER shows for a section."""
     art = ("device art" if sp["art"] else
            f"no device art — the layout without the device; `{sp['art_cmd']}` makes it")
-    start = "" if sp["start"] == "opener" else " · a take starts on TITLE (the series' choice)"
-    return f"OPENER {sp['layout']} · {sp['name']} [{sp['mark']}] · {art}{start}"
+    return f"OPENER {sp['layout']} · {sp['name']} [{sp['mark']}] · {art}"
 
 
 def _opener_apply(o, sp):
@@ -1366,13 +1359,13 @@ def _opener_unusable(o, scenes):
 
 
 def _opener_check(o, scenes, note):
-    """OPENER's problems, as warnings: a take never waits on it, it starts on TITLE instead."""
+    """OPENER's problems, as warnings: a take never waits on it, it starts on its body instead."""
     s, _rs, r = current()
     sp = opener_spec(r, s["part"])
     warn = list(sp["warn"])
     why = _opener_unusable(o, scenes)
-    if why and sp["start"] == "opener":
-        warn.append(f"{why}; until then a take starts on TITLE")
+    if why:
+        warn.append(f"{why}; until then a take starts on its body")
     if OPENER in scenes and "Webcam" in _items(o, OPENER):
         if o.transform(OPENER, "Webcam")["scaleX"] < 0:
             warn.append(f"{OPENER}'s Webcam is mirrored — the LDN cap will read backwards")
@@ -1514,7 +1507,7 @@ def check(o=None, quiet=False, box_follows=False):
         for w in _zoom_check(o, scenes, note, box_follows):
             if not quiet or ZOOM in scenes:
                 print(f"  ! warning: {w}")
-        # OPENER likewise: a broken one is said to TAKE, which then starts on TITLE
+        # OPENER likewise: a broken one is said to TAKE, which then starts on its body
         for w in _opener_check(o, scenes, note):
             if not quiet or OPENER in scenes:
                 print(f"  ! warning: {w}")
@@ -2032,7 +2025,6 @@ def cmd_part(a):
     s, rs, r = current()
     s["part"] = "" if a[0] == "whole" else a[0]
     save(s)
-    write_card(r, s["part"])
     return cmd_show(None)
 
 
@@ -2083,7 +2075,6 @@ def cmd_take(a):
         return 1
     s, rs, r = current()
     part = s["part"]
-    write_card(r, part)
     TAKES.mkdir(parents=True, exist_ok=True)
     with Obs() as o:
         if not o.call("GetRecordStatus")["outputActive"]:
@@ -2096,7 +2087,7 @@ def cmd_take(a):
                 print(f"  ! {b}")
             return 1
         n = next_take(r, part)
-        start = _take_start(o, r, part)
+        start = _take_start(o, r, part, body)
         o.call("SetCurrentProgramScene", {"sceneName": start})
         # the section's box on ZOOM, now the first scene is up and before the roll: ZOOM is
         # off air whatever was up before, so a box left from another section is put right
@@ -2120,22 +2111,20 @@ def cmd_take(a):
             raise
 
 
-def _take_start(o, r, part):
-    """The scene a take starts on, with OPENER showing this section if it is that one:
-    OPENER, Loudon talking from the first frame -- or TITLE, when the series says
-    "title", or OPENER cannot be used (said, never refused). Before the roll, so a page
-    re-pointed here is given OPENER_LOAD seconds to load while still off air."""
+def _take_start(o, r, part, body):
+    """The scene a take starts on, with OPENER showing this section: OPENER, Loudon
+    talking from the first frame -- or the take's body, when OPENER cannot be used
+    (said, never refused). Before the roll, so a page re-pointed here is given
+    OPENER_LOAD seconds to load while still off air."""
     sp = opener_spec(r, part)
-    if sp["start"] == "title":
-        return "TITLE"
     why = _opener_unusable(o, {x["sceneName"] for x in o.call("GetSceneList")["scenes"]})
     if why:
-        print(f"  ! warning: {why} — this take starts on TITLE")
-        return "TITLE"
+        print(f"  ! warning: {why} — this take starts on {body}")
+        return body
     z = _opener_follow(o, force=True)
     if z.startswith("failed"):
-        print(f"  ! warning: {OPENER} could not be given this section ({z}) — this take starts on TITLE")
-        return "TITLE"
+        print(f"  ! warning: {OPENER} could not be given this section ({z}) — this take starts on {body}")
+        return body
     if z == "on":
         time.sleep(OPENER_LOAD)
     if sp["art_cmd"]:
@@ -2144,9 +2133,10 @@ def _take_start(o, r, part):
     return OPENER
 
 
-def _rolled(o, s, r, part, n, body, start="TITLE"):
-    """The take, from StartRecord on: confirm OBS is rolling, mark it, then either stay on
-    OPENER, Loudon cutting away himself (B, Z), or hold the TITLE card and cut to the body."""
+def _rolled(o, s, r, part, n, body, start):
+    """The take, from StartRecord on: confirm OBS is rolling and mark it. It stays on the
+    scene it started on -- OPENER, Loudon cutting away himself (B, Z), or the body when
+    OPENER could not be used."""
     t0 = time.time()
     # StartRecord answers before the output starts, and an output that fails to
     # start (bad path, full disk) answers success too. Believe GetRecordStatus.
@@ -2170,16 +2160,6 @@ def _rolled(o, s, r, part, n, body, start="TITLE"):
         print(f"  live on {OPENER} — talk from the first frame. `rtm.py cut {key}` (B) cuts to "
               f"{body}, `cut zoom` (Z) to ZOOM; `rtm.py stop` when you land the last word.")
         return 0
-    time.sleep(max(0.0, TITLE_HOLD - (time.time() - t0)))
-    if not o.call("GetRecordStatus")["outputActive"]:
-        s.pop("rolling", None)
-        save(s)
-        o.call("SetCurrentProgramScene", {"sceneName": "END"})
-        print("  ! OBS stopped recording during the title card — nothing usable was "
-              "recorded; its log says why")
-        return 1
-    o.call("SetCurrentProgramScene", {"sceneName": body})
-    _log_cut(s, o, body)
     print(f"  live on {body}, the cam for Live's {BODIES[body]['view']} View — talk. "
           f"`rtm.py stop` when you land the last word.")
     return 0
