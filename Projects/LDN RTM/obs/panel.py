@@ -88,7 +88,7 @@ BUTTONS = [
      None,
      ("TAKE", "take", "roll on the opener and talk from the first frame -- B cuts to the body", "hot", "idle"),
      ("TAKE CLIP", "take clip", "the same, on the cam sized for clip view", "hot", "idle"),
-     ("STOP", "stop", "end frame, stop, file the take -- and stay for the next", "warn", "rec"),
+     ("STOP", "stop", "end frame, stop, file the take, then save Live's Set and keep a copy with it -- and stay for the next", "warn", "rec"),
      None,
      ("ABORT", "abort", "stop and file this as a false start, not a take", "danger", "rec")],
     [("PLAY", "play {take}", "open the selected take, both tracks heard", "", "idle"),
