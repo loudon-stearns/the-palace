@@ -23,10 +23,7 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
                                  `clip` makes the body BODY CLIP, the cam sized for
                                  Live's Clip View
   python3 rtm.py stop            end frame, stop, file the take, report on it — and
-                                 stay, so the next take is one TAKE away. Then it
-                                 saves the Set Live has open and keeps a copy beside
-                                 it in its Project, named as the take is, noted in
-                                 the take's sidecar as `live_set`
+                                 stay, so the next take is one TAKE away
   python3 rtm.py abort           stop and file the take as a false start; stay
   python3 rtm.py cut zoom|body|clip|opener|end
                                  cut to ZOOM, BODY, BODY CLIP, OPENER or END -- never TITLE. In
@@ -48,7 +45,11 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
                                  as their section's next take, measured
   python3 rtm.py rate 30.1 2 4   rate take 2 of 30.1, 1–5 stars (0 clears)
   python3 rtm.py comment 30.1 2 "missed Retrigger"
-  python3 rtm.py pick 30.1 2     this take ships, whatever the stars say
+  python3 rtm.py pick 30.1 2     this take ships, whatever the stars say. A keeper:
+                                 the Set Live has open is saved and a copy kept
+                                 beside it in its Project, named as the take is,
+                                 noted in the take's sidecar as `live_set`. Pick
+                                 right after the take, before the Set moves on
   python3 rtm.py unpick 30.1     back to the best-rated take
   python3 rtm.py play 30.1 2     open a take in QuickTime, both tracks heard
   python3 rtm.py delete STEM     throw a take away, named by its file stem: logged
@@ -1732,19 +1733,6 @@ def check(o=None, quiet=False, box_follows=False):
             print("  ! warning: OBS's Record Rename plugin will ask for a filename at STOP "
                   "-- the rig names takes itself; untick Tools → Record Rename → Record")
 
-        # the Set STOP will keep with the take: a warning, never a refusal, and said
-        # even to TAKE -- a take with no Set kept is still a take
-        try:
-            ls = live_set()
-        except (OSError, subprocess.SubprocessError) as e:
-            ls = {"path": None, "why": f"could not ask Live ({e})"}
-        if ls["path"]:
-            note(f"  Live Set {ls['path'].name} in {ls['path'].parent.name}/ -- "
-                 + ("saved" if ls["edited"] is False else "unsaved changes, which STOP saves")
-                 + "; STOP keeps a copy with the take")
-        else:
-            print(f"  ! warning: {ls['why']} -- STOP will keep no Live Set with the take")
-
         note("  Live display zoom must be 150% (Cmd , → Display & Input)")
     finally:
         if own:
@@ -2504,23 +2492,17 @@ def cmd_stop(_):
                                                # for whoever edits the take
     _write(dest.with_suffix(".json"), json.dumps(meta, indent=2))
     _card(r, part, n, dest, meta, audio)
-    try:                       # the take is filed: a Set not kept is said, never fatal
-        kept = keep_set(dest.stem)
-    except Exception as e:
-        print(f"  ! no Live Set kept with the take ({e})")
-        kept = None
-    if kept:
-        meta["live_set"] = kept
-        _write(dest.with_suffix(".json"), json.dumps(meta, indent=2))
     return 0
 
 
-# ── the Live Set, kept with each take ──────────────────────────────────────
+# ── the Live Set, kept with a take ─────────────────────────────────────────
 # Loudon, 2026-12-05: "along with saving the takes of the videos, we should save the
 # ableton project file ... The goal will be to share assets with viewers to increase
-# the value for the viewer." So STOP saves the Set Live has open and keeps a copy of
+# the value for the viewer." keep_set saves the Set Live has open and keeps a copy of
 # it named as the take is: the Set that made this take, whatever becomes of the Set
-# after. The copy sits beside the original in its Project folder, not in takes/, so
+# after. Not at every STOP -- Loudon, 2026-12-06: "Lets not do this after every
+# take ... instead we only do it after a "keeper"" -- so PICK calls it, once per
+# take: the take that ships keeps its Set. The copy sits beside the original in its Project folder, not in takes/, so
 # its samples resolve as the original's do. Live's API has no save; System Events
 # reads Live's window and clicks File > Save Live Set, as SETUP already moves the
 # window. Live puts the version a save replaces in the Project's Backup/ folder.
@@ -2599,7 +2581,7 @@ end tell''')
             st = src.stat()
             if st.st_mtime > before:
                 if last == st.st_size:       # written, and done growing
-                    return "saved at STOP"
+                    return "saved when picked"
                 last = st.st_size
             time.sleep(0.25)
         return (f"NOT saved: Live did not write it within {LIVE_SAVE_WAIT:.0f}s -- look "
@@ -2610,7 +2592,7 @@ end tell''')
 def keep_set(stem):
     """Save the Set Live has open, if it has unsaved changes, and copy it into its own
     Project folder as `<stem>.als`. -> the sidecar's `live_set` record, or None with
-    the reason said. Runs after the take is filed, never during one."""
+    the reason said. PICK runs it; never during a take."""
     ls = live_set()
     if not ls["path"]:
         print(f"  ! no Live Set kept with the take: {ls['why']}")
@@ -2765,7 +2747,36 @@ def cmd_pick(a):
             _annotate(TAKES / t["file"], r, part, t["take"], pick=False)
     _annotate(video, r, part, n, pick=True)
     _report(rs, r, part, n)
+    _keep_with(rs, r, part, n, video)
     return 0
+
+
+def _keep_with(rs, r, part, n, video):
+    """A keeper keeps the Live Set: once per take, never fatal -- the pick stands
+    whatever happens here."""
+    have = sidecar(video).get("live_set")
+    if isinstance(have, dict) and Path(str(have.get("kept", ""))).is_file():
+        print(f"  Live Set already kept with it: {Path(have['kept']).name}")
+        return
+    try:
+        rec = keep_set(video.stem)
+    except Exception as e:
+        print(f"  ! no Live Set kept with it ({e})")
+        return
+    if not rec:
+        return
+    rec["kept_at"] = _now()
+    _annotate(video, r, part, n, live_set=rec)
+    try:
+        took = datetime.datetime.fromisoformat(sidecar(video).get("recorded_at"))
+        mins = (datetime.datetime.now().astimezone() - took).total_seconds() / 60
+        print(f"    kept {mins:.0f} min after the take began")
+    except (TypeError, ValueError):
+        pass
+    newer = [t["take"] for t in scan(rs).get(r["num"], []) if t["part"] == part and t["take"] > n]
+    if newer:
+        print(f"  ! t{n} is not the newest take (t{max(newer)} is): the Set kept is the Set "
+              f"as it is now, which may have moved on since t{n}")
 
 
 def cmd_unpick(a):

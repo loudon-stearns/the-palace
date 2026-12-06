@@ -88,7 +88,7 @@ BUTTONS = [
      None,
      ("TAKE", "take", "roll on the opener and talk from the first frame -- B cuts to the body", "hot", "idle"),
      ("TAKE CLIP", "take clip", "the same, on the cam sized for clip view", "hot", "idle"),
-     ("STOP", "stop", "end frame, stop, file the take, then save Live's Set and keep a copy with it -- and stay for the next", "warn", "rec"),
+     ("STOP", "stop", "end frame, stop, file the take -- and stay for the next", "warn", "rec"),
      None,
      ("ABORT", "abort", "stop and file this as a false start, not a take", "danger", "rec")],
     [("PLAY", "play {take}", "open the selected take, both tracks heard", "", "idle"),
@@ -951,7 +951,7 @@ function renderTakes() {
       + '<span class="stars" data-hint="rate t' + t.take + ' -- click the last lit star again to clear">' + stars + '</span>'
       + '<input class="cm" value="' + esc(t.comment) + '" data-orig="' + esc(t.comment) + '" placeholder="comment" spellcheck="false" data-hint="enter or leaving the field saves -- esc puts it back">'
       + '<span class="pk">' + peaks(t) + '</span>'
-      + '<button class="pick' + (t.pick ? ' on' : '') + '" data-hint="' + (t.pick ? 'unpick -- back to the best-rated take' : 'pick: this take ships, whatever the stars say') + '">◆</button>'
+      + '<button class="pick' + (t.pick ? ' on' : '') + '" data-hint="' + (t.pick ? 'unpick -- back to the best-rated take' : 'pick: this take ships, whatever the stars say -- a keeper, so the Live Set is saved and kept with it') + '">◆</button>'
       + '<span class="ships">' + (t.chosen ? 'ships ' + (t.pick ? '(picked)' : '(best rated)') : '') + '</span>'
       + '<button class="play" data-hint="play t' + t.take + ' -- both tracks heard">▶</button>'
       + (voice ? '<button class="hear" data-hint="hear t' + t.take + ' through the voice chain -- raw, then processed, in QuickTime; a minute or two">HEAR VOICE</button>' : '')
