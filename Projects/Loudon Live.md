@@ -61,7 +61,7 @@ Loud'n Live is Loudon's professional persona, online and in person: the containe
 
 ## The parts, right now
 
-- **[[LDN RTM]]** — *Read The Manual*: one product's whole manual, read, tested, and covered one short video per section. The format, the rig, and the queue of manuals live there. The same rig records Loudon's audio commentary on student projects — for the students, not for a public catalog.
+- **[[LDN RTM]]** — *Loudon Reads the Manual*: one product's whole manual, read, tested, and covered one short video per section. The format, the rig, and the queue of manuals live there. The same rig records Loudon's audio commentary on student projects — for the students, not for a public catalog.
 - **One-on-one coaching** — the established part, in person and online.
 - **Destination retreats** — on the horizon: beautiful places, focused work, a creative learning environment, and a cohort that connects. In the vein of wellness retreats.
 - **YouTube videos and livestreams for electronic musicians** — starting soon. One project pushed forward at a time: some deep dives into the foundations of sound, some hands-on builds, some music technique, some detours into theory or debugging. No outcome promises; the working is the deliverable. Any project in the palace can turn up here.
