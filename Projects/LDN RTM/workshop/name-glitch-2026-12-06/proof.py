@@ -64,3 +64,17 @@ for i, (t, _) in enumerate(tiles):
     sheet.paste(t, ((i % 2) * 960, (i // 2) * 240))
 sheet.save(HERE / "end-name-glitches.png")
 print("sheet:", " / ".join(s for _, s in tiles))
+
+# the end card resting on his other names, as a glitch leaves it: every name the pool holds
+rests = list(dict.fromkeys(end["versions"] + end["nicknames"]))
+tiles = []
+for i, n in enumerate(rests):
+    img, a = render(end, f"_r{i}", "&rest=" + quote(n))
+    tiles.append(img.crop((960, 560, 1920, 900)))
+    (HERE / f"_r{i}.png").unlink()
+cols, th = 2, 340
+sheet = Image.new("RGB", (960 * cols, th * ((len(tiles) + cols - 1) // cols)), (4, 8, 5))
+for i, t in enumerate(tiles):
+    sheet.paste(t, ((i % cols) * 960, (i // cols) * th))
+sheet.save(HERE / "end-name-rests.png")
+print("rests:", " / ".join(rests))

@@ -68,8 +68,12 @@
   'n' Live" "Loudon Live" "LDN LVE" "Professsor Compressor"... every time it glitches it
   "messes up" the name"). Each glitch takes a name from the name's versions (&versions=A|B,
   the series file's) and the nicknames, and breaks it a different way -- see MESS below.
-  A tear flashes one; on the end card a scramble puts two in the big line, which there is
-  his name; on the opener a scramble puts one frame of one in the device's title.
+  A tear flashes one; on the opener a scramble puts one frame of one in the device's title.
+  The end card's big line is his name, and it rests on his other names (2026-12-06: "make
+  the glitch and then stay on the alternate versions of my name, the idea being people
+  start to see the other versions and accept that they are all different names for me"):
+  every glitch lands it on another, written as the series file writes it, and it stays
+  until the next glitch -- a scramble breaks the name it is on, then the one it goes to.
 
   The device: a vector trace of the manual's screenshot, made by art.py here (`rtm.py
   opener art NUM`), loaded inline so a pattern in it (the Arpeggiator's steps) can light
@@ -94,7 +98,8 @@
     &cam=x,y,w,h  (overrides the layout's camera rectangle; rtm.py never sends it)
     &card=end &line=see%20you%20on%20the%20next%20page  (the end card: no device, the sigil large)
   Proofing only: &t=<seconds> freezes one frame; &glitch=tear|scramble holds a glitch on it;
-  &v=<anything> picks another messed-up name for the same frame.
+  &v=<anything> picks another messed-up name for the same frame; &rest=NAME (the end card) rests
+  its big line on that name, as a glitch would leave it.
   Reduced motion, or a page OBS has hidden: no glitches. Glitches never reach the camera.
 -->
 <style>
@@ -384,12 +389,12 @@ const MESS = [
   s => { const o = POOL[ri(POOL.length)].split(' '), w = s.split(' '); return w.length > 1 && o.length > 1 ? `${w[0]} ${o[o.length - 1]}` : s; }, // two names cross
 ];
 let lastMess = '';
-function messed() {                                           // a version of the name, broken; never the same twice running
+function messed(base) {                                       // a version of the name, broken; never the same twice running
   if (!POOL.length) return null;
   for (let k = 0; k < 8; k++) {
     // his name's versions most of the time (the request was about the name), a nickname now and then
-    let s = VERSIONS.length && (!NICKS.length || grand() < .7) ? VERSIONS[ri(VERSIONS.length)] : POOL[ri(POOL.length)];
-    const n = grand() < .15 ? 0 : 1 + ri(2);
+    let s = base || (VERSIONS.length && (!NICKS.length || grand() < .7) ? VERSIONS[ri(VERSIONS.length)] : POOL[ri(POOL.length)]);
+    const n = base ? 1 + ri(2) : grand() < .15 ? 0 : 1 + ri(2);
     for (let i = 0; i < n; i++) s = MESS[ri(MESS.length)](s);
     s = s.replace(/\s+/g, ' ').trim();
     if (s.length >= 2 && s !== lastMess) return (lastMess = s);
@@ -584,10 +589,42 @@ function rain(dt) {
 const gcv = slide.querySelector('canvas.grain'), gctx = gcv.getContext('2d'), img = gctx.createImageData(gcv.width, gcv.height);
 function grain() { const d = img.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = v * .8; d[i + 1] = v; d[i + 2] = v * .85; d[i + 3] = 255; } gctx.putImageData(img, 0, 0); }
 
+// the end card rests on his other names (Loudon, 2026-12-06: "In the end frame, when glitching make
+// the glitch and then stay on the alternate versions of my name, the idea being people start to see
+// the other versions and accept that they are all different names for me"). Every glitch lands the
+// big line on another of his names, as the series file writes it, and it stays until the next glitch.
+// The name's versions come round more often than the nicknames; none comes back within three. Each
+// is fitted on one line, its foot where the title's was, so the line under it never moves.
+let restNow = null, restSeen = [], rest0 = null;
+function nextRest() {
+  if (restNow === null) restNow = layer.querySelector('.name').textContent;
+  const fresh = list => list.filter(n => n !== restNow && !restSeen.includes(n));
+  const v = fresh(VERSIONS), k = fresh(NICKS);
+  const from = v.length && (!k.length || grand() < .65) ? v : k.length ? k : POOL.filter(n => n !== restNow);
+  const s = from.length ? from[ri(from.length)] : restNow;
+  restSeen = [...restSeen, s].slice(-3);
+  return s;
+}
+function restName(s) {
+  const nm = layer.querySelector('.name');
+  if (!rest0) rest0 = { top: nm.offsetTop, h: nm.offsetHeight, max: parseFloat(nm.style.fontSize) || NAME.max };
+  restNow = s; nm.style.transform = '';
+  if (layout === 'night') nm.replaceChildren(...[...s].map(c => Object.assign(document.createElement('span'), { textContent: c })));
+  else { nm.textContent = s; nm.dataset.orig = s; }
+  nm.style.whiteSpace = 'nowrap';
+  let f = rest0.max; nm.style.fontSize = f + 'px';
+  while (nm.scrollWidth > nm.clientWidth && f > rest0.max * .45) { f -= 2; nm.style.fontSize = f + 'px'; }
+  if (nm.scrollWidth > nm.clientWidth) {
+    nm.style.transformOrigin = 'left center'; nm.style.transform = `scaleX(${(nm.clientWidth / nm.scrollWidth).toFixed(3)})`;
+  }
+  if (layout === 'split') nm.style.top = rest0.top + rest0.h - nm.offsetHeight + 'px';
+}
+
 // one glitch every few seconds: a tear or a scramble (inside the scene, so never over the face)
 const tear = scene.querySelector('.tear'), GLYPHS = '▓▒░█▌▐#%&@$';
 function doTear(hold, at) {
   tear.innerHTML = (devBox.isConnected ? devBox.outerHTML : '') + layer.innerHTML;
+  if (CARD === 'end' && POOL.length && !hold) restName(nextRest());   // the band still shows the last name
   const top = at ?? Math.random() * 85, h = hold ? 5 : 3 + Math.random() * 5, dx = hold ? 46 : (Math.random() - .5) * 77;
   tear.style.clipPath = `inset(${top}% 0 ${Math.max(0, 100 - top - h)}% 0)`;
   tear.style.transform = `translateX(${dx}px)`;
@@ -619,13 +656,19 @@ function doScramble(hold) {
   // read; the opener's is the device, scrambled, one frame of a messed name in it
   const endName = CARD === 'end' && POOL.length > 0;
   if (hold) { endName ? showName(target, messed()) : (target.textContent = scramble(target, .22)); return; }
-  const seq = endName ? [['g', 50], ['m', 140], ['m', 120], ['g', 50]]
+  // on the end card the glitch breaks the name it is on, then the one it is going to, and lands there
+  const to = endName ? nextRest() : null;
+  const seq = endName ? [['g', 50], ['m', 120, restNow], ['m', 120, to], ['g', 50]]
                       : [['g', 45], ['g', 45], [POOL.length ? 'm' : 'g', 45], ['g', 45], ['g', 45], ['g', 45]];
   let i = 0;
   (function next() {
-    if (i === seq.length) { target.style.transform = ''; target.textContent = target.dataset.orig; return; }
-    const [k, ms] = seq[i++];
-    if (k === 'm') showName(target, messed()); else { target.style.transform = ''; target.textContent = scramble(target, .18); }
+    if (i === seq.length) {
+      target.style.transform = ''; target.textContent = target.dataset.orig;
+      if (endName) restName(to);
+      return;
+    }
+    const [k, ms, base] = seq[i++];
+    if (k === 'm') showName(target, messed(base)); else { target.style.transform = ''; target.textContent = scramble(target, .18); }
     setTimeout(next, ms);
   })();
 }
@@ -705,6 +748,7 @@ Promise.all([document.fonts.ready, devReady]).then(() => {
     const g = q.get('glitch');
     if (g === 'tear') doTear(true, Number(q.get('at') || 20));
     if (g === 'scramble') doScramble(true);
+    if (CARD === 'end' && q.get('rest')) restName(q.get('rest'));
   } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches && GLITCHES !== 'off') {
     // a page OBS has hidden (its scene off air) skips its glitch: nobody sees it, and it costs a copy of the whole layer
     (function loop() {
