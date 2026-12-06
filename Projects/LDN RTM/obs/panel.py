@@ -33,8 +33,7 @@ and answers at once, and the page polls /jobs.
 
 The third row cuts mid-take: BODY, ZOOM and OPENER, lit while their scene is on air,
 keys B, Z and O; BODY goes back to the take's body, so it reads CLIP in a TAKE CLIP. A
-take starts on OPENER (or on the TITLE card, when the series says so), so B is the
-first cut of a take. Beside them, the section's ZOOM box and its nudges, locked while ZOOM is on air
+take starts on OPENER, so B is the first cut of a take. Beside them, the section's ZOOM box and its nudges, locked while ZOOM is on air
 in a take. To the right of the three rows, ZOOM itself, small: a screenshot every
 1.5 s and straight after every command, so a nudge can be seen while BODY is on air.
 Its frame lights while ZOOM is on air; it stops asking while the page is hidden.
