@@ -23,10 +23,13 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
                                  `clip` makes the body BODY CLIP, the cam sized for
                                  Live's Clip View
   python3 rtm.py stop            end frame, stop, file the take, report on it — and
-                                 stay, so the next take is one TAKE away
+                                 stay, so the next take is one TAKE away. Then it
+                                 saves the Set Live has open and keeps a copy beside
+                                 it in its Project, named as the take is, noted in
+                                 the take's sidecar as `live_set`
   python3 rtm.py abort           stop and file the take as a false start; stay
-  python3 rtm.py cut zoom|body|clip|opener
-                                 cut to ZOOM, BODY, BODY CLIP or OPENER -- never the cards. In
+  python3 rtm.py cut zoom|body|clip|opener|end
+                                 cut to ZOOM, BODY, BODY CLIP, OPENER or END -- never TITLE. In
                                  a take, logged as [seconds from start, scene] and
                                  written to the take's sidecar as `cuts` at STOP
   python3 rtm.py zoom [left|right|up|down|wider|narrower|reset]
@@ -101,6 +104,8 @@ throwaway place; RTM_NO_OPEN=1 makes `play` and `voice audition` build their fil
 but not open QuickTime. RTM_VOICE_CLOSE_AFTER=SECONDS makes `voice edit` close each plugin window itself.
 """
 import datetime
+import gzip
+import hashlib
 import json
 import math
 import os
@@ -110,7 +115,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, unquote, urlencode, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from obs import Obs, ObsError  # noqa: E402
@@ -1727,6 +1732,19 @@ def check(o=None, quiet=False, box_follows=False):
             print("  ! warning: OBS's Record Rename plugin will ask for a filename at STOP "
                   "-- the rig names takes itself; untick Tools → Record Rename → Record")
 
+        # the Set STOP will keep with the take: a warning, never a refusal, and said
+        # even to TAKE -- a take with no Set kept is still a take
+        try:
+            ls = live_set()
+        except (OSError, subprocess.SubprocessError) as e:
+            ls = {"path": None, "why": f"could not ask Live ({e})"}
+        if ls["path"]:
+            note(f"  Live Set {ls['path'].name} in {ls['path'].parent.name}/ -- "
+                 + ("saved" if ls["edited"] is False else "unsaved changes, which STOP saves")
+                 + "; STOP keeps a copy with the take")
+        else:
+            print(f"  ! warning: {ls['why']} -- STOP will keep no Live Set with the take")
+
         note("  Live display zoom must be 150% (Cmd , → Display & Input)")
     finally:
         if own:
@@ -2486,7 +2504,128 @@ def cmd_stop(_):
                                                # for whoever edits the take
     _write(dest.with_suffix(".json"), json.dumps(meta, indent=2))
     _card(r, part, n, dest, meta, audio)
+    try:                       # the take is filed: a Set not kept is said, never fatal
+        kept = keep_set(dest.stem)
+    except Exception as e:
+        print(f"  ! no Live Set kept with the take ({e})")
+        kept = None
+    if kept:
+        meta["live_set"] = kept
+        _write(dest.with_suffix(".json"), json.dumps(meta, indent=2))
     return 0
+
+
+# ── the Live Set, kept with each take ──────────────────────────────────────
+# Loudon, 2026-12-05: "along with saving the takes of the videos, we should save the
+# ableton project file ... The goal will be to share assets with viewers to increase
+# the value for the viewer." So STOP saves the Set Live has open and keeps a copy of
+# it named as the take is: the Set that made this take, whatever becomes of the Set
+# after. The copy sits beside the original in its Project folder, not in takes/, so
+# its samples resolve as the original's do. Live's API has no save; System Events
+# reads Live's window and clicks File > Save Live Set, as SETUP already moves the
+# window. Live puts the version a save replaces in the Project's Backup/ folder.
+
+LIVE_SAVE_WAIT = 15.0       # seconds for Live to write the Set once Save is clicked
+
+
+def _osa(script, timeout=12):
+    g = subprocess.run(["osascript", "-e", script], capture_output=True, text=True,
+                       timeout=timeout)
+    return g.returncode, g.stdout.strip(), g.stderr.strip()
+
+
+def live_set():
+    """The Set Live has open, read off its main window, clicking nothing:
+    {"path", "edited", "why"}. The window's AXDocument is the .als itself; `edited`
+    is the unsaved-changes dot on its close button (None if unread). `path` is None
+    when Live is not running or its Set has never been saved, and `why` says which."""
+    code, out, err = _osa('''tell application "System Events"
+    if not (exists process "Live") then return "none"
+    tell process "Live"
+        repeat with win in windows
+            try
+                set d to value of attribute "AXDocument" of win
+                if d is not missing value then
+                    set e to "?"
+                    try
+                        set e to (value of attribute "AXEdited" of (value of attribute "AXCloseButton" of win)) as string
+                    end try
+                    return e & "|" & d
+                end if
+            end try
+        end repeat
+    end tell
+end tell
+return "untitled"''')
+    if code != 0:
+        return {"path": None, "edited": None,
+                "why": f"could not read Live's window ({err or code}) -- does the app "
+                       f"running this have Accessibility?"}
+    if out == "none":
+        return {"path": None, "edited": None, "why": "Live is not running"}
+    flag, _, url = out.partition("|")
+    p = Path(unquote(urlparse(url).path)) if url else None
+    if not p or p.suffix.lower() != ".als" or not p.is_file():
+        return {"path": None, "edited": None,
+                "why": "Live's Set has never been saved, so it has no file to keep"}
+    return {"path": p, "edited": {"true": True, "false": False}.get(flag), "why": ""}
+
+
+def _als_creator(path):
+    """The Live that last saved a Set ("Ableton Live 12.4.16"), from its gzipped head."""
+    try:
+        with gzip.open(path, "rb") as f:
+            m = re.search(rb'Creator="([^"]+)"', f.read(4096))
+        return m[1].decode() if m else None
+    except (OSError, EOFError):
+        return None
+
+
+def _live_save(src):
+    """Click File > Save Live Set and wait for the file to change. Clicked with Live in
+    the background first, so the panel keeps the keyboard; with Live in front only if
+    that click is refused. -> how it went, in words for the sidecar."""
+    before = src.stat().st_mtime
+    err = ""
+    for front in (False, True):
+        lift = "set frontmost to true\n    delay 0.4\n    " if front else ""
+        code, _, err = _osa(f'''tell application "System Events" to tell process "Live"
+    {lift}click menu item "Save Live Set" of menu "File" of menu bar item "File" of menu bar 1
+end tell''')
+        if code != 0:
+            continue
+        end, last = time.time() + LIVE_SAVE_WAIT, None
+        while time.time() < end:
+            st = src.stat()
+            if st.st_mtime > before:
+                if last == st.st_size:       # written, and done growing
+                    return "saved at STOP"
+                last = st.st_size
+            time.sleep(0.25)
+        return (f"NOT saved: Live did not write it within {LIVE_SAVE_WAIT:.0f}s -- look "
+                f"in Live for a dialog. The copy is the Set as last saved")
+    return f"NOT saved: Live refused the click ({err}). The copy is the Set as last saved"
+
+
+def keep_set(stem):
+    """Save the Set Live has open, if it has unsaved changes, and copy it into its own
+    Project folder as `<stem>.als`. -> the sidecar's `live_set` record, or None with
+    the reason said. Runs after the take is filed, never during one."""
+    ls = live_set()
+    if not ls["path"]:
+        print(f"  ! no Live Set kept with the take: {ls['why']}")
+        return None
+    src = ls["path"]
+    saved = _live_save(src) if ls["edited"] is not False else "already saved"
+    dest, i = src.with_name(f"{stem}.als"), 2
+    while dest.exists():                     # a copy is never written over
+        dest, i = src.with_name(f"{stem} ({i}).als"), i + 1
+    shutil.copy2(src, dest)
+    rec = {"set": str(src), "kept": str(dest), "saved": saved,
+           "live": _als_creator(dest),
+           "sha256": hashlib.sha256(dest.read_bytes()).hexdigest()}
+    print(f"  Live Set kept: {dest.name} in {src.parent.name}/ -- {saved}")
+    return rec
 
 
 def _free_take(r, part):
