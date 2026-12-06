@@ -1,0 +1,236 @@
+{
+  "note": "Written by Shop/shop.mjs run. What made each piece here, and who has heard or seen it.",
+  "jobs": {
+    "device-trace": {
+      "page": null,
+      "sentence": null,
+      "claim": "The manual's Arpeggiator screenshot redrawn as phosphor line art that still reads as the Arpeggiator at video size; its 8 Up & Down pattern blocks kept as separate elements in time order.",
+      "chain": [
+        "hand: sort the screenshot into kinds of mark and trace each with potrace (scripts/restyle.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/restyle.py extract/30.1-arpeggiator.png device --only trace && python3 -I scripts/restyle.py extract/30.1-arpeggiator.png device --only trace --palette neon",
+      "seed": null,
+      "inputs": {
+        "extract/30.1-arpeggiator.png": "42179fd579f5d66b"
+      },
+      "outputs": {
+        "device/30.1-arpeggiator-trace.svg": "73cb5585f09ef17f",
+        "device/30.1-arpeggiator-neon-trace.svg": "1a3eeb94b9cb54ee"
+      },
+      "made": "2026-12-05T20:47:44.109Z",
+      "seconds": 4.6,
+      "host": "mac",
+      "commit_at_run": "9c156a87",
+      "by": "the LDN RTM opener proof maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "opener-wb-split": {
+      "page": null,
+      "sentence": null,
+      "claim": "Worn Broadcast: the face left in a tube, the device right, the name under it; transparent where the camera shows.",
+      "chain": [
+        "hand: opener.html, layout split, with one real webcam frame laid under its overlay as OBS would (scripts/render.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/render.py split > work/report-split.json",
+      "seed": null,
+      "inputs": {
+        "extract/webcam.png": "e53fdfb1245904cc",
+        "device/30.1-arpeggiator-trace.svg": "73cb5585f09ef17f",
+        "opener.html": "0823ce9f08a33055"
+      },
+      "outputs": {
+        "opener-wb-split.png": "bdecdc0660bd17ee",
+        "opener-wb-split-glitch.png": "a733189d45997286",
+        "overlays/opener-wb-split-overlay.png": "eb0e03be6254f21f"
+      },
+      "made": "2026-12-05T20:47:53.054Z",
+      "seconds": 8.9,
+      "host": "mac",
+      "commit_at_run": "9c156a87",
+      "by": "the LDN RTM opener proof maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "opener-wb-field": {
+      "page": null,
+      "sentence": null,
+      "claim": "Worn Broadcast: the device is the field, the face in a board window over it, the name as a lower third.",
+      "chain": [
+        "hand: opener.html, layout field, with one real webcam frame laid under its overlay as OBS would (scripts/render.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/render.py field > work/report-field.json",
+      "seed": null,
+      "inputs": {
+        "extract/webcam.png": "e53fdfb1245904cc",
+        "device/30.1-arpeggiator-trace.svg": "73cb5585f09ef17f",
+        "opener.html": "0823ce9f08a33055"
+      },
+      "outputs": {
+        "opener-wb-field.png": "94e8f2e05bf7955e",
+        "opener-wb-field-glitch.png": "b9ca54dcbd62e181",
+        "overlays/opener-wb-field-overlay.png": "05d91a42945782e3"
+      },
+      "made": "2026-12-05T20:48:02.968Z",
+      "seconds": 9.9,
+      "host": "mac",
+      "commit_at_run": "9c156a87",
+      "by": "the LDN RTM opener proof maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "opener-ns-night": {
+      "page": null,
+      "sentence": null,
+      "claim": "Night Signal, the wild card: a neon name with one tube failing, the device as a tilted synth panel whose pattern steps on the tempo, the face in a neon frame.",
+      "chain": [
+        "hand: opener.html, layout night, with one real webcam frame laid under its overlay as OBS would (scripts/render.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/render.py night > work/report-night.json",
+      "seed": null,
+      "inputs": {
+        "extract/webcam.png": "e53fdfb1245904cc",
+        "device/30.1-arpeggiator-neon-trace.svg": "1a3eeb94b9cb54ee",
+        "work/night-plate.jpg": "8b6bcced2ab1a65d",
+        "opener.html": "0823ce9f08a33055"
+      },
+      "outputs": {
+        "opener-ns-night.png": "1b320419d3729c61",
+        "opener-ns-night-glitch.png": "d06793c43896c166",
+        "overlays/opener-ns-night-overlay.png": "4bd96c1bcabe9f6b"
+      },
+      "made": "2026-12-05T20:48:13.267Z",
+      "seconds": 10.3,
+      "host": "mac",
+      "commit_at_run": "9c156a87",
+      "by": "the LDN RTM opener proof maker",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "opener-names-split": {
+      "page": null,
+      "sentence": null,
+      "claim": "Worn Broadcast split, from the rig's page: 'Loudon Reads the Manual · Live 12' in full with LDN RTM beside it, a nickname in the board's maker mark and in the tear, the camera untouched but for a vignette at its edge.",
+      "chain": [
+        "hand: the rig's opener.html (copied as opener-rig.html), layout split, a real webcam frame laid under it as OBS would (scripts/render-names.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/render-names.py split > work/report-names-split.json",
+      "seed": null,
+      "inputs": {
+        "opener-rig.html": "89d94a901a9b8f9d",
+        "extract/webcam.png": "e53fdfb1245904cc",
+        "device/30.1-arpeggiator-trace.svg": "73cb5585f09ef17f"
+      },
+      "outputs": {
+        "opener-names-split.png": "86fe8a083dc4ecd8",
+        "opener-names-split-glitch.png": "8e6479f69fcd72be",
+        "overlays/opener-names-split-overlay.png": "734e2bd71582f11e",
+        "overlays/opener-names-split-glitch-overlay.png": "898f47f4fe9d8e15"
+      },
+      "made": "2026-12-06T01:45:23.471Z",
+      "seconds": 10.2,
+      "host": "mac",
+      "commit_at_run": "f8df405a",
+      "by": "the LDN RTM opener builder (a dispatched agent)",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "opener-names-field": {
+      "page": null,
+      "sentence": null,
+      "claim": "Worn Broadcast field, from the rig's page: the name in full with LDN RTM beside it, a nickname as the cam window's user@host and in the tear, the camera clean under a vignette.",
+      "chain": [
+        "hand: the rig's opener.html (copied as opener-rig.html), layout field, a real webcam frame laid under it as OBS would (scripts/render-names.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/render-names.py field > work/report-names-field.json",
+      "seed": null,
+      "inputs": {
+        "opener-rig.html": "89d94a901a9b8f9d",
+        "extract/webcam.png": "e53fdfb1245904cc",
+        "device/30.1-arpeggiator-trace.svg": "73cb5585f09ef17f"
+      },
+      "outputs": {
+        "opener-names-field.png": "c6a89bb2db8d2a6c",
+        "opener-names-field-glitch.png": "23a27e00328f5ae6",
+        "overlays/opener-names-field-overlay.png": "4a0561ccbddd094f",
+        "overlays/opener-names-field-glitch-overlay.png": "bf0b3a5865281206"
+      },
+      "made": "2026-12-06T01:45:39.327Z",
+      "seconds": 15.8,
+      "host": "mac",
+      "commit_at_run": "f8df405a",
+      "by": "the LDN RTM opener builder (a dispatched agent)",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    },
+    "opener-names-night": {
+      "page": null,
+      "sentence": null,
+      "claim": "Night Signal, from the rig's page: the name in full with LDN RTM beside it, a nickname on the HUD tag and in the tear, the camera clean under a vignette.",
+      "chain": [
+        "hand: the rig's opener.html (copied as opener-rig.html), layout night, a real webcam frame laid under it as OBS would (scripts/render-names.py)",
+        "Drawn SVG"
+      ],
+      "run": "python3 -I scripts/render-names.py night > work/report-names-night.json",
+      "seed": null,
+      "inputs": {
+        "opener-rig.html": "89d94a901a9b8f9d",
+        "extract/webcam.png": "e53fdfb1245904cc",
+        "device/30.1-arpeggiator-neon-trace.svg": "1a3eeb94b9cb54ee"
+      },
+      "outputs": {
+        "opener-names-night.png": "41185eef33674661",
+        "opener-names-night-glitch.png": "aa313849cf029104",
+        "overlays/opener-names-night-overlay.png": "c54d59781515af3b",
+        "overlays/opener-names-night-glitch-overlay.png": "b03645f6db9425a9"
+      },
+      "made": "2026-12-06T01:45:51.168Z",
+      "seconds": 11.8,
+      "host": "mac",
+      "commit_at_run": "f8df405a",
+      "by": "the LDN RTM opener builder (a dispatched agent)",
+      "runs": 1,
+      "heard_by": null,
+      "verdict": null
+    }
+  },
+  "batches": [
+    {
+      "at": "2026-12-05T20:48:13.269Z",
+      "jobs": [
+        "device-trace",
+        "opener-wb-split",
+        "opener-wb-field",
+        "opener-ns-night"
+      ],
+      "by": "the LDN RTM opener proof maker",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    },
+    {
+      "at": "2026-12-06T01:45:51.170Z",
+      "jobs": [
+        "opener-names-split",
+        "opener-names-field",
+        "opener-names-night"
+      ],
+      "by": "the LDN RTM opener builder (a dispatched agent)",
+      "ledgers": {
+        "Drawn SVG": "one line on Shop/Drawn SVG/Drawn SVG — tuning.md"
+      }
+    }
+  ]
+}

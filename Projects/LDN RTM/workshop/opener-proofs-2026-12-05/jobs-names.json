@@ -1,0 +1,30 @@
+{
+  "made_for": "LDN RTM opening frame, as built into the OBS rig: the three proofs again with the series' name in full beside LDN RTM, Loudon's nicknames in the subtle text and the glitches, and his camera clean under a vignette",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "opener-names-split",
+      "claim": "Worn Broadcast split, from the rig's page: 'Loudon Reads the Manual · Live 12' in full with LDN RTM beside it, a nickname in the board's maker mark and in the tear, the camera untouched but for a vignette at its edge.",
+      "chain": ["hand: the rig's opener.html (copied as opener-rig.html), layout split, a real webcam frame laid under it as OBS would (scripts/render-names.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/render-names.py split > work/report-names-split.json",
+      "inputs": ["opener-rig.html", "extract/webcam.png", "device/30.1-arpeggiator-trace.svg"],
+      "outputs": ["opener-names-split.png", "opener-names-split-glitch.png", "overlays/opener-names-split-overlay.png", "overlays/opener-names-split-glitch-overlay.png"]
+    },
+    {
+      "name": "opener-names-field",
+      "claim": "Worn Broadcast field, from the rig's page: the name in full with LDN RTM beside it, a nickname as the cam window's user@host and in the tear, the camera clean under a vignette.",
+      "chain": ["hand: the rig's opener.html (copied as opener-rig.html), layout field, a real webcam frame laid under it as OBS would (scripts/render-names.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/render-names.py field > work/report-names-field.json",
+      "inputs": ["opener-rig.html", "extract/webcam.png", "device/30.1-arpeggiator-trace.svg"],
+      "outputs": ["opener-names-field.png", "opener-names-field-glitch.png", "overlays/opener-names-field-overlay.png", "overlays/opener-names-field-glitch-overlay.png"]
+    },
+    {
+      "name": "opener-names-night",
+      "claim": "Night Signal, from the rig's page: the name in full with LDN RTM beside it, a nickname on the HUD tag and in the tear, the camera clean under a vignette.",
+      "chain": ["hand: the rig's opener.html (copied as opener-rig.html), layout night, a real webcam frame laid under it as OBS would (scripts/render-names.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/render-names.py night > work/report-names-night.json",
+      "inputs": ["opener-rig.html", "extract/webcam.png", "device/30.1-arpeggiator-neon-trace.svg"],
+      "outputs": ["opener-names-night.png", "opener-names-night-glitch.png", "overlays/opener-names-night-overlay.png", "overlays/opener-names-night-glitch-overlay.png"]
+    }
+  ]
+}

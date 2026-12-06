@@ -1,0 +1,38 @@
+{
+  "made_for": "LDN RTM opening frame proof for 30.1 Arpeggiator: Loudon on camera from the first frame, the device redrawn as line art, its name, in Loud'n Live's looks",
+  "tier": "sketch",
+  "jobs": [
+    {
+      "name": "device-trace",
+      "claim": "The manual's Arpeggiator screenshot redrawn as phosphor line art that still reads as the Arpeggiator at video size; its 8 Up & Down pattern blocks kept as separate elements in time order.",
+      "chain": ["hand: sort the screenshot into kinds of mark and trace each with potrace (scripts/restyle.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/restyle.py extract/30.1-arpeggiator.png device --only trace && python3 -I scripts/restyle.py extract/30.1-arpeggiator.png device --only trace --palette neon",
+      "inputs": ["extract/30.1-arpeggiator.png"],
+      "outputs": ["device/30.1-arpeggiator-trace.svg", "device/30.1-arpeggiator-neon-trace.svg"]
+    },
+    {
+      "name": "opener-wb-split",
+      "claim": "Worn Broadcast: the face left in a tube, the device right, the name under it; transparent where the camera shows.",
+      "chain": ["hand: opener.html, layout split, with one real webcam frame laid under its overlay as OBS would (scripts/render.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/render.py split > work/report-split.json",
+      "inputs": ["extract/webcam.png", "device/30.1-arpeggiator-trace.svg", "opener.html"],
+      "outputs": ["opener-wb-split.png", "opener-wb-split-glitch.png", "overlays/opener-wb-split-overlay.png"]
+    },
+    {
+      "name": "opener-wb-field",
+      "claim": "Worn Broadcast: the device is the field, the face in a board window over it, the name as a lower third.",
+      "chain": ["hand: opener.html, layout field, with one real webcam frame laid under its overlay as OBS would (scripts/render.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/render.py field > work/report-field.json",
+      "inputs": ["extract/webcam.png", "device/30.1-arpeggiator-trace.svg", "opener.html"],
+      "outputs": ["opener-wb-field.png", "opener-wb-field-glitch.png", "overlays/opener-wb-field-overlay.png"]
+    },
+    {
+      "name": "opener-ns-night",
+      "claim": "Night Signal, the wild card: a neon name with one tube failing, the device as a tilted synth panel whose pattern steps on the tempo, the face in a neon frame.",
+      "chain": ["hand: opener.html, layout night, with one real webcam frame laid under its overlay as OBS would (scripts/render.py)", "Drawn SVG"],
+      "run": "python3 -I scripts/render.py night > work/report-night.json",
+      "inputs": ["extract/webcam.png", "device/30.1-arpeggiator-neon-trace.svg", "work/night-plate.jpg", "opener.html"],
+      "outputs": ["opener-ns-night.png", "opener-ns-night-glitch.png", "overlays/opener-ns-night-overlay.png"]
+    }
+  ]
+}

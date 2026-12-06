@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDN RTM · opener</title>
+<!--
+  LDN RTM · the opening frame, a proof (2026-12-05). Loudon talks from the first
+  frame; the device he is about to read sits beside him, redrawn as line art; its
+  name is the title.
+
+  An OBS browser source, 1920x1080, laid OVER the Webcam source. The page is
+  transparent where the camera shows: every opaque layer lives in .scene, which is
+  clipped around the camera rectangle, so nothing here can cover the face. Only the
+  look's own scanlines, grain and vignette pass over the camera, as they would over
+  any tube. Put the Webcam under it with bounds = the camera rectangle below,
+  "scale to outer bounds", crop to bounds (as BODY's cam already is).
+
+  Looks, from _ops/loudon-live/design-system/looks/ (each file's header is its spec):
+    split, field   Worn Broadcast  ground #040805 · phosphor #33ff66 · dim #1f8a3c ·
+                   fg #eaf8ee · amber #ffb000 (the cursor) · on air #ff2a2a ·
+                   Anton · IBM Plex Mono · VT323 · old board, tube, scanlines, grain,
+                   one glitch every few seconds (a tear or a scramble)
+    night          Night Signal    ground #03030a · magenta #ff2bd6 · cyan #00e5ff ·
+                   acid #c6ff00 · amber #ffb000 · the night plate, rain, neon wordmark
+                   with one tube failing, the sigil as a stereo vectorscope, one tempo
+  The floor: the Lissajous sigil is on every layout; no emoji, no icon library; no hype.
+
+  The device: a vector trace of the manual's screenshot (scripts/restyle.py), loaded
+  inline so the Arpeggiator's own pattern steps can light on the beat (its Rate, 1/16).
+
+  Fill it from the URL:
+    ?layout=split|field|night &num=30.1 &title=Arpeggiator &series=LDN%20RTM%20·%20Live%2012
+    &kind=midi%20effect &page=691 &device=device/30.1-arpeggiator-trace.svg &bpm=100
+    &cam=x,y,w,h  (overrides the layout's camera rectangle)
+  Proofing only: &t=<seconds> freezes one frame; &glitch=tear|scramble holds a glitch on it.
+  Reduced motion: no glitches, no roll, nothing steps.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'VT323'; src: url('fonts/VT323-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('fonts/IBMPlexMono-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 600; src: url('fonts/IBMPlexMono-SemiBold.woff2') format('woff2'); }
+  @font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); }
+  :root { --ground: #040805; --fg: #eaf8ee; --ph: #33ff66; --dim: #1f8a3c; --amber: #ffb000; --cyan: #7fdbff; --onair: #ff2a2a;
+          --mag: #ff2bd6; --cy: #00e5ff; --acid: #c6ff00; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: transparent; overflow: hidden; }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .slide { width: 1920px; height: 1080px; flex: none; position: relative; overflow: hidden; isolation: isolate; color: var(--fg);
+           --split: 5px; transform-origin: center center; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  .ground { position: absolute; inset: 0; background: var(--ground); }
+  .scene > svg.pcb, .scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  svg.pcb { opacity: .9; }
+  .burn { position: absolute; right: 70px; bottom: 30px; font-family: 'VT323', monospace; font-size: 300px; line-height: 1; color: rgba(51,255,102,.035); white-space: nowrap; }
+  .tube { position: absolute; border-radius: 50%; border: 5px solid #16241a;
+          box-shadow: inset 0 0 60px rgba(51,255,102,.07), 0 0 0 8px #0a120c, 0 0 0 10px #1f3a26; }
+
+  /* the device, redrawn */
+  .device { position: absolute; background: rgba(4,8,5,.9); }
+  .device svg, .device img { width: 100%; height: auto; display: block; overflow: visible;
+          filter: drop-shadow(0 0 2px rgba(51,255,102,.85)) drop-shadow(0 0 10px rgba(51,255,102,.3)); }
+  .device .step { opacity: .45; transition: none; }
+  .device .step.lit { opacity: 1; fill: #ffffff; filter: drop-shadow(0 0 4px #eaf8ee) drop-shadow(0 0 10px #33ff66); }
+
+  /* words */
+  .layer, .tear { position: absolute; inset: 0; z-index: 3; }
+  .tear { z-index: 4; pointer-events: none; visibility: hidden; background: var(--ground); }
+  .tear.on { visibility: visible; }
+  .layer > *, .tear > * { position: absolute; }
+  .top { display: flex; gap: 30px; align-items: center; white-space: nowrap; }
+  .dymo { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 28px; letter-spacing: .14em; color: #f2efe6; background: #b3241c;
+          padding: 8px 19px 7px; transform: rotate(-1.2deg); box-shadow: inset 0 -3px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.6); }
+  .eyebrow { font-family: 'VT323', monospace; font-size: 42px; letter-spacing: .1em; color: var(--ph); text-shadow: 0 0 15px rgba(51,255,102,.55); text-transform: uppercase; }
+  .name { font-family: 'Anton', sans-serif; line-height: 1.02; color: var(--fg); white-space: nowrap; padding-bottom: .06em;
+          text-shadow: calc(var(--split) * -1) 0 rgba(255,40,90,.75), var(--split) 0 rgba(127,219,255,.75), 0 0 38px rgba(51,255,102,.22); }
+  .line { font-family: 'IBM Plex Mono', monospace; font-size: 40px; line-height: 1.25; white-space: nowrap; }
+  .cursor { display: inline-block; width: .55em; height: 1em; vertical-align: -.12em; background: var(--amber); margin-left: .2em; animation: blink 1.06s steps(1) infinite; }
+  .strip { display: flex; align-items: center; gap: 18px; font-family: 'VT323', monospace; font-size: 38px; letter-spacing: .1em; color: var(--dim); white-space: nowrap; }
+  .strip .on { color: var(--onair); }
+  .dot { width: 19px; height: 19px; border-radius: 50%; background: var(--onair); box-shadow: 0 0 11px rgba(255,42,42,.9), 0 0 30px rgba(255,42,42,.5); animation: pulse 1.6s ease-in-out infinite; }
+  .corner { font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: var(--dim); white-space: nowrap; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* the camera's rim, drawn outward from the hole; only a faint tube shade falls inside */
+  .camframe { position: absolute; z-index: 2; pointer-events: none; }
+  .bar { position: absolute; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 0 14px;
+         font-family: 'VT323', monospace; font-size: 32px; letter-spacing: .1em; color: var(--ph); background: var(--ground); white-space: nowrap; }
+
+  /* over everything, camera included: the look's tube */
+  canvas.grain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; mix-blend-mode: screen; opacity: .08; pointer-events: none; }
+  .slide::before { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+  .slide::after { content: ''; position: absolute; left: 0; right: 0; height: 22%; top: -22%; z-index: 6; pointer-events: none;
+                  background: linear-gradient(180deg, transparent, rgba(180,255,200,.045) 45%, rgba(180,255,200,.07) 50%, transparent); animation: roll 7s linear infinite; }
+  @keyframes roll { to { transform: translateY(560%); } }
+  .vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(120% 95% at 50% 50%, transparent 55%, rgba(0,0,0,.5) 100%); }
+  .frozen *, .frozen::after { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) { .dot, .cursor, .slide::after { animation: none; } }
+
+  /* ── layout: split · Worn Broadcast, face left in a tube, the device right ── */
+  [data-layout=split] .top    { left: 96px; top: 56px; }
+  [data-layout=split] .device { left: 1010px; top: 152px; width: 814px; }
+  [data-layout=split] .name   { left: 1006px; top: 596px; width: 818px; }
+  [data-layout=split] .line   { left: 1010px; top: 822px; }
+  [data-layout=split] .strip  { left: 100px; top: 956px; }
+  [data-layout=split] .corner { left: 1010px; top: 986px; }
+  [data-layout=split] .camframe { border-radius: 30px; box-shadow: 0 0 0 9px #0a120c, 0 0 0 12px #1f3a26, 0 0 0 13px rgba(51,255,102,.3), 0 0 40px 12px rgba(51,255,102,.10),
+                                   inset 0 0 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(51,255,102,.25); }
+
+  /* ── layout: field · Worn Broadcast, the device is the field, the face in a board window ── */
+  [data-layout=field] .device { left: 56px; top: 112px; width: 1420px; background: rgba(4,8,5,.82); }
+  [data-layout=field] .top    { left: 96px; top: 40px; }
+  [data-layout=field] .name   { left: 92px; top: 862px; width: 860px; }
+  [data-layout=field] .line   { left: 1000px; top: 916px; }
+  [data-layout=field] .strip  { left: 1000px; top: 982px; }
+  [data-layout=field] .camframe { border: 9px double var(--dim); box-shadow: 0 0 22px rgba(51,255,102,.25), inset 0 0 50px rgba(0,0,0,.4); }
+  [data-layout=field] .bar { border: 9px double var(--dim); border-bottom: 0; }
+
+  /* ── layout: night · Night Signal, neon name, the device as a tilted synth panel ── */
+  [data-layout=night] { --ground: #03030a; }
+  [data-layout=night] .plate { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover;
+                               filter: blur(10px) brightness(.36) saturate(1.5) contrast(1.2); }
+  [data-layout=night] .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,3,10,.82) 0%, rgba(3,3,10,.55) 45%, rgba(3,3,10,.15) 75%, transparent); }
+  [data-layout=night] svg.pcb { mix-blend-mode: screen; opacity: .5; }
+  [data-layout=night] .top    { left: 96px; top: 64px; }
+  [data-layout=night] .chip   { font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 25px; letter-spacing: .18em; color: var(--amber); border: 3px solid var(--amber);
+                                padding: 4px 16px; box-shadow: 0 0 22px rgba(255,176,0,.6), inset 0 0 18px rgba(255,176,0,.35); text-shadow: 0 0 15px rgba(255,176,0,.9); text-transform: uppercase; }
+  [data-layout=night] .name   { left: 90px; top: 150px; width: 980px; color: transparent; -webkit-text-stroke: 6px #ffe0f8; line-height: 1.1;
+                                text-shadow: calc(var(--split) * -1) 0 rgba(255,43,214,.55), var(--split) 0 rgba(0,229,255,.55),
+                                             0 0 8px #ff2bd6, 0 0 26px #ff2bd6, 0 0 66px rgba(255,43,214,.8), 0 0 150px rgba(255,43,214,.5); }
+  [data-layout=night] .name span.off { -webkit-text-stroke-color: rgba(255,224,248,.16); text-shadow: none; }
+  [data-layout=night] .name span.dim { -webkit-text-stroke-color: rgba(255,224,248,.5); text-shadow: 0 0 12px rgba(255,43,214,.5); }
+  [data-layout=night] .line   { left: 96px; top: 420px; color: #f1e8ff; font-size: 36px; text-shadow: 2px 0 rgba(255,43,214,.6), -2px 0 rgba(0,229,255,.6); }
+  [data-layout=night] .cursor { box-shadow: 0 0 19px var(--amber); }
+  [data-layout=night] .strip  { left: 96px; top: 486px; color: rgba(0,229,255,.85); text-shadow: 0 0 13px rgba(0,229,255,.6); font-size: 34px; }
+  [data-layout=night] .strip .mag { color: var(--mag); text-shadow: 0 0 15px rgba(255,43,214,.8); }
+  [data-layout=night] .strip .acid { color: var(--acid); text-shadow: 0 0 15px rgba(198,255,0,.7); }
+  [data-layout=night] .device { left: 80px; top: 556px; width: 920px; background: rgba(3,3,10,.62);
+                                transform: perspective(1500px) rotateX(24deg); transform-origin: 50% 100%; }
+  [data-layout=night] .device svg { filter: drop-shadow(0 0 3px rgba(0,229,255,.8)) drop-shadow(0 0 16px rgba(255,43,214,.45)); }
+  [data-layout=night] .device .step.lit { fill: var(--acid); filter: drop-shadow(0 0 6px var(--acid)) drop-shadow(0 0 18px var(--acid)); }
+  [data-layout=night] .camframe { border-radius: 6px; box-shadow: 0 0 0 4px #ff2bd6, 0 0 18px 4px rgba(255,43,214,.85), 0 0 0 12px rgba(3,3,10,.9), 0 0 0 15px #00e5ff,
+                                  0 0 34px 14px rgba(0,229,255,.45), inset 0 0 50px rgba(30,0,40,.25); }
+  [data-layout=night] .hudtag { position: absolute; z-index: 2; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .16em;
+                                color: var(--cy); text-shadow: 0 0 16px rgba(0,229,255,.8); white-space: nowrap; }
+  [data-layout=night] canvas.grain { opacity: .14; }
+  [data-layout=night]::before { background: repeating-linear-gradient(180deg, rgba(0,0,0,.36) 0 1px, transparent 1px 3px); }
+  [data-layout=night] .leak { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen;
+               background: radial-gradient(40% 60% at 0% 20%, rgba(255,43,214,.26), transparent 70%), radial-gradient(35% 50% at 60% 100%, rgba(255,176,0,.14), transparent 70%); }
+</style>
+</head>
+<body>
+<script type="application/json" id="layouts">
+{
+  "split": { "cam": [96, 150, 840, 780], "sigil": [1762, 972, 50] },
+  "field": { "cam": [1196, 184, 640, 560], "sigil": [1812, 966, 44] },
+  "night": { "cam": [1196, 120, 624, 840], "sigil": [985, 528, 88] }
+}
+</script>
+<div class="stage"><div class="slide">
+  <div class="scene">
+    <div class="ground"></div>
+    <svg class="pcb" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#0e3d1d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-10 640 H210 L260 590 H520 L560 550 V430"/><path d="M-10 700 H300 L340 740 H640 L700 680 H880"/>
+        <path d="M120 900 V800 L170 750 H420"/><path d="M560 430 L610 380 H760"/>
+        <path d="M40 120 H260 L310 170 V300 L350 340 H480"/><path d="M40 160 H230 L270 200 V330"/>
+        <path d="M880 680 L930 630 V560"/><path d="M640 900 V820 L690 770 H900 L950 820 H1600"/>
+        <path d="M760 80 H1000 L1040 40 H1600"/><path d="M700 120 H900"/>
+      </g>
+      <g fill="none" stroke="#0b2f17" stroke-width="2.5">
+        <path d="M-10 610 H190 L240 560 H500"/><path d="M-10 730 H280 L320 770 H620"/><path d="M520 860 H760 L800 820"/>
+      </g>
+      <g fill="#04110a" stroke="#1f6b35" stroke-width="3">
+        <circle cx="560" cy="430" r="10"/><circle cx="760" cy="380" r="10"/><circle cx="480" cy="340" r="10"/>
+        <circle cx="270" cy="330" r="10"/><circle cx="880" cy="680" r="10"/><circle cx="930" cy="560" r="10"/>
+        <circle cx="420" cy="750" r="10"/><circle cx="900" cy="120" r="8"/><circle cx="700" cy="120" r="8"/>
+      </g>
+      <g fill="none" stroke="#1a5a2c" stroke-width="2.5">
+        <rect x="610" y="455" width="150" height="70"/><path d="M610 480 a10 10 0 0 1 0 20"/>
+        <circle cx="360" cy="470" r="62"/><circle cx="360" cy="470" r="44" stroke-dasharray="6 9"/>
+        <rect x="300" y="610" width="90" height="28"/><rect x="200" y="235" width="28" height="80"/><rect x="760" y="730" width="34" height="80"/>
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="17" fill="#1b5f2e" letter-spacing="1">
+        <text x="615" y="550">U3  TL072</text><text x="300" y="560">V1  12AX7</text><text x="300" y="604">R12 100K</text>
+        <text x="236" y="250">R7 1K5</text><text x="804" y="760">C4 47n</text><text x="36" y="104">J1 IN</text>
+        <text x="1010" y="26">GND</text><text x="36" y="872">LL-01 REV B  1978</text>
+      </g>
+      <ellipse cx="300" cy="700" rx="120" ry="40" fill="rgba(40,22,6,.35)"/>
+    </svg>
+    <div class="burn" data-f="ghost">RTM</div>
+    <div class="device"></div>
+    <canvas class="trace"></canvas>
+    <div class="layer">
+      <div class="top" data-check><span class="dymo" data-f="num">30.1</span><span class="eyebrow">&gt; <span data-f="series">LDN RTM · Live 12</span></span></div>
+      <div class="name" data-check data-f="title">Arpeggiator</div>
+      <div class="line" data-check><span class="scramble"><span data-f="kind">midi effect</span> · manual page <span data-f="page">691</span></span><span class="cursor"></span></div>
+      <div class="strip" data-check><span class="dot"></span><span class="on">REC</span><span>·</span><span>cam 1</span></div>
+      <div class="corner" data-check>CH 3 · 625 LINES</div>
+    </div>
+    <div class="tear"></div>
+  </div>
+  <div class="camframe"></div>
+  <canvas class="grain" width="320" height="180"></canvas>
+  <div class="vignette"></div>
+</div></div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const LAYOUTS = JSON.parse(document.getElementById('layouts').textContent);
+const layout = LAYOUTS[q.get('layout')] ? q.get('layout') : 'split';
+const L = LAYOUTS[layout];
+const cam = (q.get('cam') || L.cam.join(',')).split(',').map(Number);
+const T = q.has('t') ? Number(q.get('t')) : null;            // a frozen frame, for proofs
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || T !== null;
+const bpm = Number(q.get('bpm') || (layout === 'night' ? 120 : 100));
+const slide = document.querySelector('.slide'), scene = slide.querySelector('.scene');
+slide.dataset.layout = layout;
+if (T !== null) slide.classList.add('frozen');
+
+// fill from the URL
+document.querySelectorAll('[data-f]').forEach(n => { const v = q.get(n.dataset.f); if (v !== null) n.textContent = v; });
+document.title = `${q.get('num') || '30.1'} ${q.get('title') || 'Arpeggiator'} · opener`;
+
+// fit 1920x1080 to the window
+function fit() { slide.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+fit(); addEventListener('resize', fit);
+
+// the hole: everything opaque is in .scene, clipped around the camera
+const [cx, cy, cw, ch] = cam, r = layout === 'split' ? 30 : layout === 'night' ? 6 : 0;
+const rr = (x, y, w, h, r) => r ? `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`
+                                : `M${x} ${y} H${x + w} V${y + h} H${x} Z`;
+scene.style.clipPath = `path(evenodd, "M0 0 H1920 V1080 H0 Z ${rr(cx, cy, cw, ch, r)}")`;
+const rim = slide.querySelector('.camframe');
+Object.assign(rim.style, layout === 'field'
+  ? { left: cx - 9 + 'px', top: cy - 9 + 'px', width: cw + 18 + 'px', height: ch + 18 + 'px' }
+  : { left: cx + 'px', top: cy + 'px', width: cw + 'px', height: ch + 'px' });
+
+// per-layout furniture
+const layer = slide.querySelector('.layer');
+if (layout === 'field') {                                   // the board window's title bar
+  const bar = document.createElement('div'); bar.className = 'bar';
+  Object.assign(bar.style, { left: cx - 9 + 'px', top: cy - 58 + 'px', width: cw + 18 + 'px', height: '58px' });
+  bar.innerHTML = '<span>[ CAM 1 ]</span><span style="color:var(--dim)">ldn@rtm</span>';
+  scene.appendChild(bar);
+  slide.querySelector('.corner').remove();
+}
+if (layout === 'night') {
+  const g = scene.querySelector('.ground');
+  g.insertAdjacentHTML('afterend', '<img class="plate" alt="" src="work/night-plate.jpg"><div class="shade"></div>');
+  const pcb = scene.querySelector('svg.pcb');
+  pcb.querySelectorAll('[stroke="#0e3d1d"],[stroke="#0b2f17"]').forEach(n => n.setAttribute('stroke', '#0b3a4a'));
+  pcb.querySelectorAll('[stroke="#1f6b35"],[stroke="#1a5a2c"]').forEach(n => n.setAttribute('stroke', '#155a6e'));
+  pcb.querySelectorAll('[fill="#1b5f2e"]').forEach(n => n.setAttribute('fill', '#136072'));
+  pcb.querySelector('text:last-of-type').textContent = 'LL-03 REV C  2049';
+  scene.querySelector('.burn').remove();
+  const top = layer.querySelector('.top');
+  top.innerHTML = `<span class="dymo">${top.querySelector('.dymo').textContent}</span><span class="chip">${top.querySelector('[data-f=series]').textContent}</span>`;
+  const st = layer.querySelector('.strip');
+  st.innerHTML = '<span class="dot"></span><span class="on">REC</span><span>·</span><span class="mag">RATE 1/16</span><span>·</span><span class="acid">UP &amp; DOWN</span><span>·</span><span>SWING 16</span>';
+  slide.querySelector('.corner').remove();
+  const tag = document.createElement('div'); tag.className = 'hudtag';
+  Object.assign(tag.style, { left: cx + 'px', top: cy + ch + 26 + 'px', width: cw + 'px', display: 'flex', justifyContent: 'space-between' });
+  tag.innerHTML = '<span>CAM 1 // LDN</span><span style="color:var(--mag)" class="bb">120 BPM</span>';
+  slide.appendChild(tag);
+  slide.insertAdjacentHTML('beforeend', '<canvas class="rain" style="position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none"></canvas>');
+  scene.insertAdjacentHTML('beforeend', '<div class="leak"></div>');
+  tag.querySelector('.bb').textContent = `${bpm} BPM`;
+  // the neon name, one letter a failing tube
+  const nm = layer.querySelector('.name'); const word = nm.textContent;
+  nm.innerHTML = [...word].map(c => `<span>${c}</span>`).join('');
+}
+
+// the device: inline, so its steps can light
+const devBox = scene.querySelector('.device');
+const devUrl = q.get('device') || (layout === 'night' ? 'device/30.1-arpeggiator-neon-trace.svg' : 'device/30.1-arpeggiator-trace.svg');
+let steps = [];
+const devReady = fetch(devUrl).then(r => r.text()).then(t => { devBox.innerHTML = t; steps = [...devBox.querySelectorAll('.step')].sort((a, b) => a.dataset.i - b.dataset.i); })
+  .catch(() => { devBox.innerHTML = `<img alt="" src="${devUrl}">`; });
+
+// fit the name to its box
+function fitName() {
+  const nm = layer.querySelector('.name'); let s = layout === 'night' ? 200 : layout === 'field' ? 160 : 176;
+  nm.style.fontSize = s + 'px';
+  while (nm.scrollWidth > nm.clientWidth && s > 40) { s -= 2; nm.style.fontSize = s + 'px'; }
+}
+
+// the sigil: Lissajous 3:5 with phosphor persistence (Worn Broadcast), or a stereo pair (Night Signal)
+const cv = scene.querySelector('canvas.trace'), ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
+const [SX, SY, SR] = L.sigil;
+if (layout !== 'night') {
+  const tube = document.createElement('div'); tube.className = 'tube';
+  const d = SR * 2.5; Object.assign(tube.style, { left: SX - d / 2 + 'px', top: SY - d / 2 + 'px', width: d + 'px', height: d + 'px' });
+  scene.insertBefore(tube, cv);
+}
+const pt = (s, ph, R = SR, x = SX, y = SY) => [x + R * Math.sin(3 * s + ph), y + R * Math.sin(5 * s)];
+function liss(R, x, y, ph, col, alpha, lw) {
+  ctx.beginPath();
+  for (let i = 0; i <= 700; i++) { const [px, py] = pt(i / 700 * Math.PI * 2, ph, R, x, y); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.lineWidth = lw; ctx.stroke(); ctx.globalAlpha = 1;
+}
+function sigil(t, pump) {
+  ctx.clearRect(0, 0, 1920, 1080);
+  if (layout === 'night') {
+    const R = SR * (1 + .06 * pump), ph = t * .45;
+    ctx.shadowBlur = 18; ctx.shadowColor = '#ff2bd6';
+    liss(R * 1.04, SX + 10, SY + 8, ph - .2, '#ffb000', .55, 2.4);
+    liss(R, SX, SY, ph, '#ff2bd6', .95, 4.2);
+    ctx.shadowColor = '#00e5ff'; liss(R, SX + 6, SY, ph + .09, '#00e5ff', .85, 3.2); ctx.shadowBlur = 0;
+    return;
+  }
+  const ph = t * .12;
+  ctx.strokeStyle = 'rgba(51,255,102,.10)'; ctx.lineWidth = 1.2;
+  for (let i = -4; i <= 4; i++) {
+    ctx.beginPath(); ctx.moveTo(SX + i * SR / 4, SY - SR * 1.15); ctx.lineTo(SX + i * SR / 4, SY + SR * 1.15); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(SX - SR * 1.15, SY + i * SR / 4); ctx.lineTo(SX + SR * 1.15, SY + i * SR / 4); ctx.stroke();
+  }
+  liss(SR, SX, SY, ph, '#33ff66', .16, 1.4);
+  const head = t * .9, N = 120, span = Math.PI * 1.1;
+  ctx.lineCap = 'round'; ctx.lineWidth = 3; ctx.shadowColor = '#33ff66'; ctx.shadowBlur = 12; ctx.strokeStyle = '#33ff66';
+  let [px, py] = pt(head - span, ph);
+  for (let i = 1; i <= N; i++) { const [x, y] = pt(head - span + span * i / N, ph); ctx.globalAlpha = Math.pow(i / N, 2.2); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); px = x; py = y; }
+  ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+}
+
+// rain (night): in front of the scene, never on the camera
+const rainCv = slide.querySelector('canvas.rain');
+let drops = [];
+if (rainCv) {
+  rainCv.width = 1920; rainCv.height = 1080;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  drops = Array.from({ length: 260 }, () => ({ x: rnd(), y: rnd(), l: .03 + rnd() * .06, s: .9 + rnd() * .8, near: rnd() < .14 }));
+}
+function rain(dt) {
+  const c = rainCv.getContext('2d'); c.clearRect(0, 0, 1920, 1080);
+  c.save(); c.beginPath(); c.rect(0, 0, 1920, 1080); c.rect(cx - 20, cy - 20, cw + 40, ch + 40); c.clip('evenodd');
+  c.lineCap = 'round';
+  for (const d of drops) {
+    d.y += dt * d.s * 1.6; if (d.y > 1.05) { d.y = -.08; }
+    const x = (d.x + d.y * .08) * 1920, y = d.y * 1080, len = (d.near ? d.l * 3 : d.l) * 1080;
+    c.strokeStyle = d.near ? 'rgba(220,240,255,.5)' : 'rgba(190,225,255,.26)'; c.lineWidth = d.near ? 2.6 : 1.2;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + len * .1, y + len); c.stroke();
+  }
+  c.restore();
+}
+
+// grain
+const gcv = slide.querySelector('canvas.grain'), gctx = gcv.getContext('2d'), img = gctx.createImageData(gcv.width, gcv.height);
+function grain() { const d = img.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = v * .8; d[i + 1] = v; d[i + 2] = v * .85; d[i + 3] = 255; } gctx.putImageData(img, 0, 0); }
+
+// one glitch every few seconds: a tear or a scramble (inside the scene, so never over the face)
+const tear = scene.querySelector('.tear'), GLYPHS = '▓▒░█▌▐#%&@$';
+function doTear(hold, at) {
+  tear.innerHTML = devBox.outerHTML + layer.innerHTML;
+  const top = at ?? Math.random() * 85, h = 3 + Math.random() * 5, dx = hold ? 46 : (Math.random() - .5) * 77;
+  tear.style.clipPath = `inset(${top}% 0 ${Math.max(0, 100 - top - h)}% 0)`;
+  tear.style.transform = `translateX(${dx}px)`;
+  tear.style.filter = hold || Math.random() < .5 ? 'hue-rotate(120deg) brightness(1.3)' : 'none';
+  tear.classList.add('on'); slide.style.setProperty('--split', `${hold ? 14 : 6 + Math.random() * 11}px`);
+  if (!hold) setTimeout(() => { tear.classList.remove('on'); slide.style.setProperty('--split', '5px'); }, 60 + Math.random() * 90);
+}
+// the name is Anton: scramble it only with glyphs Anton carries, or a fallback font widens the line
+const NAME_GLYPHS = '#$?/<>';
+function scramble(el, p) { const G = el.classList.contains('name') ? NAME_GLYPHS : GLYPHS; return [...el.dataset.orig].map(c => c !== ' ' && Math.random() < p ? G[Math.random() * G.length | 0] : c).join(''); }
+function doScramble(hold) {
+  const nm = layer.querySelector('.name');
+  const target = layout === 'night' ? layer.querySelector('.scramble') : nm;
+  target.dataset.orig = target.dataset.orig || target.textContent;
+  if (hold) { target.textContent = scramble(target, .22); return; }
+  let n = 0; const iv = setInterval(() => { target.textContent = scramble(target, .18); if (++n > 5) { clearInterval(iv); target.textContent = target.dataset.orig; } }, 45);
+}
+
+// one clock
+let t = T ?? Math.random() * 10, last = performance.now(), f = 0;
+function stepAt(time) {
+  const n = steps.length; if (!n) return -1;
+  const s = Math.floor(time * bpm / 60 * 4);                          // the device's Rate: 1/16
+  return s % n;
+}
+function frame(now) {
+  const dt = T === null ? Math.min(.05, (now - last) / 1000) : .016; last = now; if (T === null) t += dt;
+  const beat = t * bpm / 60, pump = Math.pow(1 - (beat % 1), 3);
+  sigil(t, pump);
+  const k = stepAt(t); steps.forEach((s, i) => s.classList.toggle('lit', i === k));
+  if (rainCv) rain(T === null ? dt : 0);
+  if (layout === 'night') {                                          // the failing tube
+    const sp = layer.querySelectorAll('.name span'); const bad = sp[4];
+    if (bad && !layer.querySelector('.name').dataset.orig) bad.className = T !== null ? 'dim' : (Math.random() < .08 ? 'off' : Math.random() < .2 ? 'dim' : '');
+  }
+  if (f++ % 3 === 0) grain();
+  if (T === null) requestAnimationFrame(frame);
+}
+
+// checks, for the proof: nothing cut off, nothing on the camera, nothing on anything else
+function check() {
+  const out = [], notes = [], hole = { l: cx, t: cy, r: cx + cw, b: cy + ch }, s = slide.getBoundingClientRect(), k = s.width / 1920;
+  const rel = b => ({ l: (b.left - s.left) / k, t: (b.top - s.top) / k, r: (b.right - s.left) / k, b: (b.bottom - s.top) / k });
+  const ink = el => {
+    if (el.classList.contains('name')) {                    // the glyphs themselves, not Anton's tall line box
+      const cs = getComputedStyle(el), probe = document.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.appendChild(probe);
+      const base = probe.getBoundingClientRect().top; probe.remove();
+      const c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontSize} ${cs.fontFamily}`;
+      const mt = c.measureText(el.textContent), x0 = el.getBoundingClientRect().left + parseFloat(cs.paddingLeft) * k;
+      // canvas metrics are in the slide's own px; the slide may be scaled by k in this viewport
+      return rel({ left: x0 - (mt.actualBoundingBoxLeft + 6) * k, right: x0 + (mt.actualBoundingBoxRight + 6) * k,
+                   top: base - (mt.actualBoundingBoxAscent + 6) * k, bottom: base + (mt.actualBoundingBoxDescent + 6) * k });
+    }
+    if (el === devBox) return rel(el.getBoundingClientRect());
+    const r = document.createRange(); r.selectNodeContents(el); return rel(r.getBoundingClientRect());
+  };
+  const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+  const items = [...layer.querySelectorAll('[data-check]'), devBox, ...slide.querySelectorAll('.hudtag,.bar')]
+    .map(el => ({ name: el.className.split(' ')[0] || el.tagName, el, b: ink(el) }));
+  const g = layout === 'night' ? SR * 1.15 : SR * 1.25 + 12;
+  items.push({ name: 'sigil', b: { l: SX - g, t: SY - g, r: SX + g, b: SY + g } });
+  for (const it of items) {
+    if (it.el && it.el.scrollWidth > it.el.clientWidth + 1) out.push(`${it.name}: text wider than its box`);
+    if (it.b.l < 0 || it.b.t < 0 || it.b.r > 1920 || it.b.b > 1080) out.push(`${it.name}: past the frame edge`);
+    if (hit(it.b, hole)) (layout === 'field' && it.name === 'device' ? notes : out).push(`${it.name} under the camera${layout === 'field' && it.name === 'device' ? ' window (by design; clipped, never drawn over the face)' : ''}`);
+  }
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const a = items[i], b = items[j];
+    if (hit(a.b, b.b) && !(layout === 'field' && [a.name, b.name].includes('device') && [a.name, b.name].includes('bar'))) out.push(`${a.name} overlaps ${b.name}`);
+  }
+  document.body.dataset.check = out.length ? out.join(' | ') : 'ok';
+  document.body.dataset.notes = notes.join(' | ');
+  document.body.dataset.boxes = items.map(it => `${it.name}:${Math.round(it.b.l)},${Math.round(it.b.t)},${Math.round(it.b.r)},${Math.round(it.b.b)}`).join(' ');
+  document.body.dataset.cam = cam.join(',');
+  document.body.dataset.name = `${layer.querySelector('.name').style.fontSize}`;
+  document.body.dataset.steps = String(steps.length);
+  document.body.dataset.fonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ':' + f.weight).join(',');
+}
+
+Promise.all([document.fonts.ready, devReady]).then(() => {
+  fitName();
+  if (T !== null) {
+    const g = q.get('glitch');
+    if (g === 'tear') doTear(true, Number(q.get('at') || 20));
+    if (g === 'scramble') doScramble(true);
+  } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    (function loop() { Math.random() < .6 ? doTear(false) : doScramble(false); setTimeout(loop, 2200 + Math.random() * 3200); })();
+  }
+  requestAnimationFrame(frame);
+  setTimeout(check, 50);
+});
+</script>
+</body>
+</html>
