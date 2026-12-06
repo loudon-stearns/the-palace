@@ -56,7 +56,8 @@ _Agreed with Loudon 2026-12-05 — "Yes, write it". In his words: "don't let us 
 ## Standing Orders
 
 <!-- scroll:orders:start -->
-_Loudon's standing direction for this project. The steward reads this zone every cycle before anything else, and it is never regenerated. Taste, priorities, "stop asking me about X", "always prefer Y" — write it once here instead of answering it every cycle._
+- **Vary the openers, and keep every option** (Loudon, 2026-12-05). On choosing the Worn Broadcast split layout for 30.1 Arpeggiator: "opener-wb-split is best for this one, we don't want to stay perfectly consistent throughout these, so save options, and we should remember to iterate and vary as we make more an dmore." Each video gets the opener that suits it; the ones not chosen are kept, not deleted; and new ones keep being made as the catalog grows. The first set is in `workshop/opener-proofs-2026-12-05/`.
+- **Say the name in full as well as RTM** (Loudon, 2026-12-05): "oh, but we can't assume the audience will know what 'RTM' means" — then — "so we need to say 'Loudon Reads the Manual' or something like that on the page instead of always abreviating, a little of both in full and abbreviated will help the audience make the connection over time." On the opener frame, show the name written out as well as "RTM", so viewers learn over time what the letters stand for. The exact words are still open: he offered "Loudon Reads the Manual" or something like it, and [[Loudon Live]] gives RTM as *Read The Manual*.
 <!-- scroll:orders:end -->
 
 ## The making
