@@ -31,9 +31,10 @@ and answers at once, and the page polls /jobs.
                     second and shared by every tab; 204 when OBS or ZOOM is not there
   GET  /tokens.css  the design system's tokens, and /fonts/ its fonts
 
-The third row cuts mid-take: BODY and ZOOM, lit while their scene is on air, keys B
-and Z; BODY goes back to the scene the take began on, so it reads CLIP in a TAKE
-CLIP. Beside them, the section's ZOOM box and its nudges, locked while ZOOM is on air
+The third row cuts mid-take: BODY, ZOOM and OPENER, lit while their scene is on air,
+keys B, Z and O; BODY goes back to the take's body, so it reads CLIP in a TAKE CLIP. A
+take starts on OPENER (or on the TITLE card, when the series says so), so B is the
+first cut of a take. Beside them, the section's ZOOM box and its nudges, locked while ZOOM is on air
 in a take. To the right of the three rows, ZOOM itself, small: a screenshot every
 1.5 s and straight after every command, so a nudge can be seen while BODY is on air.
 Its frame lights while ZOOM is on air; it stops asking while the page is hidden.
@@ -86,7 +87,7 @@ BUTTONS = [
      ("SKIP", "skip", "mark this section skipped on purpose and move on -- again unmarks it",
       "", "idle"),
      None,
-     ("TAKE", "take", "card up, roll, cut to the cam -- then talk", "hot", "idle"),
+     ("TAKE", "take", "roll on the opener and talk from the first frame -- B cuts to the body", "hot", "idle"),
      ("TAKE CLIP", "take clip", "the same, on the cam sized for clip view", "hot", "idle"),
      ("STOP", "stop", "end frame, stop, file the take -- and stay for the next", "warn", "rec"),
      None,
@@ -95,11 +96,13 @@ BUTTONS = [
      ("LEVELS", "levels 5", "watch the real meters for 5 s -- talk, and play something", "", "idle"),
      ("CHECK", "check", "preflight only -- changes nothing", "", "any"),
      ("SETUP", "setup", "frame the program's window, then check the rig", "", "idle"),
-     ("SCENES", "scenes", "build or repair the body scenes and ZOOM, then check", "", "idle"),
+     ("SCENES", "scenes", "build or repair the body scenes, ZOOM and OPENER, then check", "", "idle"),
      ("PROCESS", "process", "normalise and finish the chosen takes", "", "idle")],
     ["cut",
      ("BODY", "cut {body}", "cut to the body -- the scene this take began on -- key B", "scene", "any"),
      ("ZOOM", "cut zoom", "cut to ZOOM: the device in the box, filling the frame -- key Z",
+      "scene", "any"),
+     ("OPENER", "cut opener", "cut to OPENER: the opening frame, you beside the device -- key O",
       "scene", "any"),
      None,
      "box",
@@ -133,7 +136,7 @@ VERBS = {                                          # find it in the map, or /run
     "play":    [(ADDR, TAKE_N)],
     "delete":  [(STEM,)],
     "voice":   [("edit", r"[1-9]\d?"), ("audition", STEM)],
-    "cut":     [(r"body|clip|zoom",)],        # never the cards: rtm.py has no way there
+    "cut":     [(r"body|clip|zoom|opener",)], # never the cards: rtm.py has no way there
     "zoom":    [(), (r"left|right|up|down|wider|narrower|reset",)],
 }
 TIMEOUT = {"process": 3600}     # seconds; every other verb gets 180
@@ -690,7 +693,7 @@ BTNS.forEach(row => {
     const el = document.createElement('button');
     el.className = 'cmd ' + look; el.textContent = label;
     Object.assign(el.dataset, {cmd, when, hint, hint0: hint, label});
-    if (look === 'scene') el.dataset.key = label[0].toLowerCase();     // B, Z
+    if (look === 'scene') el.dataset.key = label[0].toLowerCase();     // B, Z, O
     el.onclick = () => { el.blur(); press(cmd); };
     r.appendChild(el);
   });
@@ -699,7 +702,7 @@ BTNS.forEach(row => {
 
 // the scene BODY goes back to: the rolling take's own body, else BODY
 const bodyScene = () => (S.recording && M && M.rolling && M.rolling.scene === 'BODY CLIP') ? 'BODY CLIP' : 'BODY';
-const CUT_TO = {'cut zoom': 'ZOOM', 'cut {body}': null};
+const CUT_TO = {'cut zoom': 'ZOOM', 'cut opener': 'OPENER', 'cut {body}': null};
 
 function press(cmd) {
   let argv = cmd.split(' ');
@@ -1120,7 +1123,7 @@ function locks() {
   const rec = !!S.recording, b = busy > 0;
   document.body.classList.toggle('rec', rec);
   document.body.classList.toggle('busy', b);
-  const prog = S.program, zoomHere = (S.scenes || []).includes('ZOOM');
+  const prog = S.program, here = n => (S.scenes || []).includes(n);
   $('zprev').classList.toggle('on', prog === 'ZOOM');
   document.querySelectorAll('#cmds button.cmd').forEach(el => {
     const w = el.dataset.when;
@@ -1129,7 +1132,7 @@ function locks() {
     if (el.dataset.cmd in CUT_TO) {
       const body = el.dataset.cmd.includes('{body}'), to = body ? bodyScene() : CUT_TO[el.dataset.cmd];
       if (body) el.textContent = to === 'BODY CLIP' ? 'CLIP' : el.dataset.label;
-      if (!body && S.obs && !zoomHere) { ok = false; el.dataset.hint = 'no ZOOM scene yet -- SCENES builds it'; }
+      if (!body && S.obs && !here(to)) { ok = false; el.dataset.hint = 'no ' + to + ' scene yet -- SCENES builds it'; }
       else el.dataset.hint = el.dataset.hint0;
       el.classList.toggle('on', !!prog && prog === to);
     }
@@ -1258,8 +1261,8 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     run('rate', [M.now.num + sel.part, String(sel.take), e.key]);
   }
-  // B and Z cut, mid-sentence: the button's own lock decides, and a held key cuts once
-  if (/^[bz]$/i.test(e.key)) {
+  // B, Z and O cut, mid-sentence: the button's own lock decides, and a held key cuts once
+  if (/^[bzo]$/i.test(e.key)) {
     e.preventDefault();
     const el = document.querySelector('#cmds button.scene[data-key="' + e.key.toLowerCase() + '"]');
     if (el && !el.disabled && !e.repeat) press(el.dataset.cmd);

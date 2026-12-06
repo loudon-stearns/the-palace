@@ -67,6 +67,18 @@
     "program_gap": 16.0,
     "deliver_lufs": -14.0
   },
+  "opener": {
+    "name": "Loudon Reads the Manual · Live 12",
+    "mark": "LDN RTM",
+    "nicknames": ["L-Diggy", "Sonic Sensei", "Trickster", "L-Don", "noduoL", "Professor Compressor", "LDN"],
+    "start": "opener",
+    "layout": "split",
+    "glitches": "both",
+    "kinds": {"29": "audio effect", "30": "midi effect", "31": "instrument", "33": "max for live device"},
+    "sections": {
+      "30.1": {"layout": "split", "strip": "RATE 1/16|UP & DOWN|SWING 16"}
+    }
+  },
   "voice": {
     "chain": [
       {"name": "RX 11 Voice De-noise", "plugin": "/Library/Audio/Plug-Ins/VST3/RX 11 Voice De-noise.vst3", "state": "voice/live-12/1-rx-11-voice-de-noise.state"},
