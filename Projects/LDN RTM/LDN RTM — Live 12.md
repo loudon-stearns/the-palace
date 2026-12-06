@@ -36,7 +36,7 @@ Not a schedule. Easiest units first, so the pipeline gets built on simple materi
 
 `RTM Sandbox.als` — one template Live Set carrying the series' fixed test material: one 8-bar musical bed, one drum loop, one held chord. Every recording day opens it. Zero per-video decisions, no copyright exposure, and by video 40 the bed is a signature.
 
-Live's Info View stays open, display zoom fixed, dark theme fixed, cam crop unchanged. The catalog should look like one object.
+Live's Info View stays open, display zoom fixed, dark theme fixed, cam crop unchanged. The catalog should look like one object, and its sameness lives in what every opener keeps: the Lissajous sigil, the name — "Loudon Reads the Manual" in full, his working words, with "LDN RTM" beside it — and the Loud'n Live palette family, Worn Broadcast first ([[Loudon Live Design System]]). The opener's layout varies from video to video, and every option is kept — Loudon's standing order of 2026-12-05 in [[LDN RTM — scroll]] § Standing Orders; the opener itself is in [[LDN RTM]] § Shape.
 
 ### The frame — measured 2026-09-02, Device View re-measured 2026-12-04, locked
 
