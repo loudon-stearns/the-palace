@@ -1229,7 +1229,10 @@ def _zoom_check(o, scenes, note, box_follows=False):
 #   mark      its abbreviation, beside it ("LDN RTM"); its letters are lit in the name
 #   nicknames Loudon's other names, for the subtle text and the glitches only -- the ghost
 #             burn, the board's maker mark, the cam window's tag, a word in a tear -- never
-#             the name line, never over the camera; which goes where is fixed per section
+#             over the camera; which goes where is fixed per section
+#   versions  the umbrella name's versions ("Loud’n Live", "Loudon Live", "LDN LVE"): with
+#             the nicknames, what the glitches mess up, a different way every glitch
+#             (Loudon, 2026-12-06: "every time it glitches it "messes up" the name")
 #   layout    "split" | "field" | "night" -- the layouts in opener.html
 #   glitches  "both" | "tear" | "scramble" | "off" -- never over the camera, whichever
 #   kinds     {chapter: the line's word for what a section is, "midi effect"}; a chapter
@@ -1332,6 +1335,9 @@ def opener_spec(r, part="", layout=None):
     nicks = [str(x).replace("|", " ").strip() for x in nk if str(x).replace("|", " ").strip()]
     if nicks:
         params["nicks"] = "|".join(nicks)
+    versions = _names(pick("versions", []))
+    if versions:
+        params["versions"] = "|".join(versions)
     if art:
         params["device"] = art.relative_to(OPENER_DIR).as_posix()
     for k in ("bpm", "strip"):          # the device's own: its tempo, night's strip of settings
@@ -1339,11 +1345,16 @@ def opener_spec(r, part="", layout=None):
             params[k] = str(own[k])
     query = urlencode(params, quote_via=quote)
     return {"num": r["num"], "part": part, "title": r["title"], "layout": lay,
-            "glitches": gl, "name": name, "mark": mark, "nicknames": nicks,
+            "glitches": gl, "name": name, "mark": mark, "nicknames": nicks, "versions": versions,
             "art": str(art) if art else None,
             "art_cmd": None if art else _art_cmd(r["num"]),
             "cam": (lays.get(lay) or {}).get("cam"), "page": str(OPENER_PAGE), "query": query,
             "url": "http://absolute" + quote(str(OPENER_PAGE)) + "?" + query, "warn": warn}
+
+
+def _names(v):
+    """A series-file list of names, as the page reads one: strings, no "|", none empty."""
+    return [s for s in (str(x).replace("|", " ").strip() for x in (v if isinstance(v, list) else [])) if s]
 
 
 def _opener_line(sp):
@@ -1379,7 +1390,7 @@ def _end_cfg():
 
 def end_spec():
     """What END shows: the end card, general -- no section in it. The series' "end" block
-    wins over its opener block for the layout, name, mark, nicknames and glitches."""
+    wins over its opener block for the layout, name, mark, nicknames, versions and glitches."""
     cfg, oc = _end_cfg(), _opener_cfg()
     pick = lambda k, d: cfg.get(k, oc.get(k, d))            # noqa: E731
     lays, warn = _opener_layouts(), []
@@ -1403,9 +1414,12 @@ def end_spec():
              if str(x).replace("|", " ").strip()]
     if nicks:
         params["nicks"] = "|".join(nicks)
+    versions = _names(pick("versions", []))
+    if versions:
+        params["versions"] = "|".join(versions)
     query = urlencode(params, quote_via=quote)
     return {"layout": lay, "glitches": gl, "name": name, "mark": mark, "nicknames": nicks,
-            "words": words, "cam": (lays.get(lay) or {}).get("cam"), "query": query,
+            "versions": versions, "words": words, "cam": (lays.get(lay) or {}).get("cam"), "query": query,
             "url": "http://absolute" + quote(str(OPENER_PAGE)) + "?" + query, "warn": warn}
 
 
