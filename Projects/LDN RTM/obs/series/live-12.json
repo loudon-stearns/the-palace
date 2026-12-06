@@ -71,6 +71,7 @@
     "name": "Loudon Reads the Manual · Live 12",
     "mark": "LDN RTM",
     "nicknames": ["L-Diggy", "Sonic Sensei", "Trickster", "L-Don", "noduoL", "Professor Compressor", "LDN"],
+    "versions": ["Loud’n Live", "Loudo ’n’ Live", "Loudon Live", "LDN LVE", "Professsor Compressor"],
     "layout": "split",
     "glitches": "both",
     "kinds": {"29": "audio effect", "30": "midi effect", "31": "instrument", "33": "max for live device"},

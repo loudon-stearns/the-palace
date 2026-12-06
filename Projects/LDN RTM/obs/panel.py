@@ -21,7 +21,8 @@ and answers at once, and the page polls /jobs.
   GET  /            the panel
   GET  /map         `rtm.py map --json`, cached about a second, shared by every tab
   GET  /status      obs reachable, recording, elapsed ms, the program scene and the
-                    scene list -- cheap; a dead OBS never hangs it
+                    scene list -- cheap; a dead OBS never hangs it -- and the page's
+                    build: a tab holding an older page reloads itself
   POST /run         {cmd, args:[...]} -> rtm.py, whitelisted, one at a time, no shell;
                     a BACKGROUND verb starts and answers at once, one such job at a time
   GET  /jobs        the background jobs: running or done, exit code, output so far
@@ -49,6 +50,7 @@ design system rather than copied, so the panel drifts when the system does.
 """
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
@@ -651,6 +653,10 @@ pre#out.red { color: var(--ansi-bright-red); }
 
 <script>
 const BTNS = __BUTTONS__;
+// the page this server sends now: a tab opened before the panel was restarted on new code reloads
+// itself at its next status poll, between commands, so new buttons appear without a manual reload
+// (Loudon, 2026-12-06: "I still only see Body and Zoom in the cut row" -- his tab was older than them)
+const BUILD = '__BUILD__';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
   c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -800,6 +806,7 @@ async function poll() {
   clearTimeout(pollT);
   try {
     const s = await (await fetch('/status', {cache: 'no-store'})).json();
+    if (s.build && s.build !== BUILD && !busy && !(J && J.state === 'running')) { location.reload(); return; }
     const was = S.recording, on = S.program;
     S = s; sAt = performance.now();
     if (was !== S.recording) { locks(); loadMap(); }    // started or stopped, maybe from a shell
@@ -1389,6 +1396,10 @@ load(); setInterval(load, 2000);
 </script></body></html>"""
 
 
+
+# what the page is, as served: a change to the page or the buttons changes it
+BUILD = hashlib.sha1((PAGE + json.dumps(BUTTONS)).encode()).hexdigest()[:12]
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, body, ctype="text/html; charset=utf-8", cache="no-store"):
         body = body if isinstance(body, bytes) else body.encode()
@@ -1405,12 +1416,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         p = urlparse(self.path).path
         if p in ("/", "/index.html"):
-            return self._send(200, PAGE.replace("__BUTTONS__", json.dumps(BUTTONS)))
+            return self._send(200, PAGE.replace("__BUTTONS__", json.dumps(BUTTONS)).replace("__BUILD__", BUILD))
         if p == "/map":
             code, body, _d = get_map()
             return self._send(code, body, "application/json")
         if p == "/status":
-            return self._json(200, rec_status())
+            return self._json(200, {**rec_status(), "build": BUILD})
         if p == "/jobs":
             return self._json(200, jobs())
         if p == "/zoom.jpg":

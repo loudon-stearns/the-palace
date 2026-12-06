@@ -52,14 +52,24 @@
   LDN RTM by default, "Loudon Live: Reads the Manual" or another variant where a section
   wants it. One full form and the abbreviation, on every frame.
 
+  The name in full is large: the series' name before its " · " at 84px, bright, the rest
+  (the Live version) eyebrow-sized beside it (Loudon, 2026-12-06: "On the open and closer,
+  make "Loudon Reads the Manual" bigger, more obvious").
+
   Nicknames (&nicks=A|B|C, from the series file). Loudon's other names -- L-Diggy, Sonic
   Sensei, Trickster, L-Don, noduoL, Professor Compressor, LDN (2026-12-05: "on the opener
   we can use other nicknames for me in the subtle text and glitches") -- live only in the
   subtle text and the glitches: the ghost burn, the board's maker mark, the cam window's
-  user@host (field) or HUD tag (night), and a word flashed in a tear or a scramble. Never
-  the name line, never over the camera, never re-cased (noduoL is Loudon backwards).
-  Which goes where is fixed by the section's number, so a section renders the same twice;
-  the glitches walk through the rest in that order.
+  user@host (field) or HUD tag (night). Never over the camera, never re-cased (noduoL is
+  Loudon backwards). Which goes where is fixed by the section's number, so a section
+  renders the same twice.
+
+  The glitches mess up the name (2026-12-06: "switch between different versions of "loudo
+  'n' Live" "Loudon Live" "LDN LVE" "Professsor Compressor"... every time it glitches it
+  "messes up" the name"). Each glitch takes a name from the name's versions (&versions=A|B,
+  the series file's) and the nicknames, and breaks it a different way -- see MESS below.
+  A tear flashes one; on the end card a scramble puts two in the big line, which there is
+  his name; on the opener a scramble puts one frame of one in the device's title.
 
   The device: a vector trace of the manual's screenshot, made by art.py here (`rtm.py
   opener art NUM`), loaded inline so a pattern in it (the Arpeggiator's steps) can light
@@ -69,7 +79,8 @@
   (Loudon, 2026-12-05: "the end card we have now uses the old loud'n live look. lets make
   one that matches our new vibe"). The same layouts, camera, tube, glitches and nicknames,
   so the take ends in the world it opened in, and he can talk over it: END carries the mic
-  and Live as OPENER does. No device: the sigil, large, stands where the device stood. The
+  and Live as OPENER does. No device: the sigil, large, on a TV where the device stood, its
+  bezel the camera's rim (2026-12-06: "In the End, put the sigil in the TV screen"). The
   dymo label, the big name and the line are the series file's "end" block (&num= &title=
   &line=); it is general, the same for every section.
 
@@ -79,9 +90,11 @@
     &kind=midi%20effect &page=691 &device=device/30.1-arpeggiator-trace.svg (none: no device)
     &bpm=100 &glitches=both|tear|scramble|off &strip=RATE%201/16|UP%20%26%20DOWN (night's strip)
     &nicks=L-Diggy|Sonic%20Sensei|noduoL  (none: the page's own subtle text)
+    &versions=Loud’n%20Live|Loudon%20Live|LDN%20LVE  (the name's versions, for the glitches to mess up)
     &cam=x,y,w,h  (overrides the layout's camera rectangle; rtm.py never sends it)
     &card=end &line=see%20you%20on%20the%20next%20page  (the end card: no device, the sigil large)
-  Proofing only: &t=<seconds> freezes one frame; &glitch=tear|scramble holds a glitch on it.
+  Proofing only: &t=<seconds> freezes one frame; &glitch=tear|scramble holds a glitch on it;
+  &v=<anything> picks another messed-up name for the same frame.
   Reduced motion, or a page OBS has hidden: no glitches. Glitches never reach the camera.
 -->
 <style>
@@ -104,6 +117,13 @@
   .burn { position: absolute; right: 70px; bottom: 30px; font-family: 'VT323', monospace; font-size: 300px; line-height: 1; color: rgba(51,255,102,.035); white-space: nowrap; }
   .tube { position: absolute; border-radius: 50%; border: 5px solid #16241a;
           box-shadow: inset 0 0 60px rgba(51,255,102,.07), 0 0 0 8px #0a120c, 0 0 0 10px #1f3a26; }
+  /* the end card's TV: the sigil on a screen, its bezel the camera's own rim, so the two screens pair */
+  .tv { position: absolute; border-radius: 30px;
+        background: radial-gradient(ellipse 75% 70% at 50% 46%, rgba(51,255,102,.10), rgba(51,255,102,.03) 55%, rgba(4,8,5,.96) 100%), #040805;
+        box-shadow: inset 0 0 70px 14px rgba(0,0,0,.75), inset 0 0 0 1px rgba(51,255,102,.25),
+                    0 0 0 9px #0a120c, 0 0 0 12px #1f3a26, 0 0 0 13px rgba(51,255,102,.3), 0 0 40px 12px rgba(51,255,102,.10); }
+  .tv::after { content: ''; position: absolute; inset: 0; border-radius: inherit;            /* the glass: one soft reflection */
+               background: linear-gradient(155deg, rgba(234,248,238,.06), transparent 30%); }
 
   /* the device, redrawn */
   .device { position: absolute; background: rgba(4,8,5,.9); }
@@ -125,6 +145,11 @@
   .dymo { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 28px; letter-spacing: .14em; color: #f2efe6; background: #b3241c;
           padding: 8px 19px 7px; transform: rotate(-1.2deg); box-shadow: inset 0 -3px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.6); }
   .eyebrow { font-family: 'VT323', monospace; font-size: 42px; letter-spacing: .1em; color: var(--ph); text-shadow: 0 0 15px rgba(51,255,102,.55); text-transform: uppercase; }
+  /* the series' name, the first thing read: large and bright (Loudon, 2026-12-06: "make Loudon Reads
+     the Manual bigger, more obvious"); what follows its " · " (the Live version) stays eyebrow-sized */
+  .eyebrow .sname, .eyebrow .prompt { font-size: 84px; line-height: .9; letter-spacing: .05em; color: #5cff85;
+          text-shadow: 0 0 10px rgba(51,255,102,.9), 0 0 30px rgba(51,255,102,.45), 0 0 70px rgba(51,255,102,.2); }
+  .eyebrow .srest { font-size: 44px; color: var(--ph); }
   /* the mark's letters, lit inside the name in full, so LDN RTM reads as Loudon Reads the Manual */
   .eyebrow .ini { color: var(--fg); text-shadow: 0 0 6px rgba(234,248,238,.8), 0 0 18px rgba(51,255,102,.9); }
   .mark { font-family: 'VT323', monospace; font-size: 36px; letter-spacing: .12em; line-height: 1; color: var(--ph); text-transform: uppercase;
@@ -163,7 +188,7 @@
   @media (prefers-reduced-motion: reduce) { .dot, .cursor, .roll { animation: none; } }
 
   /* ── layout: split · Worn Broadcast, face left in a tube, the device right ── */
-  [data-layout=split] .top    { left: 96px; top: 56px; }
+  [data-layout=split] .top    { left: 96px; top: 34px; }
   [data-layout=split] .device { left: 1010px; top: 152px; }
   [data-layout=split] .name   { left: 1006px; top: 596px; width: 818px; }
   [data-layout=split] .line   { left: 1010px; top: 822px; }
@@ -174,7 +199,7 @@
 
   /* ── layout: field · Worn Broadcast, the device is the field, the face in a board window ── */
   [data-layout=field] .device { left: 56px; top: 112px; background: rgba(4,8,5,.82); }
-  [data-layout=field] .top    { left: 96px; top: 40px; }
+  [data-layout=field] .top    { left: 96px; top: 22px; }
   [data-layout=field] .name   { left: 92px; top: auto; bottom: 45px; width: 860px; }
   [data-layout=field] .line   { left: 1000px; top: 916px; }
   [data-layout=field] .strip  { left: 1000px; top: 982px; }
@@ -262,7 +287,7 @@
     <div class="device"></div>
     <canvas class="trace"></canvas>
     <div class="layer">
-      <div class="top" data-check><span class="dymo" data-f="num">30.1</span><span class="eyebrow">&gt; <span class="full" data-f="series">Loudon Reads the Manual · Live 12</span></span><span class="mark" data-f="mark">LDN RTM</span></div>
+      <div class="top" data-check><span class="dymo" data-f="num">30.1</span><span class="eyebrow"><span class="prompt">&gt; </span><span class="full" data-f="series">Loudon Reads the Manual · Live 12</span></span><span class="mark" data-f="mark">LDN RTM</span></div>
       <div class="name" data-check data-f="title">Arpeggiator</div>
       <div class="line" data-check><span class="scramble"><span data-f="kind">midi effect</span> · manual page <span data-f="page">691</span></span><span class="cursor"></span></div>
       <div class="strip" data-check><span class="dot"></span><span class="on">REC</span><span>·</span><span>cam 1</span></div>
@@ -314,10 +339,15 @@ function lightInitials(el, mark) {
   el.append(text.slice(from));
 }
 const markText = slide.querySelector('.layer .mark').textContent;
-lightInitials(slide.querySelector('.layer .full'), markText);
+// the name large, what follows its " · " (the Live version) small beside it
+const full = slide.querySelector('.layer .full'), [sname, ...srest] = full.textContent.split(' · ');
+const snameEl = document.createElement('span'); snameEl.className = 'sname'; snameEl.textContent = sname;
+full.replaceChildren(snameEl);
+if (srest.length) { const r = document.createElement('span'); r.className = 'srest'; r.textContent = ' · ' + srest.join(' · '); full.append(r); }
+lightInitials(snameEl, markText);
 
 // the nicknames, in an order fixed by the section's number: 0 the ghost burn, 1 the board's
-// maker mark, 2 the cam window's user (field) or HUD tag (night); the glitches take the rest in turn
+// maker mark, 2 the cam window's user (field) or HUD tag (night)
 const NICKS = (q.get('nicks') || '').split('|').map(n => n.trim()).filter(Boolean);
 function seeded(str) {                                       // FNV-1a of the string, then mulberry32
   let h = 2166136261; for (const c of str) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
@@ -326,12 +356,45 @@ function seeded(str) {                                       // FNV-1a of the st
 const nrand = seeded(q.get('num') || ''), nicks = NICKS.slice();
 for (let i = nicks.length - 1; i > 0; i--) { const j = Math.floor(nrand() * (i + 1)); [nicks[i], nicks[j]] = [nicks[j], nicks[i]]; }
 const nick = k => nicks.length ? nicks[k % nicks.length] : null;
-let flashes = 3;
-const nextNick = () => nick(flashes++);
-// the next one no longer than `len` characters (a scrambled title keeps its width), or null
-function nextNickUpTo(len) {
-  for (let i = 0; i < nicks.length; i++) { const n = nextNick(); if (n.length <= len) return n; }
-  return null;
+
+// the glitches mess up the name (Loudon, 2026-12-06: "with the glitches, switch between different
+// versions of "loudo 'n' Live" "Loudon Live" "LDN LVE" "Professsor Compressor"... Lots of different
+// versions every time it glitches it "messes up" the name"). The pool is the name's versions
+// (&versions=, the series file's) and the nicknames; each glitch takes one and breaks it a little,
+// a different way each time. Letters stutter, drop, swap, leave; digits leak in from the board; the
+// name runs backwards (as noduoL is), its apostrophes wander, two names cross. Never re-cased.
+const VERSIONS = (q.get('versions') || '').split('|').map(n => n.trim()).filter(Boolean);
+const POOL = [...VERSIONS, ...NICKS];
+const grand = T !== null ? seeded(`${q.get('num') || ''}|${T}|${q.get('glitch') || ''}|${q.get('v') || ''}`) : Math.random;
+const ri = n => Math.floor(grand() * n);
+const letters = s => [...s].map((c, i) => /[A-Za-z]/.test(c) ? i : -1).filter(i => i >= 0);
+const LEET = { o: '0', O: '0', i: '1', I: '1', e: '3', E: '3', a: '4', A: '4' };
+const MESS = [
+  s => { const a = [...s], L = letters(s); if (!L.length) return s; const i = L[ri(L.length)]; a.splice(i, 0, a[i]); return a.join(''); },    // a letter stutters: Professsor
+  s => { const a = [...s], L = letters(s); if (L.length < 4) return s; a.splice(L[ri(L.length)], 1); return a.join(''); },                     // a letter drops out
+  s => { const a = [...s], L = letters(s).filter(i => /[A-Za-z]/.test(a[i + 1] || '')); if (!L.length) return s;
+         const i = L[ri(L.length)]; [a[i], a[i + 1]] = [a[i + 1], a[i]]; return a.join(''); },                                                   // two letters swap
+  s => s.replace(/[aeiou]/g, v => grand() < .6 ? '' : v),                                                                                        // the vowels leave: LDN LVE
+  s => s.replace(/[oiea]/gi, c => grand() < .5 ? LEET[c] : c),                                                                                   // the board's digits leak in
+  s => [...s].reverse().join(''),                                                                                                                // backwards, as noduoL is
+  s => s.includes('’') ? s.replace(/(\w)’(\w)/, (m, a, b) => `${a}${grand() < .5 ? 'o' : ''} ’${b}’ `)                                         // the apostrophes wander:
+                       : s.replace(' ', grand() < .5 ? ' ’n’ ' : '’'),                                                                           //   Loudo ’n’ Live
+  s => s.length > 5 ? s.slice(0, s.length - 1 - ri(Math.min(4, s.length - 4))) : s,                                                              // cut off mid-signal
+  s => s.replace(/\s+/, ''),                                                                                                                     // the words run together
+  s => { const o = POOL[ri(POOL.length)].split(' '), w = s.split(' '); return w.length > 1 && o.length > 1 ? `${w[0]} ${o[o.length - 1]}` : s; }, // two names cross
+];
+let lastMess = '';
+function messed() {                                           // a version of the name, broken; never the same twice running
+  if (!POOL.length) return null;
+  for (let k = 0; k < 8; k++) {
+    // his name's versions most of the time (the request was about the name), a nickname now and then
+    let s = VERSIONS.length && (!NICKS.length || grand() < .7) ? VERSIONS[ri(VERSIONS.length)] : POOL[ri(POOL.length)];
+    const n = grand() < .15 ? 0 : 1 + ri(2);
+    for (let i = 0; i < n; i++) s = MESS[ri(MESS.length)](s);
+    s = s.replace(/\s+/g, ' ').trim();
+    if (s.length >= 2 && s !== lastMess) return (lastMess = s);
+  }
+  return lastMess || POOL[0];
 }
 
 // fit 1920x1080 to the window
@@ -444,11 +507,23 @@ function fitName() {
 
 // the sigil: Lissajous 3:5 with phosphor persistence (Worn Broadcast), or a stereo pair (Night Signal)
 const cv = scene.querySelector('canvas.trace'), ctx = cv.getContext('2d'); cv.width = 1920; cv.height = 1080;
-// the end card: the sigil large, centred in the device's box
-const [SX, SY, SR] = CARD === 'end'
-  ? [L.device[0] + L.device[2] / 2, L.device[1] + L.device[3] / 2, Math.round(Math.min(L.device[2], L.device[3]) * .36)]
+// the end card: the sigil large, on a TV in the device's box (Loudon, 2026-12-06: "In the End, put
+// the sigil in the TV screen") -- a 4:3-ish set as tall as the box, centred, never under the camera
+let TV = null;
+if (CARD === 'end' && layout !== 'night') {
+  let [dx, dy, dw, dh] = L.device;
+  if (dx < cx && dx + dw > cx - 60) dw = cx - 60 - dx;
+  const tw = Math.min(dw, Math.round(dh * 1.43)), th = Math.min(dh, Math.round(tw / 1.43));
+  TV = [Math.round(dx + (dw - tw) / 2), Math.round(dy + (dh - th) / 2), tw, th];
+}
+const [SX, SY, SR] = TV ? [TV[0] + TV[2] / 2, TV[1] + TV[3] / 2, Math.round(TV[3] * .36)]
+  : CARD === 'end' ? [L.device[0] + L.device[2] / 2, L.device[1] + L.device[3] / 2, Math.round(Math.min(L.device[2], L.device[3]) * .36)]
   : L.sigil;
-if (layout !== 'night') {
+if (TV) {
+  const tv = document.createElement('div'); tv.className = 'tv';
+  Object.assign(tv.style, { left: TV[0] + 'px', top: TV[1] + 'px', width: TV[2] + 'px', height: TV[3] + 'px' });
+  scene.insertBefore(tv, cv);
+} else if (layout !== 'night') {
   const tube = document.createElement('div'); tube.className = 'tube';
   const d = SR * 2.5; Object.assign(tube.style, { left: SX - d / 2 + 'px', top: SY - d / 2 + 'px', width: d + 'px', height: d + 'px' });
   scene.insertBefore(tube, cv);
@@ -519,8 +594,8 @@ function doTear(hold, at) {
   tear.style.filter = hold || Math.random() < .5 ? 'hue-rotate(120deg) brightness(1.3)' : 'none';
   tear.classList.add('on'); slide.style.setProperty('--split', `${hold ? 14 : 6 + Math.random() * 11}px`);
   const fl = scene.querySelector('.flash');
-  if (nicks.length) {
-    fl.textContent = hold ? nick(3) : nextNick();
+  if (POOL.length) {
+    fl.textContent = messed();
     Object.assign(fl.style, { left: flashX + 'px', top: Math.round((top + h / 2) * 10.8 - 31) + 'px' });
     fl.classList.add('on');
   }
@@ -529,12 +604,30 @@ function doTear(hold, at) {
 // the name is Anton: scramble it only with glyphs Anton carries, or a fallback font widens the line
 const NAME_GLYPHS = '#$?/<>';
 function scramble(el, p) { const G = el.classList.contains('name') ? NAME_GLYPHS : GLYPHS; return [...el.dataset.orig].map(c => c !== ' ' && Math.random() < p ? G[Math.random() * G.length | 0] : c).join(''); }
+// a messed name in the line's place, squeezed to the line's width if it is wider: one more break
+function showName(target, s) {
+  target.style.transform = ''; target.textContent = s;
+  if (target.scrollWidth > target.clientWidth + 1) {
+    target.style.transformOrigin = 'left center'; target.style.transform = `scaleX(${(target.clientWidth / target.scrollWidth).toFixed(3)})`;
+  }
+}
 function doScramble(hold) {
   const nm = layer.querySelector('.name');
   const target = layout === 'night' ? layer.querySelector('.scramble') : nm;
   target.dataset.orig = target.dataset.orig || target.textContent;
-  if (hold) { target.textContent = scramble(target, .22); return; }
-  let n = 0; const iv = setInterval(() => { const nk = n === 2 && nicks.length ? nextNickUpTo(target.dataset.orig.length) : null; target.textContent = nk || scramble(target, .18); if (++n > 5) { clearInterval(iv); target.textContent = target.dataset.orig; } }, 45);
+  // the end card's big line is his name, so the glitch messes it up, two versions long enough to
+  // read; the opener's is the device, scrambled, one frame of a messed name in it
+  const endName = CARD === 'end' && POOL.length > 0;
+  if (hold) { endName ? showName(target, messed()) : (target.textContent = scramble(target, .22)); return; }
+  const seq = endName ? [['g', 50], ['m', 140], ['m', 120], ['g', 50]]
+                      : [['g', 45], ['g', 45], [POOL.length ? 'm' : 'g', 45], ['g', 45], ['g', 45], ['g', 45]];
+  let i = 0;
+  (function next() {
+    if (i === seq.length) { target.style.transform = ''; target.textContent = target.dataset.orig; return; }
+    const [k, ms] = seq[i++];
+    if (k === 'm') showName(target, messed()); else { target.style.transform = ''; target.textContent = scramble(target, .18); }
+    setTimeout(next, ms);
+  })();
 }
 
 // one clock
@@ -569,8 +662,9 @@ function check() {
       const base = probe.getBoundingClientRect().top; probe.remove();
       const c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontSize} ${cs.fontFamily}`;
       const mt = c.measureText(el.textContent), x0 = el.getBoundingClientRect().left + parseFloat(cs.paddingLeft) * k;
+      const sq = Number((el.style.transform.match(/scaleX\(([\d.]+)\)/) || [])[1] || 1);   // a messed name, squeezed
       // canvas metrics are in the slide's own px; the slide may be scaled by k in this viewport
-      return rel({ left: x0 - (mt.actualBoundingBoxLeft + 6) * k, right: x0 + (mt.actualBoundingBoxRight + 6) * k,
+      return rel({ left: x0 - (mt.actualBoundingBoxLeft + 6) * k * sq, right: x0 + (mt.actualBoundingBoxRight + 6) * k * sq,
                    top: base - (mt.actualBoundingBoxAscent + 6) * k, bottom: base + (mt.actualBoundingBoxDescent + 6) * k });
     }
     if (el === devBox) return rel(el.getBoundingClientRect());
@@ -580,9 +674,10 @@ function check() {
   const items = [...layer.querySelectorAll('[data-check]'), ...(devBox.isConnected ? [devBox] : []), ...slide.querySelectorAll('.hudtag,.bar')]
     .map(el => ({ name: el.className.split(' ')[0] || el.tagName, el, b: ink(el) }));
   const g = layout === 'night' ? SR * 1.15 : SR * 1.25 + 12;
-  items.push({ name: 'sigil', b: { l: SX - g, t: SY - g, r: SX + g, b: SY + g } });
+  items.push(TV ? { name: 'tv', b: { l: TV[0] - 13, t: TV[1] - 13, r: TV[0] + TV[2] + 13, b: TV[1] + TV[3] + 13 } }   // its bezel included
+                : { name: 'sigil', b: { l: SX - g, t: SY - g, r: SX + g, b: SY + g } });
   for (const it of items) {
-    if (it.el && it.el.scrollWidth > it.el.clientWidth + 1) out.push(`${it.name}: text wider than its box`);
+    if (it.el && it.el.scrollWidth > it.el.clientWidth + 1 && !/scaleX/.test(it.el.style.transform)) out.push(`${it.name}: text wider than its box`);
     if (it.b.l < 0 || it.b.t < 0 || it.b.r > 1920 || it.b.b > 1080) out.push(`${it.name}: past the frame edge`);
     if (hit(it.b, hole)) (layout === 'field' && it.name === 'device' ? notes : out).push(`${it.name} under the camera${layout === 'field' && it.name === 'device' ? ' window (by design; clipped, never drawn over the face)' : ''}`);
   }
@@ -598,6 +693,9 @@ function check() {
   document.body.dataset.steps = String(steps.length);
   document.body.dataset.device = devBox.isConnected ? 'yes' : 'none';
   document.body.dataset.nicks = nicks.join('|');
+  document.body.dataset.pool = POOL.join('|');
+  document.body.dataset.shown = [layer.querySelector('.name').textContent, scene.querySelector('.flash').textContent].join('|');
+  document.body.dataset.tv = TV ? TV.join(',') : '';
   document.body.dataset.fonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ':' + f.weight).join(',');
 }
 
