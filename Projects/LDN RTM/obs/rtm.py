@@ -6,7 +6,8 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
 
   python3 rtm.py check           preflight — verify the whole rig, change nothing
   python3 rtm.py setup           size + place the Live window, then check
-  python3 rtm.py scenes          build or repair the two body scenes and ZOOM, then check
+  python3 rtm.py scenes          build or repair the two body scenes, ZOOM and OPENER,
+                                 then check
   python3 rtm.py show            what's queued, with its takes
   python3 rtm.py map [--json]    every section: what is done, what is left
   python3 rtm.py goto 29.3       jump to a section (29.3a for a part of one)
@@ -16,13 +17,16 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
   python3 rtm.py part a|whole    record the queued section in parts (over the cap)
   python3 rtm.py skip            mark the section skipped on purpose, move on;
                                  again on a skipped section unmarks it
-  python3 rtm.py take [clip]     card up, roll, cut to Live — then talk. `clip` cuts
-                                 to BODY CLIP, the cam sized for Live's Clip View
+  python3 rtm.py take [clip]     roll on OPENER and talk from the first frame; cut to
+                                 the body yourself (B). A series whose opener `start` is
+                                 "title" gets the old way: card up, roll, cut to Live.
+                                 `clip` makes the body BODY CLIP, the cam sized for
+                                 Live's Clip View
   python3 rtm.py stop            end frame, stop, file the take, report on it — and
                                  stay, so the next take is one TAKE away
   python3 rtm.py abort           stop and file the take as a false start; stay
-  python3 rtm.py cut zoom|body|clip
-                                 cut to ZOOM, BODY or BODY CLIP -- never the cards. In
+  python3 rtm.py cut zoom|body|clip|opener
+                                 cut to ZOOM, BODY, BODY CLIP or OPENER -- never the cards. In
                                  a take, logged as [seconds from start, scene] and
                                  written to the take's sidecar as `cuts` at STOP
   python3 rtm.py zoom [left|right|up|down|wider|narrower|reset]
@@ -32,6 +36,11 @@ by hand. The series file names the queue; the cursor lives in .rtm-state.json.
                                  again. One box per section, its parts sharing it, kept
                                  in the state file and put on ZOOM at every cursor move
                                  and at TAKE. Refused while ZOOM is on air in a take
+  python3 rtm.py opener [NUM] [--layout L] [--json]
+                                 the opening frame for a section: its layout (the
+                                 series file's "opener", per section), its device art
+                                 and the page's URL; `opener scene` builds OPENER;
+                                 `opener art NUM` makes a section's device art
   python3 rtm.py adopt           file takes named the old way ({slug}.mov, no -tN)
                                  as their section's next take, measured
   python3 rtm.py rate 30.1 2 4   rate take 2 of 30.1, 1–5 stars (0 clears)
@@ -101,6 +110,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from obs import Obs, ObsError  # noqa: E402
@@ -621,7 +631,8 @@ def _landing_part(ts):
 
 def _land(s, rs, i, part=None):
     """Every move of the cursor ends here: save it, write the card, put the section's
-    ZOOM box on ZOOM (quietly, unless ZOOM is on air and so keeps the old one)."""
+    ZOOM box on ZOOM and its opener on OPENER (quietly, unless one is on air and so keeps
+    the old one)."""
     r = rs[i]
     if part is None:
         part = _landing_part(scan(rs).get(r["num"], []))
@@ -632,6 +643,11 @@ def _land(s, rs, i, part=None):
     z = _zoom_follow()
     if z == "on air" or z.startswith("failed"):
         print(f"    {ZOOM} keeps the box it shows" +
+              (" — it is on air; TAKE puts this section's on" if z == "on air"
+               else f" ({z}); TAKE tries again"))
+    z = _opener_follow()
+    if z == "on air" or z.startswith("failed"):
+        print(f"    {OPENER} keeps the section it shows" +
               (" — it is on air; TAKE puts this section's on" if z == "on air"
                else f" ({z}); TAKE tries again"))
     return rc
@@ -885,8 +901,8 @@ ZOOM_MIN = (96, 54)         # the smallest box, in BODY's pixels
 ZOOM_CAM = (200, 164)       # BODY's cam shape (347x284), smaller
 ZOOM_MARGIN = 13            # BODY's cam sits 13 px in from the left; ZOOM's too
 ZOOM_MOVES = ("left", "right", "up", "down", "wider", "narrower", "reset")
-CUTS = {"body": "BODY", "clip": "BODY CLIP", "zoom": ZOOM}   # what `cut` may go to:
-                                                             # never TITLE or END
+CUTS = {"body": "BODY", "clip": "BODY CLIP", "zoom": ZOOM,    # what `cut` may go to:
+        "opener": "OPENER"}                                  # never TITLE or END
 # what SetSceneItemTransform accepts; the rest of a read-back transform is derived
 SETTABLE = ("positionX", "positionY", "rotation", "scaleX", "scaleY", "alignment",
             "boundsType", "boundsAlignment", "boundsWidth", "boundsHeight",
@@ -1075,22 +1091,26 @@ def _zoom_follow(o=None):
             o.close()
 
 
-def _zoom_silent(o):
-    """Why a cut to ZOOM would lose sound, or None: the mic and Live are scene items,
-    so each must be in ZOOM, switched on, and the very source BODY carries."""
+def _silent(o, scene):
+    """Why a cut to `scene` would lose sound, or None: the mic and Live are scene items,
+    so each must be in the scene, switched on, and the very source BODY carries."""
     its = {i["sourceName"]: i for i in
-           o.call("GetSceneItemList", {"sceneName": ZOOM})["sceneItems"]}
+           o.call("GetSceneItemList", {"sceneName": scene})["sceneItems"]}
     body = {i["sourceName"]: i for i in
             o.call("GetSceneItemList", {"sceneName": DEFAULT_BODY})["sceneItems"]}
     for name in (MIC_SOURCE, PROGRAM_SOURCE):
         it = its.get(name)
         if it is None:
-            return f"ZOOM has no {name} — a cut to it would drop that track"
+            return f"{scene} has no {name} — a cut to it would drop that track"
         if not it["sceneItemEnabled"]:
-            return f"{name} is switched off in ZOOM — a cut to it would drop that track"
+            return f"{name} is switched off in {scene} — a cut to it would drop that track"
         if name in body and it.get("sourceUuid") != body[name].get("sourceUuid"):
-            return f"ZOOM's {name} is not the source BODY records"
+            return f"{scene}'s {name} is not the source BODY records"
     return None
+
+
+def _zoom_silent(o):
+    return _silent(o, ZOOM)
 
 
 def _zoom_check(o, scenes, note, box_follows=False):
@@ -1145,6 +1165,272 @@ def _zoom_check(o, scenes, note, box_follows=False):
     note(f"  {ZOOM:9s}  Screen  {_zoom_line(box, lay)}")
     note(f"  {ZOOM:9s}  Webcam  {ww:.0f}x{wh:.0f} at ({wx:.0f},{wy:.0f})")
     return warn
+
+
+# OPENER: the opening frame, and where a take starts, so Loudon talks from the first frame
+# (2026-12-05): his face in a Loud'n Live look, the device he is about to read redrawn
+# beside it, the device's name for a title. It is opener/opener.html as a browser source
+# over the Webcam, with the mic and Live as scene items, as in every scene a take can be
+# on. The page's header is its spec; its layouts block holds each layout's camera
+# rectangle, which the Webcam item is given, so a rectangle lives in one place. OBS reads
+# the page from disk through its own local-file scheme (http://absolute/<path>?<query>),
+# so it needs no server and no network, and the panel being down never blanks it.
+#
+# Which layout a section wears is the series' choice, kept in the series file's "opener":
+# a default, and a section's own under "sections" (Loudon, 2026-12-05: "we don't want to
+# stay perfectly consistent throughout these, so save options"). Its "start" says what a
+# take starts on: "opener", or "title" for the old TITLE card held title_hold seconds and
+# then the body. Like ZOOM it warns and never refuses: a missing or silent OPENER starts
+# the take on TITLE, and says so. A section with no device art gets its layout without
+# the device, and `rtm.py opener art NUM` makes the art.
+#
+# The series file's "opener", every key optional:
+#   name      the series' name in full, the eyebrow ("Loudon Reads the Manual · Live 12")
+#   mark      its abbreviation, beside it ("LDN RTM"); its letters are lit in the name
+#   nicknames Loudon's other names, for the subtle text and the glitches only -- the ghost
+#             burn, the board's maker mark, the cam window's tag, a word in a tear -- never
+#             the name line, never over the camera; which goes where is fixed per section
+#   start     "opener" | "title"
+#   layout    "split" | "field" | "night" -- the layouts in opener.html
+#   glitches  "both" | "tear" | "scramble" | "off" -- never over the camera, whichever
+#   kinds     {chapter: the line's word for what a section is, "midi effect"}; a chapter
+#             without one says its own title
+#   sections  {NUM: any of name, mark, nicknames, start, layout, glitches, and the device's own
+#             bpm (its pattern's tempo) and strip ("A|B|C", night's settings strip)}
+OPENER = "OPENER"
+OPENER_SOURCE = "RTM Opener"               # the browser source in it
+OPENER_DIR = HERE / "opener"
+OPENER_PAGE = OPENER_DIR / "opener.html"
+OPENER_ART = OPENER_DIR / "device"          # NUM-SLUG-trace.svg; NUM-SLUG-neon-trace.svg for night
+OPENER_STARTS = ("opener", "title")
+OPENER_GLITCHES = ("both", "tear", "scramble", "off")
+OPENER_LOAD = 1.2      # seconds a re-pointed page gets to load before its scene goes on air
+OPENER_ITEMS = ("Webcam", OPENER_SOURCE, MIC_SOURCE, PROGRAM_SOURCE)   # bottom to top
+
+
+def _opener_cfg():
+    c = SERIES.get("opener")
+    return c if isinstance(c, dict) else {}
+
+
+def _opener_layouts():
+    """{layout: {cam, sigil, device}} from the page's own layouts block; {} if it will not read."""
+    try:
+        m = re.search(r'<script type="application/json" id="layouts">(.*?)</script>',
+                      OPENER_PAGE.read_text(encoding="utf-8"), re.S)
+        lays = json.loads(m.group(1)) if m else {}
+        return {k: v for k, v in lays.items() if isinstance(v, dict) and len(v.get("cam") or []) == 4}
+    except (OSError, ValueError):
+        return {}
+
+
+def _opener_art(num, layout):
+    """The section's device art for a layout -- night wears the neon trace -- or None."""
+    if not OPENER_ART.is_dir():
+        return None
+    neon = layout == "night"
+    for p in sorted(OPENER_ART.glob(f"{num}-*trace.svg")):
+        if p.name.endswith("-neon-trace.svg") == neon:
+            return p
+    return None
+
+
+def _art_cmd(num):
+    return f"python3 rtm.py opener art {num}"
+
+
+def opener_spec(r, part="", layout=None):
+    """What OPENER shows for section `r`: its layout, start, glitches and device art, the
+    camera rectangle, and the page's URL. A section's own choice in the series file wins
+    over the series default; `layout` overrides both (for a look at another one)."""
+    cfg = _opener_cfg()
+    own = (cfg.get("sections") or {}).get(r["num"])
+    own = own if isinstance(own, dict) else {}
+    pick = lambda k, d: own.get(k, cfg.get(k, d))           # noqa: E731
+    lays, warn = _opener_layouts(), []
+    lay = layout or pick("layout", "split")
+    if lay not in lays:
+        warn.append(f"no opener layout {lay!r} (there are {', '.join(lays) or 'none: the page will not read'}) — split instead")
+        lay = "split"
+    start = pick("start", "opener")
+    if start not in OPENER_STARTS:
+        warn.append(f"opener start {start!r} is not one of {', '.join(OPENER_STARTS)} — opener instead")
+        start = "opener"
+    gl = pick("glitches", "both")
+    if gl not in OPENER_GLITCHES:
+        warn.append(f"opener glitches {gl!r} is not one of {', '.join(OPENER_GLITCHES)} — both instead")
+        gl = "both"
+    art = _opener_art(r["num"], lay)
+    ch = r["chapter"]
+    kind = (cfg.get("kinds") or {}).get(ch) or str(CHAPTERS.get(ch, [""])[0]).lower()
+    # the series' name in full and its mark: one full form and the abbreviation on every
+    # frame, so viewers connect the two over time. Either may vary by section (Loudon,
+    # 2026-12-05: "loudon reads the manual" "LDN RTM" "Loudon Live: Reads the Manual"
+    # "Loudon Reads the Manual" and other variants are all ways to refer to this series).
+    name, mark = pick("name", "") or SERIES_NAME, pick("mark", "")
+    params = {"layout": lay, "num": f"{r['num']}{part}", "title": r["title"], "series": name}
+    if mark:
+        params["mark"] = mark
+    else:
+        warn.append("the opener has no mark beside the name in full — set \"mark\" in the series' opener")
+    params.update(kind=kind, page=r.get("pdf_page") or "", glitches=gl)
+    # his other names, for the subtle text and the glitches (Loudon, 2026-12-05: "on the
+    # opener we can use other nicknames for me in the subtle text and glitches"); kept as
+    # written -- noduoL is Loudon backwards. The page shuffles them by the section's number.
+    nk = pick("nicknames", [])
+    if not isinstance(nk, list):
+        warn.append("opener nicknames is not a list — none used")
+        nk = []
+    nicks = [str(x).replace("|", " ").strip() for x in nk if str(x).replace("|", " ").strip()]
+    if nicks:
+        params["nicks"] = "|".join(nicks)
+    if art:
+        params["device"] = art.relative_to(OPENER_DIR).as_posix()
+    for k in ("bpm", "strip"):          # the device's own: its tempo, night's strip of settings
+        if own.get(k) not in (None, ""):
+            params[k] = str(own[k])
+    query = urlencode(params, quote_via=quote)
+    return {"num": r["num"], "part": part, "title": r["title"], "layout": lay, "start": start,
+            "glitches": gl, "name": name, "mark": mark, "nicknames": nicks,
+            "art": str(art) if art else None,
+            "art_cmd": None if art else _art_cmd(r["num"]),
+            "cam": (lays.get(lay) or {}).get("cam"), "page": str(OPENER_PAGE), "query": query,
+            "url": "http://absolute" + quote(str(OPENER_PAGE)) + "?" + query, "warn": warn}
+
+
+def _opener_line(sp):
+    """One line on what OPENER shows for a section."""
+    art = ("device art" if sp["art"] else
+           f"no device art — the layout without the device; `{sp['art_cmd']}` makes it")
+    start = "" if sp["start"] == "opener" else " · a take starts on TITLE (the series' choice)"
+    return f"OPENER {sp['layout']} · {sp['name']} [{sp['mark']}] · {art}{start}"
+
+
+def _opener_apply(o, sp):
+    """Put a section's opener on OPENER: the page's URL on the browser source, the layout's
+    camera rectangle on OPENER's Webcam item. Writes only what differs; True when the page
+    was re-pointed (and so is loading)."""
+    cur = o.call("GetInputSettings", {"inputName": OPENER_SOURCE})["inputSettings"]
+    moved = cur.get("url") != sp["url"]
+    if moved:
+        o.call("SetInputSettings", {"inputName": OPENER_SOURCE, "inputSettings": {"url": sp["url"]}})
+    x, y, w, h = sp["cam"]
+    wt = o.transform(OPENER, "Webcam")
+    if not (_near(wt["positionX"], x) and _near(wt["positionY"], y) and _near(wt["boundsWidth"], w)
+            and _near(wt["boundsHeight"], h) and wt["boundsType"] == "OBS_BOUNDS_SCALE_OUTER"
+            and wt["cropToBounds"] and wt["alignment"] == 5 and wt["boundsAlignment"] == 0):
+        o.set_transform(OPENER, "Webcam", positionX=x, positionY=y, alignment=5, rotation=0.0,
+                        boundsType="OBS_BOUNDS_SCALE_OUTER", boundsAlignment=0,
+                        boundsWidth=w, boundsHeight=h, cropToBounds=True)
+    return moved
+
+
+def _opener_follow(o=None, force=False):
+    """Put the cursor's section's opener on OPENER: after every move of the cursor, and at
+    TAKE before the roll. Never while OBS records; never while OPENER is on air unless
+    `force` (TAKE, before it rolls, and an idle cut to OPENER). Never raises. Says what
+    happened -- "on" (re-pointed, loading), "shows", "on air", "recording", "no scene",
+    "unreachable", or "failed: why"."""
+    mine = o is None
+    try:
+        if mine:
+            try:
+                o = Obs(timeout=2)
+            except ObsError:
+                return "unreachable"
+        if o.call("GetRecordStatus")["outputActive"]:
+            return "recording"
+        sl = o.call("GetSceneList")
+        if OPENER not in {x["sceneName"] for x in sl["scenes"]}:
+            return "no scene"
+        if sl.get("currentProgramSceneName") == OPENER and not force:
+            return "on air"
+        s, _rs, r = current()
+        return "on" if _opener_apply(o, opener_spec(r, s["part"])) else "shows"
+    except Exception as e:
+        return f"failed: {e}"
+    finally:
+        if mine and o is not None:
+            o.close()
+
+
+def _opener_unusable(o, scenes):
+    """Why a take cannot start on OPENER, or None."""
+    if OPENER not in scenes:
+        return f"no {OPENER} scene — `rtm.py opener scene` builds it"
+    got = _items(o, OPENER)
+    missing = [n for n in ("Webcam", OPENER_SOURCE) if n not in got]
+    if missing:
+        return f"{OPENER} has no {' or '.join(missing)} — `rtm.py opener scene` repairs it"
+    return _silent(o, OPENER)
+
+
+def _opener_check(o, scenes, note):
+    """OPENER's problems, as warnings: a take never waits on it, it starts on TITLE instead."""
+    s, _rs, r = current()
+    sp = opener_spec(r, s["part"])
+    warn = list(sp["warn"])
+    why = _opener_unusable(o, scenes)
+    if why and sp["start"] == "opener":
+        warn.append(f"{why}; until then a take starts on TITLE")
+    if OPENER in scenes and "Webcam" in _items(o, OPENER):
+        if o.transform(OPENER, "Webcam")["scaleX"] < 0:
+            warn.append(f"{OPENER}'s Webcam is mirrored — the LDN cap will read backwards")
+    note(f"  {OPENER:9s}  {_opener_line(sp)}")
+    return warn
+
+
+def _opener_build(o):
+    """Build or repair OPENER and put the cursor's section on it. Its items, bottom to top:
+    the Webcam, the page, the mic, Live -- the very sources BODY carries for the three it
+    shares, the mic and Live switched on as BODY has them. Adds what is missing, resets
+    what drifted, removes nothing; touches no other scene."""
+    scenes = {x["sceneName"] for x in o.call("GetSceneList")["scenes"]}
+    if OPENER not in scenes:
+        o.call("CreateScene", {"sceneName": OPENER})
+        print(f"  + scene {OPENER}")
+    s, _rs, r = current()
+    sp = opener_spec(r, s["part"])
+    W, H = EXPECT["canvas"]
+    page = {"url": sp["url"], "width": W, "height": H, "fps_custom": False, "reroute_audio": False,
+            # kept loaded while off air, so a take's first frame is the page, not its loading
+            "shutdown": False, "restart_when_active": False}
+    kinds = {i["inputName"]: i["inputKind"] for i in o.call("GetInputList")["inputs"]}
+    if OPENER_SOURCE not in kinds:
+        o.call("CreateInput", {"sceneName": OPENER, "inputName": OPENER_SOURCE,
+                               "inputKind": "browser_source", "inputSettings": page,
+                               "sceneItemEnabled": True})
+        print(f"  + {OPENER}: {OPENER_SOURCE} (browser source, {W}x{H})")
+    elif kinds[OPENER_SOURCE] != "browser_source":
+        print(f"  ! {OPENER_SOURCE} is a {kinds[OPENER_SOURCE]}, not a browser source — rename it in OBS")
+        return 1
+    else:
+        o.call("SetInputSettings", {"inputName": OPENER_SOURCE, "inputSettings": page})
+    body = {i["sourceName"]: i for i in
+            o.call("GetSceneItemList", {"sceneName": DEFAULT_BODY})["sceneItems"]}
+    for name in OPENER_ITEMS:
+        if name not in _items(o, OPENER):
+            o.call("CreateSceneItem", {"sceneName": OPENER, "sourceName": name})
+            print(f"  + {OPENER}: {name}")
+    o.set_transform(OPENER, OPENER_SOURCE, positionX=0, positionY=0, alignment=5, rotation=0.0,
+                    scaleX=1.0, scaleY=1.0, boundsType="OBS_BOUNDS_NONE",
+                    cropLeft=0, cropTop=0, cropRight=0, cropBottom=0)
+    for k, name in enumerate(OPENER_ITEMS):
+        iid = o.item_id(OPENER, name)
+        on = body[name]["sceneItemEnabled"] if name in body else True
+        o.call("SetSceneItemEnabled", {"sceneName": OPENER, "sceneItemId": iid, "sceneItemEnabled": on})
+        o.call("SetSceneItemIndex", {"sceneName": OPENER, "sceneItemId": iid, "sceneItemIndex": k})
+    _opener_apply(o, sp)
+    extra = [n for n in _items(o, OPENER) if n not in OPENER_ITEMS]
+    if extra:
+        print(f"  ! {OPENER} also carries {extra} -- left alone")
+    x, y, w, h = sp["cam"]
+    print(f"  {OPENER:9s}  {sp['num']}{sp['part']} {sp['title']} · {sp['layout']} · Webcam {w}x{h} at ({x},{y})")
+    print(f"  {OPENER:9s}  {_opener_line(sp)}")
+    why = _opener_unusable(o, scenes | {OPENER})
+    if why:
+        print(f"  ! {why}")
+    return 1 if why else 0
 
 
 def check(o=None, quiet=False, box_follows=False):
@@ -1228,6 +1514,10 @@ def check(o=None, quiet=False, box_follows=False):
         for w in _zoom_check(o, scenes, note, box_follows):
             if not quiet or ZOOM in scenes:
                 print(f"  ! warning: {w}")
+        # OPENER likewise: a broken one is said to TAKE, which then starts on TITLE
+        for w in _opener_check(o, scenes, note):
+            if not quiet or OPENER in scenes:
+                print(f"  ! warning: {w}")
 
         for name, want_track in ((MIC_SOURCE, 1), (PROGRAM_SOURCE, 2)):
             r = o.call("GetInputAudioTracks", {"inputName": name}, tolerate=True)
@@ -1302,7 +1592,7 @@ def cmd_check(_):
 
 
 def cmd_scenes(_):
-    """Build or repair the body scenes and ZOOM over the socket, then check.
+    """Build or repair the body scenes, ZOOM and OPENER over the socket, then check.
 
     BODY is the source of truth for what a body scene carries: every other body, and
     ZOOM, is given the same sources in the same order (the mics included), each
@@ -1338,6 +1628,7 @@ def cmd_scenes(_):
         cx, cy, cw, ch = lay["cam"]
         print(f"  {ZOOM:9s}  Screen {_zoom_line(box, lay)}")
         print(f"  {ZOOM:9s}  Webcam {cw}x{ch} at ({cx},{cy}), clear of the picture")
+        _opener_build(o)
         print("preflight:")
         return 1 if check(o) else 0
 
@@ -1442,6 +1733,94 @@ def cmd_zoom(a):
     finally:
         if o:
             o.close()
+
+
+OPENER_USAGE = """opener [NUM] [--layout split|field|night] [--json]
+                         what OPENER shows for a section, the cursor's when none
+                         is named: layout, start, device art, the camera's box,
+                         and the page's URL
+opener scene             build or repair OPENER, then put the cursor's section on it
+opener art [NUM] [--out DIR] [--force]
+                         a section's device art, from the screenshot that opens
+                         its pages in the manual: the Worn Broadcast trace and
+                         Night Signal's neon one, into opener/device/"""
+
+
+def cmd_opener(a):
+    """The opening frame: show a section's, build the scene, or make a section's device art."""
+    a = list(a)
+    sub = a.pop(0) if a and a[0] in ("scene", "art") else None
+    flags = {f for f in a if f in ("--json", "--force")}
+    opt = {}
+    for k in ("--layout", "--out"):
+        if k in a:
+            i = a.index(k)
+            if i + 1 >= len(a):
+                print(OPENER_USAGE)
+                return 1
+            opt[k] = a[i + 1]
+            del a[i:i + 2]
+    rest = [x for x in a if x not in flags]
+    if len(rest) > 1 or (sub == "scene" and (rest or flags or opt)) \
+            or (sub != "art" and ("--out" in opt or "--force" in flags)) \
+            or (sub is not None and ("--json" in flags or "--layout" in opt)):
+        print(OPENER_USAGE)
+        return 1
+    s, rs = state(), rows()
+    if rest:
+        got = _addr(rest[0], rs)
+        if not got:
+            return 1
+        r, part = rs[got[0]], got[1]
+    else:
+        r, part = rs[min(s["index"], len(rs) - 1)], s["part"]
+
+    if sub == "scene":
+        with Obs() as o:
+            if o.call("GetRecordStatus")["outputActive"]:
+                print("OBS is recording -- not touching scenes mid-take")
+                return 1
+            return _opener_build(o)
+
+    if sub == "art":
+        if _busy():
+            return 1
+        if not MANUAL or not MANUAL.exists():
+            print(f"no source document on disk ({MANUAL}) — the art is cut from its screenshots")
+            return 1
+        out = Path(opt["--out"]).expanduser() if "--out" in opt else OPENER_ART
+        have = [p.name for p in sorted(out.glob(f"{r['num']}-*trace.svg"))] if out.is_dir() else []
+        if have and "--force" not in flags:
+            print(f"{r['num']} has its art already: {', '.join(have)} — --force makes it again")
+            return 0
+        page = _int(r.get("pdf_page"))
+        if page is None:
+            print(f"{r['num']} has no page in the checklist — no screenshot to start from")
+            return 1
+        cmd = [sys.executable, str(OPENER_DIR / "art.py"), "--pdf", str(MANUAL), "--num", r["num"],
+               "--title", r["title"], "--page", str(page), "--pages", str(r["span"] or 1),
+               "--out", str(out)]
+        print(f"device art for {r['num']}  {r['title']}, from page {page} on ({r['span'] or 1} pages)",
+              flush=True)
+        return subprocess.run(cmd).returncode
+
+    sp = opener_spec(r, part, opt.get("--layout"))
+    if "--json" in flags:
+        print(json.dumps(sp, indent=2))
+        return 0
+    print(f"{r['num']}{part}  {r['title']}")
+    print(f"    {_opener_line(sp)}")
+    for w in sp["warn"]:
+        print(f"    ! {w}")
+    x, y, w, h = sp["cam"]
+    print(f"    camera {w}x{h} at ({x},{y}) · glitches {sp['glitches']}")
+    print(f"    {sp['url']}")
+    st = _opener_follow() if not rest and "--layout" not in opt else None
+    if st in ("on", "shows"):
+        print(f"    {OPENER} shows it" + (" (re-pointed just now)" if st == "on" else ""))
+    elif st:
+        print(f"    {OPENER}: {st}")
+    return 0
 
 
 def cmd_setup(_):
@@ -1571,6 +1950,10 @@ def cmd_show(_):
     z = m["zoom"]
     print(f"    ZOOM box {z['factor']:.2f}x BODY, "
           + ("this section's own" if z["own"] else "the default"))
+    sp = opener_spec(current()[2], n["part"])
+    print(f"    {_opener_line(sp)}")
+    for w in sp["warn"]:
+        print(f"    ! {w}")
     _legacy_notice(m["legacy"])
     return 0
 
@@ -1713,16 +2096,17 @@ def cmd_take(a):
                 print(f"  ! {b}")
             return 1
         n = next_take(r, part)
-        o.call("SetCurrentProgramScene", {"sceneName": "TITLE"})
-        # the section's box on ZOOM, now the card is up and before the roll: ZOOM is off
-        # air whatever was up before, so a box left from another section is put right
+        start = _take_start(o, r, part)
+        o.call("SetCurrentProgramScene", {"sceneName": start})
+        # the section's box on ZOOM, now the first scene is up and before the roll: ZOOM is
+        # off air whatever was up before, so a box left from another section is put right
         z = _zoom_follow(o)
         if z.startswith("failed"):
             print(f"  ! warning: {ZOOM} keeps the box it had ({z}) — rolling anyway")
         time.sleep(0.4)
         o.call("StartRecord")
         try:
-            return _rolled(o, s, r, part, n, body)
+            return _rolled(o, s, r, part, n, body, start)
         except BaseException:
             # Anything that fails once OBS may be rolling -- a lost socket, a missing
             # scene, ctrl-c in the title hold -- must not leave it recording on the
@@ -1736,8 +2120,33 @@ def cmd_take(a):
             raise
 
 
-def _rolled(o, s, r, part, n, body):
-    """The take, from StartRecord on: confirm OBS is rolling, mark it, hold the card, cut."""
+def _take_start(o, r, part):
+    """The scene a take starts on, with OPENER showing this section if it is that one:
+    OPENER, Loudon talking from the first frame -- or TITLE, when the series says
+    "title", or OPENER cannot be used (said, never refused). Before the roll, so a page
+    re-pointed here is given OPENER_LOAD seconds to load while still off air."""
+    sp = opener_spec(r, part)
+    if sp["start"] == "title":
+        return "TITLE"
+    why = _opener_unusable(o, {x["sceneName"] for x in o.call("GetSceneList")["scenes"]})
+    if why:
+        print(f"  ! warning: {why} — this take starts on TITLE")
+        return "TITLE"
+    z = _opener_follow(o, force=True)
+    if z.startswith("failed"):
+        print(f"  ! warning: {OPENER} could not be given this section ({z}) — this take starts on TITLE")
+        return "TITLE"
+    if z == "on":
+        time.sleep(OPENER_LOAD)
+    if sp["art_cmd"]:
+        print(f"  {OPENER} has no device art for {r['num']}: the layout without the device. "
+              f"`{sp['art_cmd']}` makes it, between takes")
+    return OPENER
+
+
+def _rolled(o, s, r, part, n, body, start="TITLE"):
+    """The take, from StartRecord on: confirm OBS is rolling, mark it, then either stay on
+    OPENER, Loudon cutting away himself (B, Z), or hold the TITLE card and cut to the body."""
     t0 = time.time()
     # StartRecord answers before the output starts, and an output that fails to
     # start (bad path, full disk) answers success too. Believe GetRecordStatus.
@@ -1749,13 +2158,18 @@ def _rolled(o, s, r, part, n, body):
               "Nothing was recorded.")
         return 1
     s["rolling"] = {"num": r["num"], "part": part, "take": n, "scene": body,
-                    "started": _now(), "cuts": [[0.0, "TITLE"]]}
+                    "started": _now(), "cuts": [[0.0, start]]}
     save(s)
     m = marks()
     if r["num"] in m["skipped"]:            # recording it says it is not skipped
         m["skipped"].remove(r["num"])
         save_marks(m)
     print(f"● recording   {r['num']}{part}  {r['title']}   take {n}")
+    if start == OPENER:
+        key = "clip" if body == "BODY CLIP" else "body"
+        print(f"  live on {OPENER} — talk from the first frame. `rtm.py cut {key}` (B) cuts to "
+              f"{body}, `cut zoom` (Z) to ZOOM; `rtm.py stop` when you land the last word.")
+        return 0
     time.sleep(max(0.0, TITLE_HOLD - (time.time() - t0)))
     if not o.call("GetRecordStatus")["outputActive"]:
         s.pop("rolling", None)
@@ -1795,10 +2209,10 @@ def _log_cut(s, o, scene):
 
 
 def cmd_cut(a):
-    """Switch the program scene to a body or ZOOM -- never TITLE or END. In a take it
-    is logged, refused while the title or end card is up; idle, it only switches."""
+    """Switch the program scene to a body, ZOOM or OPENER -- never TITLE or END. In a take
+    it is logged, refused while the title or end card is up; idle, it only switches."""
     if len(a) != 1 or a[0] not in CUTS:
-        print("cut zoom | body | clip — ZOOM, BODY or BODY CLIP")
+        print("cut zoom | body | clip | opener — ZOOM, BODY, BODY CLIP or OPENER")
         return 1
     scene = CUTS[a[0]]
     s = state()
@@ -1807,12 +2221,14 @@ def cmd_cut(a):
         if scene not in {x["sceneName"] for x in sl["scenes"]}:
             print(f"no {scene} scene — `rtm.py scenes` builds it")
             return 1
-        if scene == ZOOM:
-            silent = _zoom_silent(o)
+        if scene in (ZOOM, OPENER):
+            silent = _silent(o, scene)
             if silent:
                 print(f"not cutting: {silent}. `rtm.py scenes` repairs it, between takes")
                 return 1
         rec = o.call("GetRecordStatus")["outputActive"]
+        if scene == OPENER and not rec and _opener_follow(o, force=True) == "on":
+            time.sleep(OPENER_LOAD)         # idle: the cursor's section, loaded before it shows
         was = sl.get("currentProgramSceneName")
         if rec and was in ("TITLE", "END"):
             print(f"the {was} card is up — cut once the take is live on its body")
@@ -2994,7 +3410,7 @@ COMMANDS = {"check": cmd_check, "setup": cmd_setup, "scenes": cmd_scenes,
             "prev": cmd_prev, "next": cmd_next, "next-undone": cmd_next_undone,
             "part": cmd_part, "skip": cmd_skip,
             "take": cmd_take, "stop": cmd_stop, "abort": cmd_abort, "adopt": cmd_adopt,
-            "cut": cmd_cut, "zoom": cmd_zoom,
+            "cut": cmd_cut, "zoom": cmd_zoom, "opener": cmd_opener,
             "rate": cmd_rate, "comment": cmd_comment, "pick": cmd_pick,
             "unpick": cmd_unpick, "play": cmd_play, "delete": cmd_delete,
             "process": cmd_process, "levels": cmd_levels, "remaining": cmd_remaining,
