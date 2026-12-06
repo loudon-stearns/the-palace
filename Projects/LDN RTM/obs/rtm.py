@@ -901,6 +901,15 @@ ZOOM_STEP = 0.10            # a nudge moves or resizes the box by a tenth of its
 ZOOM_MIN = (96, 54)         # the smallest box, in BODY's pixels
 ZOOM_CAM_SHAPE = 347 / 284  # BODY's cam shape, so the cut between them keeps his framing
 ZOOM_CAM_MIN = 284          # the band under the picture is never less than BODY's cam height
+# Beside the cam in that band, Live's whole screen, as BODY shows it, small: so a quick
+# move in Live off the device can still be followed (Loudon, 2026-12-05: "put the entire
+# ableton screen next to my live camera ... if I do something in ableton quickly the
+# audience can still follow, not precisely but they won't be confused", and "I'm trying
+# to use up the black space"). It is a scene of its own holding only BODY's Screen --
+# no cam, no mics, so nesting it in ZOOM adds no sound -- and ZOOM carries it as one
+# item. The cam widens to fill what the screen leaves, from BODY's shape up to the
+# camera's own 16:9, so the band has no black in it but the margins.
+ZOOM_LIVE = "ZOOM LIVE"
 ZOOM_MARGIN = 13            # BODY's cam sits 13 px in from the left; ZOOM's too
 ZOOM_MOVES = ("left", "right", "up", "down", "wider", "narrower", "reset")
 CUTS = {"body": "BODY", "clip": "BODY CLIP", "zoom": ZOOM,    # what `cut` may go to:
@@ -1008,10 +1017,12 @@ def _zoom_moved(box, how):
 def zoom_layout(box):
     """Where ZOOM puts things for a box: the crop on the Screen source, its scale and
     place on the canvas, the cam's box, and the zoom over BODY. The picture keeps its
-    shape and runs the full width along the top; the cam fills the band under it, in
-    BODY's corner (bottom left) and BODY's shape, as tall as the band allows. A box so
-    tall that the full width would leave the band under ZOOM_CAM_MIN is scaled down to
-    leave it that, and centred."""
+    shape and runs the full width along the top. The band under it holds the cam in
+    BODY's corner (bottom left) and Live's whole screen beside it, both the band's full
+    height: the screen at BODY's 16:9, the cam as wide as what is left -- never narrower
+    than BODY's shape (the screen gives way, shrinking and centred) nor wider than the
+    camera's own 16:9. A box so tall that the full width would leave the band under
+    ZOOM_CAM_MIN is scaled down to leave it that, and centred."""
     W, H = EXPECT["canvas"]
     sc = EXPECT["screen"]
     k0, (cl, ct, _cr, _cb), (SW, SH) = sc["scale"], sc["crop"], sc["source"]
@@ -1023,10 +1034,20 @@ def zoom_layout(box):
     k = min(W / sw, (H - ZOOM_CAM_MIN - 2 * m) / sh)
     w, h = sw * k, sh * k
     x, y = (W - w) / 2, 0.0
-    ch = round(H - h - 2 * m)
-    cw = min(round(ch * ZOOM_CAM_SHAPE), W - 2 * m)
+    top = round(y + h + m)
+    bh = H - m - top
+    shape = W / H                                   # Live's whole screen, as BODY shows it
+    lw = bh * shape
+    cw = W - 3 * m - lw
+    if cw < bh * ZOOM_CAM_SHAPE:
+        cw = bh * ZOOM_CAM_SHAPE
+        lw = W - 3 * m - cw
+    cw = min(cw, bh * 16 / 9)
+    lh = lw / shape
     return {"crop": crop, "scale": k, "pos": (round(x), round(y)), "size": (w, h),
-            "cam": (m, H - m - ch, cw, ch), "factor": k / k0}
+            "cam": (m, top, round(cw), bh),
+            "live": (round(m + cw + m), round(top + (bh - lh) / 2), round(lw), round(lh)),
+            "factor": k / k0}
 
 
 def _zoom_line(box, lay):
@@ -1048,6 +1069,11 @@ def _zoom_apply(o, box):
     o.set_transform(ZOOM, "Webcam", positionX=cx, positionY=cy, alignment=5,
                     boundsType="OBS_BOUNDS_SCALE_OUTER", boundsAlignment=0,
                     boundsWidth=cw, boundsHeight=ch, cropToBounds=True)
+    if ZOOM_LIVE in _items(o, ZOOM):
+        lx, ly, lw, lh = lay["live"]
+        o.set_transform(ZOOM, ZOOM_LIVE, positionX=lx, positionY=ly, alignment=5,
+                        boundsType="OBS_BOUNDS_SCALE_INNER", boundsAlignment=0,
+                        boundsWidth=lw, boundsHeight=lh, cropToBounds=False)
     return lay
 
 
@@ -1061,7 +1087,7 @@ def _zoom_shows(o, lay):
 def _zoom_follow(o=None):
     """Put the cursor's section's box on ZOOM: after every move of the cursor, and at
     TAKE once the title card is up. Only while OBS is not recording and ZOOM is not the
-    program scene, so a box never jumps on air; it writes only ZOOM's own two items,
+    program scene, so a box never jumps on air; it writes only ZOOM's own three items,
     and only when they show something else. Never raises: a move or a take must not
     fail on ZOOM. Says what happened -- "on", "shows", "on air", "recording", "no
     scene", "unreachable", or "failed: why" -- and leaves the saying to its caller."""
@@ -1122,6 +1148,10 @@ def _zoom_check(o, scenes, note, box_follows=False):
     warn = []
     want = _items(o, DEFAULT_BODY) if DEFAULT_BODY in scenes else []
     got = _items(o, ZOOM)
+    if ZOOM_LIVE not in got:
+        warn.append(f"{ZOOM} has no whole-screen view of Live beside the cam — "
+                    f"`rtm.py scenes` builds it")
+    got = [n for n in got if n != ZOOM_LIVE]
     if got != want:
         warn.append(f"{ZOOM} carries {got}, expected {want} (the same sources as "
                     f"{DEFAULT_BODY}, in order) — `rtm.py scenes` repairs it")
@@ -1164,6 +1194,10 @@ def _zoom_check(o, scenes, note, box_follows=False):
                     f"it back")
     note(f"  {ZOOM:9s}  Screen  {_zoom_line(box, lay)}")
     note(f"  {ZOOM:9s}  Webcam  {ww:.0f}x{wh:.0f} at ({wx:.0f},{wy:.0f})")
+    if ZOOM_LIVE in _items(o, ZOOM):
+        lt = o.transform(ZOOM, ZOOM_LIVE)
+        note(f"  {ZOOM:9s}  Live    {lt['boundsWidth']:.0f}x{lt['boundsHeight']:.0f} at "
+             f"({lt['positionX']:.0f},{lt['positionY']:.0f}), the whole screen")
     return warn
 
 
@@ -1616,11 +1650,14 @@ def cmd_scenes(_):
                             boundsType="OBS_BOUNDS_SCALE_OUTER",
                             boundsWidth=bw, boundsHeight=bh, cropToBounds=True)
             print(f"  {body:9s}  Webcam {bw}x{bh} at ({px},{py})  for Live's {spec['view']} View")
+        _zoom_live_build(o, scenes)
         box = zoom_box()
         lay = _zoom_apply(o, box)
         cx, cy, cw, ch = lay["cam"]
+        lx, ly, lw, lh = lay["live"]
         print(f"  {ZOOM:9s}  Screen {_zoom_line(box, lay)}")
         print(f"  {ZOOM:9s}  Webcam {cw}x{ch} at ({cx},{cy}), clear of the picture")
+        print(f"  {ZOOM:9s}  Live   {lw}x{lh} at ({lx},{ly}), the whole screen beside the cam")
         _opener_build(o)
         print("preflight:")
         return 1 if check(o) else 0
@@ -1651,9 +1688,36 @@ def _like_body(o, scene, scenes, src, names):
                                       "sceneItemLocked": it["sceneItemLocked"]})
         o.call("SetSceneItemIndex", {"sceneName": scene, "sceneItemId": iid,
                                      "sceneItemIndex": it["sceneItemIndex"]})
-    extra = [n for n in _items(o, scene) if n not in names]
+    extra = [n for n in _items(o, scene) if n not in names
+             and not (scene == ZOOM and n == ZOOM_LIVE)]
     if extra:
         print(f"  ! {scene} also carries {extra} -- left alone")
+
+
+def _zoom_live_build(o, scenes):
+    """ZOOM_LIVE, and ZOOM carrying it: a scene holding BODY's Screen and nothing else,
+    with BODY's transform, so it shows what BODY shows; ZOOM carries it just above its
+    own Screen, and _zoom_apply places it. Removes nothing."""
+    if ZOOM_LIVE not in scenes:
+        o.call("CreateScene", {"sceneName": ZOOM_LIVE})
+        print(f"  + scene {ZOOM_LIVE}")
+    if "Screen" not in _items(o, ZOOM_LIVE):
+        o.call("CreateSceneItem", {"sceneName": ZOOM_LIVE, "sourceName": "Screen"})
+        print(f"  + {ZOOM_LIVE}: Screen")
+    tf = o.transform(DEFAULT_BODY, "Screen")
+    keep = {k: tf[k] for k in SETTABLE if k in tf}
+    if tf.get("boundsType") == "OBS_BOUNDS_NONE":
+        keep.pop("boundsWidth", None)
+        keep.pop("boundsHeight", None)
+    o.set_transform(ZOOM_LIVE, "Screen", **keep)
+    extra = [n for n in _items(o, ZOOM_LIVE) if n != "Screen"]
+    if extra:
+        print(f"  ! {ZOOM_LIVE} also carries {extra} -- left alone")
+    if ZOOM_LIVE not in _items(o, ZOOM):
+        o.call("CreateSceneItem", {"sceneName": ZOOM, "sourceName": ZOOM_LIVE})
+        print(f"  + {ZOOM}: {ZOOM_LIVE}")
+    o.call("SetSceneItemIndex", {"sceneName": ZOOM, "sceneItemId": o.item_id(ZOOM, ZOOM_LIVE),
+                                 "sceneItemIndex": 1})
 
 
 def cmd_zoom(a):
