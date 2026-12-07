@@ -269,6 +269,16 @@ inside it.
 (open mornings bright, put-away ones dim). Click a row and Claude desktop switches to that morning's
 Code session. Asked for by Loudon on 2026-12-07.
 
+- **Under a row**, when the dealer has them: **it asks** (`needs`, in amber), **its last word**
+  (`last`: the run's own closing words, Claude's and not Loudon's, the run's claim and no more) and what
+  the sit **made** (`made`), each cut to one line with the whole text on hover. The labels are the
+  printed navigator's. After the standing, how many **roughs** sit in its folder (`roughs`): shown only
+  above zero, because zero can mean the folder was not read; the files are not in git, so the count is
+  a warning before the folder is removed. Asks and last words show only for a
+  morning still open and not done, the dealer's own rule, and last words the same as the ask show once,
+  as the ask (`src/lib/daily-rows.js`). A row with none
+  of them is one line, and the whole row stays one click.
+
 - **The list is the dealer's.** `GET /api/daily-pages` runs `deal.py --mornings --all --json`
   (`_ops/daily-page/README.md` § Running the tools), which reads each morning's session id from the
   app's own records on this Mac. Nothing here keeps a copy, so a new morning appears once its run
@@ -279,7 +289,8 @@ Code session. Asked for by Loudon on 2026-12-07.
   app's and undocumented: seen working on 2026-12-07 (Claude desktop 18.35363.2) for an open session
   and an archived one, which opened and stayed archived. If an update breaks it, `SESSION_LINK` is the
   one line to change. It works only on the Mac running the app, not from a phone.
-- Tests: `tests/unit/daily-pages.test.js`, `tests/integration/daily-pages-middleware.test.js`.
+- Tests: `tests/unit/daily-pages.test.js`, `tests/unit/daily-rows.test.js`,
+  `tests/integration/daily-pages-middleware.test.js`.
 
 ## Run
 
