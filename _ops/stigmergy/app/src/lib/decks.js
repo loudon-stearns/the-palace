@@ -18,9 +18,13 @@
 //             the roster showed stewards and cycle counts; this shows projects
 //             and their state. Hotkey P; W still lands here for old habits.)
 
-export const DECKS = ['STATE', 'QUEUE', 'LOG', 'TRICKSTER', 'PROJECTS'];
+// DAILY     = return,   every Daily Page morning (added 2026-12-07): one row
+//             a morning, newest first; click one and Claude desktop opens
+//             that morning's Code session. Hotkey D.
 
-export const DECK_HOTKEYS = { STATE: 'S', QUEUE: 'Q', LOG: 'L', TRICKSTER: 'T', PROJECTS: 'P' };
+export const DECKS = ['STATE', 'QUEUE', 'LOG', 'TRICKSTER', 'PROJECTS', 'DAILY'];
+
+export const DECK_HOTKEYS = { STATE: 'S', QUEUE: 'Q', LOG: 'L', TRICKSTER: 'T', PROJECTS: 'P', DAILY: 'D' };
 
 export const DECK_SUBTITLES = {
   STATE:     'PRESENT -- WHAT IS',
@@ -28,6 +32,7 @@ export const DECK_SUBTITLES = {
   LOG:       'PAST -- WHAT HAPPENED',
   TRICKSTER: 'DECIDE -- WHAT NEEDS YOU',
   PROJECTS:  'ADVANCE -- WHERE EVERYTHING STANDS',
+  DAILY:     'RETURN -- EVERY MORNING\'S TALK',
 };
 
 // Legacy deck names still accepted in ?deck= and as hotkeys.
