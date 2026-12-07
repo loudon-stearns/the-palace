@@ -6,7 +6,10 @@
 //   last   — `last`: the run's own last words. The run's claim and no more
 //            (_ops/daily-page/README.md); nothing checked them.
 //   made   — `made`: what the sit made, as recorded with its verdict.
-//   roughs — `roughs`: how many rough files sit in the morning's folder.
+//   roughs — `roughs`: how many rough files sit in the morning's folder, which
+//            git does not keep. Zero can mean "not read" (the dealer reads a
+//            folder only while it is on the morning's branch), so zero claims
+//            nothing and is not drawn.
 //
 // `asks` and `last` are kept only for a morning still open and not done, the
 // dealer's own rule (mornings_lines in deal.py): once a morning is sat,

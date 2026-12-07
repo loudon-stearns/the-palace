@@ -15,8 +15,9 @@ import { rowNotes } from '../../lib/daily-rows.js';
 // dim. An archived session still opens and stays archived (tried 2026-12-07).
 //
 // Under a row, when the dealer has them (lib/daily-rows.js says which and
-// when): what the morning ASKS, in amber; ITS LAST WORDS, the run's own claim
-// and no more; what the sit MADE. Each is cut to one line, the whole text on
+// when): IT ASKS, in amber; ITS LAST WORD, the run's own closing words, the
+// run's claim and no more; what the sit MADE. The labels are the printed
+// navigator's (mornings_lines in deal.py), so the two read the same. Each is cut to one line, the whole text on
 // hover. The rough files in its folder are a count after the standing. A row
 // with none of these looks as before, and the whole row is still one click.
 
@@ -75,7 +76,7 @@ export function MorningRow({ m, opening, onOpen }) {
       <span style={{ fontSize: 12 }}>
         {m.standing}
         {notes.roughs ? (
-          <span data-testid="daily-roughs" title={`${notes.roughs} rough file(s) in its folder`}>
+          <span data-testid="daily-roughs" title={`${notes.roughs} rough file(s) in its folder, which git does not keep: removing the folder deletes them`}>
             {` · ${notes.roughs} rough${notes.roughs === 1 ? '' : 's'}`}
           </span>
         ) : null}
@@ -84,8 +85,8 @@ export function MorningRow({ m, opening, onOpen }) {
       </span>
       {hasNotes ? (
         <span style={{ gridColumn: '2 / -1', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
-          {notes.asks ? <Note testId="daily-asks" label="asks" text={notes.asks} strong /> : null}
-          {notes.last ? <Note testId="daily-last" label="its last words" text={notes.last} /> : null}
+          {notes.asks ? <Note testId="daily-asks" label="it asks" text={notes.asks} strong /> : null}
+          {notes.last ? <Note testId="daily-last" label="its last word" text={notes.last} /> : null}
           {notes.made ? <Note testId="daily-made" label="made" text={notes.made} /> : null}
         </span>
       ) : null}

@@ -49,7 +49,7 @@ describe('MorningRow', () => {
     const long = 'render watcher timed out; sweep finished, nothing missed, and a long tail of words after that';
     const html = row({ ...base, needs: 'your word on the tempo', last: long, made: 'Projects/X/proofs/a.wav', roughs: 3 });
     expect(html).toContain('data-testid="daily-asks"');
-    expect(html).toContain(`title="its last words: ${long}"`);
+    expect(html).toContain(`title="its last word: ${long}"`);
     expect(html).toContain('data-testid="daily-made"');
     expect(html).toContain(' · 3 roughs');
     expect(html.match(/<button/g)).toHaveLength(1);

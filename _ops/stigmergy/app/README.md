@@ -269,10 +269,12 @@ inside it.
 (open mornings bright, put-away ones dim). Click a row and Claude desktop switches to that morning's
 Code session. Asked for by Loudon on 2026-12-07.
 
-- **Under a row**, when the dealer has them: what the morning **asks** (`needs`, in amber), **its last
-  words** (`last`: the run's own closing words, the run's claim and no more) and what the sit **made**
-  (`made`), each cut to one line with the whole text on hover; and after the standing, how many
-  **roughs** sit in its folder (`roughs`, only above zero). Asks and last words show only for a
+- **Under a row**, when the dealer has them: **it asks** (`needs`, in amber), **its last word**
+  (`last`: the run's own closing words, Claude's and not Loudon's, the run's claim and no more) and what
+  the sit **made** (`made`), each cut to one line with the whole text on hover. The labels are the
+  printed navigator's. After the standing, how many **roughs** sit in its folder (`roughs`): shown only
+  above zero, because zero can mean the folder was not read; the files are not in git, so the count is
+  a warning before the folder is removed. Asks and last words show only for a
   morning still open and not done, the dealer's own rule, and last words the same as the ask show once,
   as the ask (`src/lib/daily-rows.js`). A row with none
   of them is one line, and the whole row stays one click.
