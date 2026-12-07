@@ -269,6 +269,13 @@ inside it.
 (open mornings bright, put-away ones dim). Click a row and Claude desktop switches to that morning's
 Code session. Asked for by Loudon on 2026-12-07.
 
+- **Archived mornings are hidden** until the `show N archived` button beside reload shows them
+  (`hide N archived` puts them away again). A row is hidden when its session is archived and the
+  morning is not open (`isHidden` in `src/lib/daily-rows.js`): the dealer keeps a morning open while
+  unlet-go work sits on its branch or in its folder, and that stays in view. On 2026-12-07 this hid 39
+  of 54. The title always counts every morning and says how many are hidden. The list is fetched once,
+  whole, and filtered in the deck; the choice is not remembered, so a page reload hides them again.
+
 - **Under a row**, when the dealer has them: **it asks** (`needs`, in amber), **its last word**
   (`last`: the run's own closing words, Claude's and not Loudon's, the run's claim and no more) and what
   the sit **made** (`made`), each cut to one line with the whole text on hover. The labels are the

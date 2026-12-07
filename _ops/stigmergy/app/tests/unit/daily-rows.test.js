@@ -4,8 +4,8 @@
 import { describe, test, expect } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { rowNotes } from '../../src/lib/daily-rows.js';
-import { MorningRow } from '../../src/components/daily/DailyDeck.jsx';
+import { rowNotes, isHidden, deckTitle, toggleLabel } from '../../src/lib/daily-rows.js';
+import { MorningRow, ArchivedToggle } from '../../src/components/daily/DailyDeck.jsx';
 
 const ID = 'local_9ffe1090-924f-4522-994d-a8cd65303818';
 const base = { date: '2026-12-07', entry: 'Sentry', standing: 'talked, no verdict', session: ID,
@@ -53,5 +53,34 @@ describe('MorningRow', () => {
     expect(html).toContain('data-testid="daily-made"');
     expect(html).toContain(' · 3 roughs');
     expect(html.match(/<button/g)).toHaveLength(1);
+  });
+});
+
+describe('hiding archived mornings', () => {
+  const live = { ...base };                                       // open, not archived
+  const away = { ...base, open: false, done: true, archived: true }; // archived and put away
+  const held = { ...base, open: true, archived: true };              // archived but work still held
+
+  test('a row is hidden only when archived and not open', () => {
+    expect(isHidden(away)).toBe(true);
+    expect(isHidden(live)).toBe(false);
+    expect(isHidden(held)).toBe(false);
+    expect(isHidden({ ...base, open: false, archived: false })).toBe(false);
+  });
+
+  test('the title counts every morning and says how many are hidden', () => {
+    const rows = [live, away, away, held];
+    expect(deckTitle(rows, false)).toBe('DAILY PAGE · 4 mornings, 2 still open · 2 archived hidden · click one to open it in Claude');
+    expect(deckTitle(rows, true)).toBe('DAILY PAGE · 4 mornings, 2 still open · click one to open it in Claude');
+    expect(deckTitle([live], false)).toBe('DAILY PAGE · 1 morning, 1 still open · click one to open it in Claude');
+  });
+
+  test('the button names its count both ways, and is absent with nothing hidden', () => {
+    expect(toggleLabel(39, false)).toBe('show 39 archived');
+    expect(toggleLabel(39, true)).toBe('hide 39 archived');
+    const html = renderToStaticMarkup(React.createElement(ArchivedToggle, { hidden: 39, revealed: false, onToggle: () => {} }));
+    expect(html).toContain('show 39 archived');
+    expect(html).toContain('data-revealed="false"');
+    expect(renderToStaticMarkup(React.createElement(ArchivedToggle, { hidden: 0, revealed: false, onToggle: () => {} }))).toBe('');
   });
 });
