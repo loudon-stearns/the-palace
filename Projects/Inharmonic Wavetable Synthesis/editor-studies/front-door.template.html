@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:size" content="tall">
+<meta name="piece:needs" content="storage">
+<title>The editor's front door — draw the line, or pick the physics</title>
+<style>
+:root{--g:#f0eee5;--ink:#1a1916;--fill:#dcd9ca;--red:#c8261a;--dim:#6d6a5f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--ink);font:15px/1.55 "JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace}
+main{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--dim);margin:0 0 18px}
+canvas{display:block;width:100%;height:300px;border:1px solid var(--ink);background:#f7f6f0;touch-action:none}
+canvas.draw{cursor:crosshair}
+.tabs{display:flex;border:1px solid var(--ink);border-top:0}
+.tabs button{flex:1;border:0;border-right:1px solid var(--ink);background:none;padding:8px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--ink);color:var(--g)}
+.panel{display:none;border:1px solid var(--ink);border-top:0;padding:12px 16px}
+.panel.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+button.act{border:1px solid var(--ink);background:var(--fill);font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+button.act:hover{background:var(--ink);color:var(--g)}
+button.act.sel{background:var(--red);border-color:var(--red);color:var(--g)}
+label{display:flex;gap:8px;align-items:center}
+input[type=range]{width:240px;accent-color:var(--red)}
+select{font:inherit;font-size:13px;border:1px solid var(--ink);background:var(--fill);padding:4px}
+.read{color:var(--dim);font-size:13px}
+.eq{background:var(--fill);padding:6px 10px;margin:8px 0;font-size:13px}
+.test{border:1px solid var(--ink);padding:12px 16px;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+td,th{border-bottom:1px solid var(--fill);padding:4px 6px;text-align:left}
+.big{font-size:17px}
+@media (max-width:600px){main{padding:18px 12px 60px}input[type=range]{width:150px}canvas{height:240px}td,th{padding:3px 2px;font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<h1>The editor's front door</h1>
+<p class="sub">Two ways to bend the line. <b>Draw</b> it with your hand, or pick a <b>family</b> — a piece of physics with one knob. Same 24 partials, same voice, same box. Then the test below: match a real material by ear, once with each door, and see which one got you there.</p>
+
+<canvas id="box"></canvas>
+<div class="tabs"><button data-tab="draw">draw the line</button><button data-tab="families">pick the physics</button></div>
+
+<div class="panel" id="p-draw">
+  <div class="row read">Drag across the box. Up bends a partial sharp, down flat. The scale is stretched so 10¢, 100¢ and an octave all fit.</div>
+  <div class="row"><button class="act" id="smooth">smooth</button><button class="act" id="flatten">flatten</button><span class="read">Drawing starts from whatever line is there, so a family is a fine first sketch.</span></div>
+</div>
+
+<div class="panel" id="p-families">
+  <div class="row" id="famBtns"></div>
+  <div class="eq" id="famEq"></div>
+  <div class="row"><label><span id="knobName">knob</span> <input id="knob" type="range" min="0" max="1" step="0.001" value="0.3"></label><span class="read" id="knobRead"></span></div>
+  <div class="row" id="orderRow"><span class="read">membrane shape</span><button class="act sel" data-m="0">m = 0 (drum, rings)</button><button class="act" data-m="1">m = 1</button><button class="act" data-m="2">m = 2</button></div>
+</div>
+
+<div class="row" style="margin-top:12px"><button class="act" id="playMine">play my line</button><button class="act" id="playFlat">play the flat line</button></div>
+
+<div class="test">
+  <h2 style="margin-top:0">The test: match a material by ear</h2>
+  <div class="row"><select id="tsel"></select><button class="act" id="start">start a match</button><button class="act" id="playT">play the target</button><button class="act" id="ab">target, then mine</button></div>
+  <div class="row"><label><input type="checkbox" id="show"> show me the target's line</label><label><input type="checkbox" id="score"> show the score as I go</label></div>
+  <div class="row big" id="live"></div>
+  <div class="row"><button class="act" id="done">I'm done — log this match</button><span class="read" id="doneRead"></span></div>
+  <table id="log"><thead><tr><th>#</th><th>target</th><th>door</th><th>off by</th><th>time</th><th>edits</th><th>looked?</th></tr></thead><tbody></tbody></table>
+  <div class="row"><button class="act" id="copy">copy the log</button><button class="act" id="clear">clear it</button><span class="read">The log stays in this browser. Paste it on the board and I'll read it.</span></div>
+</div>
+</main>
+
+<script>
+const DATA=/*DATA*/null;
+const NP=DATA.np, F0=220, AMPS=Array.from({length:NP},(_,i)=>1/(i+1));
+let ac=null, master=null;
+function audio(){ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0.5;master.connect(ac.destination);} if(ac.state==='suspended')ac.resume(); return ac;}
+function strike(cents,mask,dur=2.8,when=0){
+  const a=audio(), t=a.currentTime+0.03+when;
+  const parts=cents.map((c,i)=>({f:(i+1)*F0*Math.pow(2,c/1200),a:mask&&mask[i]==null?0:AMPS[i]}));
+  const sum=parts.reduce((s,p)=>s+p.a,0)||1;
+  parts.forEach((p,i)=>{ if(p.f>a.sampleRate*0.45||p.a<=0)return;
+    const o=a.createOscillator(), g=a.createGain(); o.frequency.value=p.f;
+    const tau=dur/(1+0.07*i)/3, pk=0.6*p.a/sum;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk,t+0.006); g.gain.setTargetAtTime(0,t+0.006,tau);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.2);});
+}
+
+// ---- the families: each is physics with one knob ----
+const FAM={
+  string:{name:'stiff string',knob:'stiffness B',eq:'fₙ = n·f₀·√(1 + B·n²)  —  partial = number · fundamental · √(1 + stiffness · number²)',
+    val:v=>0.012*v*v, fmt:p=>'B = '+p.toFixed(5), cents:p=>AMPS.map((_,i)=>600*Math.log2(1+p*(i+1)*(i+1)))},
+  log:{name:'log stretch',knob:'stretch α',eq:'fₙ = n·f₀·(1 + α·ln n)  —  partial = number · fundamental · (1 + stretch · log number); below zero it squeezes',
+    val:v=>-0.06+0.12*v, fmt:p=>'α = '+p.toFixed(4), cents:p=>AMPS.map((_,i)=>1200*Math.log2(Math.max(0.05,1+p*Math.log(i+1))))},
+  membrane:{name:'drum membrane',knob:'depth',eq:'fₙ = f₀ · jₘ,ₙ / jₘ,₁  —  partial = fundamental · (nth zero of the Bessel function Jₘ ÷ its first); depth slides it from the flat line',
+    val:v=>v, fmt:p=>'depth '+p.toFixed(2), cents:p=>DATA.membrane[mOrder].map((r,i)=>p*1200*Math.log2(r/(i+1)))},
+  bar:{name:'free bar',knob:'depth',eq:'fₙ = f₀ · (βₙ / β₁)²  with cos β · cosh β = 1  —  partial = fundamental · (nth bending root ÷ first)²; depth slides it from the flat line',
+    val:v=>v, fmt:p=>'depth '+p.toFixed(2), cents:p=>DATA.bar.map((r,i)=>p*1200*Math.log2(r/(i+1)))},
+};
+let fam='string', mOrder='0';
+let line=Array(NP).fill(0);
+
+// ---- the box ----
+const box=document.getElementById('box');
+const L=44,R=12,TOP=14,BOT=22, SPAN=2400;
+const SY=c=>Math.sign(c)*Math.log10(1+Math.abs(c)/10)/Math.log10(1+SPAN/10);
+const invSY=s=>{s=Math.max(-1,Math.min(1,s));return Math.sign(s)*10*(Math.pow(1+SPAN/10,Math.abs(s))-1);};
+let geo=null;
+function setup(){const r=box.getBoundingClientRect(),d=devicePixelRatio||1;box.width=r.width*d;box.height=r.height*d;const x=box.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const W=r.width,H=r.height,mid=TOP+(H-TOP-BOT)/2,half=(H-TOP-BOT)/2;geo={W,H,mid,half,X:i=>L+(W-L-R)*i/(NP-1),Y:c=>mid-SY(c)*half};return x;}
+function draw(){
+  const x=setup(), {W,H,mid,X,Y}=geo, tgt=trial?DATA.targets[trial.t]:null;
+  x.clearRect(0,0,W,H); x.font='11px ui-monospace,Menlo,monospace';
+  [-1200,-100,-10,10,100,1200].forEach(c=>{x.strokeStyle='#e3e0d3';x.lineWidth=1;x.beginPath();x.moveTo(L,Y(c));x.lineTo(W-R,Y(c));x.stroke();x.fillStyle='#6d6a5f';x.fillText((c>0?'+':'')+c+'¢',2,Y(c)+4);});
+  x.strokeStyle='#1a1916';x.lineWidth=2;x.beginPath();x.moveTo(L,mid);x.lineTo(W-R,mid);x.stroke();x.fillStyle='#6d6a5f';x.fillText('0¢',20,mid+4);
+  x.fillText('partial 1',L,H-6);x.fillText('24',W-R-16,H-6);
+  if(tgt&&document.getElementById('show').checked){x.fillStyle='#1a1916';tgt.cents.forEach((c,i)=>{if(c==null)return;x.fillRect(X(i)-3.5,Y(c)-3.5,7,7);});}
+  const mask=tgt?tgt.cents:null;
+  for(let i=0;i<NP-1;i++){const b=Math.pow((AMPS[i]+AMPS[i+1])/2,0.4);x.strokeStyle=`rgba(200,38,26,${0.2+0.8*b})`;x.lineWidth=1+4*b;x.beginPath();x.moveTo(X(i),Y(line[i]));x.lineTo(X(i+1),Y(line[i+1]));x.stroke();}
+  line.forEach((c,i)=>{const b=Math.pow(AMPS[i],0.4);if(mask&&mask[i]==null){x.strokeStyle='#6d6a5f';x.lineWidth=1;x.beginPath();x.arc(X(i),Y(c),4,0,7);x.stroke();return;}
+    x.fillStyle=`rgba(200,38,26,${0.25+0.75*b})`;x.beginPath();x.arc(X(i),Y(c),1.5+3*b,0,7);x.fill();});
+  x.fillStyle='#1a1916';x.fillText(tab==='draw'?'drawn by hand':FAM[fam].name+' · '+FAM[fam].fmt(FAM[fam].val(+knob.value)),L+6,TOP+2);
+  live();
+}
+
+// ---- tabs ----
+let tab='families';
+function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  document.getElementById('p-draw').classList.toggle('on',t==='draw');document.getElementById('p-families').classList.toggle('on',t==='families');
+  box.classList.toggle('draw',t==='draw');draw();}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+// ---- families panel ----
+const knob=document.getElementById('knob'), famBtns=document.getElementById('famBtns');
+Object.entries(FAM).forEach(([k,f])=>{const b=document.createElement('button');b.className='act';b.textContent=f.name;b.dataset.fam=k;b.onclick=()=>{setFam(k);edit('families');};famBtns.appendChild(b);});
+function setFam(k){fam=k;[...famBtns.children].forEach(b=>b.classList.toggle('sel',b.dataset.fam===k));
+  document.getElementById('famEq').textContent=FAM[k].eq;document.getElementById('knobName').textContent=FAM[k].knob;
+  document.getElementById('orderRow').style.display=k==='membrane'?'flex':'none';applyFam();}
+function applyFam(){const f=FAM[fam],p=f.val(+knob.value);line=f.cents(p);document.getElementById('knobRead').textContent=f.fmt(p)+' · partial 24 sits '+Math.round(line[NP-1])+'¢ off';draw();}
+knob.addEventListener('input',applyFam);
+knob.addEventListener('change',()=>{edit('families');strike(line,trial?DATA.targets[trial.t].cents:null,2);});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mOrder=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('sel',x===b));applyFam();edit('families');});
+
+// ---- draw panel ----
+let drawing=false,last=null;
+function at(e){const r=box.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  return {i:Math.max(0,Math.min(NP-1,Math.round((px-L)/(geo.W-L-R)*(NP-1)))),c:invSY((geo.mid-py)/geo.half)};}
+function paint(p){if(last&&last.i!==p.i){const s=Math.sign(p.i-last.i);for(let i=last.i+s;i!==p.i;i+=s){const t=(i-last.i)/(p.i-last.i);line[i]=last.c+(p.c-last.c)*t;}}line[p.i]=p.c;last=p;draw();}
+box.addEventListener('pointerdown',e=>{if(tab!=='draw')return;drawing=true;last=null;box.setPointerCapture(e.pointerId);paint(at(e));edit('draw');});
+box.addEventListener('pointermove',e=>{if(drawing)paint(at(e));});
+box.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;strike(line,trial?DATA.targets[trial.t].cents:null,2);});
+document.getElementById('smooth').onclick=()=>{line=line.map((c,i)=>i===0||i===NP-1?c:(line[i-1]+2*c+line[i+1])/4);edit('draw');draw();};
+document.getElementById('flatten').onclick=()=>{line=Array(NP).fill(0);edit('draw');draw();};
+
+// ---- play ----
+document.getElementById('playMine').onclick=()=>strike(line,trial?DATA.targets[trial.t].cents:null);
+document.getElementById('playFlat').onclick=()=>strike(Array(NP).fill(0),null);
+
+// ---- the test ----
+const tsel=document.getElementById('tsel');
+DATA.targets.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent='material '+(i+1);tsel.appendChild(o);});
+const ro=document.createElement('option');ro.value='r';ro.textContent='one at random';tsel.appendChild(ro);
+let trial=null;
+function off(t){const T=DATA.targets[t].cents;let s=0,w=0;T.forEach((c,i)=>{if(c==null)return;s+=AMPS[i]*(line[i]-c)**2;w+=AMPS[i];});return Math.sqrt(s/w);}
+function edit(door){if(trial)trial.edits[door]=(trial.edits[door]||0)+1;}
+function live(){const el=document.getElementById('live');if(!trial){el.textContent='No match running. Pick a material and start.';return;}
+  el.textContent=document.getElementById('score').checked?`off by about ${Math.round(off(trial.t))}¢`:'matching… (score hidden)';}
+document.getElementById('start').onclick=()=>{const v=tsel.value,t=v==='r'?Math.floor(Math.random()*DATA.targets.length):+v;
+  trial={t,t0:performance.now(),edits:{},looked:false};line=Array(NP).fill(0);document.getElementById('doneRead').textContent='';draw();
+  strike(DATA.targets[t].cents.map(c=>c??0),DATA.targets[t].cents);};
+document.getElementById('playT').onclick=()=>{if(!trial)document.getElementById('start').onclick();else strike(DATA.targets[trial.t].cents.map(c=>c??0),DATA.targets[trial.t].cents);};
+document.getElementById('ab').onclick=()=>{if(!trial)return;const T=DATA.targets[trial.t].cents;strike(T.map(c=>c??0),T,1.8);strike(line,T,2.6,1.9);};
+document.getElementById('show').onchange=e=>{if(trial&&e.target.checked)trial.looked=true;draw();};
+document.getElementById('score').onchange=live;
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem('iws-front-door-log')||'[]');}catch(e){}
+function renderLog(){const tb=document.querySelector('#log tbody');tb.innerHTML='';LOG.forEach((r,i)=>{const tr=document.createElement('tr');
+  [i+1,r.target,r.door,r.off+'¢',r.secs+' s',r.edits,r.looked?'yes':'no'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);});}
+function save(){try{localStorage.setItem('iws-front-door-log',JSON.stringify(LOG));}catch(e){}renderLog();}
+document.getElementById('done').onclick=()=>{if(!trial)return;const e=trial.edits,doors=Object.keys(e);
+  const r={target:DATA.targets[trial.t].label,door:doors.length===2?'both':doors[0]||'none',off:Math.round(off(trial.t)),secs:Math.round((performance.now()-trial.t0)/1000),
+    edits:Object.values(e).reduce((a,b)=>a+b,0),looked:trial.looked||document.getElementById('show').checked};
+  LOG.push(r);save();document.getElementById('doneRead').textContent=`It was ${r.target}. You were off by about ${r.off}¢.`;trial=null;draw();};
+document.getElementById('copy').onclick=()=>{const txt=LOG.map((r,i)=>`${i+1}. ${r.target} · ${r.door} · off ${r.off}¢ · ${r.secs}s · ${r.edits} edits · looked ${r.looked?'yes':'no'}`).join('\n');navigator.clipboard&&navigator.clipboard.writeText(txt);};
+document.getElementById('clear').onclick=()=>{LOG=[];save();};
+
+// ---- open in a set state: ?tab=draw|families&fam=…&v=0..1&m=0|1|2&target=1..4&show=1 ----
+const q=new URLSearchParams(location.search);
+if(q.get('m')){mOrder=q.get('m');document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('sel',x.dataset.m===mOrder));}
+if(q.get('v'))knob.value=q.get('v');
+setFam(q.get('fam')||'string');
+if(q.get('target')){trial={t:+q.get('target')-1,t0:performance.now(),edits:{},looked:true};}
+if(q.get('show'))document.getElementById('show').checked=true;
+if(q.get('score'))document.getElementById('score').checked=true;
+renderLog();setTab(q.get('tab')||'families');
+addEventListener('resize',draw);
+</script>
+</body>
+</html>

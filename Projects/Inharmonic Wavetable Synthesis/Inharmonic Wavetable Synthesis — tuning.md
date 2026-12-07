@@ -60,3 +60,13 @@ What Inharmonic Wavetable Synthesis's steward cycles taught the page, and the ch
    > 1. Read amplitude Aₙ from current position in Wavetable A. Between two frames, blend each partial by power, Aₙ = √((1−t)·aₙ² + t·bₙ²), so the voice's power runs straight between them rather than thinning in the middle.
 
 - run · 2026-12-07 · cycle 13 · taught item 6, proposed items 7, 8 for canon
+
+## From cycle 14 — 2026-12-07
+
+9. The box's stretched cents scale makes a 600¢ miss look nearly on target at the flat end, so a match has to be judged by its score, never by eye. *(offered by the steward, cycle 14)*
+10. **Proposed for canon** · 2026-12-07 · [[The Curve Is the Material]] · § Design Implication: Function Library Over Freehand Curve, a new last paragraph · canon change owed *(proposed by the steward, cycle 14)*
+    Why: The page claims the library should be the front door. The first measured test supports that for strings and shows where it doesn't hold yet.
+    Path: `The Curve Is the Material.md`
+    > Tested (2026-12-07, Inharmonic Wavetable Synthesis's editor-studies): with four families (string, log stretch, membrane, bar), the library matches a measured piano string to within a few cents but reaches neither a measured bell nor a vibraphone filed by rank. The closest, the membrane with two nodal diameters, is still about 600¢ off, because their rank-filed lines fall far below the flat line and nearly every family bends up. Until a family crowds its modes in the way a bell's do, or the bell is filed by Nearest, free drawing is the only door to the bell.
+
+- run · 2026-12-07 · cycle 14 · taught item 9, proposed item 10 for canon

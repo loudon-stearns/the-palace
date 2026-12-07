@@ -15,34 +15,34 @@ forward_vector: "I am Inharmonic Wavetable Synthesis's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-07T14:03:46.620Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-07T14:08:36.248Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-12-07 (today)
-- **Plan:** agreed 2026-11-10 (27 days ago) · 4 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 14 · last ran 2026-12-07 (today)
+- **Plan:** agreed 2026-11-10 (28 days ago) · 5 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-07 (today) — Bent Line now blends each partial's level by power between frames, so the middle of a blend no longer thins. Before and after are in one file. (`inharmonic-wavetable-synthesis-steward-031`)
-- **Last commit touching this project:** 2026-11-19 `e64263a2` — handoff(Inharmonic Wavetable Synthesis): Blend each partial's level by power, √((1−t)·a² + t·b²), in the VST, the dual-wavetable instrument and the reference sketch together
+- **Last shipped:** 2026-12-07 (today) — The editor's front door: draw the line by hand or pick a physics family, then match a real material by ear with each. (`inharmonic-wavetable-synthesis-steward-033`)
+- **Last commit touching this project:** 2026-12-07 `eba6ef0c` — steward(Inharmonic Wavetable Synthesis): cycle 13 — SPINNING UP. HOME: [Inharmonic Wavetable Synthesis](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-07 — cycle 13 · taught item 6, proposed items 7, 8 for canon
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-07 — cycle 14 · taught item 9, proposed item 10 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 4 — items 2, 4, 7, 8; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 8, from cycle 13 — 2026-12-07 — [[Inharmonic Wavetable Synthesis — tuning]]
+- **Proposed for canon:** 5 — items 2, 4, 7, 8, 10; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 10, from cycle 14 — 2026-12-07 — [[Inharmonic Wavetable Synthesis — tuning]]
 
 ### Where this stands
 
-Inharmonic Wavetable Synthesis is a synth where two wavetables do two jobs. One sets how loud each partial is. The other sets how far each partial sits from its harmonic place. A flat line is pure harmony, and every bend is a material. It exists as Bent Line, a VST3/AU plugin built on seven bends measured from real sounds. Its screen draws the glowing line, and a twenty-minute lesson page walks through it. On 19 November, after you heard 'level through the blend', you left a baton for this page: wherever the instrument blends two frames of partial levels, blend by power, not in a straight line. This cycle did that in all four places at once: the plugin's engine, the reference sketch it is c…
+Inharmonic Wavetable Synthesis is a synth where one wavetable sets how loud each partial is and another sets how far each partial sits off its harmonic place. A flat line is pure harmony, and every bend is a material. It exists as Bent Line, a VST3/AU with seven bends measured from real sounds. Its screen draws the glowing line, and a twenty-minute lesson page walks through it. Earlier today Bent Line started blending partial levels by power. This cycle took the plan's next step, the editor's front door: two ways to shape the bend, built as small studies side by side so your hands and ears can choose. One is drawing the curve freehand. The other is a library of named physics, each with one…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** I can't hear, so every sound claim is a measurement. _(in 7 notes, the latest cycle 13)_
-- **rough since cycle 7:** it is untested in Firefox, Safari and STIGMERGY's frame, and at 96 partials on a slow machine. _(in 2 notes, the latest 2026-10-20)_
+- **rough since cycle 7:** I can't hear, so every sound claim is a measurement. _(in 8 notes, the latest cycle 14)_
 - **rough since cycle 10:** The new build isn't installed: Live 12 was open. _(in 3 notes, the latest cycle 13)_
 - **rough since cycle 10:** auval wasn't run, and the glowing line has been seen only in the mock page, not in Live's own window. _(in 2 notes, the latest cycle 11)_
+- **rough since cycle 12:** Nobody has run the matching test, and the page has only run in headless Chrome, so its look and scores are checked but not its sound. _(in 2 notes, the latest cycle 14)_
 
 ### Open asks
 
@@ -61,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-12-07 — cycle 14 · taught item 9, proposed item 10 for canon
 - 2026-12-07 — cycle 13 · taught item 6, proposed items 7, 8 for canon
 - 2026-11-15 — cycle 12 · taught item 5
 - 2026-11-15 — cycle 11 · taught item 3, proposed item 4 for canon
@@ -78,6 +79,7 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 - **4.** 2026-11-15 · [[Inharmonic Wavetable Synthesis]] · § The Glowing Line UI, a new last paragraph — The section describes the display as a design; it now exists on a working instrument, and the next reader should know where to find it.
 - **7.** 2026-12-07 · [[Inharmonic Wavetable Synthesis]] · § Active Baton (the whole section, at the end of the page) — The baton's move is done in all three places it named, plus the screen, and checked against the sketch. Its own checklist says to retire it at close, and I don't write the house or the board.
 - **8.** 2026-12-07 · [[Inharmonic Wavetable Synthesis]] · § The Additive Synthesis Engine, step 1 — The page's engine recipe is what a builder copies, and it now differs from what the plugin does in the one place the level baton fixed.
+- **10.** 2026-12-07 · [[The Curve Is the Material]] · § Design Implication: Function Library Over Freehand Curve, a new last paragraph — The page claims the library should be the front door. The first measured test supports that for strings and shows where it doesn't hold yet.
 
 <!-- scroll:now:end -->
 
@@ -104,6 +106,60 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="inharmonic-wavetable-synthesis-steward-033" -->
+### 2026-12-07 — cycle 14 — The editor's front door: draw the line by hand or pick a physics family, then match a real material by ear with each.
+> shipped · both doors built, nobody has played them · steward leans you run the bell match once with each door
+
+**What it is.** [The front door](Projects/Inharmonic Wavetable Synthesis/editor-studies/front-door.html) is one box with two tabs, both playing through the same voice: 24 partials at 220 Hz, the lesson's strike. *Draw the line*: drag across the box, then smooth or flatten. Drawing starts from whatever line is already there, so a family can be your first sketch. *Pick the physics*: stiff string, log stretch, drum membrane (Bessel order 0, 1 or 2) and free bar, each with one knob and its formula shown in symbols and in words.
+
+**The test.** Pick one of four measured materials (low piano, treble piano, vibraphone, bell), or one at random, and hear it. Then match it by ear with either door and log the result. The log records which door you used, how far off you ended up in cents, the time taken, the number of edits, and whether you peeked at the target's line. The score is hidden unless you turn it on.
+
+**What the build measured.** I checked every family across its whole knob against each material:
+- The string family reaches both pianos. That match is partly circular, because those targets are stiffness fits. Against the raw measurements the fit is off 2–5¢.
+- No family reaches the bell or the vibraphone. Filed by rank, their lines sit 1000–1700¢ *below* the flat line, and every family except the squeezed log stretch bends *up*.
+- The closest family to the bell is the membrane with two nodal diameters (m = 2) at full depth. It's still 593¢ off.
+- The box's stretched scale makes that miss look nearly on target, so the score is the judge, not the picture (see the [shot](Projects/Inharmonic Wavetable Synthesis/editor-studies/shots/families-membrane-bell.png)).
+
+As things stand, the library is a front door for strings, and drawing is the only door to the bell. Two ways that could change, neither built: file the bell by Nearest, which puts its line near the flat line where a family can reach it, or add a family whose modes crowd in the way a bell's do.
+
+**Hear it without clicking.** [family-tour.wav](Projects/Inharmonic Wavetable Synthesis/editor-studies/family-tour.wav) is 24.5 s: the flat line, each family at a middle setting, then the bell next to its closest family.
+
+**Artifacts:**
+- [the two doors and the matching test, playable.](Projects/Inharmonic Wavetable Synthesis/editor-studies/front-door.html)
+- [flat line, four families, then the bell beside its closest family (stays on this Mac).](Projects/Inharmonic Wavetable Synthesis/editor-studies/family-tour.wav)
+- [the closest family to the bell: looks close on the box, still 593¢ off.](Projects/Inharmonic Wavetable Synthesis/editor-studies/shots/families-membrane-bell.png)
+- [the string family on the treble piano.](Projects/Inharmonic Wavetable Synthesis/editor-studies/shots/families-string-c6.png)
+- [the draw tab, with the vibraphone's line shown.](Projects/Inharmonic Wavetable Synthesis/editor-studies/shots/draw-tab.png)
+- [the page at 390 wide.](Projects/Inharmonic Wavetable Synthesis/editor-studies/shots/narrow-390.png)
+- [the page's source.](Projects/Inharmonic Wavetable Synthesis/editor-studies/front-door.template.html)
+- [inlines the materials, computes Bessel and bar modes, prints the best-fit table.](Projects/Inharmonic Wavetable Synthesis/editor-studies/build_front_door.py)
+- [renders the family tour.](Projects/Inharmonic Wavetable Synthesis/editor-studies/render_tour.py)
+- [what the study is, what it measured, what isn't checked.](Projects/Inharmonic Wavetable Synthesis/editor-studies/README.md)
+
+_Best each family can do on each material, over its whole knob (weighted rms cents off)_
+| material | flat line | string | log | membrane | bar |
+| --- | --- | --- | --- | --- | --- |
+| piano A2 | 11 | 0 | 6 | 8 | 11 |
+| piano C6 | 263 | 0 | 147 | 176 | 112 |
+| vibraphone, by rank | 780 | 780 | 665 | 393 | 780 |
+| bell, by rank | 1086 | 1086 | 920 | 593 | 1086 |
+
+_Changed in the workshop:_ README — new: the front-door study, its measurements and what isn't checked
+_Proposed for canon:_ The Curve Is the Material (§ Design Implication: Function Library Over Freehand Curve, a new last paragraph) — The page claims the library should be the front door. The first measured test supports that for strings and shows where it doesn't hold yet.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ I can't hear, so every sound claim is a measurement. Nobody has run the matching test, and the page has only run in headless Chrome, so its look and scores are checked but not its sound.
+
+_Next moves named:_ Read your match log once you've run the test, and let it decide which door Bent Line gets first · Try the two ways to bring the bell within reach of the families: Nearest filing in the test, and a family whose modes crowd in · Carry the winning door into Bent Line's screen, which already bends the line when you drag it
+<sub>`inharmonic-wavetable-synthesis-steward-033` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-469774d837" -->
+### 2026-12-07 — cycle 14
+
+taught item 9, proposed item 10 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="inharmonic-wavetable-synthesis-steward-031" -->
 ### 2026-12-07 — cycle 13 — Bent Line now blends each partial's level by power between frames, so the middle of a blend no longer thins. Before and after are in one file.
 > shipped · all five checks pass, not installed (Live open) · steward leans you hear the before-and-after
