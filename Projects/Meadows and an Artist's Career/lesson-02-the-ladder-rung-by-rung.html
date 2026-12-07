@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<!-- Loudon Live Design System · Drafting skin (schematic / build-instructions register) -->
+<!-- Meadows and an Artist's Career — Lesson 2 of the lesson series: the ladder, rung by rung.
+     The adopted plan's fourth move (2026-11-30): "the lesson series: where this came from (Meadows and Music), then the ladder,
+     then the three careers, then the exercise. Every lesson ends in a journal prompt, not a quiz."
+     Drafted by the steward, cycle 17 (2026-12-07). One problem climbs all twelve rungs; each rung carries one move from a
+     career (Eno, Oliveros, Martin from their dossiers via the v6 worksheet; two composites, labelled invented) and a line to
+     write on. Everything saves in this browser only, under its own key. Same drafting skin as Lesson 1. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="storage">
+<meta name="theme-color" content="#f0eee5">
+<title>Lesson 2 — The ladder, rung by rung</title>
+<link rel="icon" href="Meadows%20and%20an%20Artist%27s%20Career%20%E2%80%94%20icon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root{
+    --bg:#f0eee5; --paper:#f7f5ee; --fg-1:#1a1814; --fg-2:#3d3a32; --fg-3:#8a857a;
+    --rule:#cbc6b8; --accent:#c8261a; --accent-soft:#e8d3cd; --grid:#ddd8ca; --ink2:#2f4a63;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg)}
+  .lv{color:var(--fg-1); font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; line-height:1.55;
+    padding:36px 26px 48px; max-width:820px; margin:0 auto;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px; background-position:-1px -1px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+  h1{font-family:'Anton',sans-serif; font-weight:400; font-size:44px; line-height:.98; margin:0 0 10px}
+  h2{font-family:'Anton',sans-serif; font-weight:400; font-size:24px; line-height:1.05; margin:34px 0 8px; letter-spacing:.01em}
+  h2 .n{color:var(--accent); margin-right:10px}
+  .sub{font-family:'Manrope',sans-serif; font-size:14.5px; color:var(--fg-2); max-width:64ch; margin:0}
+  .meta{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--fg-3); margin:10px 0 18px; letter-spacing:.04em}
+  p{margin:0 0 12px; max-width:66ch}
+  blockquote{margin:14px 0; padding:10px 16px; background:var(--paper); border-left:2px solid var(--accent); font-style:italic; max-width:62ch}
+  blockquote cite{display:block; font-style:normal; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--fg-3); margin-top:6px}
+  .card{background:var(--paper); border:1px solid var(--rule); padding:14px 16px; margin:14px 0}
+  .lab{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); display:block; margin:0 0 6px; font-weight:500}
+  .ladder{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--rule); background:var(--paper); font-family:'Manrope',sans-serif; font-size:13px; margin:12px 0}
+  .ladder div{padding:6px 10px; border-bottom:1px solid var(--rule)}
+  .ladder div:nth-child(odd){border-right:1px solid var(--rule)}
+  .ladder b{font-family:'Anton',sans-serif; font-weight:400; color:var(--accent); font-size:16px; margin-right:8px}
+  .ladder .hi{background:rgba(200,38,26,.06)}
+  .bands{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 4px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--fg-3)}
+  .bands .bar{height:10px; background:#fffdf7; border:1px solid var(--rule); position:relative; margin:4px 0}
+  .bands .bar i{position:absolute; left:0; top:0; bottom:0; background:var(--accent); opacity:.85}
+
+  .sim canvas{width:100%; height:220px; display:block; background:#fffdf7; border:1px solid var(--rule)}
+  .controls{display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; margin:12px 0 6px; font-family:'Manrope',sans-serif; font-size:13px}
+  .controls label{display:block; color:var(--fg-2)}
+  .controls output{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink2); float:right}
+  input[type=range]{width:100%; accent-color:var(--accent)}
+  .verdict{font-family:'Manrope',sans-serif; font-size:13.5px; color:var(--fg-1); margin:8px 0 0; min-height:2.6em}
+  .verdict b{color:var(--accent)}
+  .twoway{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-2)}
+  .twoway div{border-top:1px dashed var(--rule); padding-top:6px}
+  .twoway b{display:block; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); margin-bottom:3px}
+
+  .journal{background:var(--paper); border:1px solid var(--rule); border-top:2px solid var(--accent); padding:16px 18px; margin:16px 0}
+  .journal .q{font-style:italic; font-size:19px; margin:0 0 4px}
+  .journal .hint{font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-3); margin:0 0 8px}
+  textarea{width:100%; min-height:6.5em; font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; line-height:1.5;
+    background:#fffdf7; color:var(--fg-1); border:1px solid var(--rule); padding:10px 12px; resize:vertical}
+  textarea:focus{outline:1px solid var(--accent); outline-offset:1px}
+  .saved{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--fg-3); letter-spacing:.06em; margin-top:4px; min-height:1.2em}
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+  button,.btn{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; padding:8px 12px; cursor:pointer;
+    background:var(--paper); color:var(--fg-1); border:1px solid var(--fg-2); border-radius:2px; text-decoration:none}
+  button:hover,.btn:hover{background:var(--accent-soft); border-color:var(--accent)}
+  .btn.primary{background:var(--accent); color:#f7f5ee; border-color:var(--accent)}
+  .foot{font-family:'Manrope',sans-serif; font-size:12px; color:var(--fg-3); margin-top:30px; border-top:1px solid var(--rule); padding-top:10px; max-width:70ch}
+  @media (max-width:640px){ .controls,.twoway,.ladder{grid-template-columns:1fr} .ladder div{border-right:none!important} h1{font-size:34px} }
+  .rungs{display:grid; grid-template-columns:150px 1fr; gap:0; border:1px solid var(--rule); background:var(--paper); margin:14px 0}
+  .rlist{border-right:1px solid var(--rule); display:flex; flex-direction:column}
+  .rlist button{all:unset; cursor:pointer; display:flex; align-items:baseline; gap:8px; padding:6px 10px; border-bottom:1px solid var(--rule);
+    font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-2)}
+  .rlist button:last-child{border-bottom:none}
+  .rlist button b{font-family:'Anton',sans-serif; font-weight:400; font-size:16px; color:var(--fg-3); min-width:1.4em}
+  .rlist button:hover{background:var(--accent-soft)}
+  .rlist button.on{background:#fffdf7; color:var(--fg-1); box-shadow:inset 3px 0 0 var(--accent)}
+  .rlist button.on b{color:var(--accent)}
+  .rlist button .dot{margin-left:auto; width:7px; height:7px; border-radius:50%; background:transparent; border:1px solid var(--rule)}
+  .rlist button .dot.w{background:var(--ink2); border-color:var(--ink2)}
+  .rpanel{padding:14px 18px 16px; background:#fffdf7}
+  .rpanel h3{font-family:'Anton',sans-serif; font-weight:400; font-size:26px; line-height:1; margin:0 0 4px}
+  .rpanel h3 span{color:var(--accent); margin-right:10px}
+  .rpanel .what{font-family:'Manrope',sans-serif; font-size:13.5px; color:var(--fg-2); margin:0 0 12px; max-width:60ch}
+  .rpanel .ans{font-size:20px; margin:0 0 4px}
+  .rpanel .feels{font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-3); margin:0 0 12px}
+  .move{border-top:1px dashed var(--rule); padding-top:8px; margin:0 0 12px; font-size:17px}
+  .move .who{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); display:block; margin-bottom:2px}
+  .move .why{font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-2); display:block; margin-top:3px}
+  .move .inv{color:var(--accent)}
+  .rpanel .ask{font-style:italic; margin:0 0 6px}
+  .rpanel textarea{min-height:4.5em}
+  .step{display:flex; gap:8px; margin-top:10px}
+  .problem{font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:22px; margin:6px 0 2px}
+  .cost{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--rule); background:var(--paper); font-family:'Manrope',sans-serif; font-size:12.5px; margin:12px 0}
+  .cost div{padding:8px 10px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+  .cost div:nth-child(3n){border-right:none}
+  .cost .h{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+  @media (max-width:640px){ .rungs{grid-template-columns:1fr} .rlist{border-right:none; border-bottom:1px solid var(--rule); flex-direction:row; flex-wrap:wrap}
+    .rlist button{border-bottom:none; border-right:1px solid var(--rule); font-size:0; padding:6px 9px} .rlist button b{font-size:16px; min-width:0} .rlist button .dot{display:none} .cost{grid-template-columns:1fr} .cost div{border-right:none} }
+</style>
+</head>
+<body>
+<main class="lv">
+  <p class="eyebrow">Meadows and an Artist's Career · Lesson 2 of 4</p>
+  <h1>The ladder, rung by rung</h1>
+  <p class="sub">Twelve places to push on a working life, from the weakest to the strongest. One stuck problem climbs the whole ladder with you. Every rung has one move a real career made there, and a line for you to write your own answer from that height.</p>
+  <p class="meta">about 25 minutes · one problem, twelve answers · a line to write on every rung · nothing leaves this browser</p>
+
+  <h2><span class="n">1</span>How to read the ladder</h2>
+  <p>Donella Meadows put the twelve places in order of how much they change a system when you push there. The bottom of the ladder is numbers: a price, a piece of gear, a schedule. The top is the way of seeing that the whole system grew out of. Lesson 1 gave you all twelve in one breath. This one walks them.</p>
+  <p>Two things to notice as you climb. The low rungs are easy, quick and visible: you can tell a friend you bought a plugin, and it feels like progress by dinner. The high rungs are slow and private, and they often feel like nothing is happening, or like losing something. That's why most attention sits low, and most leverage sits high.</p>
+  <p>And the koan from Lesson 1 still holds. A move can sit on two rungs, and a big enough number (a bass note, a move to another city) can shake the rungs above it. Use the ladder to ask a better question, not to grade yourself.</p>
+
+  <h2><span class="n">2</span>One problem, twelve answers</h2>
+  <p>Here is a problem plenty of working musicians would recognise:</p>
+  <p class="problem">"I haven't finished a piece of my own music in a year."</p>
+  <p>Start at the bottom. Each rung answers the same problem from its own height, says what that answer tends to feel like, and shows one move a career really made there. Then there's a line for your own answer. Write as much or as little as you like; a dot appears beside every rung you've written on.</p>
+
+  <div class="rungs">
+    <div class="rlist" id="rlist" role="tablist" aria-label="The twelve rungs"></div>
+    <div class="rpanel" id="rpanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <p class="foot" style="margin-top:4px; border:none; padding:0">Moves marked <span style="color:var(--accent)">invented</span> come from two ordinary working lives the project wrote as composites, a session bassist and a teacher-composer. They aren't real people. The famous careers are Brian Eno, Pauline Oliveros and Agnes Martin, from the palace's research on each; where the reading of a fact is the project's own, it says so.</p>
+
+  <h2><span class="n">3</span>What the climb costs</h2>
+  <p>Read the twelve answers again from the top down and something changes. What each one costs changes kind, not just size.</p>
+  <div class="cost">
+    <div><span class="h">rungs 12–9</span><br>Costs money, an afternoon, a habit. Others can see it. It feels like progress the same day.</div>
+    <div><span class="h">rungs 8–5</span><br>Costs a "no", a friend's honesty, a number you'd rather not keep. It feels like discipline, sometimes like loss.</div>
+    <div><span class="h">rungs 4–1</span><br>Costs a version of who you thought you were. Slow, private, and hard to explain at a party.</div>
+  </div>
+  <p>Notice too that the ordinary year doesn't need the top. The session bassist's best move all year was on rung 9, rough takes back within a day, and their highest was a rule on rung 5. That's a good year. The ladder isn't asking you to have a paradigm shift by spring. It's asking whether your next push is sized to the problem you actually have.</p>
+
+  <h2><span class="n">4</span>Write</h2>
+  <p>Your answers on the rungs above are saved with these.</p>
+
+  <div class="journal">
+    <p class="q">What's your own stuck thing?</p>
+    <p class="hint">Write it in one sentence, the way the example problem was written. Then answer it twice: once from rung 12, once from any rung at least four higher. Which answer would you actually do this week?</p>
+    <textarea id="j1" aria-label="What's your own stuck thing?"></textarea>
+  </div>
+  <div class="journal">
+    <p class="q">Where on the climb did you feel resistance?</p>
+    <p class="hint">A rung where you wanted to skip ahead, or where the answer felt unfair, or too close. Name the rung and say what it touched.</p>
+    <textarea id="j2" aria-label="Where on the climb did you feel resistance?"></textarea>
+  </div>
+  <div class="journal">
+    <p class="q">How do you feel?</p>
+    <p class="hint">After the climb. Only you can answer it, and there's no wrong answer.</p>
+    <textarea id="j3" aria-label="How do you feel?"></textarea>
+    <div class="saved" id="saved"></div>
+    <div class="row">
+      <button id="save" type="button">Save as text</button>
+      <button id="clear" type="button">Clear my writing</button>
+      <a class="btn" href="lesson-01-where-this-came-from.html">← Lesson 1</a>
+      <a class="btn primary" href="leverage-diagnostic-v6.html">Place your last ten decisions →</a>
+    </div>
+  </div>
+
+  <p class="foot">Lesson 2 of a planned four: where it came from · the ladder, rung by rung · three careers, and two ordinary ones · the exercise. Lesson 3 isn't written yet. The rung names follow Meadows' 1999 essay <i>Leverage Points: Places to Intervene in a System</i>, in career words. The twelve answers to the example problem are the project's illustrations, not prescriptions.</p>
+</main>
+
+<script>
+(function(){
+  var RUNGS=[
+    {n:12, name:"Numbers", what:"Prices, gear, hours, settings. The knobs on a system that's already built.",
+     ans:"Buy a new plugin. Set a timer for thirty minutes a day.", feels:"Feels productive by dinner. Rarely changes what happens next month.",
+     who:"Brian Eno · 1978", move:"Sets the lengths of the tape loops for Music for Airports.",
+     why:"About as low as a move gets: a number. But it served something higher. The loops drift out of phase and the room makes the piece.",
+     ask:"What number did you last change in your working life, and what were you hoping it would fix?"},
+    {n:11, name:"Buffers", what:"Your slack: savings, songs in the can, weeks booked ahead. What lets a shock be a setback instead of a crisis.",
+     ans:"Save two months of expenses, so you can turn down one gig a month and keep that night for writing.", feels:"Slow and dull to build. Felt only when something goes wrong, or when you finally say no.",
+     who:"Pauline Oliveros · 1967–81", move:"Fourteen years as a professor at UC San Diego.",
+     why:"Salary and tenure: the deepest buffer an experimental composer can have. Remember it, because she spends it four rungs up.",
+     ask:"How many weeks could you go without saying yes to work you don't want? What would make it longer?"},
+    {n:10, name:"The plumbing", what:"What money and attention come in, and what each one pays for. What funds what.",
+     ans:"Make the paid work fund the writing instead of eating it: swap one day of lessons for two group classes, and keep the freed day.", feels:"A real restructure. Same hours, different flows. Takes a season to settle.",
+     who:"a teacher-composer", inv:true, move:"Swaps one weekday of private lessons for composing, paid for by two group classes.",
+     why:"Group teaching now funds the writing instead of eating it.",
+     ask:"Draw it first if that's easier. What does your money pay for, and what pays for your making?"},
+    {n:9, name:"Delays", what:"How long it takes to hear back: from idea to finished, from finished to someone listening.",
+     ans:"Finish something small every week and play it for one person on Friday. Small enough to finish is the point.", feels:"Exposing at first. Then it speeds up everything else, because you learn every week instead of every few years.",
+     who:"a session bassist", inv:true, move:"Starts sending rough takes within a day instead of a week.",
+     why:"The famous careers leave this rung blank. A working one moves it with an email habit, and every producer learns sooner. It may be the cheapest real change on the whole ladder.",
+     ask:"From idea to someone hearing it: how long, honestly? What would halve it?"},
+    {n:8, name:"What pulls you back", what:"Balancing loops: the people, habits and limits that bring you back when you've gone too far.",
+     ans:"Notice what stops you. If it's exhaustion, make a rule that no gig week runs past three nights, so one evening is left for your own music.", feels:"Feels like a limit. Works like protection.",
+     who:"Pauline Oliveros · 1970", move:"“Listen to everything all the time, and remind yourself when you are not listening.”",
+     why:"A practice that catches you when you narrow. A balancing loop, written as an instruction.",
+     ask:"What tells you you've gone too far? Do you listen to it, and how long does it take?"},
+    {n:7, name:"What builds on itself", what:"Reinforcing loops: things that make the next step easier than the last. An audience, a skill, a scene.",
+     ans:"Find one thing that makes the next piece easier: a monthly listening night with two friends where everyone brings something finished.", feels:"Slow to start, then it carries you. The hard part is protecting it when it's small.",
+     who:"Brian Eno · 1996", move:"Names ‘scenius’: the intelligence of a whole scene, not one genius.",
+     why:"Naming the reinforcing loop he'd been living inside: collaborators make collaborators. Naming a loop is how you start protecting it.",
+     ask:"What in your working life gets easier the more you do it? Is anything feeding it, or is it running on luck?"},
+    {n:6, name:"Who tells you the truth", what:"Information flows: what you measure, who you hear from, what reaches you at the stuck moment.",
+     ans:"Change what you count. Track hours spent making against hours spent earning, not plays and followers.", feels:"Uncomfortable the first week, because the new number tells you something the old one hid.",
+     who:"Brian Eno · 1975", move:"Makes Oblique Strategies with Peter Schmidt: a deck of cards to draw when you're stuck.",
+     why:"A deliberate new signal into the stuck moment. A card that interrupts the habit. An information flow built by hand.",
+     ask:"What number, or which person, do you check to know how you're doing? Is it the right one for what you want?"},
+    {n:5, name:"Your rules", what:"What you say no to. The doors you close on purpose, so the rest of the system knows where to go.",
+     ans:"Make a rule that closes a door: no new gear until something is finished.", feels:"A relief once it's made. A loss for a day or two before.",
+     who:"Agnes Martin · late 1950s", move:"Destroys most of her earlier work when she arrives at the grid.",
+     why:"A rule she kept for life: destroy what falls short. It shut a door on everything she'd done before.",
+     ask:"What's one thing you'd be relieved never to say yes to again?"},
+    {n:4, name:"Redesigning yourself", what:"Self-organisation: letting what you've learned change the shape of the work, and then the shape of who you are.",
+     ans:"Look at what you do finish. If it's lesson plans and arrangements for students, maybe that's the music, and the 'real' piece was the wrong shape.", feels:"Disorienting. People who knew the old shape may not follow at first.",
+     who:"Pauline Oliveros · 1981", move:"Leaves her tenured professorship for upstate New York, independent.",
+     why:"She spent the buffer from rung 11 to rebuild herself as a freelance composer, performer and teacher. She left to escape creative constriction.",
+     ask:"What do you do, regularly and well, that you don't count as your real work? What if it is?"},
+    {n:3, name:"What the career is for", what:"The goal. Everything below it is arranged to serve it, whether you chose it or not.",
+     ans:"Ask what finishing was for. If it was for an audience you've stopped believing in, nothing on the lower rungs will move it.", feels:"Hard to answer honestly. The first answer is usually somebody else's.",
+     who:"Agnes Martin · 1970s", move:"In her writings, says the work is about beauty, innocence and happiness.",
+     why:"Not geometry; feeling. She named what the career was for, and everything else lined up under it.",
+     ask:"What is your music for? Write the answer you'd say out loud. Then, if it's different, what's the true one?"},
+    {n:2, name:"What you think an artist is", what:"The paradigm: the way of seeing that the goals grew out of. Usually invisible until something cracks it.",
+     ans:"Ask what you think a piece of music is. Maybe it isn't a finished object you owe the world. Maybe it's a practice you do, and you've been doing it all year.", feels:"Rare, and almost never chosen. It tends to arrive through a crisis or a new exposure.",
+     who:"Pauline Oliveros · 1970", move:"Sonic Meditations: text scores anyone can perform.",
+     why:"The practice is the piece; composer, performer and listener become one role. A new answer to what music is.",
+     ask:"Finish the sentence: “A real musician is someone who…” Where did that sentence come from?"},
+    {n:1, name:"Holding any answer loosely", what:"The power to step outside a paradigm: to hold any answer to 'what is this for' with both hands, and put it down when it stops being true.",
+     ans:"Hold every answer above loosely enough to put it down, including the answer that you must finish things.", feels:"Not enlightenment. More like mobility: you can leave a way of working without losing yourself.",
+     who:"Agnes Martin · 1967", move:"At the height of her recognition, quits painting, gives away her materials and drives west.",
+     why:"She put down the whole answer while it was still working. Seven years later she came back to painting, reorganised (rung 4 again). The rarest move on the ladder.",
+     ask:"What answer about your work are you holding most tightly? What would it be like to set it down for a week?"}
+  ];
+  var KEY='meadows-career-lesson-02', saved=document.getElementById('saved'), tmr;
+  var data={}; try{ data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ data={}; }
+  var list=document.getElementById('rlist'), panel=document.getElementById('rpanel'), cur=12;
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function persist(){ ['j1','j2','j3'].forEach(function(i){ data[i]=document.getElementById(i).value; });
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); saved.textContent='kept in this browser · '+new Date().toLocaleTimeString(); }
+    catch(e){ saved.textContent='this browser won\'t keep it; use Save as text'; } }
+  function later(){ clearTimeout(tmr); tmr=setTimeout(persist,400); }
+  function dots(){ RUNGS.forEach(function(r){ var d=list.querySelector('[data-n="'+r.n+'"] .dot'); if(d) d.className='dot'+((data['r'+r.n]||'').trim()?' w':''); }); }
+  RUNGS.forEach(function(r){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.dataset.n=r.n;
+    b.innerHTML='<b>'+r.n+'</b>'+esc(r.name)+'<span class="dot"></span>'; b.addEventListener('click',function(){ show(r.n); });
+    list.appendChild(b);
+  });
+  function show(n){
+    cur=n; var r=RUNGS.filter(function(x){return x.n===n;})[0], i=RUNGS.indexOf(r);
+    [].forEach.call(list.children,function(b){ var on=+b.dataset.n===n; b.className=on?'on':''; b.setAttribute('aria-selected',on); });
+    panel.innerHTML='<h3><span>'+r.n+'</span>'+esc(r.name)+'</h3><p class="what">'+esc(r.what)+'</p>'+
+      '<span class="lab">the problem, answered from here</span><p class="ans">'+esc(r.ans)+'</p><p class="feels">'+esc(r.feels)+'</p>'+
+      '<p class="move"><span class="who">'+esc(r.who)+(r.inv?' · <span class="inv">invented</span>':'')+'</span>'+esc(r.move)+'<span class="why">'+esc(r.why)+'</span></p>'+
+      '<p class="ask">'+esc(r.ask)+'</p><textarea id="rt" aria-label="Your answer from rung '+r.n+'"></textarea>'+
+      '<div class="step">'+(i>0?'<button type="button" id="down">↓ rung '+RUNGS[i-1].n+'</button>':'')+
+      (i<RUNGS.length-1?'<button type="button" id="up">climb to rung '+RUNGS[i+1].n+' ↑</button>':'')+'</div>';
+    var t=document.getElementById('rt'); t.value=data['r'+n]||'';
+    t.addEventListener('input',function(){ data['r'+n]=t.value; dots(); later(); });
+    var u=document.getElementById('up'), d=document.getElementById('down');
+    if(u) u.addEventListener('click',function(){ show(RUNGS[i+1].n); });
+    if(d) d.addEventListener('click',function(){ show(RUNGS[i-1].n); });
+  }
+  ['j1','j2','j3'].forEach(function(i){ var t=document.getElementById(i); t.value=data[i]||''; t.addEventListener('input',later); });
+  show(12); dots();
+
+  document.getElementById('save').addEventListener('click',function(){
+    persist();
+    var qs={j1:'What\'s your own stuck thing?', j2:'Where on the climb did you feel resistance?', j3:'How do you feel?'};
+    var rungs=RUNGS.filter(function(r){ return (data['r'+r.n]||'').trim(); }).map(function(r){ return 'Rung '+r.n+' — '+r.name+'\n'+r.ask+'\n'+data['r'+r.n].trim(); });
+    var txt='Meadows and an Artist\'s Career — Lesson 2, the ladder rung by rung\n'+new Date().toDateString()+'\n\n'+
+      'The problem: "I haven\'t finished a piece of my own music in a year."\n\n'+
+      (rungs.length? rungs.join('\n\n') : '(no rung answers written)')+'\n\n'+
+      ['j1','j2','j3'].map(function(i){ return qs[i]+'\n'+((data[i]||'').trim()||'(nothing written)'); }).join('\n\n')+'\n';
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+    a.download='lesson-2-journal.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!confirm('Clear everything you wrote in this lesson, the rungs included?')) return;
+    data={}; ['j1','j2','j3'].forEach(function(i){ document.getElementById(i).value=''; });
+    try{ localStorage.removeItem(KEY); }catch(e){} show(cur); dots(); saved.textContent='cleared';
+  });
+})();
+</script>
+</body>
+</html>

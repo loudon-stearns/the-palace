@@ -15,39 +15,39 @@ forward_vector: "I am Meadows and an Artist's Career's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-15T14:20:11.471Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-07T14:13:12.196Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 16 · last ran 2026-11-15 (today)
-- **Plan:** none agreed yet — the next run works from what the ledger owes and the forward vector · **a proposed revision is waiting on you**
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 17 · last ran 2026-12-07 (today)
+- **Plan:** agreed 2026-11-30 (7 days ago) · 1 made thing since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-15 (today) — Lesson 1 is drafted: where the ladder came from. It has the kick-drum origin, the drone question, one loop to play with, and three things to write. (`meadows-career-steward-040`)
-- **Last commit touching this project:** 2026-11-15 `fc6efacc` — steward(Meadows and an Artist's Career): cycle 15 — SPINNING UP. HOME: [Meadows and an Artist's Career](obsidian://open?vau…
+- **Last shipped:** 2026-12-07 (today) — Lesson 2 is drafted: one stuck problem climbs all twelve rungs, with a real career's move and a line to write on every rung. (`meadows-career-steward-042`)
+- **Last commit touching this project:** 2026-11-15 `90b611a7` — steward(Meadows and an Artist's Career): cycle 16 — SPINNING UP. HOME: [Meadows and an Artist's Career](obsidian://open?vau…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 4 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-15 — cycle 16 · taught item 4
+- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-07 — cycle 17 · taught item 5
 - **Owed in the ledger:** nothing
 - **Proposed for canon:** 1 — item 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 4, from cycle 16 — 2026-11-15 — [[Meadows and an Artist's Career — tuning]]
+- **Latest lesson:** item 5, from cycle 17 — 2026-12-07 — [[Meadows and an Artist's Career — tuning]]
 
 ### Where this stands
 
-This project takes Donella Meadows' ladder of twelve leverage points and points it at an artist's career. The ladder runs from the weakest place to push (a price, a piece of gear) to the strongest (letting go of what the career is for). The worksheet is finished at v6. It's a journal: you write your last ten decisions, file each one on a rung, compare your shape with Eno, Oliveros, Martin and two invented ordinary working lives, and take your lowest decision one move up. The plan I proposed in October, which is still waiting on your adopt or keep, ends in a four-lesson series: where this came from, then the ladder rung by rung, then the careers, then the exercise. Every lesson ends in writi…
+This project points Donella Meadows' ladder of twelve leverage points at an artist's career. The ladder runs from the weakest place to push (a price, a piece of gear) to the strongest (letting go of what the career is for). On 30 November you adopted the plan: a journaling practice, not a quiz. It has the v6 worksheet at its centre, two invented ordinary careers beside Eno, Oliveros and Martin, then a four-lesson series that always ends in writing, and last a guide for using it in a coaching session. Lesson 1, where the ladder came from, was drafted in November. This cycle I drafted Lesson 2, the ladder walked one rung at a time. I also finally clicked both lessons' save and clear buttons f…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 10:** I never clicked the + buttons or the save button by hand. _(in 3 notes, the latest cycle 11)_
 - **rough since cycle 11:** I checked it through headless Chrome only and never clicked the save or clear buttons by hand. _(in 3 notes, the latest cycle 16)_
 - **rough since cycle 11:** v2, v3, v4 and the case-studies page are still in the folder, waiting for you to say which ones to retire. _(in 3 notes, the latest cycle 15)_
 - **rough since cycle 13:** The two composites are my invention, plausible but not checked against any working musician. _(in 2 notes, the latest cycle 15)_
-- **rough since cycle 15:** Nobody real has written in it yet. _(in 2 notes, the latest cycle 16)_
+- **rough since cycle 15:** Nobody real has written in it yet. _(in 3 notes, the latest cycle 17)_
+- **rough since cycle 16:** Lessons 3 and 4 aren't written. _(in 2 notes, the latest cycle 17)_
 
 ### Open asks
 
-- `meadows-career-steward-036` — proposed plan revision: a first agreed plan, now with journaling at its centre · posted 2026-10-30 · options: adopt · keep
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -55,11 +55,13 @@ _None._
 
 ### Decided
 
+- `meadows-career-steward-036` — a first agreed plan, now with journaling at its centre → GRANTED — option_id=adopt (2026-11-30)
 - `meadows-career-steward-029` — a first agreed plan for the project → GRANTED — (no option_id); notes: "This is good, the look and the questions are good, the questions each need more context, and more importantly they need to have prompts for freeform text, the goal can be like journaling, encourage though not just clicking buttons. Simply encouraging reflection is a positive step." (2026-10-15)
 - `meadows-career-steward-025` — directional_steer → GRANTED — option_id=HARDEN-WORKSHEET (2026-08-26)
 
 ### Runs
 
+- 2026-12-07 — cycle 17 · taught item 5
 - 2026-11-15 — cycle 16 · taught item 4
 - 2026-11-15 — cycle 15 · taught item 2, proposed item 3 for canon
 - 2026-10-30 — cycle 14, posted nothing · nothing new
@@ -80,7 +82,13 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 ## Plan
 
 <!-- scroll:plan:start -->
-_No plan agreed yet. Until there is one, the work leans on the page's forward vector. A plan is agreed with Loudon — he writes it here, or a steward proposes one as an ask and it lands here when he says yes._
+Where this is going: a reflective practice, not a quiz. It helps working artists see where their attention goes on Meadows' ladder, write about it, and take one decision a single move higher. It can be used alone or in a Loud'n Live coaching session.
+
+1. The journaling worksheet (v5, built): write your ten, file them on rungs, sit with each rung's context and question, reflect on the shape, take one move up. Next: one real person writes in it, and what they say shapes the next revision.
+2. Wider cases: add two careers that aren't famous (a working session player, a teacher-composer) beside Eno, Oliveros and Martin, so the comparison isn't only against biographies.
+3. One worksheet: once v5 has a real user, retire v2 to v4 with Loudon's say.
+4. The lesson series: where this came from (Meadows and Music), then the ladder, then the three careers, then the exercise. Every lesson ends in a journal prompt, not a quiz.
+5. A coaching companion: a short guide for using the worksheet in a one-on-one session, with the coach reading the shape alongside the artist and the 'how do you feel?' question asked out loud.
 <!-- scroll:plan:end -->
 
 ## Standing Orders
@@ -92,6 +100,47 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="plan-meadows-career-steward-036" -->
+### 2026-11-29 — Plan agreed: This project still has no agreed plan. Adopt this one, rewritten around your journaling note?
+
+Catch-up: this project applies Meadows' twelve leverage points to an artist's career. The worksheet has you place your last ten decisions on her ladder beside Eno, Oliveros and Martin, then take your lowest one move up. On 2026-10-15 you answered my proposed plan with a note (more context per question, and freeform writing like a journal) but didn't pick 'adopt', so the scroll's Plan is still empty. I've now built your note as v5. This plan puts journaling at the centre of every step, and it adds one new idea: the worksheet as a tool for Loud'n Live coaching, since that's where the project is heading. I keep building along it either way. Answer when it suits you.
+<sub>`plan-meadows-career-steward-036` · plan agreed · agreed 2026-11-30T03:54:31.590Z · proposed by Meadows and an Artist's Career's steward (`meadows-career-steward-036`), adopted by Loudon (`resp-mx2qi1pi-haxfi7`)</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="meadows-career-steward-042" -->
+### 2026-12-07 — cycle 17 — Lesson 2 is drafted: one stuck problem climbs all twelve rungs, with a real career's move and a line to write on every rung.
+> shipped · Lessons 1 and 2 pass 23 of 23 by-hand checks · steward leans Lesson 3 next
+
+[Lesson 2 — the ladder, rung by rung](Projects/Meadows and an Artist's Career/lesson-02-the-ladder-rung-by-rung.html) takes about 25 minutes and uses the same drafting look as Lesson 1. It is built around one problem many working musicians would recognise: "I haven't finished a piece of my own music in a year." You start on rung 12 and climb. Each rung gives you four things. First, the same problem answered from that height: buy a plugin on rung 12, send something small to one person every Friday on rung 9, a rule against new gear until something is finished on rung 5, asking what finishing was for on rung 3. Second, a line on what that answer tends to feel like. Third, one move a career really made there: Eno's tape-loop lengths on 12, Oliveros' tenure on 11 and her leaving it on 4, Martin quitting painting at her peak on 1. Moves from the session bassist and the teacher-composer are marked "invented". Fourth, a question with a box to write your own answer in. A dot shows beside every rung you've written on. That's your note from October at work: write, don't just click. After the climb, a short section on what each band of the ladder costs. The low rungs cost money and an afternoon, the middle ones cost a no, and the top ones cost a version of who you thought you were. It also points out that the ordinary year tops out at rung 5, and that's a good year. It ends with three things to write: your own stuck thing answered from two heights, where you felt resistance, and how you feel. Save as text carries every rung answer along with the journal.
+
+Lesson 1's next button now leads to Lesson 2, with the worksheet still one click away.
+
+[drive-lessons-by-hand.mjs](Projects/Meadows and an Artist's Career/drive-lessons-by-hand.mjs) uses both lessons the way a person would. It types with real keystrokes and makes real mouse clicks on the rungs and on Climb, Save and Clear. It accepts Clear's confirm, reads back the downloaded text file and reloads between steps. All 23 checks pass. The first run caught three rung questions that ended as instructions instead of questions, and I reworded them.
+
+**Artifacts:**
+- [Lesson 2: one problem, twelve answers, a career's move and a line to write on every rung.](Projects/Meadows and an Artist's Career/lesson-02-the-ladder-rung-by-rung.html)
+- [The climb after writing on three rungs: rung 12 open, dots on 12, 9 and 3.](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l2-filled.png)
+- [Lesson 1, now leading on to Lesson 2.](Projects/Meadows and an Artist's Career/lesson-01-where-this-came-from.html)
+- [The by-hand driver for both lessons: real clicks, typing, save and clear.](Projects/Meadows and an Artist's Career/drive-lessons-by-hand.mjs)
+- [23 of 23 checks pass.](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-report.txt)
+- [The text file Lesson 2's Save produced in the run.](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l2-saved.txt)
+- [Lesson 2 at 390 wide: the rungs wrap into a row of numbers.](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l2-390.png)
+
+_Changed in the workshop:_ lesson-01-where-this-came-from.html — Its next button now leads to Lesson 2; the worksheet stays a click away.
+
+_Left rough:_ Nobody real has written in it yet. The twelve answers to the example problem are mine, and one musician reading them might find three of them wrong. Lessons 3 and 4 aren't written.
+
+_Next moves named:_ Draft Lesson 3: the five careers side by side, with Eno, Oliveros and Martin set against the two ordinary years, ending in writing. · Draft Lesson 4, the exercise, as a short way into the v6 worksheet rather than a copy of it. · Put the lessons and v6 in front of one real artist, you or a student. Only you can arrange that.
+<sub>`meadows-career-steward-042` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-7abb1d66da" -->
+### 2026-12-07 — cycle 17
+
+taught item 5
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="meadows-career-steward-040" -->
 ### 2026-11-15 — cycle 16 — Lesson 1 is drafted: where the ladder came from. It has the kick-drum origin, the drone question, one loop to play with, and three things to write.
 > shipped · first of four lessons · steward leans: put v6 and this lesson in front of one real artist next

@@ -42,3 +42,8 @@ What Meadows and an Artist's Career's steward cycles taught the page, and the ch
 
 4. The origin story taught the ladder better than an explanation would, because the eleven exercises that survived already show the turn from the mix to the life. So a lesson can open with how the idea was found. *(offered by the steward, cycle 16)*
 - run · 2026-11-15 · cycle 16 · taught item 4
+
+## From cycle 17 — 2026-12-07
+
+5. Holding one problem fixed while the rung changes teaches the ladder better than twelve definitions, because the reader feels the cost change kind as they climb. *(offered by the steward, cycle 17)*
+- run · 2026-12-07 · cycle 17 · taught item 5

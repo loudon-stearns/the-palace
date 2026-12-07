@@ -1,0 +1,24 @@
+drive-lessons-by-hand · 2026-12-07T14:17:28.508Z · 23/23 passed
+PASS · L1 opens empty in a fresh profile · 
+PASS · L1 says the writing is kept in this browser · 
+PASS · L1 writing survives a reload · 
+PASS · L1 Save as text downloads the journal with its questions · Meadows and an Artist's Career — Lesson 1, where the ladder came from
+PASS · L1 links on to Lesson 2 · 
+PASS · L1 Clear asks first · Clear what you wrote in this lesson?
+PASS · L1 Clear empties the boxes · 
+PASS · L1 stays empty after clear and reload · 
+PASS · L2 lists twelve rungs, 12 at the top · 
+PASS · L2 opens on rung 12 · 
+PASS · climbing moves to rung 11 · 
+PASS · rung 12 shows a written dot · 
+PASS · clicking rung 9 shows the invented session bassist, marked · 
+PASS · going back to rung 12 brings its answer back · 
+PASS · three rungs carry written dots · 
+PASS · every rung has a career move and a question · 
+PASS · L2 rung answers survive a reload · 
+PASS · L2 journal survives a reload · 
+PASS · L2 Save as text carries the problem, the three rung answers in order, and the journal · Rung 12, Rung 9, Rung 3, Rung 2
+PASS · L2 Clear asks first, naming the rungs · Clear everything you wrote in this lesson, the rungs included?
+PASS · L2 Clear empties the rungs and the journal · 
+PASS · L2 stays empty after clear and reload · 
+PASS · at 390 wide nothing spills sideways · 390
