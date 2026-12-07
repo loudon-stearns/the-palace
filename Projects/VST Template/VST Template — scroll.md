@@ -22,7 +22,7 @@ forward_vector: "I am VST Template's scroll — the one page that always opens o
 - **Waiting on you:** 1 open ask
 - **Ready to advance:** no unread answers
 - **Last shipped:** 2026-12-05 (today) — Frustration has a hand: drag across the loom to grip its threads, and a grip on the top threads heals the tear. (`vst-template-steward-014`)
-- **Last commit touching this project:** 2026-12-05 `eed49c82` — steward(VST Template): cycle 4 — SPINNING UP. HOME: [VST Template](?deck=STATE&entry=Projects/VST Templa…
+- **Last commit touching this project:** 2026-12-05 `3707eed7` — steward(VST Template): cycle 4 — SPINNING UP. HOME: [VST Template](?deck=STATE&entry=Projects/VST Templa…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
 - **Runs:** 5 runs on 3 days, counted from the ledger's run lines

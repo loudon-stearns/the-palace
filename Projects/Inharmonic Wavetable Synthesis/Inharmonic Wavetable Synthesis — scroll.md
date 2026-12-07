@@ -22,7 +22,7 @@ forward_vector: "I am Inharmonic Wavetable Synthesis's scroll — the one page t
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
 - **Last shipped:** 2026-12-07 (today) — The editor's front door: draw the line by hand or pick a physics family, then match a real material by ear with each. (`inharmonic-wavetable-synthesis-steward-033`)
-- **Last commit touching this project:** 2026-12-07 `eba6ef0c` — steward(Inharmonic Wavetable Synthesis): cycle 13 — SPINNING UP. HOME: [Inharmonic Wavetable Synthesis](?deck=STATE&entry=P…
+- **Last commit touching this project:** 2026-12-07 `2f1dc5d3` — steward(Inharmonic Wavetable Synthesis): cycle 13 — SPINNING UP. HOME: [Inharmonic Wavetable Synthesis](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
 - **Runs:** 5 runs on 3 days, counted from the ledger's run lines

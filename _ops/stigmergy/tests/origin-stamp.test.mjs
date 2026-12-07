@@ -133,7 +133,7 @@ function oldCore(dir) {
   return dir;
 }
 
-// A bridge from before the core stamped (commit b2c4fa52), cut to what matters here:
+// A bridge from before the core stamped (commit 562ff2d2), cut to what matters here:
 // it writes its own {session, tree} from its own path, then calls appendMessage with
 // the two arguments it has always passed, and reports the stamp IT wrote.
 function oldBridge(file) {

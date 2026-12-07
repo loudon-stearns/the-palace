@@ -21,7 +21,7 @@ forward_vector: "I am LDN RTM's scroll — the one page that always opens on whe
 - **Plan:** none agreed yet — the work leans on the forward vector
 - **Waiting on you:** nothing
 - **Last shipped:** nothing on the board yet — but the bundle holds 5 media files (see the making trail)
-- **Last commit touching this project:** 2026-12-03 `cfbe0f84` — ops(LDN RTM): the scroll's Now regenerated: it reads the catch-up after the two body scenes, with the preflight on OBS 33.0.3 and the look at both cams still to come
+- **Last commit touching this project:** 2026-12-03 `a9d065bb` — ops(LDN RTM): the scroll's Now regenerated: it reads the catch-up after the two body scenes, with the preflight on OBS 33.0.3 and the look at both cams still to come
 
 ### Where this stands
 
@@ -47,9 +47,9 @@ _Agreed with Loudon 2026-12-05 — "Yes, write it". In his words: "don't let us 
    - A ZOOM scene that fills the frame with the device in Live's Detail View, with BODY / ZOOM cuts from the panel.
 2. **Record a new Arpeggiator take (30.1)** with them.
 3. **Use that take to fine-tune the audio.**
-   - Set the voice chain's presets — RX 11 Voice De-noise, then Nectar 4, landed 2026-12-04 (`d316438d`) — with `rtm.py voice edit` or the panel's EDIT, and judge them with HEAR VOICE. Neither plugin has a saved state yet, so `process` refuses until both do, or runs with `--raw-voice`.
+   - Set the voice chain's presets — RX 11 Voice De-noise, then Nectar 4, landed 2026-12-04 (`4068ad0c`) — with `rtm.py voice edit` or the panel's EDIT, and judge them with HEAR VOICE. Neither plugin has a saved state yet, so `process` refuses until both do, or runs with `--raw-voice`.
    - Bring the MiniFuse mic gain down. Takes 1, 2 and 4 of 30.1 peaked at 0 dBFS: clipping at the preamp, which no plugin undoes. RX 11 De-clip may rescue the takes already made.
-   - Decide whether delivery should land on −14 LUFS exactly. It sits about 1 dB under, from single-pass loudnorm; a measuring pass and a trim would close the gap. The 48 kHz, −1.5 dBFS limiter fix landed 2026-12-04 (`4f9fb84e`).
+   - Decide whether delivery should land on −14 LUFS exactly. It sits about 1 dB under, from single-pass loudnorm; a measuring pass and a trim would close the gap. The 48 kHz, −1.5 dBFS limiter fix landed 2026-12-04 (`0e3eebd6`).
    - Check that Live's audio engine is on before a take. On 2026-12-05 Live's status bar read "The audio engine is off".
 <!-- scroll:plan:end -->
 

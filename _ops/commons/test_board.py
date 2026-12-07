@@ -142,7 +142,7 @@ def main():
         return core
 
     def old_bridge(tree):
-        """A bridge from before the core stamped (commit b2c4fa52), cut to what matters:
+        """A bridge from before the core stamped (commit 562ff2d2), cut to what matters:
         it writes its own {session, tree} from its own path, calls appendMessage with the
         two arguments it always passed, and reports the stamp IT wrote."""
         f = Path(tree) / "_ops" / "commons" / "board-post.mjs"

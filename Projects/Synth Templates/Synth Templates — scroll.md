@@ -23,7 +23,7 @@ forward_vector: "I am Synth Templates' scroll — the one page that always opens
 - **Waiting on you:** 2 open asks
 - **Ready to advance:** no unread answers
 - **Last shipped:** 2026-12-01 (2 days ago) — I checked every card's written rhythm against what the site's voice plays. Two were wrong, both are fixed, and seven cards now play as written. (`synth-templates-steward-034`)
-- **Last commit touching this project:** 2026-12-03 `753e3ff8` — edit(Synth Templates): a door on the project page: the catalog's address near the top, and what to do when it does not load
+- **Last commit touching this project:** 2026-12-03 `01a94956` — edit(Synth Templates): a door on the project page: the catalog's address near the top, and what to do when it does not load
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
 - **Runs:** 12 runs on 4 days, counted from the ledger's run lines
@@ -142,7 +142,7 @@ _Left rough:_ Not verified: whether the steward's cycle prompt leaves a withdraw
 <!-- scroll:entry id="synth-templates-2026-12-03-pluck-bass-medium-short" -->
 ### 2026-12-03 — Pluck Bass slowed so the note can be heard, on a new time word: medium short
 
-The question the entry below left for Loudon, answered. His review note: "envelopes are running too fast, we can't hear the note at all." Asked "Add a time word between short and medium for Pluck Bass, or use the existing words?", he said: "Add the word". Commit `6061b20c`. Not a plan move.
+The question the entry below left for Loudon, answered. His review note: "envelopes are running too fast, we can't hear the note at all." Asked "Add a time word between short and medium for Pluck Bass, or use the existing words?", he said: "Add the word". Commit `a5e81c10`. Not a plan move.
 
 **What his yes covers, and what it does not.** He agreed to a new word. Its name, `medium short`, and its numbers, 0.2 s on the Moog curve (between `short` at 0.099 s and `medium` at 0.575 s) and 0.13 s on the linear one, are the working session's, set by reasoning. He was told them and that he can rename or re-sit them; he has not answered on those. So the word sits in two tables he has heard, marked on its own line as ASSUMED and not yet heard, and the Vocabulary page now shows that mark on the word, with its own box to tick when he has sat it.
 
@@ -156,7 +156,7 @@ _A find, not acted on:_ 24 other cards have a struck or plucked amplitude envelo
 <!-- scroll:entry id="synth-templates-2026-12-03-voice-second-pass" -->
 ### 2026-12-03 — The voice, second pass: real hard sync, a detune that is heard, a mixer with headroom, the computer keyboard as in Live
 
-Three more of the notes Loudon sent during the first pass, fixed in the site's voice and its keys (`ac936b3c`), and the reference set written again (`3194b121`). The go-ahead is the same carried-forward reading as the sheets' second pass: his morning's "Fix them now", taken by the working session to cover these; not a fresh yes.
+Three more of the notes Loudon sent during the first pass, fixed in the site's voice and its keys (`887e2c91`), and the reference set written again (`865fa8d5`). The go-ahead is the same carried-forward reading as the sheets' second pass: his morning's "Fix them now", taken by the working session to cover these; not a fresh yes.
 
 - Reese Bass: "the sound distorts on some notes. A reece bass should be monophonic." The card was already mono; what he heard was tails stacking at note changes, cut since this morning. Looking further found two things. A lone oscillator's detune word had been ignored, so the Reese's two saws never beat; eleven cards carried one. And two full saws could add to twice full scale: the mixer now scales its sum so that everything lined up at once is one full-scale wave.
 - Sync Bass: "This sounds like a noisey mess during the first portion of the sound. Lets examine our sync algorhithm." Sync was being played as FM. It is now true hard sync for a saw slave, on all four sync cards; no card changed.
@@ -174,7 +174,7 @@ _Left rough:_ Nobody has heard any of it: not the sync, not the beating saws, no
 <!-- scroll:entry id="synth-templates-2026-12-03-sheets-second-pass" -->
 ### 2026-12-03 — The sheets, second pass: the mixer in the oscillators' order, Keyboard wires as trunks, labels that say amount
 
-Three of the notes Loudon sent while the first pass was landing, fixed in the generator and redrawn (`dbc2e27a`). His "Fix them now" was said of the first notes; the working session carried it forward to these, of the same kind, after he said "I added some more comments". That is its reading, not a fresh yes.
+Three of the notes Loudon sent while the first pass was landing, fixed in the generator and redrawn (`4095fe25`). His "Fix them now" was said of the first notes; the working session carried it forward to these, of the same kind, after he said "I added some more comments". That is its reading, not a fresh yes.
 
 - Organ Bass: "the mixer has confusing input order, match the vertical order of the oscillators to the vertical order of mixer inputs." Mixer inputs now stand in the sources' vertical order on every sheet; wires crossing on the way into a mixer, 8 on 5 sheets to 0. This closes the Organ Bass and Sub Drone with Overtones item the entry below left rough.
 - FM Bass: "keyboard output wires are a mess, very hard to follow what is going where." Each Keyboard jack leaves as one trunk with junction dots, and wires for the first column wrap round the Keyboard. Keyboard-wire crossings, 329 on 146 sheets to 195 on 127.

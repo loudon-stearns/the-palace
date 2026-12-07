@@ -22,7 +22,7 @@ forward_vector: "I am Meadows and an Artist's Career's scroll — the one page t
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
 - **Last shipped:** 2026-12-07 (today) — Lesson 3 is drafted: five working lives laid side by side as shapes on the ladder, a quick guess at your own shape, and three things to write. (`meadows-career-steward-044`)
-- **Last commit touching this project:** 2026-12-07 `964fd053` — steward(Meadows and an Artist's Career): cycle 17 — SPINNING UP. HOME: [Meadows and an Artist's Career](?deck=STATE&entry=P…
+- **Last commit touching this project:** 2026-12-07 `e6fb8adc` — steward(Meadows and an Artist's Career): cycle 17 — SPINNING UP. HOME: [Meadows and an Artist's Career](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
 - **Runs:** 6 runs on 3 days, counted from the ledger's run lines
