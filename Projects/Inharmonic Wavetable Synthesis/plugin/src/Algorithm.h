@@ -56,6 +56,8 @@ namespace algo
     inline double cents (int m, int fl, int fr, int s) { return constants::kCents[((m * 2 + fl) * kNF + fr) * kNP + s]; }
     inline double own   (int m, int fl, int fr, int s) { return constants::kOwn[((m * 2 + fl) * kNF + fr) * kNP + s]; }
     inline double mask  (int m, int fl, int s)         { return constants::kMask[(m * 2 + fl) * kNP + s]; }
+    // a partial's level between two frames, blended by power so the voice's power runs straight between them
+    inline double pmix  (double x, double y, double a)  { return std::sqrt ((1.0 - a) * x * x + a * y * y); }
     inline double times (int m, int fr)                { return constants::kTimes[m * kNF + fr]; }
     inline double organ (int fr, int s)                { return constants::kOrgan[fr * kNP + s]; }
 
@@ -158,10 +160,10 @@ namespace algo
                         double A;
                         if (wall == 0)
                             A = (olo >= kNO - 1 ? organ (kNO - 1, s)
-                                                : organ (olo, s) * (1.0 - oa) + organ (olo + 1, s) * oa) * mask (mat, fil, s);
+                                                : pmix (organ (olo, s), organ (olo + 1, s), oa)) * mask (mat, fil, s);
                         else
                             A = lo >= kNF - 1 ? own (mat, fil, kNF - 1, s)
-                                              : own (mat, fil, lo, s) * (1.0 - a) + own (mat, fil, lo + 1, s) * a;
+                                              : pmix (own (mat, fil, lo, s), own (mat, fil, lo + 1, s), a);
                         if (! (f < 0.45 * sr)) A = 0.0;
                         vo.damp[(size_t) s] = (A * vo.vel - vo.amp[(size_t) s]) / kK;
                         const double tau = decay / (1.0 + 0.07 * (nn - 1.0));

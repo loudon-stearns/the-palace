@@ -218,6 +218,14 @@ function lerpFrames(tab, pos){
   for(let k=0;k<NP;k++) out[k] = tab[lo][k]*(1-a) + tab[hi][k]*a;
   return out;
 }
+// partial levels blend by power, so the voice's power runs straight between frames
+function powFrames(tab, pos){
+  const nf = tab.length, fi = Math.min(Math.max(pos,0),1)*(nf-1);
+  const lo = Math.floor(fi), hi = Math.min(lo+1,nf-1), a = fi-lo;
+  const out = new Float32Array(NP);
+  for(let k=0;k<NP;k++){ const x=tab[lo][k], y=tab[hi][k]; out[k] = Math.sqrt((1-a)*x*x + a*y*y); }
+  return out;
+}
 
 // ── audio ────────────────────────────────────────────────────────────────
 let ctx=null, master=null, voices=[], t0=performance.now();
@@ -253,7 +261,7 @@ function play(freqs){
 function stopAll(){ if(!ctx) return; voices.forEach(v=>killVoice(v)); voices=[]; }
 
 // ── control loop: the two clocks ─────────────────────────────────────────
-let cur = {A:lerpFrames(WTA,S.ta), C:lerpFrames(WTB[S.wtb],S.tb), bd:S.bd, tb:S.tb, ta:S.ta};
+let cur = {A:powFrames(WTA,S.ta), C:lerpFrames(WTB[S.wtb],S.tb), bd:S.bd, tb:S.tb, ta:S.ta};
 function tick(){
   const secs=(performance.now()-t0)/1000;
   let ta=S.ta, tb=S.tb, bd=S.bd;
@@ -263,7 +271,7 @@ function tick(){
   if(voices.length && ctx) age = ctx.currentTime - voices[0].born;
   if(S.mode==='strike' && voices.length) tb = Math.pow(Math.min(age/S.settle,1),0.6);
   else if(S.tbLfo) tb = 0.5-0.5*Math.cos(2*Math.PI*0.09*secs);
-  const A=lerpFrames(WTA,ta), C=lerpFrames(WTB[S.wtb],tb);
+  const A=powFrames(WTA,ta), C=lerpFrames(WTB[S.wtb],tb);
   cur={A,C,bd,tb,ta};
   if(ctx && voices.length){
     const now=ctx.currentTime;

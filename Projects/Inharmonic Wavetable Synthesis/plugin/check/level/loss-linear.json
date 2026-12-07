@@ -1,0 +1,151 @@
+{
+ "law": "linear",
+ "rows": {
+  "organ wall (48 frames)": {
+   "median_mid_db": -0.474303107660699,
+   "worst_db": -2.058542799967122,
+   "worst_pair": 46
+  },
+  "piano-A2 own, rank": {
+   "median_mid_db": -0.028419593649706452,
+   "worst_db": -0.8563765985607139,
+   "worst_pair": 14
+  },
+  "organ x piano-A2 mask, rank": {
+   "median_mid_db": -0.474303107660699,
+   "worst_db": -2.058542799967122,
+   "worst_pair": 46
+  },
+  "piano-A2 own, nearest": {
+   "median_mid_db": -0.028419593649706452,
+   "worst_db": -0.8563765985607139,
+   "worst_pair": 14
+  },
+  "organ x piano-A2 mask, nearest": {
+   "median_mid_db": -0.4743030912642141,
+   "worst_db": -2.0624255013437183,
+   "worst_pair": 46
+  },
+  "piano-A4 own, rank": {
+   "median_mid_db": -0.06698346444283079,
+   "worst_db": -1.397759244778305,
+   "worst_pair": 11
+  },
+  "organ x piano-A4 mask, rank": {
+   "median_mid_db": -0.474303107660699,
+   "worst_db": -2.058542799967122,
+   "worst_pair": 46
+  },
+  "piano-A4 own, nearest": {
+   "median_mid_db": -0.06698346444283079,
+   "worst_db": -1.397759244778305,
+   "worst_pair": 11
+  },
+  "organ x piano-A4 mask, nearest": {
+   "median_mid_db": -0.4367767844804263,
+   "worst_db": -2.086318974221487,
+   "worst_pair": 46
+  },
+  "piano-C6 own, rank": {
+   "median_mid_db": -0.44136708369443695,
+   "worst_db": -2.4440025296592185,
+   "worst_pair": 7
+  },
+  "organ x piano-C6 mask, rank": {
+   "median_mid_db": -0.474303107660699,
+   "worst_db": -2.058542799967122,
+   "worst_pair": 46
+  },
+  "piano-C6 own, nearest": {
+   "median_mid_db": -0.44136708369443695,
+   "worst_db": -2.4440025296592176,
+   "worst_pair": 7
+  },
+  "organ x piano-C6 mask, nearest": {
+   "median_mid_db": -0.4636719884037652,
+   "worst_db": -2.1750711332229717,
+   "worst_pair": 46
+  },
+  "bell-brooklyn-C6 own, rank": {
+   "median_mid_db": -0.19688404505926985,
+   "worst_db": -13.010299956639816,
+   "worst_pair": 14
+  },
+  "organ x bell-brooklyn-C6 mask, rank": {
+   "median_mid_db": -0.4743029686482347,
+   "worst_db": -2.0750593876997043,
+   "worst_pair": 46
+  },
+  "bell-brooklyn-C6 own, nearest": {
+   "median_mid_db": -0.1502459042782008,
+   "worst_db": -13.010299956639816,
+   "worst_pair": 14
+  },
+  "organ x bell-brooklyn-C6 mask, nearest": {
+   "median_mid_db": -0.45674101275032514,
+   "worst_db": -2.179366707948658,
+   "worst_pair": 46
+  },
+  "vibraphone-C4 own, rank": {
+   "median_mid_db": -0.11524829457352102,
+   "worst_db": -8.439047008909814,
+   "worst_pair": 13
+  },
+  "organ x vibraphone-C4 mask, rank": {
+   "median_mid_db": -0.4361010929623519,
+   "worst_db": -2.1470736877625605,
+   "worst_pair": 46
+  },
+  "vibraphone-C4 own, nearest": {
+   "median_mid_db": -0.11520988352472632,
+   "worst_db": -8.439471920999907,
+   "worst_pair": 13
+  },
+  "organ x vibraphone-C4 mask, nearest": {
+   "median_mid_db": -0.4630995628446454,
+   "worst_db": -2.214815266209234,
+   "worst_pair": 46
+  },
+  "marimba-C3 own, rank": {
+   "median_mid_db": -0.05028686991421589,
+   "worst_db": -0.882384905613519,
+   "worst_pair": 14
+  },
+  "organ x marimba-C3 mask, rank": {
+   "median_mid_db": -0.4694851765165969,
+   "worst_db": -2.2603658114044465,
+   "worst_pair": 46
+  },
+  "marimba-C3 own, nearest": {
+   "median_mid_db": -0.05028342683003091,
+   "worst_db": -0.8823849056135197,
+   "worst_pair": 14
+  },
+  "organ x marimba-C3 mask, nearest": {
+   "median_mid_db": -0.4010438747276971,
+   "worst_db": -2.670219439917477,
+   "worst_pair": 46
+  },
+  "singing-bowl-D4 own, rank": {
+   "median_mid_db": -0.23332441373781765,
+   "worst_db": -1.8597185038377573,
+   "worst_pair": 14
+  },
+  "organ x singing-bowl-D4 mask, rank": {
+   "median_mid_db": -0.4304787356437695,
+   "worst_db": -2.1555646284442234,
+   "worst_pair": 46
+  },
+  "singing-bowl-D4 own, nearest": {
+   "median_mid_db": -0.23385823815958734,
+   "worst_db": -1.859760219709864,
+   "worst_pair": 14
+  },
+  "organ x singing-bowl-D4 mask, nearest": {
+   "median_mid_db": -0.34657160572510914,
+   "worst_db": -3.287379432034645,
+   "worst_pair": 22
+  }
+ },
+ "worst": -13.010299956639816
+}

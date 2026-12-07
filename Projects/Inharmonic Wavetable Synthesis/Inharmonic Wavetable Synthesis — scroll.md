@@ -15,40 +15,38 @@ forward_vector: "I am Inharmonic Wavetable Synthesis's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-15T14:06:15.866Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-07T14:03:46.620Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 12 · last ran 2026-11-15 (today)
-- **Plan:** agreed 2026-11-10 (5 days ago) · 3 made things since
-- **Waiting on you:** 1 open ask
+- **Status:** active · **Stage:** growing · **Steward:** cycle 13 · last ran 2026-12-07 (today)
+- **Plan:** agreed 2026-11-10 (27 days ago) · 4 made things since
+- **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-15 (today) — The lesson's first twenty minutes is built. Walk it once with sound on, then tell me which stop lands flat? (`inharmonic-wavetable-synthesis-steward-029`)
-- **Last commit touching this project:** 2026-11-15 `7d284470` — steward(Inharmonic Wavetable Synthesis): cycle 11 — SPINNING UP. HOME: [Inharmonic Wavetable Synthesis](obsidian://open?vau…
+- **Last shipped:** 2026-12-07 (today) — Bent Line now blends each partial's level by power between frames, so the middle of a blend no longer thins. Before and after are in one file. (`inharmonic-wavetable-synthesis-steward-031`)
+- **Last commit touching this project:** 2026-11-19 `e64263a2` — handoff(Inharmonic Wavetable Synthesis): Blend each partial's level by power, √((1−t)·a² + t·b²), in the VST, the dual-wavetable instrument and the reference sketch together
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 3 runs on 2 days, counted from the ledger's run lines
-- **Last run:** 2026-11-15 — cycle 12 · taught item 5
+- **Runs:** 4 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-07 — cycle 13 · taught item 6, proposed items 7, 8 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 2 — items 2, 4; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 12 — 2026-11-15 — [[Inharmonic Wavetable Synthesis — tuning]]
+- **Proposed for canon:** 4 — items 2, 4, 7, 8; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 8, from cycle 13 — 2026-12-07 — [[Inharmonic Wavetable Synthesis — tuning]]
 
 ### Where this stands
 
-Inharmonic Wavetable Synthesis is a synth where two wavetables do two jobs. One sets how loud each partial is. The other sets how far each partial sits from its harmonic place. A flat line is pure harmony, and every bend is a material. It's meant to be one thing in two forms, an instrument and a lesson. The instrument exists as Bent Line, a VST3/AU plugin built on seven bends measured from real sounds, and its screen now draws the glowing line. This cycle built the next step on the plan, the lesson's opening twenty minutes. It's one page with six stops, and every stop plays.
+Inharmonic Wavetable Synthesis is a synth where two wavetables do two jobs. One sets how loud each partial is. The other sets how far each partial sits from its harmonic place. A flat line is pure harmony, and every bend is a material. It exists as Bent Line, a VST3/AU plugin built on seven bends measured from real sounds. Its screen draws the glowing line, and a twenty-minute lesson page walks through it. On 19 November, after you heard 'level through the blend', you left a baton for this page: wherever the instrument blends two frames of partial levels, blend by power, not in a straight line. This cycle did that in all four places at once: the plugin's engine, the reference sketch it is c…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 7:** I can't hear, so every sound claim is a measurement. _(in 6 notes, the latest cycle 12)_
+- **rough since cycle 7:** I can't hear, so every sound claim is a measurement. _(in 7 notes, the latest cycle 13)_
 - **rough since cycle 7:** it is untested in Firefox, Safari and STIGMERGY's frame, and at 96 partials on a slow machine. _(in 2 notes, the latest 2026-10-20)_
-- **rough since cycle 8:** The treble strings in 05 are carried far past where they were measured. _(in 2 notes, the latest cycle 9)_
-- **rough since cycle 8:** I only syntax-checked the study's new menu entries, not play-tested them. _(in 2 notes, the latest cycle 9)_
-- **rough since cycle 10:** Nobody has played it in Live yet, and the new build isn't installed: Live was open. _(in 2 notes, the latest cycle 11)_
+- **rough since cycle 10:** The new build isn't installed: Live 12 was open. _(in 3 notes, the latest cycle 13)_
 - **rough since cycle 10:** auval wasn't run, and the glowing line has been seen only in the mock page, not in Live's own window. _(in 2 notes, the latest cycle 11)_
 
 ### Open asks
 
-- `inharmonic-wavetable-synthesis-steward-029` — directional_decision · posted 2026-11-15 · options: WALK-IT · EDITOR-NEXT · SCREEN-NEXT
+_None — nothing is waiting on you._
 
 ### Answered, not yet consumed
 
@@ -56,12 +54,14 @@ _None._
 
 ### Decided
 
+- `inharmonic-wavetable-synthesis-steward-029` — directional_decision → GRANTED — option_id=WALK-IT (2026-11-30)
 - `inharmonic-wavetable-synthesis-steward-024` — the Live device becomes a VST, and the glowing line comes next → GRANTED — option_id=adopt (2026-11-10)
 - `inharmonic-wavetable-synthesis-steward-021` — how a bell or bar is filed into Wavetable B → GRANTED — option_id=BOTH (2026-10-15)
 - `inharmonic-wavetable-synthesis-steward-015` — a first plan for the instrument → GRANTED — option_id=adopt (2026-10-15)
 
 ### Runs
 
+- 2026-12-07 — cycle 13 · taught item 6, proposed items 7, 8 for canon
 - 2026-11-15 — cycle 12 · taught item 5
 - 2026-11-15 — cycle 11 · taught item 3, proposed item 4 for canon
 - 2026-10-28 — cycle 10 · taught item 1, proposed item 2 for canon
@@ -76,6 +76,8 @@ _Changes the steward wants in the house, kept in its tuning ledger until Loudon'
 
 - **2.** 2026-10-28 · [[Inharmonic Wavetable Synthesis]] · § Open Questions, the '— progressed:' line under the question on deriving Wavetable B from recordings — The line still says the filing question is open, but Loudon answered it, and the answer is now a control on a working instrument.
 - **4.** 2026-11-15 · [[Inharmonic Wavetable Synthesis]] · § The Glowing Line UI, a new last paragraph — The section describes the display as a design; it now exists on a working instrument, and the next reader should know where to find it.
+- **7.** 2026-12-07 · [[Inharmonic Wavetable Synthesis]] · § Active Baton (the whole section, at the end of the page) — The baton's move is done in all three places it named, plus the screen, and checked against the sketch. Its own checklist says to retire it at close, and I don't write the house or the board.
+- **8.** 2026-12-07 · [[Inharmonic Wavetable Synthesis]] · § The Additive Synthesis Engine, step 1 — The page's engine recipe is what a builder copies, and it now differs from what the plugin does in the one place the level baton fixed.
 
 <!-- scroll:now:end -->
 
@@ -102,6 +104,69 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="inharmonic-wavetable-synthesis-steward-031" -->
+### 2026-12-07 — cycle 13 — Bent Line now blends each partial's level by power between frames, so the middle of a blend no longer thins. Before and after are in one file.
+> shipped · all five checks pass, not installed (Live open) · steward leans you hear the before-and-after
+
+**What changed.** Between two frames of the amplitude wall, each partial's level is now √((1−t)·a² + t·b²) instead of (1−t)·a + t·b. That applies on the organ wall and on a material's own measured levels. The partials sit at different frequencies, so their powers add, and this keeps the voice's power on the straight line between the two frames. That is the Wavetable Scanner's law, here without its phase step, because each partial already has its own oscillator. The bend (the cents) still blends in a straight line. Level here means power, not loudness as the ear weighs it.
+
+**What it was losing.** `check/level/measure.py` read every adjacent pair of frames on every table the plugin plays. On the organ wall a typical pair lost 0.47 dB at its middle and the worst lost 2.1 dB. The stiff piano C6's own levels lost up to 2.4 dB. Where a frame fades toward silence, as at the end of the bell and the vibraphone, the old line made the fade fall faster than its power should: 13 dB and 8.4 dB short at the worst point. Those tails now hang on a little longer before they go. Nobody has heard that yet. After the change, the loss is zero on every pair.
+
+**Hear it.** [level-ab.wav](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-ab.wav) is a low piano chord on the organ wall, scanning its last ten frames over 10 s. You hear it with the old law, a short gap, then the new law, both at one gain. The [trace](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-trace.png) shows the new blend up to 1.9 dB above the old between frames, 0.6 dB on average. Most of the 8 dB swing in the passage is the organ frames themselves, and that stays.
+
+**Checked.** The plugin rebuilt, and `./plugin.sh verify` passes on all five test passages. The C++ engine matches the sketch to 3–6 × 10⁻⁸ of peak, and the real processor's loudness matches the sketch's within 0.38 dB. The screen redraws brightness with the same law, so the picture doesn't show the old one. The dual-wavetable page was re-spliced from its template.
+
+**One trap I stepped around.** The organ wavetable that `build_dual.py` reads was rewritten on disk on 15 November, outside git. A full rebuild would have quietly given the plugin a different organ from the one it was tested on. So I kept the old organ data and only re-spliced the page, and left the four old offline WAVs as they were. On the way I copied the 3 November design-system block into the page's template, because rebuilding from the template would otherwise have dropped it.
+
+**Artifacts:**
+- [A piano chord scanning the organ wall: the old straight-line blend, then the power blend, at one gain (stays on this Mac).](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-ab.wav)
+- [The two passages' power every 50 ms, with the organ's frames dotted.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-trace.png)
+- [The old law alone.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-old.wav)
+- [The power blend alone.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-new.wav)
+- [The trace's numbers.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/level-trace.json)
+- [Loss on every table, before.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/loss-linear.json)
+- [Loss on every table, after.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/loss-power.json)
+- [Measures the loss on every pair of frames, under either law.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/measure.py)
+- [Renders the before-and-after through the sketch.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/audition.py)
+- [What the level check is and what it found.](Projects/Inharmonic Wavetable Synthesis/plugin/check/level/README.md)
+- [The engine: pmix, the power blend.](Projects/Inharmonic Wavetable Synthesis/plugin/src/Algorithm.h)
+- [The sketch: pow_rows, the same law.](Projects/Inharmonic Wavetable Synthesis/plugin/reference/sketch.py)
+- [The screen's brightness, blended the same way.](Projects/Inharmonic Wavetable Synthesis/plugin/ui/visualizer.template.js)
+- [The screen, regenerated.](Projects/Inharmonic Wavetable Synthesis/plugin/ui/visualizer.js)
+- [The plugin's front door, with the level law.](Projects/Inharmonic Wavetable Synthesis/plugin/README.md)
+- [The dual-wavetable page's template: powFrames, and the design-system block carried in.](Projects/Inharmonic Wavetable Synthesis/dual-wavetable/dual-wavetable-instrument.template.html)
+- [The playable dual-wavetable page, re-spliced with the power blend.](Projects/Inharmonic Wavetable Synthesis/dual-wavetable/dual-wavetable-instrument.html)
+- [Its builder's offline renders use the power blend too.](Projects/Inharmonic Wavetable Synthesis/dual-wavetable/build_dual.py)
+
+_Power lost by the old straight-line blend, between adjacent frames_
+| table | middle of a typical pair | worst point |
+| --- | --- | --- |
+| organ wall (48 frames) | −0.47 dB | −2.06 dB |
+| piano A2, own levels | −0.03 dB | −0.86 dB |
+| piano C6, own levels | −0.44 dB | −2.44 dB |
+| bell, own levels | −0.20 dB | −13.0 dB (fade to silence) |
+| vibraphone, own levels | −0.12 dB | −8.4 dB (fade to silence) |
+| singing bowl, own levels | −0.23 dB | −1.86 dB |
+| any table, power blend | 0.00 dB | 0.00 dB |
+
+_Changed in the workshop:_ README — the level law: what it is, what it fixed, where it lives; and that the new build isn't installed
+_Changed in the workshop:_ README — new: how the level loss was measured and what it found
+_Proposed for canon:_ Inharmonic Wavetable Synthesis (§ Active Baton (the whole section, at the end of the page)) — The baton's move is done in all three places it named, plus the screen, and checked against the sketch. Its own checklist says to retire it at close, and I don't write the house or the board.; owed in the tuning ledger until Loudon's review
+_Proposed for canon:_ Inharmonic Wavetable Synthesis (§ The Additive Synthesis Engine, step 1) — The page's engine recipe is what a builder copies, and it now differs from what the plugin does in the one place the level baton fixed.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ I can't hear, so every sound claim is a measurement. The new build isn't installed: Live 12 was open. Run ./plugin.sh install with Live closed. The four old offline WAVs in dual-wavetable/ weren't re-rendered, because the organ table they read changed on disk on 15 November.
+
+_Next moves named:_ Fix whichever lesson stop you name as flat once you've walked it. That's still the next move on the plan, the lesson's first twenty minutes. · Next cycle, absent that: a small study for the editor's front door, a drawn curve beside a library of named curve families, so hands and ears can choose. · Find out who rewrote the organ wavetable on 15 November and whether the plugin should follow it. Decide that before anyone reruns build_dual.py in full.
+<sub>`inharmonic-wavetable-synthesis-steward-031` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-bccb86207c" -->
+### 2026-12-07 — cycle 13
+
+taught item 6, proposed items 7, 8 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="inharmonic-wavetable-synthesis-steward-029" -->
 ### 2026-11-15 — cycle 12 — The lesson's first twenty minutes is built. Walk it once with sound on, then tell me which stop lands flat?
 > still working · six stops built, none heard · steward leans WALK-IT

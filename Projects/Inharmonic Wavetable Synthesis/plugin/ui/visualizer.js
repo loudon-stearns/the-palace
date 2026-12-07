@@ -51,6 +51,13 @@ const BL_DATA = {
     const lo = Math.floor(pos), a = pos - lo;
     return lo >= n - 1 ? get(n - 1, s) : get(lo, s) * (1 - a) + get(lo + 1, s) * a;
   };
+  // levels blend by power, as the engine does: sqrt((1-a)*x^2 + a*y^2)
+  const plerp = (get, pos, n, s) => {
+    const lo = Math.floor(pos), a = pos - lo;
+    if (lo >= n - 1) return get(n - 1, s);
+    const x = get(lo, s), y = get(lo + 1, s);
+    return Math.sqrt((1 - a) * x * x + a * y * y);
+  };
   function noteName(f) {
     if (!(f > 0)) return "";
     const m = Math.round(69 + 12 * Math.log2(f / 440));
@@ -118,8 +125,8 @@ const BL_DATA = {
     const c = new Float32Array(NP), A = new Float32Array(NP), live = new Float32Array(NP);
     for (let s = 0; s < NP; ++s) {
       c[s] = bend * lerp((fr, q) => cents(mat, fil, fr, q), pos, NF, s);
-      A[s] = wall === 0 ? lerp(organ, apos * (NO - 1), NO, s) * mask(mat, fil, s)
-                        : lerp((fr, q) => own(mat, fil, fr, q), pos, NF, s);
+      A[s] = wall === 0 ? plerp(organ, apos * (NO - 1), NO, s) * mask(mat, fil, s)
+                        : plerp((fr, q) => own(mat, fil, fr, q), pos, NF, s);
       const f = (s + 1) * f0 * Math.pow(2, c[s] / 1200);
       const tau = decay / (1 + 0.07 * s);
       live[s] = f0 > 0 && f >= 0.45 * 44100 ? 0 : A[s] * vel * env * Math.exp(-age / tau);

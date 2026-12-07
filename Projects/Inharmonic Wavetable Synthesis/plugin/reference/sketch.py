@@ -92,6 +92,19 @@ def frame_pos(m, tt):
     return j + (tt - T[j]) / (T[j + 1] - T[j])
 
 
+def pow_rows(tab, pos, nrows):
+    """Partial levels between two frames, blended by power: sqrt((1-a)*x^2 + a*y^2).
+    The partials sit at different frequencies, so their powers add, and this holds the
+    voice's power on the straight line between the frames. A straight line through the
+    levels themselves falls short by a(1-a)*sum((x-y)^2), up to 2.4 dB on these tables."""
+    lo = int(math.floor(pos))
+    if lo >= nrows - 1:
+        return tab[nrows - 1].copy()
+    a = pos - lo
+    x = tab[lo]; y = tab[lo + 1]
+    return np.sqrt((1.0 - a) * x * x + a * y * y)
+
+
 def lerp_rows(tab, pos, nrows):
     lo = int(math.floor(pos))
     if lo >= nrows - 1:
@@ -166,9 +179,9 @@ def render(v, sr, inputs=None, notes=()):
                 f = n * vo.f0 * np.power(2.0, bend * c / 1200.0)
                 vo.inc = f / sr
                 if wall == 0:
-                    A = lerp_rows(ORGAN, apos * (NO - 1), NO) * MASK[mat, fil]
+                    A = pow_rows(ORGAN, apos * (NO - 1), NO) * MASK[mat, fil]
                 else:
-                    A = lerp_rows(OWN[mat, fil], vo.pos, NF)
+                    A = pow_rows(OWN[mat, fil], vo.pos, NF)
                 A = np.where(f < 0.45 * sr, A, 0.0)
                 vo.damp = (A * vo.vel - vo.amp) / K
                 tau = decay / (1.0 + 0.07 * (n - 1.0))

@@ -80,10 +80,22 @@ def interp_frames(table, pos):
     return table[lo].T * (1 - a) + table[hi].T * a
 
 
+def interp_power(table, pos):
+    """Partial levels between frames, blended by power: sqrt((1-a)*x^2 + a*y^2), so the
+    voice's power runs straight between frames (2026-12-07; was linear)."""
+    nfr = table.shape[0]
+    fi = np.clip(pos, 0, 1) * (nfr - 1)
+    lo = np.floor(fi).astype(int)
+    hi = np.minimum(lo + 1, nfr - 1)
+    a = (fi - lo)[None, :]
+    x, y = table[lo].T, table[hi].T
+    return np.sqrt((1 - a) * x * x + a * y * y)
+
+
 # ── the engine ──────────────────────────────────────────────────────────────
 def voice(f0, dur, wta, tauA, wtb, tauB, bdepth, env="hold"):
     t = np.arange(int(FS * dur)) / FS
-    A = interp_frames(wta, tauA(t))                    # (NP, T)
+    A = interp_power(wta, tauA(t))                    # (NP, T)
     C = interp_frames(wtb, tauB(t))
     bd = bdepth(t)[None, :] if callable(bdepth) else bdepth
     f = n[:, None] * f0 * np.power(2.0, bd * C / 1200.0)

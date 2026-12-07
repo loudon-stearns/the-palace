@@ -1,0 +1,151 @@
+{
+ "law": "power",
+ "rows": {
+  "organ wall (48 frames)": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 7
+  },
+  "piano-A2 own, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 6
+  },
+  "organ x piano-A2 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 7
+  },
+  "piano-A2 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 6
+  },
+  "organ x piano-A2 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 2
+  },
+  "piano-A4 own, rank": {
+   "median_mid_db": 9.64327466553287e-16,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 3
+  },
+  "organ x piano-A4 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 7
+  },
+  "piano-A4 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 14
+  },
+  "organ x piano-A4 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 2
+  },
+  "piano-C6 own, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 1
+  },
+  "organ x piano-C6 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 7
+  },
+  "piano-C6 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 1
+  },
+  "organ x piano-C6 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 14
+  },
+  "bell-brooklyn-C6 own, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 7
+  },
+  "organ x bell-brooklyn-C6 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 37
+  },
+  "bell-brooklyn-C6 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 2
+  },
+  "organ x bell-brooklyn-C6 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 7
+  },
+  "vibraphone-C4 own, rank": {
+   "median_mid_db": -4.821637332766436e-16,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 11
+  },
+  "organ x vibraphone-C4 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 0
+  },
+  "vibraphone-C4 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 0
+  },
+  "organ x vibraphone-C4 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 20
+  },
+  "marimba-C3 own, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 4
+  },
+  "organ x marimba-C3 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 1
+  },
+  "marimba-C3 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 2
+  },
+  "organ x marimba-C3 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 23
+  },
+  "singing-bowl-D4 own, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 0
+  },
+  "organ x singing-bowl-D4 mask, rank": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.410818666383218e-15,
+   "worst_pair": 18
+  },
+  "singing-bowl-D4 own, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -1.9286549331065747e-15,
+   "worst_pair": 0
+  },
+  "organ x singing-bowl-D4 mask, nearest": {
+   "median_mid_db": 0.0,
+   "worst_db": -2.8929823996598624e-15,
+   "worst_pair": 35
+  }
+ },
+ "worst": -2.8929823996598624e-15
+}

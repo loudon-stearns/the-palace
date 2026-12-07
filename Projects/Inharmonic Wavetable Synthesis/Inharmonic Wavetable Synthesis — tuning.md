@@ -46,3 +46,17 @@ What Inharmonic Wavetable Synthesis's steward cycles taught the page, and the ch
 
 5. At real piano stiffness Sethares' smoothest octave moves only 2 to 8 cents (1208¢ at piano C6's fit), so a teaching slider stopped at piano would show nearly nothing. Run it on to bar stiffness and say so in words. *(offered by the steward, cycle 12)*
 - run · 2026-11-15 · cycle 12 · taught item 5
+
+## From cycle 13 — 2026-12-07
+
+6. The organ wavetable build_dual.py reads lives outside git and was rewritten on 15 November, so a full rerun silently changes dual-data.json, the organ wall the plugin is built and checked on. Splice the page from the template alone unless the organ itself is meant to change. *(offered by the steward, cycle 13)*
+7. **Proposed for canon** · 2026-12-07 · [[Inharmonic Wavetable Synthesis]] · § Active Baton (the whole section, at the end of the page) · canon change owed *(proposed by the steward, cycle 13)*
+   Why: The baton's move is done in all three places it named, plus the screen, and checked against the sketch. Its own checklist says to retire it at close, and I don't write the house or the board.
+   Path: `Projects/Inharmonic Wavetable Synthesis.md`
+   > (remove the section: the level baton's move has landed. Also delete `Inharmonic Wavetable Synthesis — baton — level.md`, and close its card with `node _ops/stigmergy/close-handoff.mjs "Inharmonic Wavetable Synthesis" --commit <this cycle's commit>`.)
+8. **Proposed for canon** · 2026-12-07 · [[Inharmonic Wavetable Synthesis]] · § The Additive Synthesis Engine, step 1 · canon change owed *(proposed by the steward, cycle 13)*
+   Why: The page's engine recipe is what a builder copies, and it now differs from what the plugin does in the one place the level baton fixed.
+   Path: `Projects/Inharmonic Wavetable Synthesis.md`
+   > 1. Read amplitude Aₙ from current position in Wavetable A. Between two frames, blend each partial by power, Aₙ = √((1−t)·aₙ² + t·bₙ²), so the voice's power runs straight between them rather than thinning in the middle.
+
+- run · 2026-12-07 · cycle 13 · taught item 6, proposed items 7, 8 for canon

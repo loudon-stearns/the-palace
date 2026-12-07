@@ -12,6 +12,8 @@ Sixty-four partials a voice, eight voices. Partial n sits at `n · f0 · 2^(Bend
 
 Every 32 samples each voice recomputes its partials' increments, level targets (ramped over the next 32) and decays.
 
+**Levels blend by power** (2026-12-07, steward cycle 13, from the level baton of 2026-11-19). Between two frames of Wavetable A, on either wall, each partial's level is `√((1 − a)·x² + a·y²)`, not the straight line `(1 − a)·x + a·y`. The partials sit at different frequencies, so their powers add, and this keeps the voice's power on the straight line between the two frames. The straight line fell short by `a(1 − a)·Σ(x − y)²`: on the organ wall about 0.47 dB at the middle of a typical pair and 2.1 dB at the worst; on the stiff piano C6's own levels, 2.4 dB. Level here means power, not loudness as the ear weighs it. Wavetable B's cents still blend in a straight line. The same law is in the sketch (`pow_rows`), the engine (`pmix`), the screen (`plerp`) and `../dual-wavetable/`. Measured in `check/level/`.
+
 ## The checks (2026-10-28)
 
 `./plugin.sh all` passes: the C++ engine matches the sketch to 3–6 × 10⁻⁸ of peak on all five paths; the real processor keeps the sketch's loudness within 0.38 dB in every quarter second; strict codesign, pluginval at strictness 5, `auval -v aumu Bent Loud`, and the host check (every listed move changes the sound). `ui.py fit` passes at 920×540, 1000×600, 1600×1000.
@@ -31,6 +33,8 @@ The CRT draws the page's own picture. Partial number runs across, 1 to 64; the b
 - The host check splits its `hostcheck` moves on spaces, so a menu label with a space can't be reached from `plugin.json`. Hence "Own", not "Its own".
 
 ## Open
+
+- The power blend (2026-12-07) is built and verified (ALL GATES PASSED, engine = sketch to 3–6 × 10⁻⁸) but not installed: Live 12 was open. Run `./plugin.sh install` with Live closed.
 
 - Nobody has played it in Live yet.
 - The glowing line has been seen only in the mock page, not in Live's own window.
