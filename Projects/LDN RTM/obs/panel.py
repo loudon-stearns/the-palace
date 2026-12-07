@@ -3,6 +3,9 @@
 
     python3 panel.py [--port N] [--no-open]       then open http://127.0.0.1:4477
 
+Or one click: the LDN RTM app (~/Applications, Spotlight "LDN RTM") opens the panel, starting
+it first if it is not running. launcher/make-app.sh builds it, from the main checkout.
+
 Stdlib only; PyMuPDF (`fitz`), when installed, renders the source document's pages.
 Every button shells out to rtm.py and shows you exactly what it ran and what came
 back -- the panel never does anything rtm.py can't do from a shell, so there is one
