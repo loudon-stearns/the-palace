@@ -10,6 +10,7 @@ import LogDeck from './components/log/LogDeck.jsx';
 import TricksterDeck from './components/TricksterDeck.jsx';
 import QueuePanel from './components/queue/QueuePanel.jsx';
 import ProjectsDeck from './components/projects/ProjectsDeck.jsx';
+import DailyDeck from './components/daily/DailyDeck.jsx';
 import ScrollHost from './components/projects/ScrollHost.jsx';
 import CompanionHost from './components/CompanionHost.jsx';
 import { Banner } from './components/primitives.jsx';
@@ -190,6 +191,7 @@ export default function App() {
       if (k === 'l' || k === 'L') return setDeck('LOG');
       if (k === 't' || k === 'T') return setDeck('TRICKSTER');
       if (k === 'p' || k === 'P' || k === 'w' || k === 'W') return setDeck('PROJECTS');
+      if (k === 'd' || k === 'D') return setDeck('DAILY');
       if (k === '`' || k === '~') return toggleAgent();
       if (deck === 'QUEUE' && /^[1-6]$/.test(k)) {
         const idx = parseInt(k, 10) - 1;
@@ -274,6 +276,7 @@ export default function App() {
       { key: 'L', label: 'log' },
       { key: 'T', label: 'trickster' },
       { key: 'P', label: 'projects' },
+      { key: 'D', label: 'daily' },
     ];
     const trailing = [
       { key: '~', label: agentOpen ? 'close companion' : 'companion' },
@@ -299,6 +302,7 @@ export default function App() {
     if (k === 'L') return setDeck('LOG');
     if (k === 'T') return setDeck('TRICKSTER');
     if (k === 'P') return setDeck('PROJECTS');
+    if (k === 'D') return setDeck('DAILY');
     if (k === '~') return toggleAgent();
     if (k === 'R') return loadAll();
     if (deck === 'QUEUE') {
@@ -314,6 +318,7 @@ export default function App() {
     : deck === 'STATE' ? 'S'
     : deck === 'TRICKSTER' ? 'T'
     : deck === 'PROJECTS' ? 'P'
+    : deck === 'DAILY' ? 'D'
     : 'L';
 
   // What fills the screen: the open scroll, else the lit deck. The scroll's
@@ -352,6 +357,7 @@ export default function App() {
       )}
       {view === 'LOG' && <LogDeck />}
       {view === 'PROJECTS' && <ProjectsDeck onOpenScroll={openScroll} />}
+      {view === 'DAILY' && <DailyDeck />}
       {view === 'TRICKSTER' && (
         <TricksterDeck
           messages={visibleMessages}

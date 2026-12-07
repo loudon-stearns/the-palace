@@ -263,6 +263,24 @@ inside it.
 - His unsent words are kept in the browser (`localStorage`, `scrollreview:<Entry>:<section>`) until a send
   lands. The public read view shows none of this.
 
+## The DAILY deck — the Daily Page discussion navigator (2026-12-07)
+
+`[D]`, `?deck=daily`. One row a Daily Page morning, newest first: the day, the page, where it stands
+(open mornings bright, put-away ones dim). Click a row and Claude desktop switches to that morning's
+Code session. Asked for by Loudon on 2026-12-07.
+
+- **The list is the dealer's.** `GET /api/daily-pages` runs `deal.py --mornings --all --json`
+  (`_ops/daily-page/README.md` § Running the tools), which reads each morning's session id from the
+  app's own records on this Mac. Nothing here keeps a copy, so a new morning appears once its run
+  has named itself `Daily Page · <Entry>`. It takes about three seconds; `reload` asks again.
+- **Opening is a link.** `POST /api/daily-pages/open { session }` runs macOS `open` on
+  `claude://claude.ai/epitaxy/<session id>` (`server/daily-pages.js`). Only a `local_<uuid>` id gets
+  through, and as a POST the request guard holds it to this server's own pages. The link format is the
+  app's and undocumented: seen working on 2026-12-07 (Claude desktop 18.35363.2) for an open session
+  and an archived one, which opened and stayed archived. If an update breaks it, `SESSION_LINK` is the
+  one line to change. It works only on the Mac running the app, not from a phone.
+- Tests: `tests/unit/daily-pages.test.js`, `tests/integration/daily-pages-middleware.test.js`.
+
 ## Run
 
 From this directory (`_ops/stigmergy/app/`):
@@ -324,8 +342,8 @@ checkout are still two holders. Before a port is handed out, a probe connects on
 
 ## What this is, and is not
 
-**It is** STIGMERGY, the palace's operating terminal: five decks (STATE, QUEUE, LOG, TRICKSTER,
-PROJECTS), the scroll and the rich face, the lanes that run work (Companion, steward, regen,
+**It is** STIGMERGY, the palace's operating terminal: six decks (STATE, QUEUE, LOG, TRICKSTER,
+PROJECTS, DAILY), the scroll and the rich face, the lanes that run work (Companion, steward, regen,
 schedule), and the scripts that are the palace's one door to git (`scripts/palace-commit.mjs`,
 `palace-land.mjs`, `palace-push.mjs`). What each part does is the page's job:
 [STIGMERGY.md](../../../STIGMERGY.md) § The decks and § The lanes. The wire it speaks is

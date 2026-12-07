@@ -19,6 +19,7 @@ import { launchRoutes } from './api/launch.js';
 import { lensRoutes } from './api/lens.js';
 import { weaveRoutes } from './api/weave.js';
 import { schedulerRoutes } from './api/scheduler.js';
+import { dailyPagesRoutes } from './api/daily-pages.js';
 import { sessionsRoutes } from './api/sessions.js';
 import { richRoutes } from './api/rich.js';
 import { piecesRoutes } from './api/pieces.js';
@@ -38,6 +39,7 @@ const FAMILIES = [
   lensRoutes,
   weaveRoutes,
   schedulerRoutes,
+  dailyPagesRoutes,
   sessionsRoutes,
   richRoutes,
   piecesRoutes,
