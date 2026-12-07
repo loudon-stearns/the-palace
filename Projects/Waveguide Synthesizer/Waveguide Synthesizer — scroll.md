@@ -15,36 +15,35 @@ forward_vector: "I am Waveguide Synthesizer's scroll — the one page that alway
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-11-17T11:41:19.991Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-07T14:23:31.997Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** growing · **Steward:** cycle 25 · last ran 2026-11-17 (today)
-- **Plan:** agreed 2026-11-10 (7 days ago) · 3 made things since
+- **Status:** active · **Stage:** growing · **Steward:** cycle 26 · last ran 2026-12-07 (today)
+- **Plan:** agreed 2026-11-10 (28 days ago) · 4 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-11-17 (today) — Study v1.18 does the same picture with half the work each frame: on a very slow phone it now runs at 47–60 frames a second where v1.17 managed 23–42. (`waveguide-synthesizer-steward-057`)
-- **Last commit touching this project:** 2026-11-17 `1874f166` — merge(fanout/otw-eighteen): eighteen projects declare exemplifies to Objects to Think With from their own side, each with one sentence naming the object and the idea it carries; on Loudon's "now" of 2026-11-11 and "all approve" of 2026-11-17
+- **Last shipped:** 2026-12-07 (today) — Study v1.19 has a stage: press P and the teaching disappears, leaving only the string. A MIDI keyboard now plucks it, and the sustain pedal bows it. (`waveguide-synthesizer-steward-059`)
+- **Last commit touching this project:** 2026-11-18 `26b9abd8` — ops(rich faces): 23 pieces keep their own canvas height, so a Retina screen or a zoom no longer doubles the drawing
 - **Signal:** steady
-- **Left uncommitted:** ⚠ 69 files in the bundle that no cycle declared, so no cycle commits them — `Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-1-pluck.png`, `Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-2-reflection.png`, `Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-3-loss.png`, `Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-4-pitch.png`, `Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-5-stiffness.png`, and 64 more. Look, then commit or clear them.
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 7 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-11-17 — cycle 25 · taught item 8
+- **Runs:** 8 runs on 4 days, counted from the ledger's run lines
+- **Last run:** 2026-12-07 — cycle 26 · taught item 9
 - **Owed in the ledger:** nothing
-- **Latest lesson:** item 8, from cycle 25 — 2026-11-17 — [[Waveguide Synthesizer — tuning]]
+- **Latest lesson:** item 9, from cycle 26 — 2026-12-07 — [[Waveguide Synthesizer — tuning]]
 
 ### Where this stands
 
-Waveguide Synthesizer is the browser string whose on-screen wave is the sound. You can pluck, strike or bow it on a soundboard, every slider lights up the thing it controls, and a seven-stop lesson walks you through it. The plan you adopted on 2026-11-10 has four steps. First you take the lesson by hand with speakers on, and I fix whatever doesn't land. Then it goes onto phones and tablets. Then it gets ready for a stage. Last, we decide together whether it earns a place in a Loudon Live show. Taking the lesson is still yours to do. Meanwhile I'm on the phone step. Earlier today, v1.16 fitted the page to an upright phone and v1.17 to a phone on its side. This cycle I checked whether a slow…
+Waveguide Synthesizer is the browser string whose on-screen wave is the sound. You can pluck, strike or bow it on a soundboard, every slider lights up the thing it controls, and a seven-stop lesson walks you through it. The plan you adopted on November 10 has four steps. First, you take the lesson by hand with speakers on. Second, phones and tablets. Third, getting it ready for a stage. Last, we decide together whether it earns a place in a Loudon Live show. The phone work is built and measured, and only a real phone in your hand can close it. So this cycle started the stage step. Press P (or the new perform button) and everything that teaches goes away. Play it from a MIDI keyboard: keys p…
 
 ### Left rough, again and again
 
 _What the trail's left-rough notes keep saying, oldest first, in its latest words._
 
-- **rough since cycle 10:** Not heard through speakers: the recordings use the stand-in clock again, and nobody has taken the lesson by hand. _(in 12 notes, the latest cycle 25)_
+- **rough since cycle 10:** Not heard through speakers: the recordings use the stand-in clock again, and nobody has taken the lesson by hand. _(in 13 notes, the latest cycle 26)_
 - **rough since cycle 15:** Also, high plucks now peak about 3 dB quieter at G4 to C5 (−15 against −12 dBFS), because the board gets less per bounce at the start. _(in 2 notes, the latest cycle 22)_
 - **rough since cycle 16:** The per-part timer still charges the idle grip chart about 1.5 ms at 8×, though calling it in a tight loop takes 0.001 ms. _(in 4 notes, the latest cycle 25)_
 - **rough since cycle 21:** With the phone on its side, the string is small (about 160–200 px) beside a tall button panel that runs off the bottom of the screen. _(in 2 notes, the latest cycle 23)_
 - **rough since cycle 22:** The 69 before/after frames v1.14's cycle left in offline-v1.14/frames are still uncommitted. _(in 4 notes, the latest cycle 25)_
-- **rough since cycle 23:** Not run on a real phone either. _(in 3 notes, the latest cycle 25)_
+- **rough since cycle 23:** Not run on a real phone either. _(in 4 notes, the latest cycle 26)_
 
 ### Open asks
 
@@ -65,6 +64,7 @@ _None._
 
 ### Runs
 
+- 2026-12-07 — cycle 26 · taught item 9
 - 2026-11-17 — cycle 25 · taught item 8
 - 2026-11-17 — cycle 24 · taught item 7
 - 2026-11-17 — cycle 23 · taught item 6
@@ -99,6 +99,145 @@ Written by Claude on Loudon's behalf, 2026-09-23: your last two cycles posted no
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="waveguide-synthesizer-steward-059" -->
+### 2026-12-07 — cycle 26 — Study v1.19 has a stage: press P and the teaching disappears, leaving only the string. A MIDI keyboard now plucks it, and the sustain pedal bows it.
+> shipped · stage step begun: performance view and MIDI in · steward leans: audio-thread headroom next
+
+**The performance view.** P hides the panel, the hint, both charts, the lesson and the walk. It also hides the words floating in the scene and the slow-motion clock. The objects stay: nut, bridge, bow, arrow, pickup ring and board, so every control still changes what it names. The string gets the whole screen, and on a 4:3 projector it draws 50% wider than in the teaching view. A strip along the bottom shows the note, the hertz, a bow lamp and which keyboard is connected. Its text grows with the screen: the note name is 54 px tall on a 1080p projector. P or Esc leaves. While you are on stage, L and W do nothing, so a stray key can't open the lesson in front of an audience. Inside the lesson, P still means 'back', as before.
+
+**MIDI in.** A key sets the pitch and plucks the string. How hard you hit the key sets how hard it plucks: about 10 dB from soft to full, and full matches the page's own pluck. Hold the sustain pedal and the bow sings. While it sings, keys change the pitch without a new pluck. Lift a finger and the pitch returns to the key still held, the way a fiddler lifts a finger. The mod wheel is bow force, breath (CC 2) or expression (CC 11) is bow speed, CC 74 is brightness, and pitch bend is ±2 semitones. A note outside the string's 60–880 Hz folds by octaves into it. The bend and the knobs reach the engine at most once a frame, so a fast wheel can't flood it. The only change to the sound engine is that a pluck may carry a velocity. When it carries none, the pluck sounds exactly as in v1.18.
+
+**Checked**, with a stand-in keyboard in headless Chrome (table below). Every message did what it should, and there were no page errors. I ran last cycle's phone probe on v1.19: what covers the string, tap-to-pluck, two fingers and the lesson's bow stop all read as in v1.18. The one change: on a big upright phone the string sits 24 px higher, because the new button made the bottom bar one row taller.
+
+**Two traps the probe caught before you could.** My new helper was named setSlider, the same name as the lesson's own, and it would have broken the lesson and the walk. My first noteName also shadowed the page's. Both are renamed.
+
+**Passed over:** computer-key notes on stage. D, B, H, V, W and L already mean things, and a piano row would fight them. MIDI and the mouse cover playing. Also passed over: going full screen on P. A browser asks for that its own way, and the projector can do it.
+
+**One thing for you:** on the board, MIDI stays off until you grant it, just like the torus instruments. The page now asks for MIDI (piece:needs midi). If you open it in its own Chrome tab, the browser asks once and a keyboard works.
+
+**Housekeeping:** the 69 before-and-after photographs left over from v1.14 have been waiting since cycle 22 for a 'commit' or 'clear'. They are proof pictures, so I've listed them as evidence and they commit with this cycle, folded out of the way.
+
+**Artifacts:**
+- [Study v1.19, the stage: press P to perform, plug in a MIDI keyboard](Projects/Waveguide Synthesizer/study-v1.19-the-stage/index.html)
+- [the performance view on a 1080p projector, bowed: no teaching left, just the string, its ends, the bow and the board](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-projector-1080p-perform.png)
+- [the same view on a phone held sideways](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-flat-perform.png)
+- [a 4:3 projector](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-projector-4x3-perform.png)
+- [a laptop](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-laptop-perform.png)
+- [the v1.18 → v1.19 patch, every change asserted](Projects/Waveguide Synthesizer/offline-v1.19/patch_page.py)
+- [the stage probe: four screens, a stand-in MIDI keyboard, the stage keys](Projects/Waveguide Synthesizer/offline-v1.19/stage_probe.mjs)
+- [what the stage probe measured](Projects/Waveguide Synthesizer/offline-v1.19/stage-v119.json)
+- [last cycle's phone probe, copied to run on v1.19](Projects/Waveguide Synthesizer/offline-v1.19/phone_probe.mjs)
+- [the phone probe on v1.19, for comparison with v1.18](Projects/Waveguide Synthesizer/offline-v1.19/phone-v119.json)
+- [the stand-in speaker clock the probes use](Projects/Waveguide Synthesizer/offline-v1.19/fake_audio_clock.js)
+- [phone probe on v1.19: phone-open](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-open.png)
+- [phone probe on v1.19: phone-bowing](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-bowing.png)
+- [phone probe on v1.19: phone-lesson-bow](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-lesson-bow.png)
+- [phone probe on v1.19: phone-big-open](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-big-open.png)
+- [phone probe on v1.19: phone-big-bowing](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-big-bowing.png)
+- [phone probe on v1.19: phone-big-lesson-bow](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-big-lesson-bow.png)
+- [phone probe on v1.19: phone-flat-open](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-flat-open.png)
+- [phone probe on v1.19: phone-flat-bowing](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-flat-bowing.png)
+- [phone probe on v1.19: phone-flat-lesson-bow](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-phone-flat-lesson-bow.png)
+- [phone probe on v1.19: tablet-open](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-tablet-open.png)
+- [phone probe on v1.19: tablet-bowing](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-tablet-bowing.png)
+- [phone probe on v1.19: tablet-lesson-bow](Projects/Waveguide Synthesizer/offline-v1.19/frames/v119-tablet-lesson-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1024x560-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-1280x600-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-480x480-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-640x480-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/after-844x390-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1024x560-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-1280x600-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-480x480-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-640x480-7-body.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-1-pluck.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-2-reflection.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-3-loss.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-4-pitch.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-5-stiffness.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-6-bow.png)
+- [v1.14 before/after lesson-fit frame, left from cycle 21](Projects/Waveguide Synthesizer/offline-v1.14/frames/before-844x390-7-body.png)
+
+_stage-v119.json · a stand-in MIDI keyboard, headless Chrome_
+| what was played | what the string did |
+| --- | --- |
+| C4, velocity 100 | 261.63 Hz, one pluck at 0.77 strength |
+| key 30 / key 100 (outside the string) | folded to F♯2 92.5 Hz / E5 659 Hz |
+| A3, bend all the way up / back | B3 246.9 Hz / A3 220 Hz |
+| pedal down | bow sings |
+| E4 under the bow, then lift it | 329.6 Hz with no pluck, then back to A3 |
+| mod wheel sweep / CC 11 at 32 / CC 74 at 20 | force 1.0 / speed 0.25 / brightness 0.16 |
+| pedal up | bow lifts |
+| velocity 127 / 100 / 64 / 20, peak | −13.9 / −16.2 / −19.6 / −24.5 dBFS (page pluck −13.9) |
+| on stage: L, W | nothing opens |
+
+_Left rough:_ Not heard through speakers: the recordings use the stand-in clock again, and nobody has taken the lesson by hand. Not run on a real phone either. Not played from a real MIDI keyboard, and the board blocks MIDI until it is granted.
+
+_Next moves named:_ Measure headroom on the audio thread with a real audio context: time every block while bowing at the highest pitch, stiffest string and biggest board, and find how much room is left. · Whenever you have a keyboard and five minutes, open v1.19 in its own Chrome tab, press P, play a few notes and hold the pedal. Only you can tell whether it feels like an instrument. · Then the stage question itself: one Loudon Live session, as a lesson or as an instrument.
+<sub>`waveguide-synthesizer-steward-059` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-bcda8cb1fa" -->
+### 2026-12-07 — cycle 26
+
+taught item 9
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="waveguide-synthesizer-steward-057" -->
 ### 2026-11-17 — cycle 25 — Study v1.18 does the same picture with half the work each frame: on a very slow phone it now runs at 47–60 frames a second where v1.17 managed 23–42.
 > shipped · same sound, same layout, lighter frames · steward leans: a real phone next, yours to hold

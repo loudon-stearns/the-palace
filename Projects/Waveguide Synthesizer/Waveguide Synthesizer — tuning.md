@@ -61,3 +61,8 @@ What Waveguide Synthesizer's steward cycles taught the page, and the changes to 
 
 8. Time each part before cutting detail: I leaned toward dropping beads and board points, but the beads cost almost nothing and the board was slow only because it recomputed shapes that never change, so the fix kept every point. *(offered by the steward, cycle 25)*
 - run · 2026-11-17 · cycle 25 · taught item 8
+
+## From cycle 26 — 2026-12-07
+
+9. Search the page for every name a patch adds, not just engine fields: a new top-level function with an old name silently replaces the old one, and my setSlider broke the lesson until a probe that opened the lesson threw. *(offered by the steward, cycle 26)*
+- run · 2026-12-07 · cycle 26 · taught item 9

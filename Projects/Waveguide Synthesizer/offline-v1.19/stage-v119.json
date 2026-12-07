@@ -1,0 +1,515 @@
+{
+ "errors": [],
+ "sizes": [
+  {
+   "size": "projector-1080p 1920x1080",
+   "before": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "grip",
+     "hint",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 1016,
+    "span_of_width": 0.53,
+    "string_y_of_height": 0.5,
+    "strip_text_px": null,
+    "strip": null
+   },
+   "perform": {
+    "perform": true,
+    "teaching_visible": [],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 1098,
+    "span_of_width": 0.57,
+    "string_y_of_height": 0.46,
+    "strip_text_px": 54.432,
+    "strip": "G3 196 Hz bow midi: stand-in keyboard P · esc to leave"
+   },
+   "after_escape": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "grip",
+     "hint",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 1016,
+    "span_of_width": 0.53,
+    "string_y_of_height": 0.5,
+    "strip_text_px": null,
+    "strip": null
+   }
+  },
+  {
+   "size": "projector-4x3 1024x768",
+   "before": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "grip",
+     "hint",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 443,
+    "span_of_width": 0.43,
+    "string_y_of_height": 0.5,
+    "strip_text_px": null,
+    "strip": null
+   },
+   "perform": {
+    "perform": true,
+    "teaching_visible": [],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 654,
+    "span_of_width": 0.64,
+    "string_y_of_height": 0.46,
+    "strip_text_px": 38.7072,
+    "strip": "G3 196 Hz bow midi: stand-in keyboard P · esc to leave"
+   },
+   "after_escape": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "grip",
+     "hint",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 443,
+    "span_of_width": 0.43,
+    "string_y_of_height": 0.5,
+    "strip_text_px": null,
+    "strip": null
+   }
+  },
+  {
+   "size": "laptop 1440x900",
+   "before": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "grip",
+     "hint",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 709,
+    "span_of_width": 0.49,
+    "string_y_of_height": 0.5,
+    "strip_text_px": null,
+    "strip": null
+   },
+   "perform": {
+    "perform": true,
+    "teaching_visible": [],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 915,
+    "span_of_width": 0.64,
+    "string_y_of_height": 0.46,
+    "strip_text_px": 45.36,
+    "strip": "G3 196 Hz bow midi: stand-in keyboard P · esc to leave"
+   },
+   "after_escape": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "grip",
+     "hint",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 709,
+    "span_of_width": 0.49,
+    "string_y_of_height": 0.5,
+    "strip_text_px": null,
+    "strip": null
+   }
+  },
+  {
+   "size": "phone-flat 844x390",
+   "before": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 243,
+    "span_of_width": 0.29,
+    "string_y_of_height": 0.59,
+    "strip_text_px": null,
+    "strip": null
+   },
+   "perform": {
+    "perform": true,
+    "teaching_visible": [],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 393,
+    "span_of_width": 0.47,
+    "string_y_of_height": 0.59,
+    "strip_text_px": 25.2,
+    "strip": "G3 196 Hz bow midi: stand-in keyboard P · esc to leave"
+   },
+   "after_escape": {
+    "perform": false,
+    "teaching_visible": [
+     "ui",
+     "ladder",
+     "lead"
+    ],
+    "covered": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-",
+     "-"
+    ],
+    "offscreen": 0,
+    "span_px": 243,
+    "span_of_width": 0.29,
+    "string_y_of_height": 0.59,
+    "strip_text_px": null,
+    "strip": null
+   }
+  }
+ ],
+ "midi": {
+  "steps": [
+   {
+    "step": "key C4 (60), velocity 100",
+    "freq": 261.63,
+    "slider": 262,
+    "bowing": false,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [
+     {
+      "amp": 0.774,
+      "position": 0.3
+     }
+    ],
+    "params_sent": 1,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "C4"
+   },
+   {
+    "step": "release C4",
+    "freq": 261.63,
+    "slider": 262,
+    "bowing": false,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 0,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "C4"
+   },
+   {
+    "step": "key 30 (below the string), folds up an octave",
+    "freq": 92.5,
+    "slider": 92,
+    "bowing": false,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [
+     {
+      "amp": 0.518,
+      "position": 0.3
+     }
+    ],
+    "params_sent": 1,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "F#2"
+   },
+   {
+    "step": "key 100 (above), folds down",
+    "freq": 659.26,
+    "slider": 659,
+    "bowing": false,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [
+     {
+      "amp": 0.518,
+      "position": 0.3
+     }
+    ],
+    "params_sent": 1,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "E5"
+   },
+   {
+    "step": "key A3 (57), then bend all the way up",
+    "freq": 246.94,
+    "slider": 247,
+    "bowing": false,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [
+     {
+      "amp": 0.625,
+      "position": 0.3
+     }
+    ],
+    "params_sent": 2,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "B3"
+   },
+   {
+    "step": "bend back to centre",
+    "freq": 220,
+    "slider": 220,
+    "bowing": false,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 1,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   },
+   {
+    "step": "sustain pedal down: the bow sings",
+    "freq": 220,
+    "slider": 220,
+    "bowing": true,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 0,
+    "bows_sent": 1,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   },
+   {
+    "step": "under the bow, press E4 (64): pitch moves, no pluck",
+    "freq": 329.63,
+    "slider": 330,
+    "bowing": true,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 2,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "E4"
+   },
+   {
+    "step": "lift E4 with A3 still held: back to A3",
+    "freq": 220,
+    "slider": 220,
+    "bowing": true,
+    "force": 0.6,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 1,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   },
+   {
+    "step": "mod wheel 0 to 127 in 64 steps: bow force",
+    "freq": 220,
+    "slider": 220,
+    "bowing": true,
+    "force": 1,
+    "speed": 0.5,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 0,
+    "bows_sent": 1,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   },
+   {
+    "step": "expression (CC 11) 32: bow speed",
+    "freq": 220,
+    "slider": 220,
+    "bowing": true,
+    "force": 1,
+    "speed": 0.25196850393700787,
+    "bright": 0.55,
+    "plucks": [],
+    "params_sent": 0,
+    "bows_sent": 1,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   },
+   {
+    "step": "CC 74 at 20: brightness",
+    "freq": 220,
+    "slider": 220,
+    "bowing": true,
+    "force": 1,
+    "speed": 0.25196850393700787,
+    "bright": 0.15748031496062992,
+    "plucks": [],
+    "params_sent": 1,
+    "bows_sent": 0,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   },
+   {
+    "step": "pedal up: the bow lifts",
+    "freq": 220,
+    "slider": 220,
+    "bowing": false,
+    "force": 1,
+    "speed": 0.25196850393700787,
+    "bright": 0.15748031496062992,
+    "plucks": [],
+    "params_sent": 0,
+    "bows_sent": 1,
+    "midi_line": "midi: stand-in keyboard",
+    "note": "A3"
+   }
+  ],
+  "velocity_peak_dbfs_at_A3": {
+   "page_pluck_first": -13.9,
+   "page_pluck_amp_field": "absent (sounds as v1.18)",
+   "velocity_127": -13.9,
+   "velocity_100": -16.2,
+   "velocity_64": -19.6,
+   "velocity_20": -24.5,
+   "page_pluck_last": -13.9
+  }
+ },
+ "keys": {
+  "on_stage_after_L_and_W": {
+   "perform": true,
+   "lesson": false,
+   "walk": false
+  },
+  "in_lesson_right_right_then_P": {
+   "perform": false,
+   "lesson_stop": 1
+  }
+ }
+}
