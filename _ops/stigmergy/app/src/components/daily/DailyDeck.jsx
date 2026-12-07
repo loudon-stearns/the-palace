@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Box, Button } from '../primitives.jsx';
 import { fetchMornings, openMorning } from '../../adapters/daily-pages.js';
-import { rowNotes } from '../../lib/daily-rows.js';
+import { rowNotes, isHidden, deckTitle, toggleLabel } from '../../lib/daily-rows.js';
 
 // The DAILY deck — the Daily Page discussion navigator (2026-12-07).
 //
@@ -20,6 +20,11 @@ import { rowNotes } from '../../lib/daily-rows.js';
 // navigator's (mornings_lines in deal.py), so the two read the same. Each is cut to one line, the whole text on
 // hover. The rough files in its folder are a count after the standing. A row
 // with none of these looks as before, and the whole row is still one click.
+//
+// Archived mornings that are not open are hidden until the button beside
+// reload shows them (lib/daily-rows.js, isHidden). The list is fetched whole
+// once and filtered here; the choice is not remembered, so a reload of the
+// page hides them again.
 
 function shortDay(iso) {
   const d = new Date(`${iso}T12:00:00`);
@@ -94,10 +99,21 @@ export function MorningRow({ m, opening, onOpen }) {
   );
 }
 
+// The button that shows and hides the archived mornings; none when there are none.
+export function ArchivedToggle({ hidden, revealed, onToggle }) {
+  if (!hidden) return null;
+  return (
+    <span data-testid="daily-archived-toggle" data-revealed={revealed ? 'true' : 'false'}>
+      <Button onClick={onToggle}>{toggleLabel(hidden, revealed)}</Button>
+    </span>
+  );
+}
+
 export default function DailyDeck() {
   const [state, setState] = useState({ loading: true, mornings: [], error: null });
   const [opening, setOpening] = useState(null);
   const [note, setNote] = useState(null);
+  const [revealed, setRevealed] = useState(false);
 
   const load = useCallback(async () => {
     setState((s) => ({ ...s, loading: true }));
@@ -115,15 +131,16 @@ export default function DailyDeck() {
     if (!r.ok) setNote(`Could not open it: ${r.error || 'unknown error'}`);
   }, []);
 
-  const openCount = state.mornings.filter((m) => m.open).length;
-  const title = state.loading ? 'DAILY PAGE · reading the mornings…'
-    : `DAILY PAGE · ${state.mornings.length} mornings, ${openCount} still open · click one to open it in Claude`;
+  const hiddenCount = state.mornings.filter(isHidden).length;
+  const shown = revealed ? state.mornings : state.mornings.filter((m) => !isHidden(m));
+  const title = state.loading ? 'DAILY PAGE · reading the mornings…' : deckTitle(state.mornings, revealed);
 
   return (
     <div data-testid="daily-deck" style={{ width: '100%' }}>
       <Box title={title}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 8 }}>
           <Button onClick={load} disabled={state.loading}>reload</Button>
+          <ArchivedToggle hidden={hiddenCount} revealed={revealed} onToggle={() => setRevealed((r) => !r)} />
           {note ? <span style={{ color: 'var(--error)', fontSize: 13 }}>{note}</span> : null}
         </div>
         {state.error ? (
@@ -132,7 +149,7 @@ export default function DailyDeck() {
         {!state.loading && !state.error && state.mornings.length === 0 ? (
           <div style={{ color: 'var(--phosphor-dim)' }}>No Daily Page mornings yet.</div>
         ) : null}
-        {state.mornings.map((m) => (
+        {shown.map((m) => (
           <MorningRow key={`${m.date}·${m.entry}·${m.session || ''}`} m={m}
             opening={opening && opening === m.session} onOpen={open} />
         ))}

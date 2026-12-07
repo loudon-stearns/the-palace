@@ -31,3 +31,28 @@ export function rowNotes(m = {}) {
     roughs: count,
   };
 }
+
+// Which rows the deck hides until asked (Loudon, 2026-12-07: "hide archived
+// discussions by default and have a button to reveal them"). A row is hidden
+// when its session is archived AND the morning is not open. The dealer keeps
+// a morning open while work he has not let go sits on its branch or in its
+// folder, even after its session is archived, and that work must stay in
+// view. On 2026-12-07 this hid the same 39 rows as `archived` alone.
+export function isHidden(m = {}) {
+  return Boolean(m.archived && !m.open);
+}
+
+// The deck's title. The count is always every morning, hidden ones included,
+// and the title says how many are hidden while they are.
+export function deckTitle(mornings = [], revealed = false) {
+  const open = mornings.filter((m) => m.open).length;
+  const hidden = mornings.filter(isHidden).length;
+  const held = hidden && !revealed ? ` · ${hidden} archived hidden` : '';
+  const n = mornings.length;
+  return `DAILY PAGE · ${n} morning${n === 1 ? '' : 's'}, ${open} still open${held} · click one to open it in Claude`;
+}
+
+// The reveal button's words: it always names how many it holds.
+export function toggleLabel(hidden, revealed) {
+  return revealed ? `hide ${hidden} archived` : `show ${hidden} archived`;
+}
