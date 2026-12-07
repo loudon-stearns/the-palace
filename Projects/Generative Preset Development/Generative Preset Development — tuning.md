@@ -36,3 +36,7 @@ Opened empty by the Weave of 2026-11-08 (bundle audit, Step 5d: a page that runs
 
 3. When a format doesn't name its slots, test the guess against the whole factory library on this Mac, not a hand-picked handful: a one-slot shift (the amp envelope in slot 0) passed every check on 14 presets and broke every routing the generator, reshaper and ear kit wrote. *(offered by the steward, cycle 13)*
 - run · 2026-12-03 · cycle 13 · taught item 3
+
+## From Loudon's order — 2026-12-07
+
+4. **A preset reshaped from someone else's pack stays on disk and out of git.** Cycle 13's commit carried six `.vital` files the reshaper had written from presets in other makers' packs. Asked on 2026-12-03 whether that commit should be taken off local main and redone without them, Loudon said "Take it off, redo it", and on 2026-12-07 main's unpushed history was rebuilt without the six. They are still on this Mac, untracked, and named in this clone's `.git/info/exclude`, so git treats them as ignored here. A new one is not named there. So when a cycle reshapes a preset the palace did not generate, it leaves the `.vital` out of the paths it declares for its commit and says so in its report, until Loudon has ruled on that pack's licence. A preset reshaped from one the palace generated is the palace's own and is committed as before. His order covered the six; holding the same line for the next one is the Concierge's reading of it, not his words. *(written by the Concierge on Loudon's order of 2026-12-07; not a steward's offer)*
