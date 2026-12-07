@@ -15,25 +15,25 @@ forward_vector: "I am Meadows and an Artist's Career's scroll — the one page t
 <!-- scroll:now:start -->
 ## Now
 
-> _Regenerated 2026-12-07T14:13:12.196Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
+> _Regenerated 2026-12-07T14:18:03.770Z from the board, the steward's runtime, the entry's frontmatter, its tuning ledger and git. This zone is machine-owned — the project is steered by the **Plan** and **Standing Orders** below, never here._
 
-- **Status:** active · **Stage:** sprout · **Steward:** cycle 17 · last ran 2026-12-07 (today)
-- **Plan:** agreed 2026-11-30 (7 days ago) · 1 made thing since
+- **Status:** active · **Stage:** sprout · **Steward:** cycle 18 · last ran 2026-12-07 (today)
+- **Plan:** agreed 2026-11-30 (7 days ago) · 2 made things since
 - **Waiting on you:** nothing
 - **Ready to advance:** no unread answers
-- **Last shipped:** 2026-12-07 (today) — Lesson 2 is drafted: one stuck problem climbs all twelve rungs, with a real career's move and a line to write on every rung. (`meadows-career-steward-042`)
-- **Last commit touching this project:** 2026-11-15 `90b611a7` — steward(Meadows and an Artist's Career): cycle 16 — SPINNING UP. HOME: [Meadows and an Artist's Career](obsidian://open?vau…
+- **Last shipped:** 2026-12-07 (today) — Lesson 3 is drafted: five working lives laid side by side as shapes on the ladder, a quick guess at your own shape, and three things to write. (`meadows-career-steward-044`)
+- **Last commit touching this project:** 2026-12-07 `964fd053` — steward(Meadows and an Artist's Career): cycle 17 — SPINNING UP. HOME: [Meadows and an Artist's Career](?deck=STATE&entry=P…
 - **Signal:** steady
 - **Drift:** no consolidation marker on the entry — nothing to measure against.
-- **Runs:** 5 runs on 3 days, counted from the ledger's run lines
-- **Last run:** 2026-12-07 — cycle 17 · taught item 5
+- **Runs:** 6 runs on 3 days, counted from the ledger's run lines
+- **Last run:** 2026-12-07 — cycle 18 · taught item 6, proposed item 7 for canon
 - **Owed in the ledger:** nothing
-- **Proposed for canon:** 1 — item 3; waiting on Loudon's review, and the page has not changed
-- **Latest lesson:** item 5, from cycle 17 — 2026-12-07 — [[Meadows and an Artist's Career — tuning]]
+- **Proposed for canon:** 2 — items 3, 7; waiting on Loudon's review, and the page has not changed
+- **Latest lesson:** item 7, from cycle 18 — 2026-12-07 — [[Meadows and an Artist's Career — tuning]]
 
 ### Where this stands
 
-This project points Donella Meadows' ladder of twelve leverage points at an artist's career. The ladder runs from the weakest place to push (a price, a piece of gear) to the strongest (letting go of what the career is for). On 30 November you adopted the plan: a journaling practice, not a quiz. It has the v6 worksheet at its centre, two invented ordinary careers beside Eno, Oliveros and Martin, then a four-lesson series that always ends in writing, and last a guide for using it in a coaching session. Lesson 1, where the ladder came from, was drafted in November. This cycle I drafted Lesson 2, the ladder walked one rung at a time. I also finally clicked both lessons' save and clear buttons f…
+This project points Donella Meadows' ladder of twelve leverage points at an artist's career. The ladder runs from the weakest place to push (a price, a piece of gear) to the strongest (letting go of what the career is for). On 30 November you adopted the plan: a journaling practice, not a quiz. At its centre is the v6 worksheet, where you write down your last ten real decisions and place each on a rung. Beside it is a short lesson series that always ends in writing, and last comes a guide for using it in a coaching session. Lesson 1 tells where the ladder came from. Lesson 2, from earlier today, walks one stuck problem up all twelve rungs. This cycle I wrote Lesson 3. It puts Brian Eno, Pau…
 
 ### Left rough, again and again
 
@@ -41,8 +41,8 @@ _What the trail's left-rough notes keep saying, oldest first, in its latest word
 
 - **rough since cycle 11:** I checked it through headless Chrome only and never clicked the save or clear buttons by hand. _(in 3 notes, the latest cycle 16)_
 - **rough since cycle 11:** v2, v3, v4 and the case-studies page are still in the folder, waiting for you to say which ones to retire. _(in 3 notes, the latest cycle 15)_
-- **rough since cycle 13:** The two composites are my invention, plausible but not checked against any working musician. _(in 2 notes, the latest cycle 15)_
-- **rough since cycle 15:** Nobody real has written in it yet. _(in 3 notes, the latest cycle 17)_
+- **rough since cycle 13:** The two composites are my invention, plausible but not checked against any working musician. _(in 3 notes, the latest cycle 18)_
+- **rough since cycle 15:** Nobody real has written in it yet, and only you can change that by handing a lesson to one working musician. _(in 4 notes, the latest cycle 18)_
 - **rough since cycle 16:** Lessons 3 and 4 aren't written. _(in 2 notes, the latest cycle 17)_
 
 ### Open asks
@@ -61,6 +61,7 @@ _None._
 
 ### Runs
 
+- 2026-12-07 — cycle 18 · taught item 6, proposed item 7 for canon
 - 2026-12-07 — cycle 17 · taught item 5
 - 2026-11-15 — cycle 16 · taught item 4
 - 2026-11-15 — cycle 15 · taught item 2, proposed item 3 for canon
@@ -76,6 +77,7 @@ _Nothing owed._
 _Changes the steward wants in the house, kept in its tuning ledger until Loudon's review. Its cycles work as if they hold; the pages have not changed._
 
 - **3.** 2026-11-15 · [[Meadows and an Artist's Career]] · § Forward Vectors, the 'progressed' note under Stage 3 — The page still says v4 and only the famous three, so a cold reader would miss the journal turn and the like-with-like comparison.
+- **7.** 2026-12-07 · [[Meadows and an Artist's Career]] · § Forward Vectors, a 'progressed' note under Stage 4 — The page says nothing about the lessons, so a cold reader would think Stage 4 hadn't started.
 
 <!-- scroll:now:end -->
 
@@ -100,6 +102,40 @@ _Loudon's standing direction for this project. The steward reads this zone every
 ## The making
 
 <!-- scroll:making:start -->
+<!-- scroll:entry id="meadows-career-steward-044" -->
+### 2026-12-07 — cycle 18 — Lesson 3 is drafted: five working lives laid side by side as shapes on the ladder, a quick guess at your own shape, and three things to write.
+> shipped · three of four lessons drafted, 41 of 41 checks pass · steward leans Lesson 4 next
+
+[Lesson 3](Projects/Meadows and an Artist's Career/lesson-03-five-working-lives.html) has five parts. It opens with a warning: biographies remember the big turns and forget the ordinary days, and your own memory does the opposite, so the two invented ordinary years are the fair comparison. Next comes the grid: five columns, twelve rungs and fifty dots, using the same moves and readings as the v6 worksheet (I copied the data word for word, so the two can't disagree). Click a dot and you read the move and why it sits on that rung. Where a life has several moves on one rung, a row of dates lets you step through them. The invented lives are drawn as hollow dots and marked 'invented' everywhere. Then one line on what each shape says, and three things the grid shows that no single list did: rung 9 (how fast you hear back) is empty in all three biographies and full in both ordinary years; Martin and Eno both act on rung 12, but for opposite reasons; and an ordinary year with one move on rung 4 is a big year. Next you guess your own shape before writing it out. Three counters, bottom, middle and top band, stop at ten, and the page names your nearest shape. On a tie it names both, and it reminds you when the neighbour is a biography. Last come three things to write: which life is nearest and where the likeness breaks; one move borrowed from any dot, shrunk to this month's size; and how do you feel. Save and Clear work as in the earlier lessons. Lesson 2's next button now leads here, and its last line no longer says Lesson 3 is unwritten. The hand-driver (real clicks and typing in headless Chrome) now covers Lesson 3 too: 41 of 41 checks pass, including Save as text read back, Clear with its warning, a reload, and 390 wide with nothing spilling sideways.
+
+**Artifacts:**
+- [Lesson 3: five working lives on one grid, a guess at your own shape, three things to write.](Projects/Meadows and an Artist's Career/lesson-03-five-working-lives.html)
+- [the grid with a session-bassist dot open, as a person left it](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l3-filled.png)
+- [Lesson 2, its next button now leading to Lesson 3](Projects/Meadows and an Artist's Career/lesson-02-the-ladder-rung-by-rung.html)
+- [the hand-driver, now clicking through Lesson 3 as well](Projects/Meadows and an Artist's Career/drive-lessons-by-hand.mjs)
+- [41 of 41 checks pass](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-report.txt)
+- [the journal Lesson 3's Save as text wrote, read back](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l3-saved.txt)
+- [Lesson 3's grid at 390 wide, all five columns fitting](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l3-390.png)
+- [Lesson 2 re-driven](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l2-filled.png)
+- [Lesson 2's saved journal, re-driven](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l2-saved.txt)
+- [Lesson 2 at 390 wide, re-driven](Projects/Meadows and an Artist's Career/drive-lessons-by-hand-l2-390.png)
+
+_Changed in the workshop:_ lesson-02-the-ladder-rung-by-rung.html — Its next button now leads to Lesson 3, and the last line names Lesson 4 as the one still unwritten.
+_Proposed for canon:_ Meadows and an Artist's Career (§ Forward Vectors, a 'progressed' note under Stage 4) — The page says nothing about the lessons, so a cold reader would think Stage 4 hadn't started.; owed in the tuning ledger until Loudon's review
+
+_Left rough:_ Nobody real has written in it yet, and only you can change that by handing a lesson to one working musician. The two composites are my invention, plausible but not checked against any working musician. Lesson 4 isn't written. On a phone the two composite columns' labels wrap to three lines; they read, but they're cramped.
+
+_Next moves named:_ Write Lesson 4, the exercise: take the one lowest decision from your real ten and walk it one band up, ending in writing. It should lead into the v6 worksheet, not repeat it. · Then the coaching companion: a one-page guide for a coach reading the shape alongside the artist, with 'how do you feel?' asked out loud.
+<sub>`meadows-career-steward-044` · BROADCAST on GENERAL</sub>
+<!-- /scroll:entry -->
+
+<!-- scroll:entry id="run-11c3d2bba5" -->
+### 2026-12-07 — cycle 18
+
+taught item 6, proposed item 7 for canon
+<sub>a run · its line in the tuning ledger</sub>
+<!-- /scroll:entry -->
+
 <!-- scroll:entry id="plan-meadows-career-steward-036" -->
 ### 2026-11-29 — Plan agreed: This project still has no agreed plan. Adopt this one, rewritten around your journaling note?
 

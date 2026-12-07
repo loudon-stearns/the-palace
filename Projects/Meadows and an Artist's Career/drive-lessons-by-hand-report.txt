@@ -1,4 +1,4 @@
-drive-lessons-by-hand · 2026-12-07T14:17:28.508Z · 23/23 passed
+drive-lessons-by-hand · 2026-12-07T14:22:55.067Z · 41/41 passed
 PASS · L1 opens empty in a fresh profile · 
 PASS · L1 says the writing is kept in this browser · 
 PASS · L1 writing survives a reload · 
@@ -21,4 +21,22 @@ PASS · L2 Save as text carries the problem, the three rung answers in order, an
 PASS · L2 Clear asks first, naming the rungs · Clear everything you wrote in this lesson, the rungs included?
 PASS · L2 Clear empties the rungs and the journal · 
 PASS · L2 stays empty after clear and reload · 
+PASS · L2 links on to Lesson 3 · 
+PASS · L3 opens empty with a 0 of 10 guess · 
+PASS · L3 grid has five lives and twelve rungs · 
+PASS · L3 grid holds all fifty moves · 
+PASS · L3 both composites are marked invented in the header · 
+PASS · clicking Martin on rung 1 shows the 1967 move · 
+PASS · a multi-move dot shows the composite, marked, with a switcher · 
+PASS · the switcher moves to the second move · 
+PASS · rung 9 is empty for all three biographies · 
+PASS · nine placed asks for one more · 
+PASS · the steppers stop at ten · 
+PASS · 5 · 4 · 1 sits exactly on the teacher-composer, named invented · Your guess, 5 · 4 · 1, sits nearest a teacher-composer (invented), exactly. That's an ordinary year, the fairest comparison there is.
+PASS · L3 guess and journal survive a reload · 
+PASS · L3 Save as text carries the guess, the nearest, the five shapes and the journal · Meadows and an Artist's Career — Lesson 3, five working lives read as shapes
+PASS · L3 links back to Lesson 2 and on to the worksheet · 
+PASS · L3 Clear asks first, naming the guess · Clear what you wrote in this lesson, your guessed shape included?
+PASS · L3 stays empty after clear and reload · 
 PASS · at 390 wide nothing spills sideways · 390
+PASS · L3 at 390 wide nothing spills sideways · 390

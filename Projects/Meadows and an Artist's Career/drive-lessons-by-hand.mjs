@@ -1,7 +1,8 @@
-// drive-lessons-by-hand.mjs — use Lessons 1 and 2 the way a person would: real mouse clicks and real typed text
+// drive-lessons-by-hand.mjs — use Lessons 1, 2 and 3 the way a person would: real mouse clicks and real typed text
 // (Chrome DevTools Protocol input events) into every journal box and rung line, the rung list and climb buttons,
 // Save as text (the downloaded file is read back), and Clear (its confirm dialog included). Reloads between steps to
-// check the writing is kept in this browser and that Clear really empties it. Ends with Lesson 2 at 390 wide.
+// check the writing is kept in this browser and that Clear really empties it. Lesson 3's grid dots, its multi-move
+// switcher and its guessed-shape steppers are clicked too (cycle 18). Ends with Lessons 2 and 3 at 390 wide.
 // Run: node drive-lessons-by-hand.mjs  → prints a pass/fail table, writes drive-lessons-by-hand-report.txt and screenshots.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
@@ -12,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const L1 = pathToFileURL(join(HERE, 'lesson-01-where-this-came-from.html')).href;
 const L2 = pathToFileURL(join(HERE, 'lesson-02-the-ladder-rung-by-rung.html')).href;
+const L3 = pathToFileURL(join(HERE, 'lesson-03-five-working-lives.html')).href;
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9333 + Math.floor(Math.random() * 400);
 const prof = mkdtempSync(join(tmpdir(), 'meadows-lessons-'));
@@ -128,11 +130,58 @@ try {
   await load(L2);
   ok('L2 stays empty after clear and reload', (await js(`document.querySelectorAll('#rlist .dot.w').length`)) === 0);
 
+  ok('L2 links on to Lesson 3', await js(`!!document.querySelector('a[href="lesson-03-five-working-lives.html"]')`));
+
+  // ---------------- Lesson 3 ----------------
+  await load(L3);
+  ok('L3 opens empty with a 0 of 10 guess', await js(`['j1','j2','j3'].every(i=>!document.getElementById(i).value)`) && (await js(`document.getElementById('g-total').textContent`)) === '0 of 10 placed');
+  ok('L3 grid has five lives and twelve rungs', await js(`document.querySelectorAll('#grid thead th').length===6 && document.querySelectorAll('#grid tbody tr:not(.tot)').length===12`));
+  ok('L3 grid holds all fifty moves', (await js(`[...document.querySelectorAll('#grid .pt')].reduce((n,b)=>n+(+b.textContent||1),0)`)) === 50);
+  ok('L3 both composites are marked invented in the header', (await js(`document.querySelectorAll('#grid th.inv').length`)) === 2);
+  await click('#grid .pt[data-a="martin"][data-l="1"]');
+  ok('clicking Martin on rung 1 shows the 1967 move', /drives west/.test(await js(`document.getElementById('detail').textContent`)));
+  await click('#grid .pt[data-a="session"][data-l="12"]');
+  ok('a multi-move dot shows the composite, marked, with a switcher', /invented/.test(await js(`document.querySelector('#detail .who').textContent`)) && (await js(`document.querySelectorAll('#detail .nav button').length`)) === 3);
+  await click('#detail .nav button[data-k="1"]');
+  ok('the switcher moves to the second move', /\$300/.test(await js(`document.getElementById('detail').textContent`)));
+  ok('rung 9 is empty for all three biographies', await js(`!document.querySelector('#grid .pt[data-l="9"][data-a="eno"],#grid .pt[data-l="9"][data-a="oliveros"],#grid .pt[data-l="9"][data-a="martin"]')`));
+  for (let i = 0; i < 5; i++) await click('.stepper button[data-b="lo"][data-d="1"]');
+  for (let i = 0; i < 4; i++) await click('.stepper button[data-b="mi"][data-d="1"]');
+  ok('nine placed asks for one more', /1 more to place/.test(await js(`document.getElementById('g-near').textContent`)));
+  await click('.stepper button[data-b="hi"][data-d="1"]');
+  await click('.stepper button[data-b="hi"][data-d="1"]');
+  ok('the steppers stop at ten', (await js(`document.getElementById('g-total').textContent`)) === '10 of 10 placed');
+  const near = await js(`document.getElementById('g-near').textContent`);
+  ok('5 · 4 · 1 sits exactly on the teacher-composer, named invented', /nearest a teacher-composer \(invented\), exactly/.test(near), near);
+  await type('#j1', 'The teacher-composer. But my side work is mixing, not students.');
+  await type('#j2', 'Martin gave away her materials. Mine: a week with the synths unplugged.');
+  await type('#j3', 'Less behind than I thought.');
+  await sleep(700);
+  await js(`document.getElementById('grid').scrollIntoView()`); await sleep(200);
+  await shot('drive-lessons-by-hand-l3-filled.png');
+  await load(L3);
+  ok('L3 guess and journal survive a reload', (await js(`document.getElementById('g-total').textContent`)) === '10 of 10 placed' && ((await js(`document.getElementById('j2').value`)) || '').includes('unplugged'));
+  await click('#save');
+  const t3 = await downloaded('lesson-3-journal.txt');
+  ok('L3 Save as text carries the guess, the nearest, the five shapes and the journal',
+     t3.includes('5 · 4 · 1') && /Nearest: a teacher-composer/.test(t3) && t3.includes('Agnes Martin (biography)') && t3.includes('Less behind'), t3 ? t3.split('\n')[0] : 'no file');
+  writeFileSync(join(HERE, 'drive-lessons-by-hand-l3-saved.txt'), t3);
+  ok('L3 links back to Lesson 2 and on to the worksheet', await js(`!!document.querySelector('a[href="lesson-02-the-ladder-rung-by-rung.html"]') && !!document.querySelector('a[href="leverage-diagnostic-v6.html"]')`));
+  dialogSeen = '';
+  await click('#clear'); await sleep(300);
+  ok('L3 Clear asks first, naming the guess', /guessed shape included/.test(dialogSeen), dialogSeen);
+  await load(L3);
+  ok('L3 stays empty after clear and reload', (await js(`document.getElementById('g-total').textContent`)) === '0 of 10 placed' && await js(`['j1','j2','j3'].every(i=>!document.getElementById(i).value)`));
+
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 2, mobile: true });
   await load(L2);
   ok('at 390 wide nothing spills sideways', await js(`document.documentElement.scrollWidth <= 391`), String(await js(`document.documentElement.scrollWidth`)));
   await js(`document.querySelector('.rungs').scrollIntoView()`); await sleep(200);
   await shot('drive-lessons-by-hand-l2-390.png');
+  await load(L3);
+  ok('L3 at 390 wide nothing spills sideways', await js(`document.documentElement.scrollWidth <= 391`), String(await js(`document.documentElement.scrollWidth`)));
+  await js(`document.getElementById('grid').scrollIntoView()`); await sleep(200);
+  await shot('drive-lessons-by-hand-l3-390.png');
 } catch (e) { ok('driver ran to the end', false, String(e)); }
 finally { try { ws?.close(); } catch {} chrome.kill(); }
 

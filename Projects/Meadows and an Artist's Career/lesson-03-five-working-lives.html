@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<!-- Loudon Live Design System · Drafting skin (schematic / build-instructions register) -->
+<!-- Meadows and an Artist's Career — Lesson 3 of the lesson series: three careers, and two ordinary ones.
+     The adopted plan's fourth move (2026-11-30): "the lesson series: where this came from (Meadows and Music), then the ladder,
+     then the three careers, then the exercise. Every lesson ends in a journal prompt, not a quiz."
+     Drafted by the steward, cycle 18 (2026-12-07). The five working lives of the v6 worksheet laid side by side as shapes on the
+     ladder. The ART data below is copied verbatim from leverage-diagnostic-v6.html, so the facts and readings match the
+     worksheet: Eno, Oliveros and Martin from the palace dossiers; the session bassist and teacher-composer are COMPOSITES the
+     steward wrote, not real people, and the page says so wherever they appear. Everything saves in this browser only. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="piece:needs" content="storage">
+<meta name="theme-color" content="#f0eee5">
+<title>Lesson 3 — Five working lives, read as shapes</title>
+<link rel="icon" href="Meadows%20and%20an%20Artist%27s%20Career%20%E2%80%94%20icon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root{
+    --bg:#f0eee5; --paper:#f7f5ee; --fg-1:#1a1814; --fg-2:#3d3a32; --fg-3:#8a857a;
+    --rule:#cbc6b8; --accent:#c8261a; --accent-soft:#e8d3cd; --grid:#ddd8ca; --ink2:#2f4a63;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg)}
+  .lv{color:var(--fg-1); font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; line-height:1.55;
+    padding:36px 26px 48px; max-width:820px; margin:0 auto;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px; background-position:-1px -1px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+  h1{font-family:'Anton',sans-serif; font-weight:400; font-size:44px; line-height:.98; margin:0 0 10px}
+  h2{font-family:'Anton',sans-serif; font-weight:400; font-size:24px; line-height:1.05; margin:34px 0 8px; letter-spacing:.01em}
+  h2 .n{color:var(--accent); margin-right:10px}
+  .sub{font-family:'Manrope',sans-serif; font-size:14.5px; color:var(--fg-2); max-width:64ch; margin:0}
+  .meta{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--fg-3); margin:10px 0 18px; letter-spacing:.04em}
+  p{margin:0 0 12px; max-width:66ch}
+  blockquote{margin:14px 0; padding:10px 16px; background:var(--paper); border-left:2px solid var(--accent); font-style:italic; max-width:62ch}
+  blockquote cite{display:block; font-style:normal; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--fg-3); margin-top:6px}
+  .card{background:var(--paper); border:1px solid var(--rule); padding:14px 16px; margin:14px 0}
+  .lab{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); display:block; margin:0 0 6px; font-weight:500}
+  .ladder{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--rule); background:var(--paper); font-family:'Manrope',sans-serif; font-size:13px; margin:12px 0}
+  .ladder div{padding:6px 10px; border-bottom:1px solid var(--rule)}
+  .ladder div:nth-child(odd){border-right:1px solid var(--rule)}
+  .ladder b{font-family:'Anton',sans-serif; font-weight:400; color:var(--accent); font-size:16px; margin-right:8px}
+  .ladder .hi{background:rgba(200,38,26,.06)}
+  .bands{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 4px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--fg-3)}
+  .bands .bar{height:10px; background:#fffdf7; border:1px solid var(--rule); position:relative; margin:4px 0}
+  .bands .bar i{position:absolute; left:0; top:0; bottom:0; background:var(--accent); opacity:.85}
+
+  .sim canvas{width:100%; height:220px; display:block; background:#fffdf7; border:1px solid var(--rule)}
+  .controls{display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; margin:12px 0 6px; font-family:'Manrope',sans-serif; font-size:13px}
+  .controls label{display:block; color:var(--fg-2)}
+  .controls output{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink2); float:right}
+  input[type=range]{width:100%; accent-color:var(--accent)}
+  .verdict{font-family:'Manrope',sans-serif; font-size:13.5px; color:var(--fg-1); margin:8px 0 0; min-height:2.6em}
+  .verdict b{color:var(--accent)}
+  .twoway{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-2)}
+  .twoway div{border-top:1px dashed var(--rule); padding-top:6px}
+  .twoway b{display:block; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); margin-bottom:3px}
+
+  .journal{background:var(--paper); border:1px solid var(--rule); border-top:2px solid var(--accent); padding:16px 18px; margin:16px 0}
+  .journal .q{font-style:italic; font-size:19px; margin:0 0 4px}
+  .journal .hint{font-family:'Manrope',sans-serif; font-size:12.5px; color:var(--fg-3); margin:0 0 8px}
+  textarea{width:100%; min-height:6.5em; font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; line-height:1.5;
+    background:#fffdf7; color:var(--fg-1); border:1px solid var(--rule); padding:10px 12px; resize:vertical}
+  textarea:focus{outline:1px solid var(--accent); outline-offset:1px}
+  .saved{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--fg-3); letter-spacing:.06em; margin-top:4px; min-height:1.2em}
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+  button,.btn{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; padding:8px 12px; cursor:pointer;
+    background:var(--paper); color:var(--fg-1); border:1px solid var(--fg-2); border-radius:2px; text-decoration:none}
+  button:hover,.btn:hover{background:var(--accent-soft); border-color:var(--accent)}
+  .btn.primary{background:var(--accent); color:#f7f5ee; border-color:var(--accent)}
+  .foot{font-family:'Manrope',sans-serif; font-size:12px; color:var(--fg-3); margin-top:30px; border-top:1px solid var(--rule); padding-top:10px; max-width:70ch}
+  @media (max-width:640px){ .controls,.twoway,.ladder{grid-template-columns:1fr} .ladder div{border-right:none!important} h1{font-size:34px} }
+
+  .grid5{border:1px solid var(--rule); background:#fffdf7; margin:14px 0; font-family:'Manrope',sans-serif; font-size:12px; overflow-x:auto}
+  .grid5 table{border-collapse:collapse; width:100%; min-width:520px}
+  .grid5 th,.grid5 td{border-bottom:1px solid var(--grid); padding:0; text-align:center; height:30px}
+  .grid5 th{font-weight:600; font-size:11.5px; color:var(--fg-2); padding:8px 4px; vertical-align:bottom; border-bottom:1px solid var(--rule)}
+  .grid5 th small{display:block; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:400; color:var(--fg-3); letter-spacing:.06em}
+  .grid5 th.inv small{color:var(--accent)}
+  .grid5 td.r{text-align:left; padding:0 8px; white-space:nowrap; color:var(--fg-2); width:150px; border-right:1px solid var(--rule)}
+  .grid5 td.r b{font-family:'Anton',sans-serif; font-weight:400; color:var(--accent); font-size:14px; margin-right:6px; display:inline-block; min-width:1.3em}
+  .grid5 tr.bandtop td{border-top:2px solid var(--rule)}
+  .grid5 button.pt{all:unset; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; box-sizing:border-box; border-radius:50%;
+    background:var(--ink2); color:#fffdf7; font-family:'JetBrains Mono',monospace; font-size:10.5px; padding:0}
+  .grid5 button.pt.c{background:#fffdf7; color:var(--ink2); border:1.5px solid var(--ink2)}
+  .grid5 button.pt.on{background:var(--accent); border-color:var(--accent); color:#fffdf7}
+  .grid5 button.pt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .grid5 tr.tot td{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--fg-2); height:auto; padding:6px 2px; border-top:1px solid var(--rule); border-bottom:none}
+  .detail{background:var(--paper); border:1px solid var(--rule); border-left:3px solid var(--ink2); padding:12px 16px; margin:0 0 14px; min-height:5.5em; font-size:17px}
+  .detail .who{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); display:block; margin-bottom:3px}
+  .detail .who .inv{color:var(--accent)}
+  .detail .why{font-family:'Manrope',sans-serif; font-size:13px; color:var(--fg-2); display:block; margin-top:4px}
+  .detail .nav{margin-top:8px; display:flex; gap:8px; flex-wrap:wrap}
+  .detail .nav button{font-size:10.5px; padding:5px 9px}
+  .reads{display:grid; grid-template-columns:1fr; gap:0; border:1px solid var(--rule); background:var(--paper); margin:12px 0}
+  .reads div{padding:9px 14px; border-bottom:1px solid var(--rule); font-size:17px}
+  .reads div:last-child{border-bottom:none}
+  .reads .who{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); display:block}
+  .reads .who .inv{color:var(--accent)}
+  .guess{background:var(--paper); border:1px solid var(--rule); padding:14px 16px; margin:14px 0; font-family:'Manrope',sans-serif; font-size:13.5px}
+  .guess .three{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:8px 0}
+  .guess label{display:block; color:var(--fg-2); font-size:12.5px}
+  .guess .stepper{display:flex; align-items:center; gap:6px; margin-top:4px}
+  .guess .stepper button{padding:4px 10px; font-size:14px}
+  .guess .stepper output{font-family:'Anton',sans-serif; font-size:24px; min-width:1.4em; text-align:center; color:var(--fg-1)}
+  .guess .total{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--fg-3)}
+  .guess .near{font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; color:var(--fg-1); margin:10px 0 0; min-height:2.6em}
+  .guess .near b{color:var(--accent); font-weight:600}
+  @media (max-width:640px){ .guess .three{grid-template-columns:1fr} .grid5 table{min-width:0} .grid5 td.r{width:auto; padding:0 6px} .grid5 td.r span{display:none}
+    .grid5 th{font-size:10px; padding:6px 1px} .grid5 th small{font-size:8px; letter-spacing:0} .grid5 tr.tot td{font-size:8.5px; letter-spacing:-.04em; white-space:nowrap} .grid5 tr.tot td.r{font-size:0} }
+</style>
+</head>
+<body>
+<main class="lv">
+  <p class="eyebrow">Meadows and an Artist's Career · Lesson 3 of 4</p>
+  <h1>Five working lives, read as shapes</h1>
+  <p class="sub">Three famous careers and two ordinary ones, each placed on the ladder ten moves at a time. You won't learn which career is best. You'll learn to read a shape: where a life spends its moves, where it leaves gaps, and what that pattern makes possible. Then you guess your own.</p>
+  <p class="meta">about 20 minutes · five shapes, fifty moves · a guess at your own shape · three things to write · nothing leaves this browser</p>
+
+  <h2><span class="n">1</span>A warning before you compare</h2>
+  <p>A biography remembers the big turns and forgets the afternoons. Nobody wrote down the day Agnes Martin changed her brand of canvas, or how long Brian Eno took to answer an email. Your own memory works the other way round: it's full of afternoons, and the big turns are hard to see from inside.</p>
+  <p>So the three famous careers here are biographies, ten moves picked from decades. The two ordinary ones are calendars: one invented year each, the same kind of ten you'd write about yourself. They're composites the project wrote, <span style="color:var(--accent)">not real people</span>, and they're marked wherever they appear. They're here so the comparison is fair. If you hold your year against a biography, you'll always look low.</p>
+
+  <h2><span class="n">2</span>The five shapes</h2>
+  <p>Each column is one working life. Each dot is a move it made, on the rung where it sits; a number means more than one move there. Click any dot to read the move and why it sits on that rung. The lines across the grid split the ladder into three bands: the knobs and plumbing at the bottom, the loops and rules in the middle, and the goals and ways of seeing at the top.</p>
+  <div class="grid5" id="grid"></div>
+  <div class="detail" id="detail" aria-live="polite"><span class="who">click a dot</span>Start anywhere. The bottom row is a good place: all five lives have a move on rung 12, and they mean very different things there.</div>
+
+  <h2><span class="n">3</span>What each shape says</h2>
+  <p>Read the columns as wholes. Each one has a home, a place its moves keep returning to.</p>
+  <div class="reads" id="reads"></div>
+  <p>Three things stand out once you see them together. Rung 9, how fast you hear back, is empty in all three biographies and full in both ordinary years: it may be the cheapest real change a working artist can make, and history doesn't record it. Martin and Eno both have moves on rung 12, but one set her numbers once so she never had to think about them again, and the other set them in the service of a new idea of music. A low move isn't a lesser move when something higher is steering it. And the ordinary years have no move above rung 4. That's not a failure. One move like the teacher-composer's in a year is a lot.</p>
+
+  <h2><span class="n">4</span>Guess your own shape</h2>
+  <p>Before the worksheet asks you to write all ten out, guess. Think of your last ten real decisions, the ones where money moved, a calendar changed or you said no. How many sat in each band?</p>
+  <div class="guess">
+    <div class="three">
+      <label>Bottom band, rungs 12–9<br><span style="color:var(--fg-3)">numbers, slack, plumbing, delays</span>
+        <div class="stepper"><button type="button" data-b="lo" data-d="-1" aria-label="one fewer in the bottom band">−</button><output id="g-lo">0</output><button type="button" data-b="lo" data-d="1" aria-label="one more in the bottom band">+</button></div></label>
+      <label>Middle band, rungs 8–5<br><span style="color:var(--fg-3)">loops, information, rules</span>
+        <div class="stepper"><button type="button" data-b="mi" data-d="-1" aria-label="one fewer in the middle band">−</button><output id="g-mi">0</output><button type="button" data-b="mi" data-d="1" aria-label="one more in the middle band">+</button></div></label>
+      <label>Top band, rungs 4–1<br><span style="color:var(--fg-3)">redesign, goals, ways of seeing</span>
+        <div class="stepper"><button type="button" data-b="hi" data-d="-1" aria-label="one fewer in the top band">−</button><output id="g-hi">0</output><button type="button" data-b="hi" data-d="1" aria-label="one more in the top band">+</button></div></label>
+    </div>
+    <div class="total" id="g-total">0 of 10 placed</div>
+    <p class="near" id="g-near">Place all ten and the nearest of the five shapes appears here.</p>
+  </div>
+
+  <h2><span class="n">5</span>Write</h2>
+  <p>Your guess is saved with these.</p>
+  <div class="journal">
+    <p class="q">Which of the five is nearest you, and where does the likeness break?</p>
+    <p class="hint">The nearest shape isn't a verdict, just a neighbour. Say what you share with it, and the one place where your life goes somewhere theirs doesn't.</p>
+    <textarea id="j1" aria-label="Which of the five is nearest you, and where does the likeness break?"></textarea>
+  </div>
+  <div class="journal">
+    <p class="q">Borrow one move, at your own size.</p>
+    <p class="hint">Pick any dot on the grid, from any of the five. Shrink it until you could do it this month. Martin gave away her materials; what's the one-week version of that, for you? Write the move you'd make.</p>
+    <textarea id="j2" aria-label="Borrow one move, at your own size."></textarea>
+  </div>
+  <div class="journal">
+    <p class="q">How do you feel?</p>
+    <p class="hint">After holding your life beside five others. Only you can answer it, and there's no wrong answer.</p>
+    <textarea id="j3" aria-label="How do you feel?"></textarea>
+    <div class="saved" id="saved"></div>
+    <div class="row">
+      <button id="save" type="button">Save as text</button>
+      <button id="clear" type="button">Clear my writing</button>
+      <a class="btn" href="lesson-02-the-ladder-rung-by-rung.html">← Lesson 2</a>
+      <a class="btn primary" href="leverage-diagnostic-v6.html">Write your real ten →</a>
+    </div>
+  </div>
+
+  <p class="foot">Lesson 3 of a planned four: where it came from · the ladder, rung by rung · five working lives, read as shapes · the exercise. Lesson 4 isn't written yet; until it is, the worksheet is the exercise. The fifty moves and their readings are the same ones the v6 worksheet uses. The famous careers come from the palace's research on Brian Eno, Pauline Oliveros and Agnes Martin, and where a placement is the project's own reading, the reading says so. The session bassist and the teacher-composer are invented composites, each one ordinary year, written so the comparison is like with like.</p>
+</main>
+
+<script>
+(function(){
+var ART = [
+    {key:"eno", who:"Brian Eno", life:"b. 1948", home:"home rung · the paradigm", src:"People/Brian Eno — dossier", moves:[
+      {lvl:12, yr:"1978", t:"Sets the tape-loop lengths for Music for Airports",
+       why:"A number — the lowest rung there is. But it serves a paradigm move; the lengths drift out of phase and the room makes the piece."},
+      {lvl:10, yr:"1975–90s", t:"Becomes a producer — Bowie, Talking Heads, later U2",
+       why:"A second stream beside his own records. I read it as re-plumbing: other people's albums and his experiments feed each other. (My reading; the dossier lists the work, not the money.)"},
+      {lvl:7, yr:"1996", t:"Names 'scenius' — the intelligence of a scene",
+       why:"Naming the reinforcing loop he'd been living inside: collaborators make collaborators. Naming a loop is how you start protecting it."},
+      {lvl:6, yr:"1975", t:"Oblique Strategies, with Peter Schmidt",
+       why:"A deliberate new signal into the stuck moment — a card that interrupts habit. An information flow built by hand."},
+      {lvl:6, yr:"1996", t:"Publishes A Year with Swollen Appendices",
+       why:"A diary in public: his own thinking as a feedback signal, for him and for anyone watching."},
+      {lvl:5, yr:"1971–", t:"Refuses the virtuoso's road — the non-player who processes others' sounds",
+       why:"A rule he kept: craft is not the entry ticket. It shut a door on purpose."},
+      {lvl:4, yr:"1973", t:"Leaves Roxy Music after two albums",
+       why:"The structure he was inside had no room for him. Leaving rebuilt the career around a solo, studio-first identity."},
+      {lvl:3, yr:"1996", t:"Co-founds the Long Now Foundation",
+       why:"The horizon of the work moves from the album to the ten-thousand-year clock. That changes what the work is for."},
+      {lvl:2, yr:"1978", t:"Coins 'ambient' in the liner notes of Music for Airports",
+       why:"Music 'as ignorable as it is interesting' — a room, not a song. A new answer to what music is."},
+      {lvl:1, yr:"1980s–", t:"Moves on again — installations, generative apps (Bloom, with Peter Chilvers)",
+       why:"Pop, ambient, production, light, software: a career with no center. He keeps putting down the last answer."}
+    ]},
+    {key:"oliveros", who:"Pauline Oliveros", life:"1932–2016", home:"home rung · structures that reproduce", src:"People/Pauline Oliveros — dossier", moves:[
+      {lvl:12, yr:"1990s–", t:"Builds the Expanded Instrument System",
+       why:"Gear — live electronic processing around her accordion. Like Eno's loops, a parameter made in the service of a practice."},
+      {lvl:11, yr:"1967–81", t:"Professor at UC San Diego",
+       why:"Fourteen years of salary and tenure: the deepest buffer an experimental composer can have."},
+      {lvl:10, yr:"1966", t:"Directs the Tape Music Center when it moves to Mills College",
+       why:"A scene becomes an institution — the plumbing changes from a loft to a college."},
+      {lvl:8, yr:"1970", t:"'Listen to everything all the time, and remind yourself when you are not listening'",
+       why:"A practice that catches you when you narrow. That is a balancing loop, written as an instruction."},
+      {lvl:7, yr:"1960s", t:"Helps build the San Francisco Tape Music Center",
+       why:"A scene where each experiment made the next easier — a reinforcing loop, from the inside."},
+      {lvl:7, yr:"1990s–", t:"Deep Listening Institute and its certification",
+       why:"Certified teachers train more listeners. The practice now grows without her in the room."},
+      {lvl:4, yr:"1981", t:"Leaves her tenured full professorship for upstate New York, independent",
+       why:"She spent the buffer to rebuild herself as a freelance composer, performer and teacher. Web-checked: she left to escape creative constriction."},
+      {lvl:4, yr:"1988", t:"Records in the cistern; 'Deep Listening' becomes her name for the whole work",
+       why:"A pun becomes an identity. The composer reorganises into the founder of a discipline."},
+      {lvl:3, yr:"1970s–80s", t:"Sonic Awareness — attention, improvisation and bodywork as one study",
+       why:"The goal shifts from making pieces to training listeners."},
+      {lvl:2, yr:"1970", t:"Sonic Meditations — text scores anyone can do",
+       why:"The practice is the piece; composer, performer and listener dissolve into one role. A new answer to what music is."}
+    ]},
+    {key:"martin", who:"Agnes Martin", life:"1912–2004", home:"home rung · the rule, then the goal", src:"People/Agnes Martin — dossier", moves:[
+      {lvl:12, yr:"1960s–", t:"One square format, one motif, for decades",
+       why:"She set her parameters once and never touched them again — so no attention leaked down here. A fixed parameter can free every rung above it."},
+      {lvl:11, yr:"pre-1957", t:"Years of teaching and moving before the work arrives",
+       why:"A late start, carried by a day job. Slack, not glamour."},
+      {lvl:10, yr:"1970s", t:"Builds her own adobe house on a mesa near Cuba, New Mexico",
+       why:"Re-plumbing a life so the work needs almost nothing coming in. (My reading of the dossier's facts.)"},
+      {lvl:7, yr:"1957–67", t:"Coenties Slip — Kelly, Rauschenberg, Johns, Tawney next door",
+       why:"A scene that compounds. She was inside a reinforcing loop — and later chose to leave it."},
+      {lvl:6, yr:"1970s–", t:"Rejects the 'minimalist' label; controls titles, interviews, image",
+       why:"She governed the information flow about her own work — what people were told to see in it."},
+      {lvl:5, yr:"late 1950s", t:"Destroys most of her earlier work on arriving at the grid",
+       why:"A rule, kept for life: destroy what falls short."},
+      {lvl:4, yr:"~1974", t:"Resumes painting — the mature bands",
+       why:"She came back reorganised: a different practice in a different place."},
+      {lvl:3, yr:"1970s–", t:"Her Writings: the work is about beauty, innocence, happiness",
+       why:"Not geometry — emotion. She named what the career was for."},
+      {lvl:2, yr:"late 1950s", t:"Arrives at the grid in her late forties",
+       why:"Structure as the thing that makes subtle feeling visible. A new answer to what painting is."},
+      {lvl:1, yr:"1967", t:"At the peak of her recognition, quits painting, gives away her materials, drives west",
+       why:"She put down the whole answer while it was still working. That is the rarest move on the ladder."}
+    ]},
+    {key:"session", who:"a session bassist", composite:true, life:"composite · one year", home:"home rung · the knobs, honestly", src:"composite, written by the steward · not a real person", moves:[
+      {lvl:12, yr:"Feb", t:"Restrings to flatwounds for a run of soul-revival sessions",
+       why:"Gear for one client's sound. Necessary, and it changes nothing past the session."},
+      {lvl:12, yr:"Apr", t:"Raises the day rate from $250 to $300",
+       why:"A price. It matters to the rent and not at all to where the career is heading."},
+      {lvl:12, yr:"May", t:"Buys a second, lighter bass for wedding season",
+       why:"A tool for the back, bought because the calendar demanded it. Parameter, chosen by the calendar."},
+      {lvl:11, yr:"Jun", t:"Keeps six weeks of rent aside after a tour is cancelled",
+       why:"Slack, built after the shock showed how little there was."},
+      {lvl:11, yr:"Nov", t:"Says yes to every December date to cover January",
+       why:"Filling the buffer the only way a freelancer can: ahead of the lean month."},
+      {lvl:10, yr:"Mar", t:"Builds a small remote rig, so parts can be cut from home",
+       why:"A new flow: out-of-town work that never needed a car. Same skill, different plumbing."},
+      {lvl:9, yr:"Aug", t:"Starts sending rough takes within a day instead of a week",
+       why:"The famous careers leave this rung blank. A working one moves it with an email habit, and every producer learns sooner."},
+      {lvl:8, yr:"Jul", t:"Stops booking two sessions on one day, after a hand strain",
+       why:"The body pulled back first. Turning that into a rule on the calendar is the balancing loop."},
+      {lvl:7, yr:"Sep", t:"Asks each producer worth working with again for one name",
+       why:"Referrals that bring referrals: the only reinforcing loop a session career really runs on."},
+      {lvl:5, yr:"Oct", t:"Makes a rule: no sessions that only want a copy of someone else's part",
+       why:"The first decision in the year about what the work is, not what it pays. A door shut on purpose."}
+    ]},
+    {key:"teacher", who:"a teacher-composer", composite:true, life:"composite · one year", home:"home rung · small structures, slowly", src:"composite, written by the steward · not a real person", moves:[
+      {lvl:12, yr:"Jan", t:"Moves lessons from 45 to 60 minutes and raises the fee",
+       why:"A number on the timetable and a number on the invoice."},
+      {lvl:12, yr:"Feb", t:"Switches notation software",
+       why:"Two weekends of relearning to save minutes a week. Real, and low."},
+      {lvl:11, yr:"Mar", t:"Builds a waiting list before cutting a teaching day",
+       why:"Slack first: the list means losing a student doesn't mean losing the day back."},
+      {lvl:10, yr:"Sep", t:"Swaps one weekday of lessons for composing, paid for by two group classes",
+       why:"Same hours, re-plumbed. Group teaching now funds the writing instead of eating it."},
+      {lvl:9, yr:"Sep", t:"Writes one short piece a week for students to sight-read that same week",
+       why:"Idea to first performance in days, not years. The composer learns every Friday."},
+      {lvl:8, yr:"Jun", t:"Takes the summer off teaching entirely",
+       why:"A season that pulls the year back before teaching swallows the writing."},
+      {lvl:7, yr:"Dec", t:"A term-end concert of the students' pieces, which brings next year's students",
+       why:"The concert recruits; the recruits play the next concert. A loop that grows by itself."},
+      {lvl:6, yr:"Oct", t:"Starts a Friday note: hours composing against hours teaching",
+       why:"A number nobody else would think to keep, so the year is steered by it instead of by the timetable."},
+      {lvl:5, yr:"Oct", t:"Makes a rule: every teaching piece must also be worth playing in public",
+       why:"The rule that lets the next move happen. Student work stops being a lesser kind."},
+      {lvl:4, yr:"Nov", t:"Lets the student pieces become the catalogue",
+       why:"The side work became the main work, and 'teacher who composes' turned into 'composer who teaches'. One move like this in a year is a lot."}
+    ]}
+  ];
+  var RN={12:"Numbers",11:"Buffers",10:"The plumbing",9:"Delays",8:"What pulls you back",7:"What builds on itself",6:"Who tells you the truth",5:"Your rules",4:"Redesigning yourself",3:"What it's for",2:"What an artist is",1:"Holding answers loosely"};
+  var SHORT={eno:"Eno",oliveros:"Oliveros",martin:"Martin",session:"Session bassist",teacher:"Teacher-composer"};
+  var READ={eno:"Lives at the top. He comes down to the numbers only when a new idea of music needs them, and he keeps putting down the last answer: pop, ambient, production, light, software.",
+    oliveros:"Builds structures that let a practice reproduce itself: a scene, a school, a certificate. Then spends the buffer she built to remake herself.",
+    martin:"Fixed her lowest rung once, one format and one motif, and never spent attention there again. Her shape is a rule, then a goal, then the rarest move of all.",
+    session:"The ordinary shape, honestly: most moves on the knobs and the plumbing, one loop, one rule, nothing above it. Its quietest move, rough takes back within a day, may be the best value on the whole ladder.",
+    teacher:"Climbed the slow way: small structural moves, a number nobody else would keep, a rule, and then the side work became the main work."};
+  function band(l){ return l>=9?'lo':(l>=5?'mi':'hi'); }
+  ART.forEach(function(a){ a.shape={lo:0,mi:0,hi:0}; a.moves.forEach(function(m){ a.shape[band(m.lvl)]++; }); });
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  // ---- the grid ----
+  var g='<table><thead><tr><th style="text-align:left;padding-left:8px">rung</th>';
+  ART.forEach(function(a){ g+='<th'+(a.composite?' class="inv"':'')+'>'+esc(SHORT[a.key])+'<small>'+(a.composite?'invented · one year':esc(a.life))+'</small></th>'; });
+  g+='</tr></thead><tbody>';
+  for(var l=1;l<=12;l++){
+    g+='<tr'+(l===5||l===9?' class="bandtop"':'')+'><td class="r"><b>'+l+'</b><span>'+RN[l]+'</span></td>';
+    ART.forEach(function(a){
+      var ms=a.moves.filter(function(m){return m.lvl===l;});
+      g+='<td>'+(ms.length?'<button type="button" class="pt'+(a.composite?' c':'')+'" data-a="'+a.key+'" data-l="'+l+'" aria-label="'+esc(SHORT[a.key])+', rung '+l+', '+ms.length+' move'+(ms.length>1?'s':'')+'">'+(ms.length>1?ms.length:'')+'</button>':'')+'</td>';
+    });
+    g+='</tr>';
+  }
+  g+='<tr class="tot"><td class="r">bottom · middle · top</td>';
+  ART.forEach(function(a){ g+='<td>'+a.shape.lo+' · '+a.shape.mi+' · '+a.shape.hi+'</td>'; });
+  g+='</tr></tbody></table>';
+  var grid=document.getElementById('grid'); grid.innerHTML=g;
+  var detail=document.getElementById('detail');
+  function showMove(key,l,k){
+    var a=ART.filter(function(x){return x.key===key;})[0], ms=a.moves.filter(function(m){return m.lvl===l;}), m=ms[k||0];
+    [].forEach.call(grid.querySelectorAll('.pt'),function(b){ b.classList.toggle('on', b.dataset.a===key && +b.dataset.l===l); });
+    var h='<span class="who">'+esc(a.who)+(a.composite?' · <span class="inv">invented</span>':'')+' · rung '+l+', '+esc(RN[l])+' · '+esc(m.yr)+'</span>'+esc(m.t)+'<span class="why">'+esc(m.why)+'</span>';
+    if(ms.length>1){ h+='<div class="nav">'; ms.forEach(function(x,i){ h+='<button type="button" data-k="'+i+'"'+(i===(k||0)?' disabled':'')+'>'+esc(x.yr)+'</button>'; }); h+='</div>'; }
+    detail.innerHTML=h;
+    [].forEach.call(detail.querySelectorAll('.nav button'),function(b){ b.addEventListener('click',function(){ showMove(key,l,+b.dataset.k); }); });
+  }
+  grid.addEventListener('click',function(e){ var b=e.target.closest('.pt'); if(b) showMove(b.dataset.a,+b.dataset.l,0); });
+
+  document.getElementById('reads').innerHTML=ART.map(function(a){
+    return '<div><span class="who">'+esc(a.who)+(a.composite?' · <span class="inv">invented</span>':'')+' · '+a.shape.lo+' bottom, '+a.shape.mi+' middle, '+a.shape.hi+' top</span>'+esc(READ[a.key])+'</div>'; }).join('');
+
+  // ---- the guess, the journal ----
+  var KEY='meadows-career-lesson-03', saved=document.getElementById('saved'), tmr;
+  var data={}; try{ data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ data={}; }
+  if(!data.g) data.g={lo:0,mi:0,hi:0};
+  function persist(){ ['j1','j2','j3'].forEach(function(i){ data[i]=document.getElementById(i).value; });
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); saved.textContent='kept in this browser · '+new Date().toLocaleTimeString(); }
+    catch(e){ saved.textContent='this browser won\'t keep it; use Save as text'; } }
+  function later(){ clearTimeout(tmr); tmr=setTimeout(persist,400); }
+  function nearest(){
+    var s=data.g; return ART.map(function(a){ return {a:a, d:Math.abs(a.shape.lo-s.lo)+Math.abs(a.shape.mi-s.mi)+Math.abs(a.shape.hi-s.hi)}; })
+      .sort(function(x,y){ return x.d-y.d || (y.a.composite?1:0)-(x.a.composite?1:0); });
+  }
+  function nearText(){
+    var s=data.g, t=s.lo+s.mi+s.hi;
+    if(t<10) return t===0?'Place all ten and the nearest of the five shapes appears here.':(10-t)+' more to place, then the nearest shape appears here.';
+    var r=nearest(), n=r[0], ties=r.filter(function(x){return x.d===n.d;});
+    var who=ties.map(function(x){return x.a.who+(x.a.composite?' (invented)':'');});
+    var h='Your guess, '+s.lo+' · '+s.mi+' · '+s.hi+', sits nearest <b>'+esc(who.join(' and '))+'</b>'+(n.d===0?', exactly.':', '+n.d+' move'+(n.d>1?'s':'')+' away.');
+    h+= n.a.composite ? ' That\'s an ordinary year, the fairest comparison there is.' : ' That\'s a biography, so remember the warning: it forgets the afternoons.';
+    return h;
+  }
+  function paint(){ ['lo','mi','hi'].forEach(function(b){ document.getElementById('g-'+b).textContent=data.g[b]; });
+    var t=data.g.lo+data.g.mi+data.g.hi; document.getElementById('g-total').textContent=t+' of 10 placed';
+    document.getElementById('g-near').innerHTML=nearText(); }
+  [].forEach.call(document.querySelectorAll('.stepper button'),function(b){ b.addEventListener('click',function(){
+    var k=b.dataset.b, d=+b.dataset.d, t=data.g.lo+data.g.mi+data.g.hi;
+    if(d>0 && t>=10) return; if(d<0 && data.g[k]<=0) return;
+    data.g[k]+=d; paint(); persist(); }); });
+  ['j1','j2','j3'].forEach(function(i){ var t=document.getElementById(i); t.value=data[i]||''; t.addEventListener('input',later); });
+  paint();
+
+  document.getElementById('save').addEventListener('click',function(){
+    persist();
+    var qs={j1:'Which of the five is nearest you, and where does the likeness break?', j2:'Borrow one move, at your own size.', j3:'How do you feel?'};
+    var s=data.g, t=s.lo+s.mi+s.hi;
+    var txt='Meadows and an Artist\'s Career — Lesson 3, five working lives read as shapes\n'+new Date().toDateString()+'\n\n'+
+      'My guessed shape (bottom · middle · top): '+s.lo+' · '+s.mi+' · '+s.hi+(t<10?'  ('+t+' of 10 placed)':'')+'\n'+
+      (t===10?'Nearest: '+nearest().filter(function(x,i,r){return x.d===r[0].d;}).map(function(x){return x.a.who+(x.a.composite?' (invented)':'');}).join(' and ')+'\n':'')+
+      'For comparison:\n'+ART.map(function(a){ return '  '+(a.who+(a.composite?' (invented, one year)':' (biography)')+'                                          ').slice(0,44)+a.shape.lo+' · '+a.shape.mi+' · '+a.shape.hi; }).join('\n')+'\n\n'+
+      ['j1','j2','j3'].map(function(i){ return qs[i]+'\n'+((data[i]||'').trim()||'(nothing written)'); }).join('\n\n')+'\n';
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+    a.download='lesson-3-journal.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!confirm('Clear what you wrote in this lesson, your guessed shape included?')) return;
+    data={g:{lo:0,mi:0,hi:0}}; ['j1','j2','j3'].forEach(function(i){ document.getElementById(i).value=''; });
+    try{ localStorage.removeItem(KEY); }catch(e){} paint(); saved.textContent='cleared';
+  });
+})();
+</script>
+</body>
+</html>

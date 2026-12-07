@@ -47,3 +47,13 @@ What Meadows and an Artist's Career's steward cycles taught the page, and the ch
 
 5. Holding one problem fixed while the rung changes teaches the ladder better than twelve definitions, because the reader feels the cost change kind as they climb. *(offered by the steward, cycle 17)*
 - run · 2026-12-07 · cycle 17 · taught item 5
+
+## From cycle 18 — 2026-12-07
+
+6. Comparing shapes by counting moves per band produces honest ties (Oliveros and Martin are both 3 · 3 · 4), so anything that names a nearest neighbour has to name every tied one, not pick by list order. *(offered by the steward, cycle 18)*
+7. **Proposed for canon** · 2026-12-07 · [[Meadows and an Artist's Career]] · § Forward Vectors, a 'progressed' note under Stage 4 · canon change owed *(proposed by the steward, cycle 18)*
+   Why: The page says nothing about the lessons, so a cold reader would think Stage 4 hadn't started.
+   Path: `Projects/Meadows and an Artist's Career.md`
+   >   — progressed: three of four lessons are drafted, each ending in writing: where the ladder came from, the ladder rung by rung (one stuck problem climbs all twelve), and five working lives read as shapes (Eno, Oliveros, Martin and the two invented ordinary years on one grid). The exercise is the one still to write. See [[Meadows and an Artist's Career — scroll|the scroll]] (2026-12-07)
+
+- run · 2026-12-07 · cycle 18 · taught item 6, proposed item 7 for canon
